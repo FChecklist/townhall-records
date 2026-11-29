@@ -18,11 +18,17 @@
       "name": "@aoa-rwa/engine",
       "version": "0.1.0",
     },
+    "packages/signoff": {
+      "name": "@townhall/signoff",
+      "version": "0.6.0",
+    },
   },
   "packages": {
     "@aoa-rwa/api": ["@aoa-rwa/api@workspace:apps/api"],
 
     "@aoa-rwa/engine": ["@aoa-rwa/engine@workspace:packages/engine"],
+
+    "@townhall/signoff": ["@townhall/signoff@workspace:packages/signoff"],
 
     "@types/bun": ["@types/bun@1.4.4", "", { "dependencies": { "bun-types": "1.4.4" } }, "sha512-9wkRDXUXK124pEnAutE6n/l18j+i9GC5IAHK8TmX/2nlySETmky0OU6yL5U8pW1AoKh++AN9auDCr647BfurjQ=="],
 

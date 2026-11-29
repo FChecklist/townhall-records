@@ -38,19 +38,19 @@ Tip: the message holds link and code together because that is the requested flow
 ## Logic
 
 - **Row** (one per answer): person (e-mail ID), time, document fingerprint (SHA-256), code proof, previous row hash, row hash. Also the action (`sign` or `decline`) and a row number.
-- **Code proof** = SHA-256 of `salt:code`. The salt is random per request. The code and the link token are never stored: only hashes.
+- **Code proof** = scrypt (a deliberately slow hash from `node:crypto`) of the code with a random salt that is new for every invitation. The code and the link token are never stored: only hashes. A 6-digit code has only a million values, so the slow hash and own salt make guessing from a copy of the store costly, but not impossible: treat the store as private.
 - **Chain**: each row hash covers the row's content and the previous row hash. The first row follows a hash made from the request id. The request record keeps the newest hash and the row count (the "head").
 - **Checks on sign/decline**, in this order: link known, not already used, not locked, not expired, request not already FINAL, e-mail matches the one the link was made for, code right (wrong codes are counted; at the limit the link locks), and for signing, the document fingerprint is still the requested one (else refused, link stays usable).
-- **One use only**: the store moves the link from `pending` to `used`/`declined` atomically; a second try is refused.
+- **One use only**: the store moves the link from `pending` to `used`/`declined` atomically; a second try is refused. If the row then cannot be written (an error, or the request became FINAL at the same moment), the link is given back so the person can try again. A missing or non-finite `now` is rejected before anything is claimed.
 - **Threshold**: when the number of `sign` rows reaches N, the request becomes `FINAL`. Declines do not count. After FINAL, the other links are politely refused.
 - **Verification** finds a changed row, a removed row, a swapped order, a cut-off last row (via the head), a row for another document version, a person not asked, the same person twice, a code proof that does not match, and a FINAL flag that does not fit the rows.
-  Limit: someone who can rewrite the whole store, head included, can rebuild a consistent chain. To guard against that, copy the head hash somewhere you trust (for example into the final minutes).
+  **Important limit:** the head hash and the row count live in the same store as the rows. A person who can write the whole store can cut off the last rows, set the head hash and row count back and set the status to OPEN again, and `verifyRequest` will say everything is fine. To rule this out you MUST keep the head hash and row count somewhere else that this person cannot write to (for example in the final minutes, a separate system, or published), and compare them with the store when you check. Without that outside copy, the record shows damage by accident or by a person who can only change some rows, not by someone who controls the whole store.
 
 ## Input
 
 - `createRequest`: `store, title, docFingerprint (64 hex), signers[], threshold (1..M), baseUrl, now (ms), organizer?, ttlMs? (default 3 days), maxAttempts? (default 5)`.
 - `sign`: `store, token, code, person, currentFingerprint, now`. `decline`: same without `currentFingerprint`.
-- Storage: implement `SignoffStore` (see `src/types.ts`). `claimInvitation`, `addWrongAttempt` and `appendRow` must be atomic in a real database. `MemoryStore` is for tests.
+- Storage: implement `SignoffStore` (see `src/types.ts`). `claimInvitation`, `releaseInvitation`, `addWrongAttempt` and `appendRow` must be atomic in a real database. `appendRow` must decide and write in one step (one transaction): refuse with `final` when the request is already FINAL, refuse with `conflict` when the head or row number is not the current one, and otherwise append and set FINAL when the signature count reaches the threshold. Otherwise parallel signers could record more than N signatures. `MemoryStore` is for tests.
 
 ## Output
 

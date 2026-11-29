@@ -1,4 +1,4 @@
-import type { Invitation, RequestStatus, SignatureRow, SignoffRequest, SignoffStore } from "./types";
+import type { AppendResult, Invitation, SignatureRow, SignoffRequest, SignoffStore } from "./types";
 
 /** In-memory store, for tests and small tools. Single process only. */
 export class MemoryStore implements SignoffStore {
@@ -10,10 +10,6 @@ export class MemoryStore implements SignoffStore {
   async getRequest(id: string) {
     const r = this.requests.get(id);
     return r && structuredClone(r);
-  }
-  async setStatus(id: string, status: RequestStatus) {
-    const r = this.requests.get(id);
-    if (r) r.status = status;
   }
   async putInvitation(i: Invitation) { this.invitations.set(i.tokenHash, structuredClone(i)); }
   async getInvitationByTokenHash(h: string) {
@@ -36,16 +32,29 @@ export class MemoryStore implements SignoffStore {
     if (i.attempts >= i.maxAttempts && i.state === "pending") i.state = "locked";
     return structuredClone(i);
   }
-  async appendRow(row: SignatureRow) {
+  async releaseInvitation(tokenHash: string, from: "used" | "declined") {
+    const i = this.invitations.get(tokenHash);
+    if (!i || i.state !== from) return false;
+    i.state = "pending";
+    return true;
+  }
+  // No await inside: deciding and writing happen in one step, so parallel callers cannot interleave.
+  async appendRow(row: SignatureRow): Promise<AppendResult> {
     const req = this.requests.get(row.requestId);
-    if (!req) return false;
-    if (row.prevHash !== req.headHash || row.seq !== req.rowCount) return false;
+    if (!req) return { result: "conflict" };
     const list = this.rows.get(row.requestId) ?? [];
+    const signed = list.filter((r) => r.action === "sign").length;
+    if (req.status === "FINAL" || signed >= req.threshold) {
+      req.status = "FINAL";
+      return { result: "final" };
+    }
+    if (row.prevHash !== req.headHash || row.seq !== req.rowCount) return { result: "conflict" };
     list.push(structuredClone(row));
     this.rows.set(row.requestId, list);
     req.headHash = row.hash;
     req.rowCount += 1;
-    return true;
+    if (row.action === "sign" && signed + 1 >= req.threshold) req.status = "FINAL";
+    return { result: "appended", status: req.status };
   }
   async listRows(requestId: string) {
     return (this.rows.get(requestId) ?? []).map((r) => structuredClone(r));

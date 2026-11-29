@@ -20,8 +20,8 @@ export interface Invitation {
   requestId: string;
   person: string;
   tokenHash: string; // SHA-256 of the link token (token itself is never stored)
-  codeSalt: string; // per-request random salt (hex)
-  codeHash: string; // SHA-256(salt:code), the code itself is never stored
+  codeSalt: string; // random salt (hex), one per invitation
+  codeHash: string; // scrypt(code, salt) hex; the code itself is never stored
   expiresAt: number; // ms since epoch
   attempts: number; // wrong attempts so far
   maxAttempts: number;
@@ -40,10 +40,14 @@ export interface SignatureRow {
   hash: string;
 }
 
+export type AppendResult =
+  | { result: "appended"; status: RequestStatus }
+  | { result: "conflict" }
+  | { result: "final" };
+
 export interface SignoffStore {
   putRequest(r: SignoffRequest): Promise<void>;
   getRequest(id: string): Promise<SignoffRequest | undefined>;
-  setStatus(id: string, status: RequestStatus): Promise<void>;
   putInvitation(i: Invitation): Promise<void>;
   getInvitationByTokenHash(h: string): Promise<Invitation | undefined>;
   listInvitations(requestId: string): Promise<Invitation[]>;
@@ -51,8 +55,16 @@ export interface SignoffStore {
   claimInvitation(tokenHash: string, to: "used" | "declined"): Promise<boolean>;
   /** Atomic: counts one wrong attempt, locks at maxAttempts. Returns the updated invitation. */
   addWrongAttempt(tokenHash: string): Promise<Invitation | undefined>;
-  /** Atomic: appends only if row.prevHash is the current head and row.seq the current count. */
-  appendRow(row: SignatureRow): Promise<boolean>;
+  /** Atomic: moves used/declined back to pending, only if it is still in state `from`. Used when the row could not be written. */
+  releaseInvitation(tokenHash: string, from: "used" | "declined"): Promise<boolean>;
+  /**
+   * ONE atomic step (decide and write together, e.g. one transaction):
+   * - request already FINAL (or its signature count already meets the threshold): append nothing, return "final";
+   * - row.prevHash is not the current head or row.seq not the current count: append nothing, return "conflict";
+   * - otherwise append, and if this was a "sign" row that makes the signature count reach the threshold,
+   *   set the request to FINAL in the same step. Returns "appended" with the resulting status.
+   */
+  appendRow(row: SignatureRow): Promise<AppendResult>;
   listRows(requestId: string): Promise<SignatureRow[]>;
 }
 

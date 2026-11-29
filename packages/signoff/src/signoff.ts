@@ -44,6 +44,9 @@ export interface CreateInput {
 export async function createRequest(
   input: CreateInput,
 ): Promise<{ request: SignoffRequest; messages: OutgoingMessage[] }> {
+  if (!Number.isFinite(input.now)) throw new Error("now must be a finite number (ms since epoch)");
+  if (input.ttlMs !== undefined && !(Number.isFinite(input.ttlMs) && input.ttlMs > 0))
+    throw new Error("ttlMs must be a finite number above zero");
   const signers = input.signers.map(normalizeEmail);
   for (const s of signers) if (!EMAIL.test(s)) throw new Error(`not an e-mail address: ${s}`);
   if (new Set(signers).size !== signers.length) throw new Error("the same person is listed twice");
@@ -52,7 +55,6 @@ export async function createRequest(
   if (!/^[0-9a-f]{64}$/.test(input.docFingerprint)) throw new Error("docFingerprint must be a SHA-256 hex string");
 
   const id = randomId();
-  const salt = randomSalt(); // per-request salt
   const expiresAt = input.now + (input.ttlMs ?? DEFAULT_TTL_MS);
   const request: SignoffRequest = {
     id, title: input.title, docFingerprint: input.docFingerprint,
@@ -66,9 +68,10 @@ export async function createRequest(
   for (const person of signers) {
     const token = randomToken();
     const code = randomCode();
+    const salt = randomSalt(); // one salt per invitation
     await input.store.putInvitation({
       requestId: id, person, tokenHash: sha256(token), codeSalt: salt,
-      codeHash: hashCode(salt, code), expiresAt, attempts: 0,
+      codeHash: await hashCode(salt, code), expiresAt, attempts: 0,
       maxAttempts: input.maxAttempts ?? DEFAULT_MAX_ATTEMPTS, state: "pending",
     });
     const link = `${input.baseUrl}${input.baseUrl.includes("?") ? "&" : "?"}t=${token}`;
@@ -113,6 +116,7 @@ export const decline = (i: Omit<RespondInput, "currentFingerprint">) =>
   respond({ ...i, currentFingerprint: "" }, "decline");
 
 async function respond(i: RespondInput, action: RowAction): Promise<Outcome> {
+  if (!Number.isFinite(i.now)) throw new Error("now must be a finite number (ms since epoch)");
   const { store } = i;
   const tokenHash = sha256(i.token ?? "");
   const inv = await store.getInvitationByTokenHash(tokenHash);
@@ -126,7 +130,7 @@ async function respond(i: RespondInput, action: RowAction): Promise<Outcome> {
   if (normalizeEmail(i.person ?? "") !== inv.person) return refuse("wrong-person");
 
   const code = String(i.code ?? "").replace(/\s/g, "");
-  if (!/^\d{6}$/.test(code) || !safeEqualHex(hashCode(inv.codeSalt, code), inv.codeHash)) {
+  if (!/^\d{6}$/.test(code) || !safeEqualHex(await hashCode(inv.codeSalt, code), inv.codeHash)) {
     const after = await store.addWrongAttempt(tokenHash);
     if (after?.state === "locked") return refuse("locked");
     return refuse("wrong-code", { attemptsLeft: after ? after.maxAttempts - after.attempts : 0 });
@@ -135,32 +139,34 @@ async function respond(i: RespondInput, action: RowAction): Promise<Outcome> {
   if (action === "sign" && i.currentFingerprint !== req.docFingerprint) return refuse("stale-document");
 
   // One use only: whoever flips pending -> used first wins; a replay gets false.
-  if (!(await store.claimInvitation(tokenHash, action === "sign" ? "used" : "declined")))
-    return refuse("already-used");
+  const claimed = action === "sign" ? "used" : "declined";
+  if (!(await store.claimInvitation(tokenHash, claimed))) return refuse("already-used");
 
-  let row;
-  for (let tries = 0; ; tries++) {
-    const head = (await store.getRequest(req.id))!;
-    row = buildRow(
-      {
-        requestId: req.id, seq: head.rowCount, action, person: inv.person,
-        at: new Date(i.now).toISOString(), docFingerprint: req.docFingerprint, codeProof: inv.codeHash,
-      },
-      head.headHash,
-    );
-    if (await store.appendRow(row)) break;
-    if (tries >= 10) throw new Error("could not append to the chain; please retry");
-  }
-
-  let status = req.status;
-  if (action === "sign") {
-    const signed = (await store.listRows(req.id)).filter((r) => r.action === "sign").length;
-    if (signed >= req.threshold) {
-      status = "FINAL";
-      await store.setStatus(req.id, "FINAL");
+  // From here on, if no row gets written the claim is given back, so the signer can try again.
+  let committed = false;
+  try {
+    for (let tries = 0; ; tries++) {
+      const head = await store.getRequest(req.id);
+      if (!head) throw new Error("request disappeared");
+      const row = buildRow(
+        {
+          requestId: req.id, seq: head.rowCount, action, person: inv.person,
+          at: new Date(i.now).toISOString(), docFingerprint: req.docFingerprint, codeProof: inv.codeHash,
+        },
+        head.headHash,
+      );
+      // The store decides "already FINAL?" and writes in one atomic step.
+      const res = await store.appendRow(row);
+      if (res.result === "appended") {
+        committed = true;
+        return { ok: true, row, status: res.status };
+      }
+      if (res.result === "final") return refuse("request-final");
+      if (tries >= 10) throw new Error("could not append to the chain; please retry");
     }
+  } finally {
+    if (!committed) await store.releaseInvitation(tokenHash, claimed);
   }
-  return { ok: true, row, status };
 }
 
 export type Verification = ChainCheck;
