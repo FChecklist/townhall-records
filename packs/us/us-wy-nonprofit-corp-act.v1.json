@@ -70,11 +70,7 @@
       "meeting_type": "special",
       "status": "value",
       "text": "{\"max\":60,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": 60
-      },
+      "typed": null,
       "source_urls": [
         "https://wyoleg.gov/statutes/compress/title17.pdf"
       ],

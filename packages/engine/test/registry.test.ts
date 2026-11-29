@@ -65,7 +65,7 @@ describe("registry: no value without a source", () => {
     expect(by("quorum")).toMatchObject({ status: "ask_organizer", reason: "no_source_url", text: null });
     expect(by("proxy")).toMatchObject({ status: "ask_organizer", reason: "draft_unverified", text: null });
     expect(by("secret_ballot")).toMatchObject({ status: "ask_organizer", reason: "not_found" });
-    expect(by("notice")).toMatchObject({ status: "value", text: "10 days", typed: { kind: "days", min: 10, max: null } });
+    expect(by("notice")).toMatchObject({ status: "value", text: "10 days", typed: null });
     expect(JSON.stringify(out.files.get("packs/us/us-al-any.v1.json"))).not.toContain("No source here");
     expect(JSON.stringify(out.files.get("packs/us/us-al-any.v1.json"))).not.toContain("From model memory");
     // countries: the Alberta row has source_url "not found": every cell is ask_organizer
@@ -78,11 +78,14 @@ describe("registry: no value without a source", () => {
     expect(q.typed).toBeNull();
     expect(q.source_urls).toEqual(["https://example.test/ca-on", "https://example.test/ca-on-2"]);
     expect(on.values.find((v) => v.field === "proxy")).toMatchObject({ status: "ask_organizer", reason: "not_found" });
-    expect(on.values.find((v) => v.field === "notice")!.typed).toEqual({ kind: "days", min: 14, max: null });
+    expect(on.values.find((v) => v.field === "notice")!.typed).toBeNull();
     expect(on.values.find((v) => v.field === "general_meeting_required")!.typed).toEqual({ kind: "boolean", value: true });
   });
   test("strict typing: free text is never turned into a number", () => {
-    expect(strictTyped("notice", "14 days")).toEqual({ kind: "days", min: 14, max: null });
+    expect(strictTyped("notice", "14 days")).toBeNull();
+    expect(strictTyped("proxy", "Yes")).toEqual({ kind: "boolean", value: true });
+    expect(strictTyped("proxy", "Yes.")).toBeNull();
+    expect(strictTyped("proxy", "no")).toBeNull();
     expect(strictTyped("notice", "At least 14 days, or 7 if the bye-laws say so")).toBeNull();
     expect(strictTyped("notice", "14 days before, plus a 20 day preliminary notice")).toBeNull();
     expect(strictTyped("proxy", "Yes, with written form")).toBeNull();

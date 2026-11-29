@@ -92,11 +92,7 @@
       "meeting_type": "general-meeting-other",
       "status": "value",
       "text": "{\"max\":null,\"min\":7}",
-      "typed": {
-        "kind": "days",
-        "min": 7,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.nsw.gov.au/housing-and-construction/strata/living/meetings",
         "https://www.nsw.gov.au/housing-and-construction/strata/serving-on-a-committee/how-to-run-a-strata-meeting"

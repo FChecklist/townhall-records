@@ -90,11 +90,7 @@
       "meeting_type": "special",
       "status": "value",
       "text": "{\"max\":60,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": 60
-      },
+      "typed": null,
       "source_urls": [
         "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053.008.000..HTM"
       ],

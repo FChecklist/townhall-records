@@ -108,16 +108,12 @@ export function normConfidence(c: string | null | undefined): { conf: Exclude<Re
   return { conf: map[o] ?? "unverified", original: o === "" ? null : (c ?? "").trim() };
 }
 
-/** Typed reading ONLY when the whole cell matches a strict pattern. Everything else stays text with typed = null. */
+/** Typed reading ONLY for a CSV cell that is exactly "Yes" or "No" on a yes/no field. Everything else stays text with typed = null. */
 export function strictTyped(field: string, text: string): Typed | null {
   const t = text.trim();
   if (["general_meeting_required", "proxy", "electronic_meetings", "electronic_voting", "secret_ballot"].includes(field)) {
-    if (/^yes\.?$/i.test(t)) return { kind: "boolean", value: true };
-    if (/^no\.?$/i.test(t)) return { kind: "boolean", value: false };
-  }
-  if (field === "notice") {
-    let m = /^(\d{1,3})\s+(?:calendar\s+)?days?\.?$/i.exec(t); if (m) return { kind: "days", min: +m[1]!, max: null };
-    m = /^(\d{1,3})\s*(?:to|-)\s*(\d{1,3})\s+(?:calendar\s+)?days?\.?$/i.exec(t); if (m && +m[1]! <= +m[2]!) return { kind: "days", min: +m[1]!, max: +m[2]! };
+    if (t === "Yes") return { kind: "boolean", value: true };
+    if (t === "No") return { kind: "boolean", value: false };
   }
   return null;
 }
@@ -148,7 +144,7 @@ function makeValue(c: CellIn): RegistryValue {
   if (gap) flags.push("gap_marker");
   if (how.startsWith("not_recorded") || how === "") flags.push("how_verified_not_recorded");
   const verify = c.leafLawyer != null ? (c.leafLawyer || conf !== "high" || gap) : !(conf === "high" && statute && !gap);
-  return { field: c.field, meeting_type: c.meetingType ?? null, status: "value", text, typed: strictTyped(c.field, text), source_urls: c.urls, reason: null, confidence: conf, verify_with_local_lawyer: verify, flags, ...meta };
+  return { field: c.field, meeting_type: c.meetingType ?? null, status: "value", text, typed: c.scope !== "leaf" && conf === "high" && !gap ? strictTyped(c.field, text) : null, source_urls: c.urls, reason: null, confidence: conf, verify_with_local_lawyer: verify, flags, ...meta };
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -206,45 +202,13 @@ const isLeaf = (o: any): boolean => !!o && typeof o === "object" && !Array.isArr
 const LEAF_FIELDS: Array<[string, string]> = [["quorum", "quorum"], ["adjournedQuorum", "adjournment"], ["proxy", "proxy"], ["electronicVoting", "electronic_voting"], ["minutesDeadlineDays", "minutes_deadline_days"], ["recordRetentionYears", "record_retention_years"], ["memberInspectionRight", "records_access"], ["requisition", "special_meeting_caller"]];
 const stable = (v: unknown): string => JSON.stringify(v, (_k, x) => (x && typeof x === "object" && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).sort().map((k) => [k, (x as any)[k]])) : x));
 
-const NUM_UNIT_FIELDS = new Set(["minutes_deadline_days", "record_retention_years"]);
-const BOOL_FIELDS = new Set(["proxy", "electronic_voting", "records_access"]);
-/**
- * Typed reading of a line A leaf value. A typed reading may never drop a condition, so it is given ONLY for:
- *  - a plain boolean (boolean fields) or a plain finite number (only where the field name carries the unit), or
- *  - for notice: an object whose keys are exactly min and/or max (min required), both whole numbers (max may be null = no upper limit),
- * AND the leaf has no note and the text has no qualifier word.
- * Anything else: null. The text and the note stay visible and the resolver asks the Organizer to confirm.
- */
-export function lineATyped(field: string, v: unknown, note: string | null, _text: string): Typed | null {
-  if (note !== null) return null;
-  if (typeof v === "string") return null;
-  if (typeof v === "boolean") return BOOL_FIELDS.has(field) ? { kind: "boolean", value: v } : null;
-  if (typeof v === "number") {
-    if (!Number.isFinite(v)) return null;
-    if (NUM_UNIT_FIELDS.has(field)) return { kind: "number", value: v };
-    if (field === "notice" && Number.isInteger(v) && v >= 0) return { kind: "days", min: v, max: null };
-    return null;
-  }
-  if (v && typeof v === "object" && !Array.isArray(v) && field === "notice") {
-    const o = v as Record<string, unknown>; const keys = Object.keys(o);
-    if (!keys.length || keys.some((k) => k !== "min" && k !== "max")) return null;
-    const ok = (x: unknown): x is number => typeof x === "number" && Number.isInteger(x) && x >= 0;
-    if (!ok(o.min) || (o.max !== undefined && o.max !== null && !ok(o.max)) || (typeof o.max === "number" && o.min > o.max)) return null;
-    return { kind: "days", min: o.min, max: (o.max as number | null | undefined) ?? null };
-  }
-  return null;
-}
-
 function leafValue(field: string, meetingType: string | null, leaf: any, sourceYear: string | null): RegistryValue {
   const v = leaf.value;
   const none = v === null || v === undefined || v === "";
   const text = none ? "" : typeof v === "string" ? v : stable(v);
   const source = typeof leaf.source === "string" ? leaf.source : "";
   const rv = makeValue({ field, meetingType, text, urls: urlsOfProse(source), citation: source.trim() ? clean(source).slice(0, 400) : null, sourceYear, verifiedHow: null, confidence: typeof leaf.confidence === "string" ? leaf.confidence : null, scope: "leaf", note: typeof leaf.note === "string" && leaf.note.trim() ? clean(leaf.note) : null, leafLawyer: typeof leaf.needsLawyer === "boolean" ? leaf.needsLawyer : null, leafNoValue: none });
-  if (rv.status === "value") {
-    rv.typed = lineATyped(field, v, rv.note, text);
-  }
-  return rv;
+  return rv; // line A values are never typed: qualifiers can sit in sibling fields that are not migrated
 }
 
 export function buildLineAPacks(json: unknown, file: string): RegistryPack[] {

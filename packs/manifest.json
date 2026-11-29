@@ -51,7 +51,7 @@
       "id": "au-nsw-strata-schemes",
       "pack_version": 1,
       "file": "packs/au/au-nsw-strata-schemes.v1.json",
-      "sha256": "0936dfde65040ade21c401ec38925940d9f02652221f2555bac814878cad38bf"
+      "sha256": "a205c8b8da45e8ad40c5f84621086226417ac6d66e153595aff241a12e5e82b8"
     },
     {
       "id": "au-nt-unit-title-schemes",
@@ -93,7 +93,7 @@
       "id": "au-tas-strata",
       "pack_version": 1,
       "file": "packs/au/au-tas-strata.v1.json",
-      "sha256": "af72b8848e23c5b6590aa9941c86805481c70d1018ed1f92f7604e2536658c19"
+      "sha256": "b6c01598191f2e7395f78eb39389a898aa7beacb2c707f7d08f616fb4b1442b7"
     },
     {
       "id": "au-tasmania-any",
@@ -117,7 +117,7 @@
       "id": "au-wa-strata",
       "pack_version": 1,
       "file": "packs/au/au-wa-strata.v1.json",
-      "sha256": "389390a12b037afdabac5589f63e638be14c3d43fe883da8a8eff46155191e80"
+      "sha256": "23571efb26b2b2959324d78743e538827569d148b78f782ceb4e63e2aa653127"
     },
     {
       "id": "au-western-australia-any",
@@ -255,7 +255,7 @@
       "id": "ca-sk-condo",
       "pack_version": 1,
       "file": "packs/ca/ca-sk-condo.v1.json",
-      "sha256": "b06fc4f109658f009a348d5c86be5a4c4722ed93f169f8d7e964adba74bca966"
+      "sha256": "09cfc4e1c2231a835045cbbede0706281aea133bb46c6faeffb9d0a1f750d870"
     },
     {
       "id": "ca-yukon-any",
@@ -579,7 +579,7 @@
       "id": "in-dl-apartment-ownership-act",
       "pack_version": 1,
       "file": "packs/in/in-dl-apartment-ownership-act.v1.json",
-      "sha256": "87214684f1dd147c978b7ff5e24cdd28af05ced038bc7b1345ceda4388f28427"
+      "sha256": "ba5e4a4e25ab501d921bfefaf6163bbc6642f0174ad2a96de35761a1cc6a049c"
     },
     {
       "id": "in-dl-coop-society",
@@ -645,7 +645,7 @@
       "id": "in-haryana-rwa-registered-as-society",
       "pack_version": 1,
       "file": "packs/in/in-haryana-rwa-registered-as-society.v1.json",
-      "sha256": "01b6fd02ecb4215a0660d78b18f25a7d94645bc74ea5adce49a99705f8de1a1d"
+      "sha256": "cd8f9fe33eb7f5363ef13c79c637040d1569245c9eca39614ed6df4b9e9ad816"
     },
     {
       "id": "in-hp-apartment-act",
@@ -789,7 +789,7 @@
       "id": "in-mh-coop-society",
       "pack_version": 1,
       "file": "packs/in/in-mh-coop-society.v1.json",
-      "sha256": "c40b534c583953bba9179c32cd9d218f5db1336415974a3edd9b1814c5721c85"
+      "sha256": "027797d13f02521ff95a3de996e92b6d0f4c2a68377c9772a9b22a5cd48656a7"
     },
     {
       "id": "in-mh-mofa",
@@ -885,7 +885,7 @@
       "id": "in-rajasthan-co-operative-housing-society",
       "pack_version": 1,
       "file": "packs/in/in-rajasthan-co-operative-housing-society.v1.json",
-      "sha256": "abc6b4f9bf6817d76ca7491290f0b70ae3f1fdbafb0ed3cd2a55609e3db50325"
+      "sha256": "aa95cbeca15918c1f8391c33567ab09698bfcb9e9f6354c68e9e882b51af3222"
     },
     {
       "id": "in-rajasthan-rwa-registered-as-society",
@@ -1191,7 +1191,7 @@
       "id": "sg-national-mcst-collective-sale-committee-virtual-and-hybrid-meetings-a",
       "pack_version": 1,
       "file": "packs/sg/sg-national-mcst-collective-sale-committee-virtual-and-hybrid-meetings-a.v1.json",
-      "sha256": "2481678bcb61d4c5236472a8dfea5118cc4cff12b3745f615949d11ad1238458"
+      "sha256": "a14b7a4ac015219bbcc9b669f61c4336097f87f0a0769d102110df5ff27120bc"
     },
     {
       "id": "sg-national-mcst-council-management-council-elections",
@@ -1209,7 +1209,7 @@
       "id": "sg-national-mcst-general-meeting-proxies",
       "pack_version": 1,
       "file": "packs/sg/sg-national-mcst-general-meeting-proxies.v1.json",
-      "sha256": "698350ab64fc1b85151ecab6de799080179f30e0c2214d249c70935095f4df11"
+      "sha256": "87e3198137082e7fd2c42117e532976a712466987a8ca7370062de1171560d23"
     },
     {
       "id": "sg-national-mcst-general-meeting-quorum-and-adjournment",
@@ -1227,7 +1227,7 @@
       "id": "sg-national-mcst-records-strata-roll-and-minutes-access",
       "pack_version": 1,
       "file": "packs/sg/sg-national-mcst-records-strata-roll-and-minutes-access.v1.json",
-      "sha256": "fee9a57766198b2e7a6bbfb11bd66b90799b0264b6b4b37324cda037d6700e90"
+      "sha256": "eb999b84d7ee9df6a924546047b1a23124c2310058d80de64a6b6145889d3cbd"
     },
     {
       "id": "sg-national-mcst-voting-method",
@@ -1365,7 +1365,7 @@
       "id": "us-dc-condominium-act",
       "pack_version": 1,
       "file": "packs/us/us-dc-condominium-act.v1.json",
-      "sha256": "3341dc55472a58d78c6f02ee40be89447f037e959976f519ff563da9a4e326c8"
+      "sha256": "6779312381006238b491288ccc691ac90ce510b2fbfe51b4dfe24c10230cda4d"
     },
     {
       "id": "us-de-any",
@@ -1383,7 +1383,7 @@
       "id": "us-fl",
       "pack_version": 1,
       "file": "packs/us/us-fl.v1.json",
-      "sha256": "fb5770efd44f992638593135769dee87ee2a450fe4ca6b18bff6155b5c35e642"
+      "sha256": "c137fb934a58527a3d30fb30afa808916a3f274a069c4ad98a0fa85dbe82cade"
     },
     {
       "id": "us-fl-any",
@@ -1671,7 +1671,7 @@
       "id": "us-nd-nonprofit-corp-act",
       "pack_version": 1,
       "file": "packs/us/us-nd-nonprofit-corp-act.v1.json",
-      "sha256": "3a7d3a18562fa90aa5726ed1b584f88c3efc93a39a8d9ef92482ea62fa0308c5"
+      "sha256": "3761ab2345e8ef22b2c1adf8b9a348d7b2f0bc538f8e9b460694deef7db95a29"
     },
     {
       "id": "us-ne-any",
@@ -1743,7 +1743,7 @@
       "id": "us-nv-nrs-116",
       "pack_version": 1,
       "file": "packs/us/us-nv-nrs-116.v1.json",
-      "sha256": "562645fc160021f343c688ff5e7e9a4a4181ec5d3f14b2606735d4ac353b2f51"
+      "sha256": "0c27d5d2ad384fb3b0c1c4f2a07f3bdcd727d257abb137084b8bfeae32040210"
     },
     {
       "id": "us-ny-any",
@@ -1761,7 +1761,7 @@
       "id": "us-ny-coop-bcl",
       "pack_version": 1,
       "file": "packs/us/us-ny-coop-bcl.v1.json",
-      "sha256": "7c64fc354183741b7e8e3860d97f7c123e5695f5984954cae4f20d36abd98865"
+      "sha256": "e87ad43365a8e40eecefeda8d8159c488de126aa76ef0907bc18bf8a9276b88a"
     },
     {
       "id": "us-ny-hoa-npcl",
@@ -1809,13 +1809,13 @@
       "id": "us-or-condominium-act",
       "pack_version": 1,
       "file": "packs/us/us-or-condominium-act.v1.json",
-      "sha256": "bc645d900587354fbb706e231863bb679c24283e94b50c8db1c2a83d34880023"
+      "sha256": "1cad18507579d0aa6dd9cf9d7ca6991076ad8eb485b7049ee522a3bafd47ca5c"
     },
     {
       "id": "us-or-planned-community-act",
       "pack_version": 1,
       "file": "packs/us/us-or-planned-community-act.v1.json",
-      "sha256": "5fcacadea2e08f6b32126ec8c2708a606195f44a9c869a35d09bf13f6130bd1f"
+      "sha256": "02a8b4e72f2d6013fe4d1b7bcb716ffc92bab4d8b4611be56181f30eb52efd80"
     },
     {
       "id": "us-pa-any",
@@ -1833,13 +1833,13 @@
       "id": "us-pa-uca",
       "pack_version": 1,
       "file": "packs/us/us-pa-uca.v1.json",
-      "sha256": "be10c8d873343473b0ee36a2a682f0f727af3ec7e4a0001748346a5e6e78d741"
+      "sha256": "eec208d1c6a49b11559372791acfcfc5bf78fdea340c199e7b2978ca3e37fa98"
     },
     {
       "id": "us-pa-upca",
       "pack_version": 1,
       "file": "packs/us/us-pa-upca.v1.json",
-      "sha256": "dd6afc6807ae524d09a3d5261db432ca4e7477d434f569202edcc8c967d2621a"
+      "sha256": "a153f19e96d372cd5929049896bbc6d50311bd62b2f0e39a17bb600c4898f80f"
     },
     {
       "id": "us-ri-any",
@@ -1869,7 +1869,7 @@
       "id": "us-sc-nonprofit-corp-act",
       "pack_version": 1,
       "file": "packs/us/us-sc-nonprofit-corp-act.v1.json",
-      "sha256": "7c710eaa0b007ffd39e039c84659a7474f4945ac77d5a44447fbfdea9dbc9eaf"
+      "sha256": "3268dec094c846bebf13b0436b6ad258701b360c5c5ecb96fdccfe66c5e0301b"
     },
     {
       "id": "us-sd-any",
@@ -1899,7 +1899,7 @@
       "id": "us-tx",
       "pack_version": 1,
       "file": "packs/us/us-tx.v1.json",
-      "sha256": "c8c3277fa16de5822610103067ea84b0bf994c9bba4fa47410e2dc0546e27f6a"
+      "sha256": "ae90fe39d68bc0835d14b8579c0defaac7c6bbd845a4228c9fb103bbf7a76dd4"
     },
     {
       "id": "us-tx-any",
@@ -1929,7 +1929,7 @@
       "id": "us-va-condominium-act",
       "pack_version": 1,
       "file": "packs/us/us-va-condominium-act.v1.json",
-      "sha256": "57453b82d92459f89f2b03928c909a3170cbec7ffa99e9434762f338921d697f"
+      "sha256": "583021655c5fee860c078dac9aa2f0f2d44fe07af50d9f92e8ae67cf1cbdc7db"
     },
     {
       "id": "us-va-poa-act",
@@ -1959,7 +1959,7 @@
       "id": "us-wa-ucioa",
       "pack_version": 1,
       "file": "packs/us/us-wa-ucioa.v1.json",
-      "sha256": "36fd989dd06c7b6ccb2807b2e891dcb3bca2535d7be0b51229a0812b3c3c8c0a"
+      "sha256": "46f890eba49700f4f1d758228385f806820fc2b227879449bfd8270cf37476e1"
     },
     {
       "id": "us-wi-any",
@@ -2001,7 +2001,7 @@
       "id": "us-wy-nonprofit-corp-act",
       "pack_version": 1,
       "file": "packs/us/us-wy-nonprofit-corp-act.v1.json",
-      "sha256": "08319ddb4f800ab216debd4af050ba937a113ddfc05b15af9a43139f5fed41a8"
+      "sha256": "67d2fa55e062c89505f588ab9b47ca980d06aa0720c44e8a7811869cdb35d713"
     },
     {
       "id": "za-national-dispute-regulator-for-all-community-schemes-sectional-title",

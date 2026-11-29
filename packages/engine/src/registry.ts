@@ -243,17 +243,26 @@ export type PackResolution =
   | { status: "no_pack"; question: string };
 
 export type ValueResolution =
-  | { status: "value"; values: RegistryValue[]; pack: RegistryPack; dateNote: string | null; /** non-null when any value carries a note or qualifier: show the text AND the note, and ask the Organizer to confirm */ confirm: string | null }
+  | { status: "value"; values: RegistryValue[]; pack: RegistryPack; dateNote: string | null; /** non-null when any value has no typed reading, a note, confidence other than high, a lawyer-check flag, or the pack has a note: show the text AND the note, and ask the Organizer to confirm */ confirm: string | null }
   | { status: "ask_organizer"; question: string; reason: AskReason | "no_pack" | "ambiguous_pack"; packId: string | null; candidates?: Array<{ id: string; name: string }> };
 
 const norm = (s: string) => s.normalize("NFKD").replace(/[^A-Za-z0-9]+/g, " ").trim().toUpperCase();
 const askQuestion = (field: string) => `What is ${FIELDS[field] ?? field}? The rule pack has no sourced value for this: ask the Organizer to enter it from the society's own bye-laws or a local lawyer.`;
-/** true when a value has a note, or has no typed reading (so its text may hold a condition no number carries) */
-export const isQualified = (v: RegistryValue): boolean => v.note !== null || v.typed === null;
-const confirmText = (vals: RegistryValue[]): string | null => {
-  const q = vals.filter(isQualified); if (!q.length) return null;
-  const parts = q.map((v) => `${v.field}${v.meeting_type ? " (" + v.meeting_type + ")" : ""}: ${v.text ?? ""}${v.note ? " | note: " + v.note : ""}`);
-  return `This research carries a condition or note; do not use a number from it alone. Read the full text and ask the Organizer to confirm: ${parts.join(" ; ")}`;
+/** true when the value must be shown with its text and note and confirmed by the Organizer: no typed reading, a note, confidence other than high, or a lawyer-check flag */
+export const isQualified = (v: RegistryValue): boolean => v.note !== null || v.typed === null || v.confidence !== "high" || v.verify_with_local_lawyer;
+/** Research text that is stored as JSON (line A) is shown as plain words: {"min":10,"max":50} -> "min 10, max 50"; true -> "yes". */
+export const plainText = (t: string | null): string => {
+  if (t === null) return "";
+  let j: unknown; try { j = JSON.parse(t); } catch { return t; }
+  const one = (x: unknown): string => x === true ? "yes" : x === false ? "no" : x === null ? "none stated" : Array.isArray(x) ? x.map(one).join(", ") : x && typeof x === "object" ? Object.entries(x).map(([k, y]) => `${k.replace(/([A-Z])/g, " $1").toLowerCase()} ${one(y)}`).join(", ") : String(x);
+  return j !== null && typeof j === "object" || typeof j === "boolean" || typeof j === "number" ? one(j) : t;
+};
+const confirmText = (vals: RegistryValue[], pack: RegistryPack): string | null => {
+  const q = vals.filter(isQualified);
+  const packNote = pack.notes !== null && pack.notes.trim() !== "" ? pack.notes.trim() : null;
+  if (!q.length && !packNote) return null;
+  const parts = q.map((v) => `${FIELDS[v.field] ?? v.field}${v.meeting_type ? " (" + v.meeting_type + ")" : ""}: ${plainText(v.text)} [confidence: ${v.confidence}${v.verify_with_local_lawyer ? "; check with a local lawyer" : ""}]${v.note ? " Note: " + v.note : ""}`);
+  return `This research carries a condition, a note or a doubt; do not use a number from it alone. Read the full text and ask the Organizer to confirm. ${parts.join(" | ")}${packNote ? " | Pack note: " + packNote : ""}`;
 };
 const label = (p: RegistryPack) => `${p.country_name}${p.state_name ? ", " + p.state_name : ""}${p.body_type_label ? ", " + p.body_type_label : ""}`;
 
@@ -297,6 +306,6 @@ export function resolveValue(reg: Registry, q: PackQuery, field: string, meeting
   if (r.status === "ambiguous") return { status: "ask_organizer", question: r.question, reason: "ambiguous_pack", packId: null, candidates: r.candidates };
   const all = r.pack.values.filter((v) => v.field === field && (meetingType === null || v.meeting_type === meetingType));
   const have = all.filter((v) => v.status === "value");
-  if (have.length) return { status: "value", values: have, pack: r.pack, dateNote: r.dateNote, confirm: confirmText(have) };
+  if (have.length) return { status: "value", values: have, pack: r.pack, dateNote: r.dateNote, confirm: confirmText(have, r.pack) };
   return { status: "ask_organizer", question: askQuestion(field), reason: all[0]?.reason ?? "no_value_in_research", packId: r.pack.id };
 }

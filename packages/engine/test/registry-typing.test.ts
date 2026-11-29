@@ -1,8 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { lineATyped } from "../src/registry-build";
-import { isRealDate, loadRegistry, resolvePack, resolveValue, type RegistryPack, type RegistryValue } from "../src/registry";
+import { isQualified, isRealDate, plainText, loadRegistry, resolvePack, resolveValue, type RegistryPack, type RegistryValue } from "../src/registry";
 
 const root = join(import.meta.dir, "..", "..", "..");
 const packsDir = join(root, "packs");
@@ -44,34 +43,65 @@ describe("B1: a typed reading never drops a condition (real audit cases)", () =>
     expect(v.typed).toBeNull();
     expect(v.text).toContain("48 hours");
   });
-  test("lineATyped: only plain boolean, plain number, or exactly {min,max}, and never with a note", () => {
-    expect(lineATyped("notice", { min: 10, max: 50 }, null, "")).toEqual({ kind: "days", min: 10, max: 50 });
-    expect(lineATyped("notice", { min: 14 }, null, "")).toEqual({ kind: "days", min: 14, max: null });
-    expect(lineATyped("notice", { min: 10, max: 50, note: "unless bylaws say otherwise" }, null, "")).toBeNull();
-    expect(lineATyped("notice", { min: 10, max: 50, delivery: "x" }, null, "")).toBeNull();
-    expect(lineATyped("notice", { max: 50 }, null, "")).toBeNull();
-    expect(lineATyped("notice", { min: 10, max: 50 }, "a note", "")).toBeNull();
-    expect(lineATyped("notice", "48 hours by email", null, "")).toBeNull();
-    expect(lineATyped("minutes_deadline_days", 90, "draft only", "")).toBeNull();
-    expect(lineATyped("proxy", false, "a society may appoint a representative", "")).toBeNull();
-    expect(lineATyped("special_meeting_caller", 2000, null, "")).toBeNull(); // no unit
-    expect(lineATyped("proxy", true, null, "")).toEqual({ kind: "boolean", value: true });
-  });
-  test("every typed line A reading in the committed packs comes from a plain value with no note and no extra key", () => {
-    const src: any[] = [JSON.parse(readFileSync(join(root, "docs/research/rule-packs.json"), "utf8"))];
-    for (const f of readdirSync(join(root, "docs/research/extra")).filter((f) => f.endsWith(".json"))) src.push(JSON.parse(readFileSync(join(root, "docs/research/extra", f), "utf8")));
-    const leaves = new Map<string, any>();
-    for (const j of src) for (const e of j.packs) { const r = e.research ?? e; for (const [k, l] of Object.entries<any>(r)) if (l && typeof l === "object" && "value" in l) leaves.set(`${r.id}|${k}`, l); }
-    let typedCount = 0;
-    for (const p of all.filter((p) => p.origin.kind === "line-a")) for (const v of p.values) if (v.typed) {
-      typedCount++;
-      expect(v.note).toBeNull();
-      const parsed = (() => { try { return JSON.parse(v.text!); } catch { return v.text; } })();
-      if (parsed && typeof parsed === "object") expect(Object.keys(parsed).every((k) => k === "min" || k === "max")).toBe(true);
-      expect(typeof v.text === "string" && /hour|whichever|unless|working/i.test(v.text)).toBe(false);
+  test("no line A value has a typed reading; the only typed readings are CSV Yes/No at high confidence", () => {
+    let typed = 0;
+    for (const p of all) for (const v of p.values) {
+      if (p.origin.kind === "line-a") expect(v.typed).toBeNull();
+      if (v.typed) {
+        typed++;
+        expect(p.origin.kind).not.toBe("line-a");
+        expect(v.typed.kind).toBe("boolean");
+        expect(["Yes", "No"]).toContain(v.text!);
+        expect(v.confidence).toBe("high");
+        expect(v.flags).not.toContain("gap_marker");
+      }
     }
-    expect(typedCount).toBe(21);
-    expect(leaves.size).toBeGreaterThan(0);
+    expect(typed).toBe(0); // the 5 CSV "Yes" cells are all low or medium confidence
+  });
+});
+
+describe("audit round 2: sibling-field caveats and doubts always reach the Organizer", () => {
+  const ask = (id: string, field: string, mt: string | null) => {
+    const reg = loadRegistry([{ ...byId(id), country: "ZZ", states: [] }]);
+    return resolveValue(reg, { country: "ZZ", date: "2026-01-01" }, field, mt);
+  };
+  const cases: Array<[string, string, string | null]> = [
+    ["in-mh-coop-society", "notice", "first-statutory-general-meeting"],
+    ["in-dl-apartment-ownership-act", "notice", "board-special-meeting"],
+    ["us-fl", "notice", "annual"],
+    ["us-fl", "notice", "special"],
+    ["us-nv-nrs-116", "notice", "special"],
+  ];
+  for (const [id, field, mt] of cases) {
+    test(`${id} ${field}/${mt}: no typed reading, confirm is returned in plain words`, () => {
+      const v = pick(id, field, mt);
+      expect(v).toBeDefined();
+      expect(v.typed).toBeNull();
+      const r = ask(id, field, mt);
+      expect(r.status).toBe("value");
+      if (r.status === "value") { expect(r.confirm).not.toBeNull(); expect(r.confirm!).toContain("ask the Organizer to confirm"); expect(r.confirm!).not.toMatch(/[{}]/); }
+    });
+  }
+  test("a low-confidence CSV Yes is not typed and asks for confirmation", () => {
+    const low = all.find((p) => p.origin.kind !== "line-a" && p.values.some((v) => v.status === "value" && v.text === "Yes" && v.confidence === "low"))!;
+    expect(low).toBeDefined();
+    const v = low.values.find((x) => x.status === "value" && x.text === "Yes" && x.confidence === "low")!;
+    expect(v.typed).toBeNull();
+    expect(isQualified(v)).toBe(true);
+  });
+  test("a pack-level note forces confirm even when every value is high confidence and typed", () => {
+    const v = (over: Partial<RegistryValue>): RegistryValue => ({ ...pick("us-fl", "notice", "annual"), field: "proxy", meeting_type: null, text: "Yes", typed: { kind: "boolean", value: true }, confidence: "high", verify_with_local_lawyer: false, note: null, ...over });
+    const base = { ...byId("us-fl"), country: "ZZ", states: [], values: [v({})] };
+    const run = (notes: string | null) => resolveValue(loadRegistry([{ ...base, notes }]), { country: "ZZ", date: "2026-01-01" }, "proxy");
+    const clean = run(null); expect(clean.status === "value" && clean.confirm).toBeNull();
+    const noted = run("inference; verify"); expect(noted.status === "value" && noted.confirm).toContain("Pack note: inference; verify");
+    const flagged = resolveValue(loadRegistry([{ ...base, notes: null, values: [v({ verify_with_local_lawyer: true })] }]), { country: "ZZ", date: "2026-01-01" }, "proxy");
+    expect(flagged.status === "value" && flagged.confirm).not.toBeNull();
+  });
+  test("plainText turns JSON into words", () => {
+    expect(plainText('{"max":50,"min":10}')).toBe("max 50, min 10");
+    expect(plainText("true")).toBe("yes");
+    expect(plainText("48 hours by email")).toBe("48 hours by email");
   });
 });
 

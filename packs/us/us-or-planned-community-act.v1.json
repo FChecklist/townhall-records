@@ -90,11 +90,7 @@
       "meeting_type": "special",
       "status": "value",
       "text": "{\"max\":50,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": 50
-      },
+      "typed": null,
       "source_urls": [
         "https://oregon.public.law/statutes/ors_94.650"
       ],

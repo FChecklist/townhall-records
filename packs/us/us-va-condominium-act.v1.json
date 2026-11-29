@@ -92,11 +92,7 @@
       "meeting_type": "special",
       "status": "value",
       "text": "{\"max\":null,\"min\":7}",
-      "typed": {
-        "kind": "days",
-        "min": 7,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://law.lis.virginia.gov/vacode/title55.1/chapter19/section55.1-1949/"
       ],

@@ -110,11 +110,7 @@
       "meeting_type": "special-general-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":7}",
-      "typed": {
-        "kind": "days",
-        "min": 7,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-1998-017"
       ],

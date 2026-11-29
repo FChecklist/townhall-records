@@ -70,11 +70,7 @@
       "meeting_type": "special",
       "status": "value",
       "text": "{\"max\":50,\"min\":5}",
-      "typed": {
-        "kind": "days",
-        "min": 5,
-        "max": 50
-      },
+      "typed": null,
       "source_urls": [
         "https://ndlegis.gov/cencode/t10c33.pdf"
       ],

@@ -48,10 +48,7 @@
       "meeting_type": null,
       "status": "value",
       "text": "Yes",
-      "typed": {
-        "kind": "boolean",
-        "value": true
-      },
+      "typed": null,
       "source_urls": [
         "https://www1.bca.gov.sg/docs/default-source/docs-corp-regulatory/building-maintenance-and-strata-management/smg8-maintaining-mc-records.pdf"
       ],

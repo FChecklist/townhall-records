@@ -92,11 +92,7 @@
       "meeting_type": "special",
       "status": "value",
       "text": "{\"max\":60,\"min\":15}",
-      "typed": {
-        "kind": "days",
-        "min": 15,
-        "max": 60
-      },
+      "typed": null,
       "source_urls": [
         "https://nevada.public.law/statutes/nrs_116.3108"
       ],

@@ -92,11 +92,7 @@
       "meeting_type": "special",
       "status": "value",
       "text": "{\"max\":null,\"min\":7}",
-      "typed": {
-        "kind": "days",
-        "min": 7,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://code.dccouncil.gov/us/dc/council/code/sections/42-1903.03"
       ],

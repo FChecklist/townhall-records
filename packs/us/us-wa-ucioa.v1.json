@@ -92,11 +92,7 @@
       "meeting_type": "special",
       "status": "value",
       "text": "{\"max\":50,\"min\":14}",
-      "typed": {
-        "kind": "days",
-        "min": 14,
-        "max": 50
-      },
+      "typed": null,
       "source_urls": [
         "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90.445"
       ],

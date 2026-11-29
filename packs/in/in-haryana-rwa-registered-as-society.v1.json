@@ -51,10 +51,7 @@
       "meeting_type": null,
       "status": "value",
       "text": "Yes",
-      "typed": {
-        "kind": "boolean",
-        "value": true
-      },
+      "typed": null,
       "source_urls": [
         "https://prsindia.org/files/bills_acts/acts_states/haryana/2012/Act%20No.%201%20of%202012%20Haryana.pdf"
       ],

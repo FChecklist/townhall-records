@@ -110,11 +110,7 @@
       "meeting_type": "extraordinary-general-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":14}",
-      "typed": {
-        "kind": "days",
-        "min": 14,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_42774.pdf"
       ],

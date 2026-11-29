@@ -48,11 +48,7 @@
       "meeting_type": "annual",
       "status": "value",
       "text": "{\"min\":14}",
-      "typed": {
-        "kind": "days",
-        "min": 14,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.flsenate.gov/Laws/Statutes/2025/720.306"
       ],
@@ -96,11 +92,7 @@
       "meeting_type": "special",
       "status": "value",
       "text": "{\"min\":14}",
-      "typed": {
-        "kind": "days",
-        "min": 14,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.flsenate.gov/Laws/Statutes/2025/720.306"
       ],

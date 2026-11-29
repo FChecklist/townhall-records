@@ -135,11 +135,7 @@
       "meeting_type": "board-special-meeting",
       "status": "value",
       "text": "3",
-      "typed": {
-        "kind": "days",
-        "min": 3,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://dda.gov.in/sites/default/files/inline-files/thedelhiapartmentownershipact1986_1_compressed.pdf"
       ],

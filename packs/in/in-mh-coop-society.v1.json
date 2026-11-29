@@ -49,11 +49,7 @@
       "meeting_type": "first-statutory-general-meeting",
       "status": "value",
       "text": "14",
-      "typed": {
-        "kind": "days",
-        "min": 14,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://adda.io/blog/wp-content/uploads/2022/02/maharashtra-co-operative-housing-society-bye-laws.pdf"
       ],
