@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "id": "sg-national-mcst-egm-requisition",
+  "pack_version": 1,
+  "country": "SG",
+  "country_name": "Singapore",
+  "states": [],
+  "state_name": null,
+  "body_type": "mcst-egm-requisition",
+  "body_type_label": "MCST - EGM requisition",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-countries",
+    "file": "MASTER-countries.csv",
+    "records": [
+      109
+    ],
+    "line_a_id": null
+  },
+  "notes": "Thresholds from a single practitioner guide; no section number for the 20%/25% rule. STB can also be asked to order a meeting (see STB row).",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "BMSMA First Schedule; Part 6 (STB)",
+      "typed": null,
+      "source_urls": [
+        "https://winfredquek.com/insights/mcst-agm-how-it-works-singapore"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2026",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "EGM on requisition",
+      "typed": null,
+      "source_urls": [
+        "https://winfredquek.com/insights/mcst-agm-how-it-works-singapore"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2026",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2026",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Quorum fallback of 2 owners does not apply to requisitioned meetings (para 3(4))",
+      "typed": null,
+      "source_urls": [
+        "https://winfredquek.com/insights/mcst-agm-how-it-works-singapore"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2026",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2026",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2026",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2026",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2026",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2026",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2026",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Owners holding at least 20% of aggregate share value OR at least 25% of owners by number may requisition; council must convene as soon as practicable and within 6 weeks; if council fails within 14 days requisitionists may convene within 3 months; any owner may require a motion on next agenda by written notice (1st Sch para 12)",
+      "typed": null,
+      "source_urls": [
+        "https://winfredquek.com/insights/mcst-agm-how-it-works-singapore"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2026",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2026",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Strata Titles Boards (applications to convene meetings)",
+      "typed": null,
+      "source_urls": [
+        "https://winfredquek.com/insights/mcst-agm-how-it-works-singapore"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2026",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    }
+  ]
+}

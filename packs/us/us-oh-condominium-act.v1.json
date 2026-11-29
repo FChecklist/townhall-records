@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "id": "us-oh-condominium-act",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "OH"
+  ],
+  "state_name": "Ohio",
+  "body_type": "any",
+  "body_type_label": "Ohio Condominium Property Law (R.C. ch. 5311)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/usa-b.json",
+    "records": [],
+    "line_a_id": "us-oh-condominium-act"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[\"R.C. 5311.08\",\"declaration\",\"bylaws\"]",
+      "typed": null,
+      "source_urls": [
+        "https://law.onecle.com/ohio/title-53/5311.08.html"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://law.onecle.com/ohio/title-53/5311.08.html (older copy of the statute; currency not checked)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Statute sets almost no numbers; bylaws must cover notice and quorum."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual",
+      "status": "value",
+      "text": "by bylaws; statute sets no notice period",
+      "typed": null,
+      "source_urls": [
+        "https://law.onecle.com/ohio/title-53/5311.08.html"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "R.C. 5311.08(B)(2) | https://law.onecle.com/ohio/title-53/5311.08.html (older copy of the statute; currency not checked)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "unless declaration/bylaws say otherwise, owners present in person or by proxy when action is taken are a quorum; bylaws must set the quorum by undivided interest in the common elements",
+      "typed": null,
+      "source_urls": [
+        "https://law.onecle.com/ohio/title-53/5311.08.html"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "R.C. 5311.08(A)(3),(B)(2) | https://law.onecle.com/ohio/title-53/5311.08.html (older copy of the statute; currency not checked)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified"
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "proxies mentioned only for counting towards quorum; form and limits left to documents",
+      "typed": null,
+      "source_urls": [
+        "https://law.onecle.com/ohio/title-53/5311.08.html"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "R.C. 5311.08(A)(3) | https://law.onecle.com/ohio/title-53/5311.08.html (older copy of the statute; currency not checked)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "R.C. 5311.08(A)(4) | https://law.onecle.com/ohio/title-53/5311.08.html (older copy of the statute; currency not checked)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "board may meet by electronic communication and act by unanimous written consent; owner e-voting not addressed in the statute"
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified"
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified"
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified"
+    }
+  ]
+}

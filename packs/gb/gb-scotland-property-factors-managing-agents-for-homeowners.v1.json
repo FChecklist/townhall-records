@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "id": "gb-scotland-property-factors-managing-agents-for-homeowners",
+  "pack_version": 1,
+  "country": "GB",
+  "country_name": "United Kingdom",
+  "states": [
+    "SCT"
+  ],
+  "state_name": "Scotland",
+  "body_type": "property-factors-managing-agents-for-homeowners",
+  "body_type_label": "Property factors (managing agents) for homeowners",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-countries",
+    "file": "MASTER-countries.csv",
+    "records": [
+      31
+    ],
+    "line_a_id": null
+  },
+  "notes": "Registration mandatory (s12 offence to operate unregistered); registration lasts 3 years; homeowner must notify factor in writing of complaint before applying to Tribunal; fees under SSI 2012/181 (GBP100 up to 100 properties, GBP370 above - search snippet, may be outdated).",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Property Factors (Scotland) Act 2011 asp 8; Property Factors (Code of Conduct) (Scotland) Order 2021 SSI 2021/113 (in force 16 Aug 2021)",
+      "typed": null,
+      "source_urls": [
+        "https://www.gov.scot/publications/code-of-conduct-for-property-factors-2021/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2021",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "No - Act regulates factors, not owners meetings",
+      "typed": null,
+      "source_urls": [
+        "https://www.gov.scot/publications/code-of-conduct-for-property-factors-2021/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2021",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2021",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2021",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2021",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "empty_cell",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2021",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2021",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2021",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2021",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2021",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2021",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Factors must retain complaint correspondence at least 3 years (Code); other record rules not extracted",
+      "typed": null,
+      "source_urls": [
+        "https://www.gov.scot/publications/code-of-conduct-for-property-factors-2021/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2021",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Scottish Ministers (Property Factor Register); First-tier Tribunal Housing and Property Chamber (can issue property factor enforcement orders; non-compliance without reasonable excuse is an offence, s24)",
+      "typed": null,
+      "source_urls": [
+        "https://www.gov.scot/publications/code-of-conduct-for-property-factors-2021/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2021",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    }
+  ]
+}

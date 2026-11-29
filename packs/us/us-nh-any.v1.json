@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "id": "us-nh-any",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "NH"
+  ],
+  "state_name": "New Hampshire",
+  "body_type": "any",
+  "body_type_label": null,
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-us-states",
+    "file": "MASTER-us-states.csv",
+    "records": [
+      378,
+      379,
+      380,
+      381,
+      382,
+      383,
+      384,
+      385,
+      386,
+      387,
+      388,
+      389,
+      390
+    ],
+    "line_a_id": null
+  },
+  "notes": null,
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condominium Act RSA 356-B (meetings 37 to 37-e, quorum 38, voting 39/39-a, budget 40-c, AG enforcement 48); older Unit Ownership of Real Property Act RSA 479-A (pre-10 Sept 1977 condos); non-condo HOAs: declaration + RSA 292 (voluntary corporations) incl. 292:6-b one-vote rule and 292:8-m (2023, eff. 1 Jan 2024, limited general HOA statute). No planned community act; UCIOA/UPCA not adopted.",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/new-hampshire-hoa-law-guide"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "RSA 356-B; RSA 479-A; RSA 292:6-b, 292:8-m",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: meetings per condominium instruments, at least once each year (2010 text seen; current subsection not read). Non-condo HOA under RSA 292: no general annual-meeting rule found; bylaws govern.",
+      "typed": null,
+      "source_urls": [
+        "https://gc.nh.gov/rsa/html/XXXI/356-B/356-B-37.htm"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "gap_marker"
+      ],
+      "citation": "RSA 356-B:37",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo owners: bylaws must name an officer to give notice at least 21 days before annual or regular meetings and at least 7 days before other meetings (emergency may shorten/waive), delivered per 37-a to owner-designated mail or email address. Condo board/committee meetings: 10 days (5 where 70% full-time residents); not for condos of 25 or fewer units. RSA 292: not found.",
+      "typed": null,
+      "source_urls": [
+        "https://gc.nh.gov/rsa/html/XXXI/356-B/356-B-37.htm"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": "RSA 356-B:37, 37-a, 37-c",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: unless instruments say otherwise, more than 33 1/3% of votes; if no quorum at annual meeting, board reschedules within 60 days with notice and proxies; special rule for small condominiums (3 persons). RSA 292: not found.",
+      "typed": null,
+      "source_urls": [
+        "https://gc.nh.gov/rsa/html/XXXI/356-B/356-B-38.htm"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": "RSA 356-B:38",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: board sends directed and undirected proxy forms with notice and agenda; undirected proxy cap per holder 10% of votes (condos over 20 units) or majority (20 units or fewer); proxy must name the person voting; proxies not on board form may be disregarded for quorum. Exact 10% wording disputed between summaries.",
+      "typed": null,
+      "source_urls": [
+        "https://gc.nh.gov/rsa/html/XXXI/356-B/356-B-39.htm"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": "RSA 356-B:39",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: declaration or bylaws may allow owner, board and committee meetings by telephone, video or other conferencing (opt-in via governing documents); 2026 HB 1343 to expressly allow hybrid/virtual died. RSA 292: not found.",
+      "typed": null,
+      "source_urls": [
+        "https://gc.nh.gov/rsa/html/XXXI/356-B/356-B-37-b.htm"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": "RSA 356-B:37(VI), 37-b",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: unless governing documents prohibit, association may vote without a meeting using paper or electronic ballot sent to every eligible owner after 37-a notice. Details (thresholds) not read.",
+      "typed": null,
+      "source_urls": [
+        "https://gc.nh.gov/rsa/html/XXXI/356-B/356-B-39-a.htm"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": "RSA 356-B:39-a",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "RSA 356-B:36-40-b",
+      "source_year": null,
+      "verified_how": "not_found",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "cell",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: declarant control per 356-B:36; director removal by simple majority of votes cast (40-b, via secondary); budget self-ratifies unless 2/3 of all owners reject (40-c). RSA 292:6-b: no member or director has more than one vote; 292:8-m: once developer control ends, if one person holds over 50% of votes, 2/3 vote needed to change bylaws, budget or management contract.",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/new-hampshire-hoa-law-guide"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": "RSA 356-B:36, 40-b, 40-c; RSA 292:6-b, 292:8-m",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: president, majority of board, or owners holding at least 33% of votes (or lower % in instruments); if no notice within 30 days of request, requesters may notify all owners; only noticed matters considered.",
+      "typed": null,
+      "source_urls": [
+        "https://gc.nh.gov/rsa/html/XXXI/356-B/356-B-37.htm"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "RSA 356-B:37",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo financial records available within 15 days (356-B:37-e); minutes available 3+ years (37-b summary); resale info 10 days (356-A:9-b). 2026 HB 1523 (approved, eff. 1 Jan 2027): HOA/condo record retention and member inspection on 15 days notice (introduced text said 5 days). No voter list rule found.",
+      "typed": null,
+      "source_urls": [
+        "https://advocacy.caionline.org/2026-new-hampshire-end-of-legislative-session-report/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "RSA 356-B:37-e; HB 1523 (2026)",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[registration_regulator] No HOA registry found. Condominiums register with AG Consumer Protection Bureau (RSA 356-B administered by AG, 356-B:48); 2026 SB 415 raises exemption to 25 or fewer units and repeals abbreviated registration (mostly eff. 2 Jul 2026). || [key_penalties] AG enforcement under RSA 356-B:48; Consumer Protection Act RSA 358-A and 358-C ($200 or actual damages plus fees per violation); lien RSA 356-B:46.",
+      "typed": null,
+      "source_urls": [
+        "https://advocacy.caionline.org/2026-new-hampshire-end-of-legislative-session-report/",
+        "https://www.hopb.co/new-hampshire-hoa-law-guide"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": "RSA 356-B:48; SB 415 (2026); RSA 356-B:48, 46; RSA 358-A; 358-C",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "cell",
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "recent_changes",
+      "meeting_type": null,
+      "status": "value",
+      "text": "2026: HB 1523 (HOA/condo records and disclosure) approved/signed per CAI and governor release, eff. 1 Jan 2027 (BillTrack50 shows stale 'dead'); SB 415 (condo exemption/registration) approved; HB 1343 (virtual condo meetings), HB 1432, HB 1136, HB 1732 died. 2025: HB 383 (condo association rules) died.",
+      "typed": null,
+      "source_urls": [
+        "https://advocacy.caionline.org/2026-new-hampshire-end-of-legislative-session-report/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "HB 1523; SB 415; HB 1343; HB 383",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    }
+  ]
+}

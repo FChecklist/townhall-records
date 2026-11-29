@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "id": "us-ut-community-association",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "UT"
+  ],
+  "state_name": "Utah",
+  "body_type": "any",
+  "body_type_label": "Utah Community Association Act (Utah Code 57-8a) + Condominium Ownership Act (57-8) + Revised Nonprofit Corporation Act (16-6a)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/usa-b.json",
+    "records": [],
+    "line_a_id": "us-ut-community-association"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[\"Utah Code 57-8a\",\"Utah Code 57-8\",\"Utah Code 16-6a\",\"declaration\",\"bylaws\"]",
+      "typed": null,
+      "source_urls": [
+        "https://vote.direct/hoa-voting-rules/utah",
+        "https://www.grihak.com/hoa-laws/utah"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://vote.direct/hoa-voting-rules/utah ; https://www.grihak.com/hoa-laws/utah",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": "Quorum and election mechanics are mostly left to bylaws; nonprofit act fills gaps."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual",
+      "status": "value",
+      "text": "{\"max\":60,\"min\":10,\"note\":\"30-60 days if mailed other than first-class/registered\"}",
+      "typed": {
+        "kind": "days",
+        "min": 10,
+        "max": 60
+      },
+      "source_urls": [
+        "https://vote.direct/hoa-voting-rules/utah"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": "16-6a-704 per https://vote.direct/hoa-voting-rules/utah",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": "Nonprofit-act 'fair and reasonable' notice; single secondary source."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "board",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":0,\"note\":\"48 hours by email to owners who request it\"}",
+      "typed": {
+        "kind": "days",
+        "min": 0,
+        "max": null
+      },
+      "source_urls": [
+        "https://www.grihak.com/hoa-laws/utah"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": "57-8a-226 per https://www.grihak.com/hoa-laws/utah",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": "Exceptions for scheduled meetings and emergencies."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "set by governing documents (57-8a-216(2)(h); 57-8-16(2)); nonprofit-act fallback counts members represented at the meeting",
+      "typed": null,
+      "source_urls": [
+        "https://vote.direct/hoa-voting-rules/utah"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": "per https://vote.direct/hoa-voting-rules/utah",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified"
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":\"bylaws may allow or prohibit\",\"expiry\":\"11 months unless the form says otherwise\",\"form\":\"signed form or electronic transmission\"}",
+      "typed": null,
+      "source_urls": [
+        "https://vote.direct/hoa-voting-rules/utah"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": "16-6a-712 per https://vote.direct/hoa-voting-rules/utah",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified"
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified"
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "association responds to records request within 2 weeks; $25/day penalty from the 6th day",
+      "typed": null,
+      "source_urls": [
+        "https://www.grihak.com/hoa-laws/utah"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": "57-8a-227 per https://www.grihak.com/hoa-laws/utah",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"board_minutes\":3,\"financial_statements\":3}",
+      "typed": null,
+      "source_urls": [
+        "https://www.grihak.com/hoa-laws/utah"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": "57-8a-227 per https://www.grihak.com/hoa-laws/utah",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": "previous three years / fiscal years"
+    }
+  ]
+}

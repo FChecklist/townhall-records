@@ -1,0 +1,274 @@
+{
+  "schema_version": 1,
+  "id": "us-nh-condominium-act",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "NH"
+  ],
+  "state_name": "New Hampshire",
+  "body_type": "any",
+  "body_type_label": "New Hampshire Condominium Act (RSA 356-B)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/usa-b.json",
+    "records": [],
+    "line_a_id": "us-nh-condominium-act"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[\"RSA 356-B:37 to 356-B:39-a\",\"condominium instruments\",\"RSA 292 (voluntary corporations) default for non-condominium HOAs - not read\"]",
+      "typed": null,
+      "source_urls": [
+        "https://vote.direct/hoa-voting-rules/new-hampshire",
+        "https://www.grihak.com/hoa-laws/new-hampshire"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker",
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://vote.direct/hoa-voting-rules/new-hampshire ; https://www.grihak.com/hoa-laws/new-hampshire",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Non-condominium HOAs have no dedicated act; summaries say RSA 292 and the documents apply."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":21,\"note\":\"7 days for other meetings; emergency meetings may shorten or waive\"}",
+      "typed": {
+        "kind": "days",
+        "min": 21,
+        "max": null
+      },
+      "source_urls": [
+        "https://vote.direct/hoa-voting-rules/new-hampshire",
+        "https://www.grihak.com/hoa-laws/new-hampshire"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "RSA 356-B:37-a per https://vote.direct/hoa-voting-rules/new-hampshire and https://www.grihak.com/hoa-laws/new-hampshire",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Mailing/email address designated by owner, else unit address by hand, mail or commercial carrier; secretary keeps an affidavit of notice for 3 years."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "RSA 356-B:37-a per VD/GR",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_source_url",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "owners holding more than 33 1/3% of votes present at the start; bylaws may lower it to no less than 25% (or raise it for associations under 25 units); small condominiums: the greater of 3 persons or more than 33%; board: more than half",
+      "typed": null,
+      "source_urls": [
+        "https://vote.direct/hoa-voting-rules/new-hampshire",
+        "https://www.grihak.com/hoa-laws/new-hampshire"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "RSA 356-B:38 per https://vote.direct/hoa-voting-rules/new-hampshire and https://www.grihak.com/hoa-laws/new-hampshire",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "If an annual meeting fails for quorum the board must reschedule within 60 days."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified"
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":\"yes, directed or undirected\",\"expiry\":\"ends at adjournment of the first meeting on or after its date\",\"form\":\"names the person voting; void if undated; control number; board delivers both proxy forms with the notice\",\"limits\":\">20 units: one holder's proxies may not exceed 10% of votes cast (or less per bylaws); <20 units: not a majority of votes\",\"revocable\":\"only by actual notice to the presiding officer\"}",
+      "typed": null,
+      "source_urls": [
+        "https://vote.direct/hoa-voting-rules/new-hampshire"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": "RSA 356-B:39 per https://vote.direct/hoa-voting-rules/new-hampshire",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": "Single source for the details."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "vote without a meeting by paper or electronic ballot delivered to every owner; return deadline at least 10 days; valid only if votes cast reach the meeting quorum",
+      "typed": null,
+      "source_urls": [
+        "https://vote.direct/hoa-voting-rules/new-hampshire"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": "RSA 356-B:39-a per https://vote.direct/hoa-voting-rules/new-hampshire",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": "Single source."
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified"
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "contracts, mortgages, loans, debts, account balances within 15 days of written request; P&L available 30 days before the annual meeting",
+      "typed": null,
+      "source_urls": [
+        "https://www.grihak.com/hoa-laws/new-hampshire"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": "RSA 356-B:37-e per https://www.grihak.com/hoa-laws/new-hampshire",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "value",
+      "text": "60",
+      "typed": {
+        "kind": "number",
+        "value": 60
+      },
+      "source_urls": [
+        "https://www.grihak.com/hoa-laws/new-hampshire"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": "RSA 356-B:37-e per https://www.grihak.com/hoa-laws/new-hampshire",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": "within 60 days of the meeting or 15 days after board approval, whichever is first"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified"
+    }
+  ]
+}

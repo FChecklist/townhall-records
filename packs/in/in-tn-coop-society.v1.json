@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "id": "in-tn-coop-society",
+  "pack_version": 1,
+  "country": "IN",
+  "country_name": "India",
+  "states": [
+    "TN"
+  ],
+  "state_name": "Tamil Nadu",
+  "body_type": "any",
+  "body_type_label": "Tamil Nadu co-operative housing society (TN Co-operative Societies Act 1983 + Rules 1988)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/india-b.json",
+    "records": [],
+    "line_a_id": "in-tn-coop-society"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Tamil Nadu Co-operative Societies Act 1983: s.26 (votes), s.32 (general meetings), s.33 (board, reservation, term), s.33-A (Election Commission)",
+      "typed": null,
+      "source_urls": [
+        "https://www.tncu.tn.gov.in/doc/tnsc_act.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Tamil Nadu Co-operative Societies Act 1983 (consolidated to 23.09.2022) https://www.tncu.tn.gov.in/doc/tnsc_act.pdf",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Read in the department's consolidated PDF; text clean."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Tamil Nadu Co-operative Societies Rules 1988: r.52 (election procedure), r.61 and r.62 (no-confidence), form of by-laws item 8 (general meeting notice and quorum are left to bye-laws)",
+      "typed": null,
+      "source_urls": [
+        "https://www.tncu.tn.gov.in/doc/tnsc_rules.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Tamil Nadu Co-operative Societies Rules 1988 (consolidated to 23.09.2022) https://www.tncu.tn.gov.in/doc/tnsc_rules.pdf",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: Tamil Nadu Societies Registration Act 1975 (for RWAs): text not read; the web-search budget ran out. TN Apartment Ownership Rules 2024 model bye-laws were read by the coordinator."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-general-meeting",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Tamil Nadu Co-operative Societies Rules 1988 (consolidated to 23.09.2022) https://www.tncu.tn.gov.in/doc/tnsc_rules.pdf form of by-laws item 8",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Notice days are not fixed by the Act or Rules: the form of by-laws lists 'period of notice for general meeting' as a bye-law item. (Fifteen clear days applies to special general meetings that change liability or by-laws.)"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "board-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":3}",
+      "typed": {
+        "kind": "days",
+        "min": 3,
+        "max": null
+      },
+      "source_urls": [
+        "https://www.tncu.tn.gov.in/doc/tnsc_act.pdf",
+        "https://www.tncu.tn.gov.in/doc/tnsc_rules.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Tamil Nadu Co-operative Societies Act 1983 (consolidated to 23.09.2022) https://www.tncu.tn.gov.in/doc/tnsc_act.pdf s.33; Tamil Nadu Co-operative Societies Rules 1988 (consolidated to 23.09.2022) https://www.tncu.tn.gov.in/doc/tnsc_rules.pdf r.62(3)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Three clear days' notice for a board meeting; also for the special board meeting on removal of an office-bearer"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special-general-meeting",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Tamil Nadu Co-operative Societies Act 1983 (consolidated to 23.09.2022) https://www.tncu.tn.gov.in/doc/tnsc_act.pdf s.32(4)(c)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Registrar fixes the notice period for meetings he calls; otherwise bye-laws"
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Tamil Nadu Co-operative Societies Rules 1988 (consolidated to 23.09.2022) https://www.tncu.tn.gov.in/doc/tnsc_rules.pdf r.61(5), r.62(5)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "General body quorum is set by bye-laws (form of by-laws item 8). Fixed quorums exist only for removal meetings: majority of the members for removing an elected board member; majority of existing eligible board members for removing an office-bearer."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "At a Registrar-called special meeting with no quorum: if called on members' requisition it is dissolved, otherwise adjourned; at the adjourned meeting those present are the quorum",
+      "typed": null,
+      "source_urls": [
+        "https://www.tncu.tn.gov.in/doc/tnsc_act.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Tamil Nadu Co-operative Societies Act 1983 (consolidated to 23.09.2022) https://www.tncu.tn.gov.in/doc/tnsc_act.pdf s.32(4)(b)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Only special meetings under s.32(4)."
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "No member may vote by proxy (exceptions only for society delegates, Government and similar representatives); election poll votes are given in person, none by proxy",
+      "typed": null,
+      "source_urls": [
+        "https://www.tncu.tn.gov.in/doc/tnsc_act.pdf",
+        "https://www.tncu.tn.gov.in/doc/tnsc_rules.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Tamil Nadu Co-operative Societies Act 1983 (consolidated to 23.09.2022) https://www.tncu.tn.gov.in/doc/tnsc_act.pdf s.26(2),(3); Tamil Nadu Co-operative Societies Rules 1988 (consolidated to 23.09.2022) https://www.tncu.tn.gov.in/doc/tnsc_rules.pdf r.52",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: no electronic voting provision seen"
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "A member may inspect the society's accounts (personally or by a member-agent authorised in writing); Act, Rules and bye-laws are open to inspection free of charge",
+      "typed": null,
+      "source_urls": [
+        "https://www.tncu.tn.gov.in/doc/tnsc_act.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Tamil Nadu Co-operative Societies Act 1983 (consolidated to 23.09.2022) https://www.tncu.tn.gov.in/doc/tnsc_act.pdf ss.27, 38",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not found in the sections read"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not found"
+    }
+  ]
+}

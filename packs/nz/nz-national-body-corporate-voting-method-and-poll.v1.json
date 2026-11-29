@@ -1,0 +1,297 @@
+{
+  "schema_version": 1,
+  "id": "nz-national-body-corporate-voting-method-and-poll",
+  "pack_version": 1,
+  "country": "NZ",
+  "country_name": "New Zealand",
+  "states": [],
+  "state_name": null,
+  "body_type": "body-corporate-voting-method-and-poll",
+  "body_type_label": "Body corporate - voting method and poll",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-countries",
+    "file": "MASTER-countries.csv",
+    "records": [
+      81
+    ],
+    "line_a_id": null
+  },
+  "notes": "Row repaired (had an extra column): quorum cell text was \"Voting counts eligible voters only; owners with unpaid levies cannot vote\"; poll text: s 99 poll must be requested by eligible voter or proxy in person or via remote link (amended 2022, wording not confirmed); no secret ballot rule found; thresholds: Ordinary resolution simple majority over 50%; special resolution 75% (Strata Title Administration guide); unanimous resolution rules not detailed. Secondary manager guide plus search snippets; statute not read (403). Not legal advice",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Unit Titles Act 2010 ss 99 (poll) and voting provisions; Regs 2011",
+      "typed": null,
+      "source_urls": [
+        "https://www.stratatitle.co.nz/faqs/agm/"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Not applicable",
+      "typed": null,
+      "source_urls": [
+        "https://www.stratatitle.co.nz/faqs/agm/"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Voting in person, by postal vote or by proxy (Regs); one vote per principal unit by default; poll weighted by ownership interest",
+      "typed": null,
+      "source_urls": [
+        "https://www.stratatitle.co.nz/faqs/agm/"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Owners can attend and vote remotely when facilities provided",
+      "typed": null,
+      "source_urls": [
+        "https://www.stratatitle.co.nz/faqs/agm/"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Email of Form 12 counts as electronic vote (2024 Regs)",
+      "typed": null,
+      "source_urls": [
+        "https://www.stratatitle.co.nz/faqs/agm/"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "MBIE/HUD",
+      "typed": null,
+      "source_urls": [
+        "https://www.stratatitle.co.nz/faqs/agm/"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    }
+  ]
+}

@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "id": "uk-ew-rtm-company",
+  "pack_version": 1,
+  "country": "GB",
+  "country_name": "United Kingdom",
+  "states": [
+    "ENG"
+  ],
+  "state_name": "England",
+  "body_type": "any",
+  "body_type_label": "England - Right to Manage (RTM) company: prescribed articles (SI 2009/2767) + Companies Act 2006",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/uk-asia-a.json",
+    "records": [],
+    "line_a_id": "uk-ew-rtm-company"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Commonhold and Leasehold Reform Act 2002 s.74 (referred to in the Explanatory Note of SI 2009/2767)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_source_url",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Only the regulation-level articles were read; ss.72-113 of the 2002 Act were not opened. The RTM Companies (Memorandum and Articles of Association) (England) Regulations 2009 (SI 2009/2767) prescribe the articles for companies incorporated on or after the 2009 commencement; older RTM companies may use earlier prescribed articles and Wales has its own regulations - neither read."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "RTM company articles (SI 2009/2767 Sch) - arts 28-38 (general meetings), 22-25 (directors), 26-27 (membership), 41 (inspection)",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/uksi/2009/2767/made"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Right to Manage Companies (Memorandum and Articles of Association) (England) Regulations 2009 (SI 2009/2767), prescribed articles as made, https://www.legislation.gov.uk/uksi/2009/2767/made, article 28-41",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Read the text as made (2009). Amendments after 2009 were not checked."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Companies Act 2006 - Part 13 (resolutions and meetings) applies to every RTM company (a private company limited by guarantee)",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/2006/46/section/307"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Companies Act 2006, https://www.legislation.gov.uk/ukpga/2006/46/section/307 etc.",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "See sections cited below; Part 13 default rules apply where the articles are silent."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "general-meeting-annual-or-other",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":14}",
+      "typed": {
+        "kind": "days",
+        "min": 14,
+        "max": null
+      },
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/2006/46/section/307",
+        "https://www.legislation.gov.uk/uksi/2009/2767/made"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Companies Act 2006, https://www.legislation.gov.uk/ukpga/2006/46/section/307 ; Right to Manage Companies (Memorandum and Articles of Association) (England) Regulations 2009 (SI 2009/2767), prescribed articles as made, https://www.legislation.gov.uk/uksi/2009/2767/made, article 32(5)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "A general meeting of a private company must be called by at least 14 days' notice (CA 2006 s.307(1)); shorter notice if agreed by 90% (articles may raise to 95%) of members entitled to vote (s.307(4)-(6)). The RTM articles contain no longer period. If an adjourned meeting is to be held more than 14 days after the adjournment, at least 7 clear days' notice is required (art 32(5))."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"basis\":\"members\",\"countsProxies\":true,\"minimumPersons\":2,\"percentOfMembers\":20}",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/uksi/2009/2767/made"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Right to Manage Companies (Memorandum and Articles of Association) (England) Regulations 2009 (SI 2009/2767), prescribed articles as made, https://www.legislation.gov.uk/uksi/2009/2767/made, article 29",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Quorum is 20% of the members entitled to vote on the business, or two members so entitled, whichever is greater, present in person or by proxy. No business except choosing the chair if there is no quorum."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"adjournedNotice\":\"7 clear days if the adjourned meeting is more than 14 days later\",\"rule\":\"If no quorum within half an hour of the start, or if quorum is lost, the chairman must adjourn the meeting; no relaxed quorum for the adjourned meeting is stated\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/uksi/2009/2767/made"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Right to Manage Companies (Memorandum and Articles of Association) (England) Regulations 2009 (SI 2009/2767), prescribed articles as made, https://www.legislation.gov.uk/uksi/2009/2767/made, article 32",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Art 32(1),(4)-(6)."
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":true,\"deadline\":\"articles may not require delivery earlier than 48 hours before the meeting (CA 2006 s.327(2)); working-day rules in s.327(3)\",\"form\":\"written proxy notice stating member's name/address, proxy, meeting; signed or authenticated; delivered as the articles/notice instruct\",\"limit\":\"a member with shares may appoint several proxies for different shares; a company limited by guarantee has no shares so effectively one\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/2006/46/section/324",
+        "https://www.legislation.gov.uk/ukpga/2006/46/section/327",
+        "https://www.legislation.gov.uk/uksi/2009/2767/made"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Companies Act 2006, https://www.legislation.gov.uk/ukpga/2006/46/section/324 ; Companies Act 2006, https://www.legislation.gov.uk/ukpga/2006/46/section/327 ; Right to Manage Companies (Memorandum and Articles of Association) (England) Regulations 2009 (SI 2009/2767), prescribed articles as made, https://www.legislation.gov.uk/uksi/2009/2767/made, article 36-37",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "CA 2006 s.324, 327; RTM arts 36-37. A person entitled to attend remains entitled to vote despite appointing a proxy. A proxy notice also covers adjournments unless it says otherwise."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "true",
+      "typed": {
+        "kind": "boolean",
+        "value": true
+      },
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/2006/46/section/360A",
+        "https://www.legislation.gov.uk/uksi/2009/2767/made"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Companies Act 2006, https://www.legislation.gov.uk/ukpga/2006/46/section/360A ; Right to Manage Companies (Memorandum and Articles of Association) (England) Regulations 2009 (SI 2009/2767), prescribed articles as made, https://www.legislation.gov.uk/uksi/2009/2767/made, article 28",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Members may attend and vote by electronic means (CA 2006 s.360A); art 28 describes when a person can speak and vote while not in the same place. Votes in advance on a poll only if the articles provide (s.322A) - the prescribed RTM articles as read do not."
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"percentOfVotingRights\":5}",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/2006/46/section/303"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Companies Act 2006, https://www.legislation.gov.uk/ukpga/2006/46/section/303",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "CA 2006 s.303(2). Directors' duty to call within a set time is in s.304 (not read)."
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"records\":\"members may inspect minutes and records of the previous ten years without charge (CA 2006 s.358); art 41 adds a right to inspect and copy any book, minute, document or accounting record on reasonable notice (confidential material may be excluded)\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/2006/46/section/358",
+        "https://www.legislation.gov.uk/uksi/2009/2767/made"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Companies Act 2006, https://www.legislation.gov.uk/ukpga/2006/46/section/358 ; Right to Manage Companies (Memorandum and Articles of Association) (England) Regulations 2009 (SI 2009/2767), prescribed articles as made, https://www.legislation.gov.uk/uksi/2009/2767/made, article 41",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: no minutes deadline in the articles or the CA 2006 sections read."
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "value",
+      "text": "10",
+      "typed": {
+        "kind": "number",
+        "value": 10
+      },
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/2006/46/section/355",
+        "https://www.legislation.gov.uk/ukpga/2006/46/section/358"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Companies Act 2006, https://www.legislation.gov.uk/ukpga/2006/46/section/355 ; Companies Act 2006, https://www.legislation.gov.uk/ukpga/2006/46/section/358",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Minutes of general meetings and members' resolutions must be kept at least 10 years from the date of the meeting; available for inspection by any member free of charge at the registered office."
+    }
+  ]
+}

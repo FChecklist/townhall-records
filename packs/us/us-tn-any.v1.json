@@ -1,0 +1,315 @@
+{
+  "schema_version": 1,
+  "id": "us-tn-any",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "TN"
+  ],
+  "state_name": "Tennessee",
+  "body_type": "any",
+  "body_type_label": null,
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-us-states",
+    "file": "MASTER-us-states.csv",
+    "records": [
+      547,
+      548,
+      549,
+      550,
+      551,
+      552,
+      553,
+      554,
+      555,
+      556,
+      557,
+      558,
+      559
+    ],
+    "line_a_id": null
+  },
+  "notes": null,
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Tennessee Condominium Act of 2008 (UCIOA-derived), TCA 66-27-201 et seq., applies to condos created after 1/1/2009 (older condos under Horizontal Property Act 66-27-101 et seq. unless they opt in; some sections apply to all); Tennessee Nonprofit Corporation Act TCA 48-51-101 et seq. for HOAs; no general planned-community act.",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/tennessee-condominium-act-of-2008-title-66-chapter-27-parts-2-to-5"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "TCA 66-27-101 et seq.; 66-27-201 et seq.; 66-27-202; 48-51-101 et seq.",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: meeting must be held at least once each year (66-27-408). Nonprofit HOA: annual meeting under 48-57-101 (section title only, text not read).",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/tennessee-condominium-act-of-2008-title-66-chapter-27-parts-2-to-5"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": "TCA 66-27-408; 48-57-101",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: 10-60 days before any meeting; notice lists time, place, attendance method, agenda incl. proposed amendments, budget changes, removal of director/officer; delivery by hand, mail, fax, electronic (66-27-408). Nonprofit: 2016 Justia text of 48-57-105 gives at least 10 days and no more than 2 months (current text not read).",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/tennessee-condominium-act-of-2008-title-66-chapter-27-parts-2-to-5"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": "TCA 66-27-408; 48-57-105",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: 20% of votes for board elections present in person or by proxy unless bylaws differ; board quorum 50% (66-27-409). Nonprofit: 10% of votes entitled to be cast unless charter/bylaws differ (48-57-203).",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/tennessee-condominium-act-of-2008-title-66-chapter-27-parts-2-to-5"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "TCA 66-27-409; 48-57-203",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: proxies duly executed and dated, void if undated or claiming revocability without notice; revocable only by actual notice to presiding person; duration per 48-57-205 (66-27-410). Nonprofit proxies: 48-57-205 (text not read).",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/tennessee-condominium-act-of-2008-title-66-chapter-27-parts-2-to-5"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": "TCA 66-27-410; 48-57-205",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: attendance in person, by telephone, or other means specified in bylaws (66-27-409(c)); electronic notice allowed (66-27-408). Nonprofit virtual-meeting provisions not read.",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/tennessee-condominium-act-of-2008-title-66-chapter-27-parts-2-to-5"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": "TCA 66-27-409(c); 66-27-408",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Nonprofit act 48-57-108 lets members act by written ballot unless charter/bylaws restrict (solicitation states quorum count, approval percent, deadline; generally irrevocable). Condo act excerpt does not address electronic voting. Electronic-ballot specifics not read.",
+      "typed": null,
+      "source_urls": [
+        "https://law.justia.com/codes/tennessee/2016/title-48/nonprofit-corporations/chapter-57/part-1/section-48-57-108/"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "gap_marker"
+      ],
+      "citation": "TCA 48-57-108",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": null,
+      "verified_how": "not_found",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "cell",
+      "reason": "empty_cell",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: declarant control ends earlier of 120 days after 75% conveyed or 5 years (7 if over 100 units); owners elect at least 3 directors, majority unit owners; removal with or without cause by 2/3 of those present at quorate meeting (66-27-403, 66-27-406); bylaws set qualifications, terms, election and removal procedures. Nonprofit HOA: director removal 48-58-108 to 110; terms per bylaws.",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/tennessee-condominium-act-of-2008-title-66-chapter-27-parts-2-to-5"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "TCA 66-27-403; 66-27-406; 48-58-108",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: president, majority of board, or owners with 20% of votes (or lower % in bylaws) (66-27-408). Nonprofit: board or persons authorized by charter/bylaws; business limited to notice purposes (48-57-102).",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/tennessee-condominium-act-of-2008-title-66-chapter-27-parts-2-to-5"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "TCA 66-27-408; 48-57-102",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: association must keep records and make them available to owners (66-27-417; full text not read; applies to pre-2009 condos too). Nonprofit: members may inspect and copy records incl. minutes and membership lists subject to limits (48-66-102, 48-66-103; full text not read).",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/tennessee-nonprofit-corporation-act-title-48"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "gap_marker"
+      ],
+      "citation": "TCA 66-27-417; 48-66-102",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": null,
+      "verified_how": "not_found",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "cell",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "recent_changes",
+      "meeting_type": null,
+      "status": "value",
+      "text": "2026: S.B. 2326 / Public Chapter 731 (4/23/2026) amends Title 66 ch. 27, blanket fidelity bond (min. $10,000) for associations collecting assessments (per CAI report via search). 2025 HB 565/SB 204 (Homebuyer Harassment Prevention Act) signed 4/11/2025, not about meetings. No act changing meetings, elections or records found.",
+      "typed": null,
+      "source_urls": [
+        "https://advocacy.caionline.org/2026-tennessee-end-of-legislative-session-report/"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": "S.B. 2326 (2026), Pub. Ch. 731",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "cell",
+      "note": null
+    }
+  ]
+}

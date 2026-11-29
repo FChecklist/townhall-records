@@ -1,0 +1,298 @@
+{
+  "schema_version": 1,
+  "id": "in-generic-rwa-societies-act-1860",
+  "pack_version": 1,
+  "country": "IN",
+  "country_name": "India",
+  "states": [
+    "UP"
+  ],
+  "state_name": "Uttar Pradesh",
+  "body_type": "any",
+  "body_type_label": "RWA registered under Societies Registration Act 1860 (UP variant)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "rule-packs.json",
+    "records": [],
+    "line_a_id": "in-generic-rwa-societies-act-1860"
+  },
+  "notes": null,
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Societies Registration Act, 1860 (Act 21 of 1860) as applied in Uttar Pradesh",
+      "typed": null,
+      "source_urls": [
+        "https://www.indiacode.nic.in/bitstream/123456789/14647/1/india_societies_registration_act.pdf"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://www.indiacode.nic.in/bitstream/123456789/14647/1/india_societies_registration_act.pdf (not retrieved)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": "Central Act mostly leaves meetings, quorum and voting to society rules; read only via secondary reproductions."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "UP amendments: Act 25/1958; 52/1975 (ss.3, 4(2), 4A, 12A-12D, 25); 11/1984 (s.4 proviso); 23/2013 (s.4B); 8/2022 (appeals, s.4B approval, s.5A, s.16A, s.25 appeal)",
+      "typed": null,
+      "source_urls": [
+        "https://indiankanoon.org/doc/343062/",
+        "https://prsindia.org/files/bills_acts/acts_states/uttar-pradesh/1975/1975UP52.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Societies Registration Act 1860 as applied in UP (UP Acts 52/1975, 11/1984, 23/2013, 8/2022): https://indiankanoon.org/doc/343062/ ; https://prsindia.org/files/bills_acts/acts_states/uttar-pradesh/1975/1975UP52.pdf",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Gazette PDF and indiankanoon text read for these provisions."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "No official UP model RWA bye-laws found; Delhi or other RWA model bye-laws not read."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-general-meeting",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Societies Registration Act 1860 (central) - no such provision found in secondary reproductions; left to society rules/bye-laws (s.2-3). India Code PDF not retrievable.",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "No statutory notice period found."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "registrar-called-election-meeting",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Societies Registration Act 1860 (central) - no such provision found in secondary reproductions; left to society rules/bye-laws (s.2-3). India Code PDF not retrievable.",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Society's own rules on meetings and elections apply with necessary modifications"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special-extraordinary-general-meeting",
+      "status": "value",
+      "text": "10",
+      "typed": {
+        "kind": "days",
+        "min": 10,
+        "max": null
+      },
+      "source_urls": [
+        "https://industries.delhi.gov.in/industries/registration-act"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://industries.delhi.gov.in/industries/registration-act (search snippet only)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": "Only for s.12 purpose-alteration proposals, per secondary reproductions; not a general rule"
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Societies Registration Act 1860 (central) - no such provision found in secondary reproductions; left to society rules/bye-laws (s.2-3). India Code PDF not retrievable.",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "No statutory quorum found; society rules."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Societies Registration Act 1860 (central) - no such provision found in secondary reproductions; left to society rules/bye-laws (s.2-3). India Code PDF not retrievable.",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Society rules."
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "secondary summaries of s.12/13",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Secondary text of central s.12/13 mentions votes 'in person or by proxy' for those resolutions, implying proxies are contemplated; no general rule found; society rules decide."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "searches 2026-10-23; none found",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_source_url",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "No UP Registrar order or UP/central provision on online or hybrid general body meetings or e-voting for societies found (searched 2026-10-23). Do not assume allowed; check society bye-laws."
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Societies Registration Act 1860 s.19 (secondary: https://aaptaxlaw.com/societies-registration-act/section-19-societies-registration-act-inspection-of-documents-section-19-societies-registration-act-1860.html)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Public may inspect documents filed with Registrar under s.19 (fee-based; secondary). Member inspection of society's own records is not in the Act; society rules."
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Societies Registration Act 1860 (central) - no such provision found in secondary reproductions; left to society rules/bye-laws (s.2-3). India Code PDF not retrievable.",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Not in Act. UP s.4B(1) lets Registrar verify members list against register of members, minutes book, cash book, receipt book and bank passbook, so those records must exist."
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Societies Registration Act 1860 (central) - no such provision found in secondary reproductions; left to society rules/bye-laws (s.2-3). India Code PDF not retrievable.",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "No retention period found."
+    }
+  ]
+}

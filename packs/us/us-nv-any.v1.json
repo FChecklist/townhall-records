@@ -1,0 +1,302 @@
+{
+  "schema_version": 1,
+  "id": "us-nv-any",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "NV"
+  ],
+  "state_name": "Nevada",
+  "body_type": "any",
+  "body_type_label": null,
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-us-states",
+    "file": "MASTER-us-states.csv",
+    "records": [
+      365,
+      366,
+      367,
+      368,
+      369,
+      370,
+      371,
+      372,
+      373,
+      374,
+      375,
+      376,
+      377
+    ],
+    "line_a_id": null
+  },
+  "notes": null,
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "NRS Chapter 116 (Uniform Common-Interest Ownership Act-based; covers condos, planned communities and other CICs); NRS 116A (community managers); NAC 116; NRS Ch. 82 (nonprofit corporations) fills gaps for incorporated HOAs (e.g. NRS 82.271 board action without meeting)",
+      "typed": null,
+      "source_urls": [
+        "https://red.nv.gov/uploadedFiles/rednvgov/Content/CIC/Program_Training/Presentations/HOAMeetingsandVoting.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "NRS 116; NRS 116A; NRS 82",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes: owners' meeting at least once a year at time/place per bylaws; if no date set, 1 year after last meeting; if none held in a year, the following March 1. Applies to all CICs under NRS 116 (condo and planned community).",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/nv/title-10-property-rights-and-transactions/nv-rev-st-116-3108/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "NRS 116.3108(1)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Owners' meetings: not less than 15 nor more than 60 days before meeting (time, place, agenda, rights to minutes/to speak). Board meetings: at least 10 days unless bylaws longer. Emergency meetings: mail/hand/posting.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/nv/title-10-property-rights-and-transactions/nv-rev-st-116-3108/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "NRS 116.3108(3); NRS 116.31083(2)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "20% of votes present in person, by proxy or absentee ballot unless documents set different; if documents set higher and not met, owners present may adjourn 48 hrs to 30 days and 20% then suffices (agenda limits apply). Executive board: majority of board votes present when vote taken.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/nv/title-10-property-rights-and-transactions/nv-rev-st-116-3109/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "NRS 116.3109",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Allowed unless documents prohibit/limit, but proxy only to immediate family, resident tenant, resident owner, or delegate; must be dated, name meeting and each agenda item; ends when meeting ends; revocable only by actual notice to presiding person; holder may not vote contrary; NOT usable to elect or remove board members (narrow timeshare exception); proxies count toward quorum; absentee ballots allowed (deliver if requested 3+ days before).",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/nv/title-10-property-rights-and-transactions/nv-rev-st-116-311/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "NRS 116.311(2)-(8); NRS 116.31105",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Owners' meetings: NRS 116.3108 text (FindLaw) does not address virtual or electronic owner meetings (time and place per bylaws; notice must state place); not found in statute. Division training says board members may join board meetings by telephone/video, email voting 'greatly disfavored' (advisory opinion 11-01). SB 222 (2025, video recording of owner meetings) died.",
+      "typed": null,
+      "source_urls": [
+        "https://red.nv.gov/uploadedFiles/rednvgov/Content/CIC/Program_Training/Presentations/HOAMeetingsandVoting.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": "NRS 116.3108; NRS 116.3109; AO 11-01",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes: votes without a meeting may use paper or electronic ballots (ballot states quorum/approval %, deadline at least 3 days after delivery); board-election ballots may be paper or electronic; electronic board elections must be run by an independent third party; online systems must authenticate voters and separate identity from ballot; voting machines must be Secretary of State-approved.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/nv/title-10-property-rights-and-transactions/nv-rev-st-116-311/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "NRS 116.311(9),(12); NRS 116.31034",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes: board elections 'must be conducted by secret ballot'; owners get at least 15 days to return ballots; no quorum needed; paper ballots opened/counted at an owners' meeting; incumbents and candidates barred from opening/counting. Removal votes also by secret ballot.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/nv/title-10-property-rights-and-transactions/nv-rev-st-116-31034/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "NRS 116.31034; NRS 116.31036",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Board at least 3, all must be unit owners; term max 3 years (declarant appointees excepted), staggered where possible; owners notified 30+ days before ballots prepared of right to be on ballot; uncontested seats deemed elected; candidates disclose conflicts and good standing; one-page candidate statement; owner mailing list (no names) on request; 90-day campaign window may be set; directors certify reading documents within 90 days. Recall: petition by 10% of voting members (or lower), mailed return receipt or served; ballots 15-60 days after petition; count within 90 days; removal needs at least 35% of all voting members AND majority of votes cast; declarant appointees not removable this way.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/nv/title-10-property-rights-and-transactions/nv-rev-st-116-31036/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "NRS 116.31034; NRS 116.31036",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "President, majority of executive board, or owners with at least 10% of total votes (or lower % in bylaws); written petition mailed return receipt or served on board/manager; meeting held 15-60 days after petition received; association may not impede collecting signatures.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/nv/title-10-property-rights-and-transactions/nv-rev-st-116-3108/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "NRS 116.3108(2)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Owners may review financial statement, budgets, reserve study, contracts and court filings at office or place within 60 miles; copies of financials/budget/reserve study within 21 days or $25/day penalty; electronic copies free, otherwise up to 25 cents/page (first 10) then 10 cents; review fee capped at $25/hr; records kept 10 years; Ombudsman can review and seek subpoena. No general member/voter list in 116.31175; candidates may request owner mailing list without names (116.31034).",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/nv/title-10-property-rights-and-transactions/nv-rev-st-116-31175/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "NRS 116.31175; NRS 116.31034",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[registration_regulator] Each association must register with the Ombudsman (Real Estate Division) on the prescribed form when it pays the per-unit fee set by the Administrator by regulation (max $5 per unit); statute sets no fixed deadline (Division sets times); late payment penalty 10% of fees or $500 whichever less plus interest. Regulator: Real Estate Division / Commission for Common-Interest Communities; managers licensed under NRS 116A. || [key_penalties] Commission administrative fines raised from $1,000 to up to $5,000 per violation by AB 396 (2025) per Division summary (sections 1-13 effective on passage, others 1 July 2026; which date governs the fine increase not confirmed); $25/day penalty for late records under 116.31175; late fee penalty under 116.31155; owners may complain to Ombudsman/Commission.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/nv/title-10-property-rights-and-transactions/nv-rev-st-116-31155/",
+        "https://red.nv.gov/uploadedFiles/rednvgov/Content/CIC/Program_Training/Presentations/2025-Legislative-Updates.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "NRS 116.31158; NRS 116.31155; NRS 116.785; NRS 116.31175; NRS 116.31155; AB 396 (2025)",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "recent_changes",
+      "meeting_type": null,
+      "status": "value",
+      "text": "83rd Session (3 Feb-2 Jun 2025): enacted and touching CICs: AB 396 (ADUs, resale insurance proof, fines to $5,000), SB 201 (religious items), SB 440 (solar), AB 10 (water/sewer improvement districts), AB 478 (construction hours). Vetoed: SB 121, AB 185, SB 303. Died: SB 433 (anti-bullying, records cost, arbitration), SB 222 (video recording), SB 339 (candidate background checks), SB 322, AB 129, AB 324, SB 152, AB 376 (one source conflict). None changed election, notice, quorum or proxy rules. No 2026 regular session; next session Feb 2027.",
+      "typed": null,
+      "source_urls": [
+        "https://red.nv.gov/uploadedFiles/rednvgov/Content/CIC/Program_Training/Presentations/2025-Legislative-Updates.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "83rd Session 2025",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    }
+  ]
+}

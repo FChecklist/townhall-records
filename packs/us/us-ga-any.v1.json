@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "id": "us-ga-any",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "GA"
+  ],
+  "state_name": "Georgia",
+  "body_type": "any",
+  "body_type_label": null,
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-us-states",
+    "file": "MASTER-us-states.csv",
+    "records": [
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143
+    ],
+    "line_a_id": null
+  },
+  "notes": null,
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "HOA: Georgia Property Owners' Association Act (Art. 6, ch. 3, title 44), opt-in only - applies if recorded declaration affirmatively elects it. Condo: Georgia Condominium Act (Art. 3). Gap-filler: Georgia Nonprofit Corporation Code (14-3-101 et seq). UCIOA/UPCA adoption: not found (no evidence Georgia adopted either).",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ga/title-44-property/ga-code-sect-44-3-222/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": "OCGA 44-3-220 et seq; 44-3-222; 44-3-70 et seq; 14-3-101 et seq",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes. POA and condo meetings per bylaws, at least annually, with reports on finances and budget at annual meeting. Nonprofit Code also requires annual member meeting. Missed date does not invalidate acts.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ga/title-44-property/ga-code-sect-44-3-230/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "OCGA 44-3-230(a) POA; 44-3-102 condo; 14-3-701",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[notice_days_regular] At least 21 days before annual or regularly scheduled meeting (POA and condo). Delivery: personal, US mail, statutory overnight, or electronic under UETA. Nonprofit Code fallback: 10-60 days (30 if not first-class mail). || [notice_days_special] At least 7 days for any meeting other than annual/regular (POA and condo); notice must state purpose. Nonprofit fallback 10-60 days.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ga/title-44-property/ga-code-sect-44-3-230/",
+        "https://codes.findlaw.com/ga/title-44-property/ga-code-sect-44-3-102/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "OCGA 44-3-230; 44-3-102; 14-3-704",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "More than one-third of votes present at start of meeting (counted present for whole meeting) unless instrument/bylaws differ. Board quorum: half of board votes unless instrument sets higher. Same rule in POA Act and Condo Act.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ga/title-44-property/ga-code-sect-44-3-228/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "OCGA 44-3-228 POA; 44-3-103 condo",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Votes may be cast by proxy; proxy executed by owner(s), void if undated; non-natural-person owner must vote by proxy; revocable only per 14-2-722/14-3-724 or written notice to association; proxy claiming revocable without notice is void. Nonprofit Code: valid 11 months unless form says otherwise; electronic appointment OK.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ga/title-44-property/ga-code-sect-44-3-224/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "OCGA 44-3-224 POA; 14-3-724",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Allowed: Nonprofit Code lets board authorize member participation and voting by remote communication (reasonable verification, vote record kept); board may hold annual/regular meeting wholly or partly remote unless articles/bylaws say otherwise. POA/condo meeting sections themselves are silent on remote meetings.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ga/title-14-corporations-partnerships-and-associations/ga-code-sect-14-3-709/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "OCGA 14-3-709; 14-3-701",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Members may act without a meeting by written consent incl. electronic transmission/electronic ballot unless articles/bylaws limit; needs votes required at a meeting where all present; non-signers get notice. Electronic proxies allowed. Dedicated mail-ballot rule not found.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ga/title-14-corporations-partnerships-and-associations/ga-code-sect-14-3-708/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": "OCGA 14-3-708; 14-3-724",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "OCGA 14-3-725 (silent)",
+      "source_year": null,
+      "verified_how": "not_found",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "cell",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Election at meeting with quorum; 14-3-725 default winner rules apply unless documents differ; cumulative voting only if documents provide. Staggered terms optional (bylaws). Members may remove directors with or without cause, only at meeting called for that purpose, vote sufficient to elect. Condo: entity-affiliated owners eligible as directors/officers (44-3-104). Developer control ends per 44-3-101. Nomination/candidate-notice rules not set by statute.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ga/title-14-corporations-partnerships-and-associations/ga-code-sect-14-3-808/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "OCGA 14-3-725; 14-3-806; 14-3-808; 44-3-104; 44-3-101",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo (instruments recorded on/after 1990-07-01): written request of at least 15% of unit owners. Nonprofit Code default (POA gap-filler): board, persons authorized by bylaws, or members holding at least 5% of voting power by signed demand (documents may change but cannot require over 25%); if no notice within 30 days demanders may call it. POA Act 44-3-230 silent on threshold.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ga/title-14-corporations-partnerships-and-associations/ga-code-sect-14-3-702/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "OCGA 44-3-102 condo; 14-3-702",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[member_records_access] POA and condo associations must keep detailed minutes and itemized financial records. Member inspection (Nonprofit Code): written demand 5 business days ahead; basic records (articles, bylaws, recent minutes, directors list) open; accounting/board records/membership list only for good-faith proper purpose with stated purpose; board may impose confidentiality limits. Condo: declarant-period copies of articles/bylaws on request at reasonable charge. || [voter_list_membership_list] Membership list is a restricted record: inspection needs proper purpose; no use without board consent for purposes unrelated to membership, soliciting money (except to solicit votes in corporate election), commercial use, or sale. No separate owner-list statute in POA/condo acts found.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ga/title-14-corporations-partnerships-and-associations/ga-code-sect-14-3-1602/",
+        "https://codes.findlaw.com/ga/title-14-corporations-partnerships-and-associations/ga-code-sect-14-3-1605/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "OCGA 44-3-231(d) POA; 44-3-106 condo; 44-3-100; 14-3-1602; OCGA 14-3-1602(c)-(d); 14-3-1605",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[registration_or_regulator] Currently no state registration. NEW: SB 406 (Property Owners' Bill of Rights Act, signed 2026-05-12): from 2027-01-01 every HOA must register annually with the Georgia Secretary of State (expires Dec 31; news cites $100 fee, unverified); Secretary of State hears complaints via hearing officer. Whether condo associations are covered not verified. || [key_penalties] Unpaid assessments and fines become lien prior to most liens; foreclosure needs 30 days certified-mail notice and lien of at least $2,000; lien lapses 4 yrs; late charge up to greater of $10 or 10%, interest up to 10%/yr, attorney fees if documents allow. SB 406 (2027): foreclosure threshold lesser of $4,000 or 12 months assessments (not under $2,000); unregistered HOA cannot collect fines, lien or foreclose; complaint stays collection of disputed fines; attorney-fee provisions effective 2026-07-01.",
+      "typed": null,
+      "source_urls": [
+        "https://www.jdsupra.com/legalnews/georgia-property-owners-bill-of-rights-6426556/",
+        "https://codes.findlaw.com/ga/title-44-property/ga-code-sect-44-3-232/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": "SB 406 (2026) - bill text not read; OCGA 44-3-232; SB 406 (2026)",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "recent_changes",
+      "meeting_type": null,
+      "status": "value",
+      "text": "SB 406 Georgia Property Owners' Bill of Rights Act - signed 2026-05-12, most effective 2027-01-01 (registration, hearing officer, foreclosure threshold). Other 2025-26 HOA bills seen, status not confirmed: HB 62, SB 393, SB 315, SB 107 (registration), SB 108, HB 1036, HB 1219. No found change to meeting/quorum/proxy/election rules.",
+      "typed": null,
+      "source_urls": [
+        "https://www.jdsupra.com/legalnews/georgia-property-owners-bill-of-rights-6426556/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "SB 406 (2025-26 session)",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    }
+  ]
+}

@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "id": "cy-cap224-communal-building",
+  "pack_version": 1,
+  "country": "CY",
+  "country_name": "Cyprus",
+  "states": [],
+  "state_name": null,
+  "body_type": "any",
+  "body_type_label": "Cyprus - communal ('co-owned') buildings: Immovable Property (Tenure, Registration and Valuation) Law Cap. 224, Part IIIA + Model Regulations (Annex)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/uk-asia-a.json",
+    "records": [],
+    "line_a_id": "cy-cap224-communal-building"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Cap. 224 ss.38A-38ΛΓ (co-owned buildings): 38ΙΘ (regulations), 38ΚΑ (model regulations apply when none registered), 38ΚΒ-38ΚΔ (management committee), 38ΚΘ (Director of Land Registry may convene a late general meeting), 38Λ (binding decisions)",
+      "typed": null,
+      "source_urls": [
+        "https://www.cylaw.org/nomoi/enop/non-ind/0_224/full.html"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Immovable Property (Tenure, Registration and Valuation) Law, Cap. 224, consolidated Greek text, https://www.cylaw.org/nomoi/enop/non-ind/0_224/full.html, s.38ΙΘ, 38ΚΑ",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Read the consolidated Greek text on CyLaw (translation by me; the consolidation date was not verified). Owners may draft, amend or revoke their registered regulations by a decision of owners of at least 75% of the common property unless the Law sets another percentage (s.38ΙΘ(2))."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Model Regulations (Annex to Cap. 224), Part V (general meeting of owners) and Part VI (management committee), regs 14-47",
+      "typed": null,
+      "source_urls": [
+        "https://www.cylaw.org/nomoi/enop/non-ind/0_224/full.html"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Immovable Property (Tenure, Registration and Valuation) Law, Cap. 224, consolidated Greek text, https://www.cylaw.org/nomoi/enop/non-ind/0_224/full.html, Annex, regs 14-47",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Apply by default when no regulations were registered (s.38ΚΑ(1)), and fill any gap in registered regulations (s.38ΚΑ(2)). Read in full."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Horizontal-property practice for buildings registered before the 1990s, the 2012-2018 amendments, and any non-standard registered regulations of a particular building were NOT read."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-ordinary-general-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":7}",
+      "typed": {
+        "kind": "days",
+        "min": 7,
+        "max": null
+      },
+      "source_urls": [
+        "https://www.cylaw.org/nomoi/enop/non-ind/0_224/full.html"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Immovable Property (Tenure, Registration and Valuation) Law, Cap. 224, consolidated Greek text, https://www.cylaw.org/nomoi/enop/non-ind/0_224/full.html, Annex reg 18",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Seven days' notice stating place, date, time and the nature of any special business; accidental omission to notify an owner does not invalidate the meeting. A notice posted prominently in the building is treated as given to every owner one day after posting."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "extraordinary-general-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":7}",
+      "typed": {
+        "kind": "days",
+        "min": 7,
+        "max": null
+      },
+      "source_urls": [
+        "https://www.cylaw.org/nomoi/enop/non-ind/0_224/full.html"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Immovable Property (Tenure, Registration and Valuation) Law, Cap. 224, consolidated Greek text, https://www.cylaw.org/nomoi/enop/non-ind/0_224/full.html, Annex reg 18",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Reg 18 (same)."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"basis\":\"share of common property\",\"countsProxies\":true,\"percentOfTotal\":50}",
+      "typed": null,
+      "source_urls": [
+        "https://www.cylaw.org/nomoi/enop/non-ind/0_224/full.html"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Immovable Property (Tenure, Registration and Valuation) Law, Cap. 224, consolidated Greek text, https://www.cylaw.org/nomoi/enop/non-ind/0_224/full.html, Annex reg 20",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Quorum is persons owning at least 50% of the common property (shares per s.38Θ), present in person or by proxy. No business may be done without it."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"rule\":\"If no quorum half an hour after the appointed time the meeting is adjourned to the same day of the following week, same place and time; at that meeting, if still no quorum after half an hour, the owners present and entitled to vote are the quorum\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.cylaw.org/nomoi/enop/non-ind/0_224/full.html"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Immovable Property (Tenure, Registration and Valuation) Law, Cap. 224, consolidated Greek text, https://www.cylaw.org/nomoi/enop/non-ind/0_224/full.html, Annex reg 21",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Reg 21."
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":true,\"deadline\":null,\"form\":\"written document signed by the appointer or his representative; general or for one meeting; the proxy need not be an owner; co-owners appoint jointly; a company votes through an authorised person or proxy\",\"limit\":null}",
+      "typed": null,
+      "source_urls": [
+        "https://www.cylaw.org/nomoi/enop/non-ind/0_224/full.html"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Immovable Property (Tenure, Registration and Valuation) Law, Cap. 224, consolidated Greek text, https://www.cylaw.org/nomoi/enop/non-ind/0_224/full.html, Annex regs 27-30",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Regs 27-30. No deposit deadline or per-proxy cap in the Model Regulations."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: A law-firm article (Mondaq, via search) says Cap. 224 has not been updated to cover electronic meetings; nothing found in the text."
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"conveneWithinDays\":14,\"percentOfCommonProperty\":25}",
+      "typed": null,
+      "source_urls": [
+        "https://www.cylaw.org/nomoi/enop/non-ind/0_224/full.html"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Immovable Property (Tenure, Registration and Valuation) Law, Cap. 224, consolidated Greek text, https://www.cylaw.org/nomoi/enop/non-ind/0_224/full.html, Annex reg 17",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Reg 17."
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"accounts\":\"any owner may inspect income and expenditure statements and supporting documents at a reasonable time (reg 46)\",\"decisionsRegister\":\"any owner may inspect the register of decisions at a reasonable time (s.38Λ)\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.cylaw.org/nomoi/enop/non-ind/0_224/full.html"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Immovable Property (Tenure, Registration and Valuation) Law, Cap. 224, consolidated Greek text, https://www.cylaw.org/nomoi/enop/non-ind/0_224/full.html, s.38Λ ; Annex reg 46",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Decisions registered in the register bind every owner, present or future."
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: Reg 35 requires the meeting secretary to keep minutes 'appropriately' with no deadline."
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not specified."
+    }
+  ]
+}

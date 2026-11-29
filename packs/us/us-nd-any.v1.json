@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "id": "us-nd-any",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "ND"
+  ],
+  "state_name": "North Dakota",
+  "body_type": "any",
+  "body_type_label": null,
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-us-states",
+    "file": "MASTER-us-states.csv",
+    "records": [
+      443,
+      444,
+      445,
+      446,
+      447,
+      448,
+      449,
+      450,
+      451,
+      452,
+      453,
+      454,
+      455
+    ],
+    "line_a_id": null
+  },
+  "notes": null,
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condos: 'Condominium Ownership of Real Property', N.D.C.C. ch. 47-04.1 (short 16-section act: declaration, bylaws, liens; not the Uniform Condominium Act). HOAs/planned communities: no planned-community or common-interest act; usually nonprofit corporations under Nonprofit Corporation Act N.D.C.C. ch. 10-33 plus declaration/bylaws. UCIOA/UPCA not adopted (2025 SB 2394 for HOA bylaw/board standards died; CAI report). 2025 SB 2229 added a resale-disclosure section to ch. 47-10.",
+      "typed": null,
+      "source_urls": [
+        "https://ndlegis.gov/cencode/t47c04-1.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "N.D.C.C. ch. 47-04.1; ch. 10-33; ch. 47-10 (S.B. 2229)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Nonprofit with voting members: yes, annual meeting unless articles/bylaws provide otherwise; members (50 or 10%, whichever is less) may demand one if none in 15 months; elect directors, financial report. Condo act 47-04.1: no meeting provisions (bylaws only).",
+      "typed": null,
+      "source_urls": [
+        "https://ndlegis.gov/cencode/t10c33.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "N.D.C.C. 10-33-65; 47-04.1-07",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Nonprofit default when no other period fixed: at least 5 days (or shorter if articles/bylaws) and not more than 50 days before the meeting; notice says whether proxies are permitted; special-meeting notice states purpose. Condo act sets none.",
+      "typed": null,
+      "source_urls": [
+        "https://ndlegis.gov/cencode/t10c33.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "N.D.C.C. 10-33-68(4)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Nonprofit default: 10% of members entitled to vote unless articles/bylaws say otherwise; members may keep acting after dropping below quorum. Condo act: none.",
+      "typed": null,
+      "source_urls": [
+        "https://ndlegis.gov/cencode/t10c33.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "N.D.C.C. 10-33-76",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Nonprofit: proxies allowed only if articles or bylaws permit; written or electronic appointment; valid 11 months unless stated, max 3 years; revocable. Condo act: none.",
+      "typed": null,
+      "source_urls": [
+        "https://ndlegis.gov/cencode/t10c33.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "N.D.C.C. 10-33-77",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Nonprofit: members may meet solely by remote communication, or attend a physical meeting remotely, unless articles/bylaws say otherwise, if notice given, quorum participates and identity/participation safeguards are met; board may hold annual/special meeting solely remote only if articles/bylaws authorize it. Condo act: none.",
+      "typed": null,
+      "source_urls": [
+        "https://ndlegis.gov/cencode/t10c33.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "N.D.C.C. 10-33-75; 10-33-65(3); 10-33-66(3)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Nonprofit: action by mailed/delivered ballot (electronic ballot if member consented to electronic notice) unless articles/bylaws prohibit; ballots must meet quorum and approval counts and state a deadline; written or electronic consent without a meeting needs all members unless articles allow less (never below a majority).",
+      "typed": null,
+      "source_urls": [
+        "https://ndlegis.gov/cencode/t10c33.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "N.D.C.C. 10-33-74; 10-33-73",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "N.D.C.C. 10-33-72(2)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence": "not_found",
+      "confidence_original": "high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "cell",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Nonprofit: at least 3 directors (fewer if only 1-2 voting members); election method per articles/bylaws; fixed term max 10 years, default 1 year; staggering allowed; members may remove directors with or without cause (10-33-36). Condo act: bylaws only, annexed to the recorded declaration.",
+      "typed": null,
+      "source_urls": [
+        "https://ndlegis.gov/cencode/t10c33.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "N.D.C.C. 10-33-28, -29, -30, -36; 47-04.1-07",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Nonprofit: board or persons authorized by articles/bylaws, or 50 voting members or 10% of voting members (whichever is less) by written demand; board must call within 30 days, meeting within 90 days; members may call if board fails. Condo act: none.",
+      "typed": null,
+      "source_urls": [
+        "https://ndlegis.gov/cencode/t10c33.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "N.D.C.C. 10-33-66",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Nonprofit: member or director (or agent/attorney) may inspect records for a proper purpose (articles, bylaws, accounting records, minutes; last 6 years); financial statement on request; reasonable copy fee; wrongful denial = injunction, damages, fees. Membership list for a meeting open from 2 business days after notice (10-33-70). Condo act: bylaws must be in writing and given to every owner (47-04.1-07(3)); no inspection right.",
+      "typed": null,
+      "source_urls": [
+        "https://ndlegis.gov/cencode/t10c33.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "N.D.C.C. 10-33-80; 10-33-70; 47-04.1-07",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[registration_regulator] No HOA registry or regulator found. Incorporated HOAs file a nonprofit annual report with the Secretary of State (due before Feb 2 each year); failing for a year after the due date = involuntary dissolution by operation of law. || [key_penalties] Condo: non-compliance with bylaws/declaration is grounds for damages or injunction by the administrative body or an aggrieved owner (47-04.1-08); lien for unpaid common expenses on recording (47-04.1-11); political-sign limits (47-04.1-14); EV-charger violation civil penalty up to $1,000 (47-04.1-16). No statutory fine/hearing scheme for HOAs.",
+      "typed": null,
+      "source_urls": [
+        "https://ndlegis.gov/cencode/t10c33.pdf",
+        "https://ndlegis.gov/cencode/t47c04-1.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "N.D.C.C. 10-33-139; N.D.C.C. 47-04.1-08, -11, -14, -16",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "recent_changes",
+      "meeting_type": null,
+      "status": "value",
+      "text": "2025 session (adjourned 2025-05-03): SB 2229 PASSED (seller must give HOA/condo resale disclosures within 10 days of contract; new section in ch. 47-10; eff. 2025-08-01). SB 2394 (association bylaw/board/budget standards) DIED in committee. No 2026 regular session found (legislature meets odd years, next Jan 2027: inference).",
+      "typed": null,
+      "source_urls": [
+        "https://ndlegis.gov/assembly/69-2025/regular/documents/25-0597-04000.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "S.B. 2229, S.B. 2394 (2025)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    }
+  ]
+}

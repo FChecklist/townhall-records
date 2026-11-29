@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "id": "gb-england-and-wales-leasehold-block-service-charge-consultation-any-landlord-rmc",
+  "pack_version": 1,
+  "country": "GB",
+  "country_name": "United Kingdom",
+  "states": [
+    "ENG",
+    "WLS"
+  ],
+  "state_name": "England and Wales",
+  "body_type": "leasehold-block-service-charge-consultation-any-landlord-rmc",
+  "body_type_label": "Leasehold block service charge consultation (any landlord/RMC/RTM)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-countries",
+    "file": "MASTER-countries.csv",
+    "records": [
+      25
+    ],
+    "line_a_id": null
+  },
+  "notes": "Recoverable contribution capped at GBP 250 per leaseholder for qualifying works and GBP 100 per year for long-term agreements if not consulted (tribunal decisions snippets); dispensation via s20ZA.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Landlord and Tenant Act 1985 ss18-30 (s20 consultation, s20ZA dispensation); Service Charges (Consultation Requirements) (England) Regulations 2003 SI 2003/1987",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/1985/70/section/20"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "1985/2003",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Not a meeting - written consultation",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/1985/70/section/20"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "1985/2003",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Notices to each tenant and any recognised tenants' association; stage periods not verified",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/1985/70/section/20"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker",
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "1985/2003",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "n/a",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/1985/70/section/20"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "1985/2003",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "1985/2003",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "empty_cell",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "n/a",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/1985/70/section/20"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "1985/2003",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "n/a",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/1985/70/section/20"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "1985/2003",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "n/a",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/1985/70/section/20"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "1985/2003",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "value",
+      "text": "n/a",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/1985/70/section/20"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "1985/2003",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "n/a",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/1985/70/section/20"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "1985/2003",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "n/a",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/1985/70/section/20"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "1985/2003",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Written summary of costs on request; service charge money held in trust (gov.uk toolkit)",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/1985/70/section/20"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "1985/2003",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "First-tier Tribunal (Property Chamber); LEASE",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/1985/70/section/20"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "1985/2003",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    }
+  ]
+}

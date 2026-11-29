@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "id": "us-va-condominium-act",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "VA"
+  ],
+  "state_name": "Virginia",
+  "body_type": "any",
+  "body_type_label": "Virginia Condominium Act (Va. Code 55.1-1900 et seq.)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/usa-b.json",
+    "records": [],
+    "line_a_id": "us-va-condominium-act"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[\"Virginia Condominium Act, Title 55.1 ch. 19\",\"condominium instruments (declaration, bylaws)\"]",
+      "typed": null,
+      "source_urls": [
+        "https://law.lis.virginia.gov/vacode/title55.1/chapter19/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "55.1-1940 to 1954 | https://law.lis.virginia.gov/vacode/title55.1/chapter19/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Applies to condominiums; unit owners' association may also be a nonstock corporation."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":21,\"note\":\"7 days for other (non-annual, non-regular) meetings\"}",
+      "typed": {
+        "kind": "days",
+        "min": 21,
+        "max": null
+      },
+      "source_urls": [
+        "https://law.lis.virginia.gov/vacode/title55.1/chapter19/section55.1-1949/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "55.1-1949(A) | https://law.lis.virginia.gov/vacode/title55.1/chapter19/section55.1-1949/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Mail, hand delivery with written certification, or email if owner consented (bounce -> mail)."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "board",
+      "status": "value",
+      "text": "published where owners likely to see it; first-class mail or email notice to owners who ask; reasonable notice for emergency meetings",
+      "typed": null,
+      "source_urls": [
+        "https://law.lis.virginia.gov/vacode/title55.1/chapter19/section55.1-1949/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "55.1-1949(B)-(C) | https://law.lis.virginia.gov/vacode/title55.1/chapter19/section55.1-1949/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Board meetings are open to owners; executive session only for listed topics."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":7}",
+      "typed": {
+        "kind": "days",
+        "min": 7,
+        "max": null
+      },
+      "source_urls": [
+        "https://law.lis.virginia.gov/vacode/title55.1/chapter19/section55.1-1949/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "55.1-1949(A) | https://law.lis.virginia.gov/vacode/title55.1/chapter19/section55.1-1949/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "more than one-third of the votes present at the start of the meeting; instruments may raise it or lower it but not below 10%",
+      "typed": null,
+      "source_urls": [
+        "https://law.lis.virginia.gov/vacode/title55.1/chapter19/section55.1-1952/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "55.1-1952(A), 55.1-1953(H) | https://law.lis.virginia.gov/vacode/title55.1/chapter19/section55.1-1952/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Quorum persists once established. Board: half of board votes. Suspended units excluded from quorum count unless instruments say otherwise."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "55.1-1952",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "No separate adjourned-meeting rule in 55.1-1952"
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":\"yes unless instruments prohibit\",\"expiry\":\"ends after the first meeting held on or after its date (including recess/adjournment)\",\"form\":\"signed and dated by owner (all co-owners); void if unsigned/undated unless instruments say otherwise\",\"revocable\":\"only by actual notice to presiding officer; owner or co-owner objection revokes\"}",
+      "typed": null,
+      "source_urls": [
+        "https://law.lis.virginia.gov/vacode/title55.1/chapter19/section55.1-1953/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "55.1-1953(D),(E) | https://law.lis.virginia.gov/vacode/title55.1/chapter19/section55.1-1953/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Proxy must briefly say what happens if left uninstructed. Cap per holder not stated."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "allowed only if the executive board has adopted guidelines for it",
+      "typed": null,
+      "source_urls": [
+        "https://law.lis.virginia.gov/vacode/title55.1/chapter19/section55.1-1953/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "55.1-1953(E) | https://law.lis.virginia.gov/vacode/title55.1/chapter19/section55.1-1953/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Absentee and proxy voters count as present for all purposes."
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "special-meeting percentage left to instruments"
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "owner in good standing may examine and copy books and records for a proper purpose; written request: 5 business days notice if professionally managed, 10 if self-managed; listed exclusions",
+      "typed": null,
+      "source_urls": [
+        "https://law.lis.virginia.gov/vacode/title55.1/chapter19/section55.1-1945/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "55.1-1945 | https://law.lis.virginia.gov/vacode/title55.1/chapter19/section55.1-1945/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "no general retention period (lien records only as long as lien effective)"
+    }
+  ]
+}

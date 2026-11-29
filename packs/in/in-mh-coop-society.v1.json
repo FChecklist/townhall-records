@@ -1,0 +1,318 @@
+{
+  "schema_version": 1,
+  "id": "in-mh-coop-society",
+  "pack_version": 1,
+  "country": "IN",
+  "country_name": "India",
+  "states": [
+    "MH"
+  ],
+  "state_name": "Maharashtra",
+  "body_type": "any",
+  "body_type_label": "Maharashtra co-operative housing society (MCS Act 1960 regime)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "rule-packs.json",
+    "records": [],
+    "line_a_id": "in-mh-coop-society"
+  },
+  "notes": null,
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "notice",
+      "meeting_type": "annual-general-body-meeting-agm",
+      "status": "value",
+      "text": "14",
+      "typed": {
+        "kind": "days",
+        "min": 14,
+        "max": null
+      },
+      "source_urls": [
+        "https://adda.io/blog/wp-content/uploads/2022/02/maharashtra-co-operative-housing-society-bye-laws.pdf",
+        "https://taxguru.in/corporate-law/maharashtra-co-operative-societies-amendment-rules-2026.html"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "2014 Model Bye-laws of Co-operative Housing Societies (Maharashtra), copy at https://adda.io/blog/wp-content/uploads/2022/02/maharashtra-co-operative-housing-society-bye-laws.pdf (third-party host of the official text; official sahakarayukta.maharashtra.gov.in PDF URLs returned a server error) bye-law 100; Maharashtra Co-operative Societies (Amendment) Rules, 2026 (Gazette notification 18 Jun 2026",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "14 CLEAR days (day of issue and day of meeting excluded); notice to members under intimation to Federation and Registering Authority. 2026 Rule 106C-13(3)(d) says AGM notice/agenda 'in accordance with the Act and the bye-laws'."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "first-statutory-general-meeting",
+      "status": "value",
+      "text": "14",
+      "typed": {
+        "kind": "days",
+        "min": 14,
+        "max": null
+      },
+      "source_urls": [
+        "https://adda.io/blog/wp-content/uploads/2022/02/maharashtra-co-operative-housing-society-bye-laws.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "2014 Model Bye-laws of Co-operative Housing Societies (Maharashtra), copy at https://adda.io/blog/wp-content/uploads/2022/02/maharashtra-co-operative-housing-society-bye-laws.pdf (third-party host of the official text; official sahakarayukta.maharashtra.gov.in PDF URLs returned a server error) bye-law 88",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": "managing-committee-meeting",
+      "status": "value",
+      "text": "3",
+      "typed": {
+        "kind": "days",
+        "min": 3,
+        "max": null
+      },
+      "source_urls": [
+        "https://adda.io/blog/wp-content/uploads/2022/02/maharashtra-co-operative-housing-society-bye-laws.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "bye-law 133 | 2014 Model Bye-laws of Co-operative Housing Societies (Maharashtra), copy at https://adda.io/blog/wp-content/uploads/2022/02/maharashtra-co-operative-housing-society-bye-laws.pdf (third-party host of the official text; official sahakarayukta.maharashtra.gov.in PDF URLs returned a server error) bye-law 133",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "3 clear days, stating date, time, place, business"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "redevelopment-sgm-2026-rules",
+      "status": "value",
+      "text": "14",
+      "typed": {
+        "kind": "days",
+        "min": 14,
+        "max": null
+      },
+      "source_urls": [
+        "https://taxguru.in/corporate-law/maharashtra-co-operative-societies-amendment-rules-2026.html",
+        "https://www.freepressjournal.in/amp/mumbai/consumer-connect-maharashtras-new-redevelopment-rules-allow-online-sgbms-registrar-noc-no-longer-required"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Maharashtra Co-operative Societies (Amendment) Rules, 2026 (Gazette notification 18 Jun 2026), new Rule 106C-13(3), as reproduced at https://taxguru.in/corporate-law/maharashtra-co-operative-societies-amendment-rules-2026.html (secondary reproduction; gazette PDF not seen); https://www.freepressjournal.in/amp/mumbai/consumer-connect-maharashtras-new-redevelopment-rules-allow-online-sgbms-registrar",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "14 clear days mandatory. Registrar's representative must be present; meeting must be video-recorded (copy to Chairman and one to Asst/Dy Registrar); developer/contractor selection needs 51% of TOTAL members incl. those on video conference. A practitioner (FPJ, 21 Jul 2026) flags conflict between 2/3 commencement quorum and the adjourned-meeting rule."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special-general-body-meeting-sgm",
+      "status": "value",
+      "text": "5",
+      "typed": {
+        "kind": "days",
+        "min": 5,
+        "max": null
+      },
+      "source_urls": [
+        "https://taxguru.in/corporate-law/maharashtra-co-operative-societies-amendment-rules-2026.html",
+        "https://adda.io/blog/wp-content/uploads/2022/02/maharashtra-co-operative-housing-society-bye-laws.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Maharashtra Co-operative Societies (Amendment) Rules, 2026 (Gazette notification 18 Jun 2026), new Rule 106C-13(3), as reproduced at https://taxguru.in/corporate-law/maharashtra-co-operative-societies-amendment-rules-2026.html (secondary reproduction; gazette PDF not seen); 2014 Model Bye-laws of Co-operative Housing Societies (Maharashtra), copy at https://adda.io/blog/wp-content/uploads/2022/02/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "5 clear days (Rule 106C-13(3)(g), 2026; bye-law 100). Bye-law 100: shorter notice allowed in emergency only if Committee unanimous, agenda and reasons communicated in writing, decision communicated in writing within 2 days."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Two-thirds of total members or 20, whichever is less (any GB meeting, AGM or SGM). Redevelopment SGM: two-thirds of total members (no 20 cap).",
+      "typed": null,
+      "source_urls": [
+        "https://taxguru.in/corporate-law/maharashtra-co-operative-societies-amendment-rules-2026.html",
+        "https://adda.io/blog/wp-content/uploads/2022/02/maharashtra-co-operative-housing-society-bye-laws.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Maharashtra Co-operative Societies (Amendment) Rules, 2026 (Gazette notification 18 Jun 2026), new Rule 106C-13(3), as reproduced at https://taxguru.in/corporate-law/maharashtra-co-operative-societies-amendment-rules-2026.html (secondary reproduction; gazette PDF not seen); 2014 Model Bye-laws of Co-operative Housing Societies (Maharashtra), copy at https://adda.io/blog/wp-content/uploads/2022/02/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Same figure in 2014 model bye-law 101 and 2026 Rule 106C-13(3)(f). Society's own registered bye-laws control; check them."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "No quorum required: if none within half an hour, a requisitioned meeting is DISSOLVED; any other meeting is adjourned to a later hour same day/place (if so specified in notice) or to a date not earlier than 7 and not later than 30 days, and original agenda business may be transacted whether quorum is present or not. Unfinished agenda may be postponed up to 30 days (bye-law 103).",
+      "typed": null,
+      "source_urls": [
+        "https://taxguru.in/corporate-law/maharashtra-co-operative-societies-amendment-rules-2026.html",
+        "https://adda.io/blog/wp-content/uploads/2022/02/maharashtra-co-operative-housing-society-bye-laws.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Maharashtra Co-operative Societies (Amendment) Rules, 2026 (Gazette notification 18 Jun 2026), new Rule 106C-13(3), as reproduced at https://taxguru.in/corporate-law/maharashtra-co-operative-societies-amendment-rules-2026.html (secondary reproduction; gazette PDF not seen) Rule 106C-13(3)(e); 2014 Model Bye-laws of Co-operative Housing Societies (Maharashtra), copy at https://adda.io/blog/wp-conte",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Exception flagged by a practitioner for redevelopment SGMs (2/3 quorum vs 51% rule)."
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "No proxy, power-of-attorney holder or authority-letter holder may attend or vote. Elections: 'no votes shall be allowed by proxy' (Rule 33). Bill 154B-11: every right to vote shall be exercised personally.",
+      "typed": null,
+      "source_urls": [
+        "https://adda.io/blog/wp-content/uploads/2022/02/maharashtra-co-operative-housing-society-bye-laws.pdf",
+        "https://consumerresourcesin.files.wordpress.com/2014/10/election_rules_final.pdf",
+        "https://prsindia.org/files/bills_acts/bills_states/maharashtra/2018/Bill%20no%2070%20of%202018%20MH.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "2014 Model Bye-laws of Co-operative Housing Societies (Maharashtra), copy at https://adda.io/blog/wp-content/uploads/2022/02/maharashtra-co-operative-housing-society-bye-laws.pdf (third-party host of the official text; official sahakarayukta.maharashtra.gov.in PDF URLs returned a server error) bye-law 105; Maharashtra Co-operative Societies (Election to Committee) Rules, 2014 (notification 11 Sep ",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Some commentary suggests a POA holder may attend; the bye-law text says otherwise."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "yes",
+      "typed": null,
+      "source_urls": [
+        "https://taxguru.in/corporate-law/maharashtra-co-operative-societies-amendment-rules-2026.html"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Maharashtra Co-operative Societies (Amendment) Rules, 2026 (Gazette notification 18 Jun 2026), new Rule 106C-13(3), as reproduced at https://taxguru.in/corporate-law/maharashtra-co-operative-societies-amendment-rules-2026.html (secondary reproduction; gazette PDF not seen) Rule 106C-13(3)(b) proviso",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Scope: MEETING PARTICIPATION. Members may attend GB meetings in person or by video conferencing/other audio-visual means provided by the society, capable of recording and recognising participation and storing proceedings with date and time; VC attendees count toward the 51% rule. Remote e-VOTING mechanics are not expressly regulated in text seen."
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Member may inspect books/registers/documents free of cost and obtain copies on fee (bye-law 23, s.32(1),(2)). Bill 154B-8: free inspection during office hours of bye-laws, records, books of accounts, correspondence excluding other members' personal information; copies within one month of fee.",
+      "typed": null,
+      "source_urls": [
+        "https://adda.io/blog/wp-content/uploads/2022/02/maharashtra-co-operative-housing-society-bye-laws.pdf",
+        "https://prsindia.org/files/bills_acts/bills_states/maharashtra/2018/Bill%20no%2070%20of%202018%20MH.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "2014 Model Bye-laws of Co-operative Housing Societies (Maharashtra), copy at https://adda.io/blog/wp-content/uploads/2022/02/maharashtra-co-operative-housing-society-bye-laws.pdf (third-party host of the official text; official sahakarayukta.maharashtra.gov.in PDF URLs returned a server error) bye-law 23; Maharashtra Co-operative Societies (Amendment) Bill No. 70 of 2018 (housing chapter, proposed",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Bye-law 172 sets copy fees; Chapter 154B enacted wording not verified"
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "value",
+      "text": "90",
+      "typed": {
+        "kind": "number",
+        "value": 90
+      },
+      "source_urls": [
+        "https://adda.io/blog/wp-content/uploads/2022/02/maharashtra-co-operative-housing-society-bye-laws.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "2014 Model Bye-laws of Co-operative Housing Societies (Maharashtra), copy at https://adda.io/blog/wp-content/uploads/2022/02/maharashtra-co-operative-housing-society-bye-laws.pdf (third-party host of the official text; official sahakarayukta.maharashtra.gov.in PDF URLs returned a server error) bye-law 109",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Committee finalises DRAFT minutes within 3 months of meeting; circulates within 15 days of the committee meeting that finalised them; members comment within 15 days; final minutes recorded at subsequent committee meeting. No hard statutory deadline for signed minutes found."
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "No retention period found in the bye-laws or rules text seen; bye-law 142 lists registers to be maintained and bye-law 124 requires records kept at society premises."
+    }
+  ]
+}

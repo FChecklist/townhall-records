@@ -1,0 +1,362 @@
+{
+  "schema_version": 1,
+  "id": "in-tn-apartment-ownership-act",
+  "pack_version": 1,
+  "country": "IN",
+  "country_name": "India",
+  "states": [
+    "TN"
+  ],
+  "state_name": "Tamil Nadu",
+  "body_type": "any",
+  "body_type_label": "Tamil Nadu Apartment Ownership Act 2022 + Tamil Nadu Apartment Ownership Rules 2024 (Model Bye-laws)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/india-b.json",
+    "records": [],
+    "line_a_id": "in-tn-apartment-ownership-act"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Tamil Nadu Apartment Ownership Act, 2022 (TN Act 44 of 2022); it repeals and re-enacts the TN Apartment Ownership Act 1994",
+      "typed": null,
+      "source_urls": [
+        "https://prsindia.org/files/bills_acts/bills_states/tamil-nadu/2022/BillNo32of2022TamilNadu.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "L.A. Bill No. 32 of 2022 (PRS) s.1, s.6, https://prsindia.org/files/bills_acts/bills_states/tamil-nadu/2022/BillNo32of2022TamilNadu.pdf",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "s.6 requires bye-laws covering meetings and quorum, election of the Board of Managers etc. The Bill text (L.A. Bill 32 of 2022) was read, not the enacted gazette; section numbers may differ in the enacted Act. Commencement is by notification."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Tamil Nadu Apartment Ownership Rules, 2024, made under s.30 of the Act, with Model Bye-laws (Schedule) and Annexure A (Reserved Matters)",
+      "typed": null,
+      "source_urls": [
+        "https://indiacode.gov.in/server/api/core/bitstreams/5d12114d-b8eb-4455-a2f8-52f511fadb4b/content",
+        "https://teamleaseregtech.com/updates/article/46956/govt-of-tamil-nadu-amended-the-tamil-nadu-apartment-ownership-rules-20/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Tamil Nadu Apartment Ownership Rules 2024 (G.O.Ms.No.171 H&UD dated 24 Sep 2024, Gazette Extraordinary No.303), Schedule: Model Bye-laws, https://indiacode.gov.in/server/api/core/bitstreams/5d12114d-b8eb-4455-a2f8-52f511fadb4b/content, rule 5 (bye-laws), Schedule model bye-laws 1-32; amendment note: https://teamleaseregtech.com/updates/article/46956/govt-of-tamil-nadu-amended-the-tamil-nadu-apartm",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Model bye-laws 1-32 read in the gazette text. A secondary summary (law-firm update, not opened in full) says a September 2025 amendment changed the bye-law requirement so bye-laws must fit the Act and Rules rather than follow the model, and added a minimum of three Board members. That amendment was NOT read."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Tamil Nadu Co-operative Societies Act 1983 and Tamil Nadu Societies Registration Act 1975",
+      "typed": null,
+      "source_urls": [
+        "https://indiacode.gov.in/server/api/core/bitstreams/5d12114d-b8eb-4455-a2f8-52f511fadb4b/content"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Tamil Nadu Apartment Ownership Rules 2024 (G.O.Ms.No.171 H&UD dated 24 Sep 2024, Gazette Extraordinary No.303), Schedule: Model Bye-laws, https://indiacode.gov.in/server/api/core/bitstreams/5d12114d-b8eb-4455-a2f8-52f511fadb4b/content, rule 7(1) proviso",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Older apartment associations in Tamil Nadu are often registered under these laws; the 2022 Act deems the executive committee of such a society to be the board of managers (Rules r.7(1) proviso). The co-operative and societies regimes were not read in this pack."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-general-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":21}",
+      "typed": {
+        "kind": "days",
+        "min": 21,
+        "max": null
+      },
+      "source_urls": [
+        "https://indiacode.gov.in/server/api/core/bitstreams/5d12114d-b8eb-4455-a2f8-52f511fadb4b/content"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Tamil Nadu Apartment Ownership Rules 2024 (G.O.Ms.No.171 H&UD dated 24 Sep 2024, Gazette Extraordinary No.303), Schedule: Model Bye-laws, https://indiacode.gov.in/server/api/core/bitstreams/5d12114d-b8eb-4455-a2f8-52f511fadb4b/content, model bye-law 9(2)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Notice by the President to every member at least 21 days before, stating place, date, hour and the business; may be sent by email or other electronic mode"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "board-of-managers-regular-meeting",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Tamil Nadu Apartment Ownership Rules 2024 (G.O.Ms.No.171 H&UD dated 24 Sep 2024, Gazette Extraordinary No.303), Schedule: Model Bye-laws, https://indiacode.gov.in/server/api/core/bitstreams/5d12114d-b8eb-4455-a2f8-52f511fadb4b/content, model bye-law 13(a)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "The model bye-law leaves the number of days blank ('[ ] days'), to be filled by the association; notice by email"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "general-body-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":7}",
+      "typed": {
+        "kind": "days",
+        "min": 7,
+        "max": null
+      },
+      "source_urls": [
+        "https://indiacode.gov.in/server/api/core/bitstreams/5d12114d-b8eb-4455-a2f8-52f511fadb4b/content"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Tamil Nadu Apartment Ownership Rules 2024 (G.O.Ms.No.171 H&UD dated 24 Sep 2024, Gazette Extraordinary No.303), Schedule: Model Bye-laws, https://indiacode.gov.in/server/api/core/bitstreams/5d12114d-b8eb-4455-a2f8-52f511fadb4b/content, model bye-law 8(2),(5)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "At least seven days before; day, hour, place and object; email allowed; notice also displayed on notice boards; no notice needed for an adjourned meeting"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special-general-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":7}",
+      "typed": {
+        "kind": "days",
+        "min": 7,
+        "max": null
+      },
+      "source_urls": [
+        "https://indiacode.gov.in/server/api/core/bitstreams/5d12114d-b8eb-4455-a2f8-52f511fadb4b/content"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Tamil Nadu Apartment Ownership Rules 2024 (G.O.Ms.No.171 H&UD dated 24 Sep 2024, Gazette Extraordinary No.303), Schedule: Model Bye-laws, https://indiacode.gov.in/server/api/core/bitstreams/5d12114d-b8eb-4455-a2f8-52f511fadb4b/content, model bye-law 10(2)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "At least seven days before, by the President, by email or otherwise; no business outside the notice"
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"fractionOfMembers\":\"one-third (general body and AGM, min 3); two-thirds (special general meeting, min 3); two-thirds for redevelopment special general meeting\"}",
+      "typed": null,
+      "source_urls": [
+        "https://indiacode.gov.in/server/api/core/bitstreams/5d12114d-b8eb-4455-a2f8-52f511fadb4b/content"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Tamil Nadu Apartment Ownership Rules 2024 (G.O.Ms.No.171 H&UD dated 24 Sep 2024, Gazette Extraordinary No.303), Schedule: Model Bye-laws, https://indiacode.gov.in/server/api/core/bitstreams/5d12114d-b8eb-4455-a2f8-52f511fadb4b/content, model bye-laws 8(4), 9(5), 10(6); rule 9(1) Explanation",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"general\":\"no notice needed for an adjourned meeting (8(5)); no adjourned-quorum rule is stated for the AGM/GBM\",\"special\":\"if no quorum within 30 minutes the Special General Meeting may be reconvened later the same day or the next day at the same place and quorum is not required, except for Reserved Matters; agenda cannot change; actions must be confirmed at the next general body meeting\"}",
+      "typed": null,
+      "source_urls": [
+        "https://indiacode.gov.in/server/api/core/bitstreams/5d12114d-b8eb-4455-a2f8-52f511fadb4b/content"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Tamil Nadu Apartment Ownership Rules 2024 (G.O.Ms.No.171 H&UD dated 24 Sep 2024, Gazette Extraordinary No.303), Schedule: Model Bye-laws, https://indiacode.gov.in/server/api/core/bitstreams/5d12114d-b8eb-4455-a2f8-52f511fadb4b/content, model bye-laws 10(7), 8(5)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":true,\"form\":\"written authority; proxy need not be a member\",\"limit\":\"no person may act as proxy for more than one member; proxy may only cast the votes authorised and cannot take part in the deliberations\"}",
+      "typed": null,
+      "source_urls": [
+        "https://indiacode.gov.in/server/api/core/bitstreams/5d12114d-b8eb-4455-a2f8-52f511fadb4b/content"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Tamil Nadu Apartment Ownership Rules 2024 (G.O.Ms.No.171 H&UD dated 24 Sep 2024, Gazette Extraordinary No.303), Schedule: Model Bye-laws, https://indiacode.gov.in/server/api/core/bitstreams/5d12114d-b8eb-4455-a2f8-52f511fadb4b/content, model bye-law 6(2)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"emailNotice\":true,\"onlineMeeting\":true,\"videoConference\":true}",
+      "typed": null,
+      "source_urls": [
+        "https://indiacode.gov.in/server/api/core/bitstreams/5d12114d-b8eb-4455-a2f8-52f511fadb4b/content"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Tamil Nadu Apartment Ownership Rules 2024 (G.O.Ms.No.171 H&UD dated 24 Sep 2024, Gazette Extraordinary No.303), Schedule: Model Bye-laws, https://indiacode.gov.in/server/api/core/bitstreams/5d12114d-b8eb-4455-a2f8-52f511fadb4b/content, model bye-laws 8(2),(6), 9(2),(8), 10(2)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "A member who cannot attend may take part by video-conference and that counts as attendance for casting a vote; if a meeting cannot be held physically it may be held online and the proceedings must be recorded; notices may go by email. Separate remote e-voting software rules are not stated."
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"for\":\"general body meeting by petition of one-fourth of members; special general meeting on request of the Board or one-fourth of members\",\"percentOfMembers\":25}",
+      "typed": null,
+      "source_urls": [
+        "https://indiacode.gov.in/server/api/core/bitstreams/5d12114d-b8eb-4455-a2f8-52f511fadb4b/content"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Tamil Nadu Apartment Ownership Rules 2024 (G.O.Ms.No.171 H&UD dated 24 Sep 2024, Gazette Extraordinary No.303), Schedule: Model Bye-laws, https://indiacode.gov.in/server/api/core/bitstreams/5d12114d-b8eb-4455-a2f8-52f511fadb4b/content, model bye-laws 8(1), 10(1); rule 9(1)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"accounts\":\"the Board must make provision for inspection of the accounts; audited annual financial statement to be published by 31 October each year and a copy kept; copy of audited accounts and auditor's report goes to the competent authority\"}",
+      "typed": null,
+      "source_urls": [
+        "https://indiacode.gov.in/server/api/core/bitstreams/5d12114d-b8eb-4455-a2f8-52f511fadb4b/content"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Tamil Nadu Apartment Ownership Rules 2024 (G.O.Ms.No.171 H&UD dated 24 Sep 2024, Gazette Extraordinary No.303), Schedule: Model Bye-laws, https://indiacode.gov.in/server/api/core/bitstreams/5d12114d-b8eb-4455-a2f8-52f511fadb4b/content, model bye-laws 12(2)(ii), 24(4), 25(1)-(2)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Tamil Nadu Apartment Ownership Rules 2024 (G.O.Ms.No.171 H&UD dated 24 Sep 2024, Gazette Extraordinary No.303), Schedule: Model Bye-laws, https://indiacode.gov.in/server/api/core/bitstreams/5d12114d-b8eb-4455-a2f8-52f511fadb4b/content, model bye-law 10(8)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "SGM minutes are drawn up by the Secretary and signed by the chair immediately or as early as possible; no day count"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Tamil Nadu Apartment Ownership Rules 2024 (G.O.Ms.No.171 H&UD dated 24 Sep 2024, Gazette Extraordinary No.303), Schedule: Model Bye-laws, https://indiacode.gov.in/server/api/core/bitstreams/5d12114d-b8eb-4455-a2f8-52f511fadb4b/content, model bye-laws 1-32 (keyword search)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "No retention period found in the model bye-laws read"
+    }
+  ]
+}

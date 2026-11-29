@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "id": "us-ri-condominium-act",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "RI"
+  ],
+  "state_name": "Rhode Island",
+  "body_type": "any",
+  "body_type_label": "Rhode Island Condominium Act (R.I. Gen. Laws 34-36.1) + Nonprofit Corporation Act default (7-6)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/usa-b.json",
+    "records": [],
+    "line_a_id": "us-ri-condominium-act"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[\"R.I.G.L. 34-36.1-3.08 to 3.10\",\"declaration\",\"bylaws\",\"R.I.G.L. ch. 7-6 (default for non-condominium HOAs)\"]",
+      "typed": null,
+      "source_urls": [
+        "https://vote.direct/hoa-voting-rules/rhode-island",
+        "https://www.grihak.com/hoa-laws/rhode-island"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://vote.direct/hoa-voting-rules/rhode-island ; https://www.grihak.com/hoa-laws/rhode-island",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Planned communities have no comprehensive statute (per summaries)."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual",
+      "status": "value",
+      "text": "{\"max\":60,\"min\":10}",
+      "typed": {
+        "kind": "days",
+        "min": 10,
+        "max": 60
+      },
+      "source_urls": [
+        "https://vote.direct/hoa-voting-rules/rhode-island",
+        "https://www.grihak.com/hoa-laws/rhode-island"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "34-36.1-3.08(a),(e) per https://vote.direct/hoa-voting-rules/rhode-island and https://www.grihak.com/hoa-laws/rhode-island",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Hand or prepaid mail to the unit; since 24 June 2025 also email or secure portal with the owner's written consent; remote-participation platform details must be in the notice."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "34-36.1-3.08",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_source_url",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "20% of the votes for electing the board, present in person or by proxy at the start, unless bylaws say otherwise; board 50%; no reduced adjourned quorum",
+      "typed": null,
+      "source_urls": [
+        "https://vote.direct/hoa-voting-rules/rhode-island"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": "34-36.1-3.09(a) per https://vote.direct/hoa-voting-rules/rhode-island",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": "GR flags the percentage 'verify'."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified"
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"board elections\":\"proxies not barred\",\"expiry\":\"one year unless shorter\",\"form\":\"void if undated or revocable without notice\",\"revocable\":\"only by actual notice to the presiding person\"}",
+      "typed": null,
+      "source_urls": [
+        "https://vote.direct/hoa-voting-rules/rhode-island"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": "34-36.1-3.10(b) per https://vote.direct/hoa-voting-rules/rhode-island",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": "Condominium; nonprofit default 11 months (7-6-20(b)). Single source."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "since 24 June 2025 meetings may be held fully or partly electronically notwithstanding the declaration, and owners may vote electronically including through voting platforms once a quorum is established",
+      "typed": null,
+      "source_urls": [
+        "https://vote.direct/hoa-voting-rules/rhode-island"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": "34-36.1-3.08(c),(d) per https://vote.direct/hoa-voting-rules/rhode-island",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": "Single source."
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified"
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "records within 30 days of written request",
+      "typed": null,
+      "source_urls": [
+        "https://www.grihak.com/hoa-laws/rhode-island"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": "34-36.1-3.18 per https://www.grihak.com/hoa-laws/rhode-island",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": "Single source."
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified"
+    }
+  ]
+}

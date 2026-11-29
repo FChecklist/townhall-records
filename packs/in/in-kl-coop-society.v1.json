@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "id": "in-kl-coop-society",
+  "pack_version": 1,
+  "country": "IN",
+  "country_name": "India",
+  "states": [
+    "KL"
+  ],
+  "state_name": "Kerala",
+  "body_type": "any",
+  "body_type_label": "Kerala co-operative housing society (Kerala Co-operative Societies Act 1969 + Rules 1969)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/india-b.json",
+    "records": [],
+    "line_a_id": "in-kl-coop-society"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Kerala Co-operative Societies Act 1969: s.28 (committee, term, quorum of committee), s.28A (reservation), s.28B (State Co-operative Election Commission), s.29 (annual general body), s.30 (special general body)",
+      "typed": null,
+      "source_urls": [
+        "https://faolex.fao.org/docs/pdf/ind119361.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Kerala Co-operative Societies Act 1969 (Act 21 of 1969, amended text, FAOLEX copy) https://faolex.fao.org/docs/pdf/ind119361.pdf",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Read in the amended FAOLEX text."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Kerala Co-operative Societies Rules 1969: r.13 (amalgamation), r.19 (voting), r.28 (right to vote), r.35 (election procedure), r.36 (special general body), r.39 (term)",
+      "typed": null,
+      "source_urls": [
+        "https://www.legitquest.com/act/the-kerala-co-operative-societies-rules-1969/DE4C"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Kerala Co-operative Societies Rules 1969 (LegitQuest consolidated text, currency date not shown) https://www.legitquest.com/act/the-kerala-co-operative-societies-rules-1969/DE4C",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Consolidated text with footnoted amendments; currency date not shown (a 2024 Second Amendment Rules exists, not read)."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: General body notice period and quorum for housing societies: not in the Act or Rules sections read; they sit in each society's bye-laws (Kerala model bye-laws not found). A study-site claim of '15 clear days' for general body notice could not be matched to any rule text. Kerala Apartment Ownership Act 1983 / Rules: not read here (coordinator read s.16)."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-general-body-meeting",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Kerala Co-operative Societies Rules 1969 (LegitQuest consolidated text, currency date not shown) https://www.legitquest.com/act/the-kerala-co-operative-societies-rules-1969/DE4C r.13(3)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "15 clear days is reported by a secondary study site only; no rule text found. Rules do require 15 clear days for the special meeting on amalgamation/division (r.13(3))."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "committee-meeting",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special-general-body-meeting",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read"
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Kerala Co-operative Societies Act 1969 (Act 21 of 1969, amended text, FAOLEX copy) https://faolex.fao.org/docs/pdf/ind119361.pdf s.28(5)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "General body quorum is set by bye-laws; no statutory fraction in the Act or Rules read. Committee quorum is just above 50% of committee members."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "A meeting summoned by the Registrar is valid even without the bye-law quorum. Ordinary adjourned-meeting rule: not read.",
+      "typed": null,
+      "source_urls": [
+        "https://www.legitquest.com/act/the-kerala-co-operative-societies-rules-1969/DE4C"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker",
+        "how_verified_not_recorded"
+      ],
+      "citation": "Kerala Co-operative Societies Rules 1969 (LegitQuest consolidated text, currency date not shown) https://www.legitquest.com/act/the-kerala-co-operative-societies-rules-1969/DE4C r.36(2)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: neither the Act text nor the Rules sections read mention proxy"
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not mentioned in the text read"
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: Rule 25 (members' right to inspect accounts) listed in the Rules contents; text not opened"
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not found"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: Rule 31 covers how long account books are kept; text not opened"
+    }
+  ]
+}

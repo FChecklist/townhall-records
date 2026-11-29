@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "id": "gb-england-and-wales-resident-management-company-rmc-freehold-management-company",
+  "pack_version": 1,
+  "country": "GB",
+  "country_name": "United Kingdom",
+  "states": [
+    "ENG",
+    "WLS"
+  ],
+  "state_name": "England and Wales",
+  "body_type": "resident-management-company-rmc-freehold-management-company",
+  "body_type_label": "Resident management company (RMC) / freehold management company (private company)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-countries",
+    "file": "MASTER-countries.csv",
+    "records": [
+      22
+    ],
+    "line_a_id": null
+  },
+  "notes": "legislation.gov.uk pages could not be fetched; s307/s303/s318 taken from search snippets and explanatory notes. Not legal advice.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Companies Act 2006 Part 13 ch.3 (ss301-335); company's own articles",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/2006/46/part/13/chapter/3"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2006",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "AGM not required by statute for private companies (s336 AGM duty is for public companies); lease or articles may require one",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/2006/46/part/13/chapter/3"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2006",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "14 days minimum for general meetings (s307); articles may lengthen; shorter notice if 90% of voting rights agree (s307 per explanatory notes)",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/2006/46/part/13/chapter/3"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2006",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Two qualifying persons unless articles differ (s318(2)); one if single member",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/2006/46/part/13/chapter/3"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2006",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2006",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "empty_cell",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Member may appoint proxy (s324)",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/2006/46/part/13/chapter/3"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2006",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Act does not itself ban virtual/hybrid meetings; articles govern (not verified in text)",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/2006/46/part/13/chapter/3"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker",
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2006",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Per articles; written resolutions possible (ss288-300, statute knowledge)",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/2006/46/part/13/chapter/3"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2006",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Poll may be demanded (ss321-322, statute knowledge); secret ballot not specified - articles",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/2006/46/part/13/chapter/3"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2006",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Per articles; directors' duties ss171-177",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/2006/46/part/13/chapter/3"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2006",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Directors (s302); members with 5% of voting rights can require a meeting (s303; 10% if a requisitioned meeting was held within 12 months - per explanatory notes snippet)",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/2006/46/part/13/chapter/3"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2006",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Members may inspect minutes of general meetings (s358) and register of members (s116) - statute knowledge, not verified",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/2006/46/part/13/chapter/3"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker",
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2006",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Companies House; First-tier Tribunal for lease disputes",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/2006/46/part/13/chapter/3"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2006",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    }
+  ]
+}

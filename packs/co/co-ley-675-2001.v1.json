@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "id": "co-ley-675-2001",
+  "pack_version": 1,
+  "country": "CO",
+  "country_name": "Colombia",
+  "states": [],
+  "state_name": null,
+  "body_type": "any",
+  "body_type_label": "Colombia: Ley 675 de 2001, Regimen de propiedad horizontal - asamblea general",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/world-b.json",
+    "records": [],
+    "line_a_id": "co-ley-675-2001"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[\"Ley 675 de 2001 (arts 37-52 on assembly, council, administrator; arts 39-45 read)\"]",
+      "typed": null,
+      "source_urls": [
+        "https://leyes.co/el_regimen_de_propiedad_horizontal/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Ley 675 de 2001 https://leyes.co/el_regimen_de_propiedad_horizontal/ (arts 41, 42, 44, 45); arts 39-40 via search summary of actualicese.com",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Read on a legal text aggregator (leyes.co), not the official gazette; arts 39-40 only via a search summary."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "More than half (50%+1) of the ownership coefficients, unless the law or regulation sets a higher quorum (art.45)",
+      "typed": null,
+      "source_urls": [
+        "https://leyes.co/el_regimen_de_propiedad_horizontal/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Ley 675 de 2001 https://leyes.co/el_regimen_de_propiedad_horizontal/ (arts 41, 42, 44, 45); arts 39-40 via search summary of actualicese.com",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Second call on the third business day after the first; validly decides with a plural number of owners whatever the coefficients represented; the regulation may set otherwise (art.41)",
+      "typed": null,
+      "source_urls": [
+        "https://leyes.co/el_regimen_de_propiedad_horizontal/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Ley 675 de 2001 https://leyes.co/el_regimen_de_propiedad_horizontal/ (arts 41, 42, 44, 45); arts 39-40 via search summary of actualicese.com",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "The first notice must state this."
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":true}",
+      "typed": null,
+      "source_urls": [
+        "https://leyes.co/el_regimen_de_propiedad_horizontal/"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": "Ley 675 de 2001 https://leyes.co/el_regimen_de_propiedad_horizontal/ (arts 41, 42, 44, 45); arts 39-40 via search summary of actualicese.com",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": "Owners 'or their representatives or delegates' may take part (art.42). Limits not read."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Non-presential meetings allowed by any simultaneous or successive medium if provable; quorum still applies; the revisor fiscal certifies the sequence; proof of sender, content, time and copy of the convocation required (art.42). A decision is ineffective if an owner does not take part in the exchange (art.44).",
+      "typed": null,
+      "source_urls": [
+        "https://leyes.co/el_regimen_de_propiedad_horizontal/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Ley 675 de 2001 https://leyes.co/el_regimen_de_propiedad_horizontal/ (arts 41, 42, 44, 45); arts 39-40 via search summary of actualicese.com",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified in this pass"
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified in this pass"
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "value",
+      "text": "10",
+      "typed": {
+        "kind": "number",
+        "value": 10
+      },
+      "source_urls": [
+        "https://leyes.co/el_regimen_de_propiedad_horizontal/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Ley 675 de 2001 https://leyes.co/el_regimen_de_propiedad_horizontal/ (arts 41, 42, 44, 45); arts 39-40 via search summary of actualicese.com",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "For non-presential decisions only: minutes recorded, signed by the legal representative and communicated to owners within 10 days (art.44). Ordinary minutes: not read."
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified in this pass"
+    }
+  ]
+}

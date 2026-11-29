@@ -1,0 +1,271 @@
+{
+  "schema_version": 1,
+  "id": "us-fl",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "FL"
+  ],
+  "state_name": "Florida",
+  "body_type": "any",
+  "body_type_label": "Florida HOA Act, Chapter 720",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "rule-packs.json",
+    "records": [],
+    "line_a_id": "us-fl"
+  },
+  "notes": null,
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[\"declaration\",\"articles\",\"bylaws\",\"rules\"]",
+      "typed": null,
+      "source_urls": [
+        "https://www.flsenate.gov/Laws/Statutes/2025/720.306"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://www.flsenate.gov/Laws/Statutes/2025/720.306",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "2025 text via flsenate.gov; fetch tool summarised the text, spot-check against statute"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual",
+      "status": "value",
+      "text": "{\"min\":14}",
+      "typed": {
+        "kind": "days",
+        "min": 14,
+        "max": null
+      },
+      "source_urls": [
+        "https://www.flsenate.gov/Laws/Statutes/2025/720.306"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "720.306(5) | https://www.flsenate.gov/Laws/Statutes/2025/720.306",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": "board",
+      "status": "value",
+      "text": "48 hours posted (with agenda); 14 days for special assessments/rule amendments; 7 days if mailed instead of posted",
+      "typed": null,
+      "source_urls": [
+        "https://www.flsenate.gov/Laws/Statutes/2025/720.303"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "720.303(2)(c) | https://www.flsenate.gov/Laws/Statutes/2025/720.303",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "emergency exempt"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special",
+      "status": "value",
+      "text": "{\"min\":14}",
+      "typed": {
+        "kind": "days",
+        "min": 14,
+        "max": null
+      },
+      "source_urls": [
+        "https://www.flsenate.gov/Laws/Statutes/2025/720.306"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "720.306(5) | https://www.flsenate.gov/Laws/Statutes/2025/720.306",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "30% of total voting interests unless bylaws set lower",
+      "typed": null,
+      "source_urls": [
+        "https://www.flsenate.gov/Laws/Statutes/2025/720.306"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "720.306(1)(a) | https://www.flsenate.gov/Laws/Statutes/2025/720.306",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "https://www.flsenate.gov/Laws/Statutes/2025/720.306",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Adjournment to new date must be announced or noticed under 720.303(2); adjourned quorum not stated"
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":\"unless documents provide otherwise\",\"expiry\":\"effective only for that meeting; expires 90 days after meeting\",\"form\":\"dated, states meeting date/time/place, signed, revocable\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.flsenate.gov/Laws/Statutes/2025/720.306"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "720.306(8)(a) | https://www.flsenate.gov/Laws/Statutes/2025/720.306",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "yes",
+      "typed": null,
+      "source_urls": [
+        "https://www.flsenate.gov/Laws/Statutes/2025/720.317"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "720.317 (ch. 2015-97, 2024-221) | https://www.flsenate.gov/Laws/Statutes/2025/720.317",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Online voting if member consents, system authenticates identity, protects vote integrity, issues receipt, separates identity from secret ballots, device test >=14 days before; board resolution noticed 14 days; e-voters count for quorum"
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "available within 10 business days of written request; min damages $50/day up to 10 days on willful noncompliance; 100+ parcels must have owner website portal since 1 Jan 2025",
+      "typed": null,
+      "source_urls": [
+        "https://www.flsenate.gov/Laws/Statutes/2025/720.303"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "720.303(4)-(5) | https://www.flsenate.gov/Laws/Statutes/2025/720.303",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "no deadline found; minutes kept in writing with each director vote recorded (720.303(3))"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"ballots\":1,\"directorCertificates\":5,\"officialRecords\":7}",
+      "typed": null,
+      "source_urls": [
+        "https://www.flsenate.gov/Laws/Statutes/2025/720.303"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "720.303(4)(a), 720.3033(1)(c) | https://www.flsenate.gov/Laws/Statutes/2025/720.303",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    }
+  ]
+}

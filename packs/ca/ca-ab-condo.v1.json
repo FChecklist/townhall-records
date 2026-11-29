@@ -1,0 +1,319 @@
+{
+  "schema_version": 1,
+  "id": "ca-ab-condo",
+  "pack_version": 1,
+  "country": "CA",
+  "country_name": "Canada",
+  "states": [
+    "AB"
+  ],
+  "state_name": "Alberta",
+  "body_type": "any",
+  "body_type_label": "Alberta - Condominium Property Act + Regulation (Schedule 4 default bylaws)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/canada.json",
+    "records": [],
+    "line_a_id": "ca-ab-condo"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condominium Property Act, RSA 2000 c.C-22",
+      "typed": null,
+      "source_urls": [
+        "https://kings-printer.alberta.ca/documents/Acts/C22.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Condominium Property Act, RSA 2000 c.C-22, current as of 14 May 2026 (https://kings-printer.alberta.ca/documents/Acts/C22.pdf)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Read ss.1(1)(r),(x), 26-31, 45."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condominium Property Regulation AR 168/2000: Part 2.2 (proxies, ss.31.2-31.6) and Schedule 4 (default bylaws)",
+      "typed": null,
+      "source_urls": [
+        "https://kings-printer.alberta.ca/documents/Regs/2000_168.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Condominium Property Regulation, AR 168/2000 (https://kings-printer.alberta.ca/documents/Regs/2000_168.pdf) ss.31.2-31.6, Sched.4",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Schedule 4 bylaws apply to a corporation only until it replaces them by special resolution and registers new bylaws (Act s.33); many corporations have their own bylaws, so quorum, term and order-of-business values below are DEFAULTS."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-general-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":14}",
+      "typed": {
+        "kind": "days",
+        "min": 14,
+        "max": null
+      },
+      "source_urls": [
+        "https://kings-printer.alberta.ca/documents/Acts/C22.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Condominium Property Act, RSA 2000 c.C-22, current as of 14 May 2026 (https://kings-printer.alberta.ca/documents/Acts/C22.pdf) s.30(3),(4), 30.2",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Written notice to each owner (and notified mortgagees) no less than 14 days before; financial statements, reserve-fund report and budget also at least 14 days before. Failure to give proper notice does not invalidate anything if a reasonable attempt was made (s.30.2)."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "board-meeting",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not read"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special-general-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":14}",
+      "typed": {
+        "kind": "days",
+        "min": 14,
+        "max": null
+      },
+      "source_urls": [
+        "https://kings-printer.alberta.ca/documents/Acts/C22.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Condominium Property Act, RSA 2000 c.C-22, current as of 14 May 2026 (https://kings-printer.alberta.ca/documents/Acts/C22.pdf) s.30.1(1),(5)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Notice must state the purpose and proposed wording of any resolution."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"percentOfOwners\":25}",
+      "typed": null,
+      "source_urls": [
+        "https://kings-printer.alberta.ca/documents/Regs/2000_168.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Condominium Property Regulation, AR 168/2000 (https://kings-printer.alberta.ca/documents/Regs/2000_168.pdf) Sched.4 bylaw 20",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Default bylaw 20(2): not less than 25% of all persons with a right to receive notice, in person or by proxy."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"minHoursLater\":168,\"noQuorum\":true}",
+      "typed": null,
+      "source_urls": [
+        "https://kings-printer.alberta.ca/documents/Regs/2000_168.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Condominium Property Regulation, AR 168/2000 (https://kings-printer.alberta.ca/documents/Regs/2000_168.pdf) Sched.4 bylaw 20(3)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "If no quorum within 30 minutes the meeting stands adjourned to the same day next week, same place and time; at the adjourned meeting those present or represented by proxy form the quorum. Default bylaw."
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":true,\"form\":\"electronic or hard copy with owner/unit, proxy name, date, signature\",\"limit\":\"proxy may go to any individual (not a minor or non-individual); invalid if given to the condominium manager or an employee of the corporation/management company unless limited to establishing quorum; only the latest proxy for a unit counts; expires at the earliest of its stated date, 6 months, or when the giver stops owning\",\"proxyHolderCannotTransfer\":true}",
+      "typed": null,
+      "source_urls": [
+        "https://kings-printer.alberta.ca/documents/Regs/2000_168.pdf",
+        "https://kings-printer.alberta.ca/documents/Acts/C22.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Condominium Property Regulation, AR 168/2000 (https://kings-printer.alberta.ca/documents/Regs/2000_168.pdf) ss.31.2-31.5; Sched.4 bylaw 28; Condominium Property Act, RSA 2000 c.C-22, current as of 14 May 2026 (https://kings-printer.alberta.ca/documents/Acts/C22.pdf) s.26(4)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "No limit on the number of proxies one person may hold was found."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":true,\"detail\":\"Unless the bylaws expressly say otherwise, a person may attend by electronic means, a meeting may be entirely electronic, and voting may be by any electronic/telephonic method the corporation makes available; attendee is deemed present. In-person meetings must be in the municipality unless an ordinary resolution moves them. Resolutions may also be passed in writing (ordinary: signed by majority; special: 75% in writing).\"}",
+      "typed": null,
+      "source_urls": [
+        "https://kings-printer.alberta.ca/documents/Acts/C22.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Condominium Property Act, RSA 2000 c.C-22, current as of 14 May 2026 (https://kings-printer.alberta.ca/documents/Acts/C22.pdf) ss.31(1),(2), 26(6)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"deadlineDays\":30,\"percentOfUnitFactors\":15}",
+      "typed": null,
+      "source_urls": [
+        "https://kings-printer.alberta.ca/documents/Acts/C22.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Condominium Property Act, RSA 2000 c.C-22, current as of 14 May 2026 (https://kings-printer.alberta.ca/documents/Acts/C22.pdf) s.30.1(2),(4)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "A mortgagee may inspect minutes of board and general meetings on 10 days' written notice; the owner-inspection rule was not located",
+      "typed": null,
+      "source_urls": [
+        "https://kings-printer.alberta.ca/documents/Acts/C22.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Condominium Property Act, RSA 2000 c.C-22, current as of 14 May 2026 (https://kings-printer.alberta.ca/documents/Acts/C22.pdf) s.45",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Mortgagee right is s.45."
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: no deadline found in the sections read"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "value",
+      "text": "7",
+      "typed": {
+        "kind": "number",
+        "value": 7
+      },
+      "source_urls": [
+        "https://kings-printer.alberta.ca/documents/Regs/2000_168.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Condominium Property Regulation, AR 168/2000 (https://kings-printer.alberta.ca/documents/Regs/2000_168.pdf) retention table row for s.20.52(1)(h)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Approved minutes of general meetings and board meetings: 7 years after creation (a retention table in the Regulation; table title not recorded - read as a row)."
+    }
+  ]
+}

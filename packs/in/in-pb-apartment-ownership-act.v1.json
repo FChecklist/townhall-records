@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "id": "in-pb-apartment-ownership-act",
+  "pack_version": 1,
+  "country": "IN",
+  "country_name": "India",
+  "states": [
+    "PB"
+  ],
+  "state_name": "Punjab",
+  "body_type": "any",
+  "body_type_label": "Punjab apartment owners' association (Punjab Apartment Ownership Act 1995 + Rules 1995 model bye-laws)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/india-b.json",
+    "records": [],
+    "line_a_id": "in-pb-apartment-ownership-act"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Punjab Apartment Ownership Act, 1995 (Act 13 of 1995)",
+      "typed": null,
+      "source_urls": [
+        "https://prsindia.org/files/bills_acts/acts_states/punjab/1995/Act%20No.%2013%20of%201995%20Punjab.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Punjab Apartment Ownership Act 1995 (Act 13 of 1995), PRS copy https://prsindia.org/files/bills_acts/acts_states/punjab/1995/Act%20No.%2013%20of%201995%20Punjab.pdf, ss.17, 18, 20",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "s.17: association of apartment owners, registered by the Competent Authority; s.18: tenant co-partnership / service co-operative housing societies are deemed to be the association; s.20: association makes bye-laws at first meeting per the State Government's model bye-laws; departure only with prior approval of the Competent Authority; no bye-laws or amendment valid unless approved and registered; model bye-laws must provide that one-third of Board members retire annually and cover calling meetings and quorum. (Section 20, not s.38, is the bye-law section; s.38 is rule-making.)"
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Punjab Apartment Ownership Rules, 1995 - Schedule: Apartment Ownership Association Model Bye-laws, 1995",
+      "typed": null,
+      "source_urls": [
+        "https://indiankanoon.org/doc/104937576/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Punjab Apartment Ownership Rules 1995 (Gazette Pt 3, 1.12.1995), Schedule = Apartment Ownership Association Model Bye-laws 1995, text on https://indiankanoon.org/doc/104937576/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Rule 9 says the model bye-laws are as in the Schedule. Indian Kanoon copy, which says the original publication could not be verified."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Punjab Apartment and Property Regulation Act, 1995 (Act 14 of 1995)",
+      "typed": null,
+      "source_urls": [
+        "https://prsindia.org/files/bills_acts/acts_states/punjab/1995/Act14of1995PB.pdf"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://prsindia.org/files/bills_acts/acts_states/punjab/1995/Act14of1995PB.pdf (named by search; not opened)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": "Builder/promoter regulation; links to the Ownership Act through its definition of 'association'. No meeting rules read."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "board-of-directors-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":3}",
+      "typed": {
+        "kind": "days",
+        "min": 3,
+        "max": null
+      },
+      "source_urls": [
+        "https://indiankanoon.org/doc/104937576/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Punjab Apartment Ownership Rules 1995 (Gazette Pt 3, 1.12.1995), Schedule = Apartment Ownership Association Model Bye-laws 1995, text on https://indiankanoon.org/doc/104937576/, bye-law 14(2)(b)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "At least three days (the printed sentence is incomplete: 'personally or by giving at least three days prior')."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "general-body-meeting-annual-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":15}",
+      "typed": {
+        "kind": "days",
+        "min": 15,
+        "max": null
+      },
+      "source_urls": [
+        "https://indiankanoon.org/doc/104937576/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Punjab Apartment Ownership Rules 1995 (Gazette Pt 3, 1.12.1995), Schedule = Apartment Ownership Association Model Bye-laws 1995, text on https://indiankanoon.org/doc/104937576/, bye-law 10(5)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "At least fifteen days' clear notice, giving date, place, time and agenda; by notice book with signatures, postal certificate, or a copy pasted at a conspicuous place in the building."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"board\":\"one-third of directors, minimum three\",\"generalBody\":\"one-third of total members, subject to a minimum of five\"}",
+      "typed": null,
+      "source_urls": [
+        "https://indiankanoon.org/doc/104937576/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Punjab Apartment Ownership Rules 1995 (Gazette Pt 3, 1.12.1995), Schedule = Apartment Ownership Association Model Bye-laws 1995, text on https://indiankanoon.org/doc/104937576/, bye-laws 11(1), 14(4)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"noQuorum\":true}",
+      "typed": null,
+      "source_urls": [
+        "https://indiankanoon.org/doc/104937576/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Punjab Apartment Ownership Rules 1995 (Gazette Pt 3, 1.12.1995), Schedule = Apartment Ownership Association Model Bye-laws 1995, text on https://indiankanoon.org/doc/104937576/, bye-law 11(2)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "If no quorum, the meeting stands adjourned to a date, time and place fixed by the President and no quorum is needed for the same business at the adjourned meeting. No minimum gap in hours."
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not read / not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: proxy voting not mentioned in the Punjab model bye-laws"
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not read / not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not mentioned"
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"percentOfMembers\":25}",
+      "typed": null,
+      "source_urls": [
+        "https://indiankanoon.org/doc/104937576/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Punjab Apartment Ownership Rules 1995 (Gazette Pt 3, 1.12.1995), Schedule = Apartment Ownership Association Model Bye-laws 1995, text on https://indiankanoon.org/doc/104937576/, bye-law 10(3)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Requisition signed by at least one-fourth of members, recommended by the Board."
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"auditedFinancialStatement\":\"open to inspection of any member during office hours\",\"minutesAndRegisters\":\"not stated\"}",
+      "typed": null,
+      "source_urls": [
+        "https://indiankanoon.org/doc/104937576/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker",
+        "how_verified_not_recorded"
+      ],
+      "citation": "Punjab Apartment Ownership Rules 1995 (Gazette Pt 3, 1.12.1995), Schedule = Apartment Ownership Association Model Bye-laws 1995, text on https://indiankanoon.org/doc/104937576/, bye-law 26(4)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Punjab Apartment Ownership Rules 1995 (Gazette Pt 3, 1.12.1995), Schedule = Apartment Ownership Association Model Bye-laws 1995, text on https://indiankanoon.org/doc/104937576/, bye-law 15(4); Punjab Apartment Ownership Act 1995 (Act 13 of 1995), PRS copy https://prsindia.org/files/bills_acts/acts_states/punjab/1995/Act%20No.%2013%20of%201995%20Punjab.pdf s.20(4)(i)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "No deadline. Secretary keeps the minutes of the Board and the Association (bye-law 15(4)). Act s.20(4)(i): two separate minute books."
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Punjab Apartment Ownership Rules 1995 (Gazette Pt 3, 1.12.1995), Schedule = Apartment Ownership Association Model Bye-laws 1995, text on https://indiankanoon.org/doc/104937576/, bye-law 26",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "No retention period. Audited statement published by 31 July, copy to Competent Authority by 15 August."
+    }
+  ]
+}

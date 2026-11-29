@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "id": "us-nm-any",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "NM"
+  ],
+  "state_name": "New Mexico",
+  "body_type": "any",
+  "body_type_label": null,
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-us-states",
+    "file": "MASTER-us-states.csv",
+    "records": [
+      404,
+      405,
+      406,
+      407,
+      408,
+      409,
+      410,
+      411,
+      412,
+      413,
+      414,
+      415,
+      416
+    ],
+    "line_a_id": null
+  },
+  "notes": null,
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "HOAs/planned communities: Homeowner Association Act NMSA 47-16-1 et seq. (2013; coverage of older/small associations not re-verified). Condos: Uniform Condominium Act is NMSA 47-7C (sections -8 meetings, -9 quorum, -10 voting/proxies); 47-7A is a separate older condo statute not re-verified. Nonprofit Corporation Act 53-8 applies to nonprofit-incorporated associations. UCIOA/UPCA not adopted.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/nm/chapter-47-property-law/nm-st-sect-47-7c-9/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "NMSA 47-16-1 et seq.; 47-7C-1 et seq.; 53-8",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "HOA Act: annual meeting at least once every 13 months (47-16-17(A)). Condo (47-7C-8): meeting at least once each year.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/nm/chapter-47-property-law/nm-st-sect-47-16-17/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "NMSA 47-16-17(A); 47-7C-8",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "HOA Act: written notice (electronic, hand or mail) 10-50 days before annual/special meeting regardless of documents; special meeting notice states purpose; board meetings: 48 hours notice (longer if documents require) with drafts of proposed policy resolutions (47-16-17). Condo: 10-60 days, email only with advance consent; agenda must include proposed amendments, budget changes, removal of directors/officers (47-7C-8).",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/nm/chapter-47-property-law/nm-st-sect-47-16-17/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "NMSA 47-16-17; 47-7C-8",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "HOA Act: no quorum percentage found in the Act, documents govern; proxy and absentee votes count toward quorum (47-16-9(E)). Condo: unless bylaws say otherwise, 20% of votes present (in person, proxy or remote electronic means) for association; 50% of board for board meetings (47-7C-9).",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/nm/chapter-47-property-law/nm-st-sect-47-7c-9/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "NMSA 47-16-9(E); 47-7C-9",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "HOA Act: associations must allow in-person, absentee ballot, or proxy; proxy dated and signed by lot owner, revocable by notice to presiding person, valid only for the meeting where cast; no paying anyone to collect proxies (47-16-9(A)-(C)). Condo: proxy ends 1 year after date unless shorter, void if undated, revoked only by actual notice to presiding person (47-7C-10).",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/nm/chapter-47-property-law/nm-st-sect-47-16-9/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "NMSA 47-16-9; 47-7C-10",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "HOA Act: no express remote-meeting provision found in 47-16-17 (board notice may be electronic). Condos: SB 72 (2025, Ch. 62, signed April 2025, eff. about June 20, 2025) lets nonprofit condominium associations meet and vote by simultaneous remote electronic means, counts remote attendance toward quorum, allows email notice with advance consent (amends 47-7C-8, -9 and Nonprofit Corp Act per fiscal report; section list differs across sources).",
+      "typed": null,
+      "source_urls": [
+        "https://www.nmlegis.gov/Sessions/25%20Regular/bills/senate/SB0072.html"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "NMSA 47-16-17; 47-7C-8, -9; SB 72 (2025) Ch. 62",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "HOA Act: absentee ballots allowed 'or some other form of delivery'; bylaws may allow mail elections for directors/officers; ballots counted by neutral third party or volunteer committee (not board members/candidates in contested election) (47-16-9(A),(D),(F)). No express electronic-voting provision. Condo: remote electronic attendance/voting per SB 72 (2025).",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/nm/chapter-47-property-law/nm-st-sect-47-16-9/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "NMSA 47-16-9; SB 72 (2025)",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "NMSA 47-16-9",
+      "source_year": null,
+      "verified_how": "not_found",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "cell",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "HOA Act: mail elections if bylaws allow; neutral counting (47-16-9); removal of a board member by 2/3 of eligible owners attending a quorate meeting if documents have no removal process (47-16-8.1); declarant may not use cumulative/class voting to evade Act limits (47-16-8, secondary). Terms, nominations, candidate notice: documents govern (not found in Act). Condo: removal proposal must be on meeting agenda (47-7C-8).",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/nm/chapter-47-property-law/nm-st-sect-47-16-8-1/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": "NMSA 47-16-8, 8.1, 9; 47-7C-8",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "HOA Act: no caller or threshold in 47-16-17 (notice must state purpose), documents govern. Condo: president, majority of executive board, or owners with 20% of votes (bylaws may lower) (47-7C-8). HOA and condo differ.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/nm/chapter-47-property-law/nm-st-sect-47-7c-8/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "NMSA 47-16-17; 47-7C-8",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "HOA Act: lot owner may examine records within 10 business days of written request; no fee to view, copies max $0.10/page; covers declaration, bylaws, names and addresses of all members, 5 years of non-executive minutes, budget, financials, contracts, insurance, electronic board action records; executive-session minutes excluded (47-16-5). Failure creates presumption of willful noncompliance; owner recovers greater of actual damages or $50 per calendar day from 11th business day.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/nm/chapter-47-property-law/nm-st-sect-47-16-5/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "NMSA 47-16-5",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[registration_regulator] HOA must record a notice of homeowner association with the county clerk within 30 days after the declaration is recorded (pre-July 2013 associations by June 30, 2014); include PRC number if any. If not recorded, authority to charge assessments, fines and enforce liens is suspended (47-16-4). No state agency regulator found. || [key_penalties] HOA Act: $50/day or actual damages for record-access failure (47-16-5); suspension of assessment/lien authority if notice not recorded (47-16-4); court may award attorney fees where documents allow fee recovery (47-16-14). No fine schedule or agency enforcement found.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/nm/chapter-47-property-law/nm-st-sect-47-16-4/",
+        "https://codes.findlaw.com/nm/chapter-47-property-law/nm-st-sect-47-16-14/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "NMSA 47-16-4; NMSA 47-16-4, 5, 14",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "recent_changes",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Enacted: SB 72 (2025, Ch. 62) condo remote meetings. Died: SB 239 (2025, lot-owner complaint route to Attorney General; postponed indefinitely), HB 232 (2025, ban on sale/transfer fee; dead). HB 17 (2026): CAI says ADU bill died in committee; HOAMCO labels it 'enacted' with HOA Act governance amendments - conflicting, unresolved. 2026 SB 96 (HOAs may not bar home-based child care) passed, awaiting governor as of 3/6/26, final status unconfirmed. No confirmed change to HOA Act meeting/election rules.",
+      "typed": null,
+      "source_urls": [
+        "https://advocacy.caionline.org/2026-new-mexico-end-of-session-report/"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": "SB 72; SB 239; HB 232; HB 17; SB 96",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "cell",
+      "note": null
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "id": "uk-ew-commonhold",
+  "pack_version": 1,
+  "country": "GB",
+  "country_name": "United Kingdom",
+  "states": [
+    "ENG"
+  ],
+  "state_name": "England",
+  "body_type": "any",
+  "body_type_label": "England & Wales - commonhold association (Commonhold and Leasehold Reform Act 2002 Part 1 + Commonhold Regulations 2004)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/uk-asia-a.json",
+    "records": [],
+    "line_a_id": "uk-ew-commonhold"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Commonhold and Leasehold Reform Act 2002 Part 1 (ss.34-36, Schedule 3)",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/2002/15/section/34-36",
+        "https://www.legislation.gov.uk/ukpga/2002/15/schedule/3"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Commonhold and Leasehold Reform Act 2002, https://www.legislation.gov.uk/ukpga/2002/15/section/34-36 ; https://www.legislation.gov.uk/ukpga/2002/15/schedule/3",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Read ss.34-36 and Schedule 3 paras 1-13. The association is a private company limited by guarantee (s.34(1)); its members are the unit-holders (Sch 3 paras 5-12); Companies Act 2006 s.20 default model articles do NOT apply (Sch 3 para 2(6)). Regulations prescribe the articles and the commonhold community statement (CCS)."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified; https://www.legislation.gov.uk/uksi/2004/1829/schedule/2/made (image-only)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Commonhold Regulations 2004 (SI 2004/1829) Schedule 2 (articles) and Schedule 3 (CCS) - these hold the actual notice period, quorum, voting and director rules. The legislation.gov.uk 'as made' schedules are scanned images with no text layer and I could not obtain a readable copy; secondary pages (lease-advice.org returned 403; vLex failed). Also the Commonhold and Leasehold Reform Act 2024 reforms and the Commonhold (Amendment) Regulations 2009 (SI 2009/2363) were not read."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-and-other-general-meetings",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: Schedule 2 articles not readable (Commonhold (Amendment) Regulations 2009 let an association lengthen the notice periods in article 21 and change the proportion in articles 16 and 61 - numbers not seen)"
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: articles (Commonhold Regulations 2004 Sch 2) not readable; a secondary summary says a quorum applies to all general meetings but gave no figure."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: articles not readable."
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":\"permitted if the articles or the CCS provide for it\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/2002/15/section/36"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Commonhold and Leasehold Reform Act 2002, https://www.legislation.gov.uk/ukpga/2002/15/section/36",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "s.36(3): a vote is cast whether in person or in accordance with a provision for voting by post, by proxy or otherwise contained in the articles or the CCS. s.36(2): every member must be given an opportunity to vote."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not read."
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not read. (Companies Act 2006 s.303 gives members of any company the right to require a meeting at 5% of the voting rights; whether the commonhold articles change this was not checked.)"
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not read."
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not read."
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not read (Companies Act 2006 s.355 ten-year minute-keeping applies to every company)."
+    }
+  ]
+}

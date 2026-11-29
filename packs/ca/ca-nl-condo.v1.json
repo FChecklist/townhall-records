@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "id": "ca-nl-condo",
+  "pack_version": 1,
+  "country": "CA",
+  "country_name": "Canada",
+  "states": [
+    "NL"
+  ],
+  "state_name": "Newfoundland and Labrador",
+  "body_type": "any",
+  "body_type_label": "Newfoundland and Labrador - Condominium Act, 2009",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/canada.json",
+    "records": [],
+    "line_a_id": "ca-nl-condo"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condominium Act, 2009, SNL 2009 c.C-29.1 (with amendments to 2022 c.12)",
+      "typed": null,
+      "source_urls": [
+        "https://www.assembly.nl.ca/legislation/sr/statutes/c29-1.htm"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Condominium Act, 2009, SNL 2009 c.C-29.1 (House of Assembly consolidation, https://www.assembly.nl.ca/legislation/sr/statutes/c29-1.htm)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "ss.18.1, 19.1, 20, 21, 23, 27-30, 35 read. Condominium Regulations NOT read."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-general-meeting",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Condominium Act, 2009, SNL 2009 c.C-29.1 (House of Assembly consolidation, https://www.assembly.nl.ca/legislation/sr/statutes/c29-1.htm)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "No notice period or content rule found in the Act text; may be in the regulations/by-laws - not verified."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"percentOfCommonElements\":30}",
+      "typed": null,
+      "source_urls": [
+        "https://www.assembly.nl.ca/legislation/sr/statutes/c29-1.htm"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Condominium Act, 2009, SNL 2009 c.C-29.1 (House of Assembly consolidation, https://www.assembly.nl.ca/legislation/sr/statutes/c29-1.htm) s.20(1)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Condominium Act, 2009, SNL 2009 c.C-29.1 (House of Assembly consolidation, https://www.assembly.nl.ca/legislation/sr/statutes/c29-1.htm) s.20(2)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "No lower quorum for an adjourned meeting; owners present 'shall adjourn the meeting to a fixed time and place'."
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":true,\"form\":\"not specified in the Act\",\"limit\":null,\"mortgagee\":\"mortgage holder may not vote for the owner unless mortgagee in possession\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.assembly.nl.ca/legislation/sr/statutes/c29-1.htm"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Condominium Act, 2009, SNL 2009 c.C-29.1 (House of Assembly consolidation, https://www.assembly.nl.ca/legislation/sr/statutes/c29-1.htm) s.21(1),(2.1)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":true,\"detail\":\"Participation by telephone/electronic means if the corporation approves and provides it; a meeting may be held entirely electronically (deemed held at the registered office); electronic votes must be verifiable and anonymous.\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.assembly.nl.ca/legislation/sr/statutes/c29-1.htm"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Condominium Act, 2009, SNL 2009 c.C-29.1 (House of Assembly consolidation, https://www.assembly.nl.ca/legislation/sr/statutes/c29-1.htm) ss.19.1, 21(6),(7)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: No owner-requisition provision found in the Act text."
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "A member may inspect records on reasonable notice at any reasonable time and get copies for a reasonable fee",
+      "typed": null,
+      "source_urls": [
+        "https://www.assembly.nl.ca/legislation/sr/statutes/c29-1.htm"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Condominium Act, 2009, SNL 2009 c.C-29.1 (House of Assembly consolidation, https://www.assembly.nl.ca/legislation/sr/statutes/c29-1.htm) s.23(1),(4)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not found"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "value",
+      "text": "7",
+      "typed": {
+        "kind": "number",
+        "value": 7
+      },
+      "source_urls": [
+        "https://www.assembly.nl.ca/legislation/sr/statutes/c29-1.htm"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Condominium Act, 2009, SNL 2009 c.C-29.1 (House of Assembly consolidation, https://www.assembly.nl.ca/legislation/sr/statutes/c29-1.htm) s.23",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Financial records for at least 7 years from the end of the last fiscal period; minutes are 'records' that members may inspect on reasonable notice (no period stated for minutes)."
+    }
+  ]
+}

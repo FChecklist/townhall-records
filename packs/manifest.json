@@ -1,0 +1,2049 @@
+{
+  "schema_version": 1,
+  "registry_version": "0.7.0",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "schema_sha256": "af1a10e3906b97d2316699ca5517bfb9a63d54575d7698ddde3629ff7b962d08",
+  "inputs": {
+    "MASTER-countries.csv": "a6316fb782bbdaa2adb447f431323a29cacaf66b1fec4c7e5eb6f38896a55aa3",
+    "MASTER-us-states.csv": "892707b4d5e2f08f177507e490e9175d2359d29aed649f53934bfd22604c1060",
+    "rule-packs.json": "3c496c1ac6f688106e5840d6dc142599dc3e020bce4d17e70dda909ed4256e61",
+    "extra/australia-nz.json": "48042c74cabd5207b750ec9720db10dfa33832964f195f35b09af39516cb054d",
+    "extra/canada.json": "a8dcc265749f3c81c93a161e007d07e5851b160f68f9e722f5244954967ed5e3",
+    "extra/india-a.json": "78604f6d1702e288f33024f8584d783b6e88a35fb8e1d91ca655ebfa59d154b4",
+    "extra/india-b.json": "2b94d45465a98797b13a828a934c4e8cc5a0db3b3fdb0dc56d2f5bb01c004efe",
+    "extra/uk-asia-a.json": "25366de719fd8ed3ddd1dede741cd60e5e3b080388b0d1b0188e19ce5e2563d6",
+    "extra/usa-a.json": "4c229e1c16589c26ea2f7f31b30cd7c54b4b4869bc5442a322cdb2fc9f5313d0",
+    "extra/usa-b.json": "ae7fb03a70377a15a730f5579a284f212768b791898182c059eb159b1790b2bf",
+    "extra/world-b.json": "733811a7b7ba448e4045eeb87385bcdee91be519ff52960877acfce0eb81b50c"
+  },
+  "packs": [
+    {
+      "id": "ae-dubai-law-6-2019",
+      "pack_version": 1,
+      "file": "packs/ae/ae-dubai-law-6-2019.v1.json",
+      "sha256": "82522881e769816b1beaa40066349cb9b11a420dd7e092c377d3f70f2fa16a5c"
+    },
+    {
+      "id": "au-act-unit-titles",
+      "pack_version": 1,
+      "file": "packs/au/au-act-unit-titles.v1.json",
+      "sha256": "77224d4cba73c2b84998482af41b3307ada319e9f75e8479276847b0e4e23b23"
+    },
+    {
+      "id": "au-australian-capital-territory-any",
+      "pack_version": 1,
+      "file": "packs/au/au-australian-capital-territory-any.v1.json",
+      "sha256": "50f300d1660fe9f3c2d15b1a4b5c9100d90b22c9eb7009c482cfba02f511d3d6"
+    },
+    {
+      "id": "au-new-south-wales-any",
+      "pack_version": 1,
+      "file": "packs/au/au-new-south-wales-any.v1.json",
+      "sha256": "2de54bf4252e8311482d1aef59dc3618c483ecaf22b18c54dce49009f65486a2"
+    },
+    {
+      "id": "au-northern-territory-any",
+      "pack_version": 1,
+      "file": "packs/au/au-northern-territory-any.v1.json",
+      "sha256": "391cb12e424b7ec0e6f8eac2e6a1524eb1ddff0add5651fec0ef263c05b15a8b"
+    },
+    {
+      "id": "au-nsw-strata-schemes",
+      "pack_version": 1,
+      "file": "packs/au/au-nsw-strata-schemes.v1.json",
+      "sha256": "e64cd26602e48c6f8593a81f0a208d5f14e24fce87c73a6b271151e5ceeb1497"
+    },
+    {
+      "id": "au-nt-unit-title-schemes",
+      "pack_version": 1,
+      "file": "packs/au/au-nt-unit-title-schemes.v1.json",
+      "sha256": "bdd20b372ab8f93b32dc24aa7bd9c3fe7982a8682c28b9539ef00e22be8da5f9"
+    },
+    {
+      "id": "au-qld-bccm-standard",
+      "pack_version": 1,
+      "file": "packs/au/au-qld-bccm-standard.v1.json",
+      "sha256": "432036183e2e2b676126b7b4dbe45e3775d59d67596a34cac4837b493d9f615e"
+    },
+    {
+      "id": "au-queensland-any",
+      "pack_version": 1,
+      "file": "packs/au/au-queensland-any.v1.json",
+      "sha256": "82020a0537c4d23cca520c29c3abdf1f7b2a076962928ce9bb37ac8389f043d9"
+    },
+    {
+      "id": "au-sa-community-titles",
+      "pack_version": 1,
+      "file": "packs/au/au-sa-community-titles.v1.json",
+      "sha256": "f3a2e1ab81d268be88564c7812b3835597451331e074aaa53c3d95fb931a8011"
+    },
+    {
+      "id": "au-sa-strata-titles",
+      "pack_version": 1,
+      "file": "packs/au/au-sa-strata-titles.v1.json",
+      "sha256": "e4e7e41dbdfea088a3d83cf410e8429d7f057d11e66e8e58dc93b7bd37349824"
+    },
+    {
+      "id": "au-south-australia-any",
+      "pack_version": 1,
+      "file": "packs/au/au-south-australia-any.v1.json",
+      "sha256": "61be09b0a396b2f50388cc0975a58c22f8e8d17f9cc9678ed3bfa4d630a7a74e"
+    },
+    {
+      "id": "au-tas-strata",
+      "pack_version": 1,
+      "file": "packs/au/au-tas-strata.v1.json",
+      "sha256": "bc0e5243800644d8aeb761cc373d4d9d6e5b623204cd9e3e786c484d8bb3b340"
+    },
+    {
+      "id": "au-tasmania-any",
+      "pack_version": 1,
+      "file": "packs/au/au-tasmania-any.v1.json",
+      "sha256": "67b7615224cd8c092f53303e93337541f35b98d0806c57663793a95d58af11a2"
+    },
+    {
+      "id": "au-vic-oc-act",
+      "pack_version": 1,
+      "file": "packs/au/au-vic-oc-act.v1.json",
+      "sha256": "d572ff1eee189b95df4d02efe3943141768644ebe4923548d3b621c0c73197c5"
+    },
+    {
+      "id": "au-victoria-any",
+      "pack_version": 1,
+      "file": "packs/au/au-victoria-any.v1.json",
+      "sha256": "354b3e28b363c9adbe80df67d2856834baf918b2d3a2eb25e1cb6ec6bcf76c5f"
+    },
+    {
+      "id": "au-wa-strata",
+      "pack_version": 1,
+      "file": "packs/au/au-wa-strata.v1.json",
+      "sha256": "cc1b22ba175288017ffa5f08b3f6c4dedc0c19a66515010ea74103c099de700a"
+    },
+    {
+      "id": "au-western-australia-any",
+      "pack_version": 1,
+      "file": "packs/au/au-western-australia-any.v1.json",
+      "sha256": "691aa5ef49fb3e47dd695a931fcd108530e6004320ec6f1cc8889a7297e44502"
+    },
+    {
+      "id": "br-condominio-edilicio",
+      "pack_version": 1,
+      "file": "packs/br/br-condominio-edilicio.v1.json",
+      "sha256": "741a06d5d9fab1b8f1b31fa8491822935d25d7bf0e62722de41809fd40c18320"
+    },
+    {
+      "id": "ca-ab-condo",
+      "pack_version": 1,
+      "file": "packs/ca/ca-ab-condo.v1.json",
+      "sha256": "8dea77d43f52701311c4543273d46ad363d9f5d5ee7075e28471a7accb5bda5d"
+    },
+    {
+      "id": "ca-alberta-any",
+      "pack_version": 1,
+      "file": "packs/ca/ca-alberta-any.v1.json",
+      "sha256": "d4753e1d3804787f6fb58bd66b92635d0385b8638ea8dd1e973f95eb39ab7042"
+    },
+    {
+      "id": "ca-bc-strata",
+      "pack_version": 1,
+      "file": "packs/ca/ca-bc-strata.v1.json",
+      "sha256": "b9993eaa50b4146d1ed38c741f28a25c11e1ddb5dda2f18f8df82736ee055014"
+    },
+    {
+      "id": "ca-british-columbia-any",
+      "pack_version": 1,
+      "file": "packs/ca/ca-british-columbia-any.v1.json",
+      "sha256": "fabe6539b3e0925719b02e411f380045e858489cf26782be47fcd79c85d14c9d"
+    },
+    {
+      "id": "ca-manitoba-any",
+      "pack_version": 1,
+      "file": "packs/ca/ca-manitoba-any.v1.json",
+      "sha256": "5fdd3bda9b03bcd9f89dd0405c83f6f917b19067a47f8f3f5a218f9039f9502b"
+    },
+    {
+      "id": "ca-mb-condo",
+      "pack_version": 1,
+      "file": "packs/ca/ca-mb-condo.v1.json",
+      "sha256": "9a106cf33a4c65cea78e165f97664c7857d0bc1955e311033d62fbd96acc988a"
+    },
+    {
+      "id": "ca-new-brunswick-any",
+      "pack_version": 1,
+      "file": "packs/ca/ca-new-brunswick-any.v1.json",
+      "sha256": "0d1ce601de41d884b141fb1b790bcd36c113b10c864a205d56ace667d02acd51"
+    },
+    {
+      "id": "ca-newfoundland-and-labrador-any",
+      "pack_version": 1,
+      "file": "packs/ca/ca-newfoundland-and-labrador-any.v1.json",
+      "sha256": "6b63be3d25b6d6d73f1da5339e642ea8c430cd390ca25c77b5a66e48bed57480"
+    },
+    {
+      "id": "ca-nl-condo",
+      "pack_version": 1,
+      "file": "packs/ca/ca-nl-condo.v1.json",
+      "sha256": "0b3ba96e4290a9940a7aa81dee025d65b09d6ee4b8fecc427d7ed5ebd4813f87"
+    },
+    {
+      "id": "ca-northwest-territories-any",
+      "pack_version": 1,
+      "file": "packs/ca/ca-northwest-territories-any.v1.json",
+      "sha256": "e1e2b93631cc810aa94f833470bd768c59301b92b4212dd56e3c17d760e35286"
+    },
+    {
+      "id": "ca-nova-scotia-any",
+      "pack_version": 1,
+      "file": "packs/ca/ca-nova-scotia-any.v1.json",
+      "sha256": "225b210c3066a1bb7b00076ca643686e4d5fed394d166f1fd395aaa4769096a9"
+    },
+    {
+      "id": "ca-nt-condo",
+      "pack_version": 1,
+      "file": "packs/ca/ca-nt-condo.v1.json",
+      "sha256": "504bcf8e9880c785026600bc1c4ae46aaf68e583de675b564bebe5cd463918fc"
+    },
+    {
+      "id": "ca-nunavut-any",
+      "pack_version": 1,
+      "file": "packs/ca/ca-nunavut-any.v1.json",
+      "sha256": "fddb33775c0f958a1853b321ff2f244bf5fbf1c4c24d88f463f2f6cd10f7bc06"
+    },
+    {
+      "id": "ca-on-condo-act",
+      "pack_version": 1,
+      "file": "packs/ca/ca-on-condo-act.v1.json",
+      "sha256": "6bfe0fc5ce984b6a726a918bac85e699c6c5dcd76822b25b57653c177e53c051"
+    },
+    {
+      "id": "ca-ontario-any",
+      "pack_version": 1,
+      "file": "packs/ca/ca-ontario-any.v1.json",
+      "sha256": "741c41ab585218625b2f0287c8d7990fd2e701d773c9d6afde7a295523265e89"
+    },
+    {
+      "id": "ca-pe-condo",
+      "pack_version": 1,
+      "file": "packs/ca/ca-pe-condo.v1.json",
+      "sha256": "b7f33f57249666b0e4750143f662bbccbbce483a3322b8fdd07cf11db6540524"
+    },
+    {
+      "id": "ca-prince-edward-island-any",
+      "pack_version": 1,
+      "file": "packs/ca/ca-prince-edward-island-any.v1.json",
+      "sha256": "3e962b0752b8f048eb78bf382b3a0dbe38203fe7a97ecc115b19fb52761af123"
+    },
+    {
+      "id": "ca-qc-co-ownership",
+      "pack_version": 1,
+      "file": "packs/ca/ca-qc-co-ownership.v1.json",
+      "sha256": "247c4317e0584cf7056f8553612f324d76658a56784ba77079cab052a6419d80"
+    },
+    {
+      "id": "ca-quebec-any",
+      "pack_version": 1,
+      "file": "packs/ca/ca-quebec-any.v1.json",
+      "sha256": "974cc4aaed5fbff4c163cf089f409306fa79c2a75da4a0158ddfd410e4afc29c"
+    },
+    {
+      "id": "ca-saskatchewan-any",
+      "pack_version": 1,
+      "file": "packs/ca/ca-saskatchewan-any.v1.json",
+      "sha256": "3b6db6c6db5f50183a529bbb5b1beb4b971b175adfee70dc86385c8edc93088d"
+    },
+    {
+      "id": "ca-sk-condo",
+      "pack_version": 1,
+      "file": "packs/ca/ca-sk-condo.v1.json",
+      "sha256": "ef89028af80a221c400f099dd64861e188e99dacabc7c42010ec2526a8dc0f1c"
+    },
+    {
+      "id": "ca-yukon-any",
+      "pack_version": 1,
+      "file": "packs/ca/ca-yukon-any.v1.json",
+      "sha256": "c16f731df4cb4886578cd1454872ae20d89dbc8cad1447d3a30137d1eb99b9af"
+    },
+    {
+      "id": "co-ley-675-2001",
+      "pack_version": 1,
+      "file": "packs/co/co-ley-675-2001.v1.json",
+      "sha256": "104e11fa329f786e77572fcb95eb638790e5a509529ada6ec076ab3ae5ea5a47"
+    },
+    {
+      "id": "cy-cap224-communal-building",
+      "pack_version": 1,
+      "file": "packs/cy/cy-cap224-communal-building.v1.json",
+      "sha256": "da1843392ac330079fa26e655f161b866cd6968cc1cf27fd4b731fbbe0782457"
+    },
+    {
+      "id": "de-weg",
+      "pack_version": 1,
+      "file": "packs/de/de-weg.v1.json",
+      "sha256": "093469ff7354b3a3f5b0fc5968fc8708ae7f7e590a43d2216dffa8d57941e135"
+    },
+    {
+      "id": "es-lph",
+      "pack_version": 1,
+      "file": "packs/es/es-lph.v1.json",
+      "sha256": "25fc837faae719286a795078c7b6df8bd27718c0324add8c5e6c43ebfae6b57d"
+    },
+    {
+      "id": "fr-copropriete-1965",
+      "pack_version": 1,
+      "file": "packs/fr/fr-copropriete-1965.v1.json",
+      "sha256": "54167d27e71acf284a053ff1367ad33b5964dd265a49a0d0d2824e298f84897e"
+    },
+    {
+      "id": "gb-england-and-wales-commonhold-association",
+      "pack_version": 1,
+      "file": "packs/gb/gb-england-and-wales-commonhold-association.v1.json",
+      "sha256": "18c8f6e531f309fe1280552aa36338f88aff7218a3d9d0061e5bf6dadefe7b54"
+    },
+    {
+      "id": "gb-england-and-wales-higher-risk-residential-buildings",
+      "pack_version": 1,
+      "file": "packs/gb/gb-england-and-wales-higher-risk-residential-buildings.v1.json",
+      "sha256": "9eee2c12a369d7ed32be428e3fcd3224f814276aa8bdd2b3c5d1afb8f80c4419"
+    },
+    {
+      "id": "gb-england-and-wales-leasehold-block-service-charge-consultation-any-landlord-rmc",
+      "pack_version": 1,
+      "file": "packs/gb/gb-england-and-wales-leasehold-block-service-charge-consultation-any-landlord-rmc.v1.json",
+      "sha256": "a358830d865f1a7318f11b857d47e49515f6bbfe2a91bd2dc439230593482be5"
+    },
+    {
+      "id": "gb-england-and-wales-leasehold-reform-ground-rent-enfranchisement-transparency",
+      "pack_version": 1,
+      "file": "packs/gb/gb-england-and-wales-leasehold-reform-ground-rent-enfranchisement-transparency.v1.json",
+      "sha256": "664e2edbb3d60c66084d2a29a91c787ff0410ca4c5a05a9bc2d08c782af141a7"
+    },
+    {
+      "id": "gb-england-and-wales-recognised-tenants-association-voluntary-body",
+      "pack_version": 1,
+      "file": "packs/gb/gb-england-and-wales-recognised-tenants-association-voluntary-body.v1.json",
+      "sha256": "ad6482f4f96d34e2d8c7a71f2b9d43a6e99cd9c211c56e88b8f68817e6c05c6f"
+    },
+    {
+      "id": "gb-england-and-wales-resident-management-company-rmc-freehold-management-company",
+      "pack_version": 1,
+      "file": "packs/gb/gb-england-and-wales-resident-management-company-rmc-freehold-management-company.v1.json",
+      "sha256": "3d52d63b20892efdd2a7350d6cee09a7b973113979ddbed36a2463c552720953"
+    },
+    {
+      "id": "gb-england-and-wales-right-to-manage-rtm-company",
+      "pack_version": 1,
+      "file": "packs/gb/gb-england-and-wales-right-to-manage-rtm-company.v1.json",
+      "sha256": "18e9d51444142c71f29ba78c4daf2995951e87268b736c5cfc4c127c9b487b54"
+    },
+    {
+      "id": "gb-northern-ireland-apartment-owners-management-companies-proposed-statutory-reg",
+      "pack_version": 1,
+      "file": "packs/gb/gb-northern-ireland-apartment-owners-management-companies-proposed-statutory-reg.v1.json",
+      "sha256": "6f8d7bfab8f1c07e5766f4b7febb58f87510bf1095c97c61c12000e86e27daed"
+    },
+    {
+      "id": "gb-northern-ireland-commonhold-association",
+      "pack_version": 1,
+      "file": "packs/gb/gb-northern-ireland-commonhold-association.v1.json",
+      "sha256": "f683f93ad3b832b88d0879db280a7939158fa9ea7d783affdc996d78746ef7e0"
+    },
+    {
+      "id": "gb-northern-ireland-owners-management-company-company-model-used-for-apartment-b",
+      "pack_version": 1,
+      "file": "packs/gb/gb-northern-ireland-owners-management-company-company-model-used-for-apartment-b.v1.json",
+      "sha256": "e07b901f63a0159e267969a9078149125f4873ff549f41cdd7ff945ca721ddb2"
+    },
+    {
+      "id": "gb-scotland-owners-of-community-e-g-estate-development-with-community-bu",
+      "pack_version": 1,
+      "file": "packs/gb/gb-scotland-owners-of-community-e-g-estate-development-with-community-bu.v1.json",
+      "sha256": "68668bdeaeb09ac7dd4459911d24cb50385e46044a064ae2dd93d0309b2d7942"
+    },
+    {
+      "id": "gb-scotland-private-owners-local-authority-powers-over-common-repairs",
+      "pack_version": 1,
+      "file": "packs/gb/gb-scotland-private-owners-local-authority-powers-over-common-repairs.v1.json",
+      "sha256": "5008fcc308dae68e2a0872252290f23b8bc5e8b01b1ddde3e5af7917d27914f2"
+    },
+    {
+      "id": "gb-scotland-property-factors-managing-agents-for-homeowners",
+      "pack_version": 1,
+      "file": "packs/gb/gb-scotland-property-factors-managing-agents-for-homeowners.v1.json",
+      "sha256": "f8a29ab0be309ec075112e9d42ca744f5e6ac983b4779e7425cec0968658b910"
+    },
+    {
+      "id": "gb-scotland-registered-tenant-organisations-social-landlord-tenants",
+      "pack_version": 1,
+      "file": "packs/gb/gb-scotland-registered-tenant-organisations-social-landlord-tenants.v1.json",
+      "sha256": "e5f85d80e105bb84ee4e7c2eadf011f262249cf624b734fa7337a683364c6654"
+    },
+    {
+      "id": "gb-scotland-tenement-owners-default-scheme-where-title-deeds-are-silent",
+      "pack_version": 1,
+      "file": "packs/gb/gb-scotland-tenement-owners-default-scheme-where-title-deeds-are-silent.v1.json",
+      "sha256": "6654a84109a4d002447653e24838e2dcf5f878fed99671f592a0edb8213a385c"
+    },
+    {
+      "id": "uk-ew-commonhold",
+      "pack_version": 1,
+      "file": "packs/gb/uk-ew-commonhold.v1.json",
+      "sha256": "c29a5b266d6916a2e699836b6b779a090d80c7bfb22958a4dcd8869c44b907d1"
+    },
+    {
+      "id": "uk-ew-recognised-tenants-association",
+      "pack_version": 1,
+      "file": "packs/gb/uk-ew-recognised-tenants-association.v1.json",
+      "sha256": "63c31bfc631686734c1efbfcc5c2efa8909b9873d88ea54aa143a277331cb946"
+    },
+    {
+      "id": "uk-ew-rmc-company",
+      "pack_version": 1,
+      "file": "packs/gb/uk-ew-rmc-company.v1.json",
+      "sha256": "5e4d55d4f2ca84c132853866b6175e869c1346c4b96b009f748d0e9b9d2a64b9"
+    },
+    {
+      "id": "uk-ew-rtm-company",
+      "pack_version": 1,
+      "file": "packs/gb/uk-ew-rtm-company.v1.json",
+      "sha256": "f9902c130e35c1818d6698922fc261d2f4ac774082f85166d87c7b5c3e4c89a0"
+    },
+    {
+      "id": "uk-ni-owner-management-company",
+      "pack_version": 1,
+      "file": "packs/gb/uk-ni-owner-management-company.v1.json",
+      "sha256": "8f6c37d59e8410038f57dd98258d0c5c4e2825b4f93d99b0b0e2d105659477bf"
+    },
+    {
+      "id": "uk-sct-tenement-tms",
+      "pack_version": 1,
+      "file": "packs/gb/uk-sct-tenement-tms.v1.json",
+      "sha256": "a01a536c31a1fff1041da8abcc059be75ce69523ff747cd682269dba8a2752e7"
+    },
+    {
+      "id": "hk-bmo-oc",
+      "pack_version": 1,
+      "file": "packs/hk/hk-bmo-oc.v1.json",
+      "sha256": "b8bbaec8b9c33b54097a6b2a876c88927d7d631bc0829b41a280f2bfa3b539e4"
+    },
+    {
+      "id": "ie-mud-omc",
+      "pack_version": 1,
+      "file": "packs/ie/ie-mud-omc.v1.json",
+      "sha256": "8d7a18a1da1b88fdd7b71693984fe60b48522d788422038316e14a4735849c25"
+    },
+    {
+      "id": "ie-national-dispute-route-for-omc-meeting-and-governance-disputes",
+      "pack_version": 1,
+      "file": "packs/ie/ie-national-dispute-route-for-omc-meeting-and-governance-disputes.v1.json",
+      "sha256": "781c9bdcfd556ab1ff1f24c314eac1bd744be7b3f529f02fe3db4bb748cec182"
+    },
+    {
+      "id": "ie-national-omc-as-company-limited-by-guarantee-clg-typical-form",
+      "pack_version": 1,
+      "file": "packs/ie/ie-national-omc-as-company-limited-by-guarantee-clg-typical-form.v1.json",
+      "sha256": "8e70302174faee4e0b71f12d63340781ca91fa9979c9232f05eed50340734db2"
+    },
+    {
+      "id": "ie-national-omc-clg-electronic-and-hybrid-meetings",
+      "pack_version": 1,
+      "file": "packs/ie/ie-national-omc-clg-electronic-and-hybrid-meetings.v1.json",
+      "sha256": "9acfb66bcc8384e0b05bc42428889709e69c0c75cbd14f2545f4b3a13e1ff895"
+    },
+    {
+      "id": "ie-national-omc-clg-extraordinary-general-meeting-on-requisition",
+      "pack_version": 1,
+      "file": "packs/ie/ie-national-omc-clg-extraordinary-general-meeting-on-requisition.v1.json",
+      "sha256": "212ffbc8c3143e09e116aecc119e9703e4ed2c4708c2f114c508323650c2b09d"
+    },
+    {
+      "id": "ie-national-omc-clg-general-meeting-quorum-and-adjournment",
+      "pack_version": 1,
+      "file": "packs/ie/ie-national-omc-clg-general-meeting-quorum-and-adjournment.v1.json",
+      "sha256": "a6651f10d7fa33e07152caf8f03c8ac4e6afd5162a49a6b22f9759d9ac1c1e27"
+    },
+    {
+      "id": "ie-national-omc-clg-minutes-written-resolutions-and-records",
+      "pack_version": 1,
+      "file": "packs/ie/ie-national-omc-clg-minutes-written-resolutions-and-records.v1.json",
+      "sha256": "5c23ae8f39cd639867eca81f9dfbd0c757502143e5453faecbfb2fd12d080e05"
+    },
+    {
+      "id": "ie-national-omc-clg-proxy-and-voting",
+      "pack_version": 1,
+      "file": "packs/ie/ie-national-omc-clg-proxy-and-voting.v1.json",
+      "sha256": "b97536357d85937a81e428eb96f2862999fac5f8ce571281d86da8cd9fbae354"
+    },
+    {
+      "id": "ie-national-omc-directors-board",
+      "pack_version": 1,
+      "file": "packs/ie/ie-national-omc-directors-board.v1.json",
+      "sha256": "6e1d6beb2d55e2ae3aa5f61cf59ff5cc4bad80d2e6cf37fcb1aba2c6ef86195d"
+    },
+    {
+      "id": "ie-national-omc-member-voting-structure",
+      "pack_version": 1,
+      "file": "packs/ie/ie-national-omc-member-voting-structure.v1.json",
+      "sha256": "7bc295884d9849c1c651b9e45ae47dded61f2cfab9ed2969d6e58de9a7f1b593"
+    },
+    {
+      "id": "ie-national-omc-service-charge-budget-meeting",
+      "pack_version": 1,
+      "file": "packs/ie/ie-national-omc-service-charge-budget-meeting.v1.json",
+      "sha256": "a86f8b0952aeedd6f2822e421183fe98aa62eac5f375939c6917d9c40e0d4f9c"
+    },
+    {
+      "id": "ie-national-owners-management-company-omc-of-a-multi-unit-development",
+      "pack_version": 1,
+      "file": "packs/ie/ie-national-owners-management-company-omc-of-a-multi-unit-development.v1.json",
+      "sha256": "a19799bde96af08be0abfb7e046153258752b83c244286d77baab1d81866d3ae"
+    },
+    {
+      "id": "in-andhra-pradesh-and-telangana-association-of-apartment-owners",
+      "pack_version": 1,
+      "file": "packs/in/in-andhra-pradesh-and-telangana-association-of-apartment-owners.v1.json",
+      "sha256": "25544043381515f43ec8fc2e8a07226bc0cd584724d16af59f39bd623be353b1"
+    },
+    {
+      "id": "in-andhra-pradesh-and-telangana-registered-society-welfare-association-rwa",
+      "pack_version": 1,
+      "file": "packs/in/in-andhra-pradesh-and-telangana-registered-society-welfare-association-rwa.v1.json",
+      "sha256": "4933278bb0d1250ee67d38401f008583baa33393419bc05486429d152f572bd1"
+    },
+    {
+      "id": "in-andhra-pradesh-mutually-aided-co-operative-society-housing",
+      "pack_version": 1,
+      "file": "packs/in/in-andhra-pradesh-mutually-aided-co-operative-society-housing.v1.json",
+      "sha256": "bf22e6e5e54a2df0a53347c474c38da1b22a512ad5685542b15d75ca2cf26dc9"
+    },
+    {
+      "id": "in-ap-apartments-act",
+      "pack_version": 1,
+      "file": "packs/in/in-ap-apartments-act.v1.json",
+      "sha256": "3e8abe0e359a9d890aa5f9acc0876e8f3c3629ecb7e5f555bda9e70f4bb8d1c9"
+    },
+    {
+      "id": "in-ar-coop-act",
+      "pack_version": 1,
+      "file": "packs/in/in-ar-coop-act.v1.json",
+      "sha256": "69b68066c32d8a2f376bc6d1cea7b85773fba90814a3155a2531b500dc2238a1"
+    },
+    {
+      "id": "in-as-coop-act",
+      "pack_version": 1,
+      "file": "packs/in/in-as-coop-act.v1.json",
+      "sha256": "af2eed86b0d42d8a7da4ed1fc37fb723edeeb71281bffa00f21715f0ecc543b4"
+    },
+    {
+      "id": "in-br-apartment-act",
+      "pack_version": 1,
+      "file": "packs/in/in-br-apartment-act.v1.json",
+      "sha256": "71f98e3d4aedbac2ceddda809959ad2de41d02ae86e670b5383cdc01a242505d"
+    },
+    {
+      "id": "in-central-rera",
+      "pack_version": 1,
+      "file": "packs/in/in-central-rera.v1.json",
+      "sha256": "3baa1f932b9969f8edf8812d86c408fe24969962e709d6bb402fb6901029f858"
+    },
+    {
+      "id": "in-cg-apartment-act",
+      "pack_version": 1,
+      "file": "packs/in/in-cg-apartment-act.v1.json",
+      "sha256": "f20ebffa80a041db73952c0eefd4d05b7e6f922132b612adb1949acb597155e0"
+    },
+    {
+      "id": "in-cg-coop-act",
+      "pack_version": 1,
+      "file": "packs/in/in-cg-coop-act.v1.json",
+      "sha256": "cd05d9b9d243391d46309897f127c99ba0bdca942f0b3527427d27350c7a214c"
+    },
+    {
+      "id": "in-delhi-association-of-apartment-owners-aoa",
+      "pack_version": 1,
+      "file": "packs/in/in-delhi-association-of-apartment-owners-aoa.v1.json",
+      "sha256": "a5dbf38367ed52c1f1eb3c615828a1a932867ad78ea026ee541f7fbae243de30"
+    },
+    {
+      "id": "in-delhi-co-operative-group-housing-society-cghs",
+      "pack_version": 1,
+      "file": "packs/in/in-delhi-co-operative-group-housing-society-cghs.v1.json",
+      "sha256": "e9a9f290223ff511a22ba8fdfde691f800f37c4ad3477422b150c8e438b4f9b5"
+    },
+    {
+      "id": "in-delhi-rwa-registered-as-society",
+      "pack_version": 1,
+      "file": "packs/in/in-delhi-rwa-registered-as-society.v1.json",
+      "sha256": "440956a425e95543b9dce7a80df7c28cd05fc617708c0ae90dd77980a6da9ed3"
+    },
+    {
+      "id": "in-dl-apartment-ownership-act",
+      "pack_version": 1,
+      "file": "packs/in/in-dl-apartment-ownership-act.v1.json",
+      "sha256": "10f92b768cd0dbed9047df771485244b36961b3eba50cce52487f5dc86edbe43"
+    },
+    {
+      "id": "in-dl-coop-society",
+      "pack_version": 1,
+      "file": "packs/in/in-dl-coop-society.v1.json",
+      "sha256": "7c0de33f9a2c161b953bcab06a38951668abfc43da2b3f90a497205aba39bea1"
+    },
+    {
+      "id": "in-ga-coop-act",
+      "pack_version": 1,
+      "file": "packs/in/in-ga-coop-act.v1.json",
+      "sha256": "f1c214b8808df8e01219aba70b6c95dc9bb208b2b578458c3ca7d221f5f72a2c"
+    },
+    {
+      "id": "in-generic-rwa-societies-act-1860",
+      "pack_version": 1,
+      "file": "packs/in/in-generic-rwa-societies-act-1860.v1.json",
+      "sha256": "1fbefeda8bd7832c3dc5c13c7867444725d2d18c1c9b2b8a323ebae0fddd8534"
+    },
+    {
+      "id": "in-gj-coop-act",
+      "pack_version": 1,
+      "file": "packs/in/in-gj-coop-act.v1.json",
+      "sha256": "39c31ef96311b587e011776969180cf5abd83d31a44990f083d5e00aaa35429b"
+    },
+    {
+      "id": "in-gj-flats-act",
+      "pack_version": 1,
+      "file": "packs/in/in-gj-flats-act.v1.json",
+      "sha256": "cab629f6186f0e0d722aadd0877976b3c95873637b57d81a5e9fd2c3ab236ef3"
+    },
+    {
+      "id": "in-gujarat-association-of-apartment-owners",
+      "pack_version": 1,
+      "file": "packs/in/in-gujarat-association-of-apartment-owners.v1.json",
+      "sha256": "2d148689a3242f1a8bc599403705ec5201d242d652357aceea763fff1a2eaf94"
+    },
+    {
+      "id": "in-gujarat-co-operative-housing-society",
+      "pack_version": 1,
+      "file": "packs/in/in-gujarat-co-operative-housing-society.v1.json",
+      "sha256": "5bbc4e25fe2fca94059def0c55cee07f70b94203d4b062851752d47008f40e89"
+    },
+    {
+      "id": "in-haryana-association-of-allottees-hrera",
+      "pack_version": 1,
+      "file": "packs/in/in-haryana-association-of-allottees-hrera.v1.json",
+      "sha256": "c644fdcc5d1faad4524bf778c7a143af2689afa6da9e396e95356f9490891e6c"
+    },
+    {
+      "id": "in-haryana-association-of-apartment-owners-aoa",
+      "pack_version": 1,
+      "file": "packs/in/in-haryana-association-of-apartment-owners-aoa.v1.json",
+      "sha256": "af948aec93518501af77966a92a2a12c34ef9dad1fdf7ffb52a9423808624645"
+    },
+    {
+      "id": "in-haryana-co-operative-group-housing-society",
+      "pack_version": 1,
+      "file": "packs/in/in-haryana-co-operative-group-housing-society.v1.json",
+      "sha256": "dbeb00b584a1f382db857227e5b244be8e60c07915b476c243d4c52823905c76"
+    },
+    {
+      "id": "in-haryana-rwa-registered-as-society",
+      "pack_version": 1,
+      "file": "packs/in/in-haryana-rwa-registered-as-society.v1.json",
+      "sha256": "01b6fd02ecb4215a0660d78b18f25a7d94645bc74ea5adce49a99705f8de1a1d"
+    },
+    {
+      "id": "in-hp-apartment-act",
+      "pack_version": 1,
+      "file": "packs/in/in-hp-apartment-act.v1.json",
+      "sha256": "c98dd95e7792720b4dee4816077b338ca7e30b5095a3008f49f97ba7a7392242"
+    },
+    {
+      "id": "in-hp-coop-act",
+      "pack_version": 1,
+      "file": "packs/in/in-hp-coop-act.v1.json",
+      "sha256": "bc4ec5195fa15f5f60443d0fb18bbf705d20ec76a75d06738073c117716b7382"
+    },
+    {
+      "id": "in-hr-apartment-act",
+      "pack_version": 1,
+      "file": "packs/in/in-hr-apartment-act.v1.json",
+      "sha256": "69d7f72108b84c5d29e7170491e945f7d661b449a53a623bf8ac46ca1394575d"
+    },
+    {
+      "id": "in-hr-coop-act",
+      "pack_version": 1,
+      "file": "packs/in/in-hr-coop-act.v1.json",
+      "sha256": "b25ee09e1e6c5297520168ac0ac7ac5308c7ebd1f4e2cd50baba4b82c577ddb2"
+    },
+    {
+      "id": "in-hr-societies-act-2012",
+      "pack_version": 1,
+      "file": "packs/in/in-hr-societies-act-2012.v1.json",
+      "sha256": "cba8e720976bf88cc5d78f6e2ed2b9c1cc36de983a6b03fbdf2f348a77660f95"
+    },
+    {
+      "id": "in-jk-coop-society",
+      "pack_version": 1,
+      "file": "packs/in/in-jk-coop-society.v1.json",
+      "sha256": "4881b2b3f345f25ff11c49dc792516a8a6eb3d87ecbdd1447781d21d83883d85"
+    },
+    {
+      "id": "in-ka-apartment-act",
+      "pack_version": 1,
+      "file": "packs/in/in-ka-apartment-act.v1.json",
+      "sha256": "43b629dcde04dabf97ba5d2b4538a714ce23ed79ce0cfe2634d05fb56af614c5"
+    },
+    {
+      "id": "in-ka-coop-act",
+      "pack_version": 1,
+      "file": "packs/in/in-ka-coop-act.v1.json",
+      "sha256": "26d7126790e1492454cb8ce3e2d92454b818c4d9e13ebb16eb349591405c72f9"
+    },
+    {
+      "id": "in-ka-societies-reg-act",
+      "pack_version": 1,
+      "file": "packs/in/in-ka-societies-reg-act.v1.json",
+      "sha256": "9c9f9b80f9edaefe8e61838bacb9f2da95f4cb18c7a2921f1ef31923cabb282f"
+    },
+    {
+      "id": "in-karnataka-association-of-apartment-owners",
+      "pack_version": 1,
+      "file": "packs/in/in-karnataka-association-of-apartment-owners.v1.json",
+      "sha256": "b3a96d11462eebde0d0e47942526cfde0bc043c08fb4abd53a014be1763e5e78"
+    },
+    {
+      "id": "in-karnataka-co-operative-housing-society",
+      "pack_version": 1,
+      "file": "packs/in/in-karnataka-co-operative-housing-society.v1.json",
+      "sha256": "5c8bbff6759d345b7359b300562c2eeb489b292a7923ecedf20d26efa9d148a5"
+    },
+    {
+      "id": "in-karnataka-souharda-co-operative-mainly-credit-thrift-housing-relevance",
+      "pack_version": 1,
+      "file": "packs/in/in-karnataka-souharda-co-operative-mainly-credit-thrift-housing-relevance.v1.json",
+      "sha256": "d0bea401010be3d5340a0c96feff0b926404bd1ef99a6486a8bd29b517631e14"
+    },
+    {
+      "id": "in-kerala-association-of-apartment-owners",
+      "pack_version": 1,
+      "file": "packs/in/in-kerala-association-of-apartment-owners.v1.json",
+      "sha256": "a4f3445f98dee82dd797ff90081b4e6f5500a620e97e51957670f300b5fe6fe6"
+    },
+    {
+      "id": "in-kerala-co-operative-housing-society",
+      "pack_version": 1,
+      "file": "packs/in/in-kerala-co-operative-housing-society.v1.json",
+      "sha256": "a1a92d9046ac427e6e6388dd2494e14c053bb149279d3b77e408349884deef28"
+    },
+    {
+      "id": "in-kerala-registered-society-residents-association",
+      "pack_version": 1,
+      "file": "packs/in/in-kerala-registered-society-residents-association.v1.json",
+      "sha256": "31b4de0a72dbf52cd3a3ab3ab8fc5a1c69adbe90a4131948a3cacccd168af6bb"
+    },
+    {
+      "id": "in-kl-apartment-ownership-act",
+      "pack_version": 1,
+      "file": "packs/in/in-kl-apartment-ownership-act.v1.json",
+      "sha256": "acbe4eb331030b8016745f35e1d2c74dc6e16eb1c06989fceb74667c8973c91c"
+    },
+    {
+      "id": "in-kl-coop-society",
+      "pack_version": 1,
+      "file": "packs/in/in-kl-coop-society.v1.json",
+      "sha256": "002eb18a4f6301308ad95c647410f1f1924c1fb536c87f8443716086fa94686b"
+    },
+    {
+      "id": "in-madhya-pradesh-association-of-apartment-owners",
+      "pack_version": 1,
+      "file": "packs/in/in-madhya-pradesh-association-of-apartment-owners.v1.json",
+      "sha256": "adb078660384a38b5dd0f0cde191abb96e7f053cf876e8812d5ed659a6ceb324"
+    },
+    {
+      "id": "in-madhya-pradesh-co-operative-housing-society",
+      "pack_version": 1,
+      "file": "packs/in/in-madhya-pradesh-co-operative-housing-society.v1.json",
+      "sha256": "6fc8210505819ec8cf4337578c80ff975574e5ae3175eb00ba484912f78bb317"
+    },
+    {
+      "id": "in-madhya-pradesh-rwa-registered-as-society",
+      "pack_version": 1,
+      "file": "packs/in/in-madhya-pradesh-rwa-registered-as-society.v1.json",
+      "sha256": "52802350956e3eae3b1abe9fcd1575c4ad5e2700ab1ea89b3c1db4a774471687"
+    },
+    {
+      "id": "in-maharashtra-association-of-apartment-owners-condominium",
+      "pack_version": 1,
+      "file": "packs/in/in-maharashtra-association-of-apartment-owners-condominium.v1.json",
+      "sha256": "5051a415c7524f81a36c38d6d0cd3d179f36fa73fa3d147bc063910bda289459"
+    },
+    {
+      "id": "in-maharashtra-co-operative-housing-society",
+      "pack_version": 1,
+      "file": "packs/in/in-maharashtra-co-operative-housing-society.v1.json",
+      "sha256": "da04bacd422a13f521aff664c68f1a62729c28b91bfce80c37c078bb613fa707"
+    },
+    {
+      "id": "in-mh-apartment-ownership-act",
+      "pack_version": 1,
+      "file": "packs/in/in-mh-apartment-ownership-act.v1.json",
+      "sha256": "1957a6d1f408c58644d6788a18264d1cf7b7b0a86453179166d288fb21d03638"
+    },
+    {
+      "id": "in-mh-coop-society",
+      "pack_version": 1,
+      "file": "packs/in/in-mh-coop-society.v1.json",
+      "sha256": "274990cfa26d22406c246bf496ba4faba97442aebca9cedfa1b9b0c59affc624"
+    },
+    {
+      "id": "in-mh-mofa",
+      "pack_version": 1,
+      "file": "packs/in/in-mh-mofa.v1.json",
+      "sha256": "dcbdcfcdc4e52cf56f61855edb6fe8f5c27535c85d1e9dad6501a220d234a6fe"
+    },
+    {
+      "id": "in-ml-coop-society",
+      "pack_version": 1,
+      "file": "packs/in/in-ml-coop-society.v1.json",
+      "sha256": "bb15e69ec20e620a0365aad5a8af6dcd5069eee222741fe36f3e20f9393a53a1"
+    },
+    {
+      "id": "in-mp-apartment-ownership-act",
+      "pack_version": 1,
+      "file": "packs/in/in-mp-apartment-ownership-act.v1.json",
+      "sha256": "66e283a4a62051e02c9c1c3239766ebcb4ff57944b2069ccc5cffcaeaf22f05b"
+    },
+    {
+      "id": "in-mp-coop-society",
+      "pack_version": 1,
+      "file": "packs/in/in-mp-coop-society.v1.json",
+      "sha256": "2379fbcd072bd0ab19e060c6d1149e03ab50fc92822fcf214d17f95e2e75b872"
+    },
+    {
+      "id": "in-national-association-of-allottees",
+      "pack_version": 1,
+      "file": "packs/in/in-national-association-of-allottees.v1.json",
+      "sha256": "9b7adefa3d1af6c5bcd4817c5f6101c98b11a2b0e31a761820a4dad6e2c15bc4"
+    },
+    {
+      "id": "in-national-association-of-allottees-conveyance-rules",
+      "pack_version": 1,
+      "file": "packs/in/in-national-association-of-allottees-conveyance-rules.v1.json",
+      "sha256": "bf256651102347c15f281772a4706866cd6fa4e259543fa638cee88a0380bc3a"
+    },
+    {
+      "id": "in-national-society-rwa-registration-route",
+      "pack_version": 1,
+      "file": "packs/in/in-national-society-rwa-registration-route.v1.json",
+      "sha256": "224de80682b2dd23cc7afd3a106840b9f07822fb701b13f303c25fd88ff69e57"
+    },
+    {
+      "id": "in-od-apartment-ownership-act",
+      "pack_version": 1,
+      "file": "packs/in/in-od-apartment-ownership-act.v1.json",
+      "sha256": "00cd16e48e69cce8a48ece57dc1c44785ab0a87b19254820b18c6253beddaf93"
+    },
+    {
+      "id": "in-od-coop-society",
+      "pack_version": 1,
+      "file": "packs/in/in-od-coop-society.v1.json",
+      "sha256": "6e6225aa9cb8d9e53ad7f5d8cb3a931ee5950ac873159d7fa155339a3529ba3c"
+    },
+    {
+      "id": "in-pb-apartment-ownership-act",
+      "pack_version": 1,
+      "file": "packs/in/in-pb-apartment-ownership-act.v1.json",
+      "sha256": "73949b709b36714ba0531fbf3565e1c2bf2489e5b4aa9f0fbbfe3fe8d5d06f65"
+    },
+    {
+      "id": "in-pb-coop-society",
+      "pack_version": 1,
+      "file": "packs/in/in-pb-coop-society.v1.json",
+      "sha256": "d8f415783be375eda7dcc833d0c57e2f2f7da25dbe414aa53d4abae4a8aea730"
+    },
+    {
+      "id": "in-punjab-association-of-apartment-owners",
+      "pack_version": 1,
+      "file": "packs/in/in-punjab-association-of-apartment-owners.v1.json",
+      "sha256": "d3c941d45db3976706a9d8d4961c825f8a70d83992c9696f1e91cbc78a271159"
+    },
+    {
+      "id": "in-punjab-co-operative-housing-society",
+      "pack_version": 1,
+      "file": "packs/in/in-punjab-co-operative-housing-society.v1.json",
+      "sha256": "9377d25ef4807d68af0fb1eb756c269635c287b68b5bfa9a3e8a07f120072eac"
+    },
+    {
+      "id": "in-py-coop-society",
+      "pack_version": 1,
+      "file": "packs/in/in-py-coop-society.v1.json",
+      "sha256": "7d7b257ea87b75a763eb8ba2325506c5f9411d34ec87378dfe3ef4af1ab5ad8b"
+    },
+    {
+      "id": "in-rajasthan-apartment-owners-association",
+      "pack_version": 1,
+      "file": "packs/in/in-rajasthan-apartment-owners-association.v1.json",
+      "sha256": "d88fd86f9a9f0f6a8d1d64df6b408e4962bf967f33fb1f08d842b143d76eea99"
+    },
+    {
+      "id": "in-rajasthan-co-operative-housing-society",
+      "pack_version": 1,
+      "file": "packs/in/in-rajasthan-co-operative-housing-society.v1.json",
+      "sha256": "abc6b4f9bf6817d76ca7491290f0b70ae3f1fdbafb0ed3cd2a55609e3db50325"
+    },
+    {
+      "id": "in-rajasthan-rwa-registered-as-society",
+      "pack_version": 1,
+      "file": "packs/in/in-rajasthan-rwa-registered-as-society.v1.json",
+      "sha256": "7ff84e8ed22456deae3e6d5e3c9c3929ab955b2121182c314a19f397c889fe88"
+    },
+    {
+      "id": "in-rj-apartment-ownership-act",
+      "pack_version": 1,
+      "file": "packs/in/in-rj-apartment-ownership-act.v1.json",
+      "sha256": "b2e750f39d53cc2a663e0bc5838d87c7facc3dd06c64d77460f2e27560088088"
+    },
+    {
+      "id": "in-rj-coop-society",
+      "pack_version": 1,
+      "file": "packs/in/in-rj-coop-society.v1.json",
+      "sha256": "fceedd3e385efadb4eb3257fe9d60b3ef578db2b5041a43a4b765ce2439ceb71"
+    },
+    {
+      "id": "in-sk-coop-society",
+      "pack_version": 1,
+      "file": "packs/in/in-sk-coop-society.v1.json",
+      "sha256": "e63573f3b1362eb31c9415e9f92d35303b220c707ec04c458e6aef1c6ed68ad9"
+    },
+    {
+      "id": "in-tamil-nadu-association-of-apartment-owners",
+      "pack_version": 1,
+      "file": "packs/in/in-tamil-nadu-association-of-apartment-owners.v1.json",
+      "sha256": "b1dee3b4ec355d878640abcc11a1db0e2f6008dd8d5bd8e60e8602e55aced7da"
+    },
+    {
+      "id": "in-tamil-nadu-co-operative-housing-society",
+      "pack_version": 1,
+      "file": "packs/in/in-tamil-nadu-co-operative-housing-society.v1.json",
+      "sha256": "e688ff30470680018ca417d3ccfab7839360dd7613e88ce1e60f87a4d5d49219"
+    },
+    {
+      "id": "in-tamil-nadu-registered-society-e-g-residents-welfare-association",
+      "pack_version": 1,
+      "file": "packs/in/in-tamil-nadu-registered-society-e-g-residents-welfare-association.v1.json",
+      "sha256": "400603c3e0df4c34b784fc2092226495fc36c0a488a9d10ffa92aad6fc99e297"
+    },
+    {
+      "id": "in-telangana-co-operative-housing-society",
+      "pack_version": 1,
+      "file": "packs/in/in-telangana-co-operative-housing-society.v1.json",
+      "sha256": "3c192cd8b043ad1b25ed895b23b23d2989ded128ebcd81d9474c19083c41a8a7"
+    },
+    {
+      "id": "in-tn-apartment-ownership-act",
+      "pack_version": 1,
+      "file": "packs/in/in-tn-apartment-ownership-act.v1.json",
+      "sha256": "bdf04ec86d720c4b30e91791bfea8e738aef75f85ace182d8a960d5f51fe0bd3"
+    },
+    {
+      "id": "in-tn-coop-society",
+      "pack_version": 1,
+      "file": "packs/in/in-tn-coop-society.v1.json",
+      "sha256": "4a41f3ea4d7cb18843b34a164721231aa486c189bc4eccf4d7b4ff96bbf09b20"
+    },
+    {
+      "id": "in-tr-coop-society",
+      "pack_version": 1,
+      "file": "packs/in/in-tr-coop-society.v1.json",
+      "sha256": "7d1b529945cc3a355dc95f944dd8eb2b8bc9de5a6e7e2623a8dd73c87fe25419"
+    },
+    {
+      "id": "in-ts-apartments-act",
+      "pack_version": 1,
+      "file": "packs/in/in-ts-apartments-act.v1.json",
+      "sha256": "975381efbce4a648e74ed993fde51dda5f072dde60b59375dc6b11a05ad9449b"
+    },
+    {
+      "id": "in-ts-coop-society",
+      "pack_version": 1,
+      "file": "packs/in/in-ts-coop-society.v1.json",
+      "sha256": "01db536dd468f76ea71659234315e451c6028c4ba4748cdbfcf365c6a5e8be7c"
+    },
+    {
+      "id": "in-ts-tmacs",
+      "pack_version": 1,
+      "file": "packs/in/in-ts-tmacs.v1.json",
+      "sha256": "9be3c116dd10ddc2b6ada55af9d9961b56c2214e668660ac3e56d7da4e1598ad"
+    },
+    {
+      "id": "in-uk-coop-society",
+      "pack_version": 1,
+      "file": "packs/in/in-uk-coop-society.v1.json",
+      "sha256": "1c98e40d2e8c3e644782a7ae643f15305d3672c2206c70bad4f8ab578f32a2d4"
+    },
+    {
+      "id": "in-up-aoa",
+      "pack_version": 1,
+      "file": "packs/in/in-up-aoa.v1.json",
+      "sha256": "6f7e5598419967ebf9491188b35c8058a66cf1bcd493ff74d7864428a5a0c9c5"
+    },
+    {
+      "id": "in-up-coop-society",
+      "pack_version": 1,
+      "file": "packs/in/in-up-coop-society.v1.json",
+      "sha256": "8e3a835d801c183599d1447011fa63bbbdfd408c115c34bfcaf4e50646fbf58d"
+    },
+    {
+      "id": "in-uttar-pradesh-apartment-owners-association-aoa",
+      "pack_version": 1,
+      "file": "packs/in/in-uttar-pradesh-apartment-owners-association-aoa.v1.json",
+      "sha256": "9bf24ddf4ef6aa9797ed10242ef4aebf2b9b775846fa816de7fea13b271d92fd"
+    },
+    {
+      "id": "in-uttar-pradesh-co-operative-housing-society",
+      "pack_version": 1,
+      "file": "packs/in/in-uttar-pradesh-co-operative-housing-society.v1.json",
+      "sha256": "516c9130bfa6acc06162c24117e2f1f4d75f8401c18d7e9f1cf48eccee7e88ff"
+    },
+    {
+      "id": "in-uttar-pradesh-rwa-registered-as-society",
+      "pack_version": 1,
+      "file": "packs/in/in-uttar-pradesh-rwa-registered-as-society.v1.json",
+      "sha256": "6e475bd00384612b92a34c8183bd9e6d6fc9b14b9000f67197eda2d3c86475df"
+    },
+    {
+      "id": "in-wb-apartment-ownership-act",
+      "pack_version": 1,
+      "file": "packs/in/in-wb-apartment-ownership-act.v1.json",
+      "sha256": "38b07c448d615d1a1f0494bfa0a8b4720a727d5643d89e32e9925ae5145548b4"
+    },
+    {
+      "id": "in-wb-coop-society",
+      "pack_version": 1,
+      "file": "packs/in/in-wb-coop-society.v1.json",
+      "sha256": "1ff02900eb9b496cebe11556b71cae234ec09cc66c0d899df0940f9d4afc7bc5"
+    },
+    {
+      "id": "in-west-bengal-association-of-apartment-owners",
+      "pack_version": 1,
+      "file": "packs/in/in-west-bengal-association-of-apartment-owners.v1.json",
+      "sha256": "20a8c92fdbcdcd9bd3fd8d3e1850e15b44d39731591ed8298822daee3379903c"
+    },
+    {
+      "id": "in-west-bengal-co-operative-housing-society",
+      "pack_version": 1,
+      "file": "packs/in/in-west-bengal-co-operative-housing-society.v1.json",
+      "sha256": "277ffda9d5ad7255831c452877d12f5ced51f1c23615d0d080bbf604c3fcb296"
+    },
+    {
+      "id": "in-west-bengal-rwa-registered-as-society",
+      "pack_version": 1,
+      "file": "packs/in/in-west-bengal-rwa-registered-as-society.v1.json",
+      "sha256": "d35bd759bfedf5c98e427b7024d3aabfd8a4a1366058d22be265d5341226c9e8"
+    },
+    {
+      "id": "jp-building-unit-ownership",
+      "pack_version": 1,
+      "file": "packs/jp/jp-building-unit-ownership.v1.json",
+      "sha256": "1839e87ab764f45843e91bfcf13d42e631379be75843431f5373062798240bbb"
+    },
+    {
+      "id": "mt-condominium-act",
+      "pack_version": 1,
+      "file": "packs/mt/mt-condominium-act.v1.json",
+      "sha256": "959f69134c4b5932c063d619b1e793f0fde03a80f74e5966298b043d0c7d4c67"
+    },
+    {
+      "id": "my-national-jmb-mc-subsidiary-mc-resolution-types",
+      "pack_version": 1,
+      "file": "packs/my/my-national-jmb-mc-subsidiary-mc-resolution-types.v1.json",
+      "sha256": "b7f9adf23b5b66bfcd5ff191b6b82ab081a10de63992332331326f9573d17aa7"
+    },
+    {
+      "id": "my-national-joint-management-body-jmb-via-joint-management-committee-jmc",
+      "pack_version": 1,
+      "file": "packs/my/my-national-joint-management-body-jmb-via-joint-management-committee-jmc.v1.json",
+      "sha256": "52baf14d518f086d60c1210d3871b805936f2d312175b5688e205f80ab327558"
+    },
+    {
+      "id": "my-national-joint-management-body-management-corporation-pre-act-757-reg",
+      "pack_version": 1,
+      "file": "packs/my/my-national-joint-management-body-management-corporation-pre-act-757-reg.v1.json",
+      "sha256": "6c103a310212bb41499b3773ad97d3154660182c19bb4a4036734fb5ea7f7bc5"
+    },
+    {
+      "id": "my-national-management-corporation-mc",
+      "pack_version": 1,
+      "file": "packs/my/my-national-management-corporation-mc.v1.json",
+      "sha256": "8599370e5aca463b6bca764bdfc5b00cf12270e05772e53baf505121d2e2b2e0"
+    },
+    {
+      "id": "my-national-mc-and-jmb-as-applied",
+      "pack_version": 1,
+      "file": "packs/my/my-national-mc-and-jmb-as-applied.v1.json",
+      "sha256": "31471139fe9903c1fc0f1296e042eb618d090002b6906dadb4274592fe9e88cf"
+    },
+    {
+      "id": "my-national-mc-jmb",
+      "pack_version": 1,
+      "file": "packs/my/my-national-mc-jmb.v1.json",
+      "sha256": "aaf59fb6b2ae8d8aa592d0224ce846c416f0c05682cb418464533c28eb5db882"
+    },
+    {
+      "id": "my-national-mc-jmb-2",
+      "pack_version": 1,
+      "file": "packs/my/my-national-mc-jmb-2.v1.json",
+      "sha256": "e6e721e9b8b3f5526e8f1816a921ae3e0dc39e2757b6f0f1d065103613eb8c6c"
+    },
+    {
+      "id": "my-national-mc-jmb-3",
+      "pack_version": 1,
+      "file": "packs/my/my-national-mc-jmb-3.v1.json",
+      "sha256": "3165ae845b80f1ac7882f94003a489bf46c36e70bec2ccd5de991127018a9ca5"
+    },
+    {
+      "id": "my-national-subsidiary-management-corporation-subsidiary-mc",
+      "pack_version": 1,
+      "file": "packs/my/my-national-subsidiary-management-corporation-subsidiary-mc.v1.json",
+      "sha256": "0815cf430da481671072befe46725e5d90843e0a33b880ef7a3e45a32c87e82c"
+    },
+    {
+      "id": "my-sma2013-jmb-mc",
+      "pack_version": 1,
+      "file": "packs/my/my-sma2013-jmb-mc.v1.json",
+      "sha256": "cffa06fc29380db6dd81330ff58d4278b8e65785316d553bbec2e4fdd11f2ce9"
+    },
+    {
+      "id": "nz-incorporated-society",
+      "pack_version": 1,
+      "file": "packs/nz/nz-incorporated-society.v1.json",
+      "sha256": "757712a467bd9405d924090d1b970b77c0b9a3414d95001e8fcf5484802d8280"
+    },
+    {
+      "id": "nz-national-body-corporate-adjourned-meeting-where-no-quorum",
+      "pack_version": 1,
+      "file": "packs/nz/nz-national-body-corporate-adjourned-meeting-where-no-quorum.v1.json",
+      "sha256": "6ae2614acaa412a2601cb45a5c55a61be9d5eb8e0b4a911a963912d895bc9662"
+    },
+    {
+      "id": "nz-national-body-corporate-annual-general-meeting",
+      "pack_version": 1,
+      "file": "packs/nz/nz-national-body-corporate-annual-general-meeting.v1.json",
+      "sha256": "4650a1b1b22e394024905d6d882cf4fe74c5b5803b75c71475d0615da1a32073"
+    },
+    {
+      "id": "nz-national-body-corporate-committee-executive",
+      "pack_version": 1,
+      "file": "packs/nz/nz-national-body-corporate-committee-executive.v1.json",
+      "sha256": "e17372ecab08e51e7423af59e5053703659ea0077e8c8f01e1ad3696f83413ff"
+    },
+    {
+      "id": "nz-national-body-corporate-extraordinary-special-general-meeting",
+      "pack_version": 1,
+      "file": "packs/nz/nz-national-body-corporate-extraordinary-special-general-meeting.v1.json",
+      "sha256": "79e3d66735b06d8c7925d2ddcd17b82a5c3b81e65099e5f5b0d63381946d51cc"
+    },
+    {
+      "id": "nz-national-body-corporate-voting-method-and-poll",
+      "pack_version": 1,
+      "file": "packs/nz/nz-national-body-corporate-voting-method-and-poll.v1.json",
+      "sha256": "5929636f6b6f55d3b3ba5d8b6f7b61c3737f555f60a83f152e17d897f437aa8b"
+    },
+    {
+      "id": "nz-national-residents-association-incorporated-society",
+      "pack_version": 1,
+      "file": "packs/nz/nz-national-residents-association-incorporated-society.v1.json",
+      "sha256": "d87684c6505574ab4dae1d394c8feea20dee2cb12e89533ad6c27d2ef9a395bc"
+    },
+    {
+      "id": "nz-national-residents-association-incorporated-society-special-general-m",
+      "pack_version": 1,
+      "file": "packs/nz/nz-national-residents-association-incorporated-society-special-general-m.v1.json",
+      "sha256": "6030e263040d50955369ca803c53f8779da95226b8f1e597f77003138a421ea0"
+    },
+    {
+      "id": "nz-national-residents-association-unincorporated",
+      "pack_version": 1,
+      "file": "packs/nz/nz-national-residents-association-unincorporated.v1.json",
+      "sha256": "a748b2f32ed1de50ab170be2e3fdea1ebcddec9cca3ec803fc5152dea3b707bf"
+    },
+    {
+      "id": "nz-unit-titles",
+      "pack_version": 1,
+      "file": "packs/nz/nz-unit-titles.v1.json",
+      "sha256": "611ac6e4fae3773c7bfede4cfaefe5e862a183da08a0532aa5522b43ffa90ca0"
+    },
+    {
+      "id": "ph-condominium-ra4726",
+      "pack_version": 1,
+      "file": "packs/ph/ph-condominium-ra4726.v1.json",
+      "sha256": "bd868946329503b5e1c7b3a7269de09690f8f583871be46a1aede750b700c153"
+    },
+    {
+      "id": "ph-hoa-ra9904",
+      "pack_version": 1,
+      "file": "packs/ph/ph-hoa-ra9904.v1.json",
+      "sha256": "1e98aed682eb981ff8517a1823a69b8ad246919c70fff2e0444e0d6f5a3a05ad"
+    },
+    {
+      "id": "sg-bsma-mcst",
+      "pack_version": 1,
+      "file": "packs/sg/sg-bsma-mcst.v1.json",
+      "sha256": "fa334a013dd1b711f4a97e292173754f392b91eb73a190671e7ff4b8971ba9d9"
+    },
+    {
+      "id": "sg-national-mcst-collective-sale-committee-virtual-and-hybrid-meetings-a",
+      "pack_version": 1,
+      "file": "packs/sg/sg-national-mcst-collective-sale-committee-virtual-and-hybrid-meetings-a.v1.json",
+      "sha256": "2481678bcb61d4c5236472a8dfea5118cc4cff12b3745f615949d11ad1238458"
+    },
+    {
+      "id": "sg-national-mcst-council-management-council-elections",
+      "pack_version": 1,
+      "file": "packs/sg/sg-national-mcst-council-management-council-elections.v1.json",
+      "sha256": "8c86f6afbe64e6234cd228c6d19e9407b023f4eb060f10e930cfa3be5af26b9c"
+    },
+    {
+      "id": "sg-national-mcst-egm-requisition",
+      "pack_version": 1,
+      "file": "packs/sg/sg-national-mcst-egm-requisition.v1.json",
+      "sha256": "4a057d4d6212d16961679a01313ddc0234b502fa42c77c67ded0c6ca3901e0c4"
+    },
+    {
+      "id": "sg-national-mcst-general-meeting-proxies",
+      "pack_version": 1,
+      "file": "packs/sg/sg-national-mcst-general-meeting-proxies.v1.json",
+      "sha256": "698350ab64fc1b85151ecab6de799080179f30e0c2214d249c70935095f4df11"
+    },
+    {
+      "id": "sg-national-mcst-general-meeting-quorum-and-adjournment",
+      "pack_version": 1,
+      "file": "packs/sg/sg-national-mcst-general-meeting-quorum-and-adjournment.v1.json",
+      "sha256": "3eeef978f1416d4a0d2a130014000f5fb9e9afdcd9e3e90f3cadc8ff07b23046"
+    },
+    {
+      "id": "sg-national-mcst-management-corporation-strata-title-agm",
+      "pack_version": 1,
+      "file": "packs/sg/sg-national-mcst-management-corporation-strata-title-agm.v1.json",
+      "sha256": "ca265e5e9af1e8fd1d464e3ebf5ef2a572a7311c48f36286c70e1404f0bd8f10"
+    },
+    {
+      "id": "sg-national-mcst-records-strata-roll-and-minutes-access",
+      "pack_version": 1,
+      "file": "packs/sg/sg-national-mcst-records-strata-roll-and-minutes-access.v1.json",
+      "sha256": "fee9a57766198b2e7a6bbfb11bd66b90799b0264b6b4b37324cda037d6700e90"
+    },
+    {
+      "id": "sg-national-mcst-voting-method",
+      "pack_version": 1,
+      "file": "packs/sg/sg-national-mcst-voting-method.v1.json",
+      "sha256": "a29fed4af295811ffdc1d914b21c0f6c5428763880f453e86c9d9c3d90288292"
+    },
+    {
+      "id": "sg-national-regulator-oversight-commissioner-of-buildings-bca",
+      "pack_version": 1,
+      "file": "packs/sg/sg-national-regulator-oversight-commissioner-of-buildings-bca.v1.json",
+      "sha256": "8730a1a1490edb21464c2fb62be950b888683eb8d22babee4b959a931748f391"
+    },
+    {
+      "id": "sg-national-strata-titles-board-stb-dispute-tribunal",
+      "pack_version": 1,
+      "file": "packs/sg/sg-national-strata-titles-board-stb-dispute-tribunal.v1.json",
+      "sha256": "684778024cfaabfae771e5ffa17492a81fcd988619bd0933c469d1632b4c4371"
+    },
+    {
+      "id": "sg-national-subsidiary-mcst-limited-common-property",
+      "pack_version": 1,
+      "file": "packs/sg/sg-national-subsidiary-mcst-limited-common-property.v1.json",
+      "sha256": "562a900b4684ce2e672265bb3f9a6b5d753776f147c5614f42b71c06fc0db078"
+    },
+    {
+      "id": "th-condominium-act-2522",
+      "pack_version": 1,
+      "file": "packs/th/th-condominium-act-2522.v1.json",
+      "sha256": "ae2c07a84979dcb05f3257ebc6fdaecc1254c2d6d40eafa9166f730af5eca8fd"
+    },
+    {
+      "id": "us-ak-any",
+      "pack_version": 1,
+      "file": "packs/us/us-ak-any.v1.json",
+      "sha256": "3c81a42ebb83caf543a29b3906f34728bf5e91511ea9ef42a9b496ed5cdddfcd"
+    },
+    {
+      "id": "us-ak-cioa",
+      "pack_version": 1,
+      "file": "packs/us/us-ak-cioa.v1.json",
+      "sha256": "9838470e6f944845e7fb454801bdf4df4e33aad88f06f1fc8ed7204dcdfc79a5"
+    },
+    {
+      "id": "us-al-any",
+      "pack_version": 1,
+      "file": "packs/us/us-al-any.v1.json",
+      "sha256": "e14b7a729bfaa950c349b301f35d1d3acc227c42698324f2f2d077ecb5e8fae7"
+    },
+    {
+      "id": "us-al-condo",
+      "pack_version": 1,
+      "file": "packs/us/us-al-condo.v1.json",
+      "sha256": "5ea98ca0d4ab66bffc72d44e1ae5c6a901a823f6c332e9c5f27da575b60620f6"
+    },
+    {
+      "id": "us-al-hoa",
+      "pack_version": 1,
+      "file": "packs/us/us-al-hoa.v1.json",
+      "sha256": "da571fc6896607803210b280fba0891956099da1359337b6836cae4d7e9bc285"
+    },
+    {
+      "id": "us-ar-any",
+      "pack_version": 1,
+      "file": "packs/us/us-ar-any.v1.json",
+      "sha256": "346db18f404147bb180c01e6f461280497840b84f1805c0421bd01079f4a2bd6"
+    },
+    {
+      "id": "us-ar-hpa-nonprofit",
+      "pack_version": 1,
+      "file": "packs/us/us-ar-hpa-nonprofit.v1.json",
+      "sha256": "42d46bfc3d71b8ecb41d8e6483eba3bce0e2451b99d1d5fb800359dd4520c46b"
+    },
+    {
+      "id": "us-az-any",
+      "pack_version": 1,
+      "file": "packs/us/us-az-any.v1.json",
+      "sha256": "1bebb29e06e66299e8c5f9dac2b1817763af007dd167c938e684709e52107764"
+    },
+    {
+      "id": "us-az-condo",
+      "pack_version": 1,
+      "file": "packs/us/us-az-condo.v1.json",
+      "sha256": "84e26199a76fbc94b07929051a1c7bc2aa6ed51fef84f74d663ef90b38da137a"
+    },
+    {
+      "id": "us-az-hoa",
+      "pack_version": 1,
+      "file": "packs/us/us-az-hoa.v1.json",
+      "sha256": "5668acc543a64875c5211e856c77f3cb3b3ca2ec023626dcf46da3b2a1072e1c"
+    },
+    {
+      "id": "us-ca",
+      "pack_version": 1,
+      "file": "packs/us/us-ca.v1.json",
+      "sha256": "19b1832b5f2822bc836d0dd4c46b578462eba898857dcff0ee38c21116bff9b2"
+    },
+    {
+      "id": "us-ca-any",
+      "pack_version": 1,
+      "file": "packs/us/us-ca-any.v1.json",
+      "sha256": "f69e5c729a7547be4482665db31f499cb275dffb61427705c8b8fd883412c86c"
+    },
+    {
+      "id": "us-co-any",
+      "pack_version": 1,
+      "file": "packs/us/us-co-any.v1.json",
+      "sha256": "2891a6830fcda198b5bd22ef80da950bb67f773b073aa504890700db26b00cd1"
+    },
+    {
+      "id": "us-co-ccioa",
+      "pack_version": 1,
+      "file": "packs/us/us-co-ccioa.v1.json",
+      "sha256": "af37be614befb5c242ad9e9ac9c6dd3aa783d77131e3024631d78879920bbd43"
+    },
+    {
+      "id": "us-ct-any",
+      "pack_version": 1,
+      "file": "packs/us/us-ct-any.v1.json",
+      "sha256": "86058ab6e029545fcfc37bb07b87c46f926cb39e2fb81b33d25a05e8581ac86d"
+    },
+    {
+      "id": "us-ct-cioa",
+      "pack_version": 1,
+      "file": "packs/us/us-ct-cioa.v1.json",
+      "sha256": "f43e467fe1085df9669bb47cd110e31bf761e152078553f74a7391decf2c1091"
+    },
+    {
+      "id": "us-dc-any",
+      "pack_version": 1,
+      "file": "packs/us/us-dc-any.v1.json",
+      "sha256": "14cda4703b3f34303e39936cb70c5deb3147be63b6e682fc4954c54f2066b953"
+    },
+    {
+      "id": "us-dc-condominium-act",
+      "pack_version": 1,
+      "file": "packs/us/us-dc-condominium-act.v1.json",
+      "sha256": "27ade1f1b44b9c688a19b1ea204b04cac05e0d41497b6cdd2e6b035c6c3c1fef"
+    },
+    {
+      "id": "us-de-any",
+      "pack_version": 1,
+      "file": "packs/us/us-de-any.v1.json",
+      "sha256": "0e0fe4057d384df1b51482b99d49c4196c679e4481bebaca32e3d21e2db1406c"
+    },
+    {
+      "id": "us-de-ducioa",
+      "pack_version": 1,
+      "file": "packs/us/us-de-ducioa.v1.json",
+      "sha256": "2b5cb43d53888cbeb2ea422dd54aacda309e3f5c4ae50cf2a1b94cbeb03503a1"
+    },
+    {
+      "id": "us-fl",
+      "pack_version": 1,
+      "file": "packs/us/us-fl.v1.json",
+      "sha256": "fb5770efd44f992638593135769dee87ee2a450fe4ca6b18bff6155b5c35e642"
+    },
+    {
+      "id": "us-fl-any",
+      "pack_version": 1,
+      "file": "packs/us/us-fl-any.v1.json",
+      "sha256": "ed34e07ae62d958ac55bb9635d3a4f4ea0b1d681da06454167f74c0600465a54"
+    },
+    {
+      "id": "us-ga-any",
+      "pack_version": 1,
+      "file": "packs/us/us-ga-any.v1.json",
+      "sha256": "a78cfc4560cca705d18094c5b1d4e91e9d882f5311774adc28cde51a5179c37b"
+    },
+    {
+      "id": "us-ga-condo",
+      "pack_version": 1,
+      "file": "packs/us/us-ga-condo.v1.json",
+      "sha256": "d2f687d9c2c70a75a944c4b2959536b290be7634ab258e43b8d7925b508c11e4"
+    },
+    {
+      "id": "us-ga-poa",
+      "pack_version": 1,
+      "file": "packs/us/us-ga-poa.v1.json",
+      "sha256": "38756e5a41ed77b4160aed76d1f1348c90882145c5e2c755e7f35c40d8cd552d"
+    },
+    {
+      "id": "us-hi-any",
+      "pack_version": 1,
+      "file": "packs/us/us-hi-any.v1.json",
+      "sha256": "e14b2daa4b8d27965cb3899fde87003541e75c0d1bd9e0d334ac0c3975369c80"
+    },
+    {
+      "id": "us-hi-condo",
+      "pack_version": 1,
+      "file": "packs/us/us-hi-condo.v1.json",
+      "sha256": "e3427df7aa4f55c713698b2f8d029954d577a00dff22ca804aa81f0eb0dfcc72"
+    },
+    {
+      "id": "us-hi-pcaa",
+      "pack_version": 1,
+      "file": "packs/us/us-hi-pcaa.v1.json",
+      "sha256": "0b341e70a5fd3d66e7c5630b4ecdc0a562c9da83294851c9df6ab2f98ac399ef"
+    },
+    {
+      "id": "us-hoa-generic",
+      "pack_version": 1,
+      "file": "packs/us/us-hoa-generic.v1.json",
+      "sha256": "a87334b6880cd2e817bcff5631c78b41b96981e2709a53c9da126a1c257b85f4"
+    },
+    {
+      "id": "us-ia-499b",
+      "pack_version": 1,
+      "file": "packs/us/us-ia-499b.v1.json",
+      "sha256": "9febe0e29bdc8187ba53e2ee875b6bc7d7803322033dd92f3d909bbb91389220"
+    },
+    {
+      "id": "us-ia-any",
+      "pack_version": 1,
+      "file": "packs/us/us-ia-any.v1.json",
+      "sha256": "77cb87172ca57f23480aada6536267700c2edea1163ccf5d84942e0b381f1ffb"
+    },
+    {
+      "id": "us-id-any",
+      "pack_version": 1,
+      "file": "packs/us/us-id-any.v1.json",
+      "sha256": "e1bf70f152e39ceac91e4838198f83ffe9a9398b224cac250e457cc96b7b9dd1"
+    },
+    {
+      "id": "us-id-hoa",
+      "pack_version": 1,
+      "file": "packs/us/us-id-hoa.v1.json",
+      "sha256": "1793df3a1b6073147047453b12c521c7afc48b4afe1d40564889ba49d7b19e4d"
+    },
+    {
+      "id": "us-il-any",
+      "pack_version": 1,
+      "file": "packs/us/us-il-any.v1.json",
+      "sha256": "d15a08ab748de45851c264f4db16949dc86768e59c50b305389a25e32ac7424e"
+    },
+    {
+      "id": "us-il-cica",
+      "pack_version": 1,
+      "file": "packs/us/us-il-cica.v1.json",
+      "sha256": "b78f4de5fbe9b8b96914bd17d03f43bb78642de7d241dbc89b5cfc727a32c5b1"
+    },
+    {
+      "id": "us-il-condo",
+      "pack_version": 1,
+      "file": "packs/us/us-il-condo.v1.json",
+      "sha256": "6eb855aadbf59022e39dcff198fafad7bee0127b4d14e4d6df1e33e8ca6a97ca"
+    },
+    {
+      "id": "us-in-any",
+      "pack_version": 1,
+      "file": "packs/us/us-in-any.v1.json",
+      "sha256": "bd13057f4d653de3e6b4a958865c4a61de01cbfc2da6563c98d1661e48ff4b20"
+    },
+    {
+      "id": "us-in-condo",
+      "pack_version": 1,
+      "file": "packs/us/us-in-condo.v1.json",
+      "sha256": "b531635ebd686a3fb2f99a627c9a7c1612648fc912da06b48f31ec12908097d0"
+    },
+    {
+      "id": "us-in-hoa",
+      "pack_version": 1,
+      "file": "packs/us/us-in-hoa.v1.json",
+      "sha256": "44504293cf2a385446a4ed87aef7812b4cdf15f344d397de7fb613130ec7ae71"
+    },
+    {
+      "id": "us-ks-any",
+      "pack_version": 1,
+      "file": "packs/us/us-ks-any.v1.json",
+      "sha256": "dd4e33c94649806dcc6f53d257a53f48ab0e53128cc1f5e0d86f3e28ad9b6be5"
+    },
+    {
+      "id": "us-ks-ucioba",
+      "pack_version": 1,
+      "file": "packs/us/us-ks-ucioba.v1.json",
+      "sha256": "156acc1c7428874cbaa87e6cd32d467bee322337484d60f8f94382e00f98fe2e"
+    },
+    {
+      "id": "us-ky-any",
+      "pack_version": 1,
+      "file": "packs/us/us-ky-any.v1.json",
+      "sha256": "00cc861c0de31ac163fe092f77c732b135cb56664c0f538f6bcf4a97493342e8"
+    },
+    {
+      "id": "us-ky-condo",
+      "pack_version": 1,
+      "file": "packs/us/us-ky-condo.v1.json",
+      "sha256": "a61cb9e2c9ed907b6846eb44580a2e89fe443c17fbf089fe31772cba1c67b203"
+    },
+    {
+      "id": "us-la-any",
+      "pack_version": 1,
+      "file": "packs/us/us-la-any.v1.json",
+      "sha256": "263be4a4c4810fa075bc408fb28bef8c6b23032e8caabdbcfa9138a0069447ea"
+    },
+    {
+      "id": "us-la-pca",
+      "pack_version": 1,
+      "file": "packs/us/us-la-pca.v1.json",
+      "sha256": "d232d81ea71fc4dd368338b7b9c3f62f9e41e5c29ec74499db5c76829ccafe47"
+    },
+    {
+      "id": "us-ma-183a",
+      "pack_version": 1,
+      "file": "packs/us/us-ma-183a.v1.json",
+      "sha256": "649e6c5d55e3e3a6c13c9cc32cfb2a5b7400fcc1bf09e7023c722bb7b5a66f28"
+    },
+    {
+      "id": "us-ma-any",
+      "pack_version": 1,
+      "file": "packs/us/us-ma-any.v1.json",
+      "sha256": "960dfcfe9938a9cb6f2e26cd98e2defd54262d99c83f243f957559e946ddeb8e"
+    },
+    {
+      "id": "us-md-any",
+      "pack_version": 1,
+      "file": "packs/us/us-md-any.v1.json",
+      "sha256": "b47204c202d82533b8df8b8cc857e9517d16de6a59349ee952ebb4cee73439d4"
+    },
+    {
+      "id": "us-md-condo",
+      "pack_version": 1,
+      "file": "packs/us/us-md-condo.v1.json",
+      "sha256": "334dc0bb707dabafe0f065d459108f0ddc2f01cbef63610bdc1fb2d5d915a6bd"
+    },
+    {
+      "id": "us-md-hoa",
+      "pack_version": 1,
+      "file": "packs/us/us-md-hoa.v1.json",
+      "sha256": "9bd6baabffbc8bc259d620f3e6dcae7b2b335641241f7c359d693899632cf9d8"
+    },
+    {
+      "id": "us-me-any",
+      "pack_version": 1,
+      "file": "packs/us/us-me-any.v1.json",
+      "sha256": "83dee678728e8595c0f08499ef380d7f078d796fd7ebd51741f73029b4e03ccb"
+    },
+    {
+      "id": "us-me-condo",
+      "pack_version": 1,
+      "file": "packs/us/us-me-condo.v1.json",
+      "sha256": "0c71598a4d68163361c6840a97e2533bf6edfb4bd81a029a41bc84baedf985c2"
+    },
+    {
+      "id": "us-mi-any",
+      "pack_version": 1,
+      "file": "packs/us/us-mi-any.v1.json",
+      "sha256": "fc7207c000f2dd9fc53b5bf2d537c9a56ddc01ccaace56721fe7775a7a6060c4"
+    },
+    {
+      "id": "us-mi-condo-nonprofit",
+      "pack_version": 1,
+      "file": "packs/us/us-mi-condo-nonprofit.v1.json",
+      "sha256": "43ffc7cb2e4278737f04d42f1c91070c981ffd1db8a062322e102688dfcc97b9"
+    },
+    {
+      "id": "us-mn-515b",
+      "pack_version": 1,
+      "file": "packs/us/us-mn-515b.v1.json",
+      "sha256": "c1f4ecb0bcac14c5fb2898bc5cda8b6352e55cd7eebda6a479448537c2c5ebc3"
+    },
+    {
+      "id": "us-mn-any",
+      "pack_version": 1,
+      "file": "packs/us/us-mn-any.v1.json",
+      "sha256": "0b7bd61dd235303f3929563ef0a3912fa14aedb14f514106caedd96a1535064a"
+    },
+    {
+      "id": "us-mo-any",
+      "pack_version": 1,
+      "file": "packs/us/us-mo-any.v1.json",
+      "sha256": "4539200ab1b0a8c1df2852abeb202a565f2b1c33325843d6dee24fa08adba3d3"
+    },
+    {
+      "id": "us-mo-nonprofit-hoa",
+      "pack_version": 1,
+      "file": "packs/us/us-mo-nonprofit-hoa.v1.json",
+      "sha256": "d319bf67f57afa13bbb84e6003429e0547ba48566f8c5a972ec08390ee0da816"
+    },
+    {
+      "id": "us-mo-uca",
+      "pack_version": 1,
+      "file": "packs/us/us-mo-uca.v1.json",
+      "sha256": "bfea55478c68c1356b159ee56df9792d17c5f116e1c9bf93d3e739a4e8d47412"
+    },
+    {
+      "id": "us-ms-any",
+      "pack_version": 1,
+      "file": "packs/us/us-ms-any.v1.json",
+      "sha256": "c5369eadd21fb3c4bbf2159fff228a1c681e75c488169feeed84553d3afe2521"
+    },
+    {
+      "id": "us-ms-nonprofit-condo",
+      "pack_version": 1,
+      "file": "packs/us/us-ms-nonprofit-condo.v1.json",
+      "sha256": "7a6a1c9eab5060fa09e6269dba10c5a83a8f5bc929fda87237bc6c362309365c"
+    },
+    {
+      "id": "us-mt-any",
+      "pack_version": 1,
+      "file": "packs/us/us-mt-any.v1.json",
+      "sha256": "198b20d0995b53a47cedc8fcfc873f18ccf607a0463b4cb99531f87f50923de6"
+    },
+    {
+      "id": "us-mt-unit-ownership",
+      "pack_version": 1,
+      "file": "packs/us/us-mt-unit-ownership.v1.json",
+      "sha256": "8adb927a64d3bca6005e3b00300714ab72ddf923c2f8d5bad3db4ba113a2926b"
+    },
+    {
+      "id": "us-nc-any",
+      "pack_version": 1,
+      "file": "packs/us/us-nc-any.v1.json",
+      "sha256": "f63cbb9a96e3c4ab4a0ed5def2b238bf0765997701d5ec25eabd07b5dc2186d5"
+    },
+    {
+      "id": "us-nc-condominium-act",
+      "pack_version": 1,
+      "file": "packs/us/us-nc-condominium-act.v1.json",
+      "sha256": "31c06d226ada46decaf30bd93605e5e479edf7f391456ba4f8385422a8ee5543"
+    },
+    {
+      "id": "us-nc-planned-community-act",
+      "pack_version": 1,
+      "file": "packs/us/us-nc-planned-community-act.v1.json",
+      "sha256": "688591687b8454f4b60b53b1abfe880546f81f47629958ef95575765aad0c0b0"
+    },
+    {
+      "id": "us-nd-any",
+      "pack_version": 1,
+      "file": "packs/us/us-nd-any.v1.json",
+      "sha256": "8bec59060ddbd37c7e2e2e39bc268916e65a241012a24d38eacd8738edecaf06"
+    },
+    {
+      "id": "us-nd-condominium",
+      "pack_version": 1,
+      "file": "packs/us/us-nd-condominium.v1.json",
+      "sha256": "775e0738d5be5aea4dd085d12ac92c38a62f23d96ae28edcda2c70d764060fb8"
+    },
+    {
+      "id": "us-nd-nonprofit-corp-act",
+      "pack_version": 1,
+      "file": "packs/us/us-nd-nonprofit-corp-act.v1.json",
+      "sha256": "4118db6193d022e3623bcf127db0ee4f30264eac2a00ca34b6f9e919a8a01ff7"
+    },
+    {
+      "id": "us-ne-any",
+      "pack_version": 1,
+      "file": "packs/us/us-ne-any.v1.json",
+      "sha256": "f03f87468b5a469a67a86226927387bbddabfc257f475c352d6d3b8c47b8394e"
+    },
+    {
+      "id": "us-ne-condominium-act",
+      "pack_version": 1,
+      "file": "packs/us/us-ne-condominium-act.v1.json",
+      "sha256": "b2859e701262e1f7667fec660f8cad2ae292da7193becd4ba5d87e00ac1859df"
+    },
+    {
+      "id": "us-nh-any",
+      "pack_version": 1,
+      "file": "packs/us/us-nh-any.v1.json",
+      "sha256": "16d08ed88364ad399e1a1cc92df1a77b8cac91d6a121190d8dd86f251528acc5"
+    },
+    {
+      "id": "us-nh-condominium-act",
+      "pack_version": 1,
+      "file": "packs/us/us-nh-condominium-act.v1.json",
+      "sha256": "7811729930e2638c5265ab976b8c744790c2416712a404225e862dcc798fe6b9"
+    },
+    {
+      "id": "us-nj-any",
+      "pack_version": 1,
+      "file": "packs/us/us-nj-any.v1.json",
+      "sha256": "0b98dee3c2ec4690f45fd83cbde4b201bbc2507eb0fbe3ce18a69b5cc0048be9"
+    },
+    {
+      "id": "us-nj-community-association-elections",
+      "pack_version": 1,
+      "file": "packs/us/us-nj-community-association-elections.v1.json",
+      "sha256": "37644447a7ba356a1b8d193a9ba4a282409cc9f5d3a162f6e5fa7a1c12a2e37a"
+    },
+    {
+      "id": "us-nj-condominium-act",
+      "pack_version": 1,
+      "file": "packs/us/us-nj-condominium-act.v1.json",
+      "sha256": "a01a80302b45998162fa772c642fd7eeb5021288c6fe299dadda99ea32ebcb90"
+    },
+    {
+      "id": "us-nm-any",
+      "pack_version": 1,
+      "file": "packs/us/us-nm-any.v1.json",
+      "sha256": "e76476607996b2843b573f06aaaec59f61309736a1893f05dbb539725b38ca48"
+    },
+    {
+      "id": "us-nm-condominium-act",
+      "pack_version": 1,
+      "file": "packs/us/us-nm-condominium-act.v1.json",
+      "sha256": "549f7e9da540f4446ad64aa0a944386f8b52a2f7c6a65a6befcf9ce662e3a0c4"
+    },
+    {
+      "id": "us-nm-homeowner-association-act",
+      "pack_version": 1,
+      "file": "packs/us/us-nm-homeowner-association-act.v1.json",
+      "sha256": "b4ef4b897f61eb2d4dfd76b45b523352e5a0bcf501f6001b82937ae7c0e4b254"
+    },
+    {
+      "id": "us-nv-any",
+      "pack_version": 1,
+      "file": "packs/us/us-nv-any.v1.json",
+      "sha256": "3c4327a141bbb7f84a6c8c704bc1751f72b5490f434a01fad04aec09010817dc"
+    },
+    {
+      "id": "us-nv-nrs-116",
+      "pack_version": 1,
+      "file": "packs/us/us-nv-nrs-116.v1.json",
+      "sha256": "66caa480a07ce23c824f986c09c465b03a537a2da5925926b5f0f0f0de7d9cfb"
+    },
+    {
+      "id": "us-ny-any",
+      "pack_version": 1,
+      "file": "packs/us/us-ny-any.v1.json",
+      "sha256": "9b21b2cca21d23b4b6120b4a0affccd606391cb1463bfb9fb699afec6d56c00f"
+    },
+    {
+      "id": "us-ny-condominium-act",
+      "pack_version": 1,
+      "file": "packs/us/us-ny-condominium-act.v1.json",
+      "sha256": "94c1a1f3e840fda14ff44f1963a603157fc031d675171800a631e1050338b14e"
+    },
+    {
+      "id": "us-ny-coop-bcl",
+      "pack_version": 1,
+      "file": "packs/us/us-ny-coop-bcl.v1.json",
+      "sha256": "b872a3b8ab5d6de5714bf4d3309eec03fe0d640623ed67addadfda747516854a"
+    },
+    {
+      "id": "us-ny-hoa-npcl",
+      "pack_version": 1,
+      "file": "packs/us/us-ny-hoa-npcl.v1.json",
+      "sha256": "c781184eb194d13ce2f29746b4a253c8dbb1abefb9db15a0c72b45be98d08baf"
+    },
+    {
+      "id": "us-oh-any",
+      "pack_version": 1,
+      "file": "packs/us/us-oh-any.v1.json",
+      "sha256": "fa0af4a3188eaadf663220c08f3a48b7552309ecab6dc89a3bbc6c25287e59f2"
+    },
+    {
+      "id": "us-oh-condominium-act",
+      "pack_version": 1,
+      "file": "packs/us/us-oh-condominium-act.v1.json",
+      "sha256": "43737e84a8cd6f057c908b4e938d018a631b149197d060f35c0861f7bf33bc43"
+    },
+    {
+      "id": "us-oh-planned-community-act",
+      "pack_version": 1,
+      "file": "packs/us/us-oh-planned-community-act.v1.json",
+      "sha256": "b8665218b9b645e832afcb25ab3a577a1714b8e08ee025562c74c80040c9be24"
+    },
+    {
+      "id": "us-ok-any",
+      "pack_version": 1,
+      "file": "packs/us/us-ok-any.v1.json",
+      "sha256": "d3946cd23c7472033e8836bf3648b79ecdf8b62ce2d8fb6826b4ea67eec33d97"
+    },
+    {
+      "id": "us-ok-unit-ownership-estate-act",
+      "pack_version": 1,
+      "file": "packs/us/us-ok-unit-ownership-estate-act.v1.json",
+      "sha256": "94578da86380fe9b95fafc7efef42e10cd1d884e9f6582d9fcccc1101217414e"
+    },
+    {
+      "id": "us-or-any",
+      "pack_version": 1,
+      "file": "packs/us/us-or-any.v1.json",
+      "sha256": "e5b2670482f9fb5f0bec302774dde895ed00ae9fb557763a2d7b1dce163c1b9f"
+    },
+    {
+      "id": "us-or-condominium-act",
+      "pack_version": 1,
+      "file": "packs/us/us-or-condominium-act.v1.json",
+      "sha256": "2628ffe95c377e4a81b40847a348f02aa529e89a91dfca71ca3795579f74fda0"
+    },
+    {
+      "id": "us-or-planned-community-act",
+      "pack_version": 1,
+      "file": "packs/us/us-or-planned-community-act.v1.json",
+      "sha256": "665124789ab737efe16a3c3a5e2a34b362094d42bc2753be7210f30823c8f150"
+    },
+    {
+      "id": "us-pa-any",
+      "pack_version": 1,
+      "file": "packs/us/us-pa-any.v1.json",
+      "sha256": "f2179435d62c527ca173ec0cd04f1dbced83faec16ce2d9dbdef417b40c0b88d"
+    },
+    {
+      "id": "us-pa-nonprofit-corp-law",
+      "pack_version": 1,
+      "file": "packs/us/us-pa-nonprofit-corp-law.v1.json",
+      "sha256": "d585bd96d5257d49e7911a5cc8b9b9541acb44edb3240e458b08f057c9bbb3c3"
+    },
+    {
+      "id": "us-pa-uca",
+      "pack_version": 1,
+      "file": "packs/us/us-pa-uca.v1.json",
+      "sha256": "ce2a78b5a6d4352f259697591fb7ebcba0db029656dd60c3cd7af2e7725961ce"
+    },
+    {
+      "id": "us-pa-upca",
+      "pack_version": 1,
+      "file": "packs/us/us-pa-upca.v1.json",
+      "sha256": "ccabf7c14750982ba028885193263026cbd3f955c9056de571e81d4e23562c9b"
+    },
+    {
+      "id": "us-ri-any",
+      "pack_version": 1,
+      "file": "packs/us/us-ri-any.v1.json",
+      "sha256": "b56dcee96cc933925cd5363cbfcbd90345890a8245b15806916553c77c6a14c8"
+    },
+    {
+      "id": "us-ri-condominium-act",
+      "pack_version": 1,
+      "file": "packs/us/us-ri-condominium-act.v1.json",
+      "sha256": "4fc214dbf626410d6158580eb1d9bdb97af3793a4456989c2496eae9eb933ffa"
+    },
+    {
+      "id": "us-sc-any",
+      "pack_version": 1,
+      "file": "packs/us/us-sc-any.v1.json",
+      "sha256": "7507af89632655f20dc2a715f4d23d5abd8f6ce57e6433111a4276e8a5456adc"
+    },
+    {
+      "id": "us-sc-horizontal-property-act",
+      "pack_version": 1,
+      "file": "packs/us/us-sc-horizontal-property-act.v1.json",
+      "sha256": "b18c95a1b4cb821d4da2c35b8a8abb5fb54b930891665083b02e1bc81fe2451f"
+    },
+    {
+      "id": "us-sc-nonprofit-corp-act",
+      "pack_version": 1,
+      "file": "packs/us/us-sc-nonprofit-corp-act.v1.json",
+      "sha256": "40f0eb74b9e27590c4d2abae6231151052239f7b6d33a08357509e31a7a961e2"
+    },
+    {
+      "id": "us-sd-any",
+      "pack_version": 1,
+      "file": "packs/us/us-sd-any.v1.json",
+      "sha256": "49d93825f7ac428a4fae9c0bad5f71cfba0306b48b4ffd98df44a2b430c7e491"
+    },
+    {
+      "id": "us-sd-nonprofit-corp-act",
+      "pack_version": 1,
+      "file": "packs/us/us-sd-nonprofit-corp-act.v1.json",
+      "sha256": "5d5acf74c37ff5b1c950728630b18f7b3cf6e524235de24b7c1742b54e207b61"
+    },
+    {
+      "id": "us-tn-any",
+      "pack_version": 1,
+      "file": "packs/us/us-tn-any.v1.json",
+      "sha256": "c822a9fed6ac0cfdaf8c91a317aac0e88c45d1cc7724e570e2e1797d0ed2ee02"
+    },
+    {
+      "id": "us-tn-condominium-act-2008",
+      "pack_version": 1,
+      "file": "packs/us/us-tn-condominium-act-2008.v1.json",
+      "sha256": "150fdda6426ee0c39f3c0a02efae14a87b4886b86309b6313b48b3fc1c30c123"
+    },
+    {
+      "id": "us-tx",
+      "pack_version": 1,
+      "file": "packs/us/us-tx.v1.json",
+      "sha256": "b097d77f9cc8581e6480a1a11b2399684e8716efe9ca0df8fb9025bf2c78a6db"
+    },
+    {
+      "id": "us-tx-any",
+      "pack_version": 1,
+      "file": "packs/us/us-tx-any.v1.json",
+      "sha256": "1e51602eba4237b717bb38336f7594d7d4d2f52a48aea732576a28f39abca9f5"
+    },
+    {
+      "id": "us-ut-any",
+      "pack_version": 1,
+      "file": "packs/us/us-ut-any.v1.json",
+      "sha256": "cb74ccaba66352be8d1b233a7ca6138a1c0bc54c87ef868840f31fe537a2be6d"
+    },
+    {
+      "id": "us-ut-community-association",
+      "pack_version": 1,
+      "file": "packs/us/us-ut-community-association.v1.json",
+      "sha256": "c6565505904d2885a99d5177ad2893051116e577a3c88a364f56a08a184551b1"
+    },
+    {
+      "id": "us-va-any",
+      "pack_version": 1,
+      "file": "packs/us/us-va-any.v1.json",
+      "sha256": "e2352cf69efa3e8bf3bf7b342dec6aa8a9c67f01dd6c2a77671f59b73e791ff5"
+    },
+    {
+      "id": "us-va-condominium-act",
+      "pack_version": 1,
+      "file": "packs/us/us-va-condominium-act.v1.json",
+      "sha256": "4ce8b4f39056c33ba18001e42ca78f26f8a56f6734e4411fc4fcddbd9d26997d"
+    },
+    {
+      "id": "us-va-poa-act",
+      "pack_version": 1,
+      "file": "packs/us/us-va-poa-act.v1.json",
+      "sha256": "96c5c3b59e46b631c282b5656c5f39ee8324c6003bd69e9fce9dcf8fe6777950"
+    },
+    {
+      "id": "us-vt-any",
+      "pack_version": 1,
+      "file": "packs/us/us-vt-any.v1.json",
+      "sha256": "c69183af3822e9cb8d1f2f854ff4bf35b04d66f795f28cf71bcff04c4ecc6973"
+    },
+    {
+      "id": "us-vt-vcioa",
+      "pack_version": 1,
+      "file": "packs/us/us-vt-vcioa.v1.json",
+      "sha256": "9a51a200ba1953ce3d5b1eac7f9e9da17af5edf9697cff9f8083423b089f044f"
+    },
+    {
+      "id": "us-wa-any",
+      "pack_version": 1,
+      "file": "packs/us/us-wa-any.v1.json",
+      "sha256": "8681fe13605e53dac6b6f3d35174d07244eeb4e3c9ba1ef11ef343f46c059718"
+    },
+    {
+      "id": "us-wa-ucioa",
+      "pack_version": 1,
+      "file": "packs/us/us-wa-ucioa.v1.json",
+      "sha256": "a1f75c4e7341f6a1275a2c78a05cefe83dd6318cf63331a64250c9af72ae26a0"
+    },
+    {
+      "id": "us-wi-any",
+      "pack_version": 1,
+      "file": "packs/us/us-wi-any.v1.json",
+      "sha256": "2d6f4df8254615055c22d2653262376acb655e7fb2819e57a557a11f6c472fb8"
+    },
+    {
+      "id": "us-wi-condominium-ownership-act",
+      "pack_version": 1,
+      "file": "packs/us/us-wi-condominium-ownership-act.v1.json",
+      "sha256": "7663a8a7813759e5a55f8ef559bf5824bcd19a40cb798e118293ee8f8603016e"
+    },
+    {
+      "id": "us-wv-any",
+      "pack_version": 1,
+      "file": "packs/us/us-wv-any.v1.json",
+      "sha256": "8ce739b6f5b6d0a728813c77f7440bb537801683a7d5bfb54e005b627dc1505a"
+    },
+    {
+      "id": "us-wv-ucioa",
+      "pack_version": 1,
+      "file": "packs/us/us-wv-ucioa.v1.json",
+      "sha256": "de82e68160d660957fee362f8628930ebd1832cee26e93b71ea4506854205e1f"
+    },
+    {
+      "id": "us-wy-any",
+      "pack_version": 1,
+      "file": "packs/us/us-wy-any.v1.json",
+      "sha256": "cc3f44378be1211d0938374ba485926e038d825a1b0bf7c21fa471b0e67585e2"
+    },
+    {
+      "id": "us-wy-condominium-ownership-act",
+      "pack_version": 1,
+      "file": "packs/us/us-wy-condominium-ownership-act.v1.json",
+      "sha256": "f98360289a8fb43a314d88cf0199b6da0599e26f3cc12d198f76e3bee8418124"
+    },
+    {
+      "id": "us-wy-nonprofit-corp-act",
+      "pack_version": 1,
+      "file": "packs/us/us-wy-nonprofit-corp-act.v1.json",
+      "sha256": "1b79972ca9636dad3b0adb0f3e91858aded384b08232ee3c06009d835e2f4ea6"
+    },
+    {
+      "id": "za-national-dispute-regulator-for-all-community-schemes-sectional-title",
+      "pack_version": 1,
+      "file": "packs/za/za-national-dispute-regulator-for-all-community-schemes-sectional-title.v1.json",
+      "sha256": "7f3a3580ea7068e4b39d399ff6f8c9cfbaae9aa066b1ba4fe5ca2f625003b40c"
+    },
+    {
+      "id": "za-national-hoa-as-non-profit-company-npc-with-voting-members",
+      "pack_version": 1,
+      "file": "packs/za/za-national-hoa-as-non-profit-company-npc-with-voting-members.v1.json",
+      "sha256": "e026c1ff8f1981d12b66148836a5524130ade637458cdf15ab9572317b663a95"
+    },
+    {
+      "id": "za-national-retirement-housing-scheme-often-sectional-title-or-share-blo",
+      "pack_version": 1,
+      "file": "packs/za/za-national-retirement-housing-scheme-often-sectional-title-or-share-blo.v1.json",
+      "sha256": "3a98103596e43d73ec6e2a4dfdd0b8d23871fc8a5199cd88048ff189fc4a531c"
+    },
+    {
+      "id": "za-national-sectional-title-body-corporate",
+      "pack_version": 1,
+      "file": "packs/za/za-national-sectional-title-body-corporate.v1.json",
+      "sha256": "aeed3a83b96996f3bceea37e118ddc45fa98cf94f3c628c234787fab5429b3d3"
+    },
+    {
+      "id": "za-national-sectional-title-body-corporate-voting-thresholds",
+      "pack_version": 1,
+      "file": "packs/za/za-national-sectional-title-body-corporate-voting-thresholds.v1.json",
+      "sha256": "93521949f7e052a94df2c088e7348a6debbc218fd82b4700947421b27eb3a960"
+    },
+    {
+      "id": "za-national-share-block-company",
+      "pack_version": 1,
+      "file": "packs/za/za-national-share-block-company.v1.json",
+      "sha256": "c492f7d8b49959ed0edf2d8794d6330b34f1ead74011bb265d720f3b58640091"
+    },
+    {
+      "id": "za-sectional-titles",
+      "pack_version": 1,
+      "file": "packs/za/za-sectional-titles.v1.json",
+      "sha256": "fb4e29bbf18bd6d688c7ef8c7b96b24c49b02613e77df1997adf62b1d4969771"
+    }
+  ]
+}

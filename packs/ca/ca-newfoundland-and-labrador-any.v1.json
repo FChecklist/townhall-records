@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "id": "ca-newfoundland-and-labrador-any",
+  "pack_version": 1,
+  "country": "CA",
+  "country_name": "Canada",
+  "states": [
+    "NL"
+  ],
+  "state_name": "Newfoundland and Labrador",
+  "body_type": "any",
+  "body_type_label": null,
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-countries",
+    "file": "MASTER-countries.csv",
+    "records": [
+      10
+    ],
+    "line_a_id": null
+  },
+  "notes": "Read from official House of Assembly HTML. By-law changes need 66% of members (s.35(1)).",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condominium Act, 2009, SNL 2009, c. C-29.1",
+      "typed": null,
+      "source_urls": [
+        "https://www.assembly.nl.ca/legislation/sr/statutes/c29-1.htm"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2022 (amended 2020 c29)",
+      "verified_how": "read_secondary (derived: partly read or regulator guidance)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Annual meeting of owners is referred to (ss.37-38 financial statements); required timing not found",
+      "typed": null,
+      "source_urls": [
+        "https://www.assembly.nl.ca/legislation/sr/statutes/c29-1.htm"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": null,
+      "source_year": "2022 (amended 2020 c29)",
+      "verified_how": "read_secondary (derived: partly read or regulator guidance)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Meeting notice days not found; financial statement/auditor report must be sent at least 10 days before annual meeting (ss.37, 38(8))",
+      "typed": null,
+      "source_urls": [
+        "https://www.assembly.nl.ca/legislation/sr/statutes/c29-1.htm"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": null,
+      "source_year": "2022 (amended 2020 c29)",
+      "verified_how": "read_secondary (derived: partly read or regulator guidance)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Owners of at least 30% of common elements present in person or by proxy (s.20(1)); if no quorum at opening or during, owners present adjourn to fixed time and place (s.20(2))",
+      "typed": null,
+      "source_urls": [
+        "https://www.assembly.nl.ca/legislation/sr/statutes/c29-1.htm"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2022 (amended 2020 c29)",
+      "verified_how": "read_secondary (derived: partly read or regulator guidance)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2022 (amended 2020 c29)",
+      "verified_how": "read_secondary (derived: partly read or regulator guidance)",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "empty_cell",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "One vote per unit; voting may be done by proxy (s.21(1)); mortgage holder cannot exercise owner's vote unless in possession (s.21(2.1))",
+      "typed": null,
+      "source_urls": [
+        "https://www.assembly.nl.ca/legislation/sr/statutes/c29-1.htm"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2022 (amended 2020 c29)",
+      "verified_how": "read_secondary (derived: partly read or regulator guidance)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes: person may take part by telephone, electronic or other means that lets all participants communicate, if the corporation approves and makes the method available (s.19.1, added 2020 c29 s1)",
+      "typed": null,
+      "source_urls": [
+        "https://www.assembly.nl.ca/legislation/sr/statutes/c29-1.htm"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2022 (amended 2020 c29)",
+      "verified_how": "read_secondary (derived: partly read or regulator guidance)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Not specifically addressed beyond s.19.1; not found",
+      "typed": null,
+      "source_urls": [
+        "https://www.assembly.nl.ca/legislation/sr/statutes/c29-1.htm"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": null,
+      "source_year": "2022 (amended 2020 c29)",
+      "verified_how": "read_secondary (derived: partly read or regulator guidance)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2022 (amended 2020 c29)",
+      "verified_how": "read_secondary (derived: partly read or regulator guidance)",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Director qualification and designation rules ss.27-31; election mechanics not found",
+      "typed": null,
+      "source_urls": [
+        "https://www.assembly.nl.ca/legislation/sr/statutes/c29-1.htm"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": null,
+      "source_year": "2022 (amended 2020 c29)",
+      "verified_how": "read_secondary (derived: partly read or regulator guidance)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2022 (amended 2020 c29)",
+      "verified_how": "read_secondary (derived: partly read or regulator guidance)",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Any member may inspect records (financial records, minutes, declaration, by-laws, rules, agreements, conflict disclosures) on reasonable notice (s.23)",
+      "typed": null,
+      "source_urls": [
+        "https://www.assembly.nl.ca/legislation/sr/statutes/c29-1.htm"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2022 (amended 2020 c29)",
+      "verified_how": "read_secondary (derived: partly read or regulator guidance)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2022 (amended 2020 c29)",
+      "verified_how": "read_secondary (derived: partly read or regulator guidance)",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    }
+  ]
+}

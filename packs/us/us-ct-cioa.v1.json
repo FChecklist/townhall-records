@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "id": "us-ct-cioa",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "CT"
+  ],
+  "state_name": "Connecticut",
+  "body_type": "any",
+  "body_type_label": "Connecticut Common Interest Ownership Act (Conn. Gen. Stat. 47-200 et seq.)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/usa-a.json",
+    "records": [],
+    "line_a_id": "us-ct-cioa"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[\"declaration\",\"bylaws\",\"certificate of incorporation\",\"Connecticut Common Interest Ownership Act (condominiums, planned communities, cooperatives)\",\"Connecticut Revised Nonstock Corporation Act (chapter 602) for incorporated associations\"]",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ct/title-47-land-and-land-titles/ct-gen-st-sect-47-250/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Conn. Gen. Stat. 47-250 | https://codes.findlaw.com/ct/title-47-land-and-land-titles/ct-gen-st-sect-47-250/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Which communities the Act covers by creation date (section 47-215 etc.) was NOT read; older condominiums may be under the earlier Condominium Act (47-68a et seq.), also not read. Read on FindLaw (current as of 2025-01-01); FindLaw warns it may lag the official code."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual",
+      "status": "value",
+      "text": "{\"delivery\":\"any method permitted under section 47-261c (not read)\",\"max\":60,\"min\":10}",
+      "typed": {
+        "kind": "days",
+        "min": 10,
+        "max": 60
+      },
+      "source_urls": [
+        "https://codes.findlaw.com/ct/title-47-land-and-land-titles/ct-gen-st-sect-47-250/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker",
+        "how_verified_not_recorded"
+      ],
+      "citation": "Conn. Gen. Stat. 47-250(a)(3) | https://codes.findlaw.com/ct/title-47-land-and-land-titles/ct-gen-st-sect-47-250/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Notice states time, date, place and agenda, including the general nature of any proposed declaration/bylaw amendment, budget changes, and any proposal to remove an officer or board member Read on FindLaw (current as of 2025-01-01); FindLaw warns it may lag the official code."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "board",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":5}",
+      "typed": {
+        "kind": "days",
+        "min": 5,
+        "max": null
+      },
+      "source_urls": [
+        "https://codes.findlaw.com/ct/title-47-land-and-land-titles/ct-gen-st-sect-47-250/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Conn. Gen. Stat. 47-250(b)(5) | https://codes.findlaw.com/ct/title-47-land-and-land-titles/ct-gen-st-sect-47-250/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "At least five days to each board member and owners unless the meeting appears in a schedule given to owners or is an emergency; if scheduled, the agenda must be available 48 hours before"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special",
+      "status": "value",
+      "text": "{\"delivery\":\"any method permitted under section 47-261c (not read)\",\"max\":60,\"min\":10}",
+      "typed": {
+        "kind": "days",
+        "min": 10,
+        "max": 60
+      },
+      "source_urls": [
+        "https://codes.findlaw.com/ct/title-47-land-and-land-titles/ct-gen-st-sect-47-250/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker",
+        "how_verified_not_recorded"
+      ],
+      "citation": "Conn. Gen. Stat. 47-250(a)(3) | https://codes.findlaw.com/ct/title-47-land-and-land-titles/ct-gen-st-sect-47-250/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Notice states time, date, place and agenda, including the general nature of any proposed declaration/bylaw amendment, budget changes, and any proposal to remove an officer or board member Read on FindLaw (current as of 2025-01-01); FindLaw warns it may lag the official code."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Unless the bylaws provide otherwise, a quorum for the whole meeting exists if owners holding 20% of the association's votes are present at the start, in person or by proxy; board quorum is a majority of board votes at the time of the vote",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ct/title-47-land-and-land-titles/ct-gen-st-sect-47-251/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Conn. Gen. Stat. 47-251 | https://codes.findlaw.com/ct/title-47-land-and-land-titles/ct-gen-st-sect-47-251/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "47-251(a)-(b)"
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "adjourned-meeting quorum not read (quorum counts for the 'entire duration' including a continuation under 47-252(a))"
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":\"yes unless the declaration or bylaws forbid or restrict\",\"form\":\"signed; association may supply a form with a blank for the holder's name; revocable only by actual notice to the presiding person; undated proxy void; expires one year after its date unless shorter\",\"maxPerHolder\":\"no person may cast more than 15% of the association's votes through undirected proxies\"}",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ct/title-47-land-and-land-titles/ct-gen-st-sect-47-252/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Conn. Gen. Stat. 47-252(c) | https://codes.findlaw.com/ct/title-47-land-and-land-titles/ct-gen-st-sect-47-252/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "47-252(c)"
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "yes: owner meetings may be held by phone, video or other conferencing unless the declaration or bylaws prohibit; votes by electronic ballot allowed unless restricted",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ct/title-47-land-and-land-titles/ct-gen-st-sect-47-252/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Conn. Gen. Stat. 47-250(a)(5); 47-252 | https://codes.findlaw.com/ct/title-47-land-and-land-titles/ct-gen-st-sect-47-252/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "47-250(a)(5); 47-252(a),(d)"
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"note\":\"bylaws may set lower\",\"percentBp\":2000}",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ct/title-47-land-and-land-titles/ct-gen-st-sect-47-250/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Conn. Gen. Stat. 47-250(a)(2) | https://codes.findlaw.com/ct/title-47-land-and-land-titles/ct-gen-st-sect-47-250/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Owners with 20% of the votes can require a special meeting; association must give notice within 15 days or the requesters may notify owners"
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"associationOffersDatesWithinBusinessDays\":5,\"owner_notice_days\":30}",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ct/title-47-land-and-land-titles/ct-gen-st-sect-47-260/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Conn. Gen. Stat. 47-260 | https://codes.findlaw.com/ct/title-47-land-and-land-titles/ct-gen-st-sect-47-260/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Owners or agents may examine and copy; 30 days' written notice identifying records; association offers two dates within 5 business days; personnel/medical and unredacted ballots withheld; reasonable copy and supervision fee"
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "no minutes deadline read; board minutes must record each member's vote on final action unless unanimous (47-250(b)(8))"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"ballotsAndProxiesYears\":1,\"financialStatementsAndTaxReturnsYears\":3}",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ct/title-47-land-and-land-titles/ct-gen-st-sect-47-260/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Conn. Gen. Stat. 47-260 | https://codes.findlaw.com/ct/title-47-land-and-land-titles/ct-gen-st-sect-47-260/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Minutes of owner and board meetings (not executive sessions) must be kept; ballots and proxies one year after the vote"
+    }
+  ]
+}

@@ -6,6 +6,16 @@ The live version file is `apps/api/public/version.json`. The older in-app releas
 
 Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry here, an updated `version.json` and an updated `KNOWLEDGE-MAP.md`, all in the same pull request.
 
+## 0.7.0 - release date: (blank, not released)
+
+Rule-pack registry (TR-4). Research, not legal advice.
+
+- New `packs/` folder: 338 JSON packs (122 from the countries research file, 51 US states, 165 migrated from line A), a JSON schema, a manifest with the SHA-256 of every pack, a coverage report (counts by confidence) and a generated lawyer-review list.
+- Every value carries source URL(s), confidence and verify_with_local_lawyer. A value with no source URL is not written: it becomes an "ask the Organizer" entry.
+- New resolver (`packages/engine/src/registry.ts`): pack by country + state + body type + date; a missing value, no pack, or two equal packs returns a question for the Organizer, never a guess.
+- New script `scripts/build-packs-from-csv.ts` (`bun run build:packs`, `bun run check:packs`): deterministic, same input gives the same bytes.
+- New `docs/PACKS.md`. Line A packs and loader are unchanged. No deploy; `version.json` not changed.
+
 ## Not yet versioned (work done after 0.2.0, nothing of it deployed)
 
 This work is in the code but has no version number yet. Give it one (suggested 0.3.0) in the pull request that deploys it.

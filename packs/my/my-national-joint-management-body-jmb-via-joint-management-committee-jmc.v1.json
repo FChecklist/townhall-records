@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "id": "my-national-joint-management-body-jmb-via-joint-management-committee-jmc",
+  "pack_version": 1,
+  "country": "MY",
+  "country_name": "Malaysia",
+  "states": [],
+  "state_name": null,
+  "body_type": "joint-management-body-jmb-via-joint-management-committee-jmc",
+  "body_type_label": "Joint Management Body (JMB) via Joint Management Committee (JMC)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-countries",
+    "file": "MASTER-countries.csv",
+    "records": [
+      115
+    ],
+    "line_a_id": null
+  },
+  "notes": "JMB rules are the MC Second Schedule 'with modifications' (s.22(2)); the modification text itself was not read. EdgeProp and lawplayer used because official AGC text was unreachable. Sample JMB first AGM notice is in Regs 2015 Form 5 (12-month first-AGM timing reported by one law firm article; not verified in statute).",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Strata Management Act 2013 (Act 757) s.19 and s.22(2) applying Second Schedule with modifications; Regs 2015",
+      "typed": null,
+      "source_urls": [
+        "https://www.edgeprop.my/content/1567038/abcs-agm-egm-and-committee-meetings"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes. Second Schedule applies to JMB/JMC with modifications (s.22(2)); AGM each year with max 15 months interval per Second Schedule para 10(2) (applies by s.22(2)); first-AGM timing for JMB not_found",
+      "typed": null,
+      "source_urls": [
+        "https://www.edgeprop.my/content/1567038/abcs-agm-egm-and-committee-meetings"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "14 days minimum per Second Schedule para 12(1) as applied; developer first AGM notice to purchasers at least 14 days (Regs 2015 Form 5 note and Act s.57(3) analogue for MC); JMB-specific modification of notice not_found",
+      "typed": null,
+      "source_urls": [
+        "https://www.edgeprop.my/content/1567038/abcs-agm-egm-and-committee-meetings"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Half of persons entitled to vote in person or by proxy (EdgeProp summary; Regs 2015 quorum note); developer counts as one person and its unsold parcels carry same voting rights as a purchaser for quorum and voting (s.22(2)(f)-(g))",
+      "typed": null,
+      "source_urls": [
+        "https://www.edgeprop.my/content/1567038/abcs-agm-egm-and-committee-meetings"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Same as MC: written, deposit 48 hours before meeting (Burgie Law summary of Regs 2015); JMB-specific modification not_found",
+      "typed": null,
+      "source_urls": [
+        "https://www.edgeprop.my/content/1567038/abcs-agm-egm-and-committee-meetings"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Not provided in Act 757; Covid-era temporary SOPs only (see electronic rows)",
+      "typed": null,
+      "source_urls": [
+        "https://www.edgeprop.my/content/1567038/abcs-agm-egm-and-committee-meetings"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Show of hands then poll by share units per Second Schedule as applied; JMB-specific text not_found",
+      "typed": null,
+      "source_urls": [
+        "https://www.edgeprop.my/content/1567038/abcs-agm-egm-and-committee-meetings"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "JMC elected at AGM per Second Schedule para 2 as applied; JMB-specific modifications not read in full",
+      "typed": null,
+      "source_urls": [
+        "https://www.edgeprop.my/content/1567038/abcs-agm-egm-and-committee-meetings"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "EGM on requisition as per Second Schedule para 11 (EdgeProp JMB guide says 25% of aggregate share units; COB direction or JMC decision also trigger; held within 6 weeks; COB can authorise a person if JMC defaults)",
+      "typed": null,
+      "source_urls": [
+        "https://www.edgeprop.my/content/1567038/abcs-agm-egm-and-committee-meetings"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Second Schedule para 7 as applied; JMB-specific detail not_found",
+      "typed": null,
+      "source_urls": [
+        "https://www.edgeprop.my/content/1567038/abcs-agm-egm-and-committee-meetings"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "COB; KPKT",
+      "typed": null,
+      "source_urls": [
+        "https://www.edgeprop.my/content/1567038/abcs-agm-egm-and-committee-meetings"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    }
+  ]
+}

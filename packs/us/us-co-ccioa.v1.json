@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "id": "us-co-ccioa",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "CO"
+  ],
+  "state_name": "Colorado",
+  "body_type": "any",
+  "body_type_label": "Colorado Common Interest Ownership Act (CCIOA, C.R.S. 38-33.3-101 et seq.)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/usa-a.json",
+    "records": [],
+    "line_a_id": "us-co-ccioa"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[\"declaration\",\"bylaws\",\"articles\",\"CCIOA (applies to condominiums, planned communities and cooperatives created after 1992 and in part to older ones)\",\"Colorado Revised Nonprofit Corporation Act (C.R.S. Title 7 arts. 121-137) fills gaps\"]",
+      "typed": null,
+      "source_urls": [
+        "https://colorado.public.law/statutes/crs_38-33.3-308"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "C.R.S. 38-33.3-308 | https://colorado.public.law/statutes/crs_38-33.3-308",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "One act covers condos, planned communities and co-ops, so one pack. Applicability to pre-July-1992 communities is partial and was not checked."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual",
+      "status": "value",
+      "text": "{\"max\":50,\"min\":10}",
+      "typed": {
+        "kind": "days",
+        "min": 10,
+        "max": 50
+      },
+      "source_urls": [
+        "https://colorado.public.law/statutes/crs_38-33.3-308"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "C.R.S. 38-33.3-308(1),(2)(b) | https://colorado.public.law/statutes/crs_38-33.3-308",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Secretary (or officer named in bylaws) gives notice by hand or prepaid US mail to each unit's mailing address (or an address designated in writing); notice must also be posted conspicuously where feasible; email notice to owners who request it is in addition. Electronic notice of a special meeting at least 24 hours before is an extra route for special meetings."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "board",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "C.R.S. 38-33.3-308(2) | https://colorado.public.law/statutes/crs_38-33.3-308",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Regular and special board and committee meetings are open to members; board agendas reasonably available. Fixed board notice days not found in the sections read (electronic notice of special meetings at least 24 hours)."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special",
+      "status": "value",
+      "text": "{\"max\":50,\"min\":10}",
+      "typed": {
+        "kind": "days",
+        "min": 10,
+        "max": 50
+      },
+      "source_urls": [
+        "https://colorado.public.law/statutes/crs_38-33.3-308"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "C.R.S. 38-33.3-308(1),(2)(b) | https://colorado.public.law/statutes/crs_38-33.3-308",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Secretary (or officer named in bylaws) gives notice by hand or prepaid US mail to each unit's mailing address (or an address designated in writing); notice must also be posted conspicuously where feasible; email notice to owners who request it is in addition. Electronic notice of a special meeting at least 24 hours before is an extra route for special meetings."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Unless bylaws say otherwise, a quorum for the whole meeting is present when members holding 20% of the votes cast for executive-board elections are present at the start, in person or by proxy; 10% if the association has more than 1,000 unit owners. Board quorum: 50% of board votes unless bylaws set higher.",
+      "typed": null,
+      "source_urls": [
+        "https://colorado.public.law/statutes/crs_38-33.3-309"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "C.R.S. 38-33.3-309(1)-(2) | https://colorado.public.law/statutes/crs_38-33.3-309",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Wording: 20% of the votes in executive board elections"
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Adjournment/no-quorum rule not read in this section"
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":\"yes, by duly executed proxy; appointment per C.R.S. 7-127-203 unless documents say otherwise\",\"form\":\"proxy void if undated or claiming to be revocable without notice; expires 11 months after its date unless earlier; revocable only by actual notice to the presiding officer; fraud voids it; tabulator may reject if signature or authority reasonably doubted\"}",
+      "typed": null,
+      "source_urls": [
+        "https://colorado.public.law/statutes/crs_38-33.3-310"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "C.R.S. 38-33.3-310(2) | https://colorado.public.law/statutes/crs_38-33.3-310",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "38-33.3-310(2)"
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Not addressed in 38-33.3-310 or 7-127-109 as read; Colorado law on electronic voting (other sections of Title 7 or 38-33.3) not verified"
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"note\":\"bylaws may set a lower percentage\",\"percentBp\":2000}",
+      "typed": null,
+      "source_urls": [
+        "https://colorado.public.law/statutes/crs_38-33.3-308"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "C.R.S. 38-33.3-308(1) | https://colorado.public.law/statutes/crs_38-33.3-308",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Owners with 20% of votes may call a special meeting"
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"penalty\":\"USD 50 per day from the 11th business day, capped at the greater of USD 500 or actual damages\",\"properPurposeRequired\":false,\"requestNoticeDays\":10}",
+      "typed": null,
+      "source_urls": [
+        "https://colorado.public.law/statutes/crs_38-33.3-317"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "C.R.S. 38-33.3-317(2),(4.5) | https://colorado.public.law/statutes/crs_38-33.3-317",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Owners or agents may examine and copy; written request describing records with reasonable particularity at least 10 days before; may be limited to business hours or the next board meeting within 30 days"
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "no minutes deadline found; minutes of any meeting with an executive session must state that it occurred and its general subject (38-33.3-308(7))"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"ballotsProxiesVotingRecordsYears\":1,\"communicationsToAllOwnersYears\":3,\"financialStatementsYears\":3,\"taxReturnsYears\":7}",
+      "typed": null,
+      "source_urls": [
+        "https://colorado.public.law/statutes/crs_38-33.3-317"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "C.R.S. 38-33.3-317(1) | https://colorado.public.law/statutes/crs_38-33.3-317",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Minutes of owner and board meetings must be kept; retention periods per 38-33.3-317(1)(g),(n),(p)"
+    }
+  ]
+}

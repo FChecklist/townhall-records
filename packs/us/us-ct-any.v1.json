@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "id": "us-ct-any",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "CT"
+  ],
+  "state_name": "Connecticut",
+  "body_type": "any",
+  "body_type_label": null,
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-us-states",
+    "file": "MASTER-us-states.csv",
+    "records": [
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91
+    ],
+    "line_a_id": null
+  },
+  "notes": null,
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "CT Common Interest Ownership Act (CIOA), UCIOA-based, CGS ch. 828 (47-200 to 47-299), applies to communities created from 1984 on, with some sections reaching older ones. Pre-1984 condos: Condominium Act CGS 47-68a et seq. (retroactive scope not verified here). Nonstock corporations: CGS ch. 602 (33-1000 et seq.), cross-referenced in 47-245.",
+      "typed": null,
+      "source_urls": [
+        "https://www.cga.ct.gov/current/pub/chap_828.htm"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": "CGS 47-200 et seq.; 47-68a; 47-245 (ch. 602 ref)",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes. Association must hold an annual meeting at the time, date and place set in or under the bylaws.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ct/title-47-land-and-land-titles/ct-gen-st-sect-47-250/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "CGS 47-250(a)",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[notice_days_regular] 10 to 60 days before the meeting; notice states time, date, place and agenda (agenda must include any proposal to remove an officer or board member). Board meetings: generally at least 5 days' notice unless scheduled or emergency. || [notice_days_special] Same 10 to 60 days as annual meetings; only matters in the notice may be considered.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ct/title-47-land-and-land-titles/ct-gen-st-sect-47-250/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "CGS 47-250(a)-(b); CGS 47-250(a)",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "20% of association votes present in person or by proxy at start of meeting, unless bylaws say otherwise. Board quorum: majority of board unless bylaws require more.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ct/title-47-land-and-land-titles/ct-gen-st-sect-47-251/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "CGS 47-251",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Proxies allowed. Void if undated or purported revocable without notice; revocable only by actual notice to presiding person; expire 1 year after date unless shorter; one person may cast no more than 15% of association votes via undirected proxies. Declaration/bylaws may limit.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ct/title-47-land-and-land-titles/ct-gen-st-sect-47-252/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "CGS 47-252",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes. Owner meetings may be by telephone, video or other conferencing unless declaration/bylaws prohibit. Board meetings likewise if notice explains method and owners can hear and comment.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ct/title-47-land-and-land-titles/ct-gen-st-sect-47-250/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "CGS 47-250; 47-252",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes. Unless declaration/bylaws prohibit or limit, owners may vote by electronic or paper ballot, proxy, or ballot without a meeting (ballot lists each action, states quorum and approval threshold, return deadline at least 3 days after delivery; counted only if quorum met).",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ct/title-47-land-and-land-titles/ct-gen-st-sect-47-252/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "CGS 47-252",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "value",
+      "text": "No statutory secret-ballot requirement found in the 47-252 text read. 47-260 does protect voter identity: unredacted ballots/proxies showing how an owner voted must be withheld from records requests.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ct/title-47-land-and-land-titles/ct-gen-st-sect-47-252/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "CGS 47-252; 47-260",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Board at least 3 members, majority unit owners once declarant control ends (owner-elected: at least one-third of board within 60 days after one-third of units conveyed). Terms/nominations set by bylaws (board cannot set own qualifications or terms). Vote-buying prohibited; managers may not campaign for candidates. Removal: owners may remove any owner-elected board member/officer with or without cause when votes for exceed votes against, after notice and chance to speak (47-261d). CT DCP consumer pages say two-thirds of those present; statute text read says simple excess of votes cast, so sources conflict.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ct/title-47-land-and-land-titles/ct-gen-st-sect-47-245/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "CGS 47-245; 47-261d",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "President, majority of executive board, or unit owners with at least 20% of votes (or lower bylaw percentage). If notice not sent within 15 days of request, requesters may notify owners directly.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ct/title-47-land-and-land-titles/ct-gen-st-sect-47-250/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "CGS 47-250(a)",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[member_records_access] Unit owner or agent may inspect/copy association records; 30 days' written notice naming records; association offers two dates within 5 business days; reasonable copy/supervision fee. Must withhold personnel/medical records and unredacted ballots/proxies; may withhold negotiations, litigation, privileged, executive session, other owners' unit files. No commercial use. || [voter_list_membership_list] No separate statutory voter-list right found; owner information reachable only through a 47-260 records request.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ct/title-47-land-and-land-titles/ct-gen-st-sect-47-260/"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": "CGS 47-260",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "cell",
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[registration_or_regulator] No statutory association registration found. Dept of Consumer Protection credentials third-party community association managers and offers no condo dispute mediation; disputes go to the board or court. || [key_penalties] Association may levy reasonable fines after notice and chance to be heard; may fine tenant and/or owner; summary process only if tenant violation uncured 10 days; nonpayment suspensions cannot block access, voting, meeting participation or candidacy. Court remedies/attorney fees (47-278) not read.",
+      "typed": null,
+      "source_urls": [
+        "https://portal.ct.gov/dcp/knowledge-base/articles/consumer-topics/condos/understanding-your-rights",
+        "https://codes.findlaw.com/ct/title-47-land-and-land-titles/ct-gen-st-sect-47-244/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": "CGS ch. 828; DCP guidance; CGS 47-244",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "recent_changes",
+      "meeting_type": null,
+      "status": "value",
+      "text": "PA 25-73 (HB 6957, signed 6/23/2025): sec. 9 requires CICs to assess owners for unit alterations raising common expenses; solar sections eff. 1/1/2026. PA 26-31 (HB 5265, enacted 5/14/2026, eff. 10/1/2026): owners may petition court for an audit (reported 20% of voting ownership plus CPA fraud opinion) and seller disclosure changes. HB 7068 (2025, court accountings) final status not found. No amendment to meeting/voting/election sections found.",
+      "typed": null,
+      "source_urls": [
+        "https://prdext3.cga.ct.gov/2026/act/pa/pdf/2026PA-00031-R00HB-05265-PA.pdf"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "gap_marker"
+      ],
+      "citation": "PA 25-73; PA 26-31",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "cell",
+      "note": null
+    }
+  ]
+}

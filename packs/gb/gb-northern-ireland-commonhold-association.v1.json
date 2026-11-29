@@ -1,0 +1,311 @@
+{
+  "schema_version": 1,
+  "id": "gb-northern-ireland-commonhold-association",
+  "pack_version": 1,
+  "country": "GB",
+  "country_name": "United Kingdom",
+  "states": [
+    "NIR"
+  ],
+  "state_name": "Northern Ireland",
+  "body_type": "commonhold-association",
+  "body_type_label": "Commonhold association",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-countries",
+    "file": "MASTER-countries.csv",
+    "records": [
+      35
+    ],
+    "line_a_id": null
+  },
+  "notes": "No commonhold or strata title found in NI. NILC Report on Apartments (NILC 17, 2013, Recommendation 1) declined to recommend a new statutory form of title; its para 7.9 notes the 2002 Act Right to Manage applies in England and Wales. No NI statute of equivalent found.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Commonhold: Commonhold and Leasehold Reform Act 2002 c.15 applies to England and Wales only",
+      "typed": null,
+      "source_urls": [
+        "https://www.nilawcommission.gov.uk/law_commission_-_report_apartments_-_nilc17_2013.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2013",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "N/A in NI",
+      "typed": null,
+      "source_urls": [
+        "https://www.nilawcommission.gov.uk/law_commission_-_report_apartments_-_nilc17_2013.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2013",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "N/A",
+      "typed": null,
+      "source_urls": [
+        "https://www.nilawcommission.gov.uk/law_commission_-_report_apartments_-_nilc17_2013.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2013",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "N/A",
+      "typed": null,
+      "source_urls": [
+        "https://www.nilawcommission.gov.uk/law_commission_-_report_apartments_-_nilc17_2013.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2013",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2013",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "empty_cell",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "N/A",
+      "typed": null,
+      "source_urls": [
+        "https://www.nilawcommission.gov.uk/law_commission_-_report_apartments_-_nilc17_2013.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2013",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "N/A",
+      "typed": null,
+      "source_urls": [
+        "https://www.nilawcommission.gov.uk/law_commission_-_report_apartments_-_nilc17_2013.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2013",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "N/A",
+      "typed": null,
+      "source_urls": [
+        "https://www.nilawcommission.gov.uk/law_commission_-_report_apartments_-_nilc17_2013.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2013",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "value",
+      "text": "N/A",
+      "typed": null,
+      "source_urls": [
+        "https://www.nilawcommission.gov.uk/law_commission_-_report_apartments_-_nilc17_2013.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2013",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "N/A",
+      "typed": null,
+      "source_urls": [
+        "https://www.nilawcommission.gov.uk/law_commission_-_report_apartments_-_nilc17_2013.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2013",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "N/A",
+      "typed": null,
+      "source_urls": [
+        "https://www.nilawcommission.gov.uk/law_commission_-_report_apartments_-_nilc17_2013.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2013",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "N/A",
+      "typed": null,
+      "source_urls": [
+        "https://www.nilawcommission.gov.uk/law_commission_-_report_apartments_-_nilc17_2013.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2013",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "N/A",
+      "typed": null,
+      "source_urls": [
+        "https://www.nilawcommission.gov.uk/law_commission_-_report_apartments_-_nilc17_2013.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2013",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    }
+  ]
+}

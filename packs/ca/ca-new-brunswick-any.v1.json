@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "id": "ca-new-brunswick-any",
+  "pack_version": 1,
+  "country": "CA",
+  "country_name": "Canada",
+  "states": [
+    "NB"
+  ],
+  "state_name": "New Brunswick",
+  "body_type": "any",
+  "body_type_label": null,
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-countries",
+    "file": "MASTER-countries.csv",
+    "records": [
+      8
+    ],
+    "line_a_id": null
+  },
+  "notes": "Bill text, not consolidated Act; section numbers may differ in enacted version. Official laws.gnb.ca returned 403.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condominium Property Act (in force 1 Jan 2010; text read from Bill 81, 56th Leg., 3rd Sess.); General Regulation 2009-169",
+      "typed": null,
+      "source_urls": [
+        "https://www.legnb.ca/content/house_business/56/3/bills/Bill-81-e.htm",
+        "https://www.gnb.ca/content/snb/en/sites/condominium/faq.html"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": null,
+      "source_year": "2009 (bill); in force 2010",
+      "verified_how": "read_secondary_or_unreachable (derived: low-confidence per README)",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Annual owners' meeting is referred to (financial statements due before it); timing not found",
+      "typed": null,
+      "source_urls": [
+        "https://www.legnb.ca/content/house_business/56/3/bills/Bill-81-e.htm",
+        "https://www.gnb.ca/content/snb/en/sites/condominium/faq.html"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "gap_marker"
+      ],
+      "citation": null,
+      "source_year": "2009 (bill); in force 2010",
+      "verified_how": "read_secondary_or_unreachable (derived: low-confidence per README)",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Not set in bill text read; financial statements must reach owners at least 10 days before the annual owners' meeting (bill s.34(2))",
+      "typed": null,
+      "source_urls": [
+        "https://www.legnb.ca/content/house_business/56/3/bills/Bill-81-e.htm",
+        "https://www.gnb.ca/content/snb/en/sites/condominium/faq.html"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": null,
+      "source_year": "2009 (bill); in force 2010",
+      "verified_how": "read_secondary_or_unreachable (derived: low-confidence per README)",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Owners holding 30% of common elements = quorum; business needs quorum at beginning (bill s.26(1)-(2)); board quorum is majority of directors (s.27(3))",
+      "typed": null,
+      "source_urls": [
+        "https://www.legnb.ca/content/house_business/56/3/bills/Bill-81-e.htm",
+        "https://www.gnb.ca/content/snb/en/sites/condominium/faq.html"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": null,
+      "source_year": "2009 (bill); in force 2010",
+      "verified_how": "read_secondary_or_unreachable (derived: low-confidence per README)",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2009 (bill); in force 2010",
+      "verified_how": "read_secondary_or_unreachable (derived: low-confidence per README)",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "empty_cell",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Not addressed in bill text read",
+      "typed": null,
+      "source_urls": [
+        "https://www.legnb.ca/content/house_business/56/3/bills/Bill-81-e.htm",
+        "https://www.gnb.ca/content/snb/en/sites/condominium/faq.html"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": null,
+      "source_year": "2009 (bill); in force 2010",
+      "verified_how": "read_secondary_or_unreachable (derived: low-confidence per README)",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Not addressed in bill text read; regulations may cover (s.65(1)(ww))",
+      "typed": null,
+      "source_urls": [
+        "https://www.legnb.ca/content/house_business/56/3/bills/Bill-81-e.htm",
+        "https://www.gnb.ca/content/snb/en/sites/condominium/faq.html"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": null,
+      "source_year": "2009 (bill); in force 2010",
+      "verified_how": "read_secondary_or_unreachable (derived: low-confidence per README)",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2009 (bill); in force 2010",
+      "verified_how": "read_secondary_or_unreachable (derived: low-confidence per README)",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2009 (bill); in force 2010",
+      "verified_how": "read_secondary_or_unreachable (derived: low-confidence per README)",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Director removal needs 60% of common elements (bill s.27(13)); interested-director contract needs 60% of votes cast (s.31(8)); election mechanics not found",
+      "typed": null,
+      "source_urls": [
+        "https://www.legnb.ca/content/house_business/56/3/bills/Bill-81-e.htm",
+        "https://www.gnb.ca/content/snb/en/sites/condominium/faq.html"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "gap_marker"
+      ],
+      "citation": null,
+      "source_year": "2009 (bill); in force 2010",
+      "verified_how": "read_secondary_or_unreachable (derived: low-confidence per README)",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2009 (bill); in force 2010",
+      "verified_how": "read_secondary_or_unreachable (derived: low-confidence per README)",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2009 (bill); in force 2010",
+      "verified_how": "read_secondary_or_unreachable (derived: low-confidence per README)",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Director of Condominiums (Service New Brunswick) administers the Act (SNB site)",
+      "typed": null,
+      "source_urls": [
+        "https://www.legnb.ca/content/house_business/56/3/bills/Bill-81-e.htm",
+        "https://www.gnb.ca/content/snb/en/sites/condominium/faq.html"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": null,
+      "source_year": "2009 (bill); in force 2010",
+      "verified_how": "read_secondary_or_unreachable (derived: low-confidence per README)",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    }
+  ]
+}

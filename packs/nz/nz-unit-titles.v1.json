@@ -1,0 +1,361 @@
+{
+  "schema_version": 1,
+  "id": "nz-unit-titles",
+  "pack_version": 1,
+  "country": "NZ",
+  "country_name": "New Zealand",
+  "states": [],
+  "state_name": null,
+  "body_type": "any",
+  "body_type_label": "New Zealand body corporate (Unit Titles Act 2010 + Unit Titles Regulations 2011)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/australia-nz.json",
+    "records": [],
+    "line_a_id": "nz-unit-titles"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Unit Titles Act 2010 (2010 No 22), Part 3 (body corporate meetings ss 88-104, committees ss 112-114B)",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.govt.nz/act/public/2010/22/en/latest/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Unit Titles Act 2010 (NZ), https://www.legislation.govt.nz/act/public/2010/22/en/latest/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Version read: latest as at 10 July 2026, read in full on the official site. Applies to every unit title development."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Unit Titles Regulations 2011 (SR 2011/122): regs 5-16A (notices, chairperson, quorum, proxies, postal, electronic, written resolutions), regs 24-27A (committee)",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2011/122/en/latest/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Unit Titles Regulations 2011 (SR 2011/122), https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2011/122/en/latest/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Read in full on the official site (latest version)."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Body corporate operational rules (s 105; default rules prescribed by regulation under s 217(i))",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.govt.nz/act/public/2010/22/en/latest/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Unit Titles Act 2010 (NZ), https://www.legislation.govt.nz/act/public/2010/22/en/latest/ s105-106",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "A body corporate may amend its own rules by ordinary resolution (s 106(3)). The default rules were NOT read, so any meeting rule that the body corporate rules add on top is unverified."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-general-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":14,\"note\":\"2 weeks for an ordinary development, 3 weeks for a 'parent' unit title development\"}",
+      "typed": {
+        "kind": "days",
+        "min": 14,
+        "max": null
+      },
+      "source_urls": [
+        "https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2011/122/en/latest/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Unit Titles Regulations 2011 (SR 2011/122), https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2011/122/en/latest/ regs 5, 6",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Two-step process: a notice of INTENTION (inviting nominations and proposals) at least 3 weeks before (6 weeks for a parent development) and the NOTICE OF MEETING at least 2 weeks before (3 weeks for a parent development). Both go to each owner by the owner's preferred contact method. Agenda, motion text, candidate names, remote-attendance and voting instructions, proxy form, postal voting form and the last financial statements must be included."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "body-corporate-committee-meeting",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not read / not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: no committee-meeting notice period found in Part 3 or regs 24-27A"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "extraordinary-general-meeting-other",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":7,\"note\":\"at least 1 week; if the purpose is to elect a chairperson, subsidiary representative or committee member, a notice of intention is needed at least 2 weeks before (4 weeks for a parent development). In an emergency the chairperson or committee may give shorter notice if reasonable efforts are made to notify every owner.\"}",
+      "typed": {
+        "kind": "days",
+        "min": 7,
+        "max": null
+      },
+      "source_urls": [
+        "https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2011/122/en/latest/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Unit Titles Regulations 2011 (SR 2011/122), https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2011/122/en/latest/ regs 7, 8, 9",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": "extraordinary-general-meeting-requisitioned-by-25-of-princip",
+      "status": "value",
+      "text": "{\"max\":21,\"min\":7,\"note\":\"notice must go out within 5 working days of receiving the requisition and at least 1 week before the meeting; the meeting itself must be held within 3 weeks of receipt\"}",
+      "typed": {
+        "kind": "days",
+        "min": 7,
+        "max": 21
+      },
+      "source_urls": [
+        "https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2011/122/en/latest/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Unit Titles Regulations 2011 (SR 2011/122), https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2011/122/en/latest/ reg 8A",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"basis\":\"number of principal units\",\"minimumPersons\":\"2 persons if the body corporate has 2 or more members\",\"percent\":25}",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.govt.nz/act/public/2010/22/en/latest/",
+        "https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2011/122/en/latest/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Unit Titles Act 2010 (NZ), https://www.legislation.govt.nz/act/public/2010/22/en/latest/ s 95(1),(1A); Unit Titles Regulations 2011 (SR 2011/122), https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2011/122/en/latest/ reg 13(1)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Persons attending (in person, by remote link, or by proxy) who are eligible and entitled to exercise the voting power for at least 25% of all principal units. A meeting may also proceed if postal voters plus those present reach 25% of principal units. Owners with unpaid levies do not count towards the quorum (they are not eligible)."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"minHoursLater\":168,\"noQuorum\":true}",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2011/122/en/latest/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Unit Titles Regulations 2011 (SR 2011/122), https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2011/122/en/latest/ reg 13(2)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "If there is no quorum the meeting adjourns to the same day one week later, same time and place (3 days' notice if the place or time is changed); the reconvened meeting proceeds whether or not a quorum is present."
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":true,\"form\":\"written notice signed by the eligible voter; co-owners appoint jointly\",\"limit\":null,\"validity\":\"for one meeting (and its adjournment); revocable until it expires\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.govt.nz/act/public/2010/22/en/latest/",
+        "https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2011/122/en/latest/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Unit Titles Act 2010 (NZ), https://www.legislation.govt.nz/act/public/2010/22/en/latest/ s 102; Unit Titles Regulations 2011 (SR 2011/122), https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2011/122/en/latest/ reg 14",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "A proxy may attend and be heard as the owner. The form must be delivered as the body corporate requires by the start of the meeting (or before the first vote if appointed during the meeting). The chairperson need not make sure the proxy follows the owner's instructions. No cap on how many proxies one person may hold was found."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":true,\"detail\":\"Body corporate must take reasonable steps to let eligible voters vote electronically, open from the last date notice could be issued, and verify identity. Remote attendance facilities must be provided.\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.govt.nz/act/public/2010/22/en/latest/",
+        "https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2011/122/en/latest/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Unit Titles Act 2010 (NZ), https://www.legislation.govt.nz/act/public/2010/22/en/latest/ ss 88(3),(4), 103, 103A; Unit Titles Regulations 2011 (SR 2011/122), https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2011/122/en/latest/ regs 12A, 15, 15A",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Electronic and postal votes cast before a motion is materially amended at the meeting are not counted for that motion (they still count for the 25% quorum)."
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"meetingDeadlineWeeks\":3,\"percentOfLots\":25}",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.govt.nz/act/public/2010/22/en/latest/",
+        "https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2011/122/en/latest/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Unit Titles Act 2010 (NZ), https://www.legislation.govt.nz/act/public/2010/22/en/latest/ s 89A; Unit Titles Regulations 2011 (SR 2011/122), https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2011/122/en/latest/ reg 8A",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Owners of at least 25% of principal units may require an EGM; the chairperson has 5 working days to issue notice."
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not read / not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: owner inspection rights over records not read"
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Unit Titles Regulations 2011 (SR 2011/122), https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2011/122/en/latest/ regs 11(1)(d), 27A",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: no deadline for general-meeting minutes found; committee minutes must go to all owners promptly and within 1 month"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Unit Titles Regulations 2011 (SR 2011/122), https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2011/122/en/latest/ reg 16A",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Only found: proxy forms, postal votes, electronic votes and other voting records must be kept for 28 days after the meeting or written vote result (reg 16A). Wider record-keeping duties (reg 36A) were not read."
+    }
+  ]
+}

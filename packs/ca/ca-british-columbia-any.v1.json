@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "id": "ca-british-columbia-any",
+  "pack_version": 1,
+  "country": "CA",
+  "country_name": "Canada",
+  "states": [
+    "BC"
+  ],
+  "state_name": "British Columbia",
+  "body_type": "any",
+  "body_type_label": null,
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-countries",
+    "file": "MASTER-countries.csv",
+    "records": [
+      2
+    ],
+    "line_a_id": null
+  },
+  "notes": "Read directly from official BC Laws text. Majority vote = more than half of votes cast excluding abstentions; 3/4 and 80% votes defined in s.1(1).",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Strata Property Act, SBC 1998, c. 43, Part 4 (ss.25, 35-36, 40-56)",
+      "typed": null,
+      "source_urls": [
+        "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_04",
+        "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_01"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2026 (statute current to 24 Nov 2026)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes. AGM at least annually, within 2 months after fiscal year end (s.40); may be waived in writing by all eligible voters (s.41)",
+      "typed": null,
+      "source_urls": [
+        "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_04",
+        "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_01"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2026 (statute current to 24 Nov 2026)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "At least 2 weeks (14 days) written notice of AGM or special general meeting (s.45(1))",
+      "typed": null,
+      "source_urls": [
+        "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_04",
+        "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_01"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2026 (statute current to 24 Nov 2026)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "1/3 of votes present in person or by proxy; 2/3 if fewer than 4 lots/owners (s.48(2)). If no quorum in 1/2 hour, adjourn to same time next week, then those present are a quorum (s.48(3))",
+      "typed": null,
+      "source_urls": [
+        "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_04",
+        "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_01"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2026 (statute current to 24 Nov 2026)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2026 (statute current to 24 Nov 2026)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence": "not_found",
+      "confidence_original": "high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "empty_cell",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Written, signed, general or specific, revocable (s.56). Employee or strata manager only if regulations permit; others subject to regulations",
+      "typed": null,
+      "source_urls": [
+        "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_04",
+        "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_01"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2026 (statute current to 24 Nov 2026)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes, if notice has instructions and the means lets all participants communicate and chair identify eligible voters (s.49)",
+      "typed": null,
+      "source_urls": [
+        "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_04",
+        "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_01"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2026 (statute current to 24 Nov 2026)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes - attendance and voting by telephone or other electronic means (s.49(1)); attendees deemed present (s.49(4))",
+      "typed": null,
+      "source_urls": [
+        "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_04",
+        "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_01"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2026 (statute current to 24 Nov 2026)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "value",
+      "text": "s.49(3): an eligible voter attending by electronic means is not entitled or required to vote by secret ballot. Secret ballot rules otherwise: not found (Standard Bylaws not read)",
+      "typed": null,
+      "source_urls": [
+        "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_04",
+        "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_01"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": null,
+      "source_year": "2026 (statute current to 24 Nov 2026)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Council elected at each AGM by eligible voters present in person or by proxy (s.25)",
+      "typed": null,
+      "source_urls": [
+        "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_04",
+        "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_01"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2026 (statute current to 24 Nov 2026)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Persons holding at least 20% of votes by signed written demand (s.43(1)); strata must hold it within 4 weeks (s.43(3)); 8 weeks for winding-up resolution (s.43(3.1))",
+      "typed": null,
+      "source_urls": [
+        "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_04",
+        "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_01"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2026 (statute current to 24 Nov 2026)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Records listed in s.35 (minutes, owner list, financials etc); owner or authorised person may inspect and obtain copies on request (s.36); former owners too (s.36(1.1)); strata complies within 2 weeks (1 week for bylaws/rules)",
+      "typed": null,
+      "source_urls": [
+        "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_04",
+        "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_01"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2026 (statute current to 24 Nov 2026)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Superintendent of Real Estate and Civil Resolution Tribunal named in s.1(1); specific penalty provisions not found in text read",
+      "typed": null,
+      "source_urls": [
+        "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_04",
+        "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_01"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": null,
+      "source_year": "2026 (statute current to 24 Nov 2026)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    }
+  ]
+}

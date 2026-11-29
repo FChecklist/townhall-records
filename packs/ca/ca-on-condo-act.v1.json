@@ -1,0 +1,345 @@
+{
+  "schema_version": 1,
+  "id": "ca-on-condo-act",
+  "pack_version": 1,
+  "country": "CA",
+  "country_name": "Canada",
+  "states": [
+    "ON"
+  ],
+  "state_name": "Ontario",
+  "body_type": "any",
+  "body_type_label": "Ontario - Condominium Act, 1998 + O. Reg. 48/01",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/canada.json",
+    "records": [],
+    "line_a_id": "ca-on-condo-act"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condominium Act, 1998 (S.O. 1998, c.19), as amended incl. 2015 (Protecting Condominium Owners Act) and 2023 (c.9, Sched.7: electronic meetings/voting)",
+      "typed": null,
+      "source_urls": [
+        "https://www.ontario.ca/laws/statute/98c19"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Condominium Act, 1998, S.O. 1998, c.19 (e-Laws, https://www.ontario.ca/laws/statute/98c19) ss.27-34, 45-55",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Operative text read. The page also shows amendments NOT yet in force that take effect on a day set by order, stated on the page as 31 Dec 2026 (new s.46 requisition procedure, 'non-leased voting unit' reserved board seat, arrears wording). Values below are the text in force today unless marked."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "O. Reg. 48/01 (General)",
+      "typed": null,
+      "source_urls": [
+        "https://www.ontario.ca/laws/regulation/010048"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "O. Reg. 48/01 General (https://www.ontario.ca/laws/regulation/010048) ss.12.2, 13, 13.1",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Read for proxy form (s.13 -> Table to s.16.1), preliminary notice timing (s.12.2) and record retention (s.13.1). Other parts not read in full."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Corporation's own declaration, by-laws and rules",
+      "typed": null,
+      "source_urls": [
+        "https://www.ontario.ca/laws/statute/98c19"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Condominium Act, 1998, S.O. 1998, c.19 (e-Laws, https://www.ontario.ca/laws/statute/98c19) ss.45(7), 47(6), 50(1.2), 52(1.1.1), 31(1)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Many details (electronic-meeting rules, electronic voting limits, higher quorum by by-law s.50(1.2), shorter director term, electronic notice) are decided by by-laws registered under s.56. The Organizer must check them."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-general-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":15}",
+      "typed": {
+        "kind": "days",
+        "min": 15,
+        "max": null
+      },
+      "source_urls": [
+        "https://www.ontario.ca/laws/statute/98c19"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Condominium Act, 1998, S.O. 1998, c.19 (e-Laws, https://www.ontario.ca/laws/statute/98c19) ss.45.1, 47(1),(2),(4)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Written notice at least 15 days before the meeting. Before that the board must send a PRELIMINARY notice (candidates / owner material) at least 20 days before the notice of meeting (s.47(1)(c)). Notice may also go by e-mail only if by-laws do not forbid it and the owner's electronic address is on record (s.47(4)(c)). Record date for who gets notice is 20 days before the meeting (s.47(2)). No maximum stated."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "board-of-directors-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":10}",
+      "typed": {
+        "kind": "days",
+        "min": 10,
+        "max": null
+      },
+      "source_urls": [
+        "https://www.ontario.ca/laws/statute/98c19"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Condominium Act, 1998, S.O. 1998, c.19 (e-Laws, https://www.ontario.ca/laws/statute/98c19) s.35(2)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Written notice to every director at least 10 days before, unless the by-laws say otherwise; may be hand, prepaid mail, courier or electronic."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special-other-general-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":15}",
+      "typed": {
+        "kind": "days",
+        "min": 15,
+        "max": null
+      },
+      "source_urls": [
+        "https://www.ontario.ca/laws/statute/98c19"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Condominium Act, 1998, S.O. 1998, c.19 (e-Laws, https://www.ontario.ca/laws/statute/98c19) s.47(1),(7),(8)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Same rule as for an AGM: at least 15 days; only matters clearly disclosed in the notice may be voted on, apart from routine procedure (s.47(8))."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"percentOfUnits\":25,\"thirdAttemptPercent\":15}",
+      "typed": null,
+      "source_urls": [
+        "https://www.ontario.ca/laws/statute/98c19"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Condominium Act, 1998, S.O. 1998, c.19 (e-Laws, https://www.ontario.ca/laws/statute/98c19) s.50",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "25% of units for owner meetings generally; AGM third or later attempt 15%. A by-law registered after the 2015 amendment may fix quorum at 25% for meetings not covered by the fall-back (s.50(1.2)). Owner counts toward quorum only if entitled to vote and present or by proxy."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"applies\":\"AGM, third or later attempt only\",\"percentOfUnits\":15}",
+      "typed": null,
+      "source_urls": [
+        "https://www.ontario.ca/laws/statute/98c19"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Condominium Act, 1998, S.O. 1998, c.19 (e-Laws, https://www.ontario.ca/laws/statute/98c19) s.50(1.1)(c)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "The statute counts 'attempts', not an adjournment. Product cannot model attempt counting."
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":true,\"form\":\"in writing, signed by the appointer or attorney, for one or more particular meetings, in the prescribed form (Table to s.16.1 of O. Reg. 48/01)\",\"limit\":null,\"proxyNeedNotBeOwner\":true}",
+      "typed": null,
+      "source_urls": [
+        "https://www.ontario.ca/laws/statute/98c19",
+        "https://www.ontario.ca/laws/regulation/010048"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Condominium Act, 1998, S.O. 1998, c.19 (e-Laws, https://www.ontario.ca/laws/statute/98c19) s.52(3),(4); O. Reg. 48/01 General (https://www.ontario.ca/laws/regulation/010048) s.13",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Cannot cap proxies per holder from what was read; the s.16.1 Table was not read."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"deemedPresent\":true,\"limits\":\"subject to the corporation's by-laws, which may limit the methods and add requirements; everyone entitled to attend must be able to reasonably participate; notice need not state a place if fully electronic\",\"meetingsMayBeHeldElectronically\":true,\"votesMayBeCastElectronically\":true}",
+      "typed": null,
+      "source_urls": [
+        "https://www.ontario.ca/laws/statute/98c19"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Condominium Act, 1998, S.O. 1998, c.19 (e-Laws, https://www.ontario.ca/laws/statute/98c19) ss.45(6)-(9), 47(7.1), 52(1.1),(1.1.1)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Since the 2023 amendments (in force)."
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"percentOfUnits\":15}",
+      "typed": null,
+      "source_urls": [
+        "https://www.ontario.ca/laws/statute/98c19"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Condominium Act, 1998, S.O. 1998, c.19 (e-Laws, https://www.ontario.ca/laws/statute/98c19) s.46(1)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "See special meeting. Reserved-seat requisitions use 15% of owner-occupied (future: non-leased voting) units."
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Owner, purchaser or mortgagee (or their written agent) may examine and copy corporation records in accordance with the regulations, except records excluded in s.55(4)",
+      "typed": null,
+      "source_urls": [
+        "https://www.ontario.ca/laws/statute/98c19"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Condominium Act, 1998, S.O. 1998, c.19 (e-Laws, https://www.ontario.ca/laws/statute/98c19) s.55(3)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Fees and process set by regulation (not read)."
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: Act requires a minute book (s.55(1)) but no deadline for finishing minutes was found."
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"ballotsAndProxies\":\"at least 90 days after the meeting, longer if litigation is notified\",\"financialRecords\":\"at least 7 years after the end of the fiscal period (Act minimum 6, Reg. sets 7)\",\"minuteBook\":\"at all times (permanent)\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.ontario.ca/laws/regulation/010048",
+        "https://www.ontario.ca/laws/statute/98c19"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "O. Reg. 48/01 General (https://www.ontario.ca/laws/regulation/010048) s.13.1(2); Condominium Act, 1998, S.O. 1998, c.19 (e-Laws, https://www.ontario.ca/laws/statute/98c19) s.55(2)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": null
+    }
+  ]
+}

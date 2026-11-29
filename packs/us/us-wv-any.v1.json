@@ -1,0 +1,307 @@
+{
+  "schema_version": 1,
+  "id": "us-wv-any",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "WV"
+  ],
+  "state_name": "West Virginia",
+  "body_type": "any",
+  "body_type_label": null,
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-us-states",
+    "file": "MASTER-us-states.csv",
+    "records": [
+      625,
+      626,
+      627,
+      628,
+      629,
+      630,
+      631,
+      632,
+      633,
+      634,
+      635,
+      636,
+      637
+    ],
+    "line_a_id": null
+  },
+  "notes": null,
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Uniform Common Interest Ownership Act W. Va. Code 36B-1-101 et seq. (applies to communities created after its effective date; limited provisions to older ones per 36B-1-202/203, not read); Nonprofit Corporation Act ch. 31E applies if the HOA is an incorporated nonprofit; older Condominium/planned community acts for pre-UCIOA communities.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/wv/chapter-36b-uniform-common-interest-ownership-act/wv-code-sect-36b-1-201/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": "W. Va. Code 36B-1-201; 31E",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes: a meeting of the association must be held at least once each year.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/wv/chapter-36b-uniform-common-interest-ownership-act/wv-code-sect-36b-3-108/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "W. Va. Code 36B-3-108(a)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "10 to 60 days before meeting for all meetings; by hand or prepaid mail to unit address; notice states time, place, agenda (amendments, budget changes, removal proposals). Nonprofit act also 10-60 days (31E-7-705).",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/wv/chapter-36b-uniform-common-interest-ownership-act/wv-code-sect-36b-3-108/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "W. Va. Code 36B-3-108(b); 31E-7-705",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "20% of votes present in person or by proxy at start of meeting (bylaws may differ); board quorum 50% of board unless bylaws require more. Nonprofit act default: members present in person/proxy.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/wv/chapter-36b-uniform-common-interest-ownership-act/wv-code-sect-36b-3-109/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "W. Va. Code 36B-3-109; 31E-7-724",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Proxies allowed; revocable only by actual notice to presiding person; void if undated or stated revocable without notice; expires 1 year after date unless shorter term.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/wv/chapter-36b-uniform-common-interest-ownership-act/wv-code-sect-36b-3-110/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "W. Va. Code 36B-3-110",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Not addressed in 36B-3-108 as read. Nonprofit act: board may authorize remote member participation with verification, and may hold entirely remote meetings unless articles/bylaws prohibit.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/wv/chapter-31e-west-virginia-nonprofit-corporation-act/wv-code-sect-31e-7-708/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "W. Va. Code 36B-3-108; 31E-7-708",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Not addressed in 36B-3-110 as read (no absentee/e-ballot provision). Nonprofit act 31E-7-704: bylaws may allow elections/votes by mail or electronic means (per search summary).",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/wv/chapter-36b-uniform-common-interest-ownership-act/wv-code-sect-36b-3-110/"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": "W. Va. Code 36B-3-110; 31E-7-704",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "low",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": null,
+      "verified_how": "not_found",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "cell",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Board of at least 3 elected at end of declarant control (ends no later than 60 days after 75% conveyed, 2 years after sales stop, or 2 years after last development right); owners elect 25% within 60 days of 25% conveyed and 1/3 within 60 days of 50%; owners may remove any non-declarant-appointed director with or without cause by 2/3 of those present at a quorate meeting; terms not stated.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/wv/chapter-36b-uniform-common-interest-ownership-act/wv-code-sect-36b-3-103/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": "W. Va. Code 36B-3-103",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "President, majority of executive board, or owners with 20% of votes (lower percent allowed by bylaws). Nonprofit act default: board or members holding 5% (call within 15 days else members may call).",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/wv/chapter-36b-uniform-common-interest-ownership-act/wv-code-sect-36b-3-108/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "W. Va. Code 36B-3-108(a); 31E-7-702",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Financial and other records must be reasonably available for examination by any unit owner or agent; no member-list right, deadline or fee provision in 36B-3-118 as read.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/wv/chapter-36b-uniform-common-interest-ownership-act/wv-code-sect-36b-3-118/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "W. Va. Code 36B-3-118",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "W. Va. Code 36B-4-109",
+      "source_year": null,
+      "verified_how": "not_found",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "cell",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "recent_changes",
+      "meeting_type": null,
+      "status": "value",
+      "text": "2026 introduced: SB 1072 (Land Use Association Division, Secretary of State registration, insurance), SB 411 (new ch. 31K land use associations), HB 5342 (36B-4-109 resale cancellation). Passage not confirmed for any; none changes 36B-3 meeting/election rules.",
+      "typed": null,
+      "source_urls": [
+        "https://bills.wvlegislature.gov/bill/history/2026/RS/HB5342"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": "SB1072; SB411; HB5342 (2026)",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "cell",
+      "note": null
+    }
+  ]
+}

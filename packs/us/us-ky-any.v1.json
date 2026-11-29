@@ -1,0 +1,302 @@
+{
+  "schema_version": 1,
+  "id": "us-ky-any",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "KY"
+  ],
+  "state_name": "Kentucky",
+  "body_type": "any",
+  "body_type_label": null,
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-us-states",
+    "file": "MASTER-us-states.csv",
+    "records": [
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231,
+      232,
+      233,
+      234
+    ],
+    "line_a_id": null
+  },
+  "notes": null,
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Planned communities: KRS 381.785 to 381.801 (Acts 2023 ch.23, eff 2023-06-29; applies to all planned communities, older document provisions grandfathered; declaration must be recorded for communities formed after that date). Condo: Kentucky Condominium Act KRS 381.9101 to 381.9207 (UCA-based, eff 2011-01-01). Nonprofit: KRS ch. 273. Draft said no HOA act - WRONG",
+      "typed": null,
+      "source_urls": [
+        "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53657"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "KRS 381.786; 381.9101 et seq.; ch. 273",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Planned community: at least once per year; condo: at least once each year; nonprofit: at time set in bylaws",
+      "typed": null,
+      "source_urls": [
+        "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53663"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "KRS 381.792(1); 381.9177; 273.193(2)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[notice_regular_meeting] Planned community: 10 to 30 days, by mail, hand or electronic delivery, with agenda; condo: 10 to 60 days; nonprofit default: 10 to 35 days || [notice_special_meeting] Same as regular; condo notice must list budget changes and proposals to remove a director/officer",
+      "typed": null,
+      "source_urls": [
+        "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53663",
+        "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=36855"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "KRS 381.792(3); 381.9177; 273.197",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Planned community: 10% of lots in person or proxy at start; board 51%. Condo: 10% of votes; board 50%. Nonprofit default: 1/10 of votes",
+      "typed": null,
+      "source_urls": [
+        "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53663"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "KRS 381.792(1),(4); 381.793(1); 381.9179; 273.203",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Planned community: proxy ends 1 year after signing unless shorter; one vote per lot, no cumulative voting. Condo: undated/irrevocable proxy void, 1-year limit. Nonprofit: 11 months",
+      "typed": null,
+      "source_urls": [
+        "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53663"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "KRS 381.792(4)(a),(b); 381.9181(2); 273.201(2)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Nonprofit: board may allow remote participation or fully remote meetings with verification and vote recording (2015). Planned-community and condo sections read do not address remote meetings",
+      "typed": null,
+      "source_urls": [
+        "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=44387"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "KRS 273.195",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Planned community: declaration/bylaws may provide electronic voting or voting by mail; nonprofit bylaws may allow director elections by mail; condo: not addressed",
+      "typed": null,
+      "source_urls": [
+        "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53663"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "KRS 381.792(4)(b); 273.201(2)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": null,
+      "verified_how": "not_found",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "cell",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Planned community: board of at least 3 elected from owners by end of declarant control; owners may remove any director (not declarant appointee) with or without cause by majority of persons present and entitled to vote at a quorum meeting unless documents require more. Condo: board 3+; removal with or without cause by 2/3 of persons present and entitled to vote at quorum meeting. Nonprofit: default 1-year term",
+      "typed": null,
+      "source_urls": [
+        "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53658"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "KRS 381.787(2),(6); 381.9169(6),(7); 273.211",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Planned community: president, majority of board, or written request of 20% of owners (or lower bylaw percentage); secretary convenes within 30 days. Condo: president, majority of executive board, or 20% of votes. Nonprofit default: president, board, or 1/20 of votes",
+      "typed": null,
+      "source_urls": [
+        "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53663"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "KRS 381.792(2); 381.9177; 273.193(3)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "KRS 381.795; 381.9197",
+      "source_year": null,
+      "verified_how": "not_found",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "cell",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "KRS 381.786(2)",
+      "source_year": null,
+      "verified_how": "not_found",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "cell",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "recent_changes",
+      "meeting_type": null,
+      "status": "value",
+      "text": "No 2025-26 Kentucky HOA change found (one tracker lists none)",
+      "typed": null,
+      "source_urls": [
+        "https://hoarebel.com/new-hoa-laws"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": null,
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "cell",
+      "note": null
+    }
+  ]
+}

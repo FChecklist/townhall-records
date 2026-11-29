@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "id": "za-national-sectional-title-body-corporate",
+  "pack_version": 1,
+  "country": "ZA",
+  "country_name": "South Africa",
+  "states": [],
+  "state_name": null,
+  "body_type": "sectional-title-body-corporate",
+  "body_type_label": "Sectional title body corporate",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-countries",
+    "file": "MASTER-countries.csv",
+    "records": [
+      97
+    ],
+    "line_a_id": null
+  },
+  "notes": "Rule text read via Acts Online (acts.co.za; gov.za and official gazette pages blocked/ECONNREFUSED) so verified_how is read_secondary not read_statute. Secret ballot and e-voting not covered by rr 15/17/19/20 pages read; r14 (trustee voting) not read. Rule numbers per 2016 regulations; 2015 draft numbering differs. Urls for other rules: r1231_annexure_1_19__quorum; _1_17__annual_an; _1_20__voting_an; _part_2_7__nom; _part_6_27__go on same host.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Sectional Titles Schemes Management Act 8 of 2011 + Regulations 2016 Annexure 1 (Prescribed Management Rules) rr 15 17 19",
+      "typed": null,
+      "source_urls": [
+        "https://www.acts.co.za/sectional-titles-schemes-mana/r1231_annexure_1_15__notice"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2016",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes: AGM within 4 months after financial year end (r17(1)); AGM may be waived if all members waive in writing and consent to all AGM business (r17(2))",
+      "typed": null,
+      "source_urls": [
+        "https://www.acts.co.za/sectional-titles-schemes-mana/r1231_annexure_1_15__notice"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2016",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "14 days written notice of general meeting (r15(1)); 7 days if trustees resolve urgency and record reasons (r15(7)(a)) but not for r29(2)/(4) meetings; less if all entitled agree in writing (r15(7)(b)); notice must include agenda and proxy form (r15(3))",
+      "typed": null,
+      "source_urls": [
+        "https://www.acts.co.za/sectional-titles-schemes-mana/r1231_annexure_1_15__notice"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2016",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Scheme with fewer than 4 primary sections or fewer than 4 members: members holding two thirds of votes in value; other schemes: one third of votes in value; min 2 persons unless all sections owned by one person; developer's votes and body corporate-owned sections excluded (r19(2)-(3))",
+      "typed": null,
+      "source_urls": [
+        "https://www.acts.co.za/sectional-titles-schemes-mana/r1231_annexure_1_15__notice"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2016",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "If no quorum within 30 minutes meeting stands adjourned to same day next week same time and place; at adjourned meeting if still no quorum within 30 minutes those entitled to vote and present in person or by proxy form a quorum (r19(4))",
+      "typed": null,
+      "source_urls": [
+        "https://www.acts.co.za/sectional-titles-schemes-mana/r1231_annexure_1_15__notice"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2016",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Proxy must be substantially in prescribed form (except mortgage bond appointments); delivered to body corporate 48 hours before meeting or handed to chair before/at start; proxy need not be a member but cannot be the managing agent or its employee or a body corporate employee (r20(5)-(7))",
+      "typed": null,
+      "source_urls": [
+        "https://www.acts.co.za/sectional-titles-schemes-mana/r1231_annexure_1_15__notice"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2016",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Allowed: telephone or other method if accessible to all entitled persons and participants can communicate and chair can reasonably confirm identity; participants count as present in person (r17(10)-(11))",
+      "typed": null,
+      "source_urls": [
+        "https://www.acts.co.za/sectional-titles-schemes-mana/r1231_annexure_1_15__notice"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2016",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2016",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2016",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Trustees elected at first general meeting and each AGM; nominations in writing with nominee consent delivered at least 48 hours before AGM (r7); if more than 4 owner members and no executive managing agent the meeting sets number of trustees (r5; r17(6)(j)); term to end of next AGM",
+      "typed": null,
+      "source_urls": [
+        "https://www.acts.co.za/sectional-titles-schemes-mana/r1231_annexure_1_15__notice"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2016",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Any non-AGM general meeting is a special general meeting; trustees may call anytime and must call on signed written request from members holding 25% of total quotas or bondholders over 25% of primary sections; if not called within 14 days requesters may call it (r17(3)-(4))",
+      "typed": null,
+      "source_urls": [
+        "https://www.acts.co.za/sectional-titles-schemes-mana/r1231_annexure_1_15__notice"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2016",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Minutes must record date/time/place; attendees and proxy authorisations; text of resolutions; voting results (r27); member/bondholder or authorised person may inspect and get copies on written request within 10 days (rules within 5 days); copy fee limited to reasonable cost; chair announces vote counts and records them (r20(8))",
+      "typed": null,
+      "source_urls": [
+        "https://www.acts.co.za/sectional-titles-schemes-mana/r1231_annexure_1_15__notice"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2016",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Community Schemes Ombud Service (CSOS) adjudication; High Court appeal on law only",
+      "typed": null,
+      "source_urls": [
+        "https://www.acts.co.za/sectional-titles-schemes-mana/r1231_annexure_1_15__notice"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2016",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    }
+  ]
+}

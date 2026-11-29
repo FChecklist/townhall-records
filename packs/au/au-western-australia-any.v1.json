@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "id": "au-western-australia-any",
+  "pack_version": 1,
+  "country": "AU",
+  "country_name": "Australia",
+  "states": [
+    "WA"
+  ],
+  "state_name": "Western Australia",
+  "body_type": "any",
+  "body_type_label": null,
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-countries",
+    "file": "MASTER-countries.csv",
+    "records": [
+      17
+    ],
+    "line_a_id": null
+  },
+  "notes": "Read from official WA legislation HTML. Verify the version is still current.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Strata Titles Act 1985 (WA), Part 9 Div 3 (ss.120-134) as rewritten by Strata Titles Amendment Act 2018 (No 30 of 2018)",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_45344.htm/$FILE/Strata%20Titles%20Act%201985%20-%20%5B07-m0-01%5D.html"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2018-2026 (version [07-m0-01]; consolidation date not read)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes. AGM once in each 12-month period and not more than 15 months after previous (s.127(1)); not required for 2-lot schemes (s.127(2)); agenda must include council election, accounts, insurance certificates (s.127(3))",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_45344.htm/$FILE/Strata%20Titles%20Act%201985%20-%20%5B07-m0-01%5D.html"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2018-2026 (version [07-m0-01]; consolidation date not read)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "At least 14 days notice to all owners and first mortgagees, stating date/time/venue and each acceptable voting method incl. electronic (s.129)",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_45344.htm/$FILE/Strata%20Titles%20Act%201985%20-%20%5B07-m0-01%5D.html"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2018-2026 (version [07-m0-01]; consolidation date not read)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "2-lot scheme: persons entitled to vote for each lot; otherwise persons entitled to votes of 50% of lots (s.130(2)-(3)); if no quorum after 30 minutes, adjournment process follows (s.130(4))",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_45344.htm/$FILE/Strata%20Titles%20Act%201985%20-%20%5B07-m0-01%5D.html"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2018-2026 (version [07-m0-01]; consolidation date not read)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2018-2026 (version [07-m0-01]; consolidation date not read)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence": "not_found",
+      "confidence_original": "high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "empty_cell",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Written instrument signed by appointer; general or limited to meeting/resolution/period; proxy need not be a member; regs may limit strata managers (s.124); disqualification s.125",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_45344.htm/$FILE/Strata%20Titles%20Act%201985%20-%20%5B07-m0-01%5D.html"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2018-2026 (version [07-m0-01]; consolidation date not read)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes - attend and vote by telephone, video link, internet or similar, per scheme bylaws and if no unreasonable burden; deemed present (s.131)",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_45344.htm/$FILE/Strata%20Titles%20Act%201985%20-%20%5B07-m0-01%5D.html"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2018-2026 (version [07-m0-01]; consolidation date not read)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes - notice must state acceptable methods incl. electronic (s.129(2)(d)); resolutions can be put outside a meeting (s.120(3)); voting period s.121",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_45344.htm/$FILE/Strata%20Titles%20Act%201985%20-%20%5B07-m0-01%5D.html"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2018-2026 (version [07-m0-01]; consolidation date not read)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2018-2026 (version [07-m0-01]; consolidation date not read)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence": "not_found",
+      "confidence_original": "high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Council elected at AGM (s.127(3)(a)); Schedule 1 bylaw 5 election by ballot forms, highest votes elected; ties by show of hands",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_45344.htm/$FILE/Strata%20Titles%20Act%201985%20-%20%5B07-m0-01%5D.html"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2018-2026 (version [07-m0-01]; consolidation date not read)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Council may call EGM; must on written request of owners entitled to 25% of unit entitlements (s.128(2)); owners may convene if council doesn't within 21 days; held within 3 months (s.128(3)-(5))",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_45344.htm/$FILE/Strata%20Titles%20Act%201985%20-%20%5B07-m0-01%5D.html"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2018-2026 (version [07-m0-01]; consolidation date not read)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Roll kept by strata company (s.105, fine $3,000); inspection of material on application (ss.107-109): made available at agreed time or within 10 days; fine $3,000 (s.109)",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_45344.htm/$FILE/Strata%20Titles%20Act%201985%20-%20%5B07-m0-01%5D.html"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2018-2026 (version [07-m0-01]; consolidation date not read)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Fines in Act (e.g. $3,000, ss.105, 109); a Tribunal is referenced; named regulator not found",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_45344.htm/$FILE/Strata%20Titles%20Act%201985%20-%20%5B07-m0-01%5D.html"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": null,
+      "source_year": "2018-2026 (version [07-m0-01]; consolidation date not read)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    }
+  ]
+}

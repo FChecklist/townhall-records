@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "id": "us-ga-poa",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "GA"
+  ],
+  "state_name": "Georgia",
+  "body_type": "any",
+  "body_type_label": "Georgia Property Owners' Association Act (O.C.G.A. 44-3-220 et seq.) with Nonprofit Corporation Code",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/usa-a.json",
+    "records": [],
+    "line_a_id": "us-ga-poa"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[\"declaration of covenants\",\"bylaws\",\"articles\",\"Georgia Property Owners' Association Act, O.C.G.A. 44-3-220 to 44-3-235\",\"Georgia Nonprofit Corporation Code, O.C.G.A. 14-3-101 et seq.\"]",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ga/title-44-property/ga-code-sect-44-3-230/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "O.C.G.A. 44-3-230 | https://codes.findlaw.com/ga/title-44-property/ga-code-sect-44-3-230/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Most common regime for Georgia subdivisions; the Act is thin on meetings, so the Nonprofit Code fills quorum, proxy, special-meeting and records rules for incorporated associations. Read on FindLaw (current as of 2024-03-28); FindLaw warns it may lag the official code; 2025 bill HB 62 (quorum/proxy/election changes) not confirmed enacted."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual",
+      "status": "value",
+      "text": "{\"delivery\":\"in person, prepaid US mail, statutory overnight delivery, or electronically under Georgia's Uniform Electronic Transactions Act; to the owner's designated address or the unit/lot address\",\"max\":null,\"min\":21}",
+      "typed": {
+        "kind": "days",
+        "min": 21,
+        "max": null
+      },
+      "source_urls": [
+        "https://codes.findlaw.com/ga/title-44-property/ga-code-sect-44-3-230/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "O.C.G.A. 44-3-230 | https://codes.findlaw.com/ga/title-44-property/ga-code-sect-44-3-230/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "21 days before an annual or regularly scheduled meeting. Read on FindLaw (current as of 2024-03-28); FindLaw warns it may lag the official code; 2025 bill HB 62 (quorum/proxy/election changes) not confirmed enacted."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "board",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special",
+      "status": "value",
+      "text": "{\"delivery\":\"in person, prepaid US mail, statutory overnight delivery, or electronically under Georgia's Uniform Electronic Transactions Act; to the owner's designated address or the unit/lot address\",\"max\":null,\"min\":7}",
+      "typed": {
+        "kind": "days",
+        "min": 7,
+        "max": null
+      },
+      "source_urls": [
+        "https://codes.findlaw.com/ga/title-44-property/ga-code-sect-44-3-230/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "O.C.G.A. 44-3-230 | https://codes.findlaw.com/ga/title-44-property/ga-code-sect-44-3-230/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "7 days before any other (special) meeting; notice states time, place and purpose. Read on FindLaw (current as of 2024-03-28); FindLaw warns it may lag the official code; 2025 bill HB 62 (quorum/proxy/election changes) not confirmed enacted."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Act sets none. For a nonprofit corporation formed on/after 1 July 2023 the default is a majority of the votes entitled to be cast; for corporations formed before that date the default is 10% of the votes, unless the articles or bylaws say otherwise; unless one-third of the voting power is present only noticed matters may be voted at annual/regular meetings Read on FindLaw (current as of 2024-03-28); FindLaw warns it may lag the official code; 2025 bill HB 62 (quorum/proxy/election changes) not confirmed enacted.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ga/title-14-corporations-partnerships-and-associations/ga-code-sect-14-3-722/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "O.C.G.A. 14-3-722 | https://codes.findlaw.com/ga/title-14-corporations-partnerships-and-associations/ga-code-sect-14-3-722/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "14-3-722. The 1 July 2023 split is as the page reported it"
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "adjourned quorum not read"
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":\"yes unless articles or bylaws bar or restrict it\",\"form\":\"signed form or electronic transmission; effective on receipt by the officer counting votes; valid 11 months unless the form sets another period; revocable any time, automatically by attending and voting\"}",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ga/title-14-corporations-partnerships-and-associations/ga-code-sect-14-3-724/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "O.C.G.A. 14-3-724 | https://codes.findlaw.com/ga/title-14-corporations-partnerships-and-associations/ga-code-sect-14-3-724/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "14-3-724 Read on FindLaw (current as of 2024-03-28); FindLaw warns it may lag the official code; 2025 bill HB 62 (quorum/proxy/election changes) not confirmed enacted."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "electronic notice allowed; remote participation in a special members' meeting allowed unless articles/bylaws say otherwise (14-3-702); electronic voting not read"
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"note\":\"nonprofit-code default; articles/bylaws may change it up to 25%\",\"percentBp\":500}",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ga/title-14-corporations-partnerships-and-associations/ga-code-sect-14-3-702/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "O.C.G.A. 14-3-702 | https://codes.findlaw.com/ga/title-14-corporations-partnerships-and-associations/ga-code-sect-14-3-702/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Members holding 5% of voting power can demand a special meeting Read on FindLaw (current as of 2024-03-28); FindLaw warns it may lag the official code; 2025 bill HB 62 (quorum/proxy/election changes) not confirmed enacted."
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"basicRecords\":\"articles, bylaws, 3 years of member-meeting minutes and member communications, director/officer list\",\"furtherRecords\":\"accounting records, board minutes, membership list: only in good faith for a proper purpose described with reasonable precision\",\"noticeBusinessDays\":5}",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ga/title-14-corporations-partnerships-and-associations/ga-code-sect-14-3-1602/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "O.C.G.A. 14-3-1602 | https://codes.findlaw.com/ga/title-14-corporations-partnerships-and-associations/ga-code-sect-14-3-1602/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Nonprofit Code 14-3-1602; a POA-Act-specific right was not read Read on FindLaw (current as of 2024-03-28); FindLaw warns it may lag the official code; 2025 bill HB 62 (quorum/proxy/election changes) not confirmed enacted."
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read; association must keep detailed minutes of member and board meetings (44-3-231(d))"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read"
+    }
+  ]
+}

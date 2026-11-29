@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "id": "us-ar-hpa-nonprofit",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "AR"
+  ],
+  "state_name": "Arkansas",
+  "body_type": "any",
+  "body_type_label": "Arkansas Horizontal Property Act (A.C.A. 18-13) with Nonprofit Corporation Act of 1993 (A.C.A. 4-33)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/usa-a.json",
+    "records": [],
+    "line_a_id": "us-ar-hpa-nonprofit"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[\"master deed\",\"bylaws\",\"articles\",\"Arkansas Horizontal Property Act, A.C.A. 18-13-101 et seq. (condominiums)\",\"Arkansas Nonprofit Corporation Act of 1993, A.C.A. 4-33-101 et seq. (associations incorporated on or after 1 January 1994 or that elected in)\",\"Arkansas Nonprofit Corporation Act of 1963, A.C.A. 4-28 (older associations that did not elect in; not read)\"]",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/arkansas-horizontal-property-act-title-18-subtitle-2-chapter-13"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker",
+        "how_verified_not_recorded"
+      ],
+      "citation": "A.C.A. 18-13-108; 4-33-705 | https://www.hopb.co/arkansas-horizontal-property-act-title-18-subtitle-2-chapter-13",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Arkansas has no separate HOA/planned-community statute with meeting rules in the sources read. Which nonprofit act governs depends on the association's incorporation date/election, as the guide page says. Read on a third-party mirror (hopb.co, via a page-summary tool); the official Arkansas Code was not opened."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual",
+      "status": "value",
+      "text": "{\"delivery\":null,\"max\":60,\"min\":10}",
+      "typed": {
+        "kind": "days",
+        "min": 10,
+        "max": 60
+      },
+      "source_urls": [
+        "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "A.C.A. 4-33-705(c) | https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Nonprofit Act 1993 safe harbour: at least 10 days before; if mailed other than first-class or registered mail the minimum is 30 days; maximum 60 days. Horizontal Property Act sets no notice period (bylaws) Read on a third-party mirror (hopb.co, via a page-summary tool); the official Arkansas Code was not opened."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "board",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special",
+      "status": "value",
+      "text": "{\"delivery\":null,\"max\":60,\"min\":10}",
+      "typed": {
+        "kind": "days",
+        "min": 10,
+        "max": 60
+      },
+      "source_urls": [
+        "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "A.C.A. 4-33-705(c) | https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Nonprofit Act 1993 safe harbour: at least 10 days before; if mailed other than first-class or registered mail the minimum is 30 days; maximum 60 days. Horizontal Property Act sets no notice period (bylaws) Read on a third-party mirror (hopb.co, via a page-summary tool); the official Arkansas Code was not opened."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condominium: a majority of co-owners (51% of basic value) constitutes a quorum for adopting decisions unless the chapter says otherwise. Nonprofit Act 1993 default: 10% of the votes entitled to be cast, unless one-third of the voting power is present only noticed matters may be voted at annual/regular meetings Read on a third-party mirror (hopb.co, via a page-summary tool); the official Arkansas Code was not opened.",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/arkansas-horizontal-property-act-title-18-subtitle-2-chapter-13",
+        "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "A.C.A. 18-13-102; 4-33-722 | https://www.hopb.co/arkansas-horizontal-property-act-title-18-subtitle-2-chapter-13 ; https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "A.C.A. 18-13-102(4)(B), (9); 4-33-722(a),(d)"
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read"
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":\"Nonprofit Act: yes; Horizontal Property Act does not mention proxies\",\"form\":\"valid 11 months unless the form says otherwise, never more than 3 years from signing; revocable\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "A.C.A. 4-33-724 | https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "4-33-724 Read on a third-party mirror (hopb.co, via a page-summary tool); the official Arkansas Code was not opened."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read"
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"note\":\"Nonprofit Act 1993 default; applies only to an incorporated association\",\"percentBp\":500}",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "A.C.A. 4-33-702(a)(2) | https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Holders of 5% of the voting power can demand a special meeting Read on a third-party mirror (hopb.co, via a page-summary tool); the official Arkansas Code was not opened."
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "condominium: chronological book of receipts and expenditures and vouchers open to co-owners at convenient hours on announced working days (18-13-110); nonprofit act: members' alphabetical list inspectable from two business days after notice, only to communicate about the meeting (4-33-720)",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/arkansas-horizontal-property-act-title-18-subtitle-2-chapter-13",
+        "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "A.C.A. 18-13-110; 4-33-720 | https://www.hopb.co/arkansas-horizontal-property-act-title-18-subtitle-2-chapter-13 ; https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read"
+    }
+  ]
+}

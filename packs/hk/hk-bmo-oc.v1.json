@@ -1,0 +1,298 @@
+{
+  "schema_version": 1,
+  "id": "hk-bmo-oc",
+  "pack_version": 1,
+  "country": "HK",
+  "country_name": "Hong Kong",
+  "states": [],
+  "state_name": null,
+  "body_type": "any",
+  "body_type_label": "Hong Kong owners' corporation (OC) - Building Management Ordinance Cap. 344, Schedules 2 and 3",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/uk-asia-a.json",
+    "records": [],
+    "line_a_id": "hk-bmo-oc"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Building Management Ordinance (Cap. 344) - Schedule 3 (Meetings and Procedure of Corporation), Schedule 2 (Composition and Procedure of Management Committee), ss.30, 36A",
+      "typed": null,
+      "source_urls": [
+        "https://www.elegislation.gov.hk/hk/cap344"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Building Management Ordinance (Cap. 344), https://www.elegislation.gov.hk/hk/cap344, Sch 2, Sch 3, s.30, s.36A",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Read the current consolidated text on the HK e-Legislation site (includes amendments by the Building Management (Amendment) Ordinance 2024, 20 of 2024; its corporate-owner and proxy-list rules apply to meetings noticed on or after 13 July 2025). Schedule 3 prevails over the deed of mutual covenant (Sch 3 para 8)."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Deed of mutual covenant (DMC) of each building, OC constitution, and the Building Management (Amendment) Ordinance 2024 transitional detail were NOT separately read. Tender / large-scale maintenance resolution thresholds under ss.20A etc. were not read."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-general-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":14}",
+      "typed": {
+        "kind": "days",
+        "min": 14,
+        "max": null
+      },
+      "source_urls": [
+        "https://www.elegislation.gov.hk/hk/cap344"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Building Management Ordinance (Cap. 344), https://www.elegislation.gov.hk/hk/cap344, Sch 3 para 2(1), (1A), (2)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Secretary must give notice to each owner (and tenants' representative) at least 14 days before, and also display the notice in a prominent place in the building 14 days before. Notice may be delivered personally, posted to last known address or left at the flat / its letter box."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "general-meeting-special",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":14}",
+      "typed": {
+        "kind": "days",
+        "min": 14,
+        "max": null
+      },
+      "source_urls": [
+        "https://www.elegislation.gov.hk/hk/cap344"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Building Management Ordinance (Cap. 344), https://www.elegislation.gov.hk/hk/cap344, Sch 3 para 2",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Same notice rule."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"basis\":\"owners (heads)\",\"countsProxies\":true,\"dissolutionMeeting\":20,\"percentOfOwners\":10}",
+      "typed": null,
+      "source_urls": [
+        "https://www.elegislation.gov.hk/hk/cap344"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Building Management Ordinance (Cap. 344), https://www.elegislation.gov.hk/hk/cap344, Sch 3 para 5(1)-(2)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Quorum is 10% of the owners, or 20% where a resolution to dissolve the management committee under s.30 is proposed. A proxy counts as the owner being present. The text counts 'owners', so heads, not shares."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Building Management Ordinance (Cap. 344), https://www.elegislation.gov.hk/hk/cap344, Sch 3 para 5A, 1A",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Para 5A only carries over valid proxy forms (and corporate authorisations) to the adjourned meeting unless revoked or replaced. No separate adjourned-meeting quorum is stated; the 10%/20% quorum is not relaxed. A notice period for the adjourned meeting is not stated in the text I read."
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":true,\"deadline\":\"lodged with the secretary at least 48 hours before the meeting\",\"form\":\"Form 2 in Schedule 1A, signed by the owner (corporate owner: seal/chop plus signature of authorised person)\",\"limit\":null}",
+      "typed": null,
+      "source_urls": [
+        "https://www.elegislation.gov.hk/hk/cap344"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Building Management Ordinance (Cap. 344), https://www.elegislation.gov.hk/hk/cap344, Sch 3 para 4, 5(2), 5A",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Sch 3 para 4(1)-(5A). The secretary must issue a receipt and display a list of flats with proxies at the meeting. A proxy is treated as the owner present (para 5(2)). No cap on the number of proxies one person may hold was found."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "unclear",
+      "typed": null,
+      "source_urls": [
+        "https://www.elegislation.gov.hk/hk/cap344"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker",
+        "how_verified_not_recorded"
+      ],
+      "citation": "Building Management Ordinance (Cap. 344), https://www.elegislation.gov.hk/hk/cap344, Sch 3 para 4A(4)(c)(ii), 7",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "No provision for electronic meetings or e-voting found in Sch 3 as read (2024 amendments added electronic submission of corporate authorisation notices only). Para 7 leaves procedure to the corporation."
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"conveneWithinDays\":14,\"holdWithinDays\":45,\"percentOfOwners\":5}",
+      "typed": null,
+      "source_urls": [
+        "https://www.elegislation.gov.hk/hk/cap344"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Building Management Ordinance (Cap. 344), https://www.elegislation.gov.hk/hk/cap344, Sch 3 para 1(2)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Sch 3 para 1(2)."
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"minutesCopy\":\"any owner, the tenants' representative, a registered mortgagee (or their authorised person) may request a copy of certified minutes; supplied within 28 days (reasonable copying charge for hard copy, free in electronic form)\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.elegislation.gov.hk/hk/cap344"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Building Management Ordinance (Cap. 344), https://www.elegislation.gov.hk/hk/cap344, Sch 3 para 6A",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Sch 3 para 6A."
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "value",
+      "text": "28",
+      "typed": {
+        "kind": "number",
+        "value": 28
+      },
+      "source_urls": [
+        "https://www.elegislation.gov.hk/hk/cap344"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Building Management Ordinance (Cap. 344), https://www.elegislation.gov.hk/hk/cap344, Sch 3 para 6(3), 6A(1)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Certified minutes must be displayed in a prominent place within 28 days after the meeting and stay up at least 7 consecutive days; a copy must be supplied to an owner / tenants' representative / registered mortgagee on written request within 28 days."
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "value",
+      "text": "6",
+      "typed": {
+        "kind": "number",
+        "value": 6
+      },
+      "source_urls": [
+        "https://www.elegislation.gov.hk/hk/cap344"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Building Management Ordinance (Cap. 344), https://www.elegislation.gov.hk/hk/cap344, s.36A(1)-(3)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Certified minutes of general and committee meetings must be kept 6 years from certification; lodged proxy instruments 12 months after the meeting; corporate authorisation notices 3 years."
+    }
+  ]
+}

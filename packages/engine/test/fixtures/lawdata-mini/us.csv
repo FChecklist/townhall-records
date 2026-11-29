@@ -1,0 +1,7 @@
+state,field,value,citation,source_url,verified_how,confidence,changed_from_draft,source_files,source_fields,merged_note
+Alabama,governing_acts,Example Act text,Ala. fixture 1,https://example.test/al,read_statute,high,,,,
+Alabama,notice_days,10 days,Ala. fixture 2,https://example.test/al-n,read_secondary,medium,,,,
+Alabama,quorum_default,No source here,,,read_secondary,medium,,,,
+Alabama,proxy_rules,From model memory,,https://example.test/x,draft_unverified,low,,,,
+Alabama,secret_ballot_board_elections,Not found,,,not_found,low,,,,
+Alabama,recent_bills_2025_26,not researched,,,not_found,,,,,no source row

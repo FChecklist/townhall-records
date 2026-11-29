@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "id": "za-sectional-titles",
+  "pack_version": 1,
+  "country": "ZA",
+  "country_name": "South Africa",
+  "states": [],
+  "state_name": null,
+  "body_type": "any",
+  "body_type_label": "South Africa: Sectional Titles Schemes Management Act 8 of 2011 + Management Rules (Annexure 1, 2016)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/world-b.json",
+    "records": [],
+    "line_a_id": "za-sectional-titles"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[\"Sectional Titles Schemes Management Act 8 of 2011 (s.10 prescribes management rules)\",\"Management Rules, Annexure 1 to the Regulations, Notice R.1231 of 2016 (rules 5-7 trustees, 15-20 owner meetings)\",\"Community Schemes Ombud Service Act 9 of 2011 (disputes): not read\"]",
+      "typed": null,
+      "source_urls": [
+        "https://www.acts.co.za/sectional-titles-schemes-mana/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker",
+        "how_verified_not_recorded"
+      ],
+      "citation": "Sectional Titles Schemes Management Regulations 2016, Annexure 1 (Notice R.1231 of 2016) https://www.acts.co.za/sectional-titles-schemes-mana/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Rules 7, 15, 17, 19, 20 read on acts.co.za (a legal publisher). Rule 6 (eligibility) is paywalled: not read."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"excluded\":\"developer's votes excluded from the quorum calculation; votes of sections held by the body corporate are disregarded\",\"fewerThan4Sections\":\"two-thirds of total votes\",\"minimumPeople\":\"at least two persons present unless all sections are in one name\",\"otherwise\":\"one-third of total votes (by value)\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.acts.co.za/sectional-titles-schemes-mana/r1231_annexure_1_19__quorum"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Sectional Titles Schemes Management Regulations 2016, Annexure 1 (Notice R.1231 of 2016) https://www.acts.co.za/sectional-titles-schemes-mana/r1231_annexure_1_19__quorum",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Counted on value of votes (participation quotas)."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "No quorum within 30 minutes: adjourned to the same day of the following week, same time and place; at that adjourned meeting, members present in person or by proxy form the quorum (rule 19)",
+      "typed": null,
+      "source_urls": [
+        "https://www.acts.co.za/sectional-titles-schemes-mana/r1231_annexure_1_19__quorum"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Sectional Titles Schemes Management Regulations 2016, Annexure 1 (Notice R.1231 of 2016) https://www.acts.co.za/sectional-titles-schemes-mana/r1231_annexure_1_19__quorum",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":true,\"deliveryDeadline\":\"form delivered 48 hours before the meeting, or handed to the chair before or at the start\",\"eligibleProxy\":\"need not be a member, but may not be the managing agent or an employee of the managing agent or body corporate\",\"form\":\"prescribed form (Form C) accompanies the notice\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.acts.co.za/sectional-titles-schemes-mana/r1231_annexure_1_20__voting_an"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Sectional Titles Schemes Management Regulations 2016, Annexure 1 (Notice R.1231 of 2016) https://www.acts.co.za/sectional-titles-schemes-mana/r1231_annexure_1_20__voting_an",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Meetings may be attended by phone or other means that is accessible to all, lets participants communicate, and lets the chair confirm identity; such participants count as present in person (rule 17(10)-(11)). Electronic ballot specifics: not read.",
+      "typed": null,
+      "source_urls": [
+        "https://www.acts.co.za/sectional-titles-schemes-mana/r1231_annexure_1_17__annual_an"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker",
+        "how_verified_not_recorded"
+      ],
+      "citation": "Sectional Titles Schemes Management Regulations 2016, Annexure 1 (Notice R.1231 of 2016) https://www.acts.co.za/sectional-titles-schemes-mana/r1231_annexure_1_17__annual_an",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "25% of total quotas (members) or 25% of primary sections by number (bondholders)",
+      "typed": null,
+      "source_urls": [
+        "https://www.acts.co.za/sectional-titles-schemes-mana/r1231_annexure_1_17__annual_an"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Sectional Titles Schemes Management Regulations 2016, Annexure 1 (Notice R.1231 of 2016) https://www.acts.co.za/sectional-titles-schemes-mana/r1231_annexure_1_17__annual_an",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified in this pass"
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified in this pass"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified in this pass"
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "id": "in-tr-coop-society",
+  "pack_version": 1,
+  "country": "IN",
+  "country_name": "India",
+  "states": [
+    "TR"
+  ],
+  "state_name": "Tripura",
+  "body_type": "any",
+  "body_type_label": "Tripura co-operative housing society (Tripura Co-operative Societies Act 1974 + Rules 1976)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/india-b.json",
+    "records": [],
+    "line_a_id": "in-tr-coop-society"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Tripura Co-operative Societies Act 1974 (PRS copy: original text with amendment 7 of 2009 appended), ss.27, 64-68, 71-72",
+      "typed": null,
+      "source_urls": [
+        "https://prsindia.org/files/bills_acts/acts_states/tripura/1974/1974TRIPURA8.pdf",
+        "https://cooperation.tripura.gov.in/sites/default/files/TCS-ACT-3rd-Amendment-2016.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://prsindia.org/files/bills_acts/acts_states/tripura/1974/1974TRIPURA8.pdf ; https://cooperation.tripura.gov.in/sites/default/files/TCS-ACT-3rd-Amendment-2016.pdf",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "OCR is rough but the sections quoted were legible. Third Amendment Act 2016 (Act 5 of 2016) was read separately. Other amendments between 2009 and now were not tracked."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Tripura Co-operative Societies (Third Amendment) Act 2016",
+      "typed": null,
+      "source_urls": [
+        "https://cooperation.tripura.gov.in/sites/default/files/TCS-ACT-3rd-Amendment-2016.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://cooperation.tripura.gov.in/sites/default/files/TCS-ACT-3rd-Amendment-2016.pdf",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Changes s.6(1): a society needs 14 founders (not more than two from one family, at least one a woman, two women allowed); s.65: elected committee at most 11 members (other than credit-structure societies); one seat for SC/ST and two for women reserved on every elected committee of a society of individuals."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Tripura Co-operative Societies Rules 1976, as compiled to the Fourth Amendment of 5 Jan 2013 (rules 59-62 read; the page with the notice period is missing in the scan)",
+      "typed": null,
+      "source_urls": [
+        "https://www.thc.nic.in/Tripura%20State%20Lagislation%20Rules/Tripura%20Cooperative%20Societies%20Rules,%201976.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://www.thc.nic.in/Tripura%20State%20Lagislation%20Rules/Tripura%20Cooperative%20Societies%20Rules,%201976.pdf",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Rule 61 (election) was replaced in 1978: the Registrar appoints Election Officers, and candidates may withdraw up to seven days before the general meeting."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Tripura Apartment Ownership Act 1986, s.17 only",
+      "typed": null,
+      "source_urls": [
+        "https://www.thc.nic.in/Tripura%20State%20Lagislation%20Acts/TRIPURA%20APARTMENT%20OWNERSHIP%20ACT,%201986.pdf"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://www.thc.nic.in/Tripura%20State%20Lagislation%20Acts/TRIPURA%20APARTMENT%20OWNERSHIP%20ACT,%201986.pdf",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": "Framework: an Association of Apartment Owners and Board of Managers under bye-laws framed by the competent authority with State approval, covering board size, annual retirement, calling meetings and quorum. The Act starts in areas and on dates the Government notifies; no notification and no bye-laws were found, so no numbers can be taken."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-general-meeting",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: the page of Rule 60/61 carrying the notice period is missing from the OCR; not read"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special-general-meeting",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not read"
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "false",
+      "typed": {
+        "kind": "boolean",
+        "value": false
+      },
+      "source_urls": [
+        "https://prsindia.org/files/bills_acts/acts_states/tripura/1974/1974TRIPURA8.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://prsindia.org/files/bills_acts/acts_states/tripura/1974/1974TRIPURA8.pdf s.27(1)(b)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Every member exercises the vote in person; no vote by proxy."
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "2000",
+      "typed": {
+        "kind": "number",
+        "value": 2000
+      },
+      "source_urls": [
+        "https://prsindia.org/files/bills_acts/acts_states/tripura/1974/1974TRIPURA8.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://prsindia.org/files/bills_acts/acts_states/tripura/1974/1974TRIPURA8.pdf s.72(1)(i)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "One-fifth of the members OR the smaller number the bye-laws specify."
+    }
+  ]
+}

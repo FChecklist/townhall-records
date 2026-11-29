@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "id": "us-mt-unit-ownership",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "MT"
+  ],
+  "state_name": "Montana",
+  "body_type": "any",
+  "body_type_label": "Montana Unit Ownership Act (MCA 70-23) with Nonprofit Corporation Act (MCA 35-2)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/usa-a.json",
+    "records": [],
+    "line_a_id": "us-mt-unit-ownership"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[\"declaration\",\"bylaws\",\"Montana Unit Ownership Act, MCA 70-23-101 et seq.\",\"Montana Nonprofit Corporation Act, MCA 35-2 (fills gaps for an incorporated association)\"]",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/mt/title-70-property/mt-code-ann-sect-70-23-308/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "MCA 70-23-308 | https://codes.findlaw.com/mt/title-70-property/mt-code-ann-sect-70-23-308/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Montana has no general HOA/planned-community act: HOAs rely on their covenants, bylaws and, if incorporated, the Nonprofit Act. The Unit Ownership Act leaves meeting mechanics to the bylaws. Read on mca.legmt.gov (official Montana Code Annotated site)."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual",
+      "status": "value",
+      "text": "{\"certifiedMailWindow\":\"30-60\",\"max\":null,\"min\":10}",
+      "typed": {
+        "kind": "days",
+        "min": 10,
+        "max": null
+      },
+      "source_urls": [
+        "https://mca.legmt.gov/bills/mca/title_0350/chapter_0020/part_0050/section_0300/0350-0020-0050-0300.html"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": "MCA 35-2-530(3) | https://mca.legmt.gov/bills/mca/title_0350/chapter_0020/part_0050/section_0300/0350-0020-0050-0300.html",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": "Nonprofit Act, only if the association is an incorporated nonprofit: members told place, date and time at least 10 days before; if sent by certified mail it must go out 30 to 60 days before; annual/regular notice must describe matters needing member approval under listed sections; special meeting notice must describe its purpose. The 60-day cap applies only to the certified-mail case as the tool paraphrased it: confirm. Read on mca.legmt.gov (official Montana Code Annotated site)."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "board",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special",
+      "status": "value",
+      "text": "{\"certifiedMailWindow\":\"30-60\",\"max\":null,\"min\":10}",
+      "typed": {
+        "kind": "days",
+        "min": 10,
+        "max": null
+      },
+      "source_urls": [
+        "https://mca.legmt.gov/bills/mca/title_0350/chapter_0020/part_0050/section_0300/0350-0020-0050-0300.html"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": "MCA 35-2-530(3) | https://mca.legmt.gov/bills/mca/title_0350/chapter_0020/part_0050/section_0300/0350-0020-0050-0300.html",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": "Nonprofit Act, only if the association is an incorporated nonprofit: members told place, date and time at least 10 days before; if sent by certified mail it must go out 30 to 60 days before; annual/regular notice must describe matters needing member approval under listed sections; special meeting notice must describe its purpose. The 60-day cap applies only to the certified-mail case as the tool paraphrased it: confirm. Read on mca.legmt.gov (official Montana Code Annotated site)."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "medium",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_source_url",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "MCA 70-23-308(2); MCA 35-2-537 | https://codes.findlaw.com/mt/title-70-property/mt-code-ann-sect-70-23-308/ ; https://mca.legmt.gov/bills/mca/title_0350/chapter_0020/part_0050/section_0370/0350-0020-0050-0370.html"
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read"
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":\"yes for an incorporated nonprofit, unless the articles or bylaws bar or restrict it (condominium-specific proxy rule not read)\",\"form\":\"effective on receipt by the vote-counting officer; lasts 11 months unless the document says otherwise, never more than 3 years; revocable at any time; attending and voting in person cancels it\"}",
+      "typed": null,
+      "source_urls": [
+        "https://mca.legmt.gov/bills/mca/title_0350/chapter_0020/part_0050/section_0390/0350-0020-0050-0390.html"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker",
+        "how_verified_not_recorded"
+      ],
+      "citation": "MCA 35-2-539 | https://mca.legmt.gov/bills/mca/title_0350/chapter_0020/part_0050/section_0390/0350-0020-0050-0390.html",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "35-2-539 Read on mca.legmt.gov (official Montana Code Annotated site)."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "remote meetings by phone/teleconference/video allowed by default (Unit Ownership Act); electronic voting not read",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/mt/title-70-property/mt-code-ann-sect-70-23-309/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker",
+        "how_verified_not_recorded"
+      ],
+      "citation": "MCA 70-23-309 | https://codes.findlaw.com/mt/title-70-property/mt-code-ann-sect-70-23-309/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "70-23-309"
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"note\":\"Nonprofit Act, voting power measured 30 days before the demand\",\"percentBp\":500}",
+      "typed": null,
+      "source_urls": [
+        "https://mca.legmt.gov/bills/mca/title_0350/chapter_0020/part_0050/section_0270/0350-0020-0050-0270.html"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "MCA 35-2-527 | https://mca.legmt.gov/bills/mca/title_0350/chapter_0020/part_0050/section_0270/0350-0020-0050-0270.html",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Members with 5% of the voting power can require a special meeting Read on mca.legmt.gov (official Montana Code Annotated site)."
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read"
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read"
+    }
+  ]
+}

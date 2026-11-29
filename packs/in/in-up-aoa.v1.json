@@ -1,0 +1,396 @@
+{
+  "schema_version": 1,
+  "id": "in-up-aoa",
+  "pack_version": 1,
+  "country": "IN",
+  "country_name": "India",
+  "states": [
+    "UP"
+  ],
+  "state_name": "Uttar Pradesh",
+  "body_type": "any",
+  "body_type_label": "Uttar Pradesh Association of Apartment Owners (UP Apartment Act 2010 + Model Bye-laws 2011)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "rule-packs.json",
+    "records": [],
+    "line_a_id": "in-up-aoa"
+  },
+  "notes": null,
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Uttar Pradesh Apartment (Promotion of Construction, Ownership and Maintenance) Act, 2010 (UP Act 16 of 2010)",
+      "typed": null,
+      "source_urls": [
+        "https://indiankanoon.org/doc/91371337/",
+        "https://www.indiacode.nic.in/bitstream/123456789/16832/1/english16of2010.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "UP Act 16 of 2010 s.14 (secondary summary: https://indiankanoon.org/doc/91371337/ ; India Code PDF https://www.indiacode.nic.in/bitstream/123456789/16832/1/english16of2010.pdf not retrievable: HTTP 403)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "s.14 = Association of Apartment Owners and bye-laws. Act text itself not read directly; amended by UP Act 30 of 2016 (s.14(2),(5)); one search result says the 2016 amendment was not notified in force (Lotus Boulevard case) - not verified."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "UP Apartment Model Bye-laws 2011 (58 bye-laws)",
+      "typed": null,
+      "source_urls": [
+        "https://up-rera.in/pdf/Model-By-Laws.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "UP Apartment Model Bye-laws, Notification 3977/8-1-11-115D.A./02T.C.-1 dated 16 Nov 2011 (made under s.14(6) UP Act 16 of 2010), https://up-rera.in/pdf/Model-By-Laws.pdf, bye-law all",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Primary text read in full. Association adopts bye-laws at first meeting based on model; departure only with prior approval of competent authority (s.14(6), secondary)."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "UP Apartment (Promotion of Construction, Ownership and Maintenance) Rules, 2011: reported by secondary results (notification 16 Nov 2011, under s.30) but text could not be fetched. Rules provisions on meetings/elections not verified."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Societies Registration Act 1860 (as applied in UP) for registration of AOA",
+      "typed": null,
+      "source_urls": [
+        "https://indiankanoon.org/doc/92753425/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://indiankanoon.org/doc/92753425/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Allahabad HC Windsor Park (11 Mar 2019): AOA must be registered before Registrar under Societies Act though not a society in the strict sense; s.25(2) Registrar can call election meeting."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-general-meeting",
+      "status": "value",
+      "text": "{\"max\":7,\"min\":2}",
+      "typed": {
+        "kind": "days",
+        "min": 2,
+        "max": 7
+      },
+      "source_urls": [
+        "https://up-rera.in/pdf/Model-By-Laws.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "UP Apartment Model Bye-laws, Notification 3977/8-1-11-115D.A./02T.C.-1 dated 16 Nov 2011 (made under s.14(6) UP Act 16 of 2010), https://up-rera.in/pdf/Model-By-Laws.pdf, bye-law 15",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Secretary mails/sends notice 'at least two days but not more than seven days' before; copy to competent authority or registrar"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "board-of-management-regular-meeting",
+      "status": "value",
+      "text": "3",
+      "typed": {
+        "kind": "days",
+        "min": 3,
+        "max": null
+      },
+      "source_urls": [
+        "https://up-rera.in/pdf/Model-By-Laws.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "UP Apartment Model Bye-laws, Notification 3977/8-1-11-115D.A./02T.C.-1 dated 16 Nov 2011 (made under s.14(6) UP Act 16 of 2010), https://up-rera.in/pdf/Model-By-Laws.pdf, bye-law 30",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Notice personally or by mail at least three days prior"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "board-special-meeting",
+      "status": "value",
+      "text": "3",
+      "typed": {
+        "kind": "days",
+        "min": 3,
+        "max": null
+      },
+      "source_urls": [
+        "https://up-rera.in/pdf/Model-By-Laws.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "UP Apartment Model Bye-laws, Notification 3977/8-1-11-115D.A./02T.C.-1 dated 16 Nov 2011 (made under s.14(6) UP Act 16 of 2010), https://up-rera.in/pdf/Model-By-Laws.pdf, bye-law 31",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "three days' notice"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "first-meeting-of-newly-elected-board",
+      "status": "value",
+      "text": "0",
+      "typed": {
+        "kind": "days",
+        "min": 0,
+        "max": null
+      },
+      "source_urls": [
+        "https://up-rera.in/pdf/Model-By-Laws.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "UP Apartment Model Bye-laws, Notification 3977/8-1-11-115D.A./02T.C.-1 dated 16 Nov 2011 (made under s.14(6) UP Act 16 of 2010), https://up-rera.in/pdf/Model-By-Laws.pdf, bye-law 29",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "no notice necessary"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special-general-meeting",
+      "status": "value",
+      "text": "{\"max\":7,\"min\":2}",
+      "typed": {
+        "kind": "days",
+        "min": 2,
+        "max": 7
+      },
+      "source_urls": [
+        "https://up-rera.in/pdf/Model-By-Laws.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "UP Apartment Model Bye-laws, Notification 3977/8-1-11-115D.A./02T.C.-1 dated 16 Nov 2011 (made under s.14(6) UP Act 16 of 2010), https://up-rera.in/pdf/Model-By-Laws.pdf, bye-law 15",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Same notice rule as annual meetings"
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"percentOfOwnersInPerson\":30}",
+      "typed": null,
+      "source_urls": [
+        "https://up-rera.in/pdf/Model-By-Laws.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "UP Apartment Model Bye-laws, Notification 3977/8-1-11-115D.A./02T.C.-1 dated 16 Nov 2011 (made under s.14(6) UP Act 16 of 2010), https://up-rera.in/pdf/Model-By-Laws.pdf, bye-law 9",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "'presence in person of 30 percent of owners' (counted by owners, not votes)"
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"minHoursLater\":48,\"minOwnersInPerson\":2}",
+      "typed": null,
+      "source_urls": [
+        "https://up-rera.in/pdf/Model-By-Laws.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "UP Apartment Model Bye-laws, Notification 3977/8-1-11-115D.A./02T.C.-1 dated 16 Nov 2011 (made under s.14(6) UP Act 16 of 2010), https://up-rera.in/pdf/Model-By-Laws.pdf, bye-law 16",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Adjourn to not less than 48 hours later; if still no quorum, owners present in person, not less than two, form quorum"
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":\"unclear\",\"form\":null,\"limit\":null}",
+      "typed": null,
+      "source_urls": [
+        "https://up-rera.in/pdf/Model-By-Laws.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker",
+        "how_verified_not_recorded"
+      ],
+      "citation": "UP Apartment Model Bye-laws, Notification 3977/8-1-11-115D.A./02T.C.-1 dated 16 Nov 2011 (made under s.14(6) UP Act 16 of 2010), https://up-rera.in/pdf/Model-By-Laws.pdf, bye-law 10",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Bye-law 10 says votes 'will be cast in person' but resolutions need majority of owners casting votes 'in person or proxy'; chapter titled 'Voting, Quorum and Proxies' but no proxy form or limit; quorum requires owners present in person."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "unclear",
+      "typed": null,
+      "source_urls": [
+        "https://up-rera.in/pdf/Model-By-Laws.pdf"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "gap_marker",
+        "how_verified_not_recorded"
+      ],
+      "citation": "UP Apartment Model Bye-laws, Notification 3977/8-1-11-115D.A./02T.C.-1 dated 16 Nov 2011 (made under s.14(6) UP Act 16 of 2010), https://up-rera.in/pdf/Model-By-Laws.pdf, bye-law 12; searches found no UP rule",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": "No provision for e-meeting, e-voting or video conferencing in the model bye-laws (read in full) or in any UP source found; the Act and Rules 2011 not read in full. Bye-law 12 only says meetings at a suitable place convenient to owners."
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"auditedFinancialStatement\":\"open to inspection by any member during office hours\",\"minutesAndRegisters\":\"not stated\"}",
+      "typed": null,
+      "source_urls": [
+        "https://up-rera.in/pdf/Model-By-Laws.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker",
+        "how_verified_not_recorded"
+      ],
+      "citation": "UP Apartment Model Bye-laws, Notification 3977/8-1-11-115D.A./02T.C.-1 dated 16 Nov 2011 (made under s.14(6) UP Act 16 of 2010), https://up-rera.in/pdf/Model-By-Laws.pdf, bye-law 49(4), 49(5)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Explicit only for audited statement (and list of owners/loanees accompanying it)"
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "UP Apartment Model Bye-laws, Notification 3977/8-1-11-115D.A./02T.C.-1 dated 16 Nov 2011 (made under s.14(6) UP Act 16 of 2010), https://up-rera.in/pdf/Model-By-Laws.pdf, bye-laws 17, 21",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "No deadline. Secretary keeps two minute books (Association; Board), pages consecutively numbered and authenticated by President (bye-law 21); minutes of preceding meeting read at next meeting (bye-law 17(c))."
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "UP Apartment Model Bye-laws, Notification 3977/8-1-11-115D.A./02T.C.-1 dated 16 Nov 2011 (made under s.14(6) UP Act 16 of 2010), https://up-rera.in/pdf/Model-By-Laws.pdf, bye-laws 49, 50",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "No retention period in model bye-laws. Related: audited financial statement published by 31 July, copy to competent authority by 15 Aug, summary to each owner within 15 days (49(3)-(6)); statement and auditor report kept in conspicuous place (50)."
+    }
+  ]
+}

@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "id": "us-nj-any",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "NJ"
+  ],
+  "state_name": "New Jersey",
+  "body_type": "any",
+  "body_type_label": null,
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-us-states",
+    "file": "MASTER-us-states.csv",
+    "records": [
+      391,
+      392,
+      393,
+      394,
+      395,
+      396,
+      397,
+      398,
+      399,
+      400,
+      401,
+      402,
+      403
+    ],
+    "line_a_id": null
+  },
+  "notes": null,
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condos: Condominium Act 46:8B-1 et seq. HOAs/planned communities: Planned Real Estate Development Full Disclosure Act (PREDFDA) 45:22A-21 et seq. (assn provisions 45:22A-43 et seq., amended P.L.2017 c.106) plus DCA rules N.J.A.C. 5:26-8 (assn governance/elections/open meetings, eff. 2020, amended 2023). Nonprofit-organised HOAs/condos also Nonprofit Corporation Act 15A. UCIOA/UPCA not adopted.",
+      "typed": null,
+      "source_urls": [
+        "https://pub.njleg.gov/bills/2016/PL17/106_.HTM"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "N.J.S.A. 46:8B-1; 45:22A-21, -43; 15A:1-1; N.J.A.C. 5:26-8",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes. Community associations must hold an annual meeting (N.J.A.C. 5:26-8.12(b)); board elections every 2 years unless bylaws set a different interval, max 4 years; terms max 4 years (8.9(b)). Condo: bylaws (46:8B-12.2). Nonprofit Act: trustee-election meeting annual (biennial allowed if member-elected and documents so provide); default noon first Tuesday April; court can order if over 30 days late (15A:5-2).",
+      "typed": null,
+      "source_urls": [
+        "https://www.nj.gov/dca/codes/codreg/pdf_regs/njac_5_26.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "N.J.A.C. 5:26-8.12(b), 8.9(b); N.J.S.A. 15A:5-2; 46:8B-12.2",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Board elections (assns under 50 units): written notice 14-30 days before election (8.9(k)). Assns 50+ units: nomination-call notice 30-60 days before mailing election notice; nomination window min 14 days; election notice with ballot 14-60 days before election; notice to members not in good standing 30 days before (14 days if under 50 units) (8.9(l)). Removal special election: 14 days (8.11(e)); bylaw amendment meeting: 14 days (8.13(f)). Open board meetings: 7 days (8.12(c)); condo statute 46:8B-13 'adequate notice' (DCA: 48 hrs). Initial condo election: 20-30 days (46:8B-12.1). Nonprofit Act member meetings: 10-60 days (15A:5-4).",
+      "typed": null,
+      "source_urls": [
+        "https://www.nj.gov/dca/codes/codreg/pdf_regs/njac_5_26.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "N.J.A.C. 5:26-8.9(k),(l), 8.11(e), 8.12(c), 8.13(f); N.J.S.A. 46:8B-12.1, 46:8B-13; 15A:5-4",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condos: no fixed statutory quorum; bylaws set it (46:8B-12.2). Nonprofit Act default (15A:5-9): majority of votes unless certificate/bylaws say otherwise; members present can continue business after quorum is lost. DCA reg: petition to compel overdue election needs 25% of members in good standing unless documents set a higher election quorum (8.9(b)3).",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/nj/title-15a-corporations-nonprofit/nj-st-sect-15a-5-9/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "N.J.S.A. 46:8B-12.2; 15A:5-9; N.J.A.C. 5:26-8.9(b)3",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Election proxies: clear notice that proxy use is voluntary; revocable any time before holder votes; if proxies allowed, absentee ballots must also be offered (8.9(d)). 50+ unit assn election notice must include proxy and absentee ballot unless bylaws prohibit. Nonprofit Act default: proxy valid 11 months unless longer stated, never over 3 years; revocable unless coupled with an interest; written and signed (15A:5-18).",
+      "typed": null,
+      "source_urls": [
+        "https://www.nj.gov/dca/codes/codreg/pdf_regs/njac_5_26.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "N.J.A.C. 5:26-8.9(d),(l)1iv; N.J.S.A. 15A:5-18",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Nonprofit Act: board may authorise meetings wholly/partly by remote communication; remote participants count as present and may vote; must verify members/proxies and allow substantially concurrent hearing; notice must describe method (15A:5-1, 15A:5-4; P.L.2020 c.20, 2021 c.362). Applies only to nonprofit-incorporated associations. DCA reg: required-open meetings held in or near the development (8.2(d)); electronic notice allowed (8.12(c)). Condo Act: no express rule found; bylaws.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/nj/title-15a-corporations-nonprofit/nj-st-sect-15a-5-1/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "N.J.S.A. 15A:5-1, 15A:5-4; N.J.A.C. 5:26-8.2(d), 8.12",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Board elections: if bylaws permit and member consents, ballot may be cast electronically if run by a neutral third party and anonymity kept; if electronic voting is permitted all eligible voters may use it; electronic voting needs no public tally but results open to inspection 90 days (8.9(g)2,(h)). Electronic delivery of ballots/notice needs owner consent or bylaw authority; absentee/proxy ballot return by fax/electronic means allowed and cannot be required more than 1 business day pre-meeting (8.11(e), 8.13(f)).",
+      "typed": null,
+      "source_urls": [
+        "https://www.nj.gov/dca/codes/codreg/pdf_regs/njac_5_26.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "N.J.A.C. 5:26-8.9(g),(h),(l)1iii; 8.11(e); 8.13(f)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes for community association board elections: ballots must be cast anonymously; physical ballot depository secured; tallying public; ballots open to member inspection 90 days (8.9(h)). Appellate Division upheld the public-tally/anonymity rule (2024). Initial condo developer-turnover election excluded (8.9(i)); later condo elections appear covered by the reg's wording (medium on that applicability).",
+      "typed": null,
+      "source_urls": [
+        "https://www.nj.gov/dca/codes/codreg/pdf_regs/njac_5_26.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "N.J.A.C. 5:26-8.9(h),(i)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Developer cannot vote while holding board seats; one vote per unit unless documents allow proportional; any member may nominate incl. self-nomination; good standing is sole eligibility test; ballots alphabetical, incumbents not marked, equal font, write-ins; no appointments in 50+ unit assns except vacancy fills (then election within 1 year); elected director removable by petition of 51% of members, special election within 60 days; no one person/entity holds more than one seat; tenants vote only if bylaws allow and owner consents; 25% petition compels overdue election within 90 days; DCA complaint must be filed 10 business days before an election.",
+      "typed": null,
+      "source_urls": [
+        "https://www.nj.gov/dca/codes/codreg/pdf_regs/njac_5_26.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "N.J.A.C. 5:26-8.8, 8.9, 8.10, 8.11, 8.14",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Nonprofit Act: president or board, others if bylaws allow; court may order on application of 10% of voting members (15A:5-3). DCA regs: 15% of members may petition for special meeting on bylaw amendments if bylaws lack a method, meeting within 60 days (8.13(e)); 51% petition to remove elected director (8.11(d)); 25% petition to compel overdue election (8.9(b)3). Initial condo election: any unit owner may call if association fails (46:8B-12.1). Otherwise bylaws.",
+      "typed": null,
+      "source_urls": [
+        "https://www.nj.gov/dca/codes/codreg/pdf_regs/njac_5_26.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "N.J.S.A. 15A:5-3; 46:8B-12.1; N.J.A.C. 5:26-8.13(e), 8.11(d), 8.9(b)3",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: GAAP accounting records open to unit owners at reasonable times (receipts/expenditures, per-unit account); DCA says copies included; owner may complain to DCA Commissioner who can order compliance (46:8B-14(g)). Nonprofit-incorporated assns: member of 6 months or 5% holder may inspect minutes and membership list for proper purpose on 5 days written notice (15A:5-24); voting list at meetings (15A:5-8). Open-meeting minutes to members; electronic recordings 30 days after approval (5:26-8.12(f)). No separate statutory voter-list right for condos found.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/nj/title-46-property/nj-st-sect-46-8b-14/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "N.J.S.A. 46:8B-14(g); 15A:5-8, 15A:5-24; N.J.A.C. 5:26-8.12(f)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[registration_regulator] DCA Division of Codes and Standards, Association Regulation Unit, enforces PREDFDA and the Condominium Act and takes unit owner complaints. Developer registration with DCA for planned developments (PREDFDA). No general annual HOA registration found (not exhaustively checked). || [key_penalties] DCA may levy fines and penalties per N.J.A.C. 5:26-11; for owner-controlled assns: cease-and-desist, monetary penalty, refer to OAL, or sue in Superior Court; for developer-controlled assns also revocation of registration (8.14(e)). Owners may also sue directly (8.14(d)).",
+      "typed": null,
+      "source_urls": [
+        "https://www.nj.gov/dca/codes/offices/pred.shtml",
+        "https://www.nj.gov/dca/codes/codreg/pdf_regs/njac_5_26.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "N.J.S.A. 45:22A-21 et seq.; N.J.A.C. 5:26-8.14; N.J.A.C. 5:26-8.14, 5:26-11",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "recent_changes",
+      "meeting_type": null,
+      "status": "value",
+      "text": "S3348 (2026, Sen. Turner; referred to Senate Community and Urban Affairs 2/5/26): Owners' Rights and Obligations in Shared Ownership Communities Act - creates a Commission, drops registration/disclosure exemption for under-100-unit developments, governance/records provisions (not enacted; recurring bill, earlier A2260 2016, S1387 2022). Enacted: P.L.2025 c.132 (8/21/25) reserve-funding clean-up of the 2024 structural-integrity/reserve law. Died: S3852/A5016 (repeal reserve rules), S3121/A2480 (fire hydrants). No new election/voting statute found.",
+      "typed": null,
+      "source_urls": [
+        "https://www.billtrack50.com/billdetail/1959130"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "S3348 (2026); P.L.2025 c.132",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    }
+  ]
+}

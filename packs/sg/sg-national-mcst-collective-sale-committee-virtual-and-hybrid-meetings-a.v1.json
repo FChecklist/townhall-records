@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "id": "sg-national-mcst-collective-sale-committee-virtual-and-hybrid-meetings-a",
+  "pack_version": 1,
+  "country": "SG",
+  "country_name": "Singapore",
+  "states": [],
+  "state_name": null,
+  "body_type": "mcst-collective-sale-committee-virtual-and-hybrid-meetings-a",
+  "body_type_label": "MCST / collective sale committee - virtual and hybrid meetings and e-voting",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-countries",
+    "file": "MASTER-countries.csv",
+    "records": [
+      106
+    ],
+    "line_a_id": null
+  },
+  "notes": "MLaw announcement concerns LTSA amendments for collective-sale meetings; whether identical text sits in BMSMA First Schedule for ordinary AGMs is not confirmed (practitioner guide says online notice must state how to join and vote). Also https://www.mlaw.gov.sg/news/press-releases/refinements-to-alternative-arrangements-for-meetings/ (2020).",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Land Titles (Strata) Act 1967 Second and Third Schedules (as amended 1 Jul 2023); COVID-19 (Temporary Measures) (Alternative Arrangements for Meetings) Orders 2020-1 Jul 2023; BMSMA First Schedule",
+      "typed": null,
+      "source_urls": [
+        "https://www.mlaw.gov.sg/news/announcements/26-06-2023-amendments-to-ltsa"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2023",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes",
+      "typed": {
+        "kind": "boolean",
+        "value": true
+      },
+      "source_urls": [
+        "https://www.mlaw.gov.sg/news/announcements/26-06-2023-amendments-to-ltsa"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2023",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2023",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Attendance and quorum rules for virtual meetings set out in the 2023 amendments (details not read)",
+      "typed": null,
+      "source_urls": [
+        "https://www.mlaw.gov.sg/news/announcements/26-06-2023-amendments-to-ltsa"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": null,
+      "source_year": "2023",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2023",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Proxy forms and documents may be submitted electronically",
+      "typed": null,
+      "source_urls": [
+        "https://www.mlaw.gov.sg/news/announcements/26-06-2023-amendments-to-ltsa"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2023",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Fully in-person, fully virtual or partially virtual allowed for MCST and collective sale meetings (MLaw 26 Jun 2023, effective 1 Jul 2023); collective sale meetings can resolve to bar fully virtual meetings; meetings not changed after notice need no new notice",
+      "typed": null,
+      "source_urls": [
+        "https://www.mlaw.gov.sg/news/announcements/26-06-2023-amendments-to-ltsa"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2023",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Voting by electronic means permitted for MCST meetings (Meetings Orders 2020; real-time e-voting option from 1 Oct 2020); partly/wholly online AGM may vote electronically if system counts accurately and keeps an auditable record",
+      "typed": null,
+      "source_urls": [
+        "https://www.mlaw.gov.sg/news/announcements/26-06-2023-amendments-to-ltsa"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2023",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2023",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2023",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2023",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2023",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "MLaw (Ministry of Law); BCA",
+      "typed": null,
+      "source_urls": [
+        "https://www.mlaw.gov.sg/news/announcements/26-06-2023-amendments-to-ltsa"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2023",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    }
+  ]
+}

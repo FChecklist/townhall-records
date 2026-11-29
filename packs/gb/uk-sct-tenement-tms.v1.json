@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "id": "uk-sct-tenement-tms",
+  "pack_version": 1,
+  "country": "GB",
+  "country_name": "United Kingdom",
+  "states": [
+    "SCT"
+  ],
+  "state_name": "Scotland",
+  "body_type": "any",
+  "body_type_label": "Scotland - Tenement Management Scheme (Tenements (Scotland) Act 2004, Sched. 1) for flat owners in a tenement",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/uk-asia-a.json",
+    "records": [],
+    "line_a_id": "uk-sct-tenement-tms"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Tenements (Scotland) Act 2004, s.4 and Schedule 1 (Tenement Management Scheme, TMS) rules 1-3",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/asp/2004/11/section/4"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Tenements (Scotland) Act 2004 s.4, https://www.legislation.gov.uk/asp/2004/11/section/4",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Read s.4 and TMS rules 1.1-3.1 on legislation.gov.uk (revised version). Rule 2 (procedure for decisions) applies unless a tenement burden in the title deeds sets a procedure that is the same for every flat (s.4(4)); rule 3 applies only where the deeds do not already give the owners that power (s.4(5)). The TMS does not apply while a Development Management Scheme applies (s.4(2))."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Title Conditions (Scotland) Act 2003 (manager burdens, Development Management Scheme s.71) and the Property Factors (Scotland) Act 2011 (factor registration, Code of Conduct) were NOT read; neither was the Tenement Management Scheme rules 4-9 (costs, emergency work, liability)."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "owners-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":2}",
+      "typed": {
+        "kind": "days",
+        "min": 2,
+        "max": null
+      },
+      "source_urls": [
+        "https://www.legislation.gov.uk/asp/2004/11/schedule/1"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Tenements (Scotland) Act 2004, Schedule 1 (Tenement Management Scheme), https://www.legislation.gov.uk/asp/2004/11/schedule/1, rule 2.6",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "At least 48 hours' notice of the date, time, purpose and place to the other owners (rule 2.6). 48 hours is expressed here as 2 days."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Tenements (Scotland) Act 2004, Schedule 1 (Tenement Management Scheme), https://www.legislation.gov.uk/asp/2004/11/schedule/1, rule 2.5",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "The TMS has no quorum rule. Rule 2.5 requires a majority of ALL the votes allocated, so absentees effectively count against."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Tenements (Scotland) Act 2004, Schedule 1 (Tenement Management Scheme), https://www.legislation.gov.uk/asp/2004/11/schedule/1, rule 2",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "No rule."
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":true,\"form\":\"owner 'nominates' someone to vote for the flat (no form prescribed)\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/asp/2004/11/schedule/1"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Tenements (Scotland) Act 2004, Schedule 1 (Tenement Management Scheme), https://www.legislation.gov.uk/asp/2004/11/schedule/1, rule 2.2",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Rule 2.2."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not addressed in rules 1-3."
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"rule\":\"a single owner can call a meeting\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/asp/2004/11/schedule/1"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Tenements (Scotland) Act 2004, Schedule 1 (Tenement Management Scheme), https://www.legislation.gov.uk/asp/2004/11/schedule/1, rule 2.6",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Rule 2.6."
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: no rule in rules 1-3."
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: no minutes rule in rules 1-3."
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: no rule."
+    }
+  ]
+}

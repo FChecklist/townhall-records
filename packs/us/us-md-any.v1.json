@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "id": "us-md-any",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "MD"
+  ],
+  "state_name": "Maryland",
+  "body_type": "any",
+  "body_type_label": null,
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-us-states",
+    "file": "MASTER-us-states.csv",
+    "records": [
+      261,
+      262,
+      263,
+      264,
+      265,
+      266,
+      267,
+      268,
+      269,
+      270,
+      271,
+      272,
+      273
+    ],
+    "line_a_id": null
+  },
+  "notes": null,
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Maryland Condominium Act, Real Prop. 11-101 et seq. (condo bylaws 11-109); Maryland Homeowners Association Act, Real Prop. 11B-101 et seq.; Maryland General Corporation/nonprofit law for incorporated HOAs (not read)",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/md/real-property/md-code-real-prop-sect-11-109/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": "Real Prop. 11-109; 11B-101 et seq.",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: governing body must hold at least one meeting a year with open agenda. HOA: same - at least one open-agenda meeting each year; HOA annual member meeting otherwise by documents",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/md/real-property/md-code-real-prop-sect-11-109/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "Real Prop. 11-109(c)(7)(iv); 11B-111",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[notice_regular_meeting] Condo: written/electronic notice not less than 10 nor more than 90 days before council meeting. HOA: 'reasonable notice' of regular open meetings; additional-meeting notice at least 10 days || [notice_special_meeting] Condo: same 10-90 days for special meetings; board special meetings per bylaws",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/md/real-property/md-code-real-prop-sect-11-109/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "Real Prop. 11-109(c)(4); 11B-111; Real Prop. 11-109(c)(4)-(5)",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: 25% of total votes in person or proxy unless bylaws say otherwise; failed quorum -> adjourned meeting at least 15 days later on 10 days notice with those present forming quorum. HOA: no default percentage; additional-meeting procedure if quorum fails (majority present votes to call it; at least 15 days later; 10 days separate notice)",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/md/real-property/md-code-real-prop-sect-11-109/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "Real Prop. 11-109(c)(8); 11B-111",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: proxy valid at most 180 days (except lessee/mortgagee), revocable any time; undirected proxy counts for quorum and general business but not elections; proxies for designated candidates may vote for officers/board. HOA: proxy rules by documents",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/md/real-property/md-code-real-prop-sect-11-109/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "Real Prop. 11-109(c)(9)-(12)",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Real Prop. 11B-111; 11B-113.1",
+      "source_year": null,
+      "verified_how": "not_found",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "cell",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: board may allow electronic voting/proxies even if documents differ; if secret ballot required and anonymity not assured, an anonymous printed ballot must also be offered. HOA: electronic voting not addressed in 11B-113.1 (only notices)",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/md/real-property/md-code-real-prop-sect-11-139-2/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "Real Prop. 11-139.2; 11-109(c)(12); 11B-113.1",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: only if governing documents require it (11-139.2 recognizes such requirement); no statutory mandate found",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/md/real-property/md-code-real-prop-sect-11-139-2/"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": "Real Prop. 11-139.2",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: call for nominations at least 45 days before election notice; only nominations made 15 days before notice go on ballot; candidates listed alphabetically; developer transition election within 60 days after 50% of units sold. HOA: by documents",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/md/real-property/md-code-real-prop-sect-11-109/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "Real Prop. 11-109(c)(13)-(16)",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": null,
+      "verified_how": "not_found",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "cell",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[member_records_access] HOA: records open to lot owner/mortgagee in business hours; financial statements/minutes within 21 days (prepared within 3 yrs) or 45 days (older); no inspection fee, copy cost capped. Condo: same 21/45-day rule; 5% of units may demand audit once per 12 months. Withholdable: personnel, medical, negotiations, legal advice, closed-meeting minutes || [voter_or_membership_list] HOA: no membership-list provision in 11B-112. Condo: council must keep owner roster of names/addresses updated at least annually",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/md/real-property/md-code-real-prop-sect-11b-112/",
+        "https://codes.findlaw.com/md/real-property/md-code-real-prop-sect-11-109/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "Real Prop. 11B-112; 11-116; Real Prop. 11B-112; 11-109(c)(2)",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Real Prop. 11-135; 11B-106",
+      "source_year": null,
+      "verified_how": "not_found",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "cell",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "recent_changes",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": null,
+      "verified_how": "not_found",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "cell",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    }
+  ]
+}

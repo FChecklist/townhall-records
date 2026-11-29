@@ -1,0 +1,302 @@
+{
+  "schema_version": 1,
+  "id": "us-pa-any",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "PA"
+  ],
+  "state_name": "Pennsylvania",
+  "body_type": "any",
+  "body_type_label": null,
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-us-states",
+    "file": "MASTER-us-states.csv",
+    "records": [
+      495,
+      496,
+      497,
+      498,
+      499,
+      500,
+      501,
+      502,
+      503,
+      504,
+      505,
+      506,
+      507
+    ],
+    "line_a_id": null
+  },
+  "notes": null,
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Uniform Planned Community Act 68 Pa.C.S. 5101-5414; Uniform Condominium Act 68 Pa.C.S. 3101-3414; Nonprofit Corporation Law 15 Pa.C.S. (cross-referenced by 5309 for failed quorum, 15 Pa.C.S. 5756(b))",
+      "typed": null,
+      "source_urls": [
+        "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.0053.009.000..HTM"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "68 Pa.C.S. 5101 et seq.; 3101 et seq.; 5309(a)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes: association must meet at least once each year (planned community and condo)",
+      "typed": null,
+      "source_urls": [
+        "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.0053.008.000..HTM"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "68 Pa.C.S. 5308; 3308",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "10 to 60 days before any meeting (same for special; no separate period); hand delivery or prepaid mail; electronic only with owner written consent or bylaw authority; notice states time, place, agenda",
+      "typed": null,
+      "source_urls": [
+        "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.0053.008.000..HTM"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "68 Pa.C.S. 5308; 3308",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "20% of votes in the executive board election present in person or by proxy at start; bylaws may set higher or lower but not below 10%. Board quorum 50% of board votes. Draft said 25% (wrong).",
+      "typed": null,
+      "source_urls": [
+        "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.0053.009.000..HTM"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "68 Pa.C.S. 5309(a),(b); condo parallel 3309",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Proxies allowed; revocable only by actual notice to presiding person; void if undated or claims revocable without notice; expires 1 year after date unless shorter",
+      "typed": null,
+      "source_urls": [
+        "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.0053.010.000..HTM"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "68 Pa.C.S. 5310(b); condo 3310(b)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes: unless bylaws provide otherwise, anyone may attend board or association meetings by conference phone or other remote technology incl. internet if all can hear each other; counts as present; virtual meeting notice by mail/courier or electronic with owner written consent/bylaws; recordings allowed and kept 6 months",
+      "typed": null,
+      "source_urls": [
+        "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.0053.008.000..HTM"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "68 Pa.C.S. 5308(c); 3308",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes: unless declaration/bylaws prohibit, owners may vote by absentee or electronic ballot (identity verifiable, receipt available); counts toward quorum; in-person vote overrides earlier ballot",
+      "typed": null,
+      "source_urls": [
+        "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.0053.010.000..HTM"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "68 Pa.C.S. 5310(e); 3310",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "68 Pa.C.S. 5310(f)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "cell",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Board of at least 3 (mostly owners) elected by end of declarant control; terms not set by statute and board may not set its own terms (bylaws govern); owners may remove any elected member with or without cause by 2/3 of those present and voting at quorate meeting; condo: if more candidates than seats a candidate may request a special candidate session at least 7 days before election",
+      "typed": null,
+      "source_urls": [
+        "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.0053.003.000..HTM"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "68 Pa.C.S. 5303; 3303; 3308",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Statute requires bylaws to provide for special meetings but sets no threshold (check bylaws); 5303: board member or owners with 10% of votes may call special meeting if post-declarant election not held. Draft 20% of votes not in 5308.",
+      "typed": null,
+      "source_urls": [
+        "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.0053.008.000..HTM"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "68 Pa.C.S. 5308; 5303",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Financial records reasonably available for owner examination; annual financial statements within 180 days of FY end (communities over 12 units), copies within 30 days of written request; copy fee limited to cost; no voter/member list provision; complaint to AG Bureau of Consumer Protection. Draft cited 5407, which is the resale certificate (10 days).",
+      "typed": null,
+      "source_urls": [
+        "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.0053.016.000..HTM"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "68 Pa.C.S. 5316; 3316; 5407(b)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[registration_or_regulator] No HOA registry found in UPCA/UCA; complaints about records go to AG Bureau of Consumer Protection (5316(c)) || [key_penalties] Association may levy fines and suspend rights only after notice and opportunity to be heard; no statutory penalty for missing meetings found",
+      "typed": null,
+      "source_urls": [
+        "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.0053.016.000..HTM",
+        "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.0053.002.000..HTM"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "68 Pa.C.S. 5316(c); 68 Pa.C.S. 5302(a)(11)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "recent_changes",
+      "meeting_type": null,
+      "status": "value",
+      "text": "HB 1174 (meeting procedures/boardroom openness for condo, co-op, planned communities; in House Housing committee since Apr 2025); HB 2655 (declaration amendments; referred Judiciary Jun 2026); HB 1377 (planned community creation, carried over); HB 67 and HB 1239 (solar/clothesline). None enacted per sources",
+      "typed": null,
+      "source_urls": [
+        "https://pa.cooperatornews.com/article/pennsylvania-house-bill-1174"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": "pending: HB 1174, HB 2655, HB 1377",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "cell",
+      "note": null
+    }
+  ]
+}

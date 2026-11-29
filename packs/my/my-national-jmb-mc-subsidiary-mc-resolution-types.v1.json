@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "id": "my-national-jmb-mc-subsidiary-mc-resolution-types",
+  "pack_version": 1,
+  "country": "MY",
+  "country_name": "Malaysia",
+  "states": [],
+  "state_name": null,
+  "body_type": "jmb-mc-subsidiary-mc-resolution-types",
+  "body_type_label": "JMB / MC / subsidiary MC (resolution types)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-countries",
+    "file": "MASTER-countries.csv",
+    "records": [
+      117
+    ],
+    "line_a_id": null
+  },
+  "notes": "Thresholds from EdgeProp explainer (secondary); notice-day definitions cross-checked in lawplayer reproduction of s.2. Exact threshold wording in s.2 not read in primary text. Act 318 amendments (e.g. Act A1450 of 2013) not individually verified.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Strata Management Act 2013 (Act 757) s.2 definitions, s.70(2), s.74(1); Strata Titles Act 1985 (Act 318) s.17A (comprehensive resolution)",
+      "typed": null,
+      "source_urls": [
+        "https://www.edgeprop.my/content/1699362/know-types-resolutions-under-sma"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2023",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Per meeting; resolution type decides notice",
+      "typed": null,
+      "source_urls": [
+        "https://www.edgeprop.my/content/1699362/know-types-resolutions-under-sma"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2023",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Ordinary resolution 14 days; special resolution at least 21 days; comprehensive resolution at least 30 days (s.2 definitions per lawplayer; EdgeProp table also gives 21 days for unanimous)",
+      "typed": null,
+      "source_urls": [
+        "https://www.edgeprop.my/content/1699362/know-types-resolutions-under-sma"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2023",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Quorum as for the meeting type; not changed by resolution type (not_found separately)",
+      "typed": null,
+      "source_urls": [
+        "https://www.edgeprop.my/content/1699362/know-types-resolutions-under-sma"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2023",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2023",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Same proxy rules; proxy may vote on show of hands or poll",
+      "typed": null,
+      "source_urls": [
+        "https://www.edgeprop.my/content/1699362/know-types-resolutions-under-sma"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2023",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Not provided",
+      "typed": null,
+      "source_urls": [
+        "https://www.edgeprop.my/content/1699362/know-types-resolutions-under-sma"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2023",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Special resolution: at least 3/4 of valid votes cast (EdgeProp summary; by poll 3/4 of share units voted); unanimous (MC only) every valid vote cast supports it (s.74 land or easements); comprehensive (MC only): valid votes of at least 2/3 of aggregate share units with 60-day poll window (EdgeProp summary)",
+      "typed": null,
+      "source_urls": [
+        "https://www.edgeprop.my/content/1699362/know-types-resolutions-under-sma"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2023",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2023",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2023",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2023",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Special resolution filing: certified copy to Commissioner within 30 days for additional by-laws (s.70(6))",
+      "typed": null,
+      "source_urls": [
+        "https://www.edgeprop.my/content/1699362/know-types-resolutions-under-sma"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2023",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "COB",
+      "typed": null,
+      "source_urls": [
+        "https://www.edgeprop.my/content/1699362/know-types-resolutions-under-sma"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2023",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    }
+  ]
+}

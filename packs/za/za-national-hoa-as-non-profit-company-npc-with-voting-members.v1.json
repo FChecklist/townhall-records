@@ -1,0 +1,306 @@
+{
+  "schema_version": 1,
+  "id": "za-national-hoa-as-non-profit-company-npc-with-voting-members",
+  "pack_version": 1,
+  "country": "ZA",
+  "country_name": "South Africa",
+  "states": [],
+  "state_name": null,
+  "body_type": "hoa-as-non-profit-company-npc-with-voting-members",
+  "body_type_label": "HOA as non-profit company (NPC) with voting members",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-countries",
+    "file": "MASTER-countries.csv",
+    "records": [
+      100
+    ],
+    "line_a_id": null
+  },
+  "notes": "Acts Online page for s 61 read; ss 62-64 pages returned only navigation (not readable) so those cells rely on secondary snippets or not_found. s 10(3): ss 58-65 apply to NPC only if it has voting members (Companies Tribunal decision summary). HOA MOI can alter many defaults.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Companies Act 71 of 2008 ss 10(3) 58 61 62 63 64 (non-profit company with voting members); homeowners association MOI",
+      "typed": null,
+      "source_urls": [
+        "https://www.acts.co.za/companies-act-2008/61_shareholders_meetings"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": null,
+      "source_year": "2008",
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "AGM requirement for NPC: not_found (s 61(7) AGM duty read applies to public companies; MOI governs NPC)",
+      "typed": null,
+      "source_urls": [
+        "https://www.acts.co.za/companies-act-2008/61_shareholders_meetings"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": null,
+      "source_year": "2008",
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2008",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Meeting may not start unless persons holding at least 25% of voting rights on at least one matter are present (s 64(1) per secondary source); MOI may vary",
+      "typed": null,
+      "source_urls": [
+        "https://www.acts.co.za/companies-act-2008/61_shareholders_meetings"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": null,
+      "source_year": "2008",
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "s 64 adjournment detail not_found",
+      "typed": null,
+      "source_urls": [
+        "https://www.acts.co.za/companies-act-2008/61_shareholders_meetings"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": null,
+      "source_year": "2008",
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Proxy may be appointed at any time; MOI may require instrument deposited before meeting (s 58; Clearwater Estates NPC SCA 2017); detail not_found",
+      "typed": null,
+      "source_urls": [
+        "https://www.acts.co.za/companies-act-2008/61_shareholders_meetings"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": null,
+      "source_year": "2008",
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Public company meetings must be accessible electronically (s 61(10) read); NPC position and s 63 not_found",
+      "typed": null,
+      "source_urls": [
+        "https://www.acts.co.za/companies-act-2008/61_shareholders_meetings"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": null,
+      "source_year": "2008",
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2008",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2008",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Directors per MOI and s 66; details not_found",
+      "typed": null,
+      "source_urls": [
+        "https://www.acts.co.za/companies-act-2008/61_shareholders_meetings"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": null,
+      "source_year": "2008",
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Board must call meeting on signed written demands stating specific purpose from holders of at least 10% of voting rights; MOI may set lower % (s 61(3)-(4)); court/Tribunal route if board fails (s 61(11)-(12))",
+      "typed": null,
+      "source_urls": [
+        "https://www.acts.co.za/companies-act-2008/61_shareholders_meetings"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": null,
+      "source_year": "2008",
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Records access and minutes: not_found (s 24-26 not read)",
+      "typed": null,
+      "source_urls": [
+        "https://www.acts.co.za/companies-act-2008/61_shareholders_meetings"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "gap_marker"
+      ],
+      "citation": null,
+      "source_year": "2008",
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "CIPC; Companies Tribunal; High Court (HOAs also reachable by CSOS for disputes)",
+      "typed": null,
+      "source_urls": [
+        "https://www.acts.co.za/companies-act-2008/61_shareholders_meetings"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": null,
+      "source_year": "2008",
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    }
+  ]
+}

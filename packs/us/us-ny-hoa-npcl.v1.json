@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "id": "us-ny-hoa-npcl",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "NY"
+  ],
+  "state_name": "New York",
+  "body_type": "any",
+  "body_type_label": "New York HOA (incorporated as not-for-profit corporation): Not-for-Profit Corporation Law defaults",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/usa-b.json",
+    "records": [],
+    "line_a_id": "us-ny-hoa-npcl"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[\"Not-for-Profit Corporation Law (N-PCL) arts 6-7\",\"declaration\",\"certificate of incorporation\",\"bylaws\"]",
+      "typed": null,
+      "source_urls": [
+        "https://www.nysenate.gov/legislation/laws/NPC/605"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "N-PCL 603-621, 703 | https://www.nysenate.gov/legislation/laws/NPC/605",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "New York has no stand-alone HOA act; an incorporated HOA is a not-for-profit corporation and the N-PCL supplies default meeting rules. Unincorporated HOAs not covered."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual",
+      "status": "value",
+      "text": "{\"max\":50,\"min\":10,\"note\":\"30-60 days if sent by a class of mail other than first-class\"}",
+      "typed": {
+        "kind": "days",
+        "min": 10,
+        "max": 50
+      },
+      "source_urls": [
+        "https://www.nysenate.gov/legislation/laws/NPC/605"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "N-PCL 605 | https://www.nysenate.gov/legislation/laws/NPC/605",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Counted for personal, first-class, fax or email delivery."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "board",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special",
+      "status": "value",
+      "text": "{\"max\":50,\"min\":10}",
+      "typed": {
+        "kind": "days",
+        "min": 10,
+        "max": 50
+      },
+      "source_urls": [
+        "https://www.nysenate.gov/legislation/laws/NPC/605"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "N-PCL 605 | https://www.nysenate.gov/legislation/laws/NPC/605",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Same as annual"
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "majority of all votes that may be cast; bylaws/certificate may lower it but not below the lesser of 100 votes or one-tenth of the votes",
+      "typed": null,
+      "source_urls": [
+        "https://www.nysenate.gov/legislation/laws/NPC/608"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "N-PCL 608 | https://www.nysenate.gov/legislation/laws/NPC/608",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "members present may adjourn even without a quorum; adjourned-meeting quorum not stated; no new notice if time and place announced at the meeting (unless bylaws require)",
+      "typed": null,
+      "source_urls": [
+        "https://www.nysenate.gov/legislation/laws/NPC/608"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker",
+        "how_verified_not_recorded"
+      ],
+      "citation": "N-PCL 608, 605(b) | https://www.nysenate.gov/legislation/laws/NPC/608",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":\"yes unless certificate or bylaws say otherwise\",\"expiry\":\"11 months from date unless the proxy says otherwise\",\"form\":\"signed writing (signature by any reasonable means) or an email authorisation showing the member authorised it\",\"revocable\":\"yes, any time, except valid irrevocable proxies held by pledgees, creditors etc.\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.nysenate.gov/legislation/laws/NPC/609"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "N-PCL 609 | https://www.nysenate.gov/legislation/laws/NPC/609",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Cap on proxies per holder not in 609."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "N-PCL 605, 609",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "605/609 allow electronic notice and email proxies; electronic participation referenced in 605; separate e-voting rule not read"
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "10% of votes entitled to be cast may demand a special meeting",
+      "typed": null,
+      "source_urls": [
+        "https://www.nysenate.gov/legislation/laws/NPC/603"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "N-PCL 603 | https://www.nysenate.gov/legislation/laws/NPC/603",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "member of record for 6+ months (or 5% holder of a class of capital certificates) may inspect minutes and member list on 5 days' written demand, with affidavit of proper purpose; HOA members may also request invoices, ledgers, bank records, contracts on spending of dues",
+      "typed": null,
+      "source_urls": [
+        "https://www.nysenate.gov/legislation/laws/NPC/621"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "N-PCL 621 | https://www.nysenate.gov/legislation/laws/NPC/621",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "N-PCL 621 requires minutes and financial records kept at the office; no year count read"
+    }
+  ]
+}

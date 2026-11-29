@@ -1,0 +1,297 @@
+{
+  "schema_version": 1,
+  "id": "in-ts-coop-society",
+  "pack_version": 1,
+  "country": "IN",
+  "country_name": "India",
+  "states": [
+    "TS"
+  ],
+  "state_name": "Telangana",
+  "body_type": "any",
+  "body_type_label": "Telangana co-operative housing society (Telangana Co-operative Societies Act 1964 regime)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/india-b.json",
+    "records": [],
+    "line_a_id": "in-ts-coop-society"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Telangana Co-operative Societies Act 1964 (continued from AP Act 7 of 1964), read in its AP-numbered text: s.25 (vote), s.31 (committee, term, reservations), s.32 (general meetings)",
+      "typed": null,
+      "source_urls": [
+        "https://handlooms.ap.gov.in/documents/Andhra_Pradesh_Cooperative_Societies_Act_1964.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Andhra Pradesh Co-operative Societies Act 1964, AP-numbered text on the AP government site (Telangana continues it as the Telangana Co-operative Societies Act 1964), https://handlooms.ap.gov.in/documents/Andhra_Pradesh_Cooperative_Societies_Act_1964.pdf",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "India Code lists the 1964 Act for Telangana but its PDF was not retrievable; the text read is the AP government's copy. Telangana-specific amendments (e.g. State Co-operative Election Authority) not read."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Andhra Pradesh Co-operative Societies Rules 1964 (adopted in Telangana): r.22 elections, r.23 quorum, r.23A meeting called by Registrar, r.24 disqualification",
+      "typed": null,
+      "source_urls": [
+        "https://www.nobrokerhood.com/blog/wp-content/uploads/2026/08/Andhra-Pradesh-Co-Operative-Societies-Rules-1964.pdf"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": "Andhra Pradesh Co-operative Societies Rules 1964, third-party copy of indiankanoon doc 181806198 (amendments to about 2005), https://www.nobrokerhood.com/blog/wp-content/uploads/2026/08/Andhra-Pradesh-Co-Operative-Societies-Rules-1964.pdf",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": "Third-party host, amendments only to about 2005; Telangana's current election rules not read."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: Telangana model bye-laws for housing co-operatives (they fix general body notice period, AGM quorum, requisition fraction). The Act and Rules leave these to each society's registered bye-laws."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-half-yearly-general-meeting",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Andhra Pradesh Co-operative Societies Rules 1964, third-party copy of indiankanoon doc 181806198 (amendments to about 2005), https://www.nobrokerhood.com/blog/wp-content/uploads/2026/08/Andhra-Pradesh-Co-Operative-Societies-Rules-1964.pdf r.23A",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Notice period is not in the Act or Rules read (left to bye-laws). Rule 23A(2) only says a Registrar-called meeting is notified by affixing at the society office (or local newspaper if no office)."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "committee-meeting",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Andhra Pradesh Co-operative Societies Rules 1964, third-party copy of indiankanoon doc 181806198 (amendments to about 2005), https://www.nobrokerhood.com/blog/wp-content/uploads/2026/08/Andhra-Pradesh-Co-Operative-Societies-Rules-1964.pdf r.23B",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Notice by registered post or personal service (r.23B); days not read"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special-general-meeting",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read: bye-laws"
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "General body quorum is whatever the society's bye-laws say, but bye-laws may not set it below one-tenth of total members; no general meeting proceeds without it. Committee quorum is a majority of all committee members.",
+      "typed": null,
+      "source_urls": [
+        "https://www.nobrokerhood.com/blog/wp-content/uploads/2026/08/Andhra-Pradesh-Co-Operative-Societies-Rules-1964.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Andhra Pradesh Co-operative Societies Rules 1964, third-party copy of indiankanoon doc 181806198 (amendments to about 2005), https://www.nobrokerhood.com/blog/wp-content/uploads/2026/08/Andhra-Pradesh-Co-Operative-Societies-Rules-1964.pdf r.23(1),(2)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Floor only: the actual percentage is in the registered bye-laws."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "For a meeting called by the Registrar: no quorum means adjournment to a date he sets, and at the adjourned meeting those present form the quorum; a Registrar-called requisition meeting without quorum lapses. For ordinary meetings: not read (bye-laws).",
+      "typed": null,
+      "source_urls": [
+        "https://handlooms.ap.gov.in/documents/Andhra_Pradesh_Cooperative_Societies_Act_1964.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker",
+        "how_verified_not_recorded"
+      ],
+      "citation": "Andhra Pradesh Co-operative Societies Act 1964, AP-numbered text on the AP government site (Telangana continues it as the Telangana Co-operative Societies Act 1964), https://handlooms.ap.gov.in/documents/Andhra_Pradesh_Cooperative_Societies_Act_1964.pdf s.32(5)(b),(c)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "No. A member exercises his vote in person and not by proxy",
+      "typed": null,
+      "source_urls": [
+        "https://handlooms.ap.gov.in/documents/Andhra_Pradesh_Cooperative_Societies_Act_1964.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Andhra Pradesh Co-operative Societies Act 1964, AP-numbered text on the AP government site (Telangana continues it as the Telangana Co-operative Societies Act 1964), https://handlooms.ap.gov.in/documents/Andhra_Pradesh_Cooperative_Societies_Act_1964.pdf s.25(1)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: no electronic voting provision in the text read"
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: inspection section of the Act not extracted"
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not found in the text read"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not found in the text read"
+    }
+  ]
+}

@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "id": "in-maharashtra-co-operative-housing-society",
+  "pack_version": 1,
+  "country": "IN",
+  "country_name": "India",
+  "states": [
+    "MH"
+  ],
+  "state_name": "Maharashtra",
+  "body_type": "co-operative-housing-society",
+  "body_type_label": "Co-operative housing society",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-countries",
+    "file": "MASTER-countries.csv",
+    "records": [
+      37
+    ],
+    "line_a_id": null
+  },
+  "notes": "Official indiacode.nic.in blocked (403); relied on secondary mirrors. Bye-law numbers from mysocietyclub mirror of model bye-laws; ipleaders numbering differs (older version?). MOFA 1963 governs promoter-to-society formation and conveyance (details not verified). Official text needed for notice/quorum. | registered_societies_count: approx 127000 co-operative housing societies (about 33200 in Brihanmumbai) | count_year_and_source: 2026 (article dated 3 Jul 2026), Free Press Journal; another report says approx 125000",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Maharashtra Co-operative Societies Act 1960 (MCS Act) + MCS Rules 1961 + Model Bye-laws 2014 for Co-op Housing Societies; MCS (Amendment) Rules 2026 add Chapter XI-B (rr.106C-1 to 106C-14) for housing societies",
+      "typed": null,
+      "source_urls": [
+        "https://www.freepressjournal.in/mumbai/maharashtra-notifies-new-co-operative-housing-society-rules-bringing-dedicated-legal-framework",
+        "https://mysocietyclub.com/bye-laws/maharashtra-cooperative-housing-society-bye-laws/management-affairs",
+        "https://blog.ipleaders.in/election-procedure-for-housing-societies/"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2026; model bye-laws 2014; ipleaders 2018",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "low-medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes: annual general body meeting under MCS Act s.75; model bye-laws say AGM by 30 Sept (secondary source); AGM defaulters can face disqualification s.75(5)",
+      "typed": null,
+      "source_urls": [
+        "https://www.freepressjournal.in/mumbai/maharashtra-notifies-new-co-operative-housing-society-rules-bringing-dedicated-legal-framework",
+        "https://mysocietyclub.com/bye-laws/maharashtra-cooperative-housing-society-bye-laws/management-affairs",
+        "https://blog.ipleaders.in/election-procedure-for-housing-societies/"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2026; model bye-laws 2014; ipleaders 2018",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "low-medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Model bye-law 3(v) defines 'Clear Notice' but the template leaves the day count blank; Rule 60 requires notice/agenda to follow s.75(2),(2A),(4); secondary source: 14 clear days for redevelopment SGM",
+      "typed": null,
+      "source_urls": [
+        "https://www.freepressjournal.in/mumbai/maharashtra-notifies-new-co-operative-housing-society-rules-bringing-dedicated-legal-framework",
+        "https://mysocietyclub.com/bye-laws/maharashtra-cooperative-housing-society-bye-laws/management-affairs",
+        "https://blog.ipleaders.in/election-procedure-for-housing-societies/"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2026; model bye-laws 2014; ipleaders 2018",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "low-medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2026; model bye-laws 2014; ipleaders 2018",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "low-medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2026; model bye-laws 2014; ipleaders 2018",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "low-medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "empty_cell",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2026; model bye-laws 2014; ipleaders 2018",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "low-medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2026; model bye-laws 2014; ipleaders 2018",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "low-medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2026; model bye-laws 2014; ipleaders 2018",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "low-medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Secondary (2018 article, older bye-law numbering): secret ballot if paid-up share capital exceeds Rs 10,000; not verified against 2014 text",
+      "typed": null,
+      "source_urls": [
+        "https://www.freepressjournal.in/mumbai/maharashtra-notifies-new-co-operative-housing-society-rules-bringing-dedicated-legal-framework",
+        "https://mysocietyclub.com/bye-laws/maharashtra-cooperative-housing-society-bye-laws/management-affairs",
+        "https://blog.ipleaders.in/election-procedure-for-housing-societies/"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "gap_marker",
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2026; model bye-laws 2014; ipleaders 2018",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "low-medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Committee manages under s.73; elections by State Co-operative Election Authority under s.73-CB, every 5 years, 5-year term (bye-laws 115(a),115(e),121); committee size 5 to 11 by membership; women seat s.73(BBB) per secondary; casual vacancies bye-law 128 via nomination; no-confidence 2/3 of members present (bye-law 125(b))",
+      "typed": null,
+      "source_urls": [
+        "https://www.freepressjournal.in/mumbai/maharashtra-notifies-new-co-operative-housing-society-rules-bringing-dedicated-legal-framework",
+        "https://mysocietyclub.com/bye-laws/maharashtra-cooperative-housing-society-bye-laws/management-affairs",
+        "https://blog.ipleaders.in/election-procedure-for-housing-societies/"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2026; model bye-laws 2014; ipleaders 2018",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "low-medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Committee calls SGM when required (bye-law 138 cross-ref to bye-law 95); member requisition threshold not verified; committee special meeting on requisition of 1/3 of committee within 7 days (bye-law 135)",
+      "typed": null,
+      "source_urls": [
+        "https://www.freepressjournal.in/mumbai/maharashtra-notifies-new-co-operative-housing-society-rules-bringing-dedicated-legal-framework",
+        "https://mysocietyclub.com/bye-laws/maharashtra-cooperative-housing-society-bye-laws/management-affairs",
+        "https://blog.ipleaders.in/election-procedure-for-housing-societies/"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "gap_marker",
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2026; model bye-laws 2014; ipleaders 2018",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "low-medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Bye-law 123: records kept at society premises; bye-law 138(16): Committee to make papers available for members' perusal (cross-ref bye-law 23)",
+      "typed": null,
+      "source_urls": [
+        "https://www.freepressjournal.in/mumbai/maharashtra-notifies-new-co-operative-housing-society-rules-bringing-dedicated-legal-framework",
+        "https://mysocietyclub.com/bye-laws/maharashtra-cooperative-housing-society-bye-laws/management-affairs",
+        "https://blog.ipleaders.in/election-procedure-for-housing-societies/"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2026; model bye-laws 2014; ipleaders 2018",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "low-medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Commissioner for Co-operation and Registrar of Co-operative Societies, Maharashtra (name not re-verified this session); State Co-operative Election Authority for elections",
+      "typed": null,
+      "source_urls": [
+        "https://www.freepressjournal.in/mumbai/maharashtra-notifies-new-co-operative-housing-society-rules-bringing-dedicated-legal-framework",
+        "https://mysocietyclub.com/bye-laws/maharashtra-cooperative-housing-society-bye-laws/management-affairs",
+        "https://blog.ipleaders.in/election-procedure-for-housing-societies/"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2026; model bye-laws 2014; ipleaders 2018",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "low-medium",
+      "source_scope": "row",
+      "note": null
+    }
+  ]
+}

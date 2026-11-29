@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "id": "us-ca-any",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "CA"
+  ],
+  "state_name": "California",
+  "body_type": "any",
+  "body_type_label": null,
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-us-states",
+    "file": "MASTER-us-states.csv",
+    "records": [
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65
+    ],
+    "line_a_id": null
+  },
+  "notes": null,
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Davis-Stirling Common Interest Development Act (Civ. Code 4000-6150) covers HOAs and condos alike; election article 5100-5145; records 5200-5240; member-meeting basics from Nonprofit Mutual Benefit Corp Law (Corp. Code 7110 et seq; meetings 7510-7512). UCIOA/UPCA non-adoption not independently checked.",
+      "typed": null,
+      "source_urls": [
+        "https://california.public.law/codes/ca_civ_code_section_5100"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "Civ. Code 4000-6150; Corp. Code 7110 et seq",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "No separate 'annual meeting' mandate in Civ. 5000 (that section only covers parliamentary procedure and member right to speak). Corp. Code 7510(b): regular meeting held at least each year in which directors are elected there; Civ. 5100: director election at term expiry and at least once every 4 years. Court can order meeting if not held within 60 days of due date (7510(c)).",
+      "typed": null,
+      "source_urls": [
+        "https://california.public.law/codes/corporations_code_section_7510"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "Corp. Code 7510(b)-(c); Civ. Code 5100; Civ. Code 5000",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[notice_days_regular] Written notice 10 to 90 days before the meeting (20 days minimum if sent by non-first-class mail). Notice must state place/date/time and any remote participation means; director election notices list nominees. Election ballots and rules go to members at least 30 days before the voting deadline (5115(c)); general election/ballot notice at least 30 days before ballots go out (5115(b)). || [notice_days_special] Same 10-90 day notice as regular meetings (Corp. Code 7511); for a special meeting the notice must state the general nature of the business and no other business may be transacted. Reconvened election after failed quorum: at least 15 days notice (5115(d)).",
+      "typed": null,
+      "source_urls": [
+        "https://california.public.law/codes/corporations_code_section_7511"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "Corp. Code 7511(a); Civ. Code 5115(b)-(c); Corp. Code 7511(a); Civ. Code 5115(d)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Corp. Code 7512(a) default is one-third of voting power (in person or by proxy) unless bylaws differ; each ballot received counts toward quorum in a ballot election (5115(d)); if election quorum fails, reconvened meeting at least 20 days later with 20% quorum (5115(d)(2); 7512(e)).",
+      "typed": null,
+      "source_urls": [
+        "https://california.public.law/codes/corporations_code_section_7512"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "Corp. Code 7512; Civ. Code 5115(d)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Proxy is a written signed authorization to another member; used only if bylaws permit/require; cannot substitute for a ballot; in elections voting instructions go on a detachable separate page; proxyholder votes by secret ballot; revocable until inspector receives the ballot (Corp. Code 7613).",
+      "typed": null,
+      "source_urls": [
+        "https://california.public.law/codes/ca_civ_code_section_5130"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "Civ. Code 5130",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Association may hold a board or member meeting entirely by teleconference with no physical location despite governing documents, if notice has joining instructions plus tech-support phone/email, all can participate equally, director votes by roll call, and a phone option exists. Not applicable to the ballot-counting meeting under 5120. Corp. Code 7511 also requires notice to state remote means.",
+      "typed": null,
+      "source_urls": [
+        "https://california.public.law/codes/ca_civ_code_section_4926"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "Civ. Code 4926; Corp. Code 7511",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Association may adopt an election rule allowing electronic secret ballots despite contrary documents, but not for regular/special assessment votes; members can switch between electronic and paper until 90 days before election; same items on both ballots; email address required; individual notice 30 days before; e-votes irrevocable and count toward quorum. 2024 AB 2159 reported as the source of the opt-in rule.",
+      "typed": null,
+      "source_urls": [
+        "https://california.public.law/codes/ca_civ_code_section_5105"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "Civ. Code 5105(i); AB 2159 (2024)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Secret ballot required for director elections and removals, assessment votes that legally require a vote, governing-document amendments, and exclusive-use common area grants (Civ. 4600). Applies even if documents say otherwise; not for delegate votes. Independent inspector(s) of elections (one or three) required, must be impartial and independent (5110). Acclamation allowed in uncontested elections under 5103 (prior regular election within 3 years; notice at least 90 days before nomination deadline plus a 7-30 day reminder).",
+      "typed": null,
+      "source_urls": [
+        "https://california.public.law/codes/ca_civ_code_section_5100"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "Civ. Code 5100; 5105(a)(5); 5103; 5110",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Associations must adopt election operating rules: equal media access, free meeting space, qualifications and nomination procedure (self-nomination allowed), voting power/proxies/periods, inspector selection, candidate and voter lists. Rules cannot be amended within 90 days before an election. Election at term expiry and at least every 4 years (no statutory max term). Term-limit disqualification allowed if documents set term limits. Removal of directors is by secret ballot (5100); detailed removal procedure not retrieved.",
+      "typed": null,
+      "source_urls": [
+        "https://california.public.law/codes/ca_civ_code_section_5105"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "Civ. Code 5100; 5103; 5105(a)-(h)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Board, board chair, president, others named in bylaws, or 5 percent or more of the members (Corp. Code 7510(e)). No statutory deadline for holding it after call in 7510(e) text retrieved.",
+      "typed": null,
+      "source_urls": [
+        "https://california.public.law/codes/corporations_code_section_7510"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "Corp. Code 7510(e)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[member_records_access] Members may inspect association records; current fiscal year records within 10 business days of request; prior two fiscal years within 30 calendar days; committee minutes within 15 days of approval. Copy charge limited to direct cost; enhanced records redaction up to $10/hr capped at $200 per request. Election materials kept 1 year; signed voter envelopes inspect only. || [voter_list_membership_list] Election rules must keep candidate and voter lists; members can check their listing at least 30 days before ballots go out and errors fixed within 2 business days (5105(a)(7)). Membership list is an association record (5200) with request timing set by Corp. Code 8330 (not retrieved); member may opt out of list sharing under 5220 and use the 8330(c) alternative process.",
+      "typed": null,
+      "source_urls": [
+        "https://california.public.law/codes/ca_civ_code_section_5210",
+        "https://california.public.law/codes/ca_civ_code_section_5220"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "Civ. Code 5200; 5205; 5210; Civ. Code 5105(a)(7); 5200; 5210; 5220; Corp. Code 8330",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[registration_or_regulator] No state HOA regulator. Each association (incorporated or not) files a CID identification form with the Secretary of State (fee max $30): incorporated within 90 days of articles then with the Corp. Code 8210 statement (biennial); unincorporated every 2 years in July; changes reported within 60 days. || [key_penalties] Election violation suits: court must void results if rules not followed (unless no effect on outcome); suit within 1 year of inspector's notice; civil penalty up to $500 per violation; prevailing member gets attorney fees. SOS filing failure can suspend corporate powers (via Corp. Code 8810 penalties). Records-denial penalty section not retrieved.",
+      "typed": null,
+      "source_urls": [
+        "https://california.public.law/codes/ca_civ_code_section_5405",
+        "https://california.public.law/codes/ca_civ_code_section_5145"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "Civ. Code 5405; Corp. Code 8210; Civ. Code 5145; 5405",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "recent_changes",
+      "meeting_type": null,
+      "status": "value",
+      "text": "AB 130 (signed 30 June 2025): caps most HOA fines at lesser of schedule or $100, adds cure and dispute steps (Civ. 5850 area). AB 2159 and AB 2460 (2024 laws effective 2025): opt-in e-voting; reconvened-election quorum 20%, 15-day notice. AB 1892 (2026 chaptered list): changes notice rules for electronic secret-ballot and acclamation elections. AB 739 (2026): managing agent fee statement review and electronic delivery. Exact chapter numbers and effective dates not verified.",
+      "typed": null,
+      "source_urls": [
+        "https://findhoalaw.com/pending-legislation/2026-chaptered-bills/"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "gap_marker"
+      ],
+      "citation": "Civ. Code 5105; 5115; 5850; AB 130; AB 2159; AB 2460; AB 1892",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "cell",
+      "note": null
+    }
+  ]
+}

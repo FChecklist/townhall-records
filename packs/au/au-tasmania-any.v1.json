@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "id": "au-tasmania-any",
+  "pack_version": 1,
+  "country": "AU",
+  "country_name": "Australia",
+  "states": [
+    "TAS"
+  ],
+  "state_name": "Tasmania",
+  "body_type": "any",
+  "body_type_label": null,
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-countries",
+    "file": "MASTER-countries.csv",
+    "records": [
+      19
+    ],
+    "line_a_id": null
+  },
+  "notes": "Read from official Tasmanian legislation HTML.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Strata Titles Act 1998 (Tas) No 17, ss.74-79 and Schedule 1 (model by-laws)",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-1998-017"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2021-2026 (amendments to No 18 of 2021 seen)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes. First AGM within 3 months of registration or on sale of half the lots; later AGMs within 15 months of the last (s.75(1)-(2))",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-1998-017"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2021-2026 (amendments to No 18 of 2021 seen)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "At least 7 days written notice by secretary stating date, time, place, business; text of any unanimous resolution (s.75(4))",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-1998-017"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2021-2026 (amendments to No 18 of 2021 seen)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Model by-law 10: majority of total members unless body corporate's own by-laws differ (Sch 1 cl.10)",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-1998-017"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2021-2026 (amendments to No 18 of 2021 seen)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2021-2026 (amendments to No 18 of 2021 seen)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence": "not_found",
+      "confidence_original": "high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "empty_cell",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Members may vote personally or by proxy (s.76(1)); co-owners vote by jointly appointed proxy (s.76(3)); proxy form detail: not found",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-1998-017"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": null,
+      "source_year": "2021-2026 (amendments to No 18 of 2021 seen)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2021-2026 (amendments to No 18 of 2021 seen)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence": "not_found",
+      "confidence_original": "high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2021-2026 (amendments to No 18 of 2021 seen)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence": "not_found",
+      "confidence_original": "high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Voting by show of hands or, on demand, poll proportional to unit entitlement (s.76(2)); secret ballot: not found",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-1998-017"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": null,
+      "source_year": "2021-2026 (amendments to No 18 of 2021 seen)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Committee of management election: not found in text read",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-1998-017"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": null,
+      "source_year": "2021-2026 (amendments to No 18 of 2021 seen)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Committee of management or secretary at any time; must do so if required by not less than one third of total members (s.75(3))",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-1998-017"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2021-2026 (amendments to No 18 of 2021 seen)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Body corporate must keep minutes and make them available for inspection by any member on request (s.79)",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-1998-017"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2021-2026 (amendments to No 18 of 2021 seen)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "First AGM default: fine up to 50 penalty units (s.75(1)); Tribunal referenced (s.77); main regulator not found",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-1998-017"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": null,
+      "source_year": "2021-2026 (amendments to No 18 of 2021 seen)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    }
+  ]
+}

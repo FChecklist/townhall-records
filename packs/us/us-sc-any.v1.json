@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "id": "us-sc-any",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "SC"
+  ],
+  "state_name": "South Carolina",
+  "body_type": "any",
+  "body_type_label": null,
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-us-states",
+    "file": "MASTER-us-states.csv",
+    "records": [
+      521,
+      522,
+      523,
+      524,
+      525,
+      526,
+      527,
+      528,
+      529,
+      530,
+      531,
+      532,
+      533
+    ],
+    "line_a_id": null
+  },
+  "notes": null,
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "SC Homeowners Association Act Title 27 ch. 30 (2018, narrow: recording, 48-hr budget notice, records access via 33-31-1602 to 1605, Dept of Consumer Affairs complaint intake); Horizontal Property Act 27-31-10 et seq. (condos); Nonprofit Corporation Act 33-31-101 et seq. (governs incorporated HOAs). Draft said no general act: incorrect",
+      "typed": null,
+      "source_urls": [
+        "https://www.scstatehouse.gov/code/t27c030.php"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "SC Code 27-30-110 to -170; 27-31-10; 33-31-101",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes for member nonprofit corporations: annual meeting at time set in bylaws; Horizontal Property Act does not address annual meetings (bylaws)",
+      "typed": null,
+      "source_urls": [
+        "https://www.scstatehouse.gov/code/t33c031.php"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "SC Code 33-31-701; 27-31-160(b)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "10 to 60 days before meeting (30 days minimum if mailed other than first-class/registered); special meeting notice must describe purpose; separate 48-hour notice required for meeting deciding a budget increase for associations not under Nonprofit Act (27-30-140)",
+      "typed": null,
+      "source_urls": [
+        "https://www.scstatehouse.gov/code/t33c031.php"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "SC Code 33-31-705; 27-30-140",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "10% of votes entitled to be cast unless articles/bylaws set otherwise; Horizontal Property Act: 51% of property value for decisions/quorum",
+      "typed": null,
+      "source_urls": [
+        "https://www.scstatehouse.gov/code/t33c031.php"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "SC Code 33-31-722; 27-31-20(e),(h); 27-31-160(b)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Allowed unless articles/bylaws prohibit; signed by member; effective when received by secretary; valid 11 months unless stated, never over 3 years; revocable by attending and voting or written revocation",
+      "typed": null,
+      "source_urls": [
+        "https://www.scstatehouse.gov/code/t33c031.php"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "SC Code 33-31-724",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes if board authorizes: members may participate and vote remotely with reasonable identity verification (annual and special meetings)",
+      "typed": null,
+      "source_urls": [
+        "https://www.scstatehouse.gov/code/t33c031.php"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "SC Code 33-31-701; 33-31-702",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes: unless articles/bylaws prohibit or limit, members may act without a meeting by written or electronic ballot (quorum and approval rules apply; not revocable unless bylaws allow)",
+      "typed": null,
+      "source_urls": [
+        "https://www.scstatehouse.gov/code/t33c031.php"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "SC Code 33-31-708",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "SC Code 33-31-708; H 4006",
+      "source_year": null,
+      "verified_how": "not_found",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "cell",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "No HOA-specific election code; bylaws govern. Nonprofit Act: optional staggered terms, cumulative voting if articles provide, members may remove elected director without cause at a meeting called for that purpose, vote needed equals votes sufficient to elect",
+      "typed": null,
+      "source_urls": [
+        "https://www.scstatehouse.gov/code/t33c031.php"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "SC Code 33-31-806; 33-31-808; 33-31-725; 33-31-726",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Board, persons authorized by articles/bylaws, or holders of at least 5% of voting power by written demand; if notice not given within 30 days demanding members may call it",
+      "typed": null,
+      "source_urls": [
+        "https://www.scstatehouse.gov/code/t33c031.php"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "SC Code 33-31-702",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Member list prepared after record date, open for inspection from day after notice through the meeting; records and membership list inspectable on 5 business days written notice (proper purpose for list); reasonable copy fee; court may order inspection with costs; list cannot be used for solicitation. 27-30-150 extends these to HOAs not under Nonprofit Act. Condo: owners may examine receipts/expenditure book",
+      "typed": null,
+      "source_urls": [
+        "https://www.scstatehouse.gov/code/t33c031.php"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "SC Code 33-31-720; 33-31-1601 to -1605; 27-30-150; 27-31-180",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[registration_or_regulator] No HOA registration found; Dept of Consumer Affairs records complaints and posts info but may not issue governance regulations or arbitrate disputes || [key_penalties] No statutory penalties in HOA Act; governing documents unenforceable if not recorded (27-30-130); magistrates court concurrent jurisdiction over money disputes (27-30-160); condo noncompliance supports damages/injunction and liens (27-31-170, -210)",
+      "typed": null,
+      "source_urls": [
+        "https://www.scstatehouse.gov/code/t27c030.php"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "SC Code 27-30-310 to -340; SC Code 27-30-130; 27-30-160; 27-31-170; 27-31-210",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "recent_changes",
+      "meeting_type": null,
+      "status": "value",
+      "text": "H 4006 (open board meetings, minutes, executive session limits; in House Judiciary since Feb 2025); H 3350 (internal dispute resolution, 48-hr notice for all meetings; in House); H 3447 (recording of governing documents, rule to show cause before foreclosure; passed House Feb 2025, pending Senate Judiciary); H 5204 (2026 seller packet/complaint process; in committee). None enacted found",
+      "typed": null,
+      "source_urls": [
+        "https://www.scstatehouse.gov/sess126_2025-2026/bills/4006.htm"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "pending: H 4006, H 3350, H 3447, H 5204",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    }
+  ]
+}
