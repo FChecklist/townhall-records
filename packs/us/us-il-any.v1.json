@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "id": "us-il-any",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "IL"
+  ],
+  "state_name": "Illinois",
+  "body_type": "any",
+  "body_type_label": null,
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-us-states",
+    "file": "MASTER-us-states.csv",
+    "records": [
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182
+    ],
+    "line_a_id": null
+  },
+  "notes": null,
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Common Interest Community Association Act (CICAA) 765 ILCS 160 (all associations; 1-75 exempts small NFP associations, 10 units or fewer or budget $100,000 or less, unless they opt in); Condominium Property Act 765 ILCS 605; General Not For Profit Corp Act 805 ILCS 105; Ombudsperson Act applies (1-90); UCIOA not adopted",
+      "typed": null,
+      "source_urls": [
+        "https://idfpr.illinois.gov/content/dam/soi/en/web/idfpr/ccico/pdfs/2025-08-15-cicaa-full-act.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "765 ILCS 160/1-10, 1-75, 1-90; 765 ILCS 605",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Required: CICAA membership 'shall hold an annual meeting' (board may be elected there); condo bylaws must provide annual meeting; board election at least every 24 months",
+      "typed": null,
+      "source_urls": [
+        "https://idfpr.illinois.gov/content/dam/soi/en/web/idfpr/ccico/pdfs/2025-08-15-cicaa-full-act.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "765 ILCS 160/1-40(b)(2), 1-25(a); 765 ILCS 605/18(b)(3)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[notice_regular_meeting] Membership meetings: 10 to 30 days by prescribed delivery method (condo: e-notice only if instruments allow and owner consents); board meetings 48 hours; board meetings on budget/assessments 10 to 60 days || [notice_special_meeting] Same 10 to 30 days stating time, place and purpose",
+      "typed": null,
+      "source_urls": [
+        "https://idfpr.illinois.gov/content/dam/soi/en/web/idfpr/ccico/pdfs/2025-08-15-cicaa-full-act.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "765 ILCS 160/1-40(a),(b)(4); 765 ILCS 605/18(b)(6); 765 ILCS 160/1-40(a); 765 ILCS 605/18(b)(6)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "CICAA: 20% of membership unless instruments set a lesser amount. Condo: 20% for condos of 20+ units unless majority-interest owners set higher; ballot and e-votes count toward quorum",
+      "typed": null,
+      "source_urls": [
+        "https://idfpr.illinois.gov/content/dam/soi/en/web/idfpr/ccico/pdfs/2025-08-15-cicaa-full-act.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "765 ILCS 160/1-40(b)(1); 765 ILCS 605/18(b)(1)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Written dated proxy valid 11 months unless instruments/proxy say otherwise; CICAA 1-25(i) bars proxies in board elections when association uses ballot/e-vote procedure; condo election proxy must let owner name any holder and show candidate preference",
+      "typed": null,
+      "source_urls": [
+        "https://idfpr.illinois.gov/content/dam/soi/en/web/idfpr/ccico/pdfs/2025-08-15-cicaa-full-act.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "765 ILCS 160/1-25(h-5),(i); 765 ILCS 605/18(a)(18),(b)(8)-(9)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Board members may attend by phone/technology and count as present (condo 18(a)(8)(B)); notices, votes, consents may use 'acceptable technological means' (CICAA 1-85; condo 18.8); express remote attendance rule for owner meetings not found in sections read",
+      "typed": null,
+      "source_urls": [
+        "https://idfpr.illinois.gov/content/dam/soi/en/web/idfpr/ccico/pdfs/2025-08-15-cpa-full-act.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": "765 ILCS 160/1-85; 765 ILCS 605/18(a)(8)(B), 18.8",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes: ballots in person, by mail, or electronic means (1-25(h-5)); electronic elections after board adopts rules; instructions 10-30 days before meeting, list candidates, allow write-ins, in-person ballot voids earlier e-vote; condo equivalent 18(b)(9)",
+      "typed": null,
+      "source_urls": [
+        "https://idfpr.illinois.gov/content/dam/soi/en/web/idfpr/ccico/pdfs/2025-08-15-cicaa-full-act.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "765 ILCS 160/1-25(h-5),(i); 765 ILCS 605/18(b)(9)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Not required. Condo: association may adopt secret-ballot elections by board rule (ballot marked only with percentage interest and vote); candidates may attend ballot counting",
+      "typed": null,
+      "source_urls": [
+        "https://idfpr.illinois.gov/content/dam/soi/en/web/idfpr/ccico/pdfs/2025-08-15-cpa-full-act.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "765 ILCS 605/18(b)(10)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "CICAA: election at least every 24 months; term max 4 years; vacancy by 2/3 of remaining board until next meeting or until 20% petition (meeting within 30 days); 2/3 of membership may remove a director at special meeting; 20% may sue if no election within 90 days of bylaw date. Condo: term max 2 years, 1/3 of board expires annually; candidate-deadline notice 21+ days, deadline 7 days or less before ballots go out",
+      "typed": null,
+      "source_urls": [
+        "https://idfpr.illinois.gov/content/dam/soi/en/web/idfpr/ccico/pdfs/2025-08-15-cicaa-full-act.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "765 ILCS 160/1-25(a),(d),(e),(g), 1-35(c); 765 ILCS 605/18(a)(1),(a)(11),(b)(9)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "CICAA: president, the board, or 20% of membership. Condo: president, board, or 20% of unit owners. Board special meetings: president or 25% of board (draft's 25% for condo is the board threshold, not owners)",
+      "typed": null,
+      "source_urls": [
+        "https://idfpr.illinois.gov/content/dam/soi/en/web/idfpr/ccico/pdfs/2025-08-15-cicaa-full-act.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "765 ILCS 160/1-40(b)(3); 765 ILCS 605/18(b)(5),(a)(19)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[member_records_access] CICAA 1-30(i): records at convenient weekday hours; no response within 30 days is a denial (draft said 10 business days); reasonable retrieval/copy fee. Condo 605/19: written request with particularity, 10 business days or deemed denial; fees to prevailing member; minutes kept 7 years, ballots/proxies 12 months || [voter_or_membership_list] Condo: association keeps current list of names, addresses, emails, phones and weighted votes; members may inspect for association-related purposes and may be required to certify no commercial use; false certification can be fined",
+      "typed": null,
+      "source_urls": [
+        "https://idfpr.illinois.gov/content/dam/soi/en/web/idfpr/ccico/pdfs/2025-08-15-cpa-full-act.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "765 ILCS 160/1-30(i); 765 ILCS 605/19; 765 ILCS 605/19(a)(7),(e)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[registration_or_regulator] No statewide association registration found; IDFPR runs Condominium and Common Interest Community Ombudsperson program (education/complaints) || [key_penalties_remedies] Fee-shifting to member who wins records suit (CICAA 1-30(i)(4) when board at fault; condo 19(b)); suit to compel election with fees if bad faith (1-25(g)); association fines after notice and hearing (1-30(g))",
+      "typed": null,
+      "source_urls": [
+        "https://idfpr.illinois.gov/content/dam/soi/en/web/idfpr/ccico/pdfs/2025-08-15-cicaa-full-act.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "765 ILCS 160/1-90; 765 ILCS 160/1-25(g), 1-30(g),(i)(4); 765 ILCS 605/19",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "recent_changes",
+      "meeting_type": null,
+      "status": "value",
+      "text": "SB3527 (2026): written collection policy required for condo/HOA/townhome associations, signed 2026-07-31, effective 2027-01-01 (collections, not meetings/records), per law-firm summary; 2025 HB5449 touching 1-45 not verified",
+      "typed": null,
+      "source_urls": [
+        "https://www.ksnlaw.com/blog/new-illinois-condo-and-hoa-collection-policy-requirements-frequently-asked-questions-about-the-upcoming-legal-update/"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "gap_marker"
+      ],
+      "citation": "SB3527 (104th GA)",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "cell",
+      "note": null
+    }
+  ]
+}

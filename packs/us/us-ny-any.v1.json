@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "id": "us-ny-any",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "NY"
+  ],
+  "state_name": "New York",
+  "body_type": "any",
+  "body_type_label": null,
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-us-states",
+    "file": "MASTER-us-states.csv",
+    "records": [
+      417,
+      418,
+      419,
+      420,
+      421,
+      422,
+      423,
+      424,
+      425,
+      426,
+      427,
+      428,
+      429
+    ],
+    "line_a_id": null
+  },
+  "notes": null,
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condos: Real Property Law Art. 9-B (339-d et seq.; 339-v bylaws, 339-w records). HOAs/planned communities: no HOA act; typically N-PCL (Not-for-Profit Corporation Law) Art. 6 members provisions plus declaration/bylaws; N-PCL 621(e-1) is HOA-specific. Co-ops: BCL (not covered). UCIOA/UPCA not adopted. Condo bylaws set most meeting rules.",
+      "typed": null,
+      "source_urls": [
+        "https://www.nysenate.gov/legislation/laws/NPC/621"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "RPL 339-d et seq., 339-v, 339-w; N-PCL 601-623",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "N-PCL: members meet annually to elect directors on a date per bylaws (603); failure does not dissolve. Condo (339-v): no explicit annual-meeting requirement; bylaws must provide for election of managers with at least one-third of terms expiring each year. N-PCL applies to nonprofit-incorporated HOAs; RPL to condos.",
+      "typed": null,
+      "source_urls": [
+        "https://www.nysenate.gov/legislation/laws/NPC/603"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "N-PCL 603; RPL 339-v(1)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "N-PCL 605: 10-50 days before meeting by personal delivery, first-class mail, fax or email; 30-60 days for other mail classes; notice states place/date/hour, electronic participation means, and purpose for special meetings. Condo (339-v): bylaws; no statutory notice period found. Record date 10-50 days (611).",
+      "typed": null,
+      "source_urls": [
+        "https://www.nysenate.gov/legislation/laws/NPC/605"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "N-PCL 605, 611; RPL 339-v",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "N-PCL 608: majority of votes entitled to be cast; bylaws/certificate may lower but not below lesser of 100 votes or 1/10 of total; may raise (615); member-demanded director-election special meeting quorum is those present (604); court may waive impossible quorum. Condo (339-v): bylaws set quorum percentage if not a majority.",
+      "typed": null,
+      "source_urls": [
+        "https://www.nysenate.gov/legislation/laws/NPC/608"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "N-PCL 604, 608, 615; RPL 339-v(1)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "N-PCL 609: valid 11 months unless stated otherwise; revocable unless irrevocable-type (pledgee, creditor etc.); written (signature by any reasonable means) or email proxy allowed; no selling votes. Condo: 339-v silent on proxies, bylaws govern.",
+      "typed": null,
+      "source_urls": [
+        "https://www.nysenate.gov/legislation/laws/NPC/609"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "N-PCL 609",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "N-PCL 603(a) (standing version): board may hold member meetings partly or fully electronically unless certificate/bylaws restrict; must verify participants, give reasonable chance to participate/vote and follow concurrently, keep record of votes; notice must state electronic means (605). Condo 339-v(1): board may choose an electronic platform as meeting place or allow owners to attend electronically (exact amendment year not verified).",
+      "typed": null,
+      "source_urls": [
+        "https://www.nysenate.gov/legislation/laws/NPC/603"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": "N-PCL 603(a), 605; RPL 339-v(1)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "N-PCL 614: action without meeting only by unanimous written/electronic consent of all voting members. N-PCL 609 allows email proxies. N-PCL 613 and 609 do not address mail or electronic ballots for elections, so bylaws govern; condo 339-v silent.",
+      "typed": null,
+      "source_urls": [
+        "https://www.nysenate.gov/legislation/laws/NPC/614"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "N-PCL 609, 614",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "N-PCL 613; RPL 339-v",
+      "source_year": null,
+      "verified_how": "not_found",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "cell",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "N-PCL 613: directors elected by plurality of votes cast at a members' meeting unless documents differ; blanks/abstentions not counted. N-PCL 604: if directors not elected, members with 100 votes or 10% (lesser) may demand special meeting held 2-3 months later. Condo 339-v: bylaws must cover nomination/election, board size, and at least 1/3 of terms expiring yearly. Terms/candidate notice: bylaws.",
+      "typed": null,
+      "source_urls": [
+        "https://www.nysenate.gov/legislation/laws/NPC/613"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "N-PCL 604, 613; RPL 339-v(1)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "N-PCL 604: members with 100 votes or 10% (lesser) may demand special meeting to elect directors where directors not elected and board fails to call within two weeks; otherwise board or per bylaws. Condo: bylaws (339-v method of calling meetings).",
+      "typed": null,
+      "source_urls": [
+        "https://www.nysenate.gov/legislation/laws/NPC/604"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "N-PCL 604; RPL 339-v(1)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "N-PCL 621: member of record 6+ months or 5% holder may inspect minutes and member list on 5 days written demand, subject to no-outside-business-purpose affidavit; court order to enforce; 621(e-1): HOA members may review dues-related invoices, ledgers, bank accounts, reconciliations, contracts. Condo RPL 339-w: owners may examine receipts/expenditure records and vouchers at weekday hours; annual written report; no statutory owner-list right, but courts recognise common-law inspection (Pomerance v McGrath, 1st Dept 2016, secondary).",
+      "typed": null,
+      "source_urls": [
+        "https://www.nysenate.gov/legislation/laws/NPC/621"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "N-PCL 621; RPL 339-w",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "GBL 352-e (draft claim, unverified); N-PCL 621(d),(f); RPL 339-w",
+      "source_year": null,
+      "verified_how": "not_found",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "cell",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "recent_changes",
+      "meeting_type": null,
+      "status": "value",
+      "text": "S5089/A5227 residential condominium owner bill of rights (3,500+ units; records, election results posting, vacancy fill within 60 days): passed Senate 61-0 on 3/18/26, in Assembly Housing. S7541 (condo/co-op inspection records to owners and buyers; AG may void offering plan): passed Senate June 2025, died in Assembly, reintroduced 2026, in Senate Rules as of 6/5/26. A8337 (digital and print delivery of documents to owners). S9576/A10768 (mutual housing company elections) and A10983 (co-op resident director) are not HOA/condo. No enacted 2025-26 change to N-PCL 603-621 found.",
+      "typed": null,
+      "source_urls": [
+        "https://www.nysenate.gov/legislation/bills/2025/S5089"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "S5089/A5227; S7541; A8337",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    }
+  ]
+}

@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "id": "my-sma2013-jmb-mc",
+  "pack_version": 1,
+  "country": "MY",
+  "country_name": "Malaysia",
+  "states": [],
+  "state_name": null,
+  "body_type": "any",
+  "body_type_label": "Malaysia - Strata Management Act 2013 (Act 757): joint management body (JMB) / management corporation (MC) general meetings",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/uk-asia-a.json",
+    "records": [],
+    "line_a_id": "my-sma2013-jmb-mc"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Strata Management Act 2013 (Act 757), s.2 (resolution definitions), s.22(2), Second Schedule (general meetings of the management corporation and its committee)",
+      "typed": null,
+      "source_urls": [
+        "https://lawplayer.com/my/act/act-757"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Strata Management Act 2013 (Act 757), Second Schedule, as reproduced at https://lawplayer.com/my/act/act-757 (secondary reproduction; official text lom.agc.gov.my not opened), s.2, s.22(2), Second Schedule",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Read through a secondary web reproduction of the Act (lawplayer.com), not the official Gazette PDF. A search summary of Wikipedia says the Act came into force on 1 June 2015 in Peninsular Malaysia and the Federal Territory of Labuan (Sabah and Sarawak not covered) - not verified against a primary source. s.22(2) applies the Second Schedule to the JMB with modifications (for example the developer counts as one person for quorum)."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified; secondary: https://www.burgielaw.com/2016/11/18/jmbs-mcs-part-7-exercise-statutory-rights-accorded-agm-egm/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Strata Management (Maintenance and Management) Regulations 2015 (forms, sample notices), Strata Titles Act 1985 (Act 318), and the by-laws of each scheme were NOT read. A law-firm article (Burgie Law, 2016) summarises the same meeting rules but under the pre-2015 title and without section numbers."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-general-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":14}",
+      "typed": null,
+      "source_urls": [
+        "https://lawplayer.com/my/act/act-757"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Strata Management Act 2013 (Act 757), Second Schedule, as reproduced at https://lawplayer.com/my/act/act-757 (secondary reproduction; official text lom.agc.gov.my not opened), para 12(1); s.2",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Every proprietor gets at least 14 days' notice of any general meeting (para 12(1)). Special and unanimous resolutions: 21 days' notice (s.2); comprehensive resolution: 30 days (s.2)."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "extraordinary-general-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":14}",
+      "typed": null,
+      "source_urls": [
+        "https://lawplayer.com/my/act/act-757"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Strata Management Act 2013 (Act 757), Second Schedule, as reproduced at https://lawplayer.com/my/act/act-757 (secondary reproduction; official text lom.agc.gov.my not opened), para 12(1)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Same 14 days (para 12)."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"basis\":\"proprietors entitled to vote\",\"countsProxies\":true,\"percent\":50}",
+      "typed": null,
+      "source_urls": [
+        "https://lawplayer.com/my/act/act-757"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Strata Management Act 2013 (Act 757), Second Schedule, as reproduced at https://lawplayer.com/my/act/act-757 (secondary reproduction; official text lom.agc.gov.my not opened), para 15(1)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Quorum is half of the proprietors entitled to vote, present in person or by proxy (para 15(1)). The summary says 'half' - whether it is 'at least half' or 'more than half' was not confirmed."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"rule\":\"If no quorum within half an hour of the appointed time, those entitled to vote who are present form the quorum\"}",
+      "typed": null,
+      "source_urls": [
+        "https://lawplayer.com/my/act/act-757"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Strata Management Act 2013 (Act 757), Second Schedule, as reproduced at https://lawplayer.com/my/act/act-757 (secondary reproduction; official text lom.agc.gov.my not opened), para 15(2)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Para 15(2). Whether the meeting is adjourned to another day first is not stated in the summary I read."
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":true,\"deadline\":\"deposited at the registered address at least 48 hours before the meeting or adjourned meeting\",\"form\":\"written, signed by the proprietor or attorney; corporate: under seal or by authorised officer; attorney's instrument must attach the power of attorney\",\"limit\":\"one person may act as proxy for only one proprietor at a given meeting\"}",
+      "typed": null,
+      "source_urls": [
+        "https://lawplayer.com/my/act/act-757"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Strata Management Act 2013 (Act 757), Second Schedule, as reproduced at https://lawplayer.com/my/act/act-757 (secondary reproduction; official text lom.agc.gov.my not opened), para 18-20",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Para 18-20. A proxy need not be a proprietor and may demand a poll; cannot vote where the appointer votes personally."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: no rule on electronic meetings or e-voting appeared in the text I read (the page was truncated for later parts; Part IV rules and 2021 amendments not read)."
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"holdWithinWeeks\":6,\"percentOfShareUnits\":25}",
+      "typed": null,
+      "source_urls": [
+        "https://lawplayer.com/my/act/act-757"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Strata Management Act 2013 (Act 757), Second Schedule, as reproduced at https://lawplayer.com/my/act/act-757 (secondary reproduction; official text lom.agc.gov.my not opened), para 11",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Para 11(1)-(4)."
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not shown in the text read (committee accounts and register inspection rights likely sit in other Parts)."
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "value",
+      "text": "28",
+      "typed": null,
+      "source_urls": [
+        "https://lawplayer.com/my/act/act-757"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Strata Management Act 2013 (Act 757), Second Schedule, as reproduced at https://lawplayer.com/my/act/act-757 (secondary reproduction; official text lom.agc.gov.my not opened), para 7",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Within 28 days of a general meeting the committee must file certified audited accounts, resolutions and minutes with the Commissioner and send the minutes to all proprietors or display them (para 7(8)-(9)). Committee minutes must be displayed within 21 days (para 7(2))."
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: no retention period appeared in the text read."
+    }
+  ]
+}

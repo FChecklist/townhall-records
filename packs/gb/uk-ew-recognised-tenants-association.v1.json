@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "id": "uk-ew-recognised-tenants-association",
+  "pack_version": 1,
+  "country": "GB",
+  "country_name": "United Kingdom",
+  "states": [
+    "ENG"
+  ],
+  "state_name": "England",
+  "body_type": "any",
+  "body_type_label": "England & Wales - recognised tenants' association (Landlord and Tenant Act 1985 s.29)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/uk-asia-a.json",
+    "records": [],
+    "line_a_id": "uk-ew-recognised-tenants-association"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Landlord and Tenant Act 1985 s.29 (meaning of 'recognised tenants' association')",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/1985/70/section/29"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Landlord and Tenant Act 1985 s.29, https://www.legislation.gov.uk/ukpga/1985/70/section/29",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Read s.29: an association of qualifying tenants (those who pay into the same service charge), recognised for the service-charge provisions either by written notice from the landlord to the association's secretary or by a certificate of the First-tier Tribunal (England) or a rent assessment committee panel member (Wales). The landlord can withdraw its recognition on 6 months' notice. The section says nothing about how the association meets, votes or elects officers."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Procedure regulations under s.29(5) (certificates), and the 1985 Act ss.30B-30K (consultation rights of recognised associations) were NOT read."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "any-meeting",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: same"
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: no statutory rule; the association's own constitution applies."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: no statutory rule."
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: no statutory rule."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: no statutory rule."
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: no statutory rule."
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: no statutory rule."
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: no statutory rule."
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: no statutory rule."
+    }
+  ]
+}

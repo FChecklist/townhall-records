@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "id": "in-ml-coop-society",
+  "pack_version": 1,
+  "country": "IN",
+  "country_name": "India",
+  "states": [
+    "ML"
+  ],
+  "state_name": "Meghalaya",
+  "body_type": "any",
+  "body_type_label": "Meghalaya co-operative society (Assam Act I of 1950 as adapted; Rules 1953) - CURRENCY NOT VERIFIED",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/india-b.json",
+    "records": [],
+    "line_a_id": "in-ml-coop-society"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Meghalaya Co-operative Societies Act (Assam Act I of 1950 as adapted by Meghalaya; text as on 30 Sep 1976), ss.17, 31-33",
+      "typed": null,
+      "source_urls": [
+        "https://megpolice.gov.in/sites/default/files/Meghalaya_Cooperative_Societies_Act.pdf"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://megpolice.gov.in/sites/default/files/Meghalaya_Cooperative_Societies_Act.pdf",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": "This is the OLD, adapted statute. A search result mentioned a 'Meghalaya Co-operative Societies Act 2022' but I could not open any such text, so I cannot say whether this Act is still the law. Do not use these values without checking."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Meghalaya Co-operative Societies Rules (Assam Rules 1953 as adapted), rules 9, 23-34",
+      "typed": null,
+      "source_urls": [
+        "https://www.meglaw.gov.in/rules/The_Meghalaya_Co-operative_Societies_Rules_(Assam_Rule_1953).pdf"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://www.meglaw.gov.in/rules/The_Meghalaya_Co-operative_Societies_Rules_(Assam_Rule_1953).pdf",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": "Government Law Dept copy; adaptation date not shown."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "No Meghalaya apartment-ownership statute was looked for in the text read (search budget ran out)."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-meeting-of-the-general-assembly",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: AGM notice period is left to bye-laws; only bye-law amendment meetings carry a statutory 15 clear days (Rule 9)"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special-meeting-of-the-general-assembly",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not read"
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "If no quorum within half an hour the meeting stands adjourned, ordinarily to the same day next week, or a date within 14 days if the chair decides (or as bye-laws provide); if attendance falls below the quorum midway the chair may adjourn and the business is disposed of at the adjourned meeting 'even without a quorum'",
+      "typed": null,
+      "source_urls": [
+        "https://www.meglaw.gov.in/rules/The_Meghalaya_Co-operative_Societies_Rules_(Assam_Rule_1953).pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://www.meglaw.gov.in/rules/The_Meghalaya_Co-operative_Societies_Rules_(Assam_Rule_1953).pdf rule 24(iii)-(iv)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "The text does not say plainly whether an adjourned meeting after a first-call failure needs a quorum; only the mid-meeting case is stated as quorum-free. Requisitioned meetings are dissolved, not adjourned."
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "not allowed unless the bye-laws provide",
+      "typed": null,
+      "source_urls": [
+        "https://megpolice.gov.in/sites/default/files/Meghalaya_Cooperative_Societies_Act.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://megpolice.gov.in/sites/default/files/Meghalaya_Cooperative_Societies_Act.pdf s.17(3)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Registrar will not register a proxy bye-law except where members would find it hard to vote otherwise, such as a wide area of operation."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: no provision found"
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "one-tenth of the General Assembly or 20 members, whichever is less",
+      "typed": null,
+      "source_urls": [
+        "https://megpolice.gov.in/sites/default/files/Meghalaya_Cooperative_Societies_Act.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://megpolice.gov.in/sites/default/files/Meghalaya_Cooperative_Societies_Act.pdf s.33(1)(c)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: no day-count; but rule 26 says General Assembly proceedings with an attendance list must be submitted to the Registrar for approval and are not valid until he approves"
+    }
+  ]
+}

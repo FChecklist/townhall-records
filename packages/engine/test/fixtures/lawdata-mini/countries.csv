@@ -1,0 +1,5 @@
+country,jurisdiction,body_type,governing_law,general_meeting_required,notice_period,quorum_rule,proxy_rules,electronic_virtual_meetings,electronic_voting,secret_ballot,committee_election,special_meeting_who_threshold,minutes_records_access,adjournment_rule,regulator_penalties,source_url,source_year,verified_how,confidence,notes,source_file
+Canada,Ontario,,Example Act (fixture),Yes,14 days,"A quarter of the owners present,
+in person or by proxy",Not found,Yes,No,not found,,,,,,https://example.test/ca-on | https://example.test/ca-on-2,2026,read_statute,high,"fixture note",fixture.csv
+Canada,Alberta,,Example Act (fixture),Yes,7 to 21 days,Half,Allowed,Yes,Yes,No,Elected,10%,Open,Next week,,not found,2025,not_found,low,,fixture.csv
+India,Maharashtra,Co-operative housing society,Example bye-law,Yes,15 days,Two-thirds,No proxy,,,,,,,,,https://example.test/in-mh,2024,not_recorded,low-medium,,fixture.csv

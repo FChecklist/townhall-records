@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "id": "in-ka-coop-act",
+  "pack_version": 1,
+  "country": "IN",
+  "country_name": "India",
+  "states": [
+    "KA"
+  ],
+  "state_name": "Karnataka",
+  "body_type": "any",
+  "body_type_label": "Karnataka Co-operative Societies Act 1959 (co-operative housing society)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/india-a.json",
+    "records": [],
+    "line_a_id": "in-ka-coop-act"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Karnataka Co-operative Societies Act, 1959: s.20 voting, s.21 manner of voting, s.26 general body, s.27 AGM, s.28 special general meeting, s.28A committee, s.29-29F office bearers, Chapter VA elections (ss.39A-39K)",
+      "typed": null,
+      "source_urls": [
+        "https://indiankanoon.org/doc/88092315/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://indiankanoon.org/doc/88092315/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Read from an Indian Kanoon copy that carries amendments up to roughly 2013 and says original could not be verified; the page is long and only parts were read. Karnataka Co-operative Societies Rules 1960 (election, notice, quorum details) NOT read."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Karnataka co-operative housing society model bye-laws not found / not read (notice days and quorum for housing societies are normally in these)."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-general-meeting",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "https://indiankanoon.org/doc/88092315/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Notice period not in Act text read (bye-laws / Rules)."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special-general-meeting",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "https://indiankanoon.org/doc/88092315/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Notice period not read."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Quorum for general meetings not in the Act text read; see Rules / bye-laws."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: text could not be obtained"
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "No proxy: members, delegates and nominees vote in person (s.21(1)). Exceptions: society members via a committee member, and institutional members via nominee (s.21(2))",
+      "typed": null,
+      "source_urls": [
+        "https://indiankanoon.org/doc/88092315/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://indiankanoon.org/doc/88092315/ s.21",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: text could not be obtained"
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: text could not be obtained"
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: text could not be obtained"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: text could not be obtained"
+    }
+  ]
+}

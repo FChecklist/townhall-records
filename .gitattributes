@@ -1,0 +1,3 @@
+# pack files are hashed: keep LF on every checkout
+packs/** text eol=lf
+packages/engine/test/fixtures/** text eol=lf

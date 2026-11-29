@@ -1,0 +1,282 @@
+{
+  "schema_version": 1,
+  "id": "us-id-hoa",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "ID"
+  ],
+  "state_name": "Idaho",
+  "body_type": "any",
+  "body_type_label": "Idaho Homeowner's Association Act (Idaho Code 55-3201 et seq.) with Nonprofit Corporation Act (30-30)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/usa-a.json",
+    "records": [],
+    "line_a_id": "us-id-hoa"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[\"declaration (CC&Rs)\",\"bylaws\",\"articles\",\"Idaho Homeowner's Association Act, Idaho Code 55-3201 to 55-3213\",\"Idaho Nonprofit Corporation Act, Idaho Code 30-30-101 et seq. (borrowed for notice, special meetings and removal by 55-3204, for incorporated and unincorporated associations alike)\",\"Idaho Condominium Property Act, Idaho Code 55-1501 to 55-1528 (condominiums; bylaws must provide for an owner-elected board and state the quorum if other than a majority)\"]",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/idaho-homeowners-association-act-title-55-chapter-32"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Idaho Code 55-3204 | https://www.hopb.co/idaho-homeowners-association-act-title-55-chapter-32",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Condominium Property Act (55-1507) read only via a partial mirror excerpt: bylaws must provide for owner-meeting calling and a quorum percentage if not a majority, and for election of a board from among the owners with at least one-third of terms expiring each year. Read on a third-party mirror (hopb.co, via a page-summary tool); official legislature.idaho.gov was unreachable (connection refused)."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual",
+      "status": "value",
+      "text": "{\"delivery\":\"opt-in electronic notice allowed with the same dates and information as a mailed notice\",\"max\":60,\"min\":10}",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/idaho-homeowners-association-act-title-55-chapter-32",
+        "https://www.hopb.co/idaho-nonprofit-corporation-act-title-30-chapter-30"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Idaho Code 55-3204(3)(b); 30-30-505 | https://www.hopb.co/idaho-homeowners-association-act-title-55-chapter-32 ; https://www.hopb.co/idaho-nonprofit-corporation-act-title-30-chapter-30",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Notice follows 30-30-501/505 (HOA Act 55-3204(3)(b)): at least 10 days before, 30 days if mailed other than by first-class or registered mail, no more than 60 days Read on a third-party mirror (hopb.co, via a page-summary tool); official legislature.idaho.gov was unreachable (connection refused)."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "board",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read; open to members, with executive session by majority vote for five purposes (55-3204(1)-(2))"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special",
+      "status": "value",
+      "text": "{\"delivery\":\"opt-in electronic notice allowed with the same dates and information as a mailed notice\",\"max\":60,\"min\":10}",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/idaho-homeowners-association-act-title-55-chapter-32",
+        "https://www.hopb.co/idaho-nonprofit-corporation-act-title-30-chapter-30"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Idaho Code 55-3204(3)(b); 30-30-505 | https://www.hopb.co/idaho-homeowners-association-act-title-55-chapter-32 ; https://www.hopb.co/idaho-nonprofit-corporation-act-title-30-chapter-30",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Notice follows 30-30-501/505 (HOA Act 55-3204(3)(b)): at least 10 days before, 30 days if mailed other than by first-class or registered mail, no more than 60 days Read on a third-party mirror (hopb.co, via a page-summary tool); official legislature.idaho.gov was unreachable (connection refused)."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Nonprofit Act default: 10% of the votes entitled to be cast on a matter, unless the Act, articles or bylaws set another figure. HOA Act itself: no quorum rule Read on a third-party mirror (hopb.co, via a page-summary tool); official legislature.idaho.gov was unreachable (connection refused).",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/idaho-nonprofit-corporation-act-title-30-chapter-30"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Idaho Code 30-30-511 | https://www.hopb.co/idaho-nonprofit-corporation-act-title-30-chapter-30",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Idaho Code 30-30-511"
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read"
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":\"yes (written proxies follow Title 30, chapter 30, part 5) unless the articles or bylaws prohibit or limit them\",\"form\":\"valid 11 months unless the form says otherwise, never more than 3 years; revocable, attending and voting revokes it\",\"maxPerHolder\":\"no single owner may hold proxies for more than 50% of total votes (not applicable in associations with fewer than 20 residences or during declarant control)\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/idaho-homeowners-association-act-title-55-chapter-32",
+        "https://www.hopb.co/idaho-nonprofit-corporation-act-title-30-chapter-30"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Idaho Code 55-3204B(2); 30-30-513 | https://www.hopb.co/idaho-homeowners-association-act-title-55-chapter-32 ; https://www.hopb.co/idaho-nonprofit-corporation-act-title-30-chapter-30",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "55-3204B(2); 30-30-513 Read on a third-party mirror (hopb.co, via a page-summary tool); official legislature.idaho.gov was unreachable (connection refused)."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read"
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"percentBp\":1000}",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/idaho-nonprofit-corporation-act-title-30-chapter-30"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Idaho Code 30-30-502 | https://www.hopb.co/idaho-nonprofit-corporation-act-title-30-chapter-30",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Members holding 10% of the voting power can demand a special meeting Read on a third-party mirror (hopb.co, via a page-summary tool); official legislature.idaho.gov was unreachable (connection refused)."
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read"
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"minutesYears\":10}",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/idaho-homeowners-association-act-title-55-chapter-32"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Idaho Code 55-3204(3)(c) | https://www.hopb.co/idaho-homeowners-association-act-title-55-chapter-32",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Minutes of all membership and board meetings kept at least ten years Read on a third-party mirror (hopb.co, via a page-summary tool); official legislature.idaho.gov was unreachable (connection refused)."
+    }
+  ]
+}

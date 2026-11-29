@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "id": "us-nd-nonprofit-corp-act",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "ND"
+  ],
+  "state_name": "North Dakota",
+  "body_type": "any",
+  "body_type_label": "North Dakota Nonprofit Corporation Act (N.D.C.C. ch. 10-33) - default for incorporated associations",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/usa-b.json",
+    "records": [],
+    "line_a_id": "us-nd-nonprofit-corp-act"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[\"N.D.C.C. ch. 10-33\",\"articles\",\"bylaws\",\"declaration\"]",
+      "typed": null,
+      "source_urls": [
+        "https://ndlegis.gov/cencode/t10c33.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "10-33-65 to 10-33-80 | https://ndlegis.gov/cencode/t10c33.pdf",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Applies to HOAs / condominium associations organised as nonprofit corporations. A separate planned-community or common-interest act (if any) was not reachable."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual",
+      "status": "value",
+      "text": "{\"max\":50,\"min\":5,\"note\":\"5 days is the default when no other minimum is fixed by law; articles/bylaws may shorten it\"}",
+      "typed": null,
+      "source_urls": [
+        "https://ndlegis.gov/cencode/t10c33.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "10-33-68(4) | https://ndlegis.gov/cencode/t10c33.pdf",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Notice must say if proxies are allowed and how to appoint one."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special",
+      "status": "value",
+      "text": "{\"max\":50,\"min\":5}",
+      "typed": null,
+      "source_urls": [
+        "https://ndlegis.gov/cencode/t10c33.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "10-33-68(4) | https://ndlegis.gov/cencode/t10c33.pdf",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "10% of the members entitled to vote, unless articles/bylaws say otherwise",
+      "typed": null,
+      "source_urls": [
+        "https://ndlegis.gov/cencode/t10c33.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "10-33-76 | https://ndlegis.gov/cencode/t10c33.pdf",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Counted by members, not weighted votes."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "if no quorum, meeting may be adjourned from time to time; no new notice needed if date, time, place announced (unless a new record date is needed)",
+      "typed": null,
+      "source_urls": [
+        "https://ndlegis.gov/cencode/t10c33.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "10-33-76, 10-33-68 | https://ndlegis.gov/cencode/t10c33.pdf",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "No lower adjourned-meeting quorum."
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":\"only if articles or bylaws permit proxy voting\",\"expiry\":\"11 months unless the appointment states another period; never more than 3 years\",\"form\":\"signed written appointment filed with an officer, or telephonic/authenticated electronic appointment\",\"revocable\":\"yes; by attending and voting, a written revocation, or a later appointment\"}",
+      "typed": null,
+      "source_urls": [
+        "https://ndlegis.gov/cencode/t10c33.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "10-33-77 | https://ndlegis.gov/cencode/t10c33.pdf",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "yes unless articles/bylaws limit: ballot and remote-communication sections exist (10-33-74, 75, text of those sections not fully read)",
+      "typed": null,
+      "source_urls": [
+        "https://ndlegis.gov/cencode/t10c33.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "10-33-72(2) | https://ndlegis.gov/cencode/t10c33.pdf",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "50 voting members or 10% of voting members, whichever is less",
+      "typed": null,
+      "source_urls": [
+        "https://ndlegis.gov/cencode/t10c33.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "10-33-66 | https://ndlegis.gov/cencode/t10c33.pdf",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "a member or director may inspect those records for any proper purpose at any reasonable time; reasonable copying fee; financial statement on request",
+      "typed": null,
+      "source_urls": [
+        "https://ndlegis.gov/cencode/t10c33.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "10-33-80 | https://ndlegis.gov/cencode/t10c33.pdf",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "value",
+      "text": "6",
+      "typed": null,
+      "source_urls": [
+        "https://ndlegis.gov/cencode/t10c33.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "10-33-80(1) | https://ndlegis.gov/cencode/t10c33.pdf",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Corporation keeps articles, bylaws, accounting records, voting agreements and minutes for the last six years"
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "id": "in-ts-apartments-act",
+  "pack_version": 1,
+  "country": "IN",
+  "country_name": "India",
+  "states": [
+    "TS"
+  ],
+  "state_name": "Telangana",
+  "body_type": "any",
+  "body_type_label": "Telangana Apartments (Promotion of Construction and Ownership) Act 1987 (Act 29 of 1987) (bye-laws in Form V of the 1987 Rules)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/india-b.json",
+    "records": [],
+    "line_a_id": "in-ts-apartments-act"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Telangana (originally Andhra Pradesh) Apartments (Promotion of Construction and Ownership) Act, 1987, s.18 bye-laws",
+      "typed": null,
+      "source_urls": [
+        "https://indiankanoon.org/doc/158975846/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://indiankanoon.org/doc/158975846/ s.18 (OCR; Indian Kanoon copy)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "s.18(2): bye-laws must cover formation of the association, election of the Board of Managers (size, retirement, powers), method of calling owners' meetings and the quorum, election of President, Secretary, Treasurer, collection of expenses. The Act text fixes no number."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Andhra Pradesh Apartments (Promotion of Construction and Ownership) Rules, 1987, rule 13 and Form V (the bye-laws)",
+      "typed": null,
+      "source_urls": [
+        "https://www.legitquest.com/act/andhra-pradesh-apartments-promotion-of-construction-and-ownership-rules-1987/A854"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://www.legitquest.com/act/andhra-pradesh-apartments-promotion-of-construction-and-ownership-rules-1987/A854",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": "Rule 13 says the bye-laws shall be as in Form V. The text of Form V was NOT found."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-general-meeting",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not found"
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: fixed by the bye-laws (Form V) which were not found"
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not found"
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not found"
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not found"
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not found"
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not found"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not found"
+    }
+  ]
+}

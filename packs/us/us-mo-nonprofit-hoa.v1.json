@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "id": "us-mo-nonprofit-hoa",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "MO"
+  ],
+  "state_name": "Missouri",
+  "body_type": "any",
+  "body_type_label": "Missouri Nonprofit Corporation Act (RSMo ch. 355) for subdivision HOAs",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/usa-a.json",
+    "records": [],
+    "line_a_id": "us-mo-nonprofit-hoa"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[\"declaration of covenants\",\"bylaws\",\"articles\",\"Missouri Nonprofit Corporation Act, RSMo 355.001 et seq. (applies only if the association was organised under it or accepted it: 355.020)\"]",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/missouri-nonprofit-corporation-act-title-xxiii-chapter-355"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "RSMo 355.020 | https://www.hopb.co/missouri-nonprofit-corporation-act-title-xxiii-chapter-355",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Missouri has no general planned-community/HOA statute in the sources read: a subdivision HOA relies on its covenants, bylaws and, if incorporated, ch. 355. Condominiums use the Uniform Condominium Act (see us-mo-uca). Read on a third-party mirror (hopb.co, via a page-summary tool); official revisor.mo.gov was unreachable (connection refused)."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual",
+      "status": "value",
+      "text": "{\"delivery\":\"minimum 10 days if sent by first-class or registered mail, otherwise 30 days\",\"max\":60,\"min\":10}",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/missouri-nonprofit-corporation-act-title-xxiii-chapter-355"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "RSMo 355.251.3(1) | https://www.hopb.co/missouri-nonprofit-corporation-act-title-xxiii-chapter-355",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Nonprofit Act notice rule Read on a third-party mirror (hopb.co, via a page-summary tool); official revisor.mo.gov was unreachable (connection refused)."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "board",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special",
+      "status": "value",
+      "text": "{\"delivery\":\"minimum 10 days if sent by first-class or registered mail, otherwise 30 days\",\"max\":60,\"min\":10}",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/missouri-nonprofit-corporation-act-title-xxiii-chapter-355"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "RSMo 355.251.3(1) | https://www.hopb.co/missouri-nonprofit-corporation-act-title-xxiii-chapter-355",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Nonprofit Act notice rule Read on a third-party mirror (hopb.co, via a page-summary tool); official revisor.mo.gov was unreachable (connection refused)."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Default: members holding 10% of the votes entitled to be cast on a matter must be present in person or by proxy, unless the chapter, articles or bylaws set another quorum Read on a third-party mirror (hopb.co, via a page-summary tool); official revisor.mo.gov was unreachable (connection refused).",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/missouri-nonprofit-corporation-act-title-xxiii-chapter-355"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "RSMo 355.281 | https://www.hopb.co/missouri-nonprofit-corporation-act-title-xxiii-chapter-355",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "RSMo 355.281.1"
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read"
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":\"yes (appointment form)\",\"form\":\"lasts 11 months unless the form states another period; never valid for more than 3 years from signing\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/missouri-nonprofit-corporation-act-title-xxiii-chapter-355"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "RSMo 355.291 | https://www.hopb.co/missouri-nonprofit-corporation-act-title-xxiii-chapter-355",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "355.291.2 Read on a third-party mirror (hopb.co, via a page-summary tool); official revisor.mo.gov was unreachable (connection refused)."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read"
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"percentBp\":500}",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/missouri-nonprofit-corporation-act-title-xxiii-chapter-355"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "RSMo 355.236.1(2) | https://www.hopb.co/missouri-nonprofit-corporation-act-title-xxiii-chapter-355",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Holders of at least 5% of the voting power can demand a special meeting Read on a third-party mirror (hopb.co, via a page-summary tool); official revisor.mo.gov was unreachable (connection refused)."
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read"
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read"
+    }
+  ]
+}

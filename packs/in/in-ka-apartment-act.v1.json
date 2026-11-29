@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "id": "in-ka-apartment-act",
+  "pack_version": 1,
+  "country": "IN",
+  "country_name": "India",
+  "states": [
+    "KA"
+  ],
+  "state_name": "Karnataka",
+  "body_type": "any",
+  "body_type_label": "Karnataka Apartment Ownership Act 1972 (association of apartment owners + own bye-laws)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/india-a.json",
+    "records": [],
+    "line_a_id": "in-ka-apartment-act"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Karnataka Apartment Ownership Act, 1972 (Karnataka Act 17 of 1973): s.3(d) association; s.3(n) 'majority' = owners holding 51% or more of the votes; s.11(1)(f) declaration states each apartment's voting percentage; s.16 bye-laws; s.24(2) decisions bind all owners",
+      "typed": null,
+      "source_urls": [
+        "https://indiankanoon.org/doc/35613789/",
+        "https://indiankanoon.org/doc/100626373/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://indiankanoon.org/doc/35613789/ ; https://indiankanoon.org/doc/100626373/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Read the Act text on Indian Kanoon (page says original could not be verified). Applies only to property submitted to the Act by a registered Declaration."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Bye-laws under s.16 are annexed to the Declaration; any change is valid only by a recorded amendment to the Declaration with a copy filed with the competent authority (Registrar of Co-operative Societies, or Secretary of the Housing Board for its buildings)",
+      "typed": null,
+      "source_urls": [
+        "https://indiankanoon.org/doc/100626373/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Karnataka Apartment Ownership Act 1972 s.16(1), s.3(i), https://indiankanoon.org/doc/100626373/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "No schedule of model bye-laws appears in the Act text read; each association writes its own bye-laws covering the s.16(2) list."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "No Karnataka official model bye-laws for apartment owners' associations found. Karnataka Apartment Ownership Rules not read."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-special-general-meetings-of-apartment-owners",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Karnataka Apartment Ownership Act 1972 s.16(2)(b), https://indiankanoon.org/doc/100626373/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Notice period is left to each association's bye-laws; Act text has none."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Majority of apartment owners unless the bye-laws state a different percentage; 'majority' = 51% or more of the votes (Declaration percentages)",
+      "typed": null,
+      "source_urls": [
+        "https://indiankanoon.org/doc/35613789/",
+        "https://indiankanoon.org/doc/100626373/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Karnataka Apartment Ownership Act 1972 s.16(2)(b), s.3(n), https://indiankanoon.org/doc/35613789/ ; https://indiankanoon.org/doc/100626373/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Combination of s.16(2)(b) (default quorum is a majority) with the s.3(n) definition; the link between the two is my reading, not an express sentence."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "https://indiankanoon.org/doc/100626373/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Act silent; bye-laws decide."
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "https://indiankanoon.org/doc/35613789/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Act has no proxy provision in the text read; one advocate Q&A says nothing either way. Bye-laws decide."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: text could not be obtained"
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Act text read mentions the Secretary's minute book and Treasurer's records (s.16(2)(d),(e)) but no member inspection right was seen."
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: text could not be obtained"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: text could not be obtained"
+    }
+  ]
+}

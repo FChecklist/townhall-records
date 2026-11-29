@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "id": "in-py-coop-society",
+  "pack_version": 1,
+  "country": "IN",
+  "country_name": "India",
+  "states": [
+    "PY"
+  ],
+  "state_name": "Puducherry",
+  "body_type": "any",
+  "body_type_label": "Puducherry co-operative housing society (Co-operative Societies Act 1972 / Rules 1973)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/india-b.json",
+    "records": [],
+    "line_a_id": "in-py-coop-society"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Pondicherry (Puducherry) Co-operative Societies Rules 1973 (G.O. Ms. No. 61, 13 May 1974; in force 1 Jul 1974), rules 31-34, 41 read",
+      "typed": null,
+      "source_urls": [
+        "https://www.py.gov.in/sites/default/files/cooprules1973.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://www.py.gov.in/sites/default/files/cooprules1973.pdf",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Rule 2 defines 'housing society' as one for constructing or financing houses for members. The PDF is a government copy; later amendments (asterisked footnotes) were not tracked."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Pondicherry Co-operative Societies Act 1972 (Act 7 of 1973)",
+      "typed": null,
+      "source_urls": [
+        "https://cooperative.py.gov.in/sites/default/files/agb.pdf",
+        "https://www.py.gov.in/sites/default/files/cooprules1973.pdf"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://cooperative.py.gov.in/sites/default/files/agb.pdf ; https://www.py.gov.in/sites/default/files/cooprules1973.pdf",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": "Act text NOT read; only references to it in Rules and Registrar's circulars (s.31(2)(a) annual meeting; s.32 committee, s.32(5)(b) term extension)."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_source_url",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Exists (title and number only seen in a search result); text could not be opened (India Code returned 403/timeouts). Nothing taken from it."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Societies Registration Act 1860 as extended to Puducherry (Reg. 7 of 1963) and amended by Pondicherry Act 9 of 1969",
+      "typed": null,
+      "source_urls": [
+        "https://vlex.in/vid/the-societies-registration-act-850894406"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://vlex.in/vid/the-societies-registration-act-850894406",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": "From the footnote of a vLex copy of the Act; operative text not read."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-general-meeting",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: AGM notice period is in the Act/bye-laws, neither read"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special-general-meeting-for-committee-election-primary-socie",
+      "status": "value",
+      "text": "7",
+      "typed": null,
+      "source_urls": [
+        "https://www.py.gov.in/sites/default/files/cooprules1973.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://www.py.gov.in/sites/default/files/cooprules1973.pdf rule 33(2)-(3), rule 32(2)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Not less than 7 clear days' notice. Notice goes by local delivery, post, circulation among members or press, and is also put on the society notice board. It must state vacancies, constituency, and the date, place and hours of polling. (Rule 32 societies: 21 clear days.)"
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: Act not read; Rules say nothing on proxies"
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: Act s.31 not read"
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Members may inspect the society's accounts (listed among bye-law subjects); audit summary open for inspection by members",
+      "typed": null,
+      "source_urls": [
+        "https://www.py.gov.in/sites/default/files/cooprules1973.pdf"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://www.py.gov.in/sites/default/files/cooprules1973.pdf (bye-law content list; audit rule)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": "Rule number for the list is the bye-law content rule; exact period not extracted."
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not read"
+    }
+  ]
+}

@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "id": "ca-sk-condo",
+  "pack_version": 1,
+  "country": "CA",
+  "country_name": "Canada",
+  "states": [
+    "SK"
+  ],
+  "state_name": "Saskatchewan",
+  "body_type": "any",
+  "body_type_label": "Saskatchewan - The Condominium Property Act, 1993 + default bylaws",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/canada.json",
+    "records": [],
+    "line_a_id": "ca-sk-condo"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "The Condominium Property Act, 1993",
+      "typed": null,
+      "source_urls": [
+        "https://publications.saskatchewan.ca/api/v1/products/421/formats/483/download"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "The Condominium Property Act, 1993, S.S. c. C-26.1 (consolidated incl. 2024 c.4) (https://publications.saskatchewan.ca/api/v1/products/421/formats/483/download)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "ss.1(1)(z),(aa), 40-43, 47 read."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "The Condominium Property Regulations, 2001, Part II of the Appendix (default bylaws)",
+      "typed": null,
+      "source_urls": [
+        "https://publications.saskatchewan.ca/api/v1/products/1005/formats/1647/download"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "The Condominium Property Regulations, 2001 (C-26.1 Reg 2), Appendix Part II default bylaws (https://publications.saskatchewan.ca/api/v1/products/1005/formats/1647/download) bylaws 5-31",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Apply from title issue until the corporation makes its own bylaws by special resolution (Act ss.45-46); notice, quorum and board term below are DEFAULT bylaw values."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-general-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":7}",
+      "typed": null,
+      "source_urls": [
+        "https://publications.saskatchewan.ca/api/v1/products/1005/formats/1647/download",
+        "https://publications.saskatchewan.ca/api/v1/products/421/formats/483/download"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "The Condominium Property Regulations, 2001 (C-26.1 Reg 2), Appendix Part II default bylaws (https://publications.saskatchewan.ca/api/v1/products/1005/formats/1647/download) bylaw 21; The Condominium Property Act, 1993, S.S. c. C-26.1 (consolidated incl. 2024 c.4) (https://publications.saskatchewan.ca/api/v1/products/421/formats/483/download) s.41(10)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "DEFAULT bylaw 21(1): written notice to each owner not less than 7 days before, stating place/date/time and all business with the level of approval needed. An unintended omission does not invalidate the meeting (bylaw 21(3)). Owners in arrears must get 10 days' written warning that they will not be able to vote (Act s.41(10))."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "board-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":7}",
+      "typed": null,
+      "source_urls": [
+        "https://publications.saskatchewan.ca/api/v1/products/1005/formats/1647/download"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "The Condominium Property Regulations, 2001 (C-26.1 Reg 2), Appendix Part II default bylaws (https://publications.saskatchewan.ca/api/v1/products/1005/formats/1647/download) bylaw 17(1)(b)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": "general-special-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":7}",
+      "typed": null,
+      "source_urls": [
+        "https://publications.saskatchewan.ca/api/v1/products/1005/formats/1647/download"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "The Condominium Property Regulations, 2001 (C-26.1 Reg 2), Appendix Part II default bylaws (https://publications.saskatchewan.ca/api/v1/products/1005/formats/1647/download) bylaws 20.1(3), 21",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Same notice rule."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"percentOfUnitFactors\":25}",
+      "typed": null,
+      "source_urls": [
+        "https://publications.saskatchewan.ca/api/v1/products/1005/formats/1647/download"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "The Condominium Property Regulations, 2001 (C-26.1 Reg 2), Appendix Part II default bylaws (https://publications.saskatchewan.ca/api/v1/products/1005/formats/1647/download) bylaw 22(2)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Default bylaw; the Act sets none."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"minHoursLater\":168,\"noQuorum\":true}",
+      "typed": null,
+      "source_urls": [
+        "https://publications.saskatchewan.ca/api/v1/products/1005/formats/1647/download"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "The Condominium Property Regulations, 2001 (C-26.1 Reg 2), Appendix Part II default bylaws (https://publications.saskatchewan.ca/api/v1/products/1005/formats/1647/download) bylaw 22(3),(4)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Not present within 30 minutes: adjourned to the corresponding day next week, same place and time; at the adjourned meeting those present or by proxy are the quorum. Default bylaw."
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":true,\"cannotBeProxy\":\"the property manager or any other employee of the corporation (subject to regulations)\",\"form\":\"written/printed form; standing appointment valid at most 6 months, or for a specific meeting/resolution; revocable at any time; must be given to a board member soon after signing\",\"limit\":null,\"retention\":\"proxies kept for the longer of 90 days after expiry and 90 days after the meeting\"}",
+      "typed": null,
+      "source_urls": [
+        "https://publications.saskatchewan.ca/api/v1/products/421/formats/483/download"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "The Condominium Property Act, 1993, S.S. c. C-26.1 (consolidated incl. 2024 c.4) (https://publications.saskatchewan.ca/api/v1/products/421/formats/483/download) s.41.1",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "No cap per proxy holder found."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":true,\"detail\":\"An AGM may be convened by telephone/electronic means that lets all participants communicate adequately, unless the bylaws prohibit it. Electronic voting itself is not specified in the sections read.\"}",
+      "typed": null,
+      "source_urls": [
+        "https://publications.saskatchewan.ca/api/v1/products/421/formats/483/download"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "The Condominium Property Act, 1993, S.S. c. C-26.1 (consolidated incl. 2024 c.4) (https://publications.saskatchewan.ca/api/v1/products/421/formats/483/download) s.40(4)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"deadlineDays\":45,\"percentOfUnitFactors\":25}",
+      "typed": null,
+      "source_urls": [
+        "https://publications.saskatchewan.ca/api/v1/products/1005/formats/1647/download"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "The Condominium Property Regulations, 2001 (C-26.1 Reg 2), Appendix Part II default bylaws (https://publications.saskatchewan.ca/api/v1/products/1005/formats/1647/download) bylaw 20",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Owner or mortgagee (or written agent) may inspect books of account and the minutes of annual and general meetings at reasonable times (default bylaw 17(1)(e),(f))",
+      "typed": null,
+      "source_urls": [
+        "https://publications.saskatchewan.ca/api/v1/products/1005/formats/1647/download"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "The Condominium Property Regulations, 2001 (C-26.1 Reg 2), Appendix Part II default bylaws (https://publications.saskatchewan.ca/api/v1/products/1005/formats/1647/download) bylaw 17",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not found"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not found in sections read (proxies: 90 days)"
+    }
+  ]
+}

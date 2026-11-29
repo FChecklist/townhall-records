@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "id": "in-kerala-registered-society-residents-association",
+  "pack_version": 1,
+  "country": "IN",
+  "country_name": "India",
+  "states": [
+    "KL"
+  ],
+  "state_name": "Kerala",
+  "body_type": "registered-society-residents-association",
+  "body_type_label": "Registered society (residents' association)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-countries",
+    "file": "MASTER-countries.csv",
+    "records": [
+      49
+    ],
+    "line_a_id": null
+  },
+  "notes": "Verify whether Act 14 of 2025 has been notified and supersedes the 1955 Act. Quorum and notice not found (s.7 covers general meetings/minutes; text not retrieved). | registered_societies_count: not found | count_year_and_source: not found",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Travancore-Cochin Literary, Scientific and Charitable Societies Registration Act 1955 (Kerala Act 12 of 1955; excludes Malabar); Kerala Societies Registration Act 2025 (Act 14 of 2025) enacted, commencement not verified",
+      "typed": null,
+      "source_urls": [
+        "https://prsindia.org/files/bills_acts/acts_states/kerala/2025/Act14of2025KL.pdf"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "gap_marker",
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "1955 / 2025",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "First general meeting within 18 months of registration, then at least once each calendar year with not more than 15 months between meetings (secondary text of the Act)",
+      "typed": null,
+      "source_urls": [
+        "https://prsindia.org/files/bills_acts/acts_states/kerala/2025/Act14of2025KL.pdf"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "1955 / 2025",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "1955 / 2025",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "1955 / 2025",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "1955 / 2025",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "empty_cell",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "1955 / 2025",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "1955 / 2025",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "1955 / 2025",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "1955 / 2025",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Minimum 3 governing body members; elections at annual meeting per society rules; list filed with Registrar within 14 days of registration",
+      "typed": null,
+      "source_urls": [
+        "https://prsindia.org/files/bills_acts/acts_states/kerala/2025/Act14of2025KL.pdf"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "1955 / 2025",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "1955 / 2025",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "1955 / 2025",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Registrar of Societies / District Registrar",
+      "typed": null,
+      "source_urls": [
+        "https://prsindia.org/files/bills_acts/acts_states/kerala/2025/Act14of2025KL.pdf"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "1955 / 2025",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    }
+  ]
+}

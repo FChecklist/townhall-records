@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "id": "za-national-dispute-regulator-for-all-community-schemes-sectional-title",
+  "pack_version": 1,
+  "country": "ZA",
+  "country_name": "South Africa",
+  "states": [],
+  "state_name": null,
+  "body_type": "dispute-regulator-for-all-community-schemes-sectional-title",
+  "body_type_label": "Dispute regulator for all community schemes (sectional title; HOAs; retirement schemes; share block)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-countries",
+    "file": "MASTER-countries.csv",
+    "records": [
+      99
+    ],
+    "line_a_id": null
+  },
+  "notes": "Search-result snippets only (law-firm commentary and judgments); CSOS Act text not opened. STATISTIC: CSOS 2024/25 annual report as quoted by Pretoria News: 37613 registered community schemes at 31 March 2025 (2448 registered in that year); estimated universe about 70000; CSOS launched verification project Feb 2025 as database inaccurate (https://pretorianews.co.za/business/property/2026-03-04-how-the-rapid-growth-of-community-schemes-is-outstripping-governance-support-in-south-africa). Secondary quote; original PDF not read. | Procedure: Conciliation s 47 then adjudication s 48; appeal to High Court on law only s 57",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Community Schemes Ombud Service Act 9 of 2011 ss 38 47 48 57 and CSOS Regulations 2016 reg 19",
+      "typed": null,
+      "source_urls": [
+        "https://www.cliffedekkerhofmeyr.com/en/news/publications/2020/dispute/dispute-resolution-alert-5-february-Community-Schemes-Ombud-Who-can-they-help.html"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2020",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "not_applicable (regulator)",
+      "typed": null,
+      "source_urls": [
+        "https://www.cliffedekkerhofmeyr.com/en/news/publications/2020/dispute/dispute-resolution-alert-5-february-Community-Schemes-Ombud-Who-can-they-help.html"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2020",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "not_applicable",
+      "typed": null,
+      "source_urls": [
+        "https://www.cliffedekkerhofmeyr.com/en/news/publications/2020/dispute/dispute-resolution-alert-5-february-Community-Schemes-Ombud-Who-can-they-help.html"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2020",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "not_applicable",
+      "typed": null,
+      "source_urls": [
+        "https://www.cliffedekkerhofmeyr.com/en/news/publications/2020/dispute/dispute-resolution-alert-5-february-Community-Schemes-Ombud-Who-can-they-help.html"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2020",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "not_applicable",
+      "typed": null,
+      "source_urls": [
+        "https://www.cliffedekkerhofmeyr.com/en/news/publications/2020/dispute/dispute-resolution-alert-5-february-Community-Schemes-Ombud-Who-can-they-help.html"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2020",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "not_applicable",
+      "typed": null,
+      "source_urls": [
+        "https://www.cliffedekkerhofmeyr.com/en/news/publications/2020/dispute/dispute-resolution-alert-5-february-Community-Schemes-Ombud-Who-can-they-help.html"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2020",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "not_applicable",
+      "typed": null,
+      "source_urls": [
+        "https://www.cliffedekkerhofmeyr.com/en/news/publications/2020/dispute/dispute-resolution-alert-5-february-Community-Schemes-Ombud-Who-can-they-help.html"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2020",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "not_applicable",
+      "typed": null,
+      "source_urls": [
+        "https://www.cliffedekkerhofmeyr.com/en/news/publications/2020/dispute/dispute-resolution-alert-5-february-Community-Schemes-Ombud-Who-can-they-help.html"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2020",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "value",
+      "text": "not_applicable",
+      "typed": null,
+      "source_urls": [
+        "https://www.cliffedekkerhofmeyr.com/en/news/publications/2020/dispute/dispute-resolution-alert-5-february-Community-Schemes-Ombud-Who-can-they-help.html"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2020",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "not_applicable",
+      "typed": null,
+      "source_urls": [
+        "https://www.cliffedekkerhofmeyr.com/en/news/publications/2020/dispute/dispute-resolution-alert-5-february-Community-Schemes-Ombud-Who-can-they-help.html"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2020",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Any person may apply to the Ombud (s 38) for disputes including meeting/election/record disputes; application by physical delivery or electronically (reg 19)",
+      "typed": null,
+      "source_urls": [
+        "https://www.cliffedekkerhofmeyr.com/en/news/publications/2020/dispute/dispute-resolution-alert-5-february-Community-Schemes-Ombud-Who-can-they-help.html"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2020",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "not_applicable",
+      "typed": null,
+      "source_urls": [
+        "https://www.cliffedekkerhofmeyr.com/en/news/publications/2020/dispute/dispute-resolution-alert-5-february-Community-Schemes-Ombud-Who-can-they-help.html"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2020",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "CSOS (Community Schemes Ombud Service); adjudicators",
+      "typed": null,
+      "source_urls": [
+        "https://www.cliffedekkerhofmeyr.com/en/news/publications/2020/dispute/dispute-resolution-alert-5-february-Community-Schemes-Ombud-Who-can-they-help.html"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2020",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    }
+  ]
+}

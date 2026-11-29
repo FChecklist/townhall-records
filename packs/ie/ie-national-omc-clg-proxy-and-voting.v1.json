@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "id": "ie-national-omc-clg-proxy-and-voting",
+  "pack_version": 1,
+  "country": "IE",
+  "country_name": "Ireland",
+  "states": [],
+  "state_name": null,
+  "body_type": "omc-clg-proxy-and-voting",
+  "body_type_label": "OMC (CLG) proxy and voting",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-countries",
+    "file": "MASTER-countries.csv",
+    "records": [
+      93
+    ],
+    "line_a_id": null
+  },
+  "notes": "Default show of hands, one vote per member present; poll one vote per share (s.188(2)); company with no shares: constitution governs (not verified). Member with unpaid sums immediately payable on shares cannot vote (s.188(6)). Unit-based voting for OMCs under MUD Act s.14/15.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Companies Act 2014 s.183, s.184, s.188, s.189; MUD Act s.1(5)",
+      "typed": null,
+      "source_urls": [
+        "https://revisedacts.lawreform.ie/eli/2014/act/38/section/183/revised/en/html"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2014 (as amended to 2024)",
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2014 (as amended to 2024)",
+      "verified_how": "read_statute",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2014 (as amended to 2024)",
+      "verified_how": "read_statute",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2014 (as amended to 2024)",
+      "verified_how": "read_statute",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2014 (as amended to 2024)",
+      "verified_how": "read_statute",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Any member may appoint a proxy (need not be a member) with same speaking/voting rights; one proxy per meeting unless constitution allows more; written, signed; deposit at least 48 hours before meeting or poll, constitution may shorten; electronic delivery allowed; statutory form s.184 (s.183)",
+      "typed": null,
+      "source_urls": [
+        "https://revisedacts.lawreform.ie/eli/2014/act/38/section/183/revised/en/html"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2014 (as amended to 2024)",
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2014 (as amended to 2024)",
+      "verified_how": "read_statute",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Votes from members joining electronically allowed in electronic/hybrid meetings (s.176A); show of hands online only if chair can verify voters (s.187)",
+      "typed": null,
+      "source_urls": [
+        "https://revisedacts.lawreform.ie/eli/2014/act/38/section/183/revised/en/html"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2014 (as amended to 2024)",
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2014 (as amended to 2024)",
+      "verified_how": "read_statute",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2014 (as amended to 2024)",
+      "verified_how": "read_statute",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2014 (as amended to 2024)",
+      "verified_how": "read_statute",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2014 (as amended to 2024)",
+      "verified_how": "read_statute",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2014 (as amended to 2024)",
+      "verified_how": "read_statute",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    }
+  ]
+}

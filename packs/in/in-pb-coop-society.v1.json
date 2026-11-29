@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "id": "in-pb-coop-society",
+  "pack_version": 1,
+  "country": "IN",
+  "country_name": "India",
+  "states": [
+    "PB"
+  ],
+  "state_name": "Punjab",
+  "body_type": "any",
+  "body_type_label": "Punjab co-operative (housing) society (Punjab Co-operative Societies Act 1961 + Rules 1963)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/india-b.json",
+    "records": [],
+    "line_a_id": "in-pb-coop-society"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Punjab Co-operative Societies Act, 1961",
+      "typed": null,
+      "source_urls": [
+        "https://punjabcooperation.punjab.gov.in/sites/default/files/documents/Pb-Coop-Soc-act-1961-v3.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Punjab Co-operative Societies Act 1961, Punjab Cooperation Dept consolidated copy https://punjabcooperation.punjab.gov.in/sites/default/files/documents/Pb-Coop-Soc-act-1961-v3.pdf ss.18, 19, 24-26",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Read ss.17-19, 23-26. s.24 AGM (as substituted 2014), s.25 special general meetings, s.26 committee elections (2014 and 2017 amendments), s.18 one vote, s.19 no proxy."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Punjab Co-operative Societies Rules, 1963",
+      "typed": null,
+      "source_urls": [
+        "https://punjabcooperation.punjab.gov.in/sites/default/files/documents/Pb-Coop-Soc-rules-1963-v3.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Punjab Co-operative Societies Rules 1963, Punjab Cooperation Dept copy https://punjabcooperation.punjab.gov.in/sites/default/files/documents/Pb-Coop-Soc-rules-1963-v3.pdf rule 80, Appendix B, Appendix C",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Rule 80 (special rule for societies with working capital over Rs 50,000: 15 days' clear notice); Appendix B (minimum content of bye-laws under rule 8: special meetings, quorum, majority); Appendix C (election rules: secret ballot, returning officer)."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not read",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: Registered bye-laws of an individual housing society (set notice, requisition share if different) - society-specific."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-general-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":15}",
+      "typed": null,
+      "source_urls": [
+        "https://punjabcooperation.punjab.gov.in/sites/default/files/documents/Pb-Coop-Soc-rules-1963-v3.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Punjab Co-operative Societies Rules 1963, Punjab Cooperation Dept copy https://punjabcooperation.punjab.gov.in/sites/default/files/documents/Pb-Coop-Soc-rules-1963-v3.pdf rule 80; Appendix C Part II rule 1",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Rule 80(i): at least fifteen days' clear notice with date, place, time and agenda, for a society whose working capital exceeds Rs 50,000; the Registrar may allow shorter notice. Appendix C Part II election-by-special-meeting: at least 15 days' notice."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "committee-meeting",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Punjab Co-operative Societies Rules 1963, Punjab Cooperation Dept copy https://punjabcooperation.punjab.gov.in/sites/default/files/documents/Pb-Coop-Soc-rules-1963-v3.pdf rule 80",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Rule 80(i) uses 'general body/committee' with a slash and then 'seven days for any smaller body'; the reading for committee meetings is unclear. Left blank."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special-general-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":15}",
+      "typed": null,
+      "source_urls": [
+        "https://punjabcooperation.punjab.gov.in/sites/default/files/documents/Pb-Coop-Soc-rules-1963-v3.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Punjab Co-operative Societies Rules 1963, Punjab Cooperation Dept copy https://punjabcooperation.punjab.gov.in/sites/default/files/documents/Pb-Coop-Soc-rules-1963-v3.pdf rule 80",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Same Rule 80 notice."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"committee\":\"1/3 of committee members\",\"generalMeeting\":\"1/4 of members or 500 whichever is less\"}",
+      "typed": null,
+      "source_urls": [
+        "https://punjabcooperation.punjab.gov.in/sites/default/files/documents/Pb-Coop-Soc-rules-1963-v3.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Punjab Co-operative Societies Rules 1963, Punjab Cooperation Dept copy https://punjabcooperation.punjab.gov.in/sites/default/files/documents/Pb-Coop-Soc-rules-1963-v3.pdf Appendix B Part C",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "This is the minimum bye-law content required by rule 8; a society's registered bye-laws may use these figures."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"noQuorum\":true,\"rule\":\"if no quorum within one hour the meeting is adjourned and reconvened after due notice; if still no quorum within one hour at the reconvened meeting, the members present form the quorum\"}",
+      "typed": null,
+      "source_urls": [
+        "https://punjabcooperation.punjab.gov.in/sites/default/files/documents/Pb-Coop-Soc-rules-1963-v3.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Punjab Co-operative Societies Rules 1963, Punjab Cooperation Dept copy https://punjabcooperation.punjab.gov.in/sites/default/files/documents/Pb-Coop-Soc-rules-1963-v3.pdf Appendix B Part A, rule 6",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":false}",
+      "typed": null,
+      "source_urls": [
+        "https://punjabcooperation.punjab.gov.in/sites/default/files/documents/Pb-Coop-Soc-act-1961-v3.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Punjab Co-operative Societies Act 1961, Punjab Cooperation Dept consolidated copy https://punjabcooperation.punjab.gov.in/sites/default/files/documents/Pb-Coop-Soc-act-1961-v3.pdf s.19",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "A member exercises the vote in person; no proxy. Exception: a society that is a member of another society appoints one eligible member to vote."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not read / not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not read"
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not read / not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not read; rule 77-78 cover public-document inspection, not membership rights"
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not read / not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not read"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not read / not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not read"
+    }
+  ]
+}

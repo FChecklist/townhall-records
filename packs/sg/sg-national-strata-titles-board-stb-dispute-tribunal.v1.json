@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "id": "sg-national-strata-titles-board-stb-dispute-tribunal",
+  "pack_version": 1,
+  "country": "SG",
+  "country_name": "Singapore",
+  "states": [],
+  "state_name": null,
+  "body_type": "strata-titles-board-stb-dispute-tribunal",
+  "body_type_label": "Strata Titles Board (STB) - dispute tribunal",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-countries",
+    "file": "MASTER-countries.csv",
+    "records": [
+      111
+    ],
+    "line_a_id": null
+  },
+  "notes": "judiciary STB pages and SSO not reachable; s 98(1) and s 101(1) from case-law and BCA guidance search summaries (elitigation.sg 2007 SGHC 190 and 2022 SGHC 290). Fees and time limits not_found.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "BMSMA s 101 (Strata Titles Boards); s 98(1) appeals; Land Titles (Strata) Act",
+      "typed": null,
+      "source_urls": [
+        "https://www1.bca.gov.sg/guidelines-and-requirements/common-issues-or-disputes-encountered-by-residents-in-private-estates/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2026",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "n/a",
+      "typed": null,
+      "source_urls": [
+        "https://www1.bca.gov.sg/guidelines-and-requirements/common-issues-or-disputes-encountered-by-residents-in-private-estates/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2026",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "n/a",
+      "typed": null,
+      "source_urls": [
+        "https://www1.bca.gov.sg/guidelines-and-requirements/common-issues-or-disputes-encountered-by-residents-in-private-estates/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2026",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "n/a",
+      "typed": null,
+      "source_urls": [
+        "https://www1.bca.gov.sg/guidelines-and-requirements/common-issues-or-disputes-encountered-by-residents-in-private-estates/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2026",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "n/a",
+      "typed": null,
+      "source_urls": [
+        "https://www1.bca.gov.sg/guidelines-and-requirements/common-issues-or-disputes-encountered-by-residents-in-private-estates/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2026",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "n/a",
+      "typed": null,
+      "source_urls": [
+        "https://www1.bca.gov.sg/guidelines-and-requirements/common-issues-or-disputes-encountered-by-residents-in-private-estates/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2026",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "n/a",
+      "typed": null,
+      "source_urls": [
+        "https://www1.bca.gov.sg/guidelines-and-requirements/common-issues-or-disputes-encountered-by-residents-in-private-estates/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2026",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "n/a",
+      "typed": null,
+      "source_urls": [
+        "https://www1.bca.gov.sg/guidelines-and-requirements/common-issues-or-disputes-encountered-by-residents-in-private-estates/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2026",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "value",
+      "text": "n/a",
+      "typed": null,
+      "source_urls": [
+        "https://www1.bca.gov.sg/guidelines-and-requirements/common-issues-or-disputes-encountered-by-residents-in-private-estates/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2026",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "n/a",
+      "typed": null,
+      "source_urls": [
+        "https://www1.bca.gov.sg/guidelines-and-requirements/common-issues-or-disputes-encountered-by-residents-in-private-estates/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2026",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Owner or MCST may apply to STB to settle disputes incl. convening meetings or invalidating resolutions (s 101(1))",
+      "typed": null,
+      "source_urls": [
+        "https://www1.bca.gov.sg/guidelines-and-requirements/common-issues-or-disputes-encountered-by-residents-in-private-estates/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2026",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "STB orders appealable to High Court on point of law only (s 98(1))",
+      "typed": null,
+      "source_urls": [
+        "https://www1.bca.gov.sg/guidelines-and-requirements/common-issues-or-disputes-encountered-by-residents-in-private-estates/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2026",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Strata Titles Boards, quasi-judicial; BCA administers; Commissioner of Buildings (COB) oversees BMSMA",
+      "typed": null,
+      "source_urls": [
+        "https://www1.bca.gov.sg/guidelines-and-requirements/common-issues-or-disputes-encountered-by-residents-in-private-estates/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2026",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    }
+  ]
+}

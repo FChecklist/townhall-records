@@ -1,0 +1,311 @@
+{
+  "schema_version": 1,
+  "id": "au-nsw-strata-schemes",
+  "pack_version": 1,
+  "country": "AU",
+  "country_name": "Australia",
+  "states": [
+    "NSW"
+  ],
+  "state_name": "New South Wales",
+  "body_type": "any",
+  "body_type_label": "New South Wales owners corporation (Strata Schemes Management Act 2015, Schedule 1 and Regulation 2016)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/australia-nz.json",
+    "records": [],
+    "line_a_id": "au-nsw-strata-schemes"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Strata Schemes Management Act 2015 (NSW), Schedule 1 (meetings) and Strata Schemes Management Regulation 2016 (reg 14B electronic voting)",
+      "typed": null,
+      "source_urls": [
+        "https://www.nsw.gov.au/housing-and-construction/strata/living/meetings",
+        "https://www.nsw.gov.au/housing-and-construction/strata/serving-on-a-committee/how-to-run-a-strata-meeting"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "NSW Government 'Strata meetings' page, https://www.nsw.gov.au/housing-and-construction/strata/living/meetings ; NSW Government 'How to run a strata meeting' page, https://www.nsw.gov.au/housing-and-construction/strata/serving-on-a-committee/how-to-run-a-strata-meeting",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "PRIMARY TEXT NOT READ. legislation.nsw.gov.au is behind a bot challenge and AustLII refuses automated access (it returns 'Access denied for AI crawlers'). Everything below comes from two NSW Government (Fair Trading) guidance pages; those pages show no clause numbers apart from reg 14B."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "https://www.fairtrading.nsw.gov.au (not opened)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: Community Land Management Act 2021 (NSW) - community, precinct and neighbourhood associations - was NOT read; a Fair Trading page on meetings for scheme associations appeared in search but was not opened"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-general-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":14}",
+      "typed": null,
+      "source_urls": [
+        "https://www.nsw.gov.au/housing-and-construction/strata/living/meetings",
+        "https://www.nsw.gov.au/housing-and-construction/strata/serving-on-a-committee/how-to-run-a-strata-meeting"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "NSW Government 'Strata meetings' page, https://www.nsw.gov.au/housing-and-construction/strata/living/meetings ; NSW Government 'How to run a strata meeting' page, https://www.nsw.gov.au/housing-and-construction/strata/serving-on-a-committee/how-to-run-a-strata-meeting",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Notice in writing with a detailed agenda and an explanation of the quorum. Tenants must get at least 7 days' notice of a tenant-representative election meeting, which must be called at least 14 days before the AGM."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "general-meeting-other",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":7}",
+      "typed": null,
+      "source_urls": [
+        "https://www.nsw.gov.au/housing-and-construction/strata/living/meetings",
+        "https://www.nsw.gov.au/housing-and-construction/strata/serving-on-a-committee/how-to-run-a-strata-meeting"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "NSW Government 'Strata meetings' page, https://www.nsw.gov.au/housing-and-construction/strata/living/meetings ; NSW Government 'How to run a strata meeting' page, https://www.nsw.gov.au/housing-and-construction/strata/serving-on-a-committee/how-to-run-a-strata-meeting",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": "strata-committee-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":3}",
+      "typed": null,
+      "source_urls": [
+        "https://www.nsw.gov.au/housing-and-construction/strata/serving-on-a-committee/how-to-run-a-strata-meeting"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "NSW Government 'How to run a strata meeting' page, https://www.nsw.gov.au/housing-and-construction/strata/serving-on-a-committee/how-to-run-a-strata-meeting",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Notify every owner (and the tenant representative, if any) at least 3 days before."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"alternatives\":\"25% or more of the people entitled to vote, OR eligible owners holding 25% or more of total unit entitlements\",\"strataCommittee\":\"at least half of the committee members\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.nsw.gov.au/housing-and-construction/strata/serving-on-a-committee/how-to-run-a-strata-meeting"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "NSW Government 'How to run a strata meeting' page, https://www.nsw.gov.au/housing-and-construction/strata/serving-on-a-committee/how-to-run-a-strata-meeting",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "The quorum must be reached within 30 minutes of the start time."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"minHoursLater\":168,\"noQuorum\":true}",
+      "typed": null,
+      "source_urls": [
+        "https://www.nsw.gov.au/housing-and-construction/strata/serving-on-a-committee/how-to-run-a-strata-meeting"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": "NSW Government 'How to run a strata meeting' page, https://www.nsw.gov.au/housing-and-construction/strata/serving-on-a-committee/how-to-run-a-strata-meeting",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": "Without a quorum the meeting can be postponed 7 days or the chairperson can decide that those present are a quorum; the postponed meeting is described as going ahead after 7 days even without a quorum. The Government pages and a search summary are not fully consistent on the exact trigger."
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":true,\"form\":\"prescribed form, given to the secretary; in schemes with more than 100 lots at least 24 hours before the meeting, otherwise before it starts\",\"limit\":\"20 lots or fewer: the nominee cannot already hold a proxy for another owner; more than 20 lots: nominee cannot hold proxies for more than 5% of lots\",\"other\":\"cannot be passed on; a building manager, strata agent or property manager cannot use a proxy for their own benefit; proxy has no effect if the owner votes personally\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.nsw.gov.au/housing-and-construction/strata/living/meetings",
+        "https://www.nsw.gov.au/housing-and-construction/strata/serving-on-a-committee/how-to-run-a-strata-meeting"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "NSW Government 'Strata meetings' page, https://www.nsw.gov.au/housing-and-construction/strata/living/meetings ; NSW Government 'How to run a strata meeting' page, https://www.nsw.gov.au/housing-and-construction/strata/serving-on-a-committee/how-to-run-a-strata-meeting",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Powers of attorney (non-family): one owner maximum in schemes of 20 lots or fewer, no more than 5% of owners in larger schemes."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":true,\"detail\":\"Allowed after the owners corporation passes a resolution; pre-meeting electronic votes and in-meeting votes are tallied together; if a motion is amended at the meeting, minutes must record this and how a voter can ask for a new meeting.\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.nsw.gov.au/housing-and-construction/strata/serving-on-a-committee/how-to-run-a-strata-meeting"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "NSW Government 'How to run a strata meeting' page, https://www.nsw.gov.au/housing-and-construction/strata/serving-on-a-committee/how-to-run-a-strata-meeting",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"meetingWithinDays\":14,\"percentOfUnitEntitlements\":25}",
+      "typed": null,
+      "source_urls": [
+        "https://www.nsw.gov.au/housing-and-construction/strata/living/meetings"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "NSW Government 'Strata meetings' page, https://www.nsw.gov.au/housing-and-construction/strata/living/meetings",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not read / not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not read"
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "value",
+      "text": "7",
+      "typed": null,
+      "source_urls": [
+        "https://www.nsw.gov.au/housing-and-construction/strata/living/meetings",
+        "https://www.nsw.gov.au/housing-and-construction/strata/serving-on-a-committee/how-to-run-a-strata-meeting"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "NSW Government 'Strata meetings' page, https://www.nsw.gov.au/housing-and-construction/strata/living/meetings ; NSW Government 'How to run a strata meeting' page, https://www.nsw.gov.au/housing-and-construction/strata/serving-on-a-committee/how-to-run-a-strata-meeting",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Secretary must give minutes of general meetings (and strata committee meetings) to all owners within 7 days; in large schemes only owners who request committee minutes need to receive them."
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not read / not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not read"
+    }
+  ]
+}

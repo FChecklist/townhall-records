@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "id": "gb-northern-ireland-owners-management-company-company-model-used-for-apartment-b",
+  "pack_version": 1,
+  "country": "GB",
+  "country_name": "United Kingdom",
+  "states": [
+    "NIR"
+  ],
+  "state_name": "Northern Ireland",
+  "body_type": "owners-management-company-company-model-used-for-apartment-b",
+  "body_type_label": "Owners management company (company model used for apartment blocks)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-countries",
+    "file": "MASTER-countries.csv",
+    "records": [
+      34
+    ],
+    "line_a_id": null
+  },
+  "notes": "Only s307 14-day notice confirmed by search; other values from general knowledge, flagged. NILC 2013 report recommended improving how management companies are run and discussed a simpler company form.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Companies Act 2006 c.46 Pt 13 (UK-wide; applies in NI) - residential management company limited by shares/guarantee",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/2006/46/section/307/data.htm"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2006",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "AGM no longer compulsory for private companies (NILC 2013 report para 5.17 notes this); general meetings per articles/Act",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/2006/46/section/307/data.htm"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2006",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "14 days for private company general meeting (s307); shorter if members agree",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/2006/46/section/307/data.htm"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2006",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Typically 2 members for multi-member company (s318) - from general knowledge, not verified in search",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/2006/46/section/307/data.htm"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "gap_marker",
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2006",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2006",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "empty_cell",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Right to appoint proxy (s324) - from general knowledge, not verified",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/2006/46/section/307/data.htm"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "gap_marker",
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2006",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2006",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2006",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2006",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Directors appointed per articles; not verified",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/2006/46/section/307/data.htm"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "gap_marker",
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2006",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Members holding minimum share of voting rights can requisition (s303; 5% per general knowledge, search snippets inconclusive); directors can call",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/2006/46/section/307/data.htm"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2006",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2006",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Companies House (company law); no residential-specific regulator found",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/2006/46/section/307/data.htm"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2006",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "id": "us-wa-ucioa",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "WA"
+  ],
+  "state_name": "Washington",
+  "body_type": "any",
+  "body_type_label": "Washington Uniform Common Interest Ownership Act (RCW 64.90) - condominiums, HOAs, co-ops",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/usa-b.json",
+    "records": [],
+    "line_a_id": "us-wa-ucioa"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[\"RCW 64.90 (WUCIOA)\",\"declaration\",\"organizational documents / bylaws\"]",
+      "typed": null,
+      "source_urls": [
+        "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90.445"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "RCW 64.90.445-.530 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90.445",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "WUCIOA covers condominiums, planned communities and cooperatives created after 1 July 2018 and (in part) older ones; older HOAs/condos also have RCW 64.38 and 64.34, which were NOT read."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual",
+      "status": "value",
+      "text": "{\"max\":50,\"min\":14}",
+      "typed": null,
+      "source_urls": [
+        "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90.445"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "RCW 64.90.445 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90.445",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Any method allowed by RCW 64.90.515; agenda must include proposed amendments and any proposal to remove a board member or owner-elected officer."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "board",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":14,\"note\":\"7 days for unforeseen urgent matters; no notice needed if in a schedule already given to owners\"}",
+      "typed": null,
+      "source_urls": [
+        "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90.445"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "RCW 64.90.445 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90.445",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Open to owners except limited executive sessions; owners get at least 15 minutes comment at start."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special",
+      "status": "value",
+      "text": "{\"max\":50,\"min\":14}",
+      "typed": null,
+      "source_urls": [
+        "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90.445"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "RCW 64.90.445 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90.445",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "owners holding at least 20% of the votes present at the start, in person, by proxy, remotely or by absentee ballot; documents may say otherwise",
+      "typed": null,
+      "source_urls": [
+        "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90.450"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "RCW 64.90.450(1) | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90.450",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Quorum then continues for the meeting."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "RCW 64.90.450 does not address adjourned meetings"
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":\"yes unless governing documents say otherwise\",\"expiry\":\"11 months unless the proxy states otherwise\",\"form\":\"directed or undirected, signed as under RCW 24.06.110; association must verify owner and proxy-holder identity; void if undated\",\"revocable\":\"by actual notice to secretary/presider or a later proxy\"}",
+      "typed": null,
+      "source_urls": [
+        "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90.455"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "RCW 64.90.455 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90.455",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Cap per holder not stated."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "yes - owners may vote electronically if they consent; association keeps retrievable records; remote attendees must be identity-verified",
+      "typed": null,
+      "source_urls": [
+        "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90.455"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "RCW 64.90.455, 64.90.445 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90.455",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "20% of the votes (or lower % in organizational documents)",
+      "typed": null,
+      "source_urls": [
+        "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90.445"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "RCW 64.90.445 | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90.445",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "owners may examine and copy records on 10 days' notice; access within 21 days even if redaction needed",
+      "typed": null,
+      "source_urls": [
+        "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90.495"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "RCW 64.90.495(2) | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90.495",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "no minutes deadline found; minutes of owner and board meetings must be kept"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"accounting_contracts_tax\":7,\"ballots_proxies_votingRecords\":1}",
+      "typed": null,
+      "source_urls": [
+        "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90.495"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "RCW 64.90.495(1) | https://app.leg.wa.gov/rcw/default.aspx?cite=64.90.495",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Minutes: no fixed period in the statute."
+    }
+  ]
+}

@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "id": "ca-prince-edward-island-any",
+  "pack_version": 1,
+  "country": "CA",
+  "country_name": "Canada",
+  "states": [
+    "PE"
+  ],
+  "state_name": "Prince Edward Island",
+  "body_type": "any",
+  "body_type_label": null,
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-countries",
+    "file": "MASTER-countries.csv",
+    "records": [
+      9
+    ],
+    "line_a_id": null
+  },
+  "notes": "Official PDF not fetchable (404/ENOTFOUND). Row mostly 'not found'.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condominium Act, RSPEI 1988, c. C-16",
+      "typed": null,
+      "source_urls": [
+        "https://www.princeedwardisland.ca/en/information/finance/condominium-corporation-registration-and-governance",
+        "https://bac-lac.wayback.archive-it.org/web/20061209205558/http:/gov.pe.ca/law/statutes/pdf/c-16.pdf"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": null,
+      "source_year": "not found",
+      "verified_how": "read_secondary_or_unreachable (derived: low-confidence per README)",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Act contents list sections on general meetings and quorum; text not found",
+      "typed": null,
+      "source_urls": [
+        "https://www.princeedwardisland.ca/en/information/finance/condominium-corporation-registration-and-governance",
+        "https://bac-lac.wayback.archive-it.org/web/20061209205558/http:/gov.pe.ca/law/statutes/pdf/c-16.pdf"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "gap_marker"
+      ],
+      "citation": null,
+      "source_year": "not found",
+      "verified_how": "read_secondary_or_unreachable (derived: low-confidence per README)",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "not found",
+      "verified_how": "read_secondary_or_unreachable (derived: low-confidence per README)",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "not found",
+      "verified_how": "read_secondary_or_unreachable (derived: low-confidence per README)",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "not found",
+      "verified_how": "read_secondary_or_unreachable (derived: low-confidence per README)",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "empty_cell",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "not found",
+      "verified_how": "read_secondary_or_unreachable (derived: low-confidence per README)",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "not found",
+      "verified_how": "read_secondary_or_unreachable (derived: low-confidence per README)",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "not found",
+      "verified_how": "read_secondary_or_unreachable (derived: low-confidence per README)",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "not found",
+      "verified_how": "read_secondary_or_unreachable (derived: low-confidence per README)",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Archived copy says by-laws can set meetings, quorum, functions of board (not read in full)",
+      "typed": null,
+      "source_urls": [
+        "https://www.princeedwardisland.ca/en/information/finance/condominium-corporation-registration-and-governance",
+        "https://bac-lac.wayback.archive-it.org/web/20061209205558/http:/gov.pe.ca/law/statutes/pdf/c-16.pdf"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "gap_marker"
+      ],
+      "citation": null,
+      "source_year": "not found",
+      "verified_how": "read_secondary_or_unreachable (derived: low-confidence per README)",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "not found",
+      "verified_how": "read_secondary_or_unreachable (derived: low-confidence per README)",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "PEI government page: owners may access management information and vote at general meetings on common property and bylaw changes",
+      "typed": null,
+      "source_urls": [
+        "https://www.princeedwardisland.ca/en/information/finance/condominium-corporation-registration-and-governance",
+        "https://bac-lac.wayback.archive-it.org/web/20061209205558/http:/gov.pe.ca/law/statutes/pdf/c-16.pdf"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": null,
+      "source_year": "not found",
+      "verified_how": "read_secondary_or_unreachable (derived: low-confidence per README)",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "not found",
+      "verified_how": "read_secondary_or_unreachable (derived: low-confidence per README)",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    }
+  ]
+}

@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "id": "in-dl-apartment-ownership-act",
+  "pack_version": 1,
+  "country": "IN",
+  "country_name": "India",
+  "states": [
+    "DL"
+  ],
+  "state_name": "Delhi",
+  "body_type": "any",
+  "body_type_label": "Delhi Apartment Ownership Act 1986 + Model Bye-laws for Association of Apartment Owners (Delhi Apartment Ownership Rules 1987)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/india-b.json",
+    "records": [],
+    "line_a_id": "in-dl-apartment-ownership-act"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Delhi Apartment Ownership Act, 1986 (Act 58 of 1986), s.15: every property has an Association of Apartment Owners; Administrator frames model bye-laws; the Association adopts them at its first meeting and may depart only with the Administrator's prior approval.",
+      "typed": null,
+      "source_urls": [
+        "https://dda.gov.in/sites/default/files/inline-files/thedelhiapartmentownershipact1986_1_compressed.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Delhi Apartment Ownership Act 1986 s.15(1)-(3); text read in DDA bare-act PDF Delhi Apartment Ownership Act 1986 bare act incl. Model Bye-laws of Delhi Apartment Owners' Association, https://dda.gov.in/sites/default/files/inline-files/thedelhiapartmentownershipact1986_1_compressed.pdf",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Section 15(3) lists what the model bye-laws must cover, including how general meetings are called and the quorum, election of a Board of Managers with one-third retiring each year."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Model Bye-laws of Association of Delhi Apartment Owners Association (part of the Delhi Apartment Ownership Rules 1987, in force from 17 Nov 1987, per secondary summaries)",
+      "typed": null,
+      "source_urls": [
+        "https://dda.gov.in/sites/default/files/inline-files/thedelhiapartmentownershipact1986_1_compressed.pdf",
+        "https://www.legitquest.com/act/delhi-apartment-ownership-act1986/26B9"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Delhi Apartment Ownership Act 1986 bare act incl. Model Bye-laws of Delhi Apartment Owners' Association, https://dda.gov.in/sites/default/files/inline-files/thedelhiapartmentownershipact1986_1_compressed.pdf, Model bye-laws 1-56; in-force date from legitquest summary https://www.legitquest.com/act/delhi-apartment-ownership-act1986/26B9 (not opened)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Full model bye-law text read (56 bye-laws, as printed in the DDA bare-act edition; OCR slightly garbled in places). Whether the Administrator later amended them was not checked."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_source_url",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Delhi apartment buildings are also commonly run by a Resident Welfare Association under the Societies Registration Act or as a co-operative group-housing society; those regimes are covered by separate packs. Which of the three is most common in Delhi was NOT verified."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-meeting-of-the-association-elects-the-board",
+      "status": "value",
+      "text": "{\"max\":7,\"min\":2}",
+      "typed": null,
+      "source_urls": [
+        "https://dda.gov.in/sites/default/files/inline-files/thedelhiapartmentownershipact1986_1_compressed.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Delhi Apartment Ownership Act 1986 bare act incl. Model Bye-laws of Delhi Apartment Owners' Association, https://dda.gov.in/sites/default/files/inline-files/thedelhiapartmentownershipact1986_1_compressed.pdf, bye-law 16",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Secretary mails or sends notice to every owner at least two days and not more than seven days before each annual or special meeting; copy also goes to the housing commissioner / Registrar"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "board-of-managers-regular-meeting",
+      "status": "value",
+      "text": "3",
+      "typed": null,
+      "source_urls": [
+        "https://dda.gov.in/sites/default/files/inline-files/thedelhiapartmentownershipact1986_1_compressed.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Delhi Apartment Ownership Act 1986 bare act incl. Model Bye-laws of Delhi Apartment Owners' Association, https://dda.gov.in/sites/default/files/inline-files/thedelhiapartmentownershipact1986_1_compressed.pdf, bye-law 27",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "notice to each manager personally or by mail at least three days before"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "board-special-meeting",
+      "status": "value",
+      "text": "3",
+      "typed": null,
+      "source_urls": [
+        "https://dda.gov.in/sites/default/files/inline-files/thedelhiapartmentownershipact1986_1_compressed.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Delhi Apartment Ownership Act 1986 bare act incl. Model Bye-laws of Delhi Apartment Owners' Association, https://dda.gov.in/sites/default/files/inline-files/thedelhiapartmentownershipact1986_1_compressed.pdf, bye-law 28",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special-meeting-of-the-association",
+      "status": "value",
+      "text": "{\"max\":7,\"min\":2}",
+      "typed": null,
+      "source_urls": [
+        "https://dda.gov.in/sites/default/files/inline-files/thedelhiapartmentownershipact1986_1_compressed.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Delhi Apartment Ownership Act 1986 bare act incl. Model Bye-laws of Delhi Apartment Owners' Association, https://dda.gov.in/sites/default/files/inline-files/thedelhiapartmentownershipact1986_1_compressed.pdf, bye-law 16",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "same notice rule as annual meetings"
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"note\":\"majority of owners in person; 'majority' is defined by votes, not heads\",\"percentOfVotesInPerson\":51}",
+      "typed": null,
+      "source_urls": [
+        "https://dda.gov.in/sites/default/files/inline-files/thedelhiapartmentownershipact1986_1_compressed.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Delhi Apartment Ownership Act 1986 bare act incl. Model Bye-laws of Delhi Apartment Owners' Association, https://dda.gov.in/sites/default/files/inline-files/thedelhiapartmentownershipact1986_1_compressed.pdf, bye-laws 10 and 3(f)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Quorum is 'presence in person of a majority of owners', and 'majority' means owners holding 51 per cent of the votes in accordance with the percentages assigned in the Declaration"
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"minHoursLater\":48,\"minOwnersInPerson\":2}",
+      "typed": null,
+      "source_urls": [
+        "https://dda.gov.in/sites/default/files/inline-files/thedelhiapartmentownershipact1986_1_compressed.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Delhi Apartment Ownership Act 1986 bare act incl. Model Bye-laws of Delhi Apartment Owners' Association, https://dda.gov.in/sites/default/files/inline-files/thedelhiapartmentownershipact1986_1_compressed.pdf, bye-law 17",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "If no quorum, those present may adjourn to not less than 48 hours later; if again no quorum, owners present in person (not fewer than two) form the quorum"
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":false,\"form\":null,\"limit\":null}",
+      "typed": null,
+      "source_urls": [
+        "https://dda.gov.in/sites/default/files/inline-files/thedelhiapartmentownershipact1986_1_compressed.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Delhi Apartment Ownership Act 1986 bare act incl. Model Bye-laws of Delhi Apartment Owners' Association, https://dda.gov.in/sites/default/files/inline-files/thedelhiapartmentownershipact1986_1_compressed.pdf, bye-laws 11 and 12",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Bye-law 11: votes shall be cast in person; bye-law 12 likewise says 'casting votes in person'"
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Delhi Apartment Ownership Act 1986 bare act incl. Model Bye-laws of Delhi Apartment Owners' Association, https://dda.gov.in/sites/default/files/inline-files/thedelhiapartmentownershipact1986_1_compressed.pdf, whole model bye-laws",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "No provision for electronic meetings or voting in the model bye-laws (read in full); the Act itself was not searched for it beyond s.15"
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"basis\":\"petition signed by a majority of owners (51% of votes) presented to the Secretary; or Board resolution; or Registrar/Commissioner request\",\"percentOfOwners\":51}",
+      "typed": null,
+      "source_urls": [
+        "https://dda.gov.in/sites/default/files/inline-files/thedelhiapartmentownershipact1986_1_compressed.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Delhi Apartment Ownership Act 1986 bare act incl. Model Bye-laws of Delhi Apartment Owners' Association, https://dda.gov.in/sites/default/files/inline-files/thedelhiapartmentownershipact1986_1_compressed.pdf, bye-law 15 and 3(f)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"auditedFinancialStatement\":\"open to inspection by any member in office hours; copy to Competent Authority by 15 August; published by 31 July; accompanied by list of owners and of loanees\",\"minutesAndRegisters\":\"not stated\"}",
+      "typed": null,
+      "source_urls": [
+        "https://dda.gov.in/sites/default/files/inline-files/thedelhiapartmentownershipact1986_1_compressed.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker",
+        "how_verified_not_recorded"
+      ],
+      "citation": "Delhi Apartment Ownership Act 1986 bare act incl. Model Bye-laws of Delhi Apartment Owners' Association, https://dda.gov.in/sites/default/files/inline-files/thedelhiapartmentownershipact1986_1_compressed.pdf, bye-law 48(3)-(5)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Numbering of this bye-law is inferred from OCR (it precedes bye-law 49)"
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Delhi Apartment Ownership Act 1986 bare act incl. Model Bye-laws of Delhi Apartment Owners' Association, https://dda.gov.in/sites/default/files/inline-files/thedelhiapartmentownershipact1986_1_compressed.pdf, bye-laws 18, 37",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "No deadline. Secretary keeps the minutes of Board and Association (bye-law 37); minutes of preceding meeting are read at the next (order of business, bye-law 18)"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Delhi Apartment Ownership Act 1986 bare act incl. Model Bye-laws of Delhi Apartment Owners' Association, https://dda.gov.in/sites/default/files/inline-files/thedelhiapartmentownershipact1986_1_compressed.pdf, whole model bye-laws",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "No retention period in the model bye-laws"
+    }
+  ]
+}

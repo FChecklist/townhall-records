@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "id": "us-nv-nrs-116",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "NV"
+  ],
+  "state_name": "Nevada",
+  "body_type": "any",
+  "body_type_label": "Nevada Common-Interest Ownership (NRS chapter 116) - HOAs, condominiums, co-operatives",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/usa-b.json",
+    "records": [],
+    "line_a_id": "us-nv-nrs-116"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[\"NRS chapter 116\",\"declaration\",\"bylaws\"]",
+      "typed": null,
+      "source_urls": [
+        "https://nevada.public.law/statutes/nrs_116.3108"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "NRS 116.3108-116.31175 | https://nevada.public.law/statutes/nrs_116.3108",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "One chapter governs condominiums, planned communities and co-operatives. Text read on nevada.public.law (mirror of the NRS); currency not independently checked."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual",
+      "status": "value",
+      "text": "{\"max\":60,\"min\":15}",
+      "typed": null,
+      "source_urls": [
+        "https://nevada.public.law/statutes/nrs_116.3108"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "NRS 116.3108(3) | https://nevada.public.law/statutes/nrs_116.3108",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Secretary or bylaw-named officer gives notice in the manner of NRS 116.31068 (not read); notice must include the agenda."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "board",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":10,\"note\":\"emergency: notice by mail if practicable, else hand delivery; bylaws may require longer\"}",
+      "typed": null,
+      "source_urls": [
+        "https://nevada.public.law/statutes/nrs_116.31083"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "NRS 116.31083(2),(4),(5) | https://nevada.public.law/statutes/nrs_116.31083",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Notice to owners per 116.31068 or in a newsletter; must give time, place and agenda."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special",
+      "status": "value",
+      "text": "{\"max\":60,\"min\":15}",
+      "typed": null,
+      "source_urls": [
+        "https://nevada.public.law/statutes/nrs_116.3108"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "NRS 116.3108(3) | https://nevada.public.law/statutes/nrs_116.3108",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "owners entitled to cast 20% of the votes, present in person, by proxy or by absentee ballot, unless governing documents say otherwise; executive board: majority of board votes",
+      "typed": null,
+      "source_urls": [
+        "https://nevada.public.law/statutes/nrs_116.3109"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "NRS 116.3109(1),(3),(4) | https://nevada.public.law/statutes/nrs_116.3109",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "No quorum needed to elect board members or when ballots are counted (116.31034(15)). Meetings follow Robert's Rules unless bylaws/board resolution say otherwise."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "if documents set a quorum higher than 20% and it is not met, those present in person or by proxy may adjourn to a date 48 hours to 30 days later; quorum is then deemed present at 20% of voting members, but only items on the original agenda may be acted on",
+      "typed": null,
+      "source_urls": [
+        "https://nevada.public.law/statutes/nrs_116.3109"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "NRS 116.3109(2) | https://nevada.public.law/statutes/nrs_116.3109",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":\"yes, unless declaration/bylaws prohibit, BUT never for electing or removing an executive-board member (master associations of time-shares excepted)\",\"expiry\":\"ends when that meeting and recesses conclude\",\"form\":\"dated; not revocable-without-notice; names the meeting (incl. recess) and each agenda item with for/against instruction (blank only if used just for quorum); holder discloses number of proxies at start; void if rules broken\",\"revocable\":\"only by actual notice (rest of sentence not read)\",\"who\":\"immediate family member, resident tenant, another resident owner, or an authorised delegate/representative\"}",
+      "typed": null,
+      "source_urls": [
+        "https://nevada.public.law/statutes/nrs_116.311"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker",
+        "how_verified_not_recorded"
+      ],
+      "citation": "NRS 116.311(3)-(8) | https://nevada.public.law/statutes/nrs_116.311",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "yes - a vote without a meeting may be by electronic or paper ballot unless the declaration/bylaws prohibit; absentee ballot must be verifiable as cast by the owner",
+      "typed": null,
+      "source_urls": [
+        "https://nevada.public.law/statutes/nrs_116.311"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "NRS 116.311(9),(2)(e) | https://nevada.public.law/statutes/nrs_116.311",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Electronic notice rules in 116.31068 not read."
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "10% of the votes or any lower % set in the bylaws",
+      "typed": null,
+      "source_urls": [
+        "https://nevada.public.law/statutes/nrs_116.3108"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "NRS 116.3108(2) | https://nevada.public.law/statutes/nrs_116.3108",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "on written request the board makes records available for review at its business office (within 60 miles) in working hours; copies of the financial statement, budgets and reserve study within 21 days, with a $25/day penalty for delay",
+      "typed": null,
+      "source_urls": [
+        "https://nevada.public.law/statutes/nrs_116.31175"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "NRS 116.31175(1)-(4) | https://nevada.public.law/statutes/nrs_116.31175",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Exceptions: personnel records, other owners' records, drafts not yet on an agenda."
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "value",
+      "text": "30",
+      "typed": null,
+      "source_urls": [
+        "https://nevada.public.law/statutes/nrs_116.3108"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "NRS 116.3108(5),(8) | https://nevada.public.law/statutes/nrs_116.3108",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Owner-meeting minutes or a summary must be made available within 30 days after the meeting; kept until the community is terminated"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "value",
+      "text": "owner-meeting minutes kept until the common-interest community is terminated",
+      "typed": null,
+      "source_urls": [
+        "https://nevada.public.law/statutes/nrs_116.3108"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "NRS 116.3108(8) | https://nevada.public.law/statutes/nrs_116.3108",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "other record periods not read"
+    }
+  ]
+}

@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "id": "us-dc-condominium-act",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "DC"
+  ],
+  "state_name": "District of Columbia",
+  "body_type": "any",
+  "body_type_label": "District of Columbia Condominium Act (D.C. Code 42-1901.01 et seq.)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/usa-b.json",
+    "records": [],
+    "line_a_id": "us-dc-condominium-act"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[\"D.C. Code 42-1903.01 to 42-1903.14\",\"condominium instruments (declaration, bylaws)\"]",
+      "typed": null,
+      "source_urls": [
+        "https://code.dccouncil.gov/us/dc/council/code/sections/42-1903.03"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "42-1903.03 | https://code.dccouncil.gov/us/dc/council/code/sections/42-1903.03",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Unit owners' association; may be incorporated (then nonprofit law also applies; not read)."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":21,\"note\":\"7 days for any other meeting\"}",
+      "typed": null,
+      "source_urls": [
+        "https://code.dccouncil.gov/us/dc/council/code/sections/42-1903.03"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "42-1903.03(a),(e) | https://code.dccouncil.gov/us/dc/council/code/sections/42-1903.03",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "US mail to unit address (plus one designated address) or hand delivery certified in writing; electronic notice only to owners who request it and waive mail/hand delivery."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "board",
+      "status": "value",
+      "text": "notice with time, date and place furnished to owners who ask and published where owners will see it; emergency meetings: reasonable notice given at the same time as to board",
+      "typed": null,
+      "source_urls": [
+        "https://code.dccouncil.gov/us/dc/council/code/sections/42-1903.03"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "42-1903.03(b) | https://code.dccouncil.gov/us/dc/council/code/sections/42-1903.03",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Open to owners; executive session only for listed topics."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":7}",
+      "typed": null,
+      "source_urls": [
+        "https://code.dccouncil.gov/us/dc/council/code/sections/42-1903.03"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "42-1903.03(a) | https://code.dccouncil.gov/us/dc/council/code/sections/42-1903.03",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "more than 33 1/3% of the votes present at the beginning of the meeting; bylaws may require more or less but not below 25%. Executive board: half of its votes.",
+      "typed": null,
+      "source_urls": [
+        "https://code.dccouncil.gov/us/dc/council/code/sections/42-1903.04"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "42-1903.04 | https://code.dccouncil.gov/us/dc/council/code/sections/42-1903.04",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Quorum then persists until adjournment."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "no adjourned-meeting rule found in 42-1903.04"
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":\"yes; applies notwithstanding contrary instruments\",\"expiry\":\"ends on final adjournment of the first meeting held on or after its date (continues through recess/temporary adjournment)\",\"form\":\"dated and signed; each signature witnessed by a person who signs full name and address, else void; void if purporting to be revocable without notice\",\"revocable\":\"by actual notice to the presiding person from the owner or a co-owner\"}",
+      "typed": null,
+      "source_urls": [
+        "https://code.dccouncil.gov/us/dc/council/code/sections/42-1903.05"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "42-1903.05(d) | https://code.dccouncil.gov/us/dc/council/code/sections/42-1903.05",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "yes if the executive board authorises it and the process verifies the vote/proxy is authorised",
+      "typed": null,
+      "source_urls": [
+        "https://code.dccouncil.gov/us/dc/council/code/sections/42-1903.05"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "42-1903.05(g) | https://code.dccouncil.gov/us/dc/council/code/sections/42-1903.05",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Meetings by telephone/conference allowed (42-1903.03(f), text partly read)."
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified"
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "owner in good standing (or agent) may examine and copy books, member list and financial records for a proper purpose on reasonable hours; minutes on 5 days' written notice naming the minutes; audit on request of owners of 33 1/3% of the votes",
+      "typed": null,
+      "source_urls": [
+        "https://code.dccouncil.gov/us/dc/council/code/sections/42-1903.14"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "42-1903.14, 42-1903.03(b) | https://code.dccouncil.gov/us/dc/council/code/sections/42-1903.14",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified"
+    }
+  ]
+}

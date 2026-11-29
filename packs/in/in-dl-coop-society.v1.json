@@ -1,0 +1,350 @@
+{
+  "schema_version": 1,
+  "id": "in-dl-coop-society",
+  "pack_version": 1,
+  "country": "IN",
+  "country_name": "India",
+  "states": [
+    "DL"
+  ],
+  "state_name": "Delhi",
+  "body_type": "any",
+  "body_type_label": "Delhi Co-operative Societies Act 2003 + Delhi Co-operative Societies Rules 2007 (co-operative group housing societies)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/india-b.json",
+    "records": [],
+    "line_a_id": "in-dl-coop-society"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Delhi Co-operative Societies Act, 2003",
+      "typed": null,
+      "source_urls": [
+        "https://kangra.bank.in/linksfiles/dcsact2003.htm"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Delhi Co-operative Societies Act 2003 (text as extracted from the Registrar's site, https://kangra.bank.in/linksfiles/dcsact2003.htm), ss.23-35",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Sections read: 23-26 (members, votes, in-person voting), 31 (annual meeting), 33 (special meeting), 35 (committee). The extract is an older web copy of the Act; later amendments (e.g. Delhi Co-operative Societies (Amendment) Act 2011) were not all checked."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Delhi Co-operative Societies Rules, 2007 (Rules 46-60 and Schedule II)",
+      "typed": null,
+      "source_urls": [
+        "https://faolex.fao.org/docs/pdf/ind90616.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Delhi Co-operative Societies Rules 2007, https://faolex.fao.org/docs/pdf/ind90616.pdf, rr.46-55, 60, Schedule II",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Full text of rr.46-55, 60 and Schedule II (conduct of election) read in the official PDF."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Society's own registered bye-laws",
+      "typed": null,
+      "source_urls": [
+        "https://faolex.fao.org/docs/pdf/ind90616.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Delhi Co-operative Societies Rules 2007, https://faolex.fao.org/docs/pdf/ind90616.pdf, rr.48, 53",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Rule 48 quorum overrides bye-laws ('notwithstanding anything in the bye-laws'); rule 53 puts the election procedure in Schedule II over bye-laws; other points are subject to the society's bye-laws."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-general-body-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":15}",
+      "typed": null,
+      "source_urls": [
+        "https://faolex.fao.org/docs/pdf/ind90616.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Delhi Co-operative Societies Rules 2007, https://faolex.fao.org/docs/pdf/ind90616.pdf, r.51(1),(4)-(6)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Not less than fifteen days' notice in writing. Delivered personally, by post under certificate of posting (deemed served after 48 hours) or registered courier; the audited balance sheet, P&L, audit objections and committee report go with the notice. An omission to give notice, in the Registrar's opinion, does not invalidate proceedings."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "committee-meeting",
+      "status": "value",
+      "text": "5",
+      "typed": null,
+      "source_urls": [
+        "https://faolex.fao.org/docs/pdf/ind90616.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Delhi Co-operative Societies Rules 2007, https://faolex.fao.org/docs/pdf/ind90616.pdf, r.60(3)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Written notice at least five days before, served personally or by post under certificate of posting; an emergent meeting needs hand delivery at least 24 hours before"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "first-general-body-meeting",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: use annual / special notice rules"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special-general-body-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":7}",
+      "typed": null,
+      "source_urls": [
+        "https://faolex.fao.org/docs/pdf/ind90616.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Delhi Co-operative Societies Rules 2007, https://faolex.fao.org/docs/pdf/ind90616.pdf, r.51(2)-(3)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Not less than seven days' notice in writing; where the Registrar calls the meeting he fixes the notice period"
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"fractionOfMembers\":\"one-third of members on date of notice\",\"minimumMembersIfSmall\":10,\"smallSocietyThreshold\":30}",
+      "typed": null,
+      "source_urls": [
+        "https://faolex.fao.org/docs/pdf/ind90616.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Delhi Co-operative Societies Rules 2007, https://faolex.fao.org/docs/pdf/ind90616.pdf, r.48(1)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Quorum overrides the bye-laws; if a society has 30 or fewer members the quorum is a minimum of 10"
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"adjournAfterMinutes\":30,\"adjournedForMinutes\":15,\"adjournedNeedsQuorum\":false,\"exception\":\"a meeting called on members' requisition (not the Registrar's) stands DISSOLVED instead of adjourned if quorum is missing\"}",
+      "typed": null,
+      "source_urls": [
+        "https://faolex.fao.org/docs/pdf/ind90616.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Delhi Co-operative Societies Rules 2007, https://faolex.fao.org/docs/pdf/ind90616.pdf, r.48(3)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "If quorum is absent half an hour after the appointed time the meeting stands adjourned for 15 minutes the same day (this must be stated in the notice); at the adjourned meeting no quorum is needed, except a meeting requisitioned by members which is dissolved"
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":false,\"form\":null,\"limit\":null}",
+      "typed": null,
+      "source_urls": [
+        "https://kangra.bank.in/linksfiles/dcsact2003.htm"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Delhi Co-operative Societies Act 2003 (text as extracted from the Registrar's site, https://kangra.bank.in/linksfiles/dcsact2003.htm), s.26(1)-(2)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "A member shall exercise his vote in person and no member may vote by proxy; a society that is a member of another society may appoint one of its own members to vote for it"
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Delhi Co-operative Societies Rules 2007, https://faolex.fao.org/docs/pdf/ind90616.pdf, whole rules, keyword search",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "The Rules text contains no e-voting or video-conference meeting rule that was found; only a passing reference to 'electronic form' elsewhere"
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"percentOfMembers\":20,\"within\":\"committee must convene within 30 days\"}",
+      "typed": null,
+      "source_urls": [
+        "https://faolex.fao.org/docs/pdf/ind90616.pdf",
+        "https://kangra.bank.in/linksfiles/dcsact2003.htm"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Delhi Co-operative Societies Rules 2007, https://faolex.fao.org/docs/pdf/ind90616.pdf, r.46(3)-(4); Delhi Co-operative Societies Act 2003 (text as extracted from the Registrar's site, https://kangra.bank.in/linksfiles/dcsact2003.htm), s.33(1)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "One-fifth of the members (or the Registrar)"
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"auditReport\":\"audit report open to inspection by members\",\"membersList\":\"list of members kept open for inspection by any member during office hours\"}",
+      "typed": null,
+      "source_urls": [
+        "https://faolex.fao.org/docs/pdf/ind90616.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Delhi Co-operative Societies Rules 2007, https://faolex.fao.org/docs/pdf/ind90616.pdf, r.33(1) list of members; r.79 audit procedure sub-rule (8) (number inferred)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "The audit report rule number is inferred (the audit procedure is r.79)"
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "value",
+      "text": "15",
+      "typed": null,
+      "source_urls": [
+        "https://faolex.fao.org/docs/pdf/ind90616.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Delhi Co-operative Societies Rules 2007, https://faolex.fao.org/docs/pdf/ind90616.pdf, r.52(2)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Minutes are written into the minute book within four working days of the meeting; for a co-operative HOUSING society they must be circulated to all members within fifteen days; objections go to the committee and the next general body"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Delhi Co-operative Societies Rules 2007, https://faolex.fao.org/docs/pdf/ind90616.pdf, Schedule II para 22",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Election ballot papers and records are kept by the secretary for six months from the election or until any dispute is disposed of; no other retention period was found"
+    }
+  ]
+}

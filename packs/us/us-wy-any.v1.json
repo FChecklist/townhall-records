@@ -1,0 +1,305 @@
+{
+  "schema_version": 1,
+  "id": "us-wy-any",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "WY"
+  ],
+  "state_name": "Wyoming",
+  "body_type": "any",
+  "body_type_label": null,
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-us-states",
+    "file": "MASTER-us-states.csv",
+    "records": [
+      651,
+      652,
+      653,
+      654,
+      655,
+      656,
+      657,
+      658,
+      659,
+      660,
+      661,
+      662,
+      663
+    ],
+    "line_a_id": null
+  },
+  "notes": null,
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condominium Ownership Act W.S. 34-20-101 et seq.; Nonprofit Corporation Act W.S. 17-19-101 et seq.; no general planned community act found",
+      "typed": null,
+      "source_urls": [
+        "https://law.justia.com/codes/wyoming/2022/title-34/chapter-20/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "W.S. 34-20; 17-19",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Nonprofit corp with members must hold annual meeting at time per bylaws; missed meeting does not invalidate acts; condo act silent per summary",
+      "typed": null,
+      "source_urls": [
+        "https://law.justia.com/codes/wyoming/2019/title-17/chapter-19/article-7/section-17-19-701/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "17-19-701",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Per bylaws; default fair and reasonable: 10 to 60 days before meeting for annual, regular and special",
+      "typed": null,
+      "source_urls": [
+        "https://law.justia.com/codes/wyoming/2012/title17/chapter19/section17-19-705/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "17-19-705",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "10% of votes entitled to be cast unless act or bylaws say otherwise",
+      "typed": null,
+      "source_urls": [
+        "https://law.justia.com/codes/wyoming/2022/title-17/chapter-19/article-7/section-17-19-722/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "17-19-722",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Allowed unless articles/bylaws restrict or prohibit",
+      "typed": null,
+      "source_urls": [
+        "https://www.buildingboard.com/law-explorer/wyoming"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "17-19-724",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Neither nonprofit act nor condo act addresses remote member meetings per summary; board may meet by any means allowing simultaneous communication (17-19-820); CAI Wyoming page not readable",
+      "typed": null,
+      "source_urls": [
+        "https://www.buildingboard.com/law-explorer/wyoming"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": "17-19-820",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Written ballots allowed per bylaws under 17-19-708; electronic ballot not confirmed",
+      "typed": null,
+      "source_urls": [
+        "https://www.buildingboard.com/law-explorer/wyoming"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": "17-19-708",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": null,
+      "verified_how": "not_found",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "cell",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": null,
+      "verified_how": "not_found",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "cell",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Board, or holders of at least 5% of members on demand (record date 30 days before demand)",
+      "typed": null,
+      "source_urls": [
+        "https://law.counselstack.com/statute/wy/19/17-19-702"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "17-19-702",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "17-19-1602",
+      "source_year": null,
+      "verified_how": "not_found",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "cell",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": null,
+      "verified_how": "not_found",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "cell",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "recent_changes",
+      "meeting_type": null,
+      "status": "value",
+      "text": "HB 339 (2025) and HB 189 (2026) on HOA political campaign signs; CAI reports HB 189 signed Feb 27, effective July 1, 2026, trackers conflict; no meeting/election bill found",
+      "typed": null,
+      "source_urls": [
+        "https://wyoleg.gov/2026/Introduced/HB0189.pdf"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": "HB0189 (2026); HB0339 (2025)",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "cell",
+      "note": null
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "id": "de-weg",
+  "pack_version": 1,
+  "country": "DE",
+  "country_name": "Germany",
+  "states": [],
+  "state_name": null,
+  "body_type": "any",
+  "body_type_label": "Germany: Wohnungseigentumsgesetz (WEG, reformed 2020), Eigentuemerversammlung",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/world-b.json",
+    "records": [],
+    "line_a_id": "de-weg"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[\"Wohnungseigentumsgesetz (WEG) paras 23-25\"]",
+      "typed": null,
+      "source_urls": [
+        "https://www.gesetze-im-internet.de/woeigg/__23.html"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "WEG (Wohnungseigentumsgesetz, as amended 2020) https://www.gesetze-im-internet.de/woeigg/__23.html, __24.html, __25.html",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "German federal statute; text read on the official federal site (German original, read through an automated page summary; no official English text used). The administrator (Verwalter) convenes the owners' meeting."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "WEG (Wohnungseigentumsgesetz, as amended 2020) https://www.gesetze-im-internet.de/woeigg/__25.html",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "s.25 as read states no quorum requirement. Read through a summary: confirm no quorum clause remains."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified in this pass"
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":true,\"form\":\"text form only (s.25(3))\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.gesetze-im-internet.de/woeigg/__25.html"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "WEG (Wohnungseigentumsgesetz, as amended 2020) https://www.gesetze-im-internet.de/woeigg/__25.html",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "No cap on the number of proxies found in s.25."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Allowed by owners' resolution: remote participation (s.23(1)); fully virtual meetings by 3/4 majority for up to 3 years (s.23(1a)); circulation in text form (s.23(3))",
+      "typed": null,
+      "source_urls": [
+        "https://www.gesetze-im-internet.de/woeigg/__23.html"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "WEG (Wohnungseigentumsgesetz, as amended 2020) https://www.gesetze-im-internet.de/woeigg/__23.html",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "As summarised; confirm the 3/4 majority and 3-year limit with the official text."
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "more than 25% of owners (by number), text form with purpose and reasons",
+      "typed": null,
+      "source_urls": [
+        "https://www.gesetze-im-internet.de/woeigg/__24.html"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "WEG (Wohnungseigentumsgesetz, as amended 2020) https://www.gesetze-im-internet.de/woeigg/__24.html",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "'More than a quarter'."
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "true",
+      "typed": null,
+      "source_urls": [
+        "https://www.gesetze-im-internet.de/woeigg/__24.html"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "WEG (Wohnungseigentumsgesetz, as amended 2020) https://www.gesetze-im-internet.de/woeigg/__24.html",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Owners (or third parties they authorise) may inspect the resolution register (Beschluss-Sammlung) on request (s.24(7))."
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "WEG (Wohnungseigentumsgesetz, as amended 2020) https://www.gesetze-im-internet.de/woeigg/__24.html",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Minutes must be prepared 'without delay' (unverzueglich), no number of days (s.24(6))."
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified in this pass"
+    }
+  ]
+}

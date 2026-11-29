@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "id": "us-hoa-generic",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [],
+  "state_name": null,
+  "body_type": "any",
+  "body_type_label": "US HOA generic (UCIOA-style defaults + RONR)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "rule-packs.json",
+    "records": [],
+    "line_a_id": "us-hoa-generic"
+  },
+  "notes": null,
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[\"declaration\",\"bylaws\",\"articles\",\"rules/resolutions\"]",
+      "typed": null,
+      "source_urls": [
+        "https://www.revisor.mn.gov/statutes/cite/515B.3-108"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": "Minn. Stat. 515B (state enactment of the 1993 UCIOA text, NOT the ULC 2021 text), https://www.revisor.mn.gov/statutes/cite/515B.3-108",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": "Governing documents control. UCIOA 2021 official text not reached; values come from the Minnesota 515B enactment and secondary RONR summaries, treat as templates."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual",
+      "status": "value",
+      "text": "{\"max\":30,\"min\":21}",
+      "typed": null,
+      "source_urls": [
+        "https://www.revisor.mn.gov/statutes/cite/515B.3-108"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": "Minn. Stat. 515B (state enactment of the 1993 UCIOA text, NOT the ULC 2021 text), https://www.revisor.mn.gov/statutes/cite/515B.3-108",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": "Minnesota enactment annual 21-30 days; official UCIOA text may differ"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "board",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Not reached in primary text"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special",
+      "status": "value",
+      "text": "{\"max\":30,\"min\":7}",
+      "typed": null,
+      "source_urls": [
+        "https://www.revisor.mn.gov/statutes/cite/515B.3-108"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": "Minn. Stat. 515B (state enactment of the 1993 UCIOA text, NOT the ULC 2021 text), https://www.revisor.mn.gov/statutes/cite/515B.3-108",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": "Minnesota enactment"
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "owners holding more than 20% of votes present in person or by proxy at start (bylaws may change); board: more than 50% of board",
+      "typed": null,
+      "source_urls": [
+        "https://www.revisor.mn.gov/statutes/cite/515B.3-109"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Minn. Stat. 515B (state enactment of the 1993 UCIOA text, NOT the ULC 2021 text), https://www.revisor.mn.gov/statutes/cite/515B.3-109",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Minn. 515B.3-109; Vermont enactment also 20% per search snippet only"
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "RONR 12th ed. via secondary summaries only (https://www.extension.purdue.edu/county/sullivan/_docs/roberts-cheat-sheet.pdf; https://ces-manuals.mgcafe.uky.edu/quorums-and-proxy-voting); primary text not accessed",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "RONR: adjourned meeting is a continuation so same quorum (not source-verified); UCIOA adjourned rule not reached"
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":\"only if articles/bylaws allow\",\"duration\":\"VT/WV enactments reportedly 1 year, undated proxy void (search snippet only, not fetched)\",\"form\":\"executed by owner; board may set form\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.revisor.mn.gov/statutes/cite/515B.3-110",
+        "https://www.extension.purdue.edu/county/sullivan/_docs/roberts-cheat-sheet.pdf",
+        "https://ces-manuals.mgcafe.uky.edu/quorums-and-proxy-voting"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Minn. Stat. 515B (state enactment of the 1993 UCIOA text, NOT the ULC 2021 text), https://www.revisor.mn.gov/statutes/cite/515B.3-110; RONR 12th ed. via secondary summaries only (https://www.extension.purdue.edu/county/sullivan/_docs/roberts-cheat-sheet.pdf; https://ces-manuals.mgcafe.uky.edu/quorums-and-proxy-voting); primary text not accessed",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "RONR: no proxies unless bylaws provide"
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "unclear",
+      "typed": null,
+      "source_urls": [
+        "https://www.revisor.mn.gov/statutes/cite/515B.3-110"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "gap_marker",
+        "how_verified_not_recorded"
+      ],
+      "citation": "Minn. Stat. 515B (state enactment of the 1993 UCIOA text, NOT the ULC 2021 text), https://www.revisor.mn.gov/statutes/cite/515B.3-110",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": "UCIOA 2021 electronic provisions not reached; MN allows electronic ballot in lieu of meeting"
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "true",
+      "typed": null,
+      "source_urls": [
+        "https://www.revisor.mn.gov/statutes/cite/515B.3-118"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Minn. 515B.3-118, Minn. Stat. 515B (state enactment of the 1993 UCIOA text, NOT the ULC 2021 text), https://www.revisor.mn.gov/statutes/cite/515B.3-118",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Owners or agents may examine records, copies at actual cost; closed-session records excluded"
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "UCIOA deadline not found; RONR: secretary keeps minutes approved at next meeting"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Minn. Stat. 515B (state enactment of the 1993 UCIOA text, NOT the ULC 2021 text), https://www.revisor.mn.gov/statutes/cite/515B.3-118",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Minn. 515B.3-118 requires adequate records, no number of years"
+    }
+  ]
+}

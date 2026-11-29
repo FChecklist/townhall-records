@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "id": "jp-building-unit-ownership",
+  "pack_version": 1,
+  "country": "JP",
+  "country_name": "Japan",
+  "states": [],
+  "state_name": null,
+  "body_type": "any",
+  "body_type_label": "Japan: Act on Building Unit Ownership (Act No. 69 of 1962) - unit owners' meeting",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/world-b.json",
+    "records": [],
+    "line_a_id": "jp-building-unit-ownership"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[\"Act on Building Unit Ownership (Act No. 69 of 1962; last version Act No. 24 of 2021), arts 25, 31, 34-43\",\"Management association bylaws (kanri kiyaku): not read\"]",
+      "typed": null,
+      "source_urls": [
+        "https://www.japaneselawtranslation.go.jp/en/laws/view/4341/en"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker",
+        "how_verified_not_recorded"
+      ],
+      "citation": "Act on Building Unit Ownership (Act No. 69 of 1962), official English translation https://www.japaneselawtranslation.go.jp/en/laws/view/4341/en",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Official Ministry of Justice English translation (translated 3 March 2023); read via an automated summary of the first 100,000 characters."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Act on Building Unit Ownership (Act No. 69 of 1962), official English translation https://www.japaneselawtranslation.go.jp/en/laws/view/4341/en",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "The Act as read states no separate quorum; decisions need a majority of owners and of votes (art.39(1))."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified in this pass"
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":true,\"form\":\"votes may be cast in writing or by proxy (art.39(2))\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.japaneselawtranslation.go.jp/en/laws/view/4341/en"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Act on Building Unit Ownership (Act No. 69 of 1962), official English translation https://www.japaneselawtranslation.go.jp/en/laws/view/4341/en",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "No cap found."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Electronic/magnetic voting is permitted if bylaws or a meeting resolution allow it (art.39(3)); electronic minutes allowed (art.42)",
+      "typed": null,
+      "source_urls": [
+        "https://www.japaneselawtranslation.go.jp/en/laws/view/4341/en"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Act on Building Unit Ownership (Act No. 69 of 1962), official English translation https://www.japaneselawtranslation.go.jp/en/laws/view/4341/en",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "one-fifth of votes AND one-fifth of owners (bylaws may lower)",
+      "typed": null,
+      "source_urls": [
+        "https://www.japaneselawtranslation.go.jp/en/laws/view/4341/en"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Act on Building Unit Ownership (Act No. 69 of 1962), official English translation https://www.japaneselawtranslation.go.jp/en/laws/view/4341/en",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "true",
+      "typed": null,
+      "source_urls": [
+        "https://www.japaneselawtranslation.go.jp/en/laws/view/4341/en"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Act on Building Unit Ownership (Act No. 69 of 1962), official English translation https://www.japaneselawtranslation.go.jp/en/laws/view/4341/en",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Art.42(5) applies the art.33 retention and inspection rules to minutes; art.33 itself not read."
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Act on Building Unit Ownership (Act No. 69 of 1962), official English translation https://www.japaneselawtranslation.go.jp/en/laws/view/4341/en",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "No deadline stated; chair must record minutes; written minutes signed by chair and two attending owners (art.42)."
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified in this pass"
+    }
+  ]
+}

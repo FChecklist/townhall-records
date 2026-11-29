@@ -1,0 +1,302 @@
+{
+  "schema_version": 1,
+  "id": "in-delhi-co-operative-group-housing-society-cghs",
+  "pack_version": 1,
+  "country": "IN",
+  "country_name": "India",
+  "states": [
+    "DL"
+  ],
+  "state_name": "Delhi",
+  "body_type": "co-operative-group-housing-society-cghs",
+  "body_type_label": "Co-operative group housing society (CGHS)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-countries",
+    "file": "MASTER-countries.csv",
+    "records": [
+      55
+    ],
+    "line_a_id": null
+  },
+  "notes": "Rule figures from search summaries of indiankanoon text (one page possibly mixed with UP rule text); verify against Delhi gazette. RCS portal https://rcs.delhi.gov.in/rcs/about-us | registered_societies_count: not found | count_year_and_source: RCS Delhi site says more than 6000 societies of all types registered (not housing-only), undated",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Delhi Co-operative Societies Act 2003 (Delhi Act 3 of 2004) and Delhi Co-operative Societies Rules 2007; s.11 bye-laws, s.33 special GBM, s.35 committee election",
+      "typed": null,
+      "source_urls": [
+        "https://prsindia.org/files/bills_acts/acts_states/delhi/2004/2004Delhi3.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2004 (Act); Rules 2007",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes; annual general body meeting and special general body meeting",
+      "typed": null,
+      "source_urls": [
+        "https://prsindia.org/files/bills_acts/acts_states/delhi/2004/2004Delhi3.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2004 (Act); Rules 2007",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "AGBM at least 15 days written notice; special GBM at least 7 days (Rules 2007, per secondary search summary)",
+      "typed": null,
+      "source_urls": [
+        "https://prsindia.org/files/bills_acts/acts_states/delhi/2004/2004Delhi3.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2004 (Act); Rules 2007",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "One-third of members on date of notice (Rule 48), bye-laws may override; min 10 for societies of 30 or fewer; if no quorum within 30 min, adjourned 15 min same day, then no quorum needed",
+      "typed": null,
+      "source_urls": [
+        "https://prsindia.org/files/bills_acts/acts_states/delhi/2004/2004Delhi3.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2004 (Act); Rules 2007",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2004 (Act); Rules 2007",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "empty_cell",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2004 (Act); Rules 2007",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2004 (Act); Rules 2007",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2004 (Act); Rules 2007",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2004 (Act); Rules 2007",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "s.35 election/nomination of committee; Rule 53 election of committee (text not read)",
+      "typed": null,
+      "source_urls": [
+        "https://prsindia.org/files/bills_acts/acts_states/delhi/2004/2004Delhi3.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker",
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2004 (Act); Rules 2007",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Committee may call anytime; must call within 30 days of Registrar requisition or requisition signed by at least one-fifth of members stating object (s.33)",
+      "typed": null,
+      "source_urls": [
+        "https://prsindia.org/files/bills_acts/acts_states/delhi/2004/2004Delhi3.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2004 (Act); Rules 2007",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2004 (Act); Rules 2007",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Registrar Cooperative Societies (RCS), Govt of NCT of Delhi",
+      "typed": null,
+      "source_urls": [
+        "https://prsindia.org/files/bills_acts/acts_states/delhi/2004/2004Delhi3.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "2004 (Act); Rules 2007",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    }
+  ]
+}

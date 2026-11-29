@@ -1,0 +1,277 @@
+{
+  "packs": 338,
+  "values": 4137,
+  "by_confidence": {
+    "high": 863,
+    "medium": 1101,
+    "low": 395,
+    "unverified": 0,
+    "not_found": 1778
+  },
+  "typed_values": 0,
+  "ask_organizer_by_reason": {
+    "draft_unverified": 21,
+    "empty_cell": 79,
+    "no_source_url": 52,
+    "no_value_in_research": 831,
+    "not_found": 795
+  },
+  "verify_with_local_lawyer": 3588,
+  "by_origin": {
+    "csv-countries": {
+      "packs": 122,
+      "values": 1586,
+      "by_confidence": {
+        "high": 117,
+        "medium": 432,
+        "low": 249,
+        "unverified": 0,
+        "not_found": 788
+      }
+    },
+    "csv-us-states": {
+      "packs": 51,
+      "values": 663,
+      "by_confidence": {
+        "high": 278,
+        "medium": 223,
+        "low": 50,
+        "unverified": 0,
+        "not_found": 112
+      }
+    },
+    "line-a": {
+      "packs": 165,
+      "values": 1888,
+      "by_confidence": {
+        "high": 468,
+        "medium": 446,
+        "low": 96,
+        "unverified": 0,
+        "not_found": 878
+      }
+    }
+  },
+  "by_country": {
+    "AE": {
+      "packs": 1,
+      "by_confidence": {
+        "high": 0,
+        "medium": 2,
+        "low": 0,
+        "unverified": 0,
+        "not_found": 7
+      }
+    },
+    "AU": {
+      "packs": 17,
+      "by_confidence": {
+        "high": 99,
+        "medium": 47,
+        "low": 1,
+        "unverified": 0,
+        "not_found": 71
+      }
+    },
+    "BR": {
+      "packs": 1,
+      "by_confidence": {
+        "high": 0,
+        "medium": 5,
+        "low": 0,
+        "unverified": 0,
+        "not_found": 4
+      }
+    },
+    "CA": {
+      "packs": 22,
+      "by_confidence": {
+        "high": 90,
+        "medium": 47,
+        "low": 36,
+        "unverified": 0,
+        "not_found": 104
+      }
+    },
+    "CO": {
+      "packs": 1,
+      "by_confidence": {
+        "high": 0,
+        "medium": 5,
+        "low": 1,
+        "unverified": 0,
+        "not_found": 3
+      }
+    },
+    "CY": {
+      "packs": 1,
+      "by_confidence": {
+        "high": 9,
+        "medium": 0,
+        "low": 0,
+        "unverified": 0,
+        "not_found": 4
+      }
+    },
+    "DE": {
+      "packs": 1,
+      "by_confidence": {
+        "high": 0,
+        "medium": 5,
+        "low": 0,
+        "unverified": 0,
+        "not_found": 4
+      }
+    },
+    "ES": {
+      "packs": 1,
+      "by_confidence": {
+        "high": 0,
+        "medium": 7,
+        "low": 0,
+        "unverified": 0,
+        "not_found": 2
+      }
+    },
+    "FR": {
+      "packs": 1,
+      "by_confidence": {
+        "high": 0,
+        "medium": 1,
+        "low": 2,
+        "unverified": 0,
+        "not_found": 6
+      }
+    },
+    "GB": {
+      "packs": 21,
+      "by_confidence": {
+        "high": 23,
+        "medium": 79,
+        "low": 41,
+        "unverified": 0,
+        "not_found": 120
+      }
+    },
+    "HK": {
+      "packs": 1,
+      "by_confidence": {
+        "high": 9,
+        "medium": 1,
+        "low": 0,
+        "unverified": 0,
+        "not_found": 2
+      }
+    },
+    "IE": {
+      "packs": 12,
+      "by_confidence": {
+        "high": 36,
+        "medium": 19,
+        "low": 1,
+        "unverified": 0,
+        "not_found": 100
+      }
+    },
+    "IN": {
+      "packs": 90,
+      "by_confidence": {
+        "high": 105,
+        "medium": 166,
+        "low": 158,
+        "unverified": 0,
+        "not_found": 666
+      }
+    },
+    "JP": {
+      "packs": 1,
+      "by_confidence": {
+        "high": 4,
+        "medium": 1,
+        "low": 0,
+        "unverified": 0,
+        "not_found": 4
+      }
+    },
+    "MT": {
+      "packs": 1,
+      "by_confidence": {
+        "high": 5,
+        "medium": 1,
+        "low": 0,
+        "unverified": 0,
+        "not_found": 5
+      }
+    },
+    "MY": {
+      "packs": 10,
+      "by_confidence": {
+        "high": 0,
+        "medium": 97,
+        "low": 0,
+        "unverified": 0,
+        "not_found": 32
+      }
+    },
+    "NZ": {
+      "packs": 10,
+      "by_confidence": {
+        "high": 13,
+        "medium": 51,
+        "low": 15,
+        "unverified": 0,
+        "not_found": 50
+      }
+    },
+    "PH": {
+      "packs": 2,
+      "by_confidence": {
+        "high": 0,
+        "medium": 4,
+        "low": 0,
+        "unverified": 0,
+        "not_found": 14
+      }
+    },
+    "SG": {
+      "packs": 12,
+      "by_confidence": {
+        "high": 9,
+        "medium": 57,
+        "low": 4,
+        "unverified": 0,
+        "not_found": 87
+      }
+    },
+    "TH": {
+      "packs": 1,
+      "by_confidence": {
+        "high": 0,
+        "medium": 0,
+        "low": 3,
+        "unverified": 0,
+        "not_found": 6
+      }
+    },
+    "US": {
+      "packs": 124,
+      "by_confidence": {
+        "high": 455,
+        "medium": 471,
+        "low": 116,
+        "unverified": 0,
+        "not_found": 458
+      }
+    },
+    "ZA": {
+      "packs": 7,
+      "by_confidence": {
+        "high": 6,
+        "medium": 35,
+        "low": 17,
+        "unverified": 0,
+        "not_found": 29
+      }
+    }
+  }
+}

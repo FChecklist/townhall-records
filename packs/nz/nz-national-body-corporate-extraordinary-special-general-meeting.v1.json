@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "id": "nz-national-body-corporate-extraordinary-special-general-meeting",
+  "pack_version": 1,
+  "country": "NZ",
+  "country_name": "New Zealand",
+  "states": [],
+  "state_name": null,
+  "body_type": "body-corporate-extraordinary-special-general-meeting",
+  "body_type_label": "Body corporate - extraordinary/special general meeting",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-countries",
+    "file": "MASTER-countries.csv",
+    "records": [
+      79
+    ],
+    "line_a_id": null
+  },
+  "notes": "legislation.govt.nz blocked (403); s 89A reference and 5 working days/1 week/3 weeks come from search-result snippet of the Regs not a read page; 25% threshold from unittitles.govt.nz. Not legal advice",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Unit Titles Act 2010 s 89A; Unit Titles Regulations 2011 (as amended)",
+      "typed": null,
+      "source_urls": [
+        "https://www.unittitles.govt.nz/body-corporate-how-it-works/body-corporate-meetings/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "No: called as needed by chair or committee at any time",
+      "typed": null,
+      "source_urls": [
+        "https://www.unittitles.govt.nz/body-corporate-how-it-works/body-corporate-meetings/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Notice at least 1 week before meeting; chair must issue notice within 5 working days of receiving owner request; meeting no later than 3 weeks after request received (Regs per search snippet)",
+      "typed": null,
+      "source_urls": [
+        "https://www.unittitles.govt.nz/body-corporate-how-it-works/body-corporate-meetings/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Same as AGM quorum (Act s 95)",
+      "typed": null,
+      "source_urls": [
+        "https://www.unittitles.govt.nz/body-corporate-how-it-works/body-corporate-meetings/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Same as AGM; proxy form and postal voting form must accompany notice",
+      "typed": null,
+      "source_urls": [
+        "https://www.unittitles.govt.nz/body-corporate-how-it-works/body-corporate-meetings/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Same as AGM (2024 Regs remote access content)",
+      "typed": null,
+      "source_urls": [
+        "https://www.unittitles.govt.nz/body-corporate-how-it-works/body-corporate-meetings/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Same as AGM",
+      "typed": null,
+      "source_urls": [
+        "https://www.unittitles.govt.nz/body-corporate-how-it-works/body-corporate-meetings/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Must be held if at least 25% of unit owners request (unittitles.govt.nz); chair or committee may also call",
+      "typed": null,
+      "source_urls": [
+        "https://www.unittitles.govt.nz/body-corporate-how-it-works/body-corporate-meetings/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "MBIE/HUD; tribunal not_found",
+      "typed": null,
+      "source_urls": [
+        "https://www.unittitles.govt.nz/body-corporate-how-it-works/body-corporate-meetings/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    }
+  ]
+}

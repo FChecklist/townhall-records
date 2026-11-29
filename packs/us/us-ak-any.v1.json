@@ -1,0 +1,306 @@
+{
+  "schema_version": 1,
+  "id": "us-ak-any",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "AK"
+  ],
+  "state_name": "Alaska",
+  "body_type": "any",
+  "body_type_label": null,
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-us-states",
+    "file": "MASTER-us-states.csv",
+    "records": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+    ],
+    "line_a_id": null
+  },
+  "notes": null,
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Alaska Uniform Common Interest Ownership Act AS 34.08.010 et seq (UCIOA 1982-based; condos, planned communities, co-ops; communities created after 1 Jan 1986; small or low-assessment planned communities exempt from most sections). Nonprofit Corporation Act AS 10.20 for incorporated associations",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/alaska-uniform-common-interest-ownership-act-title-34-chapter-08"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "AS 34.08.010-.040; 34.08.050; AS 10.20",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes: association meeting must be held at least once each year",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ak/title-34-property/ak-st-sect-34-08-390/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "AS 34.08.390",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[notice_days_regular] 10 to 60 days before meeting, by hand or prepaid mail to unit address or designated address; notice states time, place, agenda incl. amendments, budget changes, removal of officers/board members || [notice_days_special] Same 10 to 60 days notice rule applies to all association meetings",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ak/title-34-property/ak-st-sect-34-08-390/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "AS 34.08.390",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Association: unless bylaws differ, 20% of votes for electing executive board present in person or by proxy at start; board meetings 50% of board votes unless bylaws require more",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ak/title-34-property/ak-st-sect-34-08-400/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "AS 34.08.400",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Duly executed proxy allowed; revocable only by actual notice to presiding person; undated proxy or one revocable without notice void; expires 1 year after date unless shorter; association-owned unit votes not cast",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ak/title-34-property/ak-st-sect-34-08-410/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "AS 34.08.410",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "UCIOA 34.08.390-.410 silent on electronic/remote meetings. Nonprofit act AS 10.20.071 permits member voting by remote communication for corporations",
+      "typed": null,
+      "source_urls": [
+        "https://touchngo.com/LGLCNTR/AKSTATS/Statutes/Title10/Chapter20/Section071.htm"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": "AS 34.08.390; AS 10.20.071",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "UCIOA 34.08.410 does not address absentee/electronic ballots. Nonprofit act 10.20.071: remote communication voting, electronic-transmission proxies (valid 11 months), bylaws may allow mail elections for directors/officers",
+      "typed": null,
+      "source_urls": [
+        "https://law.justia.com/codes/alaska/2021/title-10/chapter-20/article-1/section-10-20-071/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "AS 34.08.410; AS 10.20.071",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Not addressed in UCIOA 34.08.410; no mandate found",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ak/title-34-property/ak-st-sect-34-08-410/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "AS 34.08.410",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "After declarant control ends owners elect board of at least 3 (1-2 allowed under 12 units if declaration says); majority must be owners; owners may remove any non-declarant board member with or without cause by two-thirds of those present and entitled to vote at meeting with quorum; board cannot set own terms or elect members; fixed term length not set by statute; declarant control ends 60 days after 75% conveyed (or 2-year caps); owner seats phase in at 25%/50% conveyed",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/alaska-uniform-common-interest-ownership-act-title-34-chapter-08"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "AS 34.08.330",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "President, majority of executive board, or owners holding 20% of votes (or lower % in bylaws)",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ak/title-34-property/ak-st-sect-34-08-390/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "AS 34.08.390",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[member_records_access] Financial and other records reasonably available for examination by unit owner and authorized agent; financial records detailed enough to produce resale certificate; manager/accountant returns records within 5 days of contract end || [voter_list_membership_list] No separate voter/membership list right in UCIOA; covered by general records access .490. Nonprofit act member-list rights not read",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ak/title-34-property/ak-st-sect-34-08-490/"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "gap_marker"
+      ],
+      "citation": "AS 34.08.490",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "cell",
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[registration_or_regulator] No state HOA registration or regulator found; resale certificate within 10 days of request (34.08.590) || [key_penalties] Fines enforceable as assessments with lien (34.08.470); late interest up to 18%/yr (34.08.460); lien 6-month super-priority over first mortgage, extinguished if not enforced in 3 years; adversely affected party may seek relief, punitive damages for wilful noncompliance (34.08.670)",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/alaska-uniform-common-interest-ownership-act-title-34-chapter-08"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "AS 34.08.590; AS 34.08.460; .470; .670",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "recent_changes",
+      "meeting_type": null,
+      "status": "value",
+      "text": "SB 104 (2025-26): common interest community ownership interest transferable on owner's death; reported passed both houses awaiting governor, effective 1 Jul 2026 (CAI; final status unconfirmed). No other AS 34.08 changes found",
+      "typed": null,
+      "source_urls": [
+        "https://advocacy.caionline.org/akeos2026/"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": "SB 104",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "cell",
+      "note": null
+    }
+  ]
+}

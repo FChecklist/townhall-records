@@ -1,0 +1,297 @@
+{
+  "schema_version": 1,
+  "id": "in-ga-coop-act",
+  "pack_version": 1,
+  "country": "IN",
+  "country_name": "India",
+  "states": [
+    "GA"
+  ],
+  "state_name": "Goa",
+  "body_type": "any",
+  "body_type_label": "Goa Co-operative Societies Act 2001 + Rules 2003 (co-operative housing society)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/india-a.json",
+    "records": [],
+    "line_a_id": "in-ga-coop-act"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Goa Co-operative Societies Act, 2001 (Goa Act 36 of 2001): s.58 general body, s.58A special general meeting, s.59 board, s.60 disqualification, s.66 election, s.72 meetings and minutes, s.73 records, s.28 voting",
+      "typed": null,
+      "source_urls": [
+        "https://prsindia.org/files/bills_acts/acts_states/goa/2001/2001%20GOA%2036.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://prsindia.org/files/bills_acts/acts_states/goa/2001/2001%20GOA%2036.pdf",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Primary text read from the PRS-hosted 'Manual of Goa Laws' copy (downloaded text); PRS states contents are unverified and amendments after the copy's date (list shows up to 2022) may not be incorporated. Whether a given amendment changed these sections was not checked."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Goa Co-operative Societies Rules, 2003: r.45 first general meeting, r.46 general meetings (quorum per bye-laws, adjourned meeting), r.47 preservation of records, election rules",
+      "typed": null,
+      "source_urls": [
+        "https://prsindia.org/files/bills_acts/acts_states/goa/2001/2001%20GOA%2036.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://prsindia.org/files/bills_acts/acts_states/goa/2001/2001%20GOA%2036.pdf",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Rules text read in the same PRS PDF bundle. Housing-society model bye-laws (quorum and notice figures) NOT found."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "https://www.goavidhansabha.gov.in/uploads/bills/582_field_BNAI_32_1993_The-Goa-Flate-Ownership-Regulation-Bill-1993.pdf",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "No separate Goa apartment-ownership association statute found: a 1993 'Goa Flats Ownership Regulation Bill' exists on the Goa Assembly site (scanned image PDF, could not be read) - not verified whether it was enacted."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-general-meeting",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "https://prsindia.org/files/bills_acts/acts_states/goa/2001/2001%20GOA%2036.pdf",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Notice period set by the bye-laws; not read."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "first-general-meeting",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: text could not be obtained"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special-general-meeting",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "https://prsindia.org/files/bills_acts/acts_states/goa/2001/2001%20GOA%2036.pdf",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Notice period set by the bye-laws; not read."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "As specified in the society's bye-laws; no general meeting may be held or proceeded with unless that quorum is present (rule 46(2))",
+      "typed": null,
+      "source_urls": [
+        "https://prsindia.org/files/bills_acts/acts_states/goa/2001/2001%20GOA%2036.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://prsindia.org/files/bills_acts/acts_states/goa/2001/2001%20GOA%2036.pdf rule 46(2)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Adjourned to a later time the same day (if the notice said so) or to a date not earlier than seven days; at the adjourned meeting the original agenda is transacted whether or not there is a quorum (rule 46(6)). Unfinished business may be postponed up to thirty days (rule 46(4))",
+      "typed": null,
+      "source_urls": [
+        "https://prsindia.org/files/bills_acts/acts_states/goa/2001/2001%20GOA%2036.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://prsindia.org/files/bills_acts/acts_states/goa/2001/2001%20GOA%2036.pdf rule 46",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Not allowed: every right to vote is exercised personally, not by proxy; only a member in the Defence Services may vote by proxy through another member (s.28(1) provisos)",
+      "typed": null,
+      "source_urls": [
+        "https://prsindia.org/files/bills_acts/acts_states/goa/2001/2001%20GOA%2036.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://prsindia.org/files/bills_acts/acts_states/goa/2001/2001%20GOA%2036.pdf s.28(1)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Not found in the text read."
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "https://prsindia.org/files/bills_acts/acts_states/goa/2001/2001%20GOA%2036.pdf s.73",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "s.73(2): books and records open for perusal by any DIRECTOR; a general member inspection right was not found in the text read."
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "value",
+      "text": "30",
+      "typed": null,
+      "source_urls": [
+        "https://prsindia.org/files/bills_acts/acts_states/goa/2001/2001%20GOA%2036.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://prsindia.org/files/bills_acts/acts_states/goa/2001/2001%20GOA%2036.pdf s.72",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "General meeting minutes signed by the chair within thirty days of the meeting (s.72(7)); minutes communicated to those invited within forty-five days (s.72(6))."
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "https://prsindia.org/files/bills_acts/acts_states/goa/2001/2001%20GOA%2036.pdf rule 47",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Minute books, bye-laws, members' register and annual statements permanently; accounts etc. eight years (rule 47(1)). 'Permanent' cannot be stored as a number."
+    }
+  ]
+}

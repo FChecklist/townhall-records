@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "id": "in-kerala-association-of-apartment-owners",
+  "pack_version": 1,
+  "country": "IN",
+  "country_name": "India",
+  "states": [
+    "KL"
+  ],
+  "state_name": "Kerala",
+  "body_type": "association-of-apartment-owners",
+  "body_type_label": "Association of Apartment Owners",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-countries",
+    "file": "MASTER-countries.csv",
+    "records": [
+      48
+    ],
+    "line_a_id": null
+  },
+  "notes": "Act text read directly via PDF extraction. | registered_societies_count: not found | count_year_and_source: not found",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Kerala Apartment Ownership Act 1983 (Act 5 of 1984)",
+      "typed": null,
+      "source_urls": [
+        "https://prsindia.org/files/bills_acts/acts_states/kerala/1984/1984KERALA5.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "1984",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium-high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Bye-laws must set procedure for convening and conducting meetings (s.16(3)(g)); may also cover annual and special general meetings and annual report (s.16(4)(c))",
+      "typed": null,
+      "source_urls": [
+        "https://prsindia.org/files/bills_acts/acts_states/kerala/1984/1984KERALA5.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "1984",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium-high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Left to bye-laws",
+      "typed": null,
+      "source_urls": [
+        "https://prsindia.org/files/bills_acts/acts_states/kerala/1984/1984KERALA5.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "1984",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium-high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Left to bye-laws (no quorum figure in s.16 text read)",
+      "typed": null,
+      "source_urls": [
+        "https://prsindia.org/files/bills_acts/acts_states/kerala/1984/1984KERALA5.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "1984",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium-high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "1984",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "medium-high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "empty_cell",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "1984",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "medium-high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "1984",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "medium-high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "1984",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "medium-high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "1984",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "medium-high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Bye-laws provide election of Managing Committee, term, powers, removal, Secretary, President, Treasurer (s.16(3)(a)-(e),(h),(i)); bye-law amendment must be set out in a declaration amendment filed with competent authority (s.16(2)); vote percentage to amend bye-laws set in bye-laws (s.16(3)(o))",
+      "typed": null,
+      "source_urls": [
+        "https://prsindia.org/files/bills_acts/acts_states/kerala/1984/1984KERALA5.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "1984",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium-high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Left to bye-laws",
+      "typed": null,
+      "source_urls": [
+        "https://prsindia.org/files/bills_acts/acts_states/kerala/1984/1984KERALA5.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "1984",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium-high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "1984",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "medium-high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Competent authority under the Act (filing under s.16(2))",
+      "typed": null,
+      "source_urls": [
+        "https://prsindia.org/files/bills_acts/acts_states/kerala/1984/1984KERALA5.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "1984",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "medium-high",
+      "source_scope": "row",
+      "note": null
+    }
+  ]
+}

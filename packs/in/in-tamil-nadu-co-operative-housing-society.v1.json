@@ -1,0 +1,316 @@
+{
+  "schema_version": 1,
+  "id": "in-tamil-nadu-co-operative-housing-society",
+  "pack_version": 1,
+  "country": "IN",
+  "country_name": "India",
+  "states": [
+    "TN"
+  ],
+  "state_name": "Tamil Nadu",
+  "body_type": "co-operative-housing-society",
+  "body_type_label": "Co-operative housing society",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-countries",
+    "file": "MASTER-countries.csv",
+    "records": [
+      44
+    ],
+    "line_a_id": null
+  },
+  "notes": "Rules PDF text-extracted (rule numbers as read); Act PDF could not be downloaded. | registered_societies_count: not found | count_year_and_source: not found",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Tamil Nadu Co-operative Societies Act 1983 (Act 30 of 1983) + TN Co-operative Societies Rules 1988",
+      "typed": null,
+      "source_urls": [
+        "https://www.tncu.tn.gov.in/doc/tnsc_rules.pdf",
+        "https://www.tncu.tn.gov.in/doc/tnsc_act.pdf"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "Act corrected to 23.09.2022",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "low-medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes: general meeting within 6 months of financial year close; s.32, special general meetings s.32(4) (secondary snippet)",
+      "typed": null,
+      "source_urls": [
+        "https://www.tncu.tn.gov.in/doc/tnsc_rules.pdf",
+        "https://www.tncu.tn.gov.in/doc/tnsc_act.pdf"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "Act corrected to 23.09.2022",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "low-medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Set by bye-laws/Rules (Rule 6(1)(w) authorises rules on notice and quorum; bye-law format has entries for notice period and quorum); no-confidence special meeting 7 clear days (Rule 61(3)); a rules provision cites 15 clear days notice for a specially called general body",
+      "typed": null,
+      "source_urls": [
+        "https://www.tncu.tn.gov.in/doc/tnsc_rules.pdf",
+        "https://www.tncu.tn.gov.in/doc/tnsc_act.pdf"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "Act corrected to 23.09.2022",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "low-medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Adjourned meeting: members present form the quorum (s.32(4)(b), snippet); no-confidence special meeting quorum = majority of members (Rule 61(5)); otherwise per bye-laws",
+      "typed": null,
+      "source_urls": [
+        "https://www.tncu.tn.gov.in/doc/tnsc_rules.pdf",
+        "https://www.tncu.tn.gov.in/doc/tnsc_act.pdf"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "Act corrected to 23.09.2022",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "low-medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "Act corrected to 23.09.2022",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "low-medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "empty_cell",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "Act corrected to 23.09.2022",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "low-medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "Act corrected to 23.09.2022",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "low-medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "Act corrected to 23.09.2022",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "low-medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "Act corrected to 23.09.2022",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "low-medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "No-confidence removal of an elected board member needs 2/3 of members present and voting (Rule 61(6)); election procedure not extracted",
+      "typed": null,
+      "source_urls": [
+        "https://www.tncu.tn.gov.in/doc/tnsc_rules.pdf",
+        "https://www.tncu.tn.gov.in/doc/tnsc_act.pdf"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "Act corrected to 23.09.2022",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "low-medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Rule 61(2): requisition by 1/4 of members or 100, whichever less, to Registrar for no-confidence special meeting; general SGM provisions not verified",
+      "typed": null,
+      "source_urls": [
+        "https://www.tncu.tn.gov.in/doc/tnsc_rules.pdf",
+        "https://www.tncu.tn.gov.in/doc/tnsc_act.pdf"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "gap_marker",
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "Act corrected to 23.09.2022",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "low-medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "Act corrected to 23.09.2022",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence": "not_found",
+      "confidence_original": "low-medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Registrar of Co-operative Societies, Tamil Nadu",
+      "typed": null,
+      "source_urls": [
+        "https://www.tncu.tn.gov.in/doc/tnsc_rules.pdf",
+        "https://www.tncu.tn.gov.in/doc/tnsc_act.pdf"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": null,
+      "source_year": "Act corrected to 23.09.2022",
+      "verified_how": "not_recorded (source file has only a confidence grade)",
+      "confidence_original": "low-medium",
+      "source_scope": "row",
+      "note": null
+    }
+  ]
+}

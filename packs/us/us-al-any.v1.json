@@ -1,0 +1,306 @@
+{
+  "schema_version": 1,
+  "id": "us-al-any",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "AL"
+  ],
+  "state_name": "Alabama",
+  "body_type": "any",
+  "body_type_label": null,
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-us-states",
+    "file": "MASTER-us-states.csv",
+    "records": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "line_a_id": null
+  },
+  "notes": null,
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "HOA/planned community: Alabama Homeowners' Association Act (35-20-1 to -14) applies to residential developments whose declaration is recorded on/after 1 Jan 2016, or older ones whose members (majority) opt in; must be a Title 10A ch.3 nonprofit; excludes condos (Ch.8/8A), co-ops, timeshares. Condo: Alabama Uniform Condominium Act of 1991 (35-8A) plus Condominium Act of 1973 (35-8) for older condos. Nonprofit Corp Law 10A-3. UCIOA/UPCA: UCA-based condo act only; no UPCA.",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/alabama-alabama-homeowners-association-act-chapter-20"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "Ala. Code 35-20-3; 35-8A-101 et seq; 35-8; 10A-3",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: association must hold at least one meeting per year. HOA: set by organizational documents and nonprofit law (10A-3); HOA Act requires docs to provide meeting rules and annual budget to members",
+      "typed": null,
+      "source_urls": [
+        "https://law.justia.com/codes/alabama/title-35/chapter-8a/article-3/section-35-8a-308/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "35-8A-308; 35-20-5",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[notice_days_regular] Condo: 10 to 60 days before meeting, hand delivery or prepaid mail to unit/designated address, with time, place, agenda. HOA/nonprofit: written notice per 10A-3-2.03 unless documents differ; day count not confirmed || [notice_days_special] Condo: same 10-60 days notice as regular; notice states purpose/agenda. HOA: nonprofit act requires statement of purpose for special meetings (day count not confirmed)",
+      "typed": null,
+      "source_urls": [
+        "https://law.justia.com/codes/alabama/title-35/chapter-8a/article-3/section-35-8a-308/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "35-8A-308; 10A-3-2.03",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: unless bylaws differ, 20% of votes eligible in board elections present in person or by proxy at start; board meetings 50% of board votes. HOA: set by documents / nonprofit law (10A-3-2.06), default not confirmed",
+      "typed": null,
+      "source_urls": [
+        "https://law.justia.com/codes/alabama/2017/title-35/chapter-8a/article-3/section-35-8a-309/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "35-8A-309; 10A-3-2.06",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: signed proxy permitted; revocable only by actual notice to presiding person; undated proxy or one stating revocable without notice is void. HOA: documents and nonprofit law 10A-3-2.05",
+      "typed": null,
+      "source_urls": [
+        "https://law.justia.com/codes/alabama/title-35/chapter-8a/article-3/section-35-8a-310/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "35-8A-310; 10A-3-2.05",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Nonprofit Corp Law 10A-3-2.02 reportedly lets board hold member meetings solely by remote communication with reasonable participation measures (applies to HOA nonprofits). Condo act silent in text seen",
+      "typed": null,
+      "source_urls": [
+        "https://law.justia.com/codes/alabama/title-10a/chapter-3/article-2/division-a/section-10a-3-2-02/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "10A-3-2.02",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "10A-3-2.05",
+      "source_year": null,
+      "verified_how": "not_found",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "cell",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": null,
+      "verified_how": "not_found",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "cell",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "HOA Act: declarant may control board for period in declaration; within 120 days after members gain election right declarant gives notice of special election meeting; nominations at meeting on written consent of 10% of members unless docs differ; 90-day turnover of records after board selected. Condo: declarant control limits and owner removal of board in 35-8A-303 (threshold not read)",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/alabama-alabama-homeowners-association-act-chapter-20"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": "35-20-7; 35-20-9; 35-20-10; 35-8A-303",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: president, majority of board, or owners with 20% of votes (or lower % in bylaws). HOA: per documents/nonprofit law",
+      "typed": null,
+      "source_urls": [
+        "https://law.justia.com/codes/alabama/title-35/chapter-8a/article-3/section-35-8a-308/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "35-8A-308",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[member_records_access] HOA Act: records to member or prospective purchaser within 30 days of written request at reasonable cost (assessments, budgets, reserves, insurance, CC&Rs, litigation); also nonprofit 10A-3-2.32. Condo: financial and other records reasonably available to unit owners, kept in county of condo; reasonable fee may apply (2018 amendment, eff. 1 Jan 2019) || [voter_list_membership_list] No express voter/membership list inspection right confirmed; HOA Act 35-20-10 requires declarant to deliver member list at turnover; nonprofit 10A-3-2.32 member-list access not read",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/alabama-alabama-homeowners-association-act-chapter-20"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "gap_marker"
+      ],
+      "citation": "35-20-13; 35-8A-318; 10A-3-2.32; 35-20-10; 10A-3-2.32",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "cell",
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[registration_or_regulator] No state HOA regulator. HOA Act requires covered HOAs (declaration recorded 2016+) to file bylaws and original CC&Rs with Secretary of State, which keeps a public searchable database || [key_penalties] Board may suspend facility use for nonpayment (not lot access) and levy penalties only after hearing with counsel allowed; penalties treated as assessments for lien; lien subordinate to mortgages (no super-priority), lien statement recorded within 12 months, 30-day certified-mail notice before recording. Condo: assessment lien 35-8A-316",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/alabama-alabama-homeowners-association-act-chapter-20"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "35-20-5; 35-20-11; 35-20-12; 35-8A-316",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "recent_changes",
+      "meeting_type": null,
+      "status": "value",
+      "text": "2026 RS: SB121 (condo consents/waivers/arbitration; reported dead in Senate Judiciary) and HB260 (bar consents/waivers/POA for declaration changes; pending/stalled); both amend 35-8A, not HOA Act. CAI also tracked SB187 (status unconfirmed). None found enacted",
+      "typed": null,
+      "source_urls": [
+        "https://alison.legislature.state.al.us/files/pdf/SearchableInstruments/2026RS/HB260-int.pdf"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": "SB121, HB260 (2026RS)",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "cell",
+      "note": null
+    }
+  ]
+}

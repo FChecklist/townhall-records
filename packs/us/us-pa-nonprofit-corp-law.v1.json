@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "id": "us-pa-nonprofit-corp-law",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "PA"
+  ],
+  "state_name": "Pennsylvania",
+  "body_type": "any",
+  "body_type_label": "Pennsylvania Nonprofit Corporation Law (15 Pa.C.S. Ch. 57) - default for incorporated associations / older HOAs",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/usa-b.json",
+    "records": [],
+    "line_a_id": "us-pa-nonprofit-corp-law"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[\"15 Pa.C.S. 5701 et seq.\",\"articles\",\"bylaws\"]",
+      "typed": null,
+      "source_urls": [
+        "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/15/00.057.004.000..HTM"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "15 Pa.C.S. 5704 | https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/15/00.057.004.000..HTM",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Default rules for any nonprofit corporation, including HOAs not under the UPCA; bylaws adopted by members override most defaults."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":5,\"note\":\"10 days for transactions under Ch. 3 or fundamental changes under Ch. 59\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/15/00.057.004.000..HTM"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "15 Pa.C.S. 5704(b) | https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/15/00.057.004.000..HTM",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Notice in record form to each voting member of record."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "15 Pa.C.S. 5704(b)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_source_url",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "members entitled to cast a majority of the votes on the matter (and a majority of any class voting separately), unless a bylaw adopted by members says otherwise",
+      "typed": null,
+      "source_urls": [
+        "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/15/00.057.056.000..HTM"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "15 Pa.C.S. 5756(a) | https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/15/00.057.056.000..HTM",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Quorum persists once organised."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "those present may adjourn if no quorum; after adjournment for 15+ days an attending group is a quorum if the notice says so; at an election meeting adjourned for lack of quorum, those attending are a quorum for electing directors",
+      "typed": null,
+      "source_urls": [
+        "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/15/00.057.056.000..HTM"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "15 Pa.C.S. 5756 | https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/15/00.057.056.000..HTM",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":\"only if a bylaw adopted by the members provides for proxy voting (default: in person only)\",\"expiry\":\"not read\",\"form\":\"executed or authenticated by member, filed with the secretary; email/electronic transmission acceptable\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/15/00.057.059.000..HTM"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker",
+        "how_verified_not_recorded"
+      ],
+      "citation": "15 Pa.C.S. 5759 | https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/15/00.057.059.000..HTM",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Opposite default to most states: proxies need bylaw authority."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified"
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "15 Pa.C.S. 5755(b), 5757(b)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_source_url",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified"
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified"
+    }
+  ]
+}

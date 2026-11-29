@@ -1,0 +1,325 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Townhall Records rule pack (registry, schema_version 1)",
+  "description": "Research data, not legal advice. A status=value entry MUST have at least one source URL; an entry without one is status=ask_organizer and carries no text.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "pack_version",
+    "country",
+    "country_name",
+    "states",
+    "state_name",
+    "body_type",
+    "body_type_label",
+    "effective_from",
+    "effective_to",
+    "origin",
+    "notes",
+    "disclaimer",
+    "values"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]{1,100}$"
+    },
+    "pack_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "country": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "country_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "states": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z0-9]{1,4}$"
+      }
+    },
+    "state_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "body_type": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "body_type_label": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "effective_from": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "effective_to": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "origin": {
+      "type": "object",
+      "required": [
+        "kind",
+        "file",
+        "records",
+        "line_a_id"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "csv-countries",
+            "csv-us-states",
+            "line-a"
+          ]
+        },
+        "file": {
+          "type": "string"
+        },
+        "records": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "line_a_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "disclaimer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "values": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "field",
+          "meeting_type",
+          "status",
+          "text",
+          "typed",
+          "source_urls",
+          "citation",
+          "source_year",
+          "verified_how",
+          "confidence",
+          "confidence_original",
+          "verify_with_local_lawyer",
+          "source_scope",
+          "reason",
+          "flags",
+          "note"
+        ],
+        "properties": {
+          "field": {
+            "enum": [
+              "governing_law",
+              "general_meeting_required",
+              "notice",
+              "quorum",
+              "adjournment",
+              "proxy",
+              "electronic_meetings",
+              "electronic_voting",
+              "secret_ballot",
+              "board_election",
+              "special_meeting_caller",
+              "records_access",
+              "minutes_deadline_days",
+              "record_retention_years",
+              "regulator_penalties",
+              "recent_changes"
+            ]
+          },
+          "meeting_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "value",
+              "ask_organizer"
+            ]
+          },
+          "text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "typed": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "kind"
+                ],
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "boolean",
+                      "days",
+                      "number"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "source_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https?://"
+            }
+          },
+          "citation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_year": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "verified_how": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "confidence": {
+            "enum": [
+              "high",
+              "medium",
+              "low",
+              "unverified",
+              "not_found"
+            ]
+          },
+          "confidence_original": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "verify_with_local_lawyer": {
+            "type": "boolean"
+          },
+          "source_scope": {
+            "enum": [
+              "cell",
+              "row",
+              "leaf"
+            ]
+          },
+          "reason": {
+            "enum": [
+              "no_source_url",
+              "not_found",
+              "draft_unverified",
+              "empty_cell",
+              "no_value_in_research",
+              null
+            ]
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "status": {
+              "const": "value"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "source_urls": {
+              "minItems": 1
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1
+            },
+            "confidence": {
+              "enum": [
+                "high",
+                "medium",
+                "low",
+                "unverified"
+              ]
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "source_urls": {
+              "maxItems": 0
+            },
+            "text": {
+              "type": "null"
+            },
+            "confidence": {
+              "const": "not_found"
+            },
+            "verify_with_local_lawyer": {
+              "const": true
+            }
+          }
+        }
+      }
+    }
+  }
+}

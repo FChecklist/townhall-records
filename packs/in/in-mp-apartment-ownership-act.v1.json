@@ -1,0 +1,306 @@
+{
+  "schema_version": 1,
+  "id": "in-mp-apartment-ownership-act",
+  "pack_version": 1,
+  "country": "IN",
+  "country_name": "India",
+  "states": [
+    "MP"
+  ],
+  "state_name": "Madhya Pradesh",
+  "body_type": "any",
+  "body_type_label": "Madhya Pradesh apartment owners' association (MP Prakoshtha Swamitva Adhiniyam 2000 + Rules 2019 model bye-laws)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/india-b.json",
+    "records": [],
+    "line_a_id": "in-mp-apartment-ownership-act"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Madhya Pradesh Prakoshtha Swamitva Adhiniyam, 2000 (the MP apartment-ownership Act; 'Madhya Pradesh Apartment Ownership Act' is the English description)",
+      "typed": null,
+      "source_urls": [
+        "https://www.legitquest.com/act/madhya-pradesh-prakoshtha-swamitva-adhiniyam-2000/b828"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "MP Prakoshtha Swamitva Adhiniyam 2000, https://www.legitquest.com/act/madhya-pradesh-prakoshtha-swamitva-adhiniyam-2000/b828 (ss.2(q), 18, 21)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Section 18: association with apartment owners as members, registered with the Competent Authority either as a co-operative society under the MP Co-operative Societies Act 1960 or as a limited company, according to the majority wish. s.21: association adopts model bye-laws at its first meeting; departure needs Competent Authority approval; no bye-law or amendment valid unless approved and registered. 'Majority' means owners holding 51% or more of the votes by the percentages in the deeds. Section numbers from the legitquest copy."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Madhya Pradesh Prakoshtha Swamitva Rules, 2019 (notified 25 Oct 2019), Schedule 1 = Bye-laws of Apartment Owners' Association",
+      "typed": null,
+      "source_urls": [
+        "https://indiankanoon.org/doc/21982454/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "MP Prakoshtha Swamitva Rules 2019 (notified 25 Oct 2019), Schedule 1 bye-laws, text on https://indiankanoon.org/doc/21982454/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "The model bye-laws are essentially the older Maharashtra/UP-type model. The schedule header on the page still says 'Rules, 2018', so the Rules 2019 / 2018 label is unsettled. Source is a secondary site; gazette original not seen."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Madhya Pradesh Co-operative Societies Act 1960",
+      "typed": null,
+      "source_urls": [
+        "https://prsindia.org/files/bills_acts/acts_states/madhya-pradesh/1961/1961MP17.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "MP Co-operative Societies Act 1960 (Act 17 of 1961), PRS copy https://prsindia.org/files/bills_acts/acts_states/madhya-pradesh/1961/1961MP17.pdf",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Applies if the association is registered as a co-operative (Act s.18(2)). See separate pack."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-meeting",
+      "status": "value",
+      "text": "{\"max\":7,\"min\":2}",
+      "typed": null,
+      "source_urls": [
+        "https://indiankanoon.org/doc/21982454/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "MP Prakoshtha Swamitva Rules 2019 (notified 25 Oct 2019), Schedule 1 bye-laws, text on https://indiankanoon.org/doc/21982454/, bye-law 16",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Secretary mails or sends notice of each annual or special meeting at least two days but not more than seven days before; copy to the Competent Authority or Registrar."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "board-of-managers-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":3}",
+      "typed": null,
+      "source_urls": [
+        "https://indiankanoon.org/doc/21982454/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "MP Prakoshtha Swamitva Rules 2019 (notified 25 Oct 2019), Schedule 1 bye-laws, text on https://indiankanoon.org/doc/21982454/, bye-laws 27, 28",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Three days (personally or by mail)."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special-meeting",
+      "status": "value",
+      "text": "{\"max\":7,\"min\":2}",
+      "typed": null,
+      "source_urls": [
+        "https://indiankanoon.org/doc/21982454/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "MP Prakoshtha Swamitva Rules 2019 (notified 25 Oct 2019), Schedule 1 bye-laws, text on https://indiankanoon.org/doc/21982454/, bye-law 16",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Same rule as annual meetings."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"board\":\"1/3 of managers\",\"generalMeeting\":\"presence in person of 30% of members\"}",
+      "typed": null,
+      "source_urls": [
+        "https://indiankanoon.org/doc/21982454/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "MP Prakoshtha Swamitva Rules 2019 (notified 25 Oct 2019), Schedule 1 bye-laws, text on https://indiankanoon.org/doc/21982454/, bye-laws 10, 30",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Counted by number of members; must be present in person."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"minHoursLater\":48,\"reducedQuorum\":\"at the adjourned meeting, owners present in person not less than 25% of owners or two owners, whichever is higher\"}",
+      "typed": null,
+      "source_urls": [
+        "https://indiankanoon.org/doc/21982454/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "MP Prakoshtha Swamitva Rules 2019 (notified 25 Oct 2019), Schedule 1 bye-laws, text on https://indiankanoon.org/doc/21982454/, bye-law 17",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":true,\"form\":null,\"limit\":null}",
+      "typed": null,
+      "source_urls": [
+        "https://indiankanoon.org/doc/21982454/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "MP Prakoshtha Swamitva Rules 2019 (notified 25 Oct 2019), Schedule 1 bye-laws, text on https://indiankanoon.org/doc/21982454/, bye-laws 10-12",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Bye-law 11 heading says 'in person' but its text says votes shall be cast in person or by proxy; bye-law 12 refers to votes in person or proxy. No form or limit given. Quorum requires owners present in person."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not read / not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not mentioned in the model bye-laws"
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"auditedFinancialStatement\":\"open to inspection of any member during office hours\",\"minutesAndRegisters\":\"not stated\"}",
+      "typed": null,
+      "source_urls": [
+        "https://indiankanoon.org/doc/21982454/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker",
+        "how_verified_not_recorded"
+      ],
+      "citation": "MP Prakoshtha Swamitva Rules 2019 (notified 25 Oct 2019), Schedule 1 bye-laws, text on https://indiankanoon.org/doc/21982454/, bye-law 47(4)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "MP Prakoshtha Swamitva Rules 2019 (notified 25 Oct 2019), Schedule 1 bye-laws, text on https://indiankanoon.org/doc/21982454/, bye-law 36",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "No deadline. Secretary keeps two minute books (Association and Board), pages numbered and authenticated by the President."
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "MP Prakoshtha Swamitva Rules 2019 (notified 25 Oct 2019), Schedule 1 bye-laws, text on https://indiankanoon.org/doc/21982454/, bye-law 47",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "No retention period. Audited financial statement published by 31 July each year; copy to Competent Authority by 15 August."
+    }
+  ]
+}

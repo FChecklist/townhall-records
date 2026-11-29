@@ -1,0 +1,305 @@
+{
+  "schema_version": 1,
+  "id": "us-dc-any",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "DC"
+  ],
+  "state_name": "District of Columbia",
+  "body_type": "any",
+  "body_type_label": null,
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-us-states",
+    "file": "MASTER-us-states.csv",
+    "records": [
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117
+    ],
+    "line_a_id": null
+  },
+  "notes": null,
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "DC Condominium Act D.C. Code 42-1901.01 et seq. (UCA-based); HOAs and co-ops rely on Nonprofit Corporation Act 29-401.01 et seq.",
+      "typed": null,
+      "source_urls": [
+        "https://code.dccouncil.gov/us/dc/council/code/sections/42-1903.03"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "D.C. Code 42-1901.01; 29-401",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Association must meet at least once a year after formation; meetings open to owners in good standing",
+      "typed": null,
+      "source_urls": [
+        "https://code.dccouncil.gov/us/dc/council/code/sections/42-1903.03"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "42-1903.03(a)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Annual or regularly scheduled: at least 21 days; other meetings including special: at least 7 days; mail or hand delivery, electronic for consenting owners",
+      "typed": null,
+      "source_urls": [
+        "https://code.dccouncil.gov/us/dc/council/code/sections/42-1903.03"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "42-1903.03(a),(e)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Owners with more than 33 1/3% of votes present at start; bylaws may set higher or lower but not below 25%; board quorum is half of votes",
+      "typed": null,
+      "source_urls": [
+        "https://code.dccouncil.gov/us/dc/council/code/sections/42-1903.04"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "42-1903.04",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Allowed; signed by owner, void if undated, claimed irrevocable, or signature not witnessed; revoked by notice to presiding officer; ends at adjournment of first meeting on or after date",
+      "typed": null,
+      "source_urls": [
+        "https://code.dccouncil.gov/us/dc/council/code/sections/42-1903.05"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "42-1903.05(d)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Association, board or committee meetings may be held or attended by telephone, video or similar means; attendees count for quorum; notice must include access link; section has frequent temporary/emergency amendments",
+      "typed": null,
+      "source_urls": [
+        "https://code.dccouncil.gov/us/dc/council/code/sections/42-1903.03"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "42-1903.03(e),(f)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Board may allow electronic votes and proxies via consistent verified form, or up to 7 days before meeting; ballots may be sent with notice; if secret ballot required and anonymity not guaranteed, printed secret ballots also needed",
+      "typed": null,
+      "source_urls": [
+        "https://code.dccouncil.gov/us/dc/council/code/sections/42-1903.05"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "42-1903.03(f); 42-1903.05(g)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "value",
+      "text": "No general mandate in text read; 42-1903.05(g)(2) assumes secret ballot where required and preserves printed secret ballots",
+      "typed": null,
+      "source_urls": [
+        "https://code.dccouncil.gov/us/dc/council/code/sections/42-1903.05"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": "42-1903.05(g)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "low",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Declarant control ends by instruments or at 3/4 conveyed; special meetings at 25% conveyed (25% of board by non-declarants) and 50% (33 1/3%); officer disqualified if sells all units; terms, nominations, recall not found in sections read (42-1903.18 not read)",
+      "typed": null,
+      "source_urls": [
+        "https://code.dccouncil.gov/us/dc/council/code/sections/42-1903.02"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": "42-1903.02(a),(d); 42-1903.06",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": null,
+      "verified_how": "not_found",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "cell",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Owners in good standing may inspect and copy books and records for proper purpose, including membership list with mailing addresses; withholding exceptions; copy fees; 33 1/3% may request independent audit",
+      "typed": null,
+      "source_urls": [
+        "https://code.dccouncil.gov/us/dc/council/code/sections/42-1903.14"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "42-1903.14",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": null,
+      "verified_how": "not_found",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "cell",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "recent_changes",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Association Meeting Flexibility emergency acts (Act 26-6 Feb 2025; Act 26-53 Apr 2025) and temporary Law 26-2 (May 2025, sunset about Dec 2025); permanent version via Fairness and Stability in Housing Amendment Act of 2024 Title III, status unconfirmed; Law 25-324 (May 2025) last listed amendment",
+      "typed": null,
+      "source_urls": [
+        "https://code.dccouncil.gov/us/dc/council/code/sections/42-1903.03"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": "D.C. Act 26-6; Law 26-2; Act 25-694",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "cell",
+      "note": null
+    }
+  ]
+}

@@ -1,0 +1,305 @@
+{
+  "schema_version": 1,
+  "id": "au-queensland-any",
+  "pack_version": 1,
+  "country": "AU",
+  "country_name": "Australia",
+  "states": [
+    "QLD"
+  ],
+  "state_name": "Queensland",
+  "body_type": "any",
+  "body_type_label": null,
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-countries",
+    "file": "MASTER-countries.csv",
+    "records": [
+      16
+    ],
+    "line_a_id": null
+  },
+  "notes": "Read from official Qld legislation HTML (current versions). Section numbers refer to the Standard Module regulation. s.99(4) and s.107 detail from search summary.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Body Corporate and Community Management Act 1997 (Qld); BCCM (Standard Module) Regulation 2020 (SL 2020 No 233); other modules: Accommodation, Commercial, Small Schemes",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2020-0233",
+        "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1997-028"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2025-2026",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes. AGM (other than first) must be called and held within 3 months after end of financial year (Std Module s.83)",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2020-0233",
+        "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1997-028"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2025-2026",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "General meeting must be held at least 21 days after notice is given (s.91); written notice to each lot owner with agenda, proxy form and voting paper (s.87)",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2020-0233",
+        "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1997-028"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2025-2026",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "At least 25% of voters, or a lower minimum (10%-25%) set by special resolution (s.99); proxy holders and pre-meeting hard-copy/electronic voters count as present",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2020-0233",
+        "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1997-028"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2025-2026",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2025-2026",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence": "not_found",
+      "confidence_original": "high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "empty_cell",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Proxy form must accompany notice (s.87(3)(b)); committee proxy limits ss.121-124; general-meeting proxy detail: not found",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2020-0233",
+        "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1997-028"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": null,
+      "source_year": "2025-2026",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes - body corporate may decide by ordinary resolution that electronic participation counts as present (s.99(2))",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2020-0233",
+        "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1997-028"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2025-2026",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes - hard copy or electronic votes before meeting; electronic ballots for committee elections (ss.21-24); electronic voting at meeting s.107 (search summary)",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2020-0233",
+        "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1997-028"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2025-2026",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Committee elections by secret ballot unless body corporate decides open ballot by ordinary resolution; secret voting papers for motions to be decided by secret ballot (s.88); BCCM Act also requires secret ballot for some motions (termination-related, s.81K)",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2020-0233",
+        "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1997-028"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2025-2026",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Committee elected under ss.15-39; chair declares result and vote counts recorded in minutes",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2020-0233",
+        "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1997-028"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2025-2026",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Requested extraordinary general meeting: notice signed by owners of at least 25% of lots; must be called (s.84); if not called within 14 days, signers can ask another committee member (s.85); held within 6 weeks",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2020-0233",
+        "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1997-028"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2025-2026",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Act records/notices provisions (s.201 onward); owner inspection detail: not found",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2020-0233",
+        "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1997-028"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": null,
+      "source_year": "2025-2026",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "BCCM Commissioner's office and tribunal (named in Act); penalty amounts not found",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2020-0233",
+        "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1997-028"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": null,
+      "source_year": "2025-2026",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    }
+  ]
+}

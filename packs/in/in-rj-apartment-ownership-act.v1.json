@@ -1,0 +1,369 @@
+{
+  "schema_version": 1,
+  "id": "in-rj-apartment-ownership-act",
+  "pack_version": 1,
+  "country": "IN",
+  "country_name": "India",
+  "states": [
+    "RJ"
+  ],
+  "state_name": "Rajasthan",
+  "body_type": "any",
+  "body_type_label": "Rajasthan Apartment Owners Association (Rajasthan Apartment Ownership Act 2015 + Rules 2020 + Model Bye-Laws 2020)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/india-b.json",
+    "records": [],
+    "line_a_id": "in-rj-apartment-ownership-act"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Rajasthan Apartment Ownership Act, 2015 (Act 12 of 2019)",
+      "typed": null,
+      "source_urls": [
+        "https://prsindia.org/files/bills_acts/acts_states/rajasthan/2019/Act%2012%20of%202019%20RJ.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Rajasthan Apartment Ownership Act 2015 (Act 12 of 2019) s.13, official gazette text via https://prsindia.org/files/bills_acts/acts_states/rajasthan/2019/Act%2012%20of%202019%20RJ.pdf, s.13(1)-(7)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "s.13: every building/demarcated area has an Association; registered by the Registrar as a society under the Rajasthan Societies Registration Act 1958, which then applies mutatis mutandis. s.13(5): first meeting adopts bye-laws per the model bye-laws; departure only with prior approval of the Competent Authority. s.13(6)-(7) list what bye-laws may cover (one-third of governing body retires annually; two minute books; method of calling meetings and quorum) but fix no numbers."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Rajasthan Apartment Ownership Rules, 2020",
+      "typed": null,
+      "source_urls": [
+        "https://environment.rajasthan.gov.in/content/dam/industries/Bida/PDFs/Act_Bylaws/The%20Rajasthan%20Apartment%20Ownership%20Rules,%202020.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Rajasthan Apartment Ownership Rules 2020, https://environment.rajasthan.gov.in/content/dam/industries/Bida/PDFs/Act_Bylaws/The%20Rajasthan%20Apartment%20Ownership%20Rules,%202020.pdf, rule 11",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Made under s.33; rule 11 says bye-laws must follow the state model bye-laws and amendments need prior approval of the Competent Authority. Only the rule 11 area and the headings were checked; the rest of the Rules (forms, registration) was not needed for meetings/elections."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Rajasthan Apartment Owners Model Bye-Laws, 2020",
+      "typed": null,
+      "source_urls": [
+        "https://environment.rajasthan.gov.in/content/dam/industries/Bida/PDFs/Act_Bylaws/The%20Rajasthan%20Apartment%20Owners%20Model%20Bye-Laws,%202020.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Rajasthan Apartment Owners Model Bye-Laws 2020 (UDH notification F.17(20)UDH/Rules/2019, dated 19 Aug 2020), scanned official copy https://environment.rajasthan.gov.in/content/dam/industries/Bida/PDFs/Act_Bylaws/The%20Rajasthan%20Apartment%20Owners%20Model%20Bye-Laws,%202020.pdf, all bye-laws",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Official state model. Binding template for registered Associations (Act s.13(5)). This is where all the numbers below come from. Scanned copy: the quorum figures were checked against the page image (3/4 and 2/3 confirmed)."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_source_url",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Applies mutatis mutandis to the Association (Act s.13(4)); bye-law 38 sends amendments to the Registrar under that Act. Its text was NOT read."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-general-body-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":21}",
+      "typed": null,
+      "source_urls": [
+        "https://environment.rajasthan.gov.in/content/dam/industries/Bida/PDFs/Act_Bylaws/The%20Rajasthan%20Apartment%20Owners%20Model%20Bye-Laws,%202020.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Rajasthan Apartment Owners Model Bye-Laws 2020 (UDH notification F.17(20)UDH/Rules/2019, dated 19 Aug 2020), scanned official copy https://environment.rajasthan.gov.in/content/dam/industries/Bida/PDFs/Act_Bylaws/The%20Rajasthan%20Apartment%20Owners%20Model%20Bye-Laws,%202020.pdf, bye-law 12(a)-(b)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "At least twenty-one days before; notice also displayed on the project notice boards; no fresh notice for an adjourned meeting."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "extra-ordinary-general-body-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":7}",
+      "typed": null,
+      "source_urls": [
+        "https://environment.rajasthan.gov.in/content/dam/industries/Bida/PDFs/Act_Bylaws/The%20Rajasthan%20Apartment%20Owners%20Model%20Bye-Laws,%202020.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Rajasthan Apartment Owners Model Bye-Laws 2020 (UDH notification F.17(20)UDH/Rules/2019, dated 19 Aug 2020), scanned official copy https://environment.rajasthan.gov.in/content/dam/industries/Bida/PDFs/Act_Bylaws/The%20Rajasthan%20Apartment%20Owners%20Model%20Bye-Laws,%202020.pdf, bye-law 13(b)-(c)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "At least seven days; also displayed on notice boards."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "management-committee-regular-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":7}",
+      "typed": null,
+      "source_urls": [
+        "https://environment.rajasthan.gov.in/content/dam/industries/Bida/PDFs/Act_Bylaws/The%20Rajasthan%20Apartment%20Owners%20Model%20Bye-Laws,%202020.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Rajasthan Apartment Owners Model Bye-Laws 2020 (UDH notification F.17(20)UDH/Rules/2019, dated 19 Aug 2020), scanned official copy https://environment.rajasthan.gov.in/content/dam/industries/Bida/PDFs/Act_Bylaws/The%20Rajasthan%20Apartment%20Owners%20Model%20Bye-Laws,%202020.pdf, bye-laws 23, 24",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Seven clear days, personally or by mail/Registered AD; also displayed on the notice board at least 7 days before. First meeting of a new committee within 30 days of election, no notice needed."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "management-committee-special-emergency-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":null}",
+      "typed": null,
+      "source_urls": [
+        "https://environment.rajasthan.gov.in/content/dam/industries/Bida/PDFs/Act_Bylaws/The%20Rajasthan%20Apartment%20Owners%20Model%20Bye-Laws,%202020.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Rajasthan Apartment Owners Model Bye-Laws 2020 (UDH notification F.17(20)UDH/Rules/2019, dated 19 Aug 2020), scanned official copy https://environment.rajasthan.gov.in/content/dam/industries/Bida/PDFs/Act_Bylaws/The%20Rajasthan%20Apartment%20Owners%20Model%20Bye-Laws,%202020.pdf, bye-law 25",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "No fixed days."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"committee\":\"2/3 of committee members (bye-law 9(c)) but 'more than half' (bye-law 24)\",\"election_or_removal_or_dissolution_of_committee\":\"3/4 of Members\",\"generalBody\":\"2/3 of Members\",\"reservedMattersEGM\":\"90% of Members\"}",
+      "typed": null,
+      "source_urls": [
+        "https://environment.rajasthan.gov.in/content/dam/industries/Bida/PDFs/Act_Bylaws/The%20Rajasthan%20Apartment%20Owners%20Model%20Bye-Laws,%202020.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Rajasthan Apartment Owners Model Bye-Laws 2020 (UDH notification F.17(20)UDH/Rules/2019, dated 19 Aug 2020), scanned official copy https://environment.rajasthan.gov.in/content/dam/industries/Bida/PDFs/Act_Bylaws/The%20Rajasthan%20Apartment%20Owners%20Model%20Bye-Laws,%202020.pdf, bye-law 9",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Counted by number of Members (one member per apartment owner). The text does not say whether proxies count towards quorum."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"minHoursLater\":24,\"noQuorumRule\":\"if there is again no quorum the meeting stands dissolved\"}",
+      "typed": null,
+      "source_urls": [
+        "https://environment.rajasthan.gov.in/content/dam/industries/Bida/PDFs/Act_Bylaws/The%20Rajasthan%20Apartment%20Owners%20Model%20Bye-Laws,%202020.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Rajasthan Apartment Owners Model Bye-Laws 2020 (UDH notification F.17(20)UDH/Rules/2019, dated 19 Aug 2020), scanned official copy https://environment.rajasthan.gov.in/content/dam/industries/Bida/PDFs/Act_Bylaws/The%20Rajasthan%20Apartment%20Owners%20Model%20Bye-Laws,%202020.pdf, bye-laws 14, 24",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "General meetings: adjourned to not less than 24 hours later; a second failure dissolves the meeting (so NO reduced quorum). Committee meetings: adjourned to next day, no quorum needed, agenda unchanged, at least two office bearers present, proceedings confirmed at next general meeting."
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":true,\"form\":\"in writing, deposited with Secretary/President at least 48 hours before the meeting\",\"limit\":\"one person may act as proxy for only one member; proxy need not be a member; proxy casts votes only, cannot join the deliberations\"}",
+      "typed": null,
+      "source_urls": [
+        "https://environment.rajasthan.gov.in/content/dam/industries/Bida/PDFs/Act_Bylaws/The%20Rajasthan%20Apartment%20Owners%20Model%20Bye-Laws,%202020.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Rajasthan Apartment Owners Model Bye-Laws 2020 (UDH notification F.17(20)UDH/Rules/2019, dated 19 Aug 2020), scanned official copy https://environment.rajasthan.gov.in/content/dam/industries/Bida/PDFs/Act_Bylaws/The%20Rajasthan%20Apartment%20Owners%20Model%20Bye-Laws,%202020.pdf, bye-laws 8(a), 10",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Rajasthan Apartment Owners Model Bye-Laws 2020 (UDH notification F.17(20)UDH/Rules/2019, dated 19 Aug 2020), scanned official copy https://environment.rajasthan.gov.in/content/dam/industries/Bida/PDFs/Act_Bylaws/The%20Rajasthan%20Apartment%20Owners%20Model%20Bye-Laws,%202020.pdf",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: model bye-laws say nothing about e-meetings or e-voting; the Act and Rules text for this was not searched in full"
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"notice\":\"one month prior written notice\",\"percentOfMembers\":51}",
+      "typed": null,
+      "source_urls": [
+        "https://environment.rajasthan.gov.in/content/dam/industries/Bida/PDFs/Act_Bylaws/The%20Rajasthan%20Apartment%20Owners%20Model%20Bye-Laws,%202020.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Rajasthan Apartment Owners Model Bye-Laws 2020 (UDH notification F.17(20)UDH/Rules/2019, dated 19 Aug 2020), scanned official copy https://environment.rajasthan.gov.in/content/dam/industries/Bida/PDFs/Act_Bylaws/The%20Rajasthan%20Apartment%20Owners%20Model%20Bye-Laws,%202020.pdf, bye-law 12(c)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "A General Body Meeting 'may be held' on the request of 51% of Members to discuss emergent issues."
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"accounts\":\"last financial statement and auditor's report kept in a conspicuous place in the Society office\"}",
+      "typed": null,
+      "source_urls": [
+        "https://environment.rajasthan.gov.in/content/dam/industries/Bida/PDFs/Act_Bylaws/The%20Rajasthan%20Apartment%20Owners%20Model%20Bye-Laws,%202020.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Rajasthan Apartment Owners Model Bye-Laws 2020 (UDH notification F.17(20)UDH/Rules/2019, dated 19 Aug 2020), scanned official copy https://environment.rajasthan.gov.in/content/dam/industries/Bida/PDFs/Act_Bylaws/The%20Rajasthan%20Apartment%20Owners%20Model%20Bye-Laws,%202020.pdf, bye-law 34",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "No explicit right to inspect minutes or registers."
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Rajasthan Apartment Owners Model Bye-Laws 2020 (UDH notification F.17(20)UDH/Rules/2019, dated 19 Aug 2020), scanned official copy https://environment.rajasthan.gov.in/content/dam/industries/Bida/PDFs/Act_Bylaws/The%20Rajasthan%20Apartment%20Owners%20Model%20Bye-Laws,%202020.pdf, bye-law 15",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "No deadline. Secretary records all proceedings in a minute book with consecutively numbered pages authenticated by the President."
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Rajasthan Apartment Owners Model Bye-Laws 2020 (UDH notification F.17(20)UDH/Rules/2019, dated 19 Aug 2020), scanned official copy https://environment.rajasthan.gov.in/content/dam/industries/Bida/PDFs/Act_Bylaws/The%20Rajasthan%20Apartment%20Owners%20Model%20Bye-Laws,%202020.pdf, bye-laws 33-34",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "No retention period in the model bye-laws. Accounts audited yearly by a chartered accountant firm; last statement and auditor's report kept in a conspicuous place."
+    }
+  ]
+}

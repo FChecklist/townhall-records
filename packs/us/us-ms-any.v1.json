@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "id": "us-ms-any",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "MS"
+  ],
+  "state_name": "Mississippi",
+  "body_type": "any",
+  "body_type_label": null,
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-us-states",
+    "file": "MASTER-us-states.csv",
+    "records": [
+      313,
+      314,
+      315,
+      316,
+      317,
+      318,
+      319,
+      320,
+      321,
+      322,
+      323,
+      324,
+      325
+    ],
+    "line_a_id": null
+  },
+  "notes": null,
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "No HOA/planned-community act and UCIOA/UPCA not adopted. Condos: Mississippi Condominium Law (a short 1964 statute), not 'Act'. HOAs organised as nonprofits: Mississippi Nonprofit Corporation Act. Also managing-agent trust-account rules for associations.",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/mississippi-condominium-law-title-89-chapter-9"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "Miss. Code 89-9-1 to 89-9-37; 79-11-101 et seq.; 79-11-751 to 79-11-761 (managing agents)",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Nonprofit corporation with members must hold an annual meeting at a time set in or under bylaws; missing the date does not invalidate acts. Condo: no statutory requirement; declaration may set meetings (89-9-17).",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ms/title-79-corporations-associations-and-partnerships/ms-code-sect-79-11-197/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "79-11-197; 89-9-17",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Nonprofit: at least 10 days and at most 60 days before meeting; 30 days minimum if sent other than first-class or registered mail; must follow bylaws and be fair and reasonable. Condo: by declaration only.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ms/title-79-corporations-associations-and-partnerships/ms-code-sect-79-11-205/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "79-11-205; 89-9-17",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Nonprofit: 10% of votes entitled to be cast unless articles/bylaws set higher or lower. Condo: by declaration (89-9-17 lets declaration set quorums).",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ms/title-79-corporations-associations-and-partnerships/ms-code-sect-79-11-217/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "79-11-217; 89-9-17",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Nonprofit: member may appoint proxy by signed form; lasts 11 months by default, max 3 years; revocable; voting in person revokes. Condo: by declaration.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ms/title-79-corporations-associations-and-partnerships/ms-code-sect-79-11-221/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "79-11-221",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Nonprofit: articles or bylaws may allow a meeting with no physical location held by internet/electronic means if members can follow proceedings in real time, vote, ask questions and comment (stated for annual and special meetings). Not available unless documents authorise.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ms/title-79-corporations-associations-and-partnerships/ms-code-sect-79-11-199/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "79-11-197; 79-11-199",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Written ballots without a meeting allowed unless articles/bylaws prohibit; ballot must be 'in the form of a record', must meet quorum and approval thresholds, state deadline; not revocable by default. No express electronic-ballot rule seen. Also 80% written consent (79-11-203).",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ms/title-79-corporations-associations-and-partnerships/ms-code-sect-79-11-211/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "79-11-211; 79-11-203",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "79-11 (sections read); 89-9",
+      "source_year": null,
+      "verified_how": "not_found",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "cell",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Nonprofit: terms set by articles/bylaws, not over 5 years for elected directors, default 1 year; staggered terms permitted; cumulative voting only if documents provide; other methods (by unit, region, preferential) allowed; members may remove elected directors without cause at a meeting called for that purpose, board may remove board-elected directors by two-thirds. No statutory nomination/candidate-notice rules found. Condo: declaration may set an elected board of governors.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ms/title-79-corporations-associations-and-partnerships/ms-code-sect-79-11-239/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "79-11-239; 79-11-241; 79-11-223; 79-11-225; 79-11-245; 89-9-17(1)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Nonprofit: board, persons authorised by articles/bylaws, or members holding at least 5% of voting power by signed written demand; if notice not given within 30 days members may set the meeting; chancery court can order a meeting (also if no annual meeting in 15 months).",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ms/title-79-corporations-associations-and-partnerships/ms-code-sect-79-11-199/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "79-11-199; 79-11-201",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Nonprofit: member list prepared for each meeting, open to members from 2 business days after notice through the meeting, copyable on written demand; chancery court can order access and award costs. Records inspection on 5 business days written notice for proper purpose; membership list use limited (no commercial use or sale without board consent). Condo: no records rule.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/ms/title-79-corporations-associations-and-partnerships/ms-code-sect-79-11-213/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "79-11-213; 79-11-285; 79-11-291",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[registration_regulator] No HOA or condominium registration or state regulator found in the sources checked. Managing agents handling association funds must keep trust accounts (secondary source). || [key_penalties] No fines found. Remedies are court-based: chancery court may order inspection or meetings and award member costs and attorney fees; condo assessment lien expires one year after recorded notice unless extended/enforced.",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/mississippi-hoa-law-guide",
+        "https://codes.findlaw.com/ms/title-79-corporations-associations-and-partnerships/ms-code-sect-79-11-213/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "79-11-751 to 79-11-761; 79-11-201; 79-11-213; 89-9-21",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "recent_changes",
+      "meeting_type": null,
+      "status": "value",
+      "text": "2026 SB 2644 (cap on HOA estoppel certificate fees) died in committee. 2025 SB 2481 (let owners in subdivisions without an HOA make or amend covenants) found; final status not confirmed. No bill adopting UCIOA found (2011 HB 1366 was proposed earlier).",
+      "typed": null,
+      "source_urls": [
+        "https://advocacy.caionline.org/mseos2026/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "SB 2644 (2026); SB 2481 (2025)",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    }
+  ]
+}

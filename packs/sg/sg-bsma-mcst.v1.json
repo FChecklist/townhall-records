@@ -1,0 +1,328 @@
+{
+  "schema_version": 1,
+  "id": "sg-bsma-mcst",
+  "pack_version": 1,
+  "country": "SG",
+  "country_name": "Singapore",
+  "states": [],
+  "state_name": null,
+  "body_type": "any",
+  "body_type_label": "Singapore management corporation (MCST) - Building (Strata Management) Act 2004, First and Second Schedules",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/uk-asia-a.json",
+    "records": [],
+    "line_a_id": "sg-bsma-mcst"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Building (Strata Management) Act 2004 (formerly Building Maintenance and Strata Management Act 2004) - s.2 (resolution types), s.27(3) (First Schedule applies to MC meetings), s.53-53B (council), First Schedule (general meetings), Second Schedule (council/records)",
+      "typed": null,
+      "source_urls": [
+        "https://sso.agc.gov.sg/Act/BSMA2004?WholeDoc=1"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Building (Strata Management) Act 2004 (SSO current version; earlier title Building Maintenance and Strata Management Act), https://sso.agc.gov.sg/Act/BSMA2004?WholeDoc=1, s.2, First Schedule, Second Schedule",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Read the full current text on Singapore Statutes Online (page showed 'Current version as at 24 Oct 2026'). Applies to every management corporation constituted for a strata title plan (condominiums). The First Schedule was rewritten by S 406/2023 (virtual meetings) wef 1 Jul 2023."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "BCA Strata Management Guides 3 and 4 (March 2019)",
+      "typed": null,
+      "source_urls": [
+        "https://www.bca.gov.sg/publications/bmsm/others/SMG3-Preparation-for-a-General-Meeting.pdf",
+        "https://www.bca.gov.sg/publications/bmsm/others/SMG4-Proceedings-of-a-General-Meeting.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "BCA Strata Management Guide 3, https://www.bca.gov.sg/publications/bmsm/others/SMG3-Preparation-for-a-General-Meeting.pdf ; Guide 4, https://www.bca.gov.sg/publications/bmsm/others/SMG4-Proceedings-of-a-General-Meeting.pdf",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Government explainers; used only to cross-check the Act. BCA says the guides are not legal advice and do not interpret the Act. Guide 4 still describes the pre-2023 position in places (for example e-voting), so the Act text wins."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Building Maintenance (Strata Management) Regulations 2005 and the management corporation's own by-laws were NOT read."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-general-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":14}",
+      "typed": null,
+      "source_urls": [
+        "https://sso.agc.gov.sg/Act/BSMA2004?WholeDoc=1"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Building (Strata Management) Act 2004 (SSO current version; earlier title Building Maintenance and Strata Management Act), https://sso.agc.gov.sg/Act/BSMA2004?WholeDoc=1, First Schedule para 1A(1), 1A(3), 1A(6); s.2(2)-(7)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Notice served at least 14 days before; meeting can be held on the 15th day or later (s.2(2)). 21 days (22nd day) if any motion needs special / 90% / unanimous / comprehensive / consensus resolution (s.2(3)-(7)). Agenda must carry the statutory AGM motions (para 1A(3)). Notice may be shortened only if the MC passes a special resolution to allow it (para 1A(6)). Max days: none stated."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "council-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":3}",
+      "typed": null,
+      "source_urls": [
+        "https://sso.agc.gov.sg/Act/BSMA2004?WholeDoc=1"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Building (Strata Management) Act 2004 (SSO current version; earlier title Building Maintenance and Strata Management Act), https://sso.agc.gov.sg/Act/BSMA2004?WholeDoc=1, Second Schedule para 4(1)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Second Schedule para 4(1) (read the first words only; the delivery limbs were cut off in my extract)."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "extraordinary-general-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":14}",
+      "typed": null,
+      "source_urls": [
+        "https://sso.agc.gov.sg/Act/BSMA2004?WholeDoc=1"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Building (Strata Management) Act 2004 (SSO current version; earlier title Building Maintenance and Strata Management Act), https://sso.agc.gov.sg/Act/BSMA2004?WholeDoc=1, First Schedule para 1A(1), 12; s.2",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Same notice rules as AGM (21 days if a special/90%/etc. resolution is on the agenda). Any SP may also require a motion to be put on the next general meeting agenda by written notice to the council secretary (para 12)."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"basis\":\"share value\",\"countsProxies\":true,\"percentOfTotal\":30}",
+      "typed": null,
+      "source_urls": [
+        "https://sso.agc.gov.sg/Act/BSMA2004?WholeDoc=1"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Building (Strata Management) Act 2004 (SSO current version; earlier title Building Maintenance and Strata Management Act), https://sso.agc.gov.sg/Act/BSMA2004?WholeDoc=1, First Schedule para 3(1)-(2), 11",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Quorum is met when subsidiary proprietors owning at least 30% of the aggregate share value of all lots are present in person or by proxy (para 3(2)). The chairperson alone is enough if the chairperson owns at least 30% (para 11 read with para 3)."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"adjournedMeetingNotice\":\"14 days (displayed on notice board and served on every SP)\",\"halfHourRule\":\"If no quorum within half an hour of the appointed time, the meeting may go ahead if 2 or more subsidiary proprietors are present IN PERSON\",\"notAppliesTo\":\"an EGM convened on requisition by subsidiary proprietors\"}",
+      "typed": null,
+      "source_urls": [
+        "https://sso.agc.gov.sg/Act/BSMA2004?WholeDoc=1"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Building (Strata Management) Act 2004 (SSO current version; earlier title Building Maintenance and Strata Management Act), https://sso.agc.gov.sg/Act/BSMA2004?WholeDoc=1, First Schedule para 3(3)-(4), 3A",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Para 3(3)-(4) and 3A. A general meeting may be adjourned for any reason if a motion to adjourn is passed (para 3A(1)). The text gives no separate quorum for the adjourned meeting: the usual quorum rule (para 3) applies again."
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":true,\"deadline\":\"deposited or emailed at least 48 hours before the meeting (or the poll)\",\"form\":\"prescribed form in para 17(2) listing each resolution with For/Against/Abstain; signed by SP and proxy; void if SP is present\",\"limitPerProxy\":\"a proxy can represent at most 2 lots or 2% of the total number of lots (rounded down), whichever is HIGHER; extra proxies are void\",\"proxyNeedNotBeSP\":true}",
+      "typed": null,
+      "source_urls": [
+        "https://sso.agc.gov.sg/Act/BSMA2004?WholeDoc=1"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Building (Strata Management) Act 2004 (SSO current version; earlier title Building Maintenance and Strata Management Act), https://sso.agc.gov.sg/Act/BSMA2004?WholeDoc=1, First Schedule para 17, 18, 19",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Para 17-19. A proxy may also vote for his own lot and for several SPs separately; a proxy appointment is deemed to include the power to demand a poll."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"eVotingConditions\":\"only while present at the virtual meeting; system must count accurately, be auditable, chair must declare result; for council elections the chair's declaration must be audio/video recorded\",\"virtualMeetings\":\"allowed (physical, hybrid or virtual-only)\"}",
+      "typed": null,
+      "source_urls": [
+        "https://sso.agc.gov.sg/Act/BSMA2004?WholeDoc=1"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Building (Strata Management) Act 2004 (SSO current version; earlier title Building Maintenance and Strata Management Act), https://sso.agc.gov.sg/Act/BSMA2004?WholeDoc=1, First Schedule para 1(2), 1C, 5A",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Para 1C, 5A. Virtual-only meeting is NOT allowed unless all members who wish to participate have access to the technology, or if the MC has by ordinary resolution required physical meetings. A person on virtual technology counts as present only if verified by the secretary (or verifier) and acknowledged by the chair (para 1(2))."
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"agenda motion\":\"any single SP may require a motion on the next general meeting agenda\",\"egm\":\"20% of aggregate share value OR 25% of the SPs by number\",\"firstAgmByDeveloper\":\"SPs holding 10% of lots (BCA guide)\"}",
+      "typed": null,
+      "source_urls": [
+        "https://sso.agc.gov.sg/Act/BSMA2004?WholeDoc=1"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Building (Strata Management) Act 2004 (SSO current version; earlier title Building Maintenance and Strata Management Act), https://sso.agc.gov.sg/Act/BSMA2004?WholeDoc=1, First Schedule para 14, 12",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Para 14(1); para 12(1). The 10% rule for the first AGM comes from BCA Guide 3 para 2.1 citing s.26 (not opened)."
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"books of account\":\"available for inspection at all reasonable times by an SP or mortgagee (or person authorised in writing)\"}",
+      "typed": null,
+      "source_urls": [
+        "https://sso.agc.gov.sg/Act/BSMA2004?WholeDoc=1"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Building (Strata Management) Act 2004 (SSO current version; earlier title Building Maintenance and Strata Management Act), https://sso.agc.gov.sg/Act/BSMA2004?WholeDoc=1, Second Schedule para 3(5); First Schedule para 1A(3A)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Second Schedule para 3(5). A printed copy of minutes/accounts must be sent without charge if requested at least 48 hours before the meeting where only an online link was given (para 1A(3A)). The Act also lists the strata roll and minutes among documents available to an applicant, but that section was not read closely."
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "value",
+      "text": "45",
+      "typed": null,
+      "source_urls": [
+        "https://sso.agc.gov.sg/Act/BSMA2004?WholeDoc=1"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Building (Strata Management) Act 2004 (SSO current version; earlier title Building Maintenance and Strata Management Act), https://sso.agc.gov.sg/Act/BSMA2004?WholeDoc=1, Second Schedule para 3(2)(b), 3(3), 3(2A); First Schedule para 10A",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Minutes of a general meeting must be displayed on the notice board not later than the 45th day after the meeting, and kept displayed at least 14 days (the notice board may be an online one). Minutes must record date, time, place, SPs present, who appointed proxies, proxies present, result of each vote and text of each resolution (para 10A)."
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: no retention period found in the parts of the Act I read (Second Schedule para 3 requires keeping minutes but I did not locate a number of years)."
+    }
+  ]
+}

@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "id": "ca-manitoba-any",
+  "pack_version": 1,
+  "country": "CA",
+  "country_name": "Canada",
+  "states": [
+    "MB"
+  ],
+  "state_name": "Manitoba",
+  "body_type": "any",
+  "body_type_label": null,
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-countries",
+    "file": "MASTER-countries.csv",
+    "records": [
+      5
+    ],
+    "line_a_id": null
+  },
+  "notes": "Read from official bilingual PDF (S.M. 2022 c.4 added electronic provisions).",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "The Condominium Act, C.C.S.M. c. C170, ss.110-121.1, 128, 131-132",
+      "typed": null,
+      "source_urls": [
+        "https://web2.gov.mb.ca/laws/statutes/ccsm/_pdf.php?cap=c170"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2023-2026 (consolidation current from 30 May 2023 to 25 Nov 2026)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes. Board must hold a general meeting within 6 months after each fiscal year end (s.110(1)); may be waived in writing by all voting owners (s.110(2))",
+      "typed": null,
+      "source_urls": [
+        "https://web2.gov.mb.ca/laws/statutes/ccsm/_pdf.php?cap=c170"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2023-2026 (consolidation current from 30 May 2023 to 25 Nov 2026)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Notice must be in writing with date, time, place, business, electronic instructions (s.116(1)). Minimum 30 days only where Act requires a meeting for matters decided by written consent (s.116(2)); by-laws may set period (s.116(3)); general default period: not found",
+      "typed": null,
+      "source_urls": [
+        "https://web2.gov.mb.ca/laws/statutes/ccsm/_pdf.php?cap=c170"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": null,
+      "source_year": "2023-2026 (consolidation current from 30 May 2023 to 25 Nov 2026)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "At least 33% of voting rights (or higher % in declaration) present in person or by proxy; if fewer than 4 units/owners, 66% (s.117(1)); adjournment s.118",
+      "typed": null,
+      "source_urls": [
+        "https://web2.gov.mb.ca/laws/statutes/ccsm/_pdf.php?cap=c170"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2023-2026 (consolidation current from 30 May 2023 to 25 Nov 2026)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2023-2026 (consolidation current from 30 May 2023 to 25 Nov 2026)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence": "not_found",
+      "confidence_original": "high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "empty_cell",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Written authorisation; by-laws may require signature; general, specific meeting or resolution; revocable; proxy stands in owner's place (s.128)",
+      "typed": null,
+      "source_urls": [
+        "https://web2.gov.mb.ca/laws/statutes/ccsm/_pdf.php?cap=c170"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2023-2026 (consolidation current from 30 May 2023 to 25 Nov 2026)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes unless by-laws prohibit; meeting must follow regulations; participants deemed present (s.119)",
+      "typed": null,
+      "source_urls": [
+        "https://web2.gov.mb.ca/laws/statutes/ccsm/_pdf.php?cap=c170"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2023-2026 (consolidation current from 30 May 2023 to 25 Nov 2026)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes - electronic meeting must allow electronic voting with identity verification, own right or valid proxy, and countable recorded vote (s.121.1)",
+      "typed": null,
+      "source_urls": [
+        "https://web2.gov.mb.ca/laws/statutes/ccsm/_pdf.php?cap=c170"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2023-2026 (consolidation current from 30 May 2023 to 25 Nov 2026)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2023-2026 (consolidation current from 30 May 2023 to 25 Nov 2026)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence": "not_found",
+      "confidence_original": "high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Directors elected at each AGM by owners present in person or by proxy (s.111(1)); by-laws may allow longer terms (s.111(2))",
+      "typed": null,
+      "source_urls": [
+        "https://web2.gov.mb.ca/laws/statutes/ccsm/_pdf.php?cap=c170"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2023-2026 (consolidation current from 30 May 2023 to 25 Nov 2026)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Board may call any time (s.113); owners holding at least 25% of units by signed written request (s.114(1)); board must hold within 35 days or add to next AGM agenda (s.115(1)); if board fails a signer may call it, held within 45 days (s.115(2))",
+      "typed": null,
+      "source_urls": [
+        "https://web2.gov.mb.ca/laws/statutes/ccsm/_pdf.php?cap=c170"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2023-2026 (consolidation current from 30 May 2023 to 25 Nov 2026)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "s.131 corporation must keep minute book, directors list, owner list, mortgagee address list, tenancy notices etc; s.132 copies to owners, mortgagees, purchasers on reasonable fee within reasonable time (employee records excluded)",
+      "typed": null,
+      "source_urls": [
+        "https://web2.gov.mb.ca/laws/statutes/ccsm/_pdf.php?cap=c170"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2023-2026 (consolidation current from 30 May 2023 to 25 Nov 2026)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2023-2026 (consolidation current from 30 May 2023 to 25 Nov 2026)",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence": "not_found",
+      "confidence_original": "high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    }
+  ]
+}

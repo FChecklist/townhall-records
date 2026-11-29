@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "id": "au-northern-territory-any",
+  "pack_version": 1,
+  "country": "AU",
+  "country_name": "Australia",
+  "states": [
+    "NT"
+  ],
+  "state_name": "Northern Territory",
+  "body_type": "any",
+  "body_type_label": null,
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-countries",
+    "file": "MASTER-countries.csv",
+    "records": [
+      21
+    ],
+    "line_a_id": null
+  },
+  "notes": "Read from official NT legislation PDF (version 12 May 2023). Check for later amendments. Current scheme rules are in the Unit Title Schemes Act 2009, not the older Unit Titles Act.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Unit Title Schemes Act 2009 (NT) and Unit Title Schemes (Management Modules) Regulations 2009, Module 1 standard scheme (as in force 12 May 2023); older Unit Titles Act 1975 schemes not read",
+      "typed": null,
+      "source_urls": [
+        "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12245"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": null,
+      "source_year": "2023",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes. After first AGM, at least once each calendar year and within 15 months after last AGM (cl.29)",
+      "typed": null,
+      "source_urls": [
+        "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12245"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2023",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "14 working days; 21 working days for resolution without dissent, unanimous resolution or scheme termination (cl.32(1)); defective notice does not invalidate but adjournment on request (cl.32(3)-(4))",
+      "typed": null,
+      "source_urls": [
+        "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12245"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2023",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "At least 50% of total interest entitlements present (cl.33). No quorum: meeting may proceed but resolutions are interim, confirmed unless further meeting called within 29 working days (cl.34)",
+      "typed": null,
+      "source_urls": [
+        "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12245"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2023",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2023",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence": "not_found",
+      "confidence_original": "high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "empty_cell",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Person with a right to vote may appoint a proxy; written, in committee-approved form, with period; joint holders sign together (cl.42)",
+      "typed": null,
+      "source_urls": [
+        "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12245"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2023",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes - teleconferencing attendance; secretary must arrange facilities if requested (cl.35)",
+      "typed": null,
+      "source_urls": [
+        "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12245"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2023",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Absentee votes (cl.43)",
+      "typed": null,
+      "source_urls": [
+        "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12245"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2023",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Poll on request of voter or chair (cl.41); written vote for polls and special motions (cl.39); secret ballot: not found",
+      "typed": null,
+      "source_urls": [
+        "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12245"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": null,
+      "source_year": "2023",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Election of committee members must be on AGM agenda (cl.30)",
+      "typed": null,
+      "source_urls": [
+        "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12245"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2023",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Chairperson, secretary, body corporate manager, or a voter nominated by persons with at least 25% of interest entitlements (cl.31)",
+      "typed": null,
+      "source_urls": [
+        "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12245"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2023",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Records kept at least 7 years; access on application in committee-approved form (cl.57-58)",
+      "typed": null,
+      "source_urls": [
+        "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12245"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": null,
+      "source_year": "2023",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Committee member offence if records duty breached (reg 7(2)); regulator not found",
+      "typed": null,
+      "source_urls": [
+        "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12245"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": null,
+      "source_year": "2023",
+      "verified_how": "read_statute (derived from README confidence key)",
+      "confidence_original": "high",
+      "source_scope": "row",
+      "note": null
+    }
+  ]
+}

@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "id": "my-national-mc-jmb-2",
+  "pack_version": 1,
+  "country": "MY",
+  "country_name": "Malaysia",
+  "states": [],
+  "state_name": null,
+  "body_type": "mc-jmb",
+  "body_type_label": "MC / JMB",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-countries",
+    "file": "MASTER-countries.csv",
+    "records": [
+      120
+    ],
+    "line_a_id": null
+  },
+  "notes": "Whether any SOP remains in force today not_found. Star Property 3 Mar 2025 by Lai Chee Hoe: https://www.starproperty.my/news/enhancing-strata-management-through-digital-transformation/131384",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Act 757 and Regs 2015: no electronic-meeting provision; Covid-era Majlis Keselamatan Negara (MKN) / KPKT SOPs revised 18 Mar 2021",
+      "typed": null,
+      "source_urls": [
+        "https://www.burgielaw.com/2021/03/22/updated-sop-virtual-agm-egm-is-now-allowed-in-a-stratified-development/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2021",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Not applicable",
+      "typed": null,
+      "source_urls": [
+        "https://www.burgielaw.com/2021/03/22/updated-sop-virtual-agm-egm-is-now-allowed-in-a-stratified-development/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2021",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Documents served 14 or 21 days before depending on resolutions (SOP); voter list 48 hours; proxy forms 48 hours (SOP)",
+      "typed": null,
+      "source_urls": [
+        "https://www.burgielaw.com/2021/03/22/updated-sop-virtual-agm-egm-is-now-allowed-in-a-stratified-development/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2021",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Registration opens 2 hours before meeting; extra 30 minutes if quorum not met (SOP)",
+      "typed": null,
+      "source_urls": [
+        "https://www.burgielaw.com/2021/03/22/updated-sop-virtual-agm-egm-is-now-allowed-in-a-stratified-development/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2021",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Not applicable",
+      "typed": null,
+      "source_urls": [
+        "https://www.burgielaw.com/2021/03/22/updated-sop-virtual-agm-egm-is-now-allowed-in-a-stratified-development/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2021",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Proxy forms deposited at least 48 hours before meeting (SOP)",
+      "typed": null,
+      "source_urls": [
+        "https://www.burgielaw.com/2021/03/22/updated-sop-virtual-agm-egm-is-now-allowed-in-a-stratified-development/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2021",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Not in Act 757 text (2013 Act has no provision allowing electronic AGM/EGM per law-firm commentary). Virtual AGM/EGM allowed temporarily under SOP only; notice copied to COB; COB may direct a meeting be reconvened if platform flaws; later guidelines revoked per 2025 commentary. Legal basis of SOP not stated in Burgie article",
+      "typed": null,
+      "source_urls": [
+        "https://www.burgielaw.com/2021/03/22/updated-sop-virtual-agm-egm-is-now-allowed-in-a-stratified-development/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": null,
+      "source_year": "2021",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "SOP contemplated e-voting by share units; 2025 commentary says e-voting is not permitted under existing regulations (was temporarily allowed during Covid-19)",
+      "typed": null,
+      "source_urls": [
+        "https://www.burgielaw.com/2021/03/22/updated-sop-virtual-agm-egm-is-now-allowed-in-a-stratified-development/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2021",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2021",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Not applicable",
+      "typed": null,
+      "source_urls": [
+        "https://www.burgielaw.com/2021/03/22/updated-sop-virtual-agm-egm-is-now-allowed-in-a-stratified-development/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2021",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Not applicable",
+      "typed": null,
+      "source_urls": [
+        "https://www.burgielaw.com/2021/03/22/updated-sop-virtual-agm-egm-is-now-allowed-in-a-stratified-development/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2021",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Within 28 days post-meeting submit notice, minutes, attendance record to COB (SOP)",
+      "typed": null,
+      "source_urls": [
+        "https://www.burgielaw.com/2021/03/22/updated-sop-virtual-agm-egm-is-now-allowed-in-a-stratified-development/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2021",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "COB; MKN (SOP issuer)",
+      "typed": null,
+      "source_urls": [
+        "https://www.burgielaw.com/2021/03/22/updated-sop-virtual-agm-egm-is-now-allowed-in-a-stratified-development/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2021",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    }
+  ]
+}

@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "id": "us-mn-515b",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "MN"
+  ],
+  "state_name": "Minnesota",
+  "body_type": "any",
+  "body_type_label": "Minnesota Common Interest Ownership Act (Minn. Stat. ch. 515B)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/usa-a.json",
+    "records": [],
+    "line_a_id": "us-mn-515b"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[\"declaration\",\"bylaws\",\"articles\",\"Minnesota Common Interest Ownership Act, Minn. Stat. 515B (condominiums, planned communities, cooperatives; which communities it covers by creation date was not checked)\",\"Minnesota Nonprofit Corporation Act, Minn. Stat. ch. 317A, for incorporated associations\"]",
+      "typed": null,
+      "source_urls": [
+        "https://www.revisor.mn.gov/statutes/cite/515B.3-108"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Minn. Stat. 515B.3-108 | https://www.revisor.mn.gov/statutes/cite/515B.3-108",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "One act covers condos, planned communities and co-ops. Older condominiums under the former condominium chapter (515) were not read. Chapter 317A was not read. Read on the Minnesota Revisor site (2025 Minnesota Statutes)."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual",
+      "status": "value",
+      "text": "{\"delivery\":\"hand delivery or prepaid US mail to each unit's mailing address (or an address the owner designated in writing); no email route in this section\",\"max\":30,\"min\":21}",
+      "typed": null,
+      "source_urls": [
+        "https://www.revisor.mn.gov/statutes/cite/515B.3-108"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Minn. Stat. 515B.3-108(b) | https://www.revisor.mn.gov/statutes/cite/515B.3-108",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "515B.3-108(b)"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "board",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Minn. Stat. 515B.3-103(g) | https://www.revisor.mn.gov/statutes/cite/515B.3-103",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "reasonable notice of date, time and place when practicable; no notice needed if set in the governing documents, announced at a prior meeting, posted, or in an emergency; failure does not invalidate the meeting"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special",
+      "status": "value",
+      "text": "{\"delivery\":\"hand delivery or prepaid US mail to each unit's mailing address (or an address the owner designated in writing); no email route in this section\",\"max\":30,\"min\":7}",
+      "typed": null,
+      "source_urls": [
+        "https://www.revisor.mn.gov/statutes/cite/515B.3-108"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Minn. Stat. 515B.3-108(b) | https://www.revisor.mn.gov/statutes/cite/515B.3-108",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "515B.3-108(b)"
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Unless bylaws say otherwise: owners with MORE than 20% of the votes present in person or by proxy at the start of the meeting; board quorum: more than 50% of board votes physically present at the start",
+      "typed": null,
+      "source_urls": [
+        "https://www.revisor.mn.gov/statutes/cite/515B.3-109"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Minn. Stat. 515B.3-109 | https://www.revisor.mn.gov/statutes/cite/515B.3-109",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "515B.3-109(a)-(b). Declarant counts as present at turnover meetings"
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "adjourned-meeting quorum not read"
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":\"only if the articles or bylaws allow it\",\"form\":\"signed by the owner entitled to vote; the board may set the form and rules; no statutory expiry period in this section\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.revisor.mn.gov/statutes/cite/515B.3-110"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Minn. Stat. 515B.3-110(b) | https://www.revisor.mn.gov/statutes/cite/515B.3-110",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "515B.3-110(b)"
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "yes for votes taken instead of a meeting: board sets a voting period of 15 to 45 days after the notice and procedures are delivered; total votes cast must at least equal the quorum; results to owners within 30 days after voting ends; cannot be combined with a meeting vote, though electronic and mailed ballots may be combined with each other",
+      "typed": null,
+      "source_urls": [
+        "https://www.revisor.mn.gov/statutes/cite/515B.3-110"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Minn. Stat. 515B.3-110(c) | https://www.revisor.mn.gov/statutes/cite/515B.3-110",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "515B.3-110(c). Meetings themselves: no electronic/remote meeting provision in 515B.3-108"
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"note\":\"unless bylaws say otherwise\",\"percentBp\":2000}",
+      "typed": null,
+      "source_urls": [
+        "https://www.revisor.mn.gov/statutes/cite/515B.3-108"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Minn. Stat. 515B.3-108(a) | https://www.revisor.mn.gov/statutes/cite/515B.3-108",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Owners with at least 20% of the votes (or a board majority) can force the president or secretary to call a special meeting"
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"copyFee\":\"actual cost, or 25 cents a page for up to 100 black-and-white pages\",\"responseDeadlineDays\":null}",
+      "typed": null,
+      "source_urls": [
+        "https://www.revisor.mn.gov/statutes/cite/515B.3-118"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Minn. Stat. 515B.3-118 | https://www.revisor.mn.gov/statutes/cite/515B.3-118",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Records reasonably available to any unit owner or agent; paper or electronic copies on request; records on grounds for closing a board meeting are excluded"
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "no minutes deadline in the sections read; records of owner, board and committee meetings must be kept (515B.3-118)"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "no retention period stated in 515B.3-118"
+    }
+  ]
+}

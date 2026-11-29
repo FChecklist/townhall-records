@@ -1,0 +1,302 @@
+{
+  "schema_version": 1,
+  "id": "us-or-any",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "OR"
+  ],
+  "state_name": "Oregon",
+  "body_type": "any",
+  "body_type_label": null,
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-us-states",
+    "file": "MASTER-us-states.csv",
+    "records": [
+      482,
+      483,
+      484,
+      485,
+      486,
+      487,
+      488,
+      489,
+      490,
+      491,
+      492,
+      493,
+      494
+    ],
+    "line_a_id": null
+  },
+  "notes": null,
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Planned Community Act ORS 94.550-94.783; Oregon Condominium Act ORS ch. 100; Nonprofit Corporation Act ORS ch. 65 (applies to incorporated HOAs). Not a UPCA/UCIOA adoption",
+      "typed": null,
+      "source_urls": [
+        "https://oregon.public.law/statutes/ors_94.650"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "ORS 94.550-94.783; ORS ch. 100; ORS ch. 65",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes: HOA must hold at least one owner meeting each calendar year (ORS 94.650); condo same (ORS 100.407)",
+      "typed": null,
+      "source_urls": [
+        "https://oregon.public.law/statutes/ors_94.650"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "ORS 94.650; 100.407",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Same for annual and special: 10 to 50 days before meeting, hand-delivered or mailed to each owner (and requesting mortgagees); notice states date, time, place, agenda incl. amendments, budget changes, removal of director/officer. Special meeting business limited to stated purposes. Condo same 10-50 days. Written-ballot actions need 10 days notice before ballots go out (94.647)",
+      "typed": null,
+      "source_urls": [
+        "https://oregon.public.law/statutes/ors_94.650"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "ORS 94.650; 100.407; 94.647",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "20% of votes unless declaration/bylaws set higher; adjourned meeting quorum is greater of half the stated quorum or 20% (if adjourned 48+ hours or notice states it). Condo: 20% (ORS 100.408)",
+      "typed": null,
+      "source_urls": [
+        "https://oregon.public.law/statutes/ors_94.655"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "ORS 94.655; 100.408",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Proxies allowed unless declaration/bylaws/act say otherwise; must be dated and signed; undated or revocable-without-notice proxies invalid; board may not mandate a form; revocable only by actual notice to presiding person (or board for ballots); valid copies by fax/email; expires 1 year after date unless shorter; proxy holder counts present for quorum",
+      "typed": null,
+      "source_urls": [
+        "https://oregon.public.law/statutes/ors_94.660"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "ORS 94.660(1)-(2); 94.655",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes, annual and special meetings may be held electronically if all can hear/communicate simultaneously, owner status can be verified, and owners can access materials; electronic participants count as present. Condo same (ORS 100.407). Board may use electronic notice unless owner opts out (94.652)",
+      "typed": null,
+      "source_urls": [
+        "https://oregon.public.law/statutes/ors_94.650"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "ORS 94.650; 100.407; 94.652",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes: board may permit electronic ballots unless declaration/bylaws prohibit; vote effective when transmitted to designated address; must satisfy written-ballot (94.647) and secrecy rules where required. Written ballot in lieu of meeting allowed except turnover, annual meeting where majority of lots are principal residences, director-removal meetings, and owner-requested special meetings",
+      "typed": null,
+      "source_urls": [
+        "https://oregon.public.law/statutes/ors_94.661"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "ORS 94.661; 94.647; condo 100.425",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "value",
+      "text": "No general statutory secret-ballot mandate for board elections. For written ballots, if 10% of owners petition (3+ days before mailing) ballots must include secrecy envelope, signed ID envelope and instructions; electronic ballots must preserve secrecy when documents/rules require it",
+      "typed": null,
+      "source_urls": [
+        "https://oregon.public.law/statutes/ors_94.647"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "ORS 94.647; 94.661",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Terms, nominations and candidate notice not set by ORS 94.640 (left to declaration/bylaws). Director removal: owners at quorate meeting may remove with or without cause by majority of owners present and entitled to vote; director heard first, each removal voted separately, on agenda/notice; vacancies filled by board unless bylaws provide otherwise (owners fill after removal). Turnover from declarant per ORS 94.609-94.616",
+      "typed": null,
+      "source_urls": [
+        "https://oregon.public.law/statutes/ors_94.640"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "ORS 94.640; 94.609-94.616",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Board president, majority of board, or president/secretary on written owner request. Owner-petition percentage set in bylaws, between 10% and 50%; if bylaws silent, 30%. If notice not given within 30 days, a signing owner may call it. Condo same (ORS 100.407)",
+      "typed": null,
+      "source_urls": [
+        "https://oregon.public.law/statutes/ors_94.650"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "ORS 94.650(2); 100.407",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "ORS 94.670: owners and mortgagees may examine and copy records for proper purpose in good faith; owner/membership list not specifically addressed (withholds personnel, negotiating contracts, counsel, executive session, other owners files). Annual financial statement within 90 days; proxies/ballots kept 1 year. Incorporated HOAs: ORS 65.774 membership list access subject to ORS 65.782. Condo: ORS 100.480(9)",
+      "typed": null,
+      "source_urls": [
+        "https://oregon.public.law/statutes/ors_94.670"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "ORS 94.670; 65.774; 100.480",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[registration_or_regulator] No planned-community/HOA registry found. Oregon Real Estate Agency reviews and approves condominium declarations (ch. 100); no general HOA regulator || [key_penalties] Assessment lien (ORS 94.709) ranks ahead of homestead and most encumbrances except taxes and first mortgage; foreclosure like construction lien; fines (94.630(1)(n)) require written notice and opportunity to be heard; fines enforceable as assessments. No separate penalty schedule for meeting/records violations in sections read",
+      "typed": null,
+      "source_urls": [
+        "https://www.oregon.gov/rea/land-development/Pages/condominium-form-of-ownership.aspx",
+        "https://oregon.public.law/statutes/ors_94.709"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "ORS ch. 100; ORS 94.709; 94.630",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "recent_changes",
+      "meeting_type": null,
+      "status": "value",
+      "text": "No 2025-26 enacted bill changing HOA meetings, elections, e-voting or records found. 2025: HB 3746 (construction defect procedures) and HB 3144 (manufactured homes in planned communities); 2026: SB 1551 (fire-hardened materials; effective about June 2026). CAI also lists 2026 HB 4064 and HB 4080 (content not read)",
+      "typed": null,
+      "source_urls": [
+        "https://www.oregon.gov/rea/newsroom/pages/2026_oren-j/2026-legislative-update.aspx"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": "HB 3746; HB 3144; SB 1551 (2026)",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    }
+  ]
+}

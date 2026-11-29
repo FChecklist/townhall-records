@@ -1,0 +1,282 @@
+{
+  "schema_version": 1,
+  "id": "in-wb-coop-society",
+  "pack_version": 1,
+  "country": "IN",
+  "country_name": "India",
+  "states": [
+    "WB"
+  ],
+  "state_name": "West Bengal",
+  "body_type": "any",
+  "body_type_label": "West Bengal co-operative housing society (WB Co-operative Societies Act 2006 + Rules 2011)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/india-b.json",
+    "records": [],
+    "line_a_id": "in-wb-coop-society"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "West Bengal Co-operative Societies Act 2006: ss.27-29 (general body, annual general meeting, notice), s.31 (special general meeting)",
+      "typed": null,
+      "source_urls": [
+        "https://faolex.fao.org/docs/pdf/IND171102.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "West Bengal Co-operative Societies Act 2006 (Kolkata Gazette extraordinary 25 May 2010 reprint, OCR text) https://faolex.fao.org/docs/pdf/IND171102.pdf",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Gazette OCR; a few words garbled but the operative figures read cleanly."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "West Bengal Co-operative Societies Rules 2011: r.18-30 (general meetings), r.38-40 (board, reservations, election at a general meeting)",
+      "typed": null,
+      "source_urls": [
+        "https://cooperation.wb.gov.in/assets/pdf/public/WBCS"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "West Bengal Co-operative Societies Rules 2011 (department PDF, amendments highlighted) https://cooperation.wb.gov.in/assets/pdf/public/WBCS Rules, 2011.pdf",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Read for these rules in the department PDF."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-general-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":21}",
+      "typed": null,
+      "source_urls": [
+        "https://faolex.fao.org/docs/pdf/IND171102.pdf",
+        "https://cooperation.wb.gov.in/assets/pdf/public/WBCS"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "West Bengal Co-operative Societies Act 2006 (Kolkata Gazette extraordinary 25 May 2010 reprint, OCR text) https://faolex.fao.org/docs/pdf/IND171102.pdf s.29(3),(4); West Bengal Co-operative Societies Rules 2011 (department PDF, amendments highlighted) https://cooperation.wb.gov.in/assets/pdf/public/WBCS Rules, 2011.pdf r.40(3)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Notice stating place, date, hour and business goes to every member not less than 21 days before, unless the bye-laws provide otherwise; Rule 40(3) repeats 21 days for the election meeting. Accidental omission does not invalidate the meeting."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "board-meeting",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special-general-meeting",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "West Bengal Co-operative Societies Rules 2011 (department PDF, amendments highlighted) https://cooperation.wb.gov.in/assets/pdf/public/WBCS Rules, 2011.pdf r.21(1)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Rule 21(1) applies the annual-meeting rules to a special meeting; whether the 21-day Act figure applies is not stated, so left blank."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "One-fifth of all members (or delegates/representatives) on the date of the notice, unless the bye-laws set a larger share. No business without quorum.",
+      "typed": null,
+      "source_urls": [
+        "https://cooperation.wb.gov.in/assets/pdf/public/WBCS"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "West Bengal Co-operative Societies Rules 2011 (department PDF, amendments highlighted) https://cooperation.wb.gov.in/assets/pdf/public/WBCS Rules, 2011.pdf r.26(1)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Board meeting quorum (r.50) figure not read."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "No quorum is required at the adjourned meeting. If no quorum within half an hour the meeting adjourns, ordinarily to the same day next week, same place and time, same agenda, no fresh notice; it cannot be adjourned a second time",
+      "typed": null,
+      "source_urls": [
+        "https://cooperation.wb.gov.in/assets/pdf/public/WBCS"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "West Bengal Co-operative Societies Rules 2011 (department PDF, amendments highlighted) https://cooperation.wb.gov.in/assets/pdf/public/WBCS Rules, 2011.pdf r.26(2),(3), r.30",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "No. A member cannot vote from outside the meeting by post, authorised person, proxy or circulation",
+      "typed": null,
+      "source_urls": [
+        "https://cooperation.wb.gov.in/assets/pdf/public/WBCS"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "West Bengal Co-operative Societies Rules 2011 (department PDF, amendments highlighted) https://cooperation.wb.gov.in/assets/pdf/public/WBCS Rules, 2011.pdf r.28(3)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "no",
+      "typed": null,
+      "source_urls": [
+        "https://cooperation.wb.gov.in/assets/pdf/public/WBCS"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "West Bengal Co-operative Societies Rules 2011 (department PDF, amendments highlighted) https://cooperation.wb.gov.in/assets/pdf/public/WBCS Rules, 2011.pdf r.28(3)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Voting from outside the meeting premises by post or any other manner is barred; no electronic voting provision seen."
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not read"
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "value",
+      "text": "3",
+      "typed": null,
+      "source_urls": [
+        "https://cooperation.wb.gov.in/assets/pdf/public/WBCS"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "West Bengal Co-operative Societies Rules 2011 (department PDF, amendments highlighted) https://cooperation.wb.gov.in/assets/pdf/public/WBCS Rules, 2011.pdf r.27",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Minutes are drawn up and signed by the Chairman within three WORKING days after the meeting; a meeting with recorded proceedings is deemed duly held."
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not found in the rules read"
+    }
+  ]
+}

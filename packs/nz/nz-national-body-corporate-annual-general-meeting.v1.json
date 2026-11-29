@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "id": "nz-national-body-corporate-annual-general-meeting",
+  "pack_version": 1,
+  "country": "NZ",
+  "country_name": "New Zealand",
+  "states": [],
+  "state_name": null,
+  "body_type": "body-corporate-annual-general-meeting",
+  "body_type_label": "Body corporate - annual general meeting",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-countries",
+    "file": "MASTER-countries.csv",
+    "records": [
+      78
+    ],
+    "line_a_id": null
+  },
+  "notes": "legislation.govt.nz returned HTTP 403 for all fetches so no statute text was read; figures from unittitles.govt.nz (government service) plus Strata Title Administration and Bayleys manager guides and search snippets of Regs; notice days conflict across sources so verify against Regs. Not legal advice",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Unit Titles Act 2010 (as amended by Unit Titles (Strengthening Body Corporate Governance and Other Matters) Amendment Act 2022); Unit Titles Regulations 2011 (SR 2011/122) as amended 2024",
+      "typed": null,
+      "source_urls": [
+        "https://www.unittitles.govt.nz/body-corporate-how-it-works/body-corporate-meetings/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes: AGM once every calendar year, not more than 15 months after previous; first AGM within 6 months of earlier of unit plan deposit or first unit sale settlement (Act s 88 area; section number not confirmed)",
+      "typed": null,
+      "source_urls": [
+        "https://www.unittitles.govt.nz/body-corporate-how-it-works/body-corporate-meetings/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Approx 21 days (3 weeks) notice of intention to hold AGM per manager guides; full meeting documents at least 2 weeks before; notice issued by chairperson (body corporate for first AGM) by each owner's preferred contact method (Regs); parent unit title development 6 weeks per Bayleys",
+      "typed": null,
+      "source_urls": [
+        "https://www.unittitles.govt.nz/body-corporate-how-it-works/body-corporate-meetings/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Act s 95 (restated 2022): number of persons attending per s 88(3) including proxies; secondary sources: 25% of principal units; owners owing levies not counted; minimum 2 persons unless one owner",
+      "typed": null,
+      "source_urls": [
+        "https://www.unittitles.govt.nz/body-corporate-how-it-works/body-corporate-meetings/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "See quorum row: unittitles.govt.nz summary and 2024 Regs say electronic votes stay valid if meeting adjourned unless voter attends reconvened meeting; adjournment duration not_found",
+      "typed": null,
+      "source_urls": [
+        "https://www.unittitles.govt.nz/body-corporate-how-it-works/body-corporate-meetings/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Appointed in writing on prescribed Form 11 (Regs); proxy appointment form must accompany AGM notice; chair not required to ensure proxy follows directions",
+      "typed": null,
+      "source_urls": [
+        "https://www.unittitles.govt.nz/body-corporate-how-it-works/body-corporate-meetings/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Notice must state how owners can attend by remote access facility; body corporate must take reasonable steps to provide audio/audiovisual link (Unit Titles Amendment Regulations 2024)",
+      "typed": null,
+      "source_urls": [
+        "https://www.unittitles.govt.nz/body-corporate-how-it-works/body-corporate-meetings/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes since 9 May 2024: electronic vote via emailed Form 12 postal voting form, must be received before the vote; identity verification required; voting open at least minimum notice period; vote not counted if motion materially changed",
+      "typed": null,
+      "source_urls": [
+        "https://www.unittitles.govt.nz/body-corporate-how-it-works/body-corporate-meetings/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Notice must invite nominations for chairperson, subsidiary body corporate representative and committee (Regs); chair and committee appointed at AGM; s 112A default: body corporate chair is committee chair",
+      "typed": null,
+      "source_urls": [
+        "https://www.unittitles.govt.nz/body-corporate-how-it-works/body-corporate-meetings/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Voting records and proxy forms kept 28 days after meeting (unittitles.govt.nz); general records access rules not_found",
+      "typed": null,
+      "source_urls": [
+        "https://www.unittitles.govt.nz/body-corporate-how-it-works/body-corporate-meetings/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "MBIE/HUD (Ministry of Housing and Urban Development) administers Act; disputes via Tenancy Tribunal/Disputes Tribunal not_found",
+      "typed": null,
+      "source_urls": [
+        "https://www.unittitles.govt.nz/body-corporate-how-it-works/body-corporate-meetings/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    }
+  ]
+}

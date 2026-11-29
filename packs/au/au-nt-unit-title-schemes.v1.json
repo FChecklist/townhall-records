@@ -1,0 +1,323 @@
+{
+  "schema_version": 1,
+  "id": "au-nt-unit-title-schemes",
+  "pack_version": 1,
+  "country": "AU",
+  "country_name": "Australia",
+  "states": [
+    "NT"
+  ],
+  "state_name": "Northern Territory",
+  "body_type": "any",
+  "body_type_label": "Northern Territory body corporate (Unit Title Schemes Act 2009 + Management Module 1 - standard scheme)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/australia-nz.json",
+    "records": [],
+    "line_a_id": "au-nt-unit-title-schemes"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Unit Title Schemes Act 2009, ss 74-80 (committee, meeting and voting, resolution types)",
+      "typed": null,
+      "source_urls": [
+        "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12243"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Unit Title Schemes Act 2009 (NT), as in force at 27 Nov 2023, https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12243",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Version read was 'as in force at 27 November 2023' from the NT legislation site; a newer consolidation may exist."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Unit Title Schemes (Management Modules) Regulations 2009, Schedule 1 Management module 1 (standard scheme), Parts 2-3 (committee, meetings, voting)",
+      "typed": null,
+      "source_urls": [
+        "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12245"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Unit Title Schemes (Management Modules) Regulations 2009 (NT), Schedule 1 Management module 1 (standard scheme), as in force at 12 May 2023, https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12245",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Version read: as in force at 12 May 2023. A scheme's scheme statement chooses its module; the other modules were not read."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12248",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: Unit Titles Act 1975 and Unit Titles (Management Modules) Regulations 2017 for older unit-titles schemes: only a document headed 'as in force at 12 April 2017' was opened and not used"
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not read / not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: Management modules 2-5 (other module types) were not read"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-general-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":null,\"note\":\"14 working days (21 working days if a resolution without dissent, unanimous resolution, or termination resolution is proposed). 'Working days' cannot be turned into calendar days safely, so no day figure is given.\"}",
+      "typed": null,
+      "source_urls": [
+        "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12245"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Unit Title Schemes (Management Modules) Regulations 2009 (NT), Schedule 1 Management module 1 (standard scheme), as in force at 12 May 2023, https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12245 cl 32",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Written notice to each person with a right to vote. Notice must state date, time, place, agenda; for the AGM include the annual financial statement and proposed budget; include text of special/without-dissent/unanimous resolutions; two quotes for repairs over the spending limit."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "general-meeting-other",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":null,\"note\":\"14 working days; 21 working days for without-dissent / unanimous / termination resolutions\"}",
+      "typed": null,
+      "source_urls": [
+        "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12245"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Unit Title Schemes (Management Modules) Regulations 2009 (NT), Schedule 1 Management module 1 (standard scheme), as in force at 12 May 2023, https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12245 cl 32(1),(3),(4)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Failure to give proper notice does not invalidate proceedings, but a late-notified voter can force an adjournment."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"basis\":\"interest entitlements\",\"percent\":50}",
+      "typed": null,
+      "source_urls": [
+        "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12245"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Unit Title Schemes (Management Modules) Regulations 2009 (NT), Schedule 1 Management module 1 (standard scheme), as in force at 12 May 2023, https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12245 cl 33",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Persons together holding the right to vote for at least 50% of the total interest entitlements of the scheme must be present."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"interimResolutions\":true,\"noQuorum\":null}",
+      "typed": null,
+      "source_urls": [
+        "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12245"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Unit Title Schemes (Management Modules) Regulations 2009 (NT), Schedule 1 Management module 1 (standard scheme), as in force at 12 May 2023, https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12245 cls 3, 34",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "If no quorum, the meeting may proceed but every resolution is only an interim resolution (ordinary-resolution matters only). A further meeting can be called within 29 working days; the interim resolution becomes effective if confirmed at it, or if that meeting is not held within 28 working days of notice, at the end of that period, or otherwise after 29 working days. Secretary must circulate details and minutes within 14 working days."
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":true,\"form\":\"in writing in the form approved by the committee, stating the period of appointment; co-owners sign jointly\",\"limit\":null}",
+      "typed": null,
+      "source_urls": [
+        "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12245"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Unit Title Schemes (Management Modules) Regulations 2009 (NT), Schedule 1 Management module 1 (standard scheme), as in force at 12 May 2023, https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12245 cls 42, 43",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "No cap on proxies per holder found in module 1. Absentee votes (paper in the letterbox 24 hours before, or to the secretary) are available only for without-dissent and unanimous resolutions."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":null,\"detail\":\"Teleconference attendance must be arranged on request (cl 35). No electronic ballot provision found in module 1 Parts 3-4; not exhaustively searched.\"}",
+      "typed": null,
+      "source_urls": [
+        "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12245"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Unit Title Schemes (Management Modules) Regulations 2009 (NT), Schedule 1 Management module 1 (standard scheme), as in force at 12 May 2023, https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12245 cl 35",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"mechanism\":\"a voter nominated by persons holding at least 25% of total interest entitlements may call a general meeting\",\"percentOfInterestEntitlements\":25}",
+      "typed": null,
+      "source_urls": [
+        "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12245"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Unit Title Schemes (Management Modules) Regulations 2009 (NT), Schedule 1 Management module 1 (standard scheme), as in force at 12 May 2023, https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12245 cl 31(d)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not read / not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: clause on access to records exists in the table of provisions but was not read"
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not read / not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: only the interim-resolution minutes deadline (14 working days) was found; general minutes duties not read"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not read / not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not read"
+    }
+  ]
+}

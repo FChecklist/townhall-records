@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "id": "in-central-rera",
+  "pack_version": 1,
+  "country": "IN",
+  "country_name": "India",
+  "states": [],
+  "state_name": null,
+  "body_type": "any",
+  "body_type_label": "Central layer: RERA 2016 (association of allottees) - applies on top of the State regime",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/india-a.json",
+    "records": [],
+    "line_a_id": "in-central-rera"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Real Estate (Regulation and Development) Act, 2016 (Act 16 of 2016): s.11(4)(e) association of allottees; s.11(4)(d) essential services until association takes over; s.11(4)(f) and s.17 conveyance of common areas to the association; s.19(5) allottee's right to documents/plans of common areas",
+      "typed": null,
+      "source_urls": [
+        "https://indiankanoon.org/doc/65068227/",
+        "https://indiankanoon.org/doc/85425648/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://indiankanoon.org/doc/65068227/ (whole Act, read to s.55) ; https://indiankanoon.org/doc/85425648/ (s.11)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "RERA does NOT contain meeting, quorum, election or bye-law rules for the association. It only requires the promoter to enable the association to be formed. The detailed rules come from the State apartment/co-operative/society law. Text read via Indian Kanoon reproductions of the Act; the site says the original publication could not be verified."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "s.11(4)(e): promoter must enable the formation of an association, society or co-operative society of allottees under the applicable laws; where there is no local law, the association is to be formed within three months after a majority of allottees have booked",
+      "typed": null,
+      "source_urls": [
+        "https://indiankanoon.org/doc/85425648/",
+        "https://www.amsshardul.com/insight/registration-of-the-association-of-allottees-under-rera/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "RERA 2016 s.11(4)(e), https://indiankanoon.org/doc/85425648/ ; https://www.amsshardul.com/insight/registration-of-the-association-of-allottees-under-rera/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Operative default period read in the Act reproduction and in two further secondary sources (a law-firm article and a Bihar RERA direction quoted in a search summary). 'Local laws' prevail, so for a State with its own rule (e.g. Maharashtra) the State period applies instead."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "s.17(1) (proviso): absent a local law, the registered conveyance of common areas to the association must be executed within three months of the occupancy certificate; s.17(2) documents and plans handed over within thirty days of the occupancy certificate (law-firm summary)",
+      "typed": null,
+      "source_urls": [
+        "https://indiankanoon.org/doc/65068227/",
+        "https://www.amsshardul.com/insight/registration-of-the-association-of-allottees-under-rera/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "RERA 2016 s.17, https://indiankanoon.org/doc/65068227/ ; https://www.amsshardul.com/insight/registration-of-the-association-of-allottees-under-rera/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "s.17(1) timing read in the Act reproduction; the 30-day document handover read only in the secondary article."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "RERA 2016 s.4(2)(l)(D), https://indiankanoon.org/doc/65068227/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "The assignment pointed at s.4(2)(l)(d). That provision (written s.4(2)(l)(D)) is the 70% separate bank-account rule for allottee money; it has nothing to do with the association of allottees. No association-related content was found in s.4. Recorded so nobody relies on a wrong section reference."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: text could not be obtained"
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: text could not be obtained"
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: text could not be obtained"
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: text could not be obtained"
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: text could not be obtained"
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: text could not be obtained"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: text could not be obtained"
+    }
+  ]
+}

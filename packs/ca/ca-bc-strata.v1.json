@@ -1,0 +1,332 @@
+{
+  "schema_version": 1,
+  "id": "ca-bc-strata",
+  "pack_version": 1,
+  "country": "CA",
+  "country_name": "Canada",
+  "states": [
+    "BC"
+  ],
+  "state_name": "British Columbia",
+  "body_type": "any",
+  "body_type_label": "British Columbia - Strata Property Act + Standard Bylaws",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/canada.json",
+    "records": [],
+    "line_a_id": "ca-bc-strata"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Strata Property Act, SBC 1998 c.43 (current to 20 Oct 2026 per the page)",
+      "typed": null,
+      "source_urls": [
+        "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_04"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Strata Property Act, SBC 1998 c.43, Part 4 (https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_04)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Part 4 (ss.25-65) read in full."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Schedule of Standard Bylaws",
+      "typed": null,
+      "source_urls": [
+        "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_18"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Strata Property Act, Schedule of Standard Bylaws (https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_18)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Apply to a strata corporation unless it has replaced them by filing its own bylaws; the council term, voting-card and secret-ballot rules below are standard-bylaw rules."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Strata Property Regulation B.C. Reg. 43/2000",
+      "typed": null,
+      "source_urls": [
+        "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/43_2000"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Strata Property Regulation, B.C. Reg. 43/2000 (https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/43_2000) s.4.1",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Part 4 (ss.4.01-4.5: records and retention) read; no proxy-restriction section was found in Part 4 of the Regulation."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-general-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":14}",
+      "typed": null,
+      "source_urls": [
+        "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_04"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Strata Property Act, SBC 1998 c.43, Part 4 (https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_04) ss.45, 47, 61",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "At least 2 weeks' written notice to every owner (plus requesting mortgagees and tenants with assigned votes). Notice must describe the matters to be voted on (with exact wording of 3/4, 80% or unanimous resolutions), date/time/place, instructions for electronic attendance if offered, and for an AGM the budget and financial statement. Notice by post/e-mail etc. is deemed given 4 days after sending (s.61(3)). Failure of notice does not void a vote if reasonable attempt made (s.47)."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "council-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":7}",
+      "typed": null,
+      "source_urls": [
+        "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_18"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Strata Property Act, Schedule of Standard Bylaws (https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_18) bylaw 14(1)-(3)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "At least one week's notice (need not be in writing); shorter if all consent or emergency."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special-general-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":14}",
+      "typed": null,
+      "source_urls": [
+        "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_04"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Strata Property Act, SBC 1998 c.43, Part 4 (https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_04) s.45(1),(1.1)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Same as AGM; 4 weeks for a winding-up resolution."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"fractionOfVotes\":\"1/3\",\"smallStrata\":\"2/3 if fewer than 4 lots or owners\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_04"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Strata Property Act, SBC 1998 c.43, Part 4 (https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_04) s.48(2)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"minHoursLater\":168,\"noQuorum\":true}",
+      "typed": null,
+      "source_urls": [
+        "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_04"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Strata Property Act, SBC 1998 c.43, Part 4 (https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_04) s.48(3)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "If no quorum within 1/2 hour, the meeting stands adjourned to the same day next week, same time and place; at the adjourned meeting the eligible voters present in person or by proxy are a quorum. Applies 'unless otherwise provided in the bylaws'. 168 hours = one week."
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":true,\"form\":\"in writing, signed by the appointer; general or for one meeting or one resolution; revocable at any time\",\"limit\":null,\"restrictions\":\"employees of the strata corporation and strata managers may be proxies only if the regulations permit (none found in Part 4 of the Regulation); a proxy can do anything the appointer can unless limited\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_04"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Strata Property Act, SBC 1998 c.43, Part 4 (https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_04) s.56",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "No cap on proxies per person found."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":true,\"conditions\":\"notice must give instructions; all attendees must be able to communicate with each other; chair must be able to tell whether an electronic attendee is an eligible voter; attendee is deemed present in person\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_04"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Strata Property Act, SBC 1998 c.43, Part 4 (https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_04) s.49",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Voting by electronic means at the meeting is covered; advance online ballots are not mentioned."
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"percentOfVotes\":20,\"reconsideration\":\"25% of votes within one week of a 3/4 vote passed by under 50% of votes\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_04"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Strata Property Act, SBC 1998 c.43, Part 4 (https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_04) ss.43(1), 46(2), 51(3)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "On request, owner (or tenant with assigned right, or person authorised in writing) may inspect and get copies of the s.35 records; strata must comply within 2 weeks (1 week for bylaws/rules); copy fee capped by regulation",
+      "typed": null,
+      "source_urls": [
+        "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_04"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Strata Property Act, SBC 1998 c.43, Part 4 (https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_04) s.36",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Strata Property Act, Schedule of Standard Bylaws (https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_18) bylaw 19",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Standard Bylaw 19 gives 2 weeks to tell owners the minutes of COUNCIL meetings; no deadline for general-meeting minutes found."
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "value",
+      "text": "6",
+      "typed": null,
+      "source_urls": [
+        "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/43_2000",
+        "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_04"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Strata Property Regulation, B.C. Reg. 43/2000 (https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/43_2000) s.4.1(3); Strata Property Act, SBC 1998 c.43, Part 4 (https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_04) s.35(1)(a)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Minutes of general and council meetings must be kept at least 6 years."
+    }
+  ]
+}

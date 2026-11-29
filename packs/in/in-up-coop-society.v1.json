@@ -1,0 +1,320 @@
+{
+  "schema_version": 1,
+  "id": "in-up-coop-society",
+  "pack_version": 1,
+  "country": "IN",
+  "country_name": "India",
+  "states": [
+    "UP"
+  ],
+  "state_name": "Uttar Pradesh",
+  "body_type": "any",
+  "body_type_label": "Uttar Pradesh co-operative housing society (UP Co-operative Societies Act 1965 + Rules 1968)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/india-b.json",
+    "records": [],
+    "line_a_id": "in-up-coop-society"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Uttar Pradesh Co-operative Societies Act 1965 (U.P. Act 11 of 1966)",
+      "typed": null,
+      "source_urls": [
+        "https://lawgist.in/states/uttar-pradesh/uttar-pradesh-co-operative-societies-act-1966"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "UP Co-operative Societies Act 1965, ss.20, 21, 29, 32, 33; text at https://lawgist.in/states/uttar-pradesh/uttar-pradesh-co-operative-societies-act-1966 (secondary host showing the amended text)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "ss.17, 19-21, 28-33, 66 read. Contains the one-vote, no-proxy, defaulter, term, reserved-seat and requisition rules below."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Uttar Pradesh Co-operative Societies Rules 1968",
+      "typed": null,
+      "source_urls": [
+        "https://www.legitquest.com/act/uttar-pradesh-co-operative-societies-rules-1968/BDEF"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "UP Co-operative Societies Rules 1968, rules 90-112, 402-465; text at https://www.legitquest.com/act/uttar-pradesh-co-operative-societies-rules-1968/BDEF (secondary host; footnoted amendments; whether later amendments exist was not verified)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Chapter VIII (meetings, rules 90-112), rules 24-26, Chapter XXIX (elections, rules 402-454) and no-confidence rules 455-465 read. Rule 96 says notice of a meeting follows the Act, rules or bye-laws, so the notice period and the base quorum sit in each society's bye-laws."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "UP model bye-laws for co-operative housing societies",
+      "typed": null,
+      "source_urls": [
+        "https://www.legitquest.com/act/uttar-pradesh-co-operative-societies-rules-1968/BDEF"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": "UP Co-operative Societies Rules 1968, rule 14; text at https://www.legitquest.com/act/uttar-pradesh-co-operative-societies-rules-1968/BDEF (secondary host; footnoted amendments; whether later amendments exist was not verified)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": "Rule 14 lets a society adopt model bye-laws approved by the Registrar. No housing-society model bye-laws were found or read, so the notice period and quorum of a typical UP housing society are unknown."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-general-meeting",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: Rule 96 says notice shall be given as the Act, rules or bye-laws provide; no period is in the Act or rules read. It is in the society's bye-laws, which were not read."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "committee-of-management-meeting",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not in the Act or rules read"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "extraordinary-special-general-meeting",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: see AGM: bye-laws"
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "UP Co-operative Societies Rules 1968, rules 26, 100-102; text at https://www.legitquest.com/act/uttar-pradesh-co-operative-societies-rules-1968/BDEF (secondary host; footnoted amendments; whether later amendments exist was not verified)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Base quorum is not fixed by the Act or rules read; it is in the bye-laws. For bye-law amendment meetings only: one-third of members (limited-liability society) at the first sitting, reducible to one-fifth and then one-seventh with the Registrar's permission (rule 26)."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"fractionOfOriginal\":\"not less than 50% of the original quorum, as laid down in the bye-laws\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.legitquest.com/act/uttar-pradesh-co-operative-societies-rules-1968/BDEF"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "UP Co-operative Societies Rules 1968, rules 102, 412; text at https://www.legitquest.com/act/uttar-pradesh-co-operative-societies-rules-1968/BDEF (secondary host; footnoted amendments; whether later amendments exist was not verified)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "A general meeting adjourned for want of quorum may be held with a reduced quorum of not less than 50% of the original (rule 102). An AGM adjourned for want of quorum is held on the 26th day counted from the date of adjournment inclusive, at the time and place in the original notice, on the unfinished agenda only (rule 412). The day-count wording could be read two ways."
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":false}",
+      "typed": null,
+      "source_urls": [
+        "https://lawgist.in/states/uttar-pradesh/uttar-pradesh-co-operative-societies-act-1966"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "UP Co-operative Societies Act 1965, s.21; text at https://lawgist.in/states/uttar-pradesh/uttar-pradesh-co-operative-societies-act-1966 (secondary host showing the amended text)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Every individual member, delegate and nominee votes in person; no proxy is permitted."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: nothing about electronic meetings or voting in the Act or rules read"
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"ofWhom\":\"at least one-fifth of members of the general body (or the Registrar)\",\"percent\":20}",
+      "typed": null,
+      "source_urls": [
+        "https://lawgist.in/states/uttar-pradesh/uttar-pradesh-co-operative-societies-act-1966"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "UP Co-operative Societies Act 1965, s.33(2); text at https://lawgist.in/states/uttar-pradesh/uttar-pradesh-co-operative-societies-act-1966 (secondary host showing the amended text)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "The complete audit report is open to inspection by members at the society office during working hours from issue of the AGM agenda until the AGM.",
+      "typed": null,
+      "source_urls": [
+        "https://www.legitquest.com/act/uttar-pradesh-co-operative-societies-rules-1968/BDEF"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "UP Co-operative Societies Rules 1968, rule 92; text at https://www.legitquest.com/act/uttar-pradesh-co-operative-societies-rules-1968/BDEF (secondary host; footnoted amendments; whether later amendments exist was not verified)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "A general right to inspect minutes or registers was not found."
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "UP Co-operative Societies Rules 1968, rule 112; text at https://www.legitquest.com/act/uttar-pradesh-co-operative-societies-rules-1968/BDEF (secondary host; footnoted amendments; whether later amendments exist was not verified)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Minutes are recorded in a minute book and signed by the presiding person and the Secretary; no deadline in the rules read."
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: no retention period found"
+    }
+  ]
+}

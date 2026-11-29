@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "id": "us-ca",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "CA"
+  ],
+  "state_name": "California",
+  "body_type": "any",
+  "body_type_label": "California Davis-Stirling Act",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "rule-packs.json",
+    "records": [],
+    "line_a_id": "us-ca"
+  },
+  "notes": null,
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[\"declaration (CC&Rs)\",\"bylaws\",\"articles\",\"election operating rules (Civ. 5105)\"]",
+      "typed": null,
+      "source_urls": [
+        "https://california.public.law/codes/civil_code_section_5105"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://california.public.law/codes/civil_code_section_5105",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Corp. Code 7510-7512 (Nonprofit Mutual Benefit) also applies; read via california.public.law, retrieved 2026-10-23"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-regular",
+      "status": "value",
+      "text": "{\"max\":90,\"min\":10}",
+      "typed": null,
+      "source_urls": [
+        "https://california.public.law/codes/corporations_code_section_7511"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Corp. Code 7511; Civ. 5115 | https://california.public.law/codes/corporations_code_section_7511",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "20 days min if non-first-class mail; election notices follow 30-day rule"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "board",
+      "status": "value",
+      "text": "4",
+      "typed": null,
+      "source_urls": [
+        "https://california.public.law/codes/civil_code_section_4920"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Civ. 4920 | https://california.public.law/codes/civil_code_section_4920",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "2 days if executive session only; emergency exempt; longer governing-doc period prevails"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special",
+      "status": "value",
+      "text": "{\"max\":90,\"min\":10,\"onMemberRequest\":\"meeting set 35-150 days after request for CID; notice within 20 days\"}",
+      "typed": null,
+      "source_urls": [
+        "https://california.public.law/codes/corporations_code_section_7511"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://california.public.law/codes/corporations_code_section_7511",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Corp. Code 7511"
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "only if governing documents or law require; each ballot received counts toward quorum; Corp. Code default 1/3 of voting power",
+      "typed": null,
+      "source_urls": [
+        "https://california.public.law/codes/civil_code_section_5115"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://california.public.law/codes/civil_code_section_5115",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Civ. 5115(d); Corp. Code 7512"
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "director election lacking quorum: reconvene >=20 days later with 20% quorum (unless docs set lower); notice >=15 days. General adjournment max 45 days",
+      "typed": null,
+      "source_urls": [
+        "https://california.public.law/codes/civil_code_section_5115"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://california.public.law/codes/civil_code_section_5115",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Civ. 5115(d); Corp. Code 7511-7512"
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":\"only if bylaws permit; cannot replace a ballot\",\"form\":\"voting instructions on separate detachable page; proxyholder votes by secret ballot; revocable before inspector receives ballot\",\"generalPowerOfAttorney\":\"holder cannot be denied ballot\"}",
+      "typed": null,
+      "source_urls": [
+        "https://california.public.law/codes/civil_code_section_5130"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://california.public.law/codes/civil_code_section_5130",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Civ. 5130, 5105"
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "yes",
+      "typed": null,
+      "source_urls": [
+        "https://california.public.law/codes/civil_code_section_5105"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Civ. 5105, 5110(c)(4), 5115(f) | https://california.public.law/codes/civil_code_section_5105",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Electronic secret ballots via election rules; identity authentication, receipt, separation from ballot, device test >=30 days before; vote irrevocable once transmitted"
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"currentFY\":\"10 business days\",\"prior2FY\":\"30 calendar days\"}",
+      "typed": null,
+      "source_urls": [
+        "https://california.public.law/codes/civil_code_section_5210"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Civ. 5210, 5200 | https://california.public.law/codes/civil_code_section_5210",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "signed voter envelopes inspect only, not copy"
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "value",
+      "text": "30",
+      "typed": null,
+      "source_urls": [
+        "https://california.public.law/codes/civil_code_section_4950"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Civ. 4950, 5120 | https://california.public.law/codes/civil_code_section_4950",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "board minutes (draft/final/summary) available within 30 days; election results to members within 15 days"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"electionMaterials\":1,\"inspectable\":\"current + 2 prior fiscal years; meeting minutes permanent\"}",
+      "typed": null,
+      "source_urls": [
+        "https://california.public.law/codes/civil_code_section_5200"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Civ. 5200, 5210 | https://california.public.law/codes/civil_code_section_5200",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    }
+  ]
+}

@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "id": "ie-mud-omc",
+  "pack_version": 1,
+  "country": "IE",
+  "country_name": "Ireland",
+  "states": [],
+  "state_name": null,
+  "body_type": "any",
+  "body_type_label": "Ireland - owners' management company (OMC): Multi-Unit Developments Act 2011 + Companies Act 2014 general meeting rules",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/uk-asia-a.json",
+    "records": [],
+    "line_a_id": "ie-mud-omc"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Multi-Unit Developments Act 2011 (No. 2 of 2011) - s.14 (OMC voting structure), s.16 (director terms), s.17 (annual meeting and report), s.18-23 (service charge, sinking fund)",
+      "typed": null,
+      "source_urls": [
+        "https://www.irishstatutebook.ie/eli/2011/act/2/section/14/enacted/en/html",
+        "https://www.irishstatutebook.ie/eli/isbc/2011_2.html"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Multi-Unit Developments Act 2011 (Irish Statute Book), https://www.irishstatutebook.ie/eli/2011/act/2/section/14/enacted/en/html, s.14, s.16, s.17; directory https://www.irishstatutebook.ie/eli/isbc/2011_2.html",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Read ss.14, 16, 17 in the enacted text. The Irish Statute Book legislation directory (checked 2026-10-24) lists no amendment to s.14, s.16 or s.17; Planning and Development Act 2024 and other amendments touch other sections. s.14 applies to OMCs of developments where no sale contract was signed before the Act (s.14(4)); s.15 (existing developments) was NOT read."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Companies Act 2014 (No. 38 of 2014) - general meeting rules ss.176-187, 191 (an OMC is a company limited by guarantee; the Act governs unless the OMC's constitution says otherwise)",
+      "typed": null,
+      "source_urls": [
+        "https://www.irishstatutebook.ie/eli/2014/act/38/section/181/enacted/en/html",
+        "https://www.irishstatutebook.ie/eli/isbc/2014_38.html"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Companies Act 2014 (Irish Statute Book), https://www.irishstatutebook.ie/eli/2014/act/38/section/181/enacted/en/html, s.181 ; directory https://www.irishstatutebook.ie/eli/isbc/2014_38.html",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Read ss.177, 178, 180, 181, 182, 183, 186, 191 in the enacted text. The directory shows later amendments only to peripheral subsections (for example s.181(5)(aa), (7); s.182(2A) repealed; s.183(9)-(10); s.184; s.176 virtual meeting changes of 2024), not to the rules cited here. Many rules apply 'unless the constitution provides otherwise'. The company's constitution (articles) was not read for any OMC."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Multi-Unit Developments Act 2011 s.15 (older developments), Companies Act 2014 s.175 (AGM duty), s.187 chair casting vote text, and the Planning and Development Act 2024 changes were NOT read."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-meeting-agm",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":21}",
+      "typed": null,
+      "source_urls": [
+        "https://www.irishstatutebook.ie/eli/2011/act/2/section/17/enacted/en/html",
+        "https://www.irishstatutebook.ie/eli/2014/act/38/section/181/enacted/en/html"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Multi-Unit Developments Act 2011 (Irish Statute Book), https://www.irishstatutebook.ie/eli/2011/act/2/section/17/enacted/en/html, s.17 ; Companies Act 2014 (Irish Statute Book), https://www.irishstatutebook.ie/eli/2014/act/38/section/181/enacted/en/html, s.181",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "At least 21 days' notice to each member (s.17(3)); annual report to each member at least 10 days before the meeting (s.17(4)). Companies Act 2014 s.181(1)(a) also requires not less than 21 days for an AGM unless the constitution requires more. Day of service and day of meeting are not counted (s.181(4)); ordinary post is deemed delivered after 24 hours (s.181(3))."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "extraordinary-general-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":7}",
+      "typed": null,
+      "source_urls": [
+        "https://www.irishstatutebook.ie/eli/2014/act/38/section/181/enacted/en/html"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Companies Act 2014 (Irish Statute Book), https://www.irishstatutebook.ie/eli/2014/act/38/section/181/enacted/en/html, s.181",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "7 days' notice for an EGM, but 21 days for an EGM that will pass a special resolution (s.181(1)(a)-(b)). Shorter notice is valid if ALL members entitled to attend and vote (and the auditors, if any) agree (s.181(2))."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"constitutionMayChange\":true,\"default\":\"2 members present in person or by proxy\",\"singleMember\":1}",
+      "typed": null,
+      "source_urls": [
+        "https://www.irishstatutebook.ie/eli/2014/act/38/section/182/enacted/en/html"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Companies Act 2014 (Irish Statute Book), https://www.irishstatutebook.ie/eli/2014/act/38/section/182/enacted/en/html, s.182",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "CA 2014 s.182(2): two members unless the constitution provides otherwise. This is a head-count of two, not a percentage."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"constitutionMayChange\":true,\"rule\":\"If no quorum within 15 minutes: a requisitioned meeting is dissolved; any other meeting stands adjourned to the same day next week (same time/place) or as the directors decide; at the adjourned meeting, if there is still no quorum within half an hour, the members present are the quorum\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.irishstatutebook.ie/eli/2014/act/38/section/182/enacted/en/html",
+        "https://www.irishstatutebook.ie/eli/2014/act/38/section/187/enacted/en/html"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Companies Act 2014 (Irish Statute Book), https://www.irishstatutebook.ie/eli/2014/act/38/section/182/enacted/en/html, s.182 ; Companies Act 2014 (Irish Statute Book), https://www.irishstatutebook.ie/eli/2014/act/38/section/187/enacted/en/html, s.187",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "CA 2014 s.182(5). No notice needed for an adjournment of under 30 days; notice as for the original meeting if adjourned 30 days or more (s.187(6))."
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":true,\"deadline\":\"deposited at the registered office (or place named in the notice) not later than 48 hours before the meeting or adjourned meeting, or any lesser period in the constitution\",\"form\":\"written instrument in the form in s.184; signed by the member or attorney; corporate member under seal or by an officer\",\"limit\":\"one proxy per member unless the constitution allows more\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.irishstatutebook.ie/eli/2014/act/38/section/183/enacted/en/html",
+        "https://www.irishstatutebook.ie/eli/2014/act/38/section/184/enacted/en/html"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Companies Act 2014 (Irish Statute Book), https://www.irishstatutebook.ie/eli/2014/act/38/section/183/enacted/en/html, s.183 ; Companies Act 2014 (Irish Statute Book), https://www.irishstatutebook.ie/eli/2014/act/38/section/184/enacted/en/html, s.184",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "CA 2014 s.183(1)-(6), s.184. The proxy has the same right to speak and vote on a show of hands and on a poll. Proxy cannot be required to be a member."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "unclear",
+      "typed": null,
+      "source_urls": [
+        "https://www.irishstatutebook.ie/eli/2014/act/38/section/176/enacted/en/html"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "gap_marker",
+        "how_verified_not_recorded"
+      ],
+      "citation": "Companies Act 2014 (Irish Statute Book), https://www.irishstatutebook.ie/eli/2014/act/38/section/176/enacted/en/html, s.176",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": "CA 2014 s.176(4) lets a general meeting be held at several venues using technology that gives members a reasonable opportunity to participate (enacted text; section amended on 3 Dec 2024 by Companies (Corporate Governance, Enforcement and Regulatory Provisions) Act 2024 - amended wording not read)."
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"conveneWithinDays\":21,\"holdWithinMonths\":2,\"percentOfPaidUpCapital\":10}",
+      "typed": null,
+      "source_urls": [
+        "https://www.irishstatutebook.ie/eli/2014/act/38/section/178/enacted/en/html"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Companies Act 2014 (Irish Statute Book), https://www.irishstatutebook.ie/eli/2014/act/38/section/178/enacted/en/html, s.178",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "CA 2014 s.178(3),(5). Applies 'notwithstanding the constitution'."
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not read."
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: no deadline for minutes found in the sections read."
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not read."
+    }
+  ]
+}

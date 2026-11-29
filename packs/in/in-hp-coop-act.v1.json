@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "id": "in-hp-coop-act",
+  "pack_version": 1,
+  "country": "IN",
+  "country_name": "India",
+  "states": [
+    "HP"
+  ],
+  "state_name": "Himachal Pradesh",
+  "body_type": "any",
+  "body_type_label": "Himachal Pradesh Co-operative Societies Act 1968 + Rules 1971 (co-operative housing society)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/india-a.json",
+    "records": [],
+    "line_a_id": "in-hp-coop-act"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Himachal Pradesh Co-operative Societies Rules, 1971 (amended up to 17 Feb 2009): r.25-36 general meetings, r.37-39 committee, r.44-48 committee meetings, Appendix A election rules",
+      "typed": null,
+      "source_urls": [
+        "https://hpsvacb.hp.gov.in/storage/app/media/HPCo-operativeSocietiesRules1971.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://hpsvacb.hp.gov.in/storage/app/media/HPCo-operativeSocietiesRules1971.pdf",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Primary text read from a Co-operative Department training publication that warns to compare with the authoritative text. Act itself (ss.31-34, 35-37) NOT read (India Code returned 403). Appendix A (election procedure) not read. Amendments after 2009 not checked."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "HP Co-operative Societies Act 1968 text and housing-society model bye-laws not read."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-general-meeting",
+      "status": "value",
+      "text": "10",
+      "typed": null,
+      "source_urls": [
+        "https://hpsvacb.hp.gov.in/storage/app/media/HPCo-operativeSocietiesRules1971.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://hpsvacb.hp.gov.in/storage/app/media/HPCo-operativeSocietiesRules1971.pdf rule 28(2)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "At least ten clear days notice, with agenda, unless the bye-laws say otherwise (rule 28(2))."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special-general-meeting",
+      "status": "value",
+      "text": "10",
+      "typed": null,
+      "source_urls": [
+        "https://hpsvacb.hp.gov.in/storage/app/media/HPCo-operativeSocietiesRules1971.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://hpsvacb.hp.gov.in/storage/app/media/HPCo-operativeSocietiesRules1971.pdf rules 28-29",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Same rule 28(2) notice; only agenda business may be discussed (rule 29)."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "One-third of total members or 50 whichever is less if membership is up to 500; one-third or 100 whichever is less if above 500 (membership counted on the date of notice)",
+      "typed": null,
+      "source_urls": [
+        "https://hpsvacb.hp.gov.in/storage/app/media/HPCo-operativeSocietiesRules1971.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://hpsvacb.hp.gov.in/storage/app/media/HPCo-operativeSocietiesRules1971.pdf rule 30(1)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "If no quorum within one hour the meeting stands adjourned to a suitable time the same day; quorum then one-fifth or 30, whichever is less; a requisitioned meeting is dissolved instead; quorum falling after start does not stop the meeting",
+      "typed": null,
+      "source_urls": [
+        "https://hpsvacb.hp.gov.in/storage/app/media/HPCo-operativeSocietiesRules1971.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://hpsvacb.hp.gov.in/storage/app/media/HPCo-operativeSocietiesRules1971.pdf rule 30(3)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "No member proxy rule found in the rules read (form of proxy in r.99 is for creditors in liquidation only)."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: text could not be obtained"
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: text could not be obtained"
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "https://hpsvacb.hp.gov.in/storage/app/media/HPCo-operativeSocietiesRules1971.pdf rule 35",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Minutes of a general meeting signed by the chairman at the close of the agenda and confirmed by the house then and there (rule 35(2)); deemed duly held if minutes recorded (rule 35(3))."
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: text could not be obtained"
+    }
+  ]
+}

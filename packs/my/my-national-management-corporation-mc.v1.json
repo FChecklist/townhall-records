@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "id": "my-national-management-corporation-mc",
+  "pack_version": 1,
+  "country": "MY",
+  "country_name": "Malaysia",
+  "states": [],
+  "state_name": null,
+  "body_type": "management-corporation-mc",
+  "body_type_label": "Management Corporation (MC)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-countries",
+    "file": "MASTER-countries.csv",
+    "records": [
+      114
+    ],
+    "line_a_id": null
+  },
+  "notes": "Official AGC (lom.agc.gov.my) PDF returned HTTP 500 and DBKL PDF 404; Second Schedule paragraph text read via lawplayer.com reproduction of the Act (via summarising fetch tool) so cross-check against AGC. Quorum/proxy/poll wording confirmed directly in gazetted Regs 2015 form notes at https://www.dbkl.gov.my/files/senarai-perundangan/subsidiari/2-peraturan-107.pdf. Research not legal advice.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Strata Management Act 2013 (Act 757) s.56(2) and Second Schedule; Strata Management (Maintenance and Management) Regulations 2015 (P.U.(A) 107) forms/notes",
+      "typed": null,
+      "source_urls": [
+        "https://lawplayer.com/my/act/act-757"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2013",
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes. Second Schedule para 10: first AGM within 1 month after initial period ends (s.57(1)); later AGMs once each year with max 15 months between meetings (para 10(2))",
+      "typed": null,
+      "source_urls": [
+        "https://lawplayer.com/my/act/act-757"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2013",
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "14 days minimum to every proprietor (Second Schedule para 12(1)); notice must state place/date/time/each resolution/voting rights (12(2)); AGM notice adds last AGM minutes and audited accounts (12(3)); owner motion request at least 7 days before meeting (para 13); voter list posted 48 hours before (para 14)",
+      "typed": null,
+      "source_urls": [
+        "https://lawplayer.com/my/act/act-757"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2013",
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "One half of proprietors entitled to vote present in person or by proxy (para 15(1)); if no quorum within half an hour those present form a quorum (para 15(2)); chairman elected from proprietors present (para 16)",
+      "typed": null,
+      "source_urls": [
+        "https://lawplayer.com/my/act/act-757"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2013",
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "No dedicated adjournment procedure in Second Schedule; adjourned meetings are only referred to in proxy provisions (paras 18(5) and 20)",
+      "typed": null,
+      "source_urls": [
+        "https://lawplayer.com/my/act/act-757"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2013",
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "In writing; proxy need not be a proprietor; one person may be proxy for only one proprietor per meeting (para 18(1),(4)); deposit at least 48 hours before meeting or adjournment (para 18(5); Reg 2015 form notes); proxy may vote on show of hands or poll (para 17(3)); co-proprietors use a joint proxy (para 22(2))",
+      "typed": null,
+      "source_urls": [
+        "https://lawplayer.com/my/act/act-757"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2013",
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Not provided in Act 757 or Regs 2015 text read. Virtual meetings were allowed only via temporary Covid-era SOPs (revised 18 Mar 2021) and later revoked; reform proposed 2025 (see rows below)",
+      "typed": null,
+      "source_urls": [
+        "https://lawplayer.com/my/act/act-757"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2013",
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Show of hands (1 vote per parcel) unless a poll is demanded; poll counts by share units (para 17(1), 21(1)); no vote if charges in arrears on 7th day before meeting (para 21(2)). E-voting not permitted under existing rules (2025 commentary)",
+      "typed": null,
+      "source_urls": [
+        "https://lawplayer.com/my/act/act-757"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2013",
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2013",
+      "verified_how": "read_statute",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Committee 3 to 14 natural persons (para 2(1)); all members elected at each AGM (2(4)); max 3 consecutive terms (2(6)); candidate at least 21 years old and a proprietor/corporate nominee/nominated family member of multi-parcel owner (2(7)); ineligible if arrears on 7th day before election (2(9)); removal by EGM resolution (3(3))",
+      "typed": null,
+      "source_urls": [
+        "https://lawplayer.com/my/act/act-757"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2013",
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Management committee must convene EGM on written requisition of proprietors holding at least 1/4 of aggregate share units (para 11(2)(a)); requisition states objects and is signed and deposited at registered office (11(3)); EGM within 6 weeks (11(4)); if committee fails Commissioner may authorise a person to convene (11(5))",
+      "typed": null,
+      "source_urls": [
+        "https://lawplayer.com/my/act/act-757"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2013",
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Minutes of all general meetings kept (para 7(1)); resolutions posted on notice board within 21 days (7(2)(b)); certified minutes/accounts/resolutions filed with Commissioner and minutes sent or posted within 28 days (7(8),(9)); proprietor or chargee may inspect books of account in office hours for fee max RM50 (7(6)(b))",
+      "typed": null,
+      "source_urls": [
+        "https://lawplayer.com/my/act/act-757"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2013",
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Commissioner of Buildings (COB) under local authority; Ministry of Housing and Local Government (KPKT). Strata Management Tribunal: not_found in sources read",
+      "typed": null,
+      "source_urls": [
+        "https://lawplayer.com/my/act/act-757"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2013",
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "id": "ca-mb-condo",
+  "pack_version": 1,
+  "country": "CA",
+  "country_name": "Canada",
+  "states": [
+    "MB"
+  ],
+  "state_name": "Manitoba",
+  "body_type": "any",
+  "body_type_label": "Manitoba - The Condominium Act (C.C.S.M. c. C170)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/canada.json",
+    "records": [],
+    "line_a_id": "ca-mb-condo"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "The Condominium Act, C.C.S.M. c. C170 (bilingual consolidation PDF)",
+      "typed": null,
+      "source_urls": [
+        "https://web2.gov.mb.ca/laws/statutes/ccsm/_pdf.php?cap=c170"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "The Condominium Act, C.C.S.M. c. C170, current 30 May 2023 to 21 Oct 2026 (https://web2.gov.mb.ca/laws/statutes/ccsm/_pdf.php?cap=c170)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Part 6 meetings, voting and records (ss.110-131) read. Regulations under the Act (notice period, records) not read."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-general-meeting",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "The Condominium Act, C.C.S.M. c. C170, current 30 May 2023 to 21 Oct 2026 (https://web2.gov.mb.ca/laws/statutes/ccsm/_pdf.php?cap=c170) s.116",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "The Act requires written notice with date, time, place, business in enough detail, any proposed by-law/declaration changes and electronic-access instructions (s.116(1)) but sets NO number of days for an ordinary meeting; only 30 days minimum for a meeting on matters needing owners' written consent (s.116(2)). Number of days probably in by-laws/regulations: not verified."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special-general-meeting",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "The Condominium Act, C.C.S.M. c. C170, current 30 May 2023 to 21 Oct 2026 (https://web2.gov.mb.ca/laws/statutes/ccsm/_pdf.php?cap=c170) s.116",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "As above - no day count in the Act for ordinary special meetings."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"percentOfVotingRights\":33,\"smallCorp66\":true}",
+      "typed": null,
+      "source_urls": [
+        "https://web2.gov.mb.ca/laws/statutes/ccsm/_pdf.php?cap=c170"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "The Condominium Act, C.C.S.M. c. C170, current 30 May 2023 to 21 Oct 2026 (https://web2.gov.mb.ca/laws/statutes/ccsm/_pdf.php?cap=c170) s.117",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Owners barred from voting by a by-law for arrears are ignored in counting quorum (s.117(2))."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"detail\":\"If no quorum within 30 minutes after the notice time, the board may adjourn; at the adjourned meeting, owners present in person or by proxy form a quorum if still no quorum after 30 minutes. Corporation must take reasonable steps to tell voters about the adjournment. No minimum delay stated.\",\"noQuorum\":true}",
+      "typed": null,
+      "source_urls": [
+        "https://web2.gov.mb.ca/laws/statutes/ccsm/_pdf.php?cap=c170"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "The Condominium Act, C.C.S.M. c. C170, current 30 May 2023 to 21 Oct 2026 (https://web2.gov.mb.ca/laws/statutes/ccsm/_pdf.php?cap=c170) s.118",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":true,\"cannotBeProxy\":\"employee or agent of the corporation, declarant or developer side, or property manager and its employees/agents (for owners other than the declarant/developer)\",\"form\":\"written authorisation (by-laws may require signature); general or for a specific meeting/resolution; revocable\",\"limit\":null}",
+      "typed": null,
+      "source_urls": [
+        "https://web2.gov.mb.ca/laws/statutes/ccsm/_pdf.php?cap=c170"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "The Condominium Act, C.C.S.M. c. C170, current 30 May 2023 to 21 Oct 2026 (https://web2.gov.mb.ca/laws/statutes/ccsm/_pdf.php?cap=c170) s.128",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Void if given to a barred person. No cap per holder found."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":true,\"detail\":\"A general meeting may be held electronically (fully or partly) unless the by-laws prohibit it; a person participating is deemed present; an electronic meeting must allow electronic voting with identity verified, each person voting only in their own right or by valid proxy, and recorded votes individually counted. Fully electronic meetings need no place in the notice.\"}",
+      "typed": null,
+      "source_urls": [
+        "https://web2.gov.mb.ca/laws/statutes/ccsm/_pdf.php?cap=c170"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "The Condominium Act, C.C.S.M. c. C170, current 30 May 2023 to 21 Oct 2026 (https://web2.gov.mb.ca/laws/statutes/ccsm/_pdf.php?cap=c170) ss.116(1)(b.1),(5.1), 119, 121.1",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"percentOfUnits\":25}",
+      "typed": null,
+      "source_urls": [
+        "https://web2.gov.mb.ca/laws/statutes/ccsm/_pdf.php?cap=c170"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "The Condominium Act, C.C.S.M. c. C170, current 30 May 2023 to 21 Oct 2026 (https://web2.gov.mb.ca/laws/statutes/ccsm/_pdf.php?cap=c170) s.114(1)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: Records section exists (s.131); inspection rules not read in this pass"
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: Minute book required (s.131(1)(a)); no deadline found."
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: 'in accordance with the regulations' - regulations not read"
+    }
+  ]
+}

@@ -5,6 +5,7 @@ export * from "./passcode";
 export * from "./log";
 export * from "./rules";
 export * from "./packs";
+export * from "./registry";
 export * from "./tally";
 export * from "./replay";
 export * from "./machine";

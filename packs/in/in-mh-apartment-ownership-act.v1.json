@@ -1,0 +1,325 @@
+{
+  "schema_version": 1,
+  "id": "in-mh-apartment-ownership-act",
+  "pack_version": 1,
+  "country": "IN",
+  "country_name": "India",
+  "states": [
+    "MH"
+  ],
+  "state_name": "Maharashtra",
+  "body_type": "any",
+  "body_type_label": "Maharashtra Apartment Ownership Act 1970 (condominium / Association of Apartment Owners) + model by-laws in Rules 1972 Exhibit B",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/india-b.json",
+    "records": [],
+    "line_a_id": "in-mh-apartment-ownership-act"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Maharashtra Apartment Ownership Act 1970 (Mah. XV of 1971)",
+      "typed": null,
+      "source_urls": [
+        "https://lawgist.in/states/maharashtra/maharashtra-apartment-ownership-act-1971/16"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "s.16, https://lawgist.in/states/maharashtra/maharashtra-apartment-ownership-act-1971/16 (secondary host)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Only s.16 (what bye-laws must cover: Board of Managers, meetings and quorum, officers, percentage of votes to amend) was read, through a summary page. The rest of the Act was not read."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Maharashtra Apartment Ownership Rules 1972, Exhibit B = model by-laws (forms part of the Declaration)",
+      "typed": null,
+      "source_urls": [
+        "https://aptsocy.com/web/Act&Rules/Apartment%20Act%20&%20Rules/THE%20MAHARASHTRA%20APARTMENT%20OWNERSHIP%20RULES.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://aptsocy.com/web/Act&Rules/Apartment%20Act%20&%20Rules/THE%20MAHARASHTRA%20APARTMENT%20OWNERSHIP%20RULES.pdf (third-party copy)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Primary text read in full for Chapters I-IV (voting, quorum, meetings, Board). This is a model: by-law 10 itself says 'except as otherwise provided in these by-laws', so a registered Declaration may differ."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Maharashtra Apartment Ownership (Amendment) Rules 2022",
+      "typed": null,
+      "source_urls": [
+        "https://www.legitquest.com/act/maharashtra-apartment-ownership-amendment-rules-2022/C991"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://www.legitquest.com/act/maharashtra-apartment-ownership-amendment-rules-2022/C991",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Inserts by-law 15A (Board must call a special meeting, with notice to the Competent Authority, for decisions under ss.6, 6A, 8, 11, 12, 14, 22) and changes the by-law 56 amendment threshold from 75% to 51%. Read via a summary of the notification."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-meeting-of-the-association",
+      "status": "value",
+      "text": "{\"max\":7,\"min\":2}",
+      "typed": null,
+      "source_urls": [
+        "https://aptsocy.com/web/Act&Rules/Apartment%20Act%20&%20Rules/THE%20MAHARASHTRA%20APARTMENT%20OWNERSHIP%20RULES.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Maharashtra Apartment Ownership Rules 1972, Exhibit B (model by-laws), by-law 16; text read at https://aptsocy.com/web/Act&Rules/Apartment%20Act%20&%20Rules/THE%20MAHARASHTRA%20APARTMENT%20OWNERSHIP%20RULES.pdf (third-party copy of the original text; the 2022 amendment was read separately)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Notice to each owner at least 2 and not more than 7 days before the meeting; mailing or sending counts as service. Copies also go to the Housing Commissioner or Registrar. This is very short compared with most regimes."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "board-of-managers-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":3}",
+      "typed": null,
+      "source_urls": [
+        "https://aptsocy.com/web/Act&Rules/Apartment%20Act%20&%20Rules/THE%20MAHARASHTRA%20APARTMENT%20OWNERSHIP%20RULES.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Maharashtra Apartment Ownership Rules 1972, Exhibit B (model by-laws), by-law 27, 28, 29; text read at https://aptsocy.com/web/Act&Rules/Apartment%20Act%20&%20Rules/THE%20MAHARASHTRA%20APARTMENT%20OWNERSHIP%20RULES.pdf (third-party copy of the original text; the 2022 amendment was read separately)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Three days for both regular and special Board meetings; waiver of notice allowed (by-law 29)."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special-meeting-of-the-association",
+      "status": "value",
+      "text": "{\"max\":7,\"min\":2}",
+      "typed": null,
+      "source_urls": [
+        "https://aptsocy.com/web/Act&Rules/Apartment%20Act%20&%20Rules/THE%20MAHARASHTRA%20APARTMENT%20OWNERSHIP%20RULES.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Maharashtra Apartment Ownership Rules 1972, Exhibit B (model by-laws), by-law 15, 16; text read at https://aptsocy.com/web/Act&Rules/Apartment%20Act%20&%20Rules/THE%20MAHARASHTRA%20APARTMENT%20OWNERSHIP%20RULES.pdf (third-party copy of the original text; the 2022 amendment was read separately)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Same as annual meeting. Only business stated in the notice may be taken unless four-fifths of owners present in person consent. Notice of a by-law 15A meeting must also go to the Competent Authority (no period stated)."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Majority of owners present in person (owners holding 51% of votes).",
+      "typed": null,
+      "source_urls": [
+        "https://aptsocy.com/web/Act&Rules/Apartment%20Act%20&%20Rules/THE%20MAHARASHTRA%20APARTMENT%20OWNERSHIP%20RULES.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Maharashtra Apartment Ownership Rules 1972, Exhibit B (model by-laws), by-law 10, 11, 2(1)(f); text read at https://aptsocy.com/web/Act&Rules/Apartment%20Act%20&%20Rules/THE%20MAHARASHTRA%20APARTMENT%20OWNERSHIP%20RULES.pdf (third-party copy of the original text; the 2022 amendment was read separately)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "See meetingTypes. Proxy holders do not count because votes must be cast in person."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"minHoursLater\":48,\"minOwnersPresent\":2}",
+      "typed": null,
+      "source_urls": [
+        "https://aptsocy.com/web/Act&Rules/Apartment%20Act%20&%20Rules/THE%20MAHARASHTRA%20APARTMENT%20OWNERSHIP%20RULES.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Maharashtra Apartment Ownership Rules 1972, Exhibit B (model by-laws), by-law 17; text read at https://aptsocy.com/web/Act&Rules/Apartment%20Act%20&%20Rules/THE%20MAHARASHTRA%20APARTMENT%20OWNERSHIP%20RULES.pdf (third-party copy of the original text; the 2022 amendment was read separately)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "If no quorum, the owners present may adjourn to a time not less than 48 hours after the time the original meeting was called; at the adjourned meeting, the owners present in person, being not less than two, form the quorum."
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":false,\"form\":null,\"limit\":null}",
+      "typed": null,
+      "source_urls": [
+        "https://aptsocy.com/web/Act&Rules/Apartment%20Act%20&%20Rules/THE%20MAHARASHTRA%20APARTMENT%20OWNERSHIP%20RULES.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Maharashtra Apartment Ownership Rules 1972, Exhibit B (model by-laws), by-law 11; text read at https://aptsocy.com/web/Act&Rules/Apartment%20Act%20&%20Rules/THE%20MAHARASHTRA%20APARTMENT%20OWNERSHIP%20RULES.pdf (third-party copy of the original text; the 2022 amendment was read separately)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "By-law 11: votes shall be cast in person. This is a model by-law, not the statute, so a different Declaration could allow proxies."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: The Rules and Act text read contain no mention of e-meetings or e-voting; nothing found either way."
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "A petition signed by a majority of owners (51% of votes) obliges the President to call a special meeting.",
+      "typed": null,
+      "source_urls": [
+        "https://aptsocy.com/web/Act&Rules/Apartment%20Act%20&%20Rules/THE%20MAHARASHTRA%20APARTMENT%20OWNERSHIP%20RULES.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Maharashtra Apartment Ownership Rules 1972, Exhibit B (model by-laws), by-law 15, 2(1)(f); text read at https://aptsocy.com/web/Act&Rules/Apartment%20Act%20&%20Rules/THE%20MAHARASHTRA%20APARTMENT%20OWNERSHIP%20RULES.pdf (third-party copy of the original text; the 2022 amendment was read separately)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: no owner inspection right for registers or minutes was seen; the Board (not owners) inspects accounts under by-law 21(e)"
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Maharashtra Apartment Ownership Rules 1972, Exhibit B (model by-laws), by-law 18; text read at https://aptsocy.com/web/Act&Rules/Apartment%20Act%20&%20Rules/THE%20MAHARASHTRA%20APARTMENT%20OWNERSHIP%20RULES.pdf (third-party copy of the original text; the 2022 amendment was read separately)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "No deadline in the by-laws read. Reading of the previous minutes is item (c) of the order of business."
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: no retention period seen in the lines read"
+    }
+  ]
+}

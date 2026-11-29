@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "id": "uk-ew-rmc-company",
+  "pack_version": 1,
+  "country": "GB",
+  "country_name": "United Kingdom",
+  "states": [
+    "ENG"
+  ],
+  "state_name": "England",
+  "body_type": "any",
+  "body_type_label": "England & Wales - residents' / owners' management company (private company limited by guarantee): Companies Act 2006 defaults",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/uk-asia-a.json",
+    "records": [],
+    "line_a_id": "uk-ew-rmc-company"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Companies Act 2006 Part 13 (ss.282-284 resolutions and votes, 303 members' requisition, 307 notice, 318 quorum, 321-327 poll and proxies, 355-358 records, 360A electronic meetings)",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/2006/46/section/307",
+        "https://www.legislation.gov.uk/ukpga/2006/46/section/318",
+        "https://www.legislation.gov.uk/ukpga/2006/46/section/282"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Companies Act 2006, https://www.legislation.gov.uk/ukpga/2006/46/section/307 ; Companies Act 2006, https://www.legislation.gov.uk/ukpga/2006/46/section/318 ; Companies Act 2006, https://www.legislation.gov.uk/ukpga/2006/46/section/282",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Read each cited section on legislation.gov.uk. An RMC is an ordinary private company; its own articles can vary most of these defaults ('subject to the articles'), and its leases (service-charge and management covenants) may add duties. The articles of any particular RMC and the SI 2008/3229 model articles for private companies were NOT read."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_source_url",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Not read for meeting rules; they do not regulate how an RMC holds meetings."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "general-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":14}",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/2006/46/section/307(1),(3)-(6"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Companies Act 2006, https://www.legislation.gov.uk/ukpga/2006/46/section/307(1),(3)-(6)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "At least 14 days' notice for a private company general meeting; articles may require longer; shorter notice if a majority in number holding at least 90% of the voting rights agrees (up to 95% if the articles say so)."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"articlesMayChange\":true,\"default\":\"two qualifying persons present (one if the company has a single member)\",\"qualifyingPerson\":\"a member (individual), an authorised corporate representative, or a proxy - but two proxies of the same member, or two representatives of the same corporation, count as one\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/2006/46/section/318"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Companies Act 2006, https://www.legislation.gov.uk/ukpga/2006/46/section/318",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "CA 2006 s.318. A head-count of two, not a percentage."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: CA 2006 has no default adjourned-meeting quorum; the rule (if any) is in the RMC's articles, which were not read."
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":true,\"deadline\":\"articles cannot require it earlier than 48 hours before the meeting (working days only)\",\"form\":\"any proper written appointment; the articles may prescribe a form\",\"limit\":\"with shares, a member may appoint several proxies for different shares\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/2006/46/section/324",
+        "https://www.legislation.gov.uk/ukpga/2006/46/section/327"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Companies Act 2006, https://www.legislation.gov.uk/ukpga/2006/46/section/324 ; Companies Act 2006, https://www.legislation.gov.uk/ukpga/2006/46/section/327",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "CA 2006 s.324, 327."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "true",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/2006/46/section/360A"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Companies Act 2006, https://www.legislation.gov.uk/ukpga/2006/46/section/360A",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Nothing in Part 13 precludes a meeting where members attend, speak and vote by electronic means; advance poll votes depend on the articles."
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"percentOfVotingRights\":5}",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/2006/46/section/303"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Companies Act 2006, https://www.legislation.gov.uk/ukpga/2006/46/section/303",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "CA 2006 s.303(2)."
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"minutesAndResolutions\":\"any member may inspect the last ten years' records free and request copies for a fee\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/2006/46/section/358"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Companies Act 2006, https://www.legislation.gov.uk/ukpga/2006/46/section/358",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "CA 2006 s.358."
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: CA 2006 sets no deadline for writing up minutes in the sections read."
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "value",
+      "text": "10",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.gov.uk/ukpga/2006/46/section/355",
+        "https://www.legislation.gov.uk/ukpga/2006/46/section/358"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Companies Act 2006, https://www.legislation.gov.uk/ukpga/2006/46/section/355 ; Companies Act 2006, https://www.legislation.gov.uk/ukpga/2006/46/section/358",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Minutes of general meetings and written/other members' resolutions must be kept at least 10 years; they must be open to inspection by members without charge."
+    }
+  ]
+}

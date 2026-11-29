@@ -1,0 +1,331 @@
+{
+  "schema_version": 1,
+  "id": "ca-quebec-any",
+  "pack_version": 1,
+  "country": "CA",
+  "country_name": "Canada",
+  "states": [
+    "QC"
+  ],
+  "state_name": "Quebec",
+  "body_type": "any",
+  "body_type_label": null,
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-countries",
+    "file": "MASTER-countries.csv",
+    "records": [
+      6
+    ],
+    "line_a_id": null
+  },
+  "notes": "legisquebec.gouv.qc.ca returned 403 so no official text read. Majorities per RGCQ/APQ summaries: art.1096 simple majority of co-owners present/represented; art.1097 double majority (majority in number + 3/4 of votes). Do not rely without official check.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Civil Code of Quebec, arts. 1038-1109 (divided co-ownership), esp. 1084-1109",
+      "typed": null,
+      "source_urls": [
+        "https://www.cmhc-schl.gc.ca/en/buying/condominium-buyers-guide/provincial-fact-sheets/quebec-fact-sheet",
+        "https://en.rgcq.org/en/news/understanding-majorities",
+        "https://apq.org/en/news/posts/understanding-the-concepts-of-quorum-simple-majority-and-double-majority-in-divided-co-ownership"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": null,
+      "source_year": "2025-2026",
+      "verified_how": "read_secondary_or_unreachable (derived: low-confidence per README)",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes. Annual meeting within 6 months after the syndicate's financial period closes (CMHC fact sheet summary)",
+      "typed": null,
+      "source_urls": [
+        "https://www.cmhc-schl.gc.ca/en/buying/condominium-buyers-guide/provincial-fact-sheets/quebec-fact-sheet",
+        "https://en.rgcq.org/en/news/understanding-majorities",
+        "https://apq.org/en/news/posts/understanding-the-concepts-of-quorum-simple-majority-and-double-majority-in-divided-co-ownership"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": null,
+      "source_year": "2025-2026",
+      "verified_how": "read_secondary_or_unreachable (derived: low-confidence per README)",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Secondary form source says written notice at least 15 days (art. 1088); NOT checked against official CCQ text",
+      "typed": null,
+      "source_urls": [
+        "https://www.cmhc-schl.gc.ca/en/buying/condominium-buyers-guide/provincial-fact-sheets/quebec-fact-sheet",
+        "https://en.rgcq.org/en/news/understanding-majorities",
+        "https://apq.org/en/news/posts/understanding-the-concepts-of-quorum-simple-majority-and-double-majority-in-divided-co-ownership"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": null,
+      "source_year": "2025-2026",
+      "verified_how": "read_secondary_or_unreachable (derived: low-confidence per README)",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Secondary sources: co-owners holding more than half of votes (art. 1089); reconvened meeting reported at 3/4 of those present or represented. Verify on official text",
+      "typed": null,
+      "source_urls": [
+        "https://www.cmhc-schl.gc.ca/en/buying/condominium-buyers-guide/provincial-fact-sheets/quebec-fact-sheet",
+        "https://en.rgcq.org/en/news/understanding-majorities",
+        "https://apq.org/en/news/posts/understanding-the-concepts-of-quorum-simple-majority-and-double-majority-in-divided-co-ownership"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": null,
+      "source_year": "2025-2026",
+      "verified_how": "read_secondary_or_unreachable (derived: low-confidence per README)",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2025-2026",
+      "verified_how": "read_secondary_or_unreachable (derived: low-confidence per README)",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "empty_cell",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Powers of attorney permitted (APQ article); numeric limits not found",
+      "typed": null,
+      "source_urls": [
+        "https://www.cmhc-schl.gc.ca/en/buying/condominium-buyers-guide/provincial-fact-sheets/quebec-fact-sheet",
+        "https://en.rgcq.org/en/news/understanding-majorities",
+        "https://apq.org/en/news/posts/understanding-the-concepts-of-quorum-simple-majority-and-double-majority-in-divided-co-ownership"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "gap_marker"
+      ],
+      "citation": null,
+      "source_year": "2025-2026",
+      "verified_how": "read_secondary_or_unreachable (derived: low-confidence per README)",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "art. 1087 remote participation: not found (no reliable source read)",
+      "typed": null,
+      "source_urls": [
+        "https://www.cmhc-schl.gc.ca/en/buying/condominium-buyers-guide/provincial-fact-sheets/quebec-fact-sheet",
+        "https://en.rgcq.org/en/news/understanding-majorities",
+        "https://apq.org/en/news/posts/understanding-the-concepts-of-quorum-simple-majority-and-double-majority-in-divided-co-ownership"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "gap_marker"
+      ],
+      "citation": null,
+      "source_year": "2025-2026",
+      "verified_how": "read_secondary_or_unreachable (derived: low-confidence per README)",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2025-2026",
+      "verified_how": "read_secondary_or_unreachable (derived: low-confidence per README)",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2025-2026",
+      "verified_how": "read_secondary_or_unreachable (derived: low-confidence per README)",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Board chosen per declaration/by-laws; if developer loses majority, board must call special meeting within 90 days to elect new board; Superior Court may appoint/replace directors if by-laws silent (CMHC)",
+      "typed": null,
+      "source_urls": [
+        "https://www.cmhc-schl.gc.ca/en/buying/condominium-buyers-guide/provincial-fact-sheets/quebec-fact-sheet",
+        "https://en.rgcq.org/en/news/understanding-majorities",
+        "https://apq.org/en/news/posts/understanding-the-concepts-of-quorum-simple-majority-and-double-majority-in-divided-co-ownership"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": null,
+      "source_year": "2025-2026",
+      "verified_how": "read_secondary_or_unreachable (derived: low-confidence per README)",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Developer-loss meeting: board within 90 days (CMHC); other cases not found",
+      "typed": null,
+      "source_urls": [
+        "https://www.cmhc-schl.gc.ca/en/buying/condominium-buyers-guide/provincial-fact-sheets/quebec-fact-sheet",
+        "https://en.rgcq.org/en/news/understanding-majorities",
+        "https://apq.org/en/news/posts/understanding-the-concepts-of-quorum-simple-majority-and-double-majority-in-divided-co-ownership"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "gap_marker"
+      ],
+      "citation": null,
+      "source_year": "2025-2026",
+      "verified_how": "read_secondary_or_unreachable (derived: low-confidence per README)",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Syndicate register records co-owners' names/addresses, minutes, financial statements (CMHC); inspection rules not found",
+      "typed": null,
+      "source_urls": [
+        "https://www.cmhc-schl.gc.ca/en/buying/condominium-buyers-guide/provincial-fact-sheets/quebec-fact-sheet",
+        "https://en.rgcq.org/en/news/understanding-majorities",
+        "https://apq.org/en/news/posts/understanding-the-concepts-of-quorum-simple-majority-and-double-majority-in-divided-co-ownership"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "gap_marker"
+      ],
+      "citation": null,
+      "source_year": "2025-2026",
+      "verified_how": "read_secondary_or_unreachable (derived: low-confidence per README)",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "No single regulator found; disputes go to courts (CMHC)",
+      "typed": null,
+      "source_urls": [
+        "https://www.cmhc-schl.gc.ca/en/buying/condominium-buyers-guide/provincial-fact-sheets/quebec-fact-sheet",
+        "https://en.rgcq.org/en/news/understanding-majorities",
+        "https://apq.org/en/news/posts/understanding-the-concepts-of-quorum-simple-majority-and-double-majority-in-divided-co-ownership"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence"
+      ],
+      "citation": null,
+      "source_year": "2025-2026",
+      "verified_how": "read_secondary_or_unreachable (derived: low-confidence per README)",
+      "confidence_original": "low",
+      "source_scope": "row",
+      "note": null
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+{
+  "schema_version": 1,
+  "id": "us-nc-any",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "NC"
+  ],
+  "state_name": "North Carolina",
+  "body_type": "any",
+  "body_type_label": null,
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-us-states",
+    "file": "MASTER-us-states.csv",
+    "records": [
+      430,
+      431,
+      432,
+      433,
+      434,
+      435,
+      436,
+      437,
+      438,
+      439,
+      440,
+      441,
+      442
+    ],
+    "line_a_id": null
+  },
+  "notes": null,
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Planned communities: Planned Community Act (N.C.G.S. ch. 47F). Condos: Condominium Act (ch. 47C). Nonprofit-incorporated HOAs and condo associations also fall under the Nonprofit Corporation Act (ch. 55A), which 47F/47C point to for records and gaps. Not full UCIOA/UPCA (UCIOA-style Art. 3 provisions only).",
+      "typed": null,
+      "source_urls": [
+        "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/ByChapter/Chapter_47F.html"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "N.C.G.S. ch. 47F, ch. 47C, ch. 55A",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes: association must hold a meeting at least once a year (47F = planned communities; 47C-3-108 same for condos). Nonprofit-incorporated: 55A-7-01 annual membership meeting where members elect directors.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/nc/chapter-47f-north-carolina-planned-community-act/nc-gen-st-sect-47f-3-108/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "47F-3-108(a); 47C-3-108; 55A-7-01",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Planned community and condo: 10 to 60 days before the meeting; hand delivery, prepaid US mail, or email to an address the owner designated in writing; notice states time, place, agenda incl. budget, amendment and removal proposals. Nonprofit act default (55A-7-05): at least 10 days (30 if not first-class/registered/certified mail), max 60.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/nc/chapter-47f-north-carolina-planned-community-act/nc-gen-st-sect-47f-3-108/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "47F-3-108(a); 47C-3-108; 55A-7-05",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Planned community (47F): 10% of the votes, in person or by proxy, unless bylaws say otherwise; each adjourned meeting halves the quorum. Condo (47C): 20%. Board quorum 50% of board votes. Nonprofit act default (55A-7-22): 10% of votes.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/nc/chapter-47f-north-carolina-planned-community-act/nc-gen-st-sect-47f-3-109/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "47F-3-109; 47C-3-109; 55A-7-22",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Allowed. Planned community: proxy must be signed and dated (undated is void), revocable only by notice to the person presiding, expires 11 months after date unless shorter. Condo: expires 1 year. Nonprofit act: allowed unless articles/bylaws limit; 11 months.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/nc/chapter-47f-north-carolina-planned-community-act/nc-gen-st-sect-47f-3-110/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "47F-3-110; 47C-3-110; 55A-7-24",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "47F-3-108 and 47C-3-108 do not address owner remote attendance (only email notice). For nonprofit-incorporated HOAs, 55A-7-09: board may authorize remote participation, or a fully remote member meeting unless articles/bylaws prohibit it; must verify members and allow real-time participation.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/nc/chapter-55a-north-carolina-nonprofit-corporation-act/nc-gen-st-sect-55a-7-09/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "47F-3-108; 55A-7-09",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "No ballot or electronic-vote rule in 47F-3-110 or 47C-3-110. Nonprofit-incorporated: 55A-7-08 allows written ballot and/or electronic voting without a meeting unless articles/bylaws prohibit; board picks method; electronic-only needs every voting member's 55A-1-70 consent. 55A-7-04 written consent needs all members (electronic allowed).",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/nc/chapter-55a-north-carolina-nonprofit-corporation-act/nc-gen-st-sect-55a-7-08/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "55A-7-08; 55A-7-04; 47F-3-110",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "47F-3-103; 55A-7-08; 55A-7-25",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "cell",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "47F-3-103: owners elect a board of at least 3 (majority owners) by end of declarant control (no percentage turnover trigger in text read); board fills vacancies; owners may remove any non-declarant-appointed director, with or without cause, by majority of those present at a quorate meeting. Terms and nominations per bylaws. Nonprofit default 55A-7-25: plurality; cumulative voting only if documents provide; 55A-8-03 board size per articles/bylaws.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/nc/chapter-47f-north-carolina-planned-community-act/nc-gen-st-sect-47f-3-103/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "47F-3-103; 55A-7-25; 55A-8-03",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Planned community: president, majority of executive board, or lot owners holding 10% of votes (or lower % in bylaws). Condo: 20% of votes. Nonprofit act 55A-7-02: board, or members with 10% of votes by signed demand; meeting within 30 days.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/nc/chapter-47f-north-carolina-planned-community-act/nc-gen-st-sect-47f-3-108/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "47F-3-108(a); 47C-3-108; 55A-7-02",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Planned community: any lot owner or agent may examine financial and meeting records per bylaws and ch. 55A; annual income/expense statement and balance sheet free within 75 days of fiscal year-end; unpaid-assessment statement within 10 business days (fee cap $200). No member-list right in 47F-3-118. Nonprofit act 55A-16-02: written demand 5 business days ahead, good-faith proper purpose, covers membership list (subject to 55A-16-05).",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/nc/chapter-47f-north-carolina-planned-community-act/nc-gen-st-sect-47f-3-118/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "47F-3-118; 47C-3-118; 55A-16-02",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[registration_regulator] No HOA registry or regulator today. New: nonprofit corporations (incl. most HOAs and condo associations) must file an annual report with the Secretary of State, first due Nov 15, 2027 ($18 e-file / $25 paper; delinquency can lead to administrative dissolution), under S.L. 2026-52 (H517), effective Jan 1, 2027. Secondary sources only; official session law not read. || [key_penalties] Planned community fines/suspension need a hearing: fine up to $100, plus up to $100/day beginning 5 days after decision, without further hearing; suspension of privileges until cured; appeal of panel decision to board within 15 days; unpaid fines become assessments with lien under 47F-3-116. No state agency enforces.",
+      "typed": null,
+      "source_urls": [
+        "https://blog.lawfirmcarolinas.com/new-north-carolina-law-creates-filing-requirement-for-most-hoa-and-condominium-associations/",
+        "https://codes.findlaw.com/nc/chapter-47f-north-carolina-planned-community-act/nc-gen-st-sect-47f-3-107-1/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": "N.C.G.S. 55A-16-22 (S.L. 2026-52); 47F-3-107.1; 47F-3-116",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "recent_changes",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Enacted: S.L. 2026-52 (H517, annual SOS report, signed 2026-07-07). S.L. 2026-51 (H372 Home-Based Business Fairness Act) enacted but UNC SOG says the 2026-06-17 Senate CS REMOVED its 47C/47F HOA provisions (parking, $2,500 fine cap, contract access, prelitigation mediation, managing-agent limits); earlier drafts and blogs still describe them, do not rely. Not enacted at last check: H444 (HOA Reform; House Judiciary 1 since 2025-05-06), S378 (HOA Revisions; Senate Judiciary), H993 (annual reporting; idea carried by H517), H1174 (HOA Oversight Act; re-referred 2026-05-28), H1212 (accessory/solar ban; filed 2026-04-30). Single-source, unconfirmed: flag-display law S.L. 2026-59; nonprofit min-3-directors and committee rules for entities formed on/after 2026-10-01.",
+      "typed": null,
+      "source_urls": [
+        "https://lrs.sog.unc.edu/node/571073"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "S.L. 2026-51, 2026-52; H444, S378, H993, H1174, H1212",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    }
+  ]
+}

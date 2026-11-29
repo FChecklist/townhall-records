@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "id": "us-va-poa-act",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "VA"
+  ],
+  "state_name": "Virginia",
+  "body_type": "any",
+  "body_type_label": "Virginia Property Owners' Association Act (Va. Code 55.1-1800 et seq.) + Nonstock Corporation Act defaults",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/usa-b.json",
+    "records": [],
+    "line_a_id": "us-va-poa-act"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[\"Property Owners' Association Act, Title 55.1 ch. 18\",\"Virginia Nonstock Corporation Act, Title 13.1 ch. 10 (default for incorporated associations)\",\"declaration, bylaws\"]",
+      "typed": null,
+      "source_urls": [
+        "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1815/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "55.1-1815, 1816 | https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1815/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "POA Act applies to associations of lot owners in developments of a size set by the Act (applicability thresholds not read). Quorum and majorities are left to bylaws; nonstock corporation defaults fill gaps for incorporated associations."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":14,\"note\":\"7 days for other meetings\"}",
+      "typed": null,
+      "source_urls": [
+        "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1815/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "55.1-1815(G) | https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1815/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Mail, hand delivery with written certificate, or email if member opted in."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "board",
+      "status": "value",
+      "text": "published where owners are likely to see it; first-class mail or email to owners who asked; emergency meetings reasonable notice",
+      "typed": null,
+      "source_urls": [
+        "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1816/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "55.1-1816(B)-(C) | https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1816/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Open to members; executive session limited to listed topics."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "55.1-1815(G)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_source_url",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "not set by 55.1-1815; for incorporated associations Nonstock Act default is one-tenth of votes eligible to be cast unless bylaws set another quorum (current text; revised wording from 1 Jan 2027)",
+      "typed": null,
+      "source_urls": [
+        "https://law.lis.virginia.gov/vacode/title13.1/chapter10/section13.1-849/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "13.1-849 | https://law.lis.virginia.gov/vacode/title13.1/chapter10/section13.1-849/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Bylaws control."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "a meeting may be adjourned by less than a quorum (Nonstock Act)",
+      "typed": null,
+      "source_urls": [
+        "https://law.lis.virginia.gov/vacode/title13.1/chapter10/section13.1-849/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "13.1-849 | https://law.lis.virginia.gov/vacode/title13.1/chapter10/section13.1-849/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":\"yes unless governing documents prohibit (and absentee ballot likewise)\",\"expiry\":\"Nonstock Act: 11 months unless form says otherwise\",\"form\":\"signed form or electronic transmission (Nonstock Act)\"}",
+      "typed": null,
+      "source_urls": [
+        "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1815/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "55.1-1815(H); 13.1-847 | https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1815/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Members voting by proxy/absentee count as present for all purposes."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "allowed only if the board has adopted guidelines",
+      "typed": null,
+      "source_urls": [
+        "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1815/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "55.1-1815(H) | https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1815/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified"
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "member in good standing may examine/copy records for proper purpose; 5 business days notice (managed) or 10 (self-managed)",
+      "typed": null,
+      "source_urls": [
+        "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1815/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "55.1-1815(B) | https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1815/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "value",
+      "text": "60",
+      "typed": null,
+      "source_urls": [
+        "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1815/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "55.1-1815(G) | https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1815/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Draft board minutes open for inspection within 60 days after the meeting or when distributed in the next agenda package, whichever first"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified"
+    }
+  ]
+}

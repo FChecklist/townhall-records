@@ -1,0 +1,323 @@
+{
+  "schema_version": 1,
+  "id": "au-vic-oc-act",
+  "pack_version": 1,
+  "country": "AU",
+  "country_name": "Australia",
+  "states": [
+    "VIC"
+  ],
+  "state_name": "Victoria",
+  "body_type": "any",
+  "body_type_label": "Victoria owners corporation (Owners Corporations Act 2006)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/australia-nz.json",
+    "records": [],
+    "line_a_id": "au-vic-oc-act"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Owners Corporations Act 2006 (Vic), Part 4 (meetings ss 69-90, resolutions ss 95-97) and Part 5 (committees ss 100-118)",
+      "typed": null,
+      "source_urls": [
+        "https://content.legislation.vic.gov.au/sites/default/files/2026-09/06-69aa024-authorised.PDF"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Owners Corporations Act 2006 (Vic), authorised version 024 (in force 9 Sep 2026), https://content.legislation.vic.gov.au/sites/default/files/2026-09/06-69aa024-authorised.PDF",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Read the authorised PDF of version 024 (in force 9 Sep 2026) in full for these Parts."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "https://www.legislation.vic.gov.au (not opened)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: Owners Corporations Regulations 2018 (proxy form, teleconferencing 'prescribed manner', default rules in Schedule 2) were NOT read"
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not read / not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: Model rules / owners corporation rules - these can add meeting procedure; not read"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-general-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":14}",
+      "typed": null,
+      "source_urls": [
+        "https://content.legislation.vic.gov.au/sites/default/files/2026-09/06-69aa024-authorised.PDF"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Owners Corporations Act 2006 (Vic), authorised version 024 (in force 9 Sep 2026), https://content.legislation.vic.gov.au/sites/default/files/2026-09/06-69aa024-authorised.PDF s 72",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Written notice (electronic allowed) with date, time, place, agenda, text of any special or unanimous resolution, financial statements, proposed budget, proxy statement, any reports, and the previous AGM minutes."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "ballot-decision-without-a-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":14,\"note\":\"closing date 14 days after notice, or less if urgent\"}",
+      "typed": null,
+      "source_urls": [
+        "https://content.legislation.vic.gov.au/sites/default/files/2026-09/06-69aa024-authorised.PDF"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Owners Corporations Act 2006 (Vic), authorised version 024 (in force 9 Sep 2026), https://content.legislation.vic.gov.au/sites/default/files/2026-09/06-69aa024-authorised.PDF ss 84, 85",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "By post, telephone, fax, internet or other electronic communication."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special-general-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":14}",
+      "typed": null,
+      "source_urls": [
+        "https://content.legislation.vic.gov.au/sites/default/files/2026-09/06-69aa024-authorised.PDF"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Owners Corporations Act 2006 (Vic), authorised version 024 (in force 9 Sep 2026), https://content.legislation.vic.gov.au/sites/default/files/2026-09/06-69aa024-authorised.PDF s 76",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Notice includes date/time/place, agenda, text of special or unanimous resolutions, and the proxy statement."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"basis\":\"lots\",\"fallback\":\"if 50% of lots is not available, 50% of total lot entitlement\",\"percent\":50}",
+      "typed": null,
+      "source_urls": [
+        "https://content.legislation.vic.gov.au/sites/default/files/2026-09/06-69aa024-authorised.PDF"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Owners Corporations Act 2006 (Vic), authorised version 024 (in force 9 Sep 2026), https://content.legislation.vic.gov.au/sites/default/files/2026-09/06-69aa024-authorised.PDF ss 77, 78, 86(2)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "If there is no quorum the meeting may still proceed but all its resolutions are only interim resolutions. Quorum is also the minimum turnout for an ordinary resolution by ballot."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Owners Corporations Act 2006 (Vic), authorised version 024 (in force 9 Sep 2026), https://content.legislation.vic.gov.au/sites/default/files/2026-09/06-69aa024-authorised.PDF s 78",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "No adjourned-meeting rule. Interim resolutions become real after 29 days unless a special general meeting is called within that period and held within 28 days after notice, where they must be confirmed; a manager can pass interim resolutions if no lot owner is present (limits: not on the manager's own contract, not above 10% of the annual budget, not for special or unanimous matters)."
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":true,\"form\":\"written, in the prescribed form (form in Regulations not read), names an individual, delivered to the secretary\",\"limit\":\"a person cannot vote as proxy for more than one lot owner (20 or fewer occupiable lots) or more than 5% of lot owners (more than 20 occupiable lots), unless the owners are family or prescribed circumstances apply\",\"validity\":\"lapses after 12 months or earlier date stated; revocable by written notice to the secretary\"}",
+      "typed": null,
+      "source_urls": [
+        "https://content.legislation.vic.gov.au/sites/default/files/2026-09/06-69aa024-authorised.PDF"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker",
+        "how_verified_not_recorded"
+      ],
+      "citation": "Owners Corporations Act 2006 (Vic), authorised version 024 (in force 9 Sep 2026), https://content.legislation.vic.gov.au/sites/default/files/2026-09/06-69aa024-authorised.PDF ss 89C-89G",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Not transferable. A proxy who is not an owner cannot vote on matters affecting themselves (delegations, manager's appointment). An owner in arrears cannot act as proxy for another owner. Power-of-attorney voting has the same count limits. Nobody may require an owner to grant a proxy (penalty 60 units)."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":true,\"detail\":\"Ballots may be conducted electronically (s 84); electronic notices allowed under the Electronic Transactions (Victoria) Act 2000. How a person votes at a meeting by teleconference or other 'prescribed manner' depends on the Regulations (not read).\"}",
+      "typed": null,
+      "source_urls": [
+        "https://content.legislation.vic.gov.au/sites/default/files/2026-09/06-69aa024-authorised.PDF"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker",
+        "how_verified_not_recorded"
+      ],
+      "citation": "Owners Corporations Act 2006 (Vic), authorised version 024 (in force 9 Sep 2026), https://content.legislation.vic.gov.au/sites/default/files/2026-09/06-69aa024-authorised.PDF ss 72 note, 84, 89(6)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"effect\":\"owners holding at least 25% of lot entitlements may nominate a lot owner (or the manager) to convene a special general meeting or arrange a ballot\",\"percentOfLotEntitlements\":25}",
+      "typed": null,
+      "source_urls": [
+        "https://content.legislation.vic.gov.au/sites/default/files/2026-09/06-69aa024-authorised.PDF"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Owners Corporations Act 2006 (Vic), authorised version 024 (in force 9 Sep 2026), https://content.legislation.vic.gov.au/sites/default/files/2026-09/06-69aa024-authorised.PDF ss 74(c), 83(c)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "The law gives them power to nominate a convener rather than forcing the committee to call the meeting."
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not read / not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: inspection of records (Part 9) not read"
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Owners Corporations Act 2006 (Vic), authorised version 024 (in force 9 Sep 2026), https://content.legislation.vic.gov.au/sites/default/files/2026-09/06-69aa024-authorised.PDF ss 78(2), 81, 97(2)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Minutes must be kept and contain minimum details (date/time/place, owners present, proxies, voting, resolution text) but no deadline for general-meeting minutes was found. Interim resolutions/special interim resolutions require notice and minutes to all owners within 14 days."
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not read / not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: record retention not read"
+    }
+  ]
+}

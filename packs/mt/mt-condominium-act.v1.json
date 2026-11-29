@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "id": "mt-condominium-act",
+  "pack_version": 1,
+  "country": "MT",
+  "country_name": "Malta",
+  "states": [],
+  "state_name": null,
+  "body_type": "any",
+  "body_type_label": "Malta - Condominium Act (Chapter 398): meetings of the condomini and the administrator",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/uk-asia-a.json",
+    "records": [],
+    "line_a_id": "mt-condominium-act"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condominium Act (Cap. 398, Act XXIX of 1997 as amended; consolidated version on legislation.mt dated 1 Jan 2008)",
+      "typed": null,
+      "source_urls": [
+        "https://legislation.mt/eli/cap/398/eng"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://legislation.mt/eli/cap/398/eng",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Read the whole official PDF (13 pages). The portal shows the Act as fully in force with the latest listed amendments in 2006-2008; later amendments, if any, were not checked."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "The condominium's registered rules (art 24) and any title provisions were NOT read."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "general-meeting-of-the-condomini",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":7}",
+      "typed": null,
+      "source_urls": [
+        "https://legislation.mt/eli/cap/398/eng"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Condominium Act (Cap. 398), official consolidated PDF, https://legislation.mt/eli/cap/398/eng, article 22(3)-(5)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "No meeting may be held before 7 days have passed from service of the notice by registered mail (deemed served 3 days after posting in Malta, 7 days overseas), fax or other electronic means (served the next day) AND from affixing the notice on the condominium notice board."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"basis\":\"units\",\"countsProxies\":true,\"percentOfTotal\":66.67}",
+      "typed": null,
+      "source_urls": [
+        "https://legislation.mt/eli/cap/398/eng"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Condominium Act (Cap. 398), official consolidated PDF, https://legislation.mt/eli/cap/398/eng, article 22(6), 22(13)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Quorum is a number of condomini representing two-thirds of the units; proxies have the rights of the owner they represent."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"rule\":\"If no quorum within half an hour, the meeting is adjourned to the same day next week (same time and place) or such other day as the administrator indicated in the notice; at that adjourned meeting, if there is still no quorum within half an hour, the condomini present or represented are a quorum\"}",
+      "typed": null,
+      "source_urls": [
+        "https://legislation.mt/eli/cap/398/eng"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Condominium Act (Cap. 398), official consolidated PDF, https://legislation.mt/eli/cap/398/eng, article 22(6)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Art 22(6)."
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":true,\"deadline\":null,\"form\":\"written instrument\",\"limit\":null}",
+      "typed": null,
+      "source_urls": [
+        "https://legislation.mt/eli/cap/398/eng"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Condominium Act (Cap. 398), official consolidated PDF, https://legislation.mt/eli/cap/398/eng, article 22(13)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Art 22(13). A proxy has the same rights and duties as the condominus."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "unclear",
+      "typed": null,
+      "source_urls": [
+        "https://legislation.mt/eli/cap/398/eng"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker",
+        "how_verified_not_recorded"
+      ],
+      "citation": "Condominium Act (Cap. 398), official consolidated PDF, https://legislation.mt/eli/cap/398/eng, article 22(3)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "The Act allows notices by fax or other electronic means (art 22(3)) but says nothing about electronic meetings or voting."
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not stated."
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not stated in the meeting provisions; the Land Registrar's register of administrators is public (art 15(8))."
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: no deadline; the administrator keeps a register of minutes (art 16(2)); decisions are affixed on the notice board (art 22(5)) and a dissenting owner has 30 days from notification to go to arbitration (art 23(2))."
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not specified."
+    }
+  ]
+}

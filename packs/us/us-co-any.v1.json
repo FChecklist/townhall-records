@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "id": "us-co-any",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "CO"
+  ],
+  "state_name": "Colorado",
+  "body_type": "any",
+  "body_type_label": null,
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-us-states",
+    "file": "MASTER-us-states.csv",
+    "records": [
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78
+    ],
+    "line_a_id": null
+  },
+  "notes": null,
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Colorado Common Interest Ownership Act (CCIOA) C.R.S. 38-33.3-101 et seq covers HOAs and condos formed after 1992 (UCIOA-based); Colorado Condominium Ownership Act 38-33-101 for older condos (not re-verified); Colorado Revised Nonprofit Corporation Act C.R.S. 7-121 to 7-137 fills gaps (meetings by remote means 7-127-108; written ballot 7-127-109; records 7-136-102).",
+      "typed": null,
+      "source_urls": [
+        "https://colorado.public.law/statutes/crs_38-33.3-308"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "C.R.S. 38-33.3-101 et seq; 38-33-101; 7-121 et seq",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes. Unit owners must meet at least once a year.",
+      "typed": null,
+      "source_urls": [
+        "https://colorado.public.law/statutes/crs_38-33.3-308"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "C.R.S. 38-33.3-308(1)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[notice_days_regular] Notice not less than 10 nor more than 50 days before meeting, by hand delivery or prepaid mail (email notice also required on request if electronic means available); must state time, place, agenda and be physically posted where feasible. || [notice_days_special] Same 10-50 day notice applies to special meetings; email notice of a special meeting at least 24 hours before to owners who requested it.",
+      "typed": null,
+      "source_urls": [
+        "https://colorado.public.law/statutes/crs_38-33.3-308"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "C.R.S. 38-33.3-308(1)-(2); C.R.S. 38-33.3-308(1)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Owner meetings: 20% of votes that may be cast for electing the board (10% if more than 1,000 owners), counted at start of meeting in person or by proxy; bylaws may differ. Board: 50% of voting power unless bylaws set higher.",
+      "typed": null,
+      "source_urls": [
+        "https://colorado.public.law/statutes/crs_38-33.3-309"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "C.R.S. 38-33.3-309(1)-(2)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Proxies allowed; invalid if obtained by fraud or undated; expires 11 months after date unless earlier; revocable only by actual notice to presiding person; appointment follows C.R.S. 7-127-203 unless documents differ; tabulator may reject on good-faith doubt.",
+      "typed": null,
+      "source_urls": [
+        "https://colorado.public.law/statutes/crs_38-33.3-310"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "C.R.S. 38-33.3-310(2)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "CCIOA 308 does not address remote participation (only email notice). Nonprofit Act 7-127-108: members may participate remotely by any means letting all hear each other in real time unless bylaws say otherwise; deemed present in person.",
+      "typed": null,
+      "source_urls": [
+        "https://colorado.public.law/statutes/crs_7-127-108"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "C.R.S. 7-127-108; 38-33.3-308",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Section 310 does not mention electronic voting. Nonprofit Act 7-127-109 allows ballot action without a meeting unless bylaws say otherwise, with ballot quorum/approval rules. CAI and DRE materials say nothing in CCIOA bars e-voting; secret-ballot rules still apply.",
+      "typed": null,
+      "source_urls": [
+        "https://colorado.public.law/statutes/crs_7-127-109"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "C.R.S. 38-33.3-310; 7-127-109",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Secret ballots required for contested executive board elections (not where board elected by delegates). Other matters by secret ballot if board decides or 20% of owners present/proxy request it. Ballots counted by neutral third party or volunteer committee of owners (not board members or, in contested races, candidates); results omit voter identity.",
+      "typed": null,
+      "source_urls": [
+        "https://colorado.public.law/statutes/crs_38-33.3-310"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "C.R.S. 38-33.3-310(1)(b)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Board of at least 3 members elected by owners by end of declarant control; declarant appoints during control with owner-elected share rising (25% of units conveyed to 33 1/3% at 50%). Statute is silent on nominations and term lengths (documents/bylaws govern). Owners may remove any board member with or without cause by 67% of those present and entitled to vote at a quorate meeting (not declarant appointees). Statute does not use the word recall.",
+      "typed": null,
+      "source_urls": [
+        "https://colorado.public.law/statutes/crs_38-33.3-303"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "C.R.S. 38-33.3-303(3), (5)-(8); 38-33.3-310",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "President, a majority of the executive board, or owners holding 20% of association votes (or lower percentage in bylaws).",
+      "typed": null,
+      "source_urls": [
+        "https://colorado.public.law/statutes/crs_38-33.3-308"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "C.R.S. 38-33.3-308(1)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[member_records_access] Owner written request describing records with reasonable particularity, at least 10 days before inspection; access may be limited to business hours or next board meeting if within 30 days. Penalty $50 per day starting 11th business day after request, capped at greater of $500 or actual damages. Nonprofit Act 7-136-102 gives separate member inspection right (5 business days notice). || [voter_list_membership_list] Owners may examine and copy the membership list, but without board consent it cannot be used for purposes unrelated to the owner's interest, to solicit money or property (except to solicit votes in an association election), for commercial purposes, or sold or purchased. Statute does not set a separate voter-list timeline.",
+      "typed": null,
+      "source_urls": [
+        "https://colorado.public.law/statutes/crs_38-33.3-317"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "C.R.S. 38-33.3-317; 7-136-102; C.R.S. 38-33.3-317",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[registration_or_regulator] Every association must register annually with the Division of Real Estate (DORA) (valid 1 year); update info within 90 days of change; fee set under C.R.S. 12-10-215, fee waived at $5,000 or less revenue or no assessment power. Failure to register means loss of assessment-lien and enforcement remedies until registered. DRE HOA Information and Resource Center operates under sunset review. || [key_penalties] Records: $50 per day, cap greater of $500 or actual damages (317). Non-registration: cannot impose or enforce liens or use 38-33.3-123 remedies (401). Fines policy: non-safety fines capped at $500 total, no daily late fees or fines (209.5, per search-fetched summary). Landscape/flag violations: damages up to $500 (106.5).",
+      "typed": null,
+      "source_urls": [
+        "https://colorado.public.law/statutes/crs_38-33.3-401"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "C.R.S. 38-33.3-401; C.R.S. 38-33.3-317; 401; 209.5; 106.5",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "recent_changes",
+      "meeting_type": null,
+      "status": "value",
+      "text": "HB25-1043 (signed 4 June 2025, effective 1 Oct 2025): foreclosure protections plus new annual-registration reporting (delinquency, judgments, payment plans, foreclosure counts). SB25-184 (effective 6 Aug 2025): extends HOA Center to 1 Sept 2030. HB25-1123: alternative dispute resolution for owner/association disputes, enacted status unconfirmed. No 2025 bill found changing meeting, election or e-voting rules. 2026 session not checked.",
+      "typed": null,
+      "source_urls": [
+        "https://leg.colorado.gov/bills/hb25-1043"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "HB25-1043; SB25-184; HB25-1123",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    }
+  ]
+}

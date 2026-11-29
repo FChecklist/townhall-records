@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "id": "ca-pe-condo",
+  "pack_version": 1,
+  "country": "CA",
+  "country_name": "Canada",
+  "states": [
+    "PE"
+  ],
+  "state_name": "Prince Edward Island",
+  "body_type": "any",
+  "body_type_label": "Prince Edward Island - Condominium Act (c.C-16)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/canada.json",
+    "records": [],
+    "line_a_id": "ca-pe-condo"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condominium Act, RSPEI 1988 c.C-16 (consolidation to 1 March 2024; 'not the official version')",
+      "typed": null,
+      "source_urls": [
+        "https://www.princeedwardisland.ca/sites/default/files/legislation/C-16-Condominium%20Act.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Condominium Act, R.S.P.E.I. 1988 c.C-16 (office consolidation current to 1 March 2024, https://www.princeedwardisland.ca/sites/default/files/legislation/C-16-Condominium%20Act.pdf)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "ss.10-13 read. Condominium Act Regulations not read."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":10}",
+      "typed": null,
+      "source_urls": [
+        "https://www.princeedwardisland.ca/sites/default/files/legislation/C-16-Condominium%20Act.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Condominium Act, R.S.P.E.I. 1988 c.C-16 (office consolidation current to 1 March 2024, https://www.princeedwardisland.ca/sites/default/files/legislation/C-16-Condominium%20Act.pdf) s.11(5),(6)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "At least ten days' WRITTEN notice of every members' meeting, giving place, date, hour and nature of business, to each member and entitled mortgagee/chargee, by hand or prepaid mail to the address on the record; sufficient if sent to those on the record 12 days before the meeting."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":10}",
+      "typed": null,
+      "source_urls": [
+        "https://www.princeedwardisland.ca/sites/default/files/legislation/C-16-Condominium%20Act.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Condominium Act, R.S.P.E.I. 1988 c.C-16 (office consolidation current to 1 March 2024, https://www.princeedwardisland.ca/sites/default/files/legislation/C-16-Condominium%20Act.pdf) s.11(5)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Same."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Condominium Act, R.S.P.E.I. 1988 c.C-16 (office consolidation current to 1 March 2024, https://www.princeedwardisland.ca/sites/default/files/legislation/C-16-Condominium%20Act.pdf)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "No members' quorum in the Act; look in the declaration/by-laws."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not in Act"
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: The word 'proxy' does not appear in the Act text."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not in Act"
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"deadlineDays\":30,\"percentOfCommonElements\":25}",
+      "typed": null,
+      "source_urls": [
+        "https://www.princeedwardisland.ca/sites/default/files/legislation/C-16-Condominium%20Act.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Condominium Act, R.S.P.E.I. 1988 c.C-16 (office consolidation current to 1 March 2024, https://www.princeedwardisland.ca/sites/default/files/legislation/C-16-Condominium%20Act.pdf) s.11(3)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Any member may inspect the corporation's records on reasonable notice at a reasonable time",
+      "typed": null,
+      "source_urls": [
+        "https://www.princeedwardisland.ca/sites/default/files/legislation/C-16-Condominium%20Act.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Condominium Act, R.S.P.E.I. 1988 c.C-16 (office consolidation current to 1 March 2024, https://www.princeedwardisland.ca/sites/default/files/legislation/C-16-Condominium%20Act.pdf) s.10(11)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not in Act"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not in Act"
+    }
+  ]
+}

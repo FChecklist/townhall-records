@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "id": "za-national-sectional-title-body-corporate-voting-thresholds",
+  "pack_version": 1,
+  "country": "ZA",
+  "country_name": "South Africa",
+  "states": [],
+  "state_name": null,
+  "body_type": "sectional-title-body-corporate-voting-thresholds",
+  "body_type_label": "Sectional title body corporate (voting thresholds)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-countries",
+    "file": "MASTER-countries.csv",
+    "records": [
+      98
+    ],
+    "line_a_id": null
+  },
+  "notes": "Ordinary motion: majority of votes in value of members present and voting; no seconder needed (r20(1)). Member loses vote if unpaid after court/adjudicator order (r20(2)). Definitions of special resolution (75% by value and number?) and unanimous resolution (s 1 definitions) were NOT read - not_found; do not rely.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "STSMA 8 of 2011 s 6 and Management Rule 20 (voting; special and unanimous resolutions)",
+      "typed": null,
+      "source_urls": [
+        "https://www.acts.co.za/sectional-titles-schemes-mana/r1231_annexure_1_20__voting_an"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2016",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Not separate; see general meeting row",
+      "typed": null,
+      "source_urls": [
+        "https://www.acts.co.za/sectional-titles-schemes-mana/r1231_annexure_1_20__voting_an"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2016",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "14 days (r15(1)); special resolution text must be included in agenda (r17(7))",
+      "typed": null,
+      "source_urls": [
+        "https://www.acts.co.za/sectional-titles-schemes-mana/r1231_annexure_1_20__voting_an"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2016",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Same as general meeting quorum (r19)",
+      "typed": null,
+      "source_urls": [
+        "https://www.acts.co.za/sectional-titles-schemes-mana/r1231_annexure_1_20__voting_an"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2016",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "See general meeting row",
+      "typed": null,
+      "source_urls": [
+        "https://www.acts.co.za/sectional-titles-schemes-mana/r1231_annexure_1_20__voting_an"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2016",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "As r20(5)-(7): prescribed form; 48 hours; no managing agent as proxy",
+      "typed": null,
+      "source_urls": [
+        "https://www.acts.co.za/sectional-titles-schemes-mana/r1231_annexure_1_20__voting_an"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2016",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "As r17(10)-(11)",
+      "typed": null,
+      "source_urls": [
+        "https://www.acts.co.za/sectional-titles-schemes-mana/r1231_annexure_1_20__voting_an"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2016",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2016",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2016",
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Not separate; see r7",
+      "typed": null,
+      "source_urls": [
+        "https://www.acts.co.za/sectional-titles-schemes-mana/r1231_annexure_1_20__voting_an"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2016",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Special resolution passed by under 50% of votes: body corporate cannot act for one week unless trustees find immediate action necessary for safety or to prevent significant loss; within 7 days members holding at least 25% of total votes in value can demand special general meeting to reconsider; resolution then cannot be implemented unless passed again by special resolution or no quorum within 30 minutes (r20(9)-(10))",
+      "typed": null,
+      "source_urls": [
+        "https://www.acts.co.za/sectional-titles-schemes-mana/r1231_annexure_1_20__voting_an"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2016",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Chair announces votes for and against and records in minutes (r20(8))",
+      "typed": null,
+      "source_urls": [
+        "https://www.acts.co.za/sectional-titles-schemes-mana/r1231_annexure_1_20__voting_an"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2016",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "CSOS",
+      "typed": null,
+      "source_urls": [
+        "https://www.acts.co.za/sectional-titles-schemes-mana/r1231_annexure_1_20__voting_an"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2016",
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    }
+  ]
+}

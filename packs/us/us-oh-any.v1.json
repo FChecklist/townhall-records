@@ -1,0 +1,302 @@
+{
+  "schema_version": 1,
+  "id": "us-oh-any",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "OH"
+  ],
+  "state_name": "Ohio",
+  "body_type": "any",
+  "body_type_label": null,
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-us-states",
+    "file": "MASTER-us-states.csv",
+    "records": [
+      456,
+      457,
+      458,
+      459,
+      460,
+      461,
+      462,
+      463,
+      464,
+      465,
+      466,
+      467,
+      468
+    ],
+    "line_a_id": null
+  },
+  "notes": null,
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Planned communities: Ohio Planned Community Law, R.C. ch. 5312 (enacted 2010 via S.B. 187, not 2018). Condos: Condominium Act, R.C. ch. 5311. Nonprofit-incorporated associations: R.C. ch. 1702 supplies defaults. UCIOA/UPCA not adopted.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.ohio.gov/ohio-revised-code/chapter-5312"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "R.C. ch. 5312; ch. 5311; ch. 1702",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Planned community: board must call an owners meeting at least once a year except during declarant control. Condo: bylaws set meetings (5311.08(B)(2)); no statutory annual meeting. Nonprofit (1702.16): annual meeting to elect directors, default first Monday of the 4th month after fiscal year-end.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/oh/title-liii-real-property/oh-rev-code-sect-5312-04/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "R.C. 5312.04(C); 5311.08(B)(2); 1702.16",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Planned community: bylaws must set how meetings are called and noticed (5312.02(B)(8)); email notice only with owner's prior written authorization. Condo: bylaws (5311.08(B)(2)). Nonprofit default (1702.18): 10 to 60 days; special-meeting notice states purpose.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/oh/title-liii-real-property/oh-rev-code-sect-5312-02/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "R.C. 5312.02(B)(8); 5311.08; 1702.18",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: unless documents say otherwise, owners present in person or by proxy are a quorum (5311.08(A)(3)); bylaws must set a quorum by undivided interest. Planned community: bylaws govern; not set in 5312.04. Nonprofit default (1702.22): members present (in person, communications equipment, mail, proxy) are a quorum; majority of those present decides.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/oh/title-liii-real-property/oh-rev-code-sect-5311-08/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "R.C. 5311.08(A)(3); 5312.02; 1702.22",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "5312 and 5311 set no proxy rules (proxies appear only in the condo quorum text). Nonprofit 1702.20: a natural-person member cannot vote by proxy unless articles/regulations allow it. Documents control.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/oh/title-xvii-corporations-partnerships/oh-rev-code-sect-1702-20/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "R.C. 5311.08(A)(3); 1702.20",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Board meetings (planned community and condo) may be by phone/electronic means if every member can hear, participate and respond. Owner meetings of nonprofit-incorporated associations: remote attendance and voting by authorized communications equipment unless articles/regulations say otherwise; fully remote meeting if documents allow.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/oh/title-liii-real-property/oh-rev-code-sect-5312-04/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "R.C. 5312.04(D); 5311.08(A)(4)(a); 1702.17; 1702.20",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "No electronic-voting section in 5312/5311 (a 2019 'technical corrections' idea with e-voting was never confirmed enacted). Nonprofit 1702.20: voting by mail or authorized communications equipment unless documents say otherwise; 1702.25 written action needs all members (electronic ok). Board may act by unanimous written consent (5312.04(E)).",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/oh/title-xvii-corporations-partnerships/oh-rev-code-sect-1702-20/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "R.C. 1702.20; 1702.25; 5312.04(E)",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "R.C. 5312.02-.04; 5311.08",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "cell",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Planned community: board elected by owners (and spouses) from among owners; bylaws set size, terms (at least one-fifth of terms expire each year) and removal; declarant control only as the declaration provides and must end when all lots are conveyed; owners must elect the board before control ends; no more than a majority from one lot unless board resolution. Condo: owners elect at least one-third of board within 60 days after 25% of interests sold, all within 60 days after developer control ends; developer control up to 3 years (5 if expandable).",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/oh/title-liii-real-property/oh-rev-code-sect-5312-03/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "R.C. 5312.02(B); 5312.03(A),(C); 5311.08(B)(1)(c),(C),(D)",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Planned community: president, majority of board, or owners with 50% of voting power (or a lower share if declaration/bylaws set one). Condo: bylaws govern; no statutory threshold. Nonprofit 1702.17(A)(3): lesser of 10% of voting members or 25 members (documents may change, max 50%).",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/oh/title-liii-real-property/oh-rev-code-sect-5312-04/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "R.C. 5312.04(C); 5311.08(B)(2); 1702.17",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Planned community: any owner may examine/copy books, records and minutes under reasonable association standards; board approval needed for records over 5 years old and personnel, legal, negotiation or enforcement files; no member-list right in section. Condo: same under 5311.091 (draft cited 5311.095; correct is 5311.091). Nonprofit 1702.15: member inspection for reasonable and proper purpose, includes membership records.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/oh/title-liii-real-property/oh-rev-code-sect-5312-07/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "R.C. 5312.07; 5311.091; 5312.06(C); 1702.15",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "R.C. ch. 5312; ch. 5311; R.C. 5312.11; 5312.06(D); 5312.13; 5312.12; 5311.081",
+      "source_year": null,
+      "verified_how": "not_found",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "cell",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "recent_changes",
+      "meeting_type": null,
+      "status": "value",
+      "text": "136th General Assembly: Senate Bill 476 (Sen. Brenner), introduced 2026-09-29, would amend the Condominium Act and Planned Community Law (owner participation at board meetings, limits on board written consent, owner-approved budgets, records disputes, short-term rentals). Only a law-firm article found; legislature.ohio.gov refused connection, so status unknown. No enacted 2025-26 change to 5312 found.",
+      "typed": null,
+      "source_urls": [
+        "https://communityassociations.law/2026/10/08/ohio-senator-introduces-legislation-with-drastic-government-overreach-into-community-association-operations/"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "gap_marker"
+      ],
+      "citation": "S.B. 476 (136th GA)",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "cell",
+      "note": null
+    }
+  ]
+}

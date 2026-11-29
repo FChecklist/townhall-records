@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "id": "in-jk-coop-society",
+  "pack_version": 1,
+  "country": "IN",
+  "country_name": "India",
+  "states": [
+    "JK"
+  ],
+  "state_name": "Jammu and Kashmir",
+  "body_type": "any",
+  "body_type_label": "Jammu & Kashmir co-operative housing society (J&K Co-operative Societies Act 1989 + Rules 2001)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/india-b.json",
+    "records": [],
+    "line_a_id": "in-jk-coop-society"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Jammu and Kashmir Co-operative Societies Act 1989 (Act X of 1989), Ch.IV management ss.26-31",
+      "typed": null,
+      "source_urls": [
+        "https://prsindia.org/files/bills_acts/acts_states/jammu-and-kashmir/1989/1989J&K10.pdf",
+        "https://lawgist.in/states/jammu-and-kashmir/jammu-and-kashmir-co-operative-societies-act-1989/27",
+        "https://lawgist.in/states/jammu-and-kashmir/jammu-and-kashmir-co-operative-societies-act-1989/28",
+        "https://lawgist.in/states/jammu-and-kashmir/jammu-and-kashmir-co-operative-societies-act-1989/29"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://prsindia.org/files/bills_acts/acts_states/jammu-and-kashmir/1989/1989J&K10.pdf ; https://lawgist.in/states/jammu-and-kashmir/jammu-and-kashmir-co-operative-societies-act-1989/27 ; https://lawgist.in/states/jammu-and-kashmir/jammu-and-kashmir-co-operative-societies-act-1989/28 ; https://lawgist.in/states/jammu-and-kashmir/jammu-and-kashmir-co-operative-societies-act-1989/29",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Read from the PRS scan (OCR) for ss.20, 21, 29, 30; ss.27-28 text partly garbled in the scan so their substance was taken from lawgist.in summaries. Whether the Act has been repealed/replaced/amended since the PRS copy (and after the 2019 reorganisation) was NOT checked."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Jammu and Kashmir Co-operative Societies Rules 2001, as amended to SRO-236 of 25 Apr 2013 (rules 9, 10, 16-25 read)",
+      "typed": null,
+      "source_urls": [
+        "https://law.jk.gov.in/jklawact/backendportal/uploads/rules/rule_37_Cooperative_Societies_Rules__2001.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://law.jk.gov.in/jklawact/backendportal/uploads/rules/rule_37_Cooperative_Societies_Rules__2001.pdf",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Elections are administered by revenue officers (Assistant Commissioner/Deputy Commissioner) not by the society. Later amendments not checked."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Jammu and Kashmir Apartment Ownership Act 1989 (Act 1 of 1989), s.15 only",
+      "typed": null,
+      "source_urls": [
+        "https://prsindia.org/files/bills_acts/acts_states/jammu-and-kashmir/1989/1989J&K1.pdf"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://prsindia.org/files/bills_acts/acts_states/jammu-and-kashmir/1989/1989J&K1.pdf s.15(1)-(3), s.1",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": "Separate regime for apartment buildings: an Association of Apartment Owners with a Board; Government model bye-laws must provide that one-third of the Board retires annually, and must cover how meetings are called and what quorum is needed. The Act starts only on a notified date and NO notification and NO model bye-laws were found - so no meeting numbers can be taken from it. Treat as framework only."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "No housing-society-specific model bye-laws for J&K were found."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-general-meeting",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "https://law.jk.gov.in/jklawact/backendportal/uploads/rules/rule_37_Cooperative_Societies_Rules__2001.pdf Rules 18(d), 21(d)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "General notice period for an ordinary AGM not found in the Act or Rules. Only the committee-ELECTION general body meeting has a stated period: 15 clear days (Rule 18(d)); for primary agricultural societies the notice must be at least 15 days and the meeting not earlier than 30 days after the notice (Rule 21(d)(vii))."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special-general-meeting",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: no special-meeting notice period found"
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "J&K Co-operative Societies Act 1989 s.21(1)-(2) (PRS scan)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "high",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_source_url",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Every member votes in person; no vote by proxy. A society that is itself a member may authorise one of its members to vote for it."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: no electronic voting provision found in the texts read"
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: s.28 leaves the member share 'as may be prescribed'; no figure found in Rules 2001"
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not read"
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+{
+  "schema_version": 1,
+  "id": "us-tx-any",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "TX"
+  ],
+  "state_name": "Texas",
+  "body_type": "any",
+  "body_type_label": null,
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-us-states",
+    "file": "MASTER-us-states.csv",
+    "records": [
+      560,
+      561,
+      562,
+      563,
+      564,
+      565,
+      566,
+      567,
+      568,
+      569,
+      570,
+      571,
+      572
+    ],
+    "line_a_id": null
+  },
+  "notes": null,
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Tex. Prop. Code ch. 209 (Residential Property Owners Protection Act, residential subdivision POAs); ch. 82 (Texas Uniform Condominium Act, 1993 text, not UCIOA); Bus. Orgs. Code ch. 22 (nonprofit corporations, gap-filler) and 6.002 (virtual meetings). Not UPCA/UCIOA.",
+      "typed": null,
+      "source_urls": [
+        "https://texas.public.law/statutes/tex._prop._code_section_209.0056"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "Prop. Code 209.001 et seq.; 82.001 et seq.; BOC 22.001 et seq.",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "POA: annual member meeting at time set under bylaws (BOC 22.153); condo: meetings must be held at least once each year (82.108).",
+      "typed": null,
+      "source_urls": [
+        "https://texas.public.law/statutes/tex._bus._orgs._code_section_22.153"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "BOC 22.153; Prop. Code 82.108",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Written notice 10-60 days before a member meeting or vote (209.0056; BOC 22.156(a)); votes without a meeting: notice at least 20 days before last ballot date. Condo (82.108): per bylaws, else nonprofit-corp manner. Board meetings: posted 144 hrs (regular) / 72 hrs (special), or mailed 10-60 days (209.0051(e)).",
+      "typed": null,
+      "source_urls": [
+        "https://texas.public.law/statutes/tex._prop._code_section_209.0056"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "Prop. Code 209.0056; 209.0051(e); BOC 22.156(a); 82.108",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Nonprofit default: 10% of votes entitled to be cast, in person or by proxy, unless certificate/bylaws differ (BOC 22.159). Condo: 20% of votes unless bylaws say otherwise; bylaws cannot go below 10% (82.109); board quorum 50%.",
+      "typed": null,
+      "source_urls": [
+        "https://texas.public.law/statutes/tex._bus._orgs._code_section_22.159"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "BOC 22.159; Prop. Code 82.109",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Proxies allowed unless documents prohibit: written, signed, revocable, expire 11 months after signing (BOC 22.160); count toward quorum (22.159, 82.109); 209.00592(a-1) lists proxy as a permitted voting method (2025). 209.0059 is Right to Vote, not a proxy rule.",
+      "typed": null,
+      "source_urls": [
+        "https://texas.public.law/statutes/tex._bus._orgs._code_section_22.160"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "BOC 22.160; 22.159; Prop. Code 209.00592(a-1)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Board meetings may be by phone/electronic means if directors hear each other and owners can listen; notice includes access instructions (209.0051(c-1),(c-2)). S.B. 2629 (eff. 9/1/2025) allows POA owner meetings (209.0056) and condo association meetings (82.108) to be electronic/phone under BOC 6.002; condo board electronic meetings barred for votes on fines, damage assessments, ACC appeals, suspensions.",
+      "typed": null,
+      "source_urls": [
+        "https://texas.public.law/statutes/tex._prop._code_section_209.0051"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "Prop. Code 209.0051(c-1); 209.0056; 82.108 as amended by S.B. 2629",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Electronic ballot allowed (email, fax, website posting) with identity confirmation and receipt; counts toward quorum only for ballot items; in-person vote overrides earlier absentee/electronic ballot (209.00592). 209.0058: electronic votes count as written signed ballots. S.B. 2629 (2025): association must allow at least one of absentee, proxy or electronic ballot. Condos: electronic voting under BOC 6.002 (82.110).",
+      "typed": null,
+      "source_urls": [
+        "https://texas.public.law/statutes/tex._prop._code_section_209.00592"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "Prop. Code 209.00592; 209.0058; 82.110",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Not required. 209.0058: votes generally written and signed; signature required for board elections, amendments, assessment increases, board removal; associations may adopt rules for secret ballots on other matters. Each candidate may name one observer at the count.",
+      "typed": null,
+      "source_urls": [
+        "https://texas.public.law/statutes/tex._prop._code_section_209.0058"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "Prop. Code 209.0058",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "209.00593: board members with expired terms chosen by members; board may fill vacancies by appointment for unexpired term; associations over 100 lots must solicit candidates before election and list them on ballot; violating appointments void. 209.0057: recount - owner demands within 15 days, requester pays, qualified neutral counter. Removal vote needs signed written ballot (209.0058); special meeting per BOC 22.155. Terms per documents.",
+      "typed": null,
+      "source_urls": [
+        "https://texas.public.law/statutes/tex._prop._code_section_209.00593"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "Prop. Code 209.00593; 209.0057; 209.0058",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "POA/nonprofit: president, board, or members holding 1/10 of votes entitled to be cast, or others per bylaws (BOC 22.155). Condo: unless declaration differs, president, majority of board, or owners with 20% of votes (82.108).",
+      "typed": null,
+      "source_urls": [
+        "https://texas.public.law/statutes/tex._bus._orgs._code_section_22.155"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "BOC 22.155; Prop. Code 82.108",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "209.005: owners may inspect/copy books and records; request by certified mail to management-certificate address; response by 10th business day (extension to 15th); owner contact info except address and payment histories protected; retention periods; J.P. court petition with fee shifting. BOC 22.351: member may inspect nonprofit books/records on written demand stating proper purpose. Voting list under BOC 22.158 (text not read).",
+      "typed": null,
+      "source_urls": [
+        "https://texas.public.law/statutes/tex._prop._code_section_209.005"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": "Prop. Code 209.005; BOC 22.351; 22.158",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[registration_or_regulator] Management certificate recorded in each county and filed electronically with Texas Real Estate Commission (209.004); failure limits collection against bona fide purchasers/lenders. No annual registration or HOA regulator found. || [key_penalties] Records denial: court order, attorney fees against association, deduction from assessments (209.005); board appointments violating 209.00593 are void; failure to record management certificate limits lien collection (209.004). Fines need notice and hearing (209.006, not re-read).",
+      "typed": null,
+      "source_urls": [
+        "https://texas.public.law/statutes/tex._prop._code_section_209.004",
+        "https://texas.public.law/statutes/tex._prop._code_section_209.005"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "Prop. Code 209.004; Prop. Code 209.005; 209.00593; 209.004",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "recent_changes",
+      "meeting_type": null,
+      "status": "value",
+      "text": "S.B. 2629 (89R, enrolled, eff. 9/1/2025): electronic/phone meetings for POAs and condos, at least one of absentee/proxy/electronic voting, condo board unanimous written consent. S.B. 711 (enrolled, eff. 9/1/2025): new 209.00507, 10-day candidate solicitation for architectural review seats. H.B. 2398, S.B. 2586, H.B. 5011 seen only as introduced; passage not confirmed.",
+      "typed": null,
+      "source_urls": [
+        "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB02629F.HTM"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "S.B. 2629; S.B. 711 (89R)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    }
+  ]
+}

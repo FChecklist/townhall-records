@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "id": "us-me-any",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "ME"
+  ],
+  "state_name": "Maine",
+  "body_type": "any",
+  "body_type_label": null,
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-us-states",
+    "file": "MASTER-us-states.csv",
+    "records": [
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255,
+      256,
+      257,
+      258,
+      259,
+      260
+    ],
+    "line_a_id": null
+  },
+  "notes": null,
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Maine Condominium Act 33 M.R.S. 1601-101 et seq. (UCA-based, applies to condos created after 1982 or amended in); HOAs/planned communities rely on Maine Nonprofit Corporation Act, 13-B M.R.S. ch. 6-7. No UCIOA-based common interest ownership act found in Title 33 (the 1851/1853 section URLs returned 404). Draft cited a Maine Common Interest Ownership Act - not supported",
+      "typed": null,
+      "source_urls": [
+        "https://legislature.maine.gov/statutes/33/title33sec1601-102.html"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "33 M.R.S. 1601-101, 1601-102; 13-B M.R.S. 601-606",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: association meeting at least once each year. Nonprofit: annual meeting at time set in articles/bylaws; substitute annual meeting if none held 30 days after bylaw date (13 months if no date)",
+      "typed": null,
+      "source_urls": [
+        "https://legislature.maine.gov/statutes/33/title33sec1603-108.html"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "33 M.R.S. 1603-108; 13-B M.R.S. 602(2)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[notice_regular_meeting] Condo: 10 to 60 days; agenda items (amendments, budget changes, director/officer removal) must be stated; board meeting notice 'timely', posting allowed. Nonprofit default: 10 to 50 days || [notice_special_meeting] Condo: same 10-60 days with agenda; nonprofit: 10-50 days and notice must state purpose",
+      "typed": null,
+      "source_urls": [
+        "https://legislature.maine.gov/statutes/33/title33sec1603-108.html",
+        "https://legislature.maine.gov/statutes/13-B/title13-Bsec603.html"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "33 M.R.S. 1603-108; 13-B M.R.S. 603(1)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: 20% of votes present in person/proxy unless bylaws set 10% to higher; executive board 50%. Nonprofit: 1/10 of votes entitled to be cast unless bylaws provide",
+      "typed": null,
+      "source_urls": [
+        "https://legislature.maine.gov/statutes/33/title33sec1603-109.html"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "33 M.R.S. 1603-109; 13-B M.R.S. 605(1)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: proxy allowed, must be dated, revocable only by actual notice to presider, ends after 11 months. Nonprofit: written proxy unless bylaws forbid, 11 months unless otherwise stated; no cumulative voting",
+      "typed": null,
+      "source_urls": [
+        "https://legislature.maine.gov/statutes/33/title33sec1603-110.html"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "33 M.R.S. 1603-110(b); 13-B M.R.S. 604(2),(3)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Nonprofit: board may adopt guidelines allowing remote participation or fully remote member meetings with identity verification and vote records (2021 amendment). Condo act: not addressed in sections read",
+      "typed": null,
+      "source_urls": [
+        "https://legislature.maine.gov/statutes/13-B/title13-Bsec602.html"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "13-B M.R.S. 602(1)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Nonprofit: bylaws/board may allow votes by electronic transmission or remote voting; mail or electronic elections of directors allowed by bylaws; written-consent action without meeting only if unanimous (13-B 606)",
+      "typed": null,
+      "source_urls": [
+        "https://legislature.maine.gov/statutes/13-B/title13-Bsec604.html"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "13-B M.R.S. 604(2),(5); 606",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": null,
+      "verified_how": "not_found",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "cell",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: owners elect board of at least 3 by end of declarant control (declarant control max 7 years with development rights, 5 otherwise, ends at 75% conveyed); staggered terms allowed; board may fill vacancies. Nonprofit director rules (13-B 701ff) not read",
+      "typed": null,
+      "source_urls": [
+        "https://legislature.maine.gov/statutes/33/title33sec1603-103.html"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": "33 M.R.S. 1603-103",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: as provided in Maine Nonprofit Corporation Act. Nonprofit: president, board, others per bylaws; default members with 1/20 of votes (5%), not 20% as in draft",
+      "typed": null,
+      "source_urls": [
+        "https://legislature.maine.gov/statutes/13-B/title13-Bsec602.html"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "33 M.R.S. 1603-108; 13-B M.R.S. 602(3)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[member_records_access] Condo: records available to owner/agent on 10 days written notice, business hours; withholdable: personnel, negotiations, litigation, privileged, executive-session records; retention 6 yrs accounting, 3 yrs financial statements, ballots/proxies 1 yr. Nonprofit records section not read || [voter_or_membership_list] Condo: association must keep alphabetical owner list with addresses and votes (available as a retained record under the 10-day rule)",
+      "typed": null,
+      "source_urls": [
+        "https://legislature.maine.gov/statutes/33/title33sec1603-118.html"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": "33 M.R.S. 1603-118(a)-(c); 33 M.R.S. 1603-118(a)(3)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": null,
+      "verified_how": "not_found",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "cell",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "recent_changes",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": null,
+      "verified_how": "not_found",
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "cell",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    }
+  ]
+}

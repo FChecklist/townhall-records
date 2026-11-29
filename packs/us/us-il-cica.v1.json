@@ -1,0 +1,284 @@
+{
+  "schema_version": 1,
+  "id": "us-il-cica",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "IL"
+  ],
+  "state_name": "Illinois",
+  "body_type": "any",
+  "body_type_label": "Illinois Common Interest Community Association Act (765 ILCS 160)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/usa-a.json",
+    "records": [],
+    "line_a_id": "us-il-cica"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[\"declaration\",\"bylaws\",\"Common Interest Community Association Act (765 ILCS 160)\",\"General Not For Profit Corporation Act of 1986 (not read)\"]",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/illinois-common-interest-community-association-act-765-ilcs-160"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker",
+        "how_verified_not_recorded"
+      ],
+      "citation": "765 ILCS 160/1-5, 1-75 | https://www.hopb.co/illinois-common-interest-community-association-act-765-ilcs-160",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Covers common interest communities other than condominiums and co-ops. An Illinois not-for-profit association with 10 or fewer units or USD 100,000 or less in annual budgeted assessments is exempt unless a majority of directors or members elects coverage (1-75(a)). Read on a third-party mirror (hopb.co, 'current through P.A. 104-465', via a page-summary tool); official ilga.gov was unreachable (connection refused)."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual",
+      "status": "value",
+      "text": "{\"delivery\":\"approved delivery method\",\"max\":30,\"min\":10}",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/illinois-common-interest-community-association-act-765-ilcs-160"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "765 ILCS 160/1-40(a) | https://www.hopb.co/illinois-common-interest-community-association-act-765-ilcs-160",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Notice states time, place and purpose; budget/assessment board meetings 10-60 days Read on a third-party mirror (hopb.co, 'current through P.A. 104-465', via a page-summary tool); official ilga.gov was unreachable (connection refused)."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "board",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "765 ILCS 160/1-40(b)(4) | https://www.hopb.co/illinois-common-interest-community-association-act-765-ilcs-160",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "at least 48 hours, by delivery or posting; budget/assessment meetings 10-60 days"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special",
+      "status": "value",
+      "text": "{\"delivery\":\"approved delivery method\",\"max\":30,\"min\":10}",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/illinois-common-interest-community-association-act-765-ilcs-160"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "765 ILCS 160/1-40(a) | https://www.hopb.co/illinois-common-interest-community-association-act-765-ilcs-160",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Notice states time, place and purpose; budget/assessment board meetings 10-60 days Read on a third-party mirror (hopb.co, 'current through P.A. 104-465', via a page-summary tool); official ilga.gov was unreachable (connection refused)."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "20% of the membership unless the governing documents set a lower figure; proxy, mailed/delivered ballots and electronic votes count toward quorum Read on a third-party mirror (hopb.co, 'current through P.A. 104-465', via a page-summary tool); official ilga.gov was unreachable (connection refused).",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/illinois-common-interest-community-association-act-765-ilcs-160"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "765 ILCS 160/1-40(b)(1) | https://www.hopb.co/illinois-common-interest-community-association-act-765-ilcs-160",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "1-40(b)(1); 1-25(h-5)"
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read"
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":\"yes for matters other than board elections: written, dated proxy, generally valid up to 11 months unless documents say otherwise\",\"form\":\"proxy voting NOT allowed in board elections (1-25(i))\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/illinois-common-interest-community-association-act-765-ilcs-160"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "765 ILCS 160/1-25 | https://www.hopb.co/illinois-common-interest-community-association-act-765-ilcs-160",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "1-25(h-5),(i) Read on a third-party mirror (hopb.co, 'current through P.A. 104-465', via a page-summary tool); official ilga.gov was unreachable (connection refused)."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "yes: associations may run elections electronically once the board adopts rules; voting instructions go out 10 to 30 days before the election meeting and list timely candidates; electronic voters may still attend and vote in person, which voids the electronic vote Read on a third-party mirror (hopb.co, 'current through P.A. 104-465', via a page-summary tool); official ilga.gov was unreachable (connection refused).",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/illinois-common-interest-community-association-act-765-ilcs-160"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "765 ILCS 160/1-25(i) | https://www.hopb.co/illinois-common-interest-community-association-act-765-ilcs-160",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "1-25(i)"
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"percentBp\":2000}",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/illinois-common-interest-community-association-act-765-ilcs-160"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "765 ILCS 160/1-40(b)(3) | https://www.hopb.co/illinois-common-interest-community-association-act-765-ilcs-160",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "20% of members may call a membership meeting Read on a third-party mirror (hopb.co, 'current through P.A. 104-465', via a page-summary tool); official ilga.gov was unreachable (connection refused)."
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"fee\":\"reasonable fee for retrieval and copying\",\"requestDeemedDeniedAfterDays\":30}",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/illinois-common-interest-community-association-act-765-ilcs-160"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "765 ILCS 160/1-30(i) | https://www.hopb.co/illinois-common-interest-community-association-act-765-ilcs-160",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Members, mortgagees and agents may inspect and copy records on weekdays in reasonable hours; ballots/proxies available on a written proper-purpose statement Read on a third-party mirror (hopb.co, 'current through P.A. 104-465', via a page-summary tool); official ilga.gov was unreachable (connection refused)."
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"ballotsAndProxiesYears\":1,\"boardMinutesYears\":7}",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/illinois-common-interest-community-association-act-765-ilcs-160"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "765 ILCS 160/1-30 | https://www.hopb.co/illinois-common-interest-community-association-act-765-ilcs-160",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "1-30(i)(1) Read on a third-party mirror (hopb.co, 'current through P.A. 104-465', via a page-summary tool); official ilga.gov was unreachable (connection refused)."
+    }
+  ]
+}

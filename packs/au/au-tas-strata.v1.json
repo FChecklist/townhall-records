@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "id": "au-tas-strata",
+  "pack_version": 1,
+  "country": "AU",
+  "country_name": "Australia",
+  "states": [
+    "TAS"
+  ],
+  "state_name": "Tasmania",
+  "body_type": "any",
+  "body_type_label": "Tasmania body corporate (Strata Titles Act 1998)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/australia-nz.json",
+    "records": [],
+    "line_a_id": "au-tas-strata"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Strata Titles Act 1998 (Tas), s 3 (definitions), ss 75-80 (meetings, voting, committee), Schedule 1 model by-law 10 (quorum)",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-1998-017"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Strata Titles Act 1998 (Tas), current in-force text, https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-1998-017",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Read on the official Tasmanian Legislation site (current in-force version). The Act is short on procedure and defers to the body corporate's constituent documents/by-laws."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "https://nre.tas.gov.au/Documents/Review%20of%20the%20Strata%20Titles%20Act%201998%20Discussion%20Paper.pdf (not opened)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: Body corporate's own constituent documents and other Schedule 1 model by-laws (committee elections, minutes) were not read; a 2020 government review paper reportedly notes the Act needs a defined 'special resolution'"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-general-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":7}",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-1998-017"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Strata Titles Act 1998 (Tas), current in-force text, https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-1998-017 s 75(4),(5)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Written notice to each member, at least 7 days before any general meeting, setting out date, time, place, business, and for a unanimous resolution its exact terms. Joint owners may be sent one notice."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "committee-of-management-meeting",
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not read / not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not stated"
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special-general-meeting",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":7}",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-1998-017"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Strata Titles Act 1998 (Tas), current in-force text, https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-1998-017 s 75(4)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"basis\":\"members\",\"percent\":50,\"strict\":true}",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-1998-017"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Strata Titles Act 1998 (Tas), current in-force text, https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-1998-017 Sch 1 by-law 10",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Model by-law 10: a majority of the total number of members. Applies unless the body corporate's own by-laws say otherwise."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not read / not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: no adjourned-meeting rule found"
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":true,\"form\":null,\"limit\":null}",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-1998-017"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Strata Titles Act 1998 (Tas), current in-force text, https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-1998-017 s 76(1),(3)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Members may vote personally or by proxy. Form, number and deadline for proxies not found in the Act (constituent documents decide)."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not read / not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: no electronic meeting or voting provision found in ss 75-78"
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"basis\":\"one-third of the total NUMBER of members (not entitlements)\",\"percentOfMembers\":33.33}",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-1998-017"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Strata Titles Act 1998 (Tas), current in-force text, https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-1998-017 s 75(3)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "Rounded up to 3334 basis points in the engine block so the product never accepts fewer than one-third."
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "The committee of management must keep proper minutes and make them available for inspection by any member on request",
+      "typed": null,
+      "source_urls": [
+        "https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-1998-017"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Strata Titles Act 1998 (Tas), current in-force text, https://www.legislation.tas.gov.au/view/whole/html/inforce/current/act-1998-017 s 79(6)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "high",
+      "source_scope": "leaf",
+      "note": "General-meeting records and accounts inspection rights not read."
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not read / not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: only the committee duty to keep proper minutes and make them available to any member on request was found"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not read / not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not read"
+    }
+  ]
+}

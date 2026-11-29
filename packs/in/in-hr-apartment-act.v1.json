@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "id": "in-hr-apartment-act",
+  "pack_version": 1,
+  "country": "IN",
+  "country_name": "India",
+  "states": [
+    "HR"
+  ],
+  "state_name": "Haryana",
+  "body_type": "any",
+  "body_type_label": "Haryana Apartment Ownership Act 1983 + Rules 1987 model bye-laws (Exhibit B)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/india-a.json",
+    "records": [],
+    "line_a_id": "in-hr-apartment-act"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Haryana Apartment Ownership Act, 1983 (Act 10 of 1983): s.3 definitions ('majority' = 51% or more of votes; competent authority); s.16 bye-laws; s.24(2) decisions by voting percentage bind all; s.2 declaration within 90 days of completion/occupation certificate",
+      "typed": null,
+      "source_urls": [
+        "https://indiankanoon.org/doc/8845714/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://indiankanoon.org/doc/8845714/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Applies to property submitted to the Act by a Declaration. Read Indian Kanoon copy (original could not be verified). s.3(m) per the tool's section label; in the bye-laws it is by-law 2(f)."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Haryana Apartment Ownership Rules, 1987, Exhibit B: 56 model bye-laws (notice, quorum, voting, Board, accounts)",
+      "typed": null,
+      "source_urls": [
+        "https://indiankanoon.org/doc/18153909/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://indiankanoon.org/doc/18153909/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Many figures are blank placeholders in the template (e.g. Board size, first AGM date). Whether an association must adopt them exactly was not verified. Source says original gazette could not be verified."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-and-special-general-meetings-of-owners-model-bye-laws",
+      "status": "value",
+      "text": "{\"max\":7,\"min\":2}",
+      "typed": null,
+      "source_urls": [
+        "https://indiankanoon.org/doc/18153909/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://indiankanoon.org/doc/18153909/ by-law 16",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Notice to each owner at least 2 and not more than 7 days before the meeting, with copy to the Housing Commissioner/Registrar (by-law 16)."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "regular-and-special-board-meetings",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":3}",
+      "typed": null,
+      "source_urls": [
+        "https://indiankanoon.org/doc/18153909/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://indiankanoon.org/doc/18153909/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Regular Board meeting: at least 3 days notice (by-law 27); special: 3 days (by-law 28); waiver by attendance (by-law 29)"
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Owners: majority of owners present in person (by-law 10); Board: one-third of the total Managers (by-law 30)",
+      "typed": null,
+      "source_urls": [
+        "https://indiankanoon.org/doc/18153909/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://indiankanoon.org/doc/18153909/ by-laws 10, 30",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Adjourned owners' meeting: not less than 48 hours later; owners present in person, being not less than two, form the quorum (by-law 17). Adjourned Board meeting: proceeds without fresh notice if quorum present (by-law 30)",
+      "typed": null,
+      "source_urls": [
+        "https://indiankanoon.org/doc/18153909/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://indiankanoon.org/doc/18153909/ by-laws 17, 30",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "No proxy: 'Votes shall be cast in person' (by-law 11)",
+      "typed": null,
+      "source_urls": [
+        "https://indiankanoon.org/doc/18153909/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://indiankanoon.org/doc/18153909/ by-law 11",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Model by-law, not the Act."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: text could not be obtained"
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Accounts and statements open to members during office hours (by-law 48(4)); audited statement published by 31 July, copy to competent authority by 15 August (by-law 48(3)-(4))",
+      "typed": null,
+      "source_urls": [
+        "https://indiankanoon.org/doc/18153909/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://indiankanoon.org/doc/18153909/ by-law 48",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "Secretary keeps minutes (by-law 37); no deadline read."
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: text could not be obtained"
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "schema_version": 1,
+  "id": "us-ok-any",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "OK"
+  ],
+  "state_name": "Oklahoma",
+  "body_type": "any",
+  "body_type_label": null,
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-us-states",
+    "file": "MASTER-us-states.csv",
+    "records": [
+      469,
+      470,
+      471,
+      472,
+      473,
+      474,
+      475,
+      476,
+      477,
+      478,
+      479,
+      480,
+      481
+    ],
+    "line_a_id": null
+  },
+  "notes": null,
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: Unit Ownership Estate Act 60 O.S. 501-530; non-condo HOAs: Real Estate Development Act 60 O.S. 851-858 (owners association); incorporated HOAs also fall under General Corporation Act 18 O.S. 1001 et seq. (nonstock corps). No UCIOA/UPCA adoption; UCIOA bill HB 4112 (2019-20) not shown enacted",
+      "typed": null,
+      "source_urls": [
+        "https://oksenate.gov/sites/default/files/2022-05/os60.pdf"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "60 O.S. 501-530; 60 O.S. 851-858; 18 O.S. 1001 et seq.",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "No annual meeting rule in condo act or REDA (bylaws control). If HOA is incorporated, 18 O.S. 1056(B) requires an annual meeting to elect directors unless directors elected by written consent; failure does not void acts; court may order meeting after 30 days past designated date/13 months",
+      "typed": null,
+      "source_urls": [
+        "https://oksenate.gov/sites/default/files/2022-05/os18.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "60 O.S. 520(b); 18 O.S. 1056(B)-(C)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo/REDA: no day count, bylaws set method of calling owners. General Corporation Act 18 O.S. 1067: written notice 10 to 60 days before meeting (special notice must state purpose); applies only if incorporated",
+      "typed": null,
+      "source_urls": [
+        "https://oksenate.gov/sites/default/files/2022-05/os18.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "60 O.S. 520(b); 18 O.S. 1067",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo act: bylaws must provide; decisions need majority of unit owners (as defined) per 60 O.S. 520(b). Statute text of corporate quorum default not read; secondary guide states 1/3 of members if governing documents silent",
+      "typed": null,
+      "source_urls": [
+        "https://www.buildingboard.com/law-explorer/oklahoma"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "gap_marker"
+      ],
+      "citation": "60 O.S. 520(b); 18 O.S. (quorum provision not read)",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "low",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo act and REDA silent. General Corporation Act 18 O.S. 1057: proxies allowed; proxy valid max 3 years unless it says longer; electronic-transmission proxies valid; irrevocable only if coupled with an interest",
+      "typed": null,
+      "source_urls": [
+        "https://oksenate.gov/sites/default/files/2022-05/os18.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "18 O.S. 1057(B)-(E)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Corporate act: board may hold meeting solely by remote communication; remote participants deemed present and may vote if corp verifies identity, gives reasonable opportunity to participate, and records votes. Condo act and REDA silent",
+      "typed": null,
+      "source_urls": [
+        "https://oksenate.gov/sites/default/files/2022-05/os18.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "18 O.S. 1056(A)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Corporate act: director-election written-ballot requirement can be met by electronic transmission if board authorizes and it shows shareholder/proxyholder authorized it; electronic proxies valid (1057(C)). Condo act silent",
+      "typed": null,
+      "source_urls": [
+        "https://oksenate.gov/sites/default/files/2022-05/os18.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "18 O.S. 1056(E); 1057(C)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "value",
+      "text": "No secret-ballot mandate found. Corporate act 1056(E): director elections by written ballot unless certificate provides otherwise (not stated to be secret)",
+      "typed": null,
+      "source_urls": [
+        "https://oksenate.gov/sites/default/files/2022-05/os18.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "gap_marker"
+      ],
+      "citation": "18 O.S. 1056(E)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: bylaws set administration form, powers, removal (60 O.S. 520(a)). Corporate act: directors elected at annual meeting or by written consent (1056(B)). Terms, nominations, candidate notice and recall left to governing documents; director removal/vacancy provisions (18 O.S. 1027, 1068) not read",
+      "typed": null,
+      "source_urls": [
+        "https://oksenate.gov/sites/default/files/2022-05/os60.pdf"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "gap_marker"
+      ],
+      "citation": "60 O.S. 520(a); 18 O.S. 1056(B)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "low",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo/REDA: bylaws set. Corporate act 18 O.S. 1056(D): board or persons authorized by certificate or bylaws; no owner-petition threshold in statute",
+      "typed": null,
+      "source_urls": [
+        "https://oksenate.gov/sites/default/files/2022-05/os18.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "18 O.S. 1056(D)",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: books of receipts/expenditures and vouchers open to all unit owners at convenient hours (60 O.S. 521). REDA: no records right. Corporate act 18 O.S. 1065: member may inspect books, records and membership list on written demand under oath stating proper purpose. 2024 HOA records bill SB 1919 died in committee",
+      "typed": null,
+      "source_urls": [
+        "https://oksenate.gov/sites/default/files/2022-05/os60.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "60 O.S. 521; 18 O.S. 1065",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[registration_or_regulator] No state HOA/condo registration or regulator found in the statutes read (REDA, condo act). Incorporated HOAs file with Secretary of State as corporations || [key_penalties] REDA 60 O.S. 852(C): assessments may become lien foreclosable like mortgage; prevailing party attorney fees; lien barred unless owner told in writing of restrictions on joining. 856: owners may sue to enforce covenants, prevailing party fees. 858: associations may not bar US flag display. No statutory fine schedule found",
+      "typed": null,
+      "source_urls": [
+        "https://oksenate.gov/sites/default/files/2022-05/os60.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "60 O.S. 851-858; 60 O.S. 852(C), 856, 858",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "recent_changes",
+      "meeting_type": null,
+      "status": "value",
+      "text": "HB 2800 (2025-26: association fees/disclosures, not meetings/elections) passed House, died in Senate committee 2026. SB 1917 (solar) tracked. 2024 SB 1919 (records) and HB 3255 (document retention) died. No enacted 2025-26 HOA meeting/election/e-voting/records change found",
+      "typed": null,
+      "source_urls": [
+        "https://www.caionline.org/getattachment/a96ae582-8a8f-40c3-9453-a984e7a24aa6/2026-OK-EOS.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "HB 2800; SB 1919 (2024); HB 3255 (2024)",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    }
+  ]
+}

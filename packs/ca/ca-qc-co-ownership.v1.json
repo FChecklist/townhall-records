@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "id": "ca-qc-co-ownership",
+  "pack_version": 1,
+  "country": "CA",
+  "country_name": "Canada",
+  "states": [
+    "QC"
+  ],
+  "state_name": "Quebec",
+  "body_type": "any",
+  "body_type_label": "Quebec - Civil Code of Quebec, divided co-ownership of immovables (arts. 1038 ff.)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/canada.json",
+    "records": [],
+    "line_a_id": "ca-qc-co-ownership"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Civil Code of Quebec (CCQ), Book Four, divided co-ownership (arts. 1038-1109), together with the general rules on legal-person meetings (arts. 335-364)",
+      "typed": null,
+      "source_urls": [
+        "https://fisetlegal.com/en/le-deroulement-des-assemblees-des-coproprietaires/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Fiset Legal summary of the Civil Code of Quebec rules on co-owners' meetings (https://fisetlegal.com/en/le-deroulement-des-assemblees-des-coproprietaires/)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "PRIMARY TEXT NOT READ: LegisQuebec and CanLII returned HTTP 403 / bot challenge, and Protegez-vous is behind a Cloudflare challenge (not bypassed). Everything below is from ONE law-firm summary (Fiset Legal) that I opened, plus search-result excerpts of a Chambre des notaires article that I could not open."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "The declaration of co-ownership and the building's own regulation govern details; not read."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "annual-general-meeting",
+      "status": "value",
+      "text": "{\"max\":45,\"min\":10}",
+      "typed": null,
+      "source_urls": [
+        "https://fisetlegal.com/en/le-deroulement-des-assemblees-des-coproprietaires/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Fiset Legal summary of the Civil Code of Quebec rules on co-owners' meetings (https://fisetlegal.com/en/le-deroulement-des-assemblees-des-coproprietaires/)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Per the summary: notice 10 to 45 days before (art. 346) giving date, time, place and agenda; the declaration may set a different period; the annual notice must carry financial statements, budget, proposed declaration changes and contracts/works notes (art. 1087). Waiver possible; attending without objecting waives notice (art. 353)."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special-extraordinary-meeting",
+      "status": "value",
+      "text": "{\"max\":45,\"min\":10}",
+      "typed": null,
+      "source_urls": [
+        "https://fisetlegal.com/en/le-deroulement-des-assemblees-des-coproprietaires/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Fiset Legal summary of the Civil Code of Quebec rules on co-owners' meetings (https://fisetlegal.com/en/le-deroulement-des-assemblees-des-coproprietaires/)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Same general rule; items not on the agenda cannot be added unless all are present and agree (art. 348)."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"basis\":\"votes (quote-parts), not owners\",\"majorityOfVotes\":true}",
+      "typed": null,
+      "source_urls": [
+        "https://fisetlegal.com/en/le-deroulement-des-assemblees-des-coproprietaires/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Fiset Legal summary of the Civil Code of Quebec rules on co-owners' meetings (https://fisetlegal.com/en/le-deroulement-des-assemblees-des-coproprietaires/)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "A meeting that loses its quorum must be adjourned if a co-owner asks (art. 1089)."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "Fiset Legal (above) vs unnamed search excerpt",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "CONFLICT between secondary sources: the summary and the notaires excerpt both say 3/4 of the votes present or represented at the adjourned meeting; another search excerpt said one quarter. Left blank on purpose; art. 1097-type decisions have different rules. Verify art. 1089 in LegisQuebec."
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":true,\"form\":\"written mandate given to the administrators/meeting officers before the meeting (art. 350)\",\"limit\":null}",
+      "typed": null,
+      "source_urls": [
+        "https://fisetlegal.com/en/le-deroulement-des-assemblees-des-coproprietaires/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Fiset Legal summary of the Civil Code of Quebec rules on co-owners' meetings (https://fisetlegal.com/en/le-deroulement-des-assemblees-des-coproprietaires/)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "The summary states no cap on proxies per person. Not verified in the Code."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not covered by the single source opened; remote-meeting rules not verified."
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"deadlineDays\":21,\"percentOfVotes\":10}",
+      "typed": null,
+      "source_urls": [
+        "https://fisetlegal.com/en/le-deroulement-des-assemblees-des-coproprietaires/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Fiset Legal summary of the Civil Code of Quebec rules on co-owners' meetings (https://fisetlegal.com/en/le-deroulement-des-assemblees-des-coproprietaires/)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Art. 352 (general legal-person rule) per the summary."
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not found in the source opened"
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: no deadline found; minutes with precise vote results must be kept in the syndicate's register (art. 1070 per the summary)"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not found"
+    }
+  ]
+}

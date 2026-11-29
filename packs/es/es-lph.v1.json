@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "id": "es-lph",
+  "pack_version": 1,
+  "country": "ES",
+  "country_name": "Spain",
+  "states": [],
+  "state_name": null,
+  "body_type": "any",
+  "body_type_label": "Spain: Ley 49/1960 de Propiedad Horizontal (LPH), Junta de Propietarios",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/world-b.json",
+    "records": [],
+    "line_a_id": "es-lph"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "[\"Ley 49/1960, de 21 de julio, sobre propiedad horizontal (arts 13-19: governing bodies, junta, majorities, minutes)\"]",
+      "typed": null,
+      "source_urls": [
+        "https://www.boe.es/buscar/act.php?id=BOE-A-1960-10906"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Ley 49/1960 de Propiedad Horizontal, BOE consolidated text https://www.boe.es/buscar/act.php?id=BOE-A-1960-10906",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Official consolidated text on boe.es, read through an automated page summary (first 100,000 of 108,000 characters)."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "First call: majority of owners representing the majority of participation shares (art.16(2)). If not reached, second call without quorum.",
+      "typed": null,
+      "source_urls": [
+        "https://www.boe.es/buscar/act.php?id=BOE-A-1960-10906"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Ley 49/1960 de Propiedad Horizontal, BOE consolidated text https://www.boe.es/buscar/act.php?id=BOE-A-1960-10906",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "'Majority of owners' and 'majority of shares' are two tests at once."
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Second call may be held the same day after half an hour; otherwise within 8 calendar days, with at least 3 days' notice (art.16(2)). No quorum needed at second call.",
+      "typed": null,
+      "source_urls": [
+        "https://www.boe.es/buscar/act.php?id=BOE-A-1960-10906"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Ley 49/1960 de Propiedad Horizontal, BOE consolidated text https://www.boe.es/buscar/act.php?id=BOE-A-1960-10906",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "{\"allowed\":true,\"form\":\"a signed written statement by the owner is enough (art.15(1))\"}",
+      "typed": null,
+      "source_urls": [
+        "https://www.boe.es/buscar/act.php?id=BOE-A-1960-10906"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Ley 49/1960 de Propiedad Horizontal, BOE consolidated text https://www.boe.es/buscar/act.php?id=BOE-A-1960-10906",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Cap on number of proxies: not read."
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read in the portion fetched"
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "one quarter of owners, or owners with at least 25% of shares",
+      "typed": null,
+      "source_urls": [
+        "https://www.boe.es/buscar/act.php?id=BOE-A-1960-10906"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Ley 49/1960 de Propiedad Horizontal, BOE consolidated text https://www.boe.es/buscar/act.php?id=BOE-A-1960-10906",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified in this pass"
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "value",
+      "text": "10",
+      "typed": null,
+      "source_urls": [
+        "https://www.boe.es/buscar/act.php?id=BOE-A-1960-10906"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Ley 49/1960 de Propiedad Horizontal, BOE consolidated text https://www.boe.es/buscar/act.php?id=BOE-A-1960-10906",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Minutes closed with the president's and secretary's signatures at the end of the meeting or within 10 natural days (art.19(3))."
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "value",
+      "text": "5",
+      "typed": null,
+      "source_urls": [
+        "https://www.boe.es/buscar/act.php?id=BOE-A-1960-10906"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "Ley 49/1960 de Propiedad Horizontal, BOE consolidated text https://www.boe.es/buscar/act.php?id=BOE-A-1960-10906",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "The secretary keeps minute books and the notices/relevant documents for 5 years (art.19(4)). The minute book must be stamped by the Property Registrar (art.19(1))."
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "id": "my-national-mc-and-jmb-as-applied",
+  "pack_version": 1,
+  "country": "MY",
+  "country_name": "Malaysia",
+  "states": [],
+  "state_name": null,
+  "body_type": "mc-and-jmb-as-applied",
+  "body_type_label": "MC (and JMB as applied)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-countries",
+    "file": "MASTER-countries.csv",
+    "records": [
+      118
+    ],
+    "line_a_id": null
+  },
+  "notes": "Threshold read from lawplayer reproduction; EdgeProp JMB guide also reports 25% and 6 weeks. Case citation per Skrine alert https://www.skrine.com/insights/alerts/april-2024/the-show-must-go-on",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Strata Management Act 2013 Second Schedule paras 11(2)-(5) (EGM requisition)",
+      "typed": null,
+      "source_urls": [
+        "https://lawplayer.com/my/act/act-757"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Not applicable (EGM)",
+      "typed": null,
+      "source_urls": [
+        "https://lawplayer.com/my/act/act-757"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "21 days for special/unanimous resolution EGM and 14 days ordinary (see resolution row); 6 weeks for committee to hold requisitioned EGM",
+      "typed": null,
+      "source_urls": [
+        "https://lawplayer.com/my/act/act-757"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Same as AGM",
+      "typed": null,
+      "source_urls": [
+        "https://lawplayer.com/my/act/act-757"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_statute",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Same as AGM",
+      "typed": null,
+      "source_urls": [
+        "https://lawplayer.com/my/act/act-757"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Not applicable",
+      "typed": null,
+      "source_urls": [
+        "https://lawplayer.com/my/act/act-757"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Not applicable",
+      "typed": null,
+      "source_urls": [
+        "https://lawplayer.com/my/act/act-757"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_statute",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "row",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Removal of a committee member is by EGM resolution (para 3(3))",
+      "typed": null,
+      "source_urls": [
+        "https://lawplayer.com/my/act/act-757"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Proprietors holding at least 1/4 of aggregate share units, written requisition stating objects, signed and deposited at registered office (para 11(2)(a),(3)); EGM also required if Commissioner directs; held as soon as practicable and within 6 weeks (para 11(4)); Commissioner may authorise a person to convene on default (para 11(5)). Court of Appeal Tetap Tiara v Pengurusan Perbadanan Jaya One [2024] 1 AMR 499 confirms duty to call AGM and EGM on requisition",
+      "typed": null,
+      "source_urls": [
+        "https://lawplayer.com/my/act/act-757"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Same as above",
+      "typed": null,
+      "source_urls": [
+        "https://lawplayer.com/my/act/act-757"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "value",
+      "text": "COB; courts (Tetap Tiara 2024)",
+      "typed": null,
+      "source_urls": [
+        "https://lawplayer.com/my/act/act-757"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": null,
+      "source_year": "2024",
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "row",
+      "note": null
+    }
+  ]
+}

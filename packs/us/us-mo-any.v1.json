@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "id": "us-mo-any",
+  "pack_version": 1,
+  "country": "US",
+  "country_name": "United States",
+  "states": [
+    "MO"
+  ],
+  "state_name": "Missouri",
+  "body_type": "any",
+  "body_type_label": null,
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "csv-us-states",
+    "file": "MASTER-us-states.csv",
+    "records": [
+      326,
+      327,
+      328,
+      329,
+      330,
+      331,
+      332,
+      333,
+      334,
+      335,
+      336,
+      337,
+      338
+    ],
+    "line_a_id": null
+  },
+  "notes": null,
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condos created after 9/28/1983: Missouri Uniform Condominium-based act, 448.1-101 to 448.4-120; older condos: Condominium Property Act, 448.005 et seq. (bylaw rules 448.180). HOAs usually nonprofits under Nonprofit Corporation Act ch. 355. No general planned-community/HOA act; 442.404 limits some HOA rules (signs, solar). Neither condo act applies to non-condo HOAs.",
+      "typed": null,
+      "source_urls": [
+        "https://www.hopb.co/missouri-hoa-law-guide"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "RSMo 448.1-101 et seq.; 448.005 et seq.; 355.001 et seq.; 442.404",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "general_meeting_required",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Yes. Condo: association meeting at least once each year. Nonprofit HOA: annual members' meeting at time set by bylaws; missing date does not invalidate acts.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/mo/title-xxiii-corporations-associations-and-partnerships/mo-rev-st-355-231/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "448.3-108; 355.231",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "notice",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: not less than 10 nor more than 60 days before any meeting, by hand or prepaid US mail to unit address or address designated in writing; notice lists agenda items (amendments, budget changes, removal proposals). Nonprofit: at least 10 days (30 if not first-class/registered mail), at most 60.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/mo/title-xxiii-corporations-associations-and-partnerships/mo-rev-st-355-251/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "448.3-108; 355.251",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: 20% of votes that may be cast for the executive board, in person or by proxy, unless bylaws say otherwise (448.3-109 per secondary text). Nonprofit: 10% of votes entitled to be cast unless articles/bylaws differ.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/mo/title-xxiii-corporations-associations-and-partnerships/mo-rev-st-355-281/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "448.3-109; 355.281",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: proxy allowed, ends one year after its date; must be dated, not purport to be irrevocable; revoked by actual notice to presiding person (448.3-110, secondary text). Nonprofit: appointment form, 11 months default, 3 years maximum, revocable.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/mo/title-xxiii-corporations-associations-and-partnerships/mo-rev-st-355-291/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "448.3-110; 355.291",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_meetings",
+      "meeting_type": null,
+      "status": "value",
+      "text": "No express authorisation of remote or virtual meetings found in 355.231, 355.236 or the 448.3-108 text; CAI says remote meetings are generally possible only if articles/bylaws allow. Check documents.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/mo/title-xxiii-corporations-associations-and-partnerships/mo-rev-st-355-231/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "355.231; 355.236; 448.3-108",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Nonprofit written ballots without a meeting allowed unless documents prohibit, with quorum/threshold/deadline rules; electronic ballots not addressed. Condo: nothing found.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/mo/title-xxiii-corporations-associations-and-partnerships/mo-rev-st-355-266/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "355.266",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "secret_ballot",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "355; 448.3-103",
+      "source_year": null,
+      "verified_how": "not_found",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "cell",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": null
+    },
+    {
+      "field": "board_election",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: owners elect executive board of at least 3 members, majority owners, no later than end of declarant control; removal threshold in 448.3-103 not confirmed (only proposed-bill text seen). Nonprofit: director terms set by documents, max 6 years, default 1 year (355.331); members may remove directors they elected without cause at a meeting called for that purpose (355.346). No nomination or candidate-notice rules found.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/mo/title-xxiii-corporations-associations-and-partnerships/mo-rev-st-355-346/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "448.3-103; 355.331; 355.346",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "special_meeting_caller",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: president, or 20% (or lower percentage in bylaws) of the executive board or of unit owners. Nonprofit: board, bylaw-authorised persons, or 5% of voting power by signed written demand; demanding members may self-call after 30 days.",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/mo/title-xxiii-corporations-associations-and-partnerships/mo-rev-st-355-236/"
+      ],
+      "reason": null,
+      "confidence": "high",
+      "verify_with_local_lawyer": false,
+      "flags": [],
+      "citation": "448.3-108; 355.236",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "high",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "value",
+      "text": "Condo: financial and other records reasonably available for owner examination (448.3-118). Nonprofit: member list open to members from 2 business days after notice through meeting (355.271); records inspection on 5 business days written demand for proper purpose (355.826); circuit court can order access and fees (355.271, 355.836).",
+      "typed": null,
+      "source_urls": [
+        "https://codes.findlaw.com/mo/title-xxiii-corporations-associations-and-partnerships/mo-rev-st-355-271/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "448.3-118; 355.271; 355.826; 355.836",
+      "source_year": null,
+      "verified_how": "read_statute",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    },
+    {
+      "field": "regulator_penalties",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "355; 448; 355.271; 355.836",
+      "source_year": null,
+      "verified_how": "not_found",
+      "confidence": "not_found",
+      "confidence_original": "medium",
+      "verify_with_local_lawyer": true,
+      "source_scope": "cell",
+      "reason": "not_found",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "merged 2 source rows, weakest verified_how/confidence kept"
+    },
+    {
+      "field": "recent_changes",
+      "meeting_type": null,
+      "status": "value",
+      "text": "2026: HB 3176 and SB 1603 (comprehensive HOA 'Declaration and Bylaws Modernization Act'), HB 2840 (10-year HOA renewal, 85% vote) and HB 2435 (signs/solar) did not become law per CAI. 2025: SB 481 (Homeowners' Association Act) stalled in Senate committee 4/1/2025. 2024 SB 1324 (Uniform HOA Act, 448.300-448.345) not enacted. No enacted change found.",
+      "typed": null,
+      "source_urls": [
+        "https://www.senate.mo.gov/25info/pdf-bill/intro/SB481.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [],
+      "citation": "HB 3176; SB 1603; HB 2840; HB 2435; SB 481; SB 1324",
+      "source_year": null,
+      "verified_how": "read_secondary",
+      "confidence_original": "medium",
+      "source_scope": "cell",
+      "note": null
+    }
+  ]
+}

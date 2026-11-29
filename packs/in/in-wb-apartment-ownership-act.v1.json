@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "id": "in-wb-apartment-ownership-act",
+  "pack_version": 1,
+  "country": "IN",
+  "country_name": "India",
+  "states": [
+    "WB"
+  ],
+  "state_name": "West Bengal",
+  "body_type": "any",
+  "body_type_label": "West Bengal Association of Apartment Owners (WB Apartment Ownership Act 1972 + Bye-laws 2022)",
+  "effective_from": null,
+  "effective_to": null,
+  "origin": {
+    "kind": "line-a",
+    "file": "extra/india-b.json",
+    "records": [],
+    "line_a_id": "in-wb-apartment-ownership-act"
+  },
+  "notes": "Line A research pack; its engine parameters stay in the engine (packages/engine/src/packs.ts) and are not part of the registry.",
+  "disclaimer": "Research data, not legal advice. Every value must be checked by a local lawyer before the engine relies on it.",
+  "values": [
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "West Bengal Apartment Ownership Act, 1972, s.13 (bye-laws)",
+      "typed": null,
+      "source_urls": [
+        "https://prsindia.org/files/bills_acts/acts_states/west-bengal/1972/1972WB16.pdf"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "West Bengal Apartment Ownership Act, 1972 (WB Act XVI of 1972), PRS copy (OCR), https://prsindia.org/files/bills_acts/acts_states/west-bengal/1972/1972WB16.pdf, s.13(1)-(2) (OCR)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "Every property is administered under bye-laws framed by the Competent Authority with the State Government's prior approval. s.13(2) says they must cover formation of the Association, election of a Board of Managers with part retiring each year, method of calling owners' meetings and the QUORUM, election of a President, Secretary-type and treasurer duties, maintenance and share of common expenses. The actual WB model bye-laws were NOT found or read."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "West Bengal Apartment Ownership Act 1972: bye-laws framed by the competent authority",
+      "typed": null,
+      "source_urls": [
+        "https://www.nobrokerhood.com/blog/wp-content/uploads/2026/07/THE-WEST-BENGAL-APARTMENT-OWNERSHIP-ACT-1972-pdf.pdf"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": "https://www.nobrokerhood.com/blog/wp-content/uploads/2026/07/THE-WEST-BENGAL-APARTMENT-OWNERSHIP-ACT-1972-pdf.pdf (informal summary)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": "Only an informal summary was opened; the Act text itself was not read."
+    },
+    {
+      "field": "governing_law",
+      "meeting_type": null,
+      "status": "value",
+      "text": "West Bengal Apartment Ownership Bye-laws 2022 (replaced the 1974 bye-laws)",
+      "typed": null,
+      "source_urls": [
+        "https://indiankanoon.org/doc/154814895/",
+        "https://indiankanoon.org/doc/99806483/"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": "West Bengal Apartment Ownership Bye-laws 2022 (notified 6 Apr 2022), seen only as quoted in Calcutta High Court judgments https://indiankanoon.org/doc/154814895/ and https://indiankanoon.org/doc/99806483/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": "Only bye-laws 8(1), 8(2), 11(1) and a reference to 13(2)(a) were seen, as quoted in two High Court judgments. The notification text could not be found."
+    },
+    {
+      "field": "notice",
+      "meeting_type": "special-general-meeting-to-decide-how-managers-are-elected",
+      "status": "value",
+      "text": "{\"max\":null,\"min\":7}",
+      "typed": null,
+      "source_urls": [
+        "https://indiankanoon.org/doc/154814895/",
+        "https://indiankanoon.org/doc/99806483/"
+      ],
+      "reason": null,
+      "confidence": "medium",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "how_verified_not_recorded"
+      ],
+      "citation": "West Bengal Apartment Ownership Bye-laws 2022 (notified 6 Apr 2022), seen only as quoted in Calcutta High Court judgments https://indiankanoon.org/doc/154814895/ and https://indiankanoon.org/doc/99806483/ bye-law 8(1)",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "medium",
+      "source_scope": "leaf",
+      "note": "The meeting date must be on or after the 7th day after the notice is issued; notice by hand, registered post, e-mail or other electronic mode. Applies to this first election meeting only."
+    },
+    {
+      "field": "quorum",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: bye-laws 2022 text not found"
+    },
+    {
+      "field": "adjournment",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not found"
+    },
+    {
+      "field": "proxy",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not found"
+    },
+    {
+      "field": "electronic_voting",
+      "meeting_type": null,
+      "status": "value",
+      "text": "not barred",
+      "typed": null,
+      "source_urls": [
+        "https://indiankanoon.org/doc/154814895/",
+        "https://indiankanoon.org/doc/99806483/"
+      ],
+      "reason": null,
+      "confidence": "low",
+      "verify_with_local_lawyer": true,
+      "flags": [
+        "low_confidence",
+        "how_verified_not_recorded"
+      ],
+      "citation": "West Bengal Apartment Ownership Bye-laws 2022 (notified 6 Apr 2022), seen only as quoted in Calcutta High Court judgments https://indiankanoon.org/doc/154814895/ and https://indiankanoon.org/doc/99806483/",
+      "source_year": null,
+      "verified_how": null,
+      "confidence_original": "low",
+      "source_scope": "leaf",
+      "note": "A High Court found nothing requiring manual-only voting for manager elections."
+    },
+    {
+      "field": "records_access",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not found"
+    },
+    {
+      "field": "minutes_deadline_days",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not found"
+    },
+    {
+      "field": "record_retention_years",
+      "meeting_type": null,
+      "status": "ask_organizer",
+      "text": null,
+      "typed": null,
+      "source_urls": [],
+      "citation": "not verified",
+      "source_year": null,
+      "verified_how": null,
+      "confidence": "not_found",
+      "confidence_original": "low",
+      "verify_with_local_lawyer": true,
+      "source_scope": "leaf",
+      "reason": "no_value_in_research",
+      "flags": [
+        "ask_organizer"
+      ],
+      "note": "not read / not verified: not found"
+    }
+  ]
+}
