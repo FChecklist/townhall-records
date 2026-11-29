@@ -49,11 +49,7 @@
       "meeting_type": "annual",
       "status": "value",
       "text": "{\"delivery\":\"approved delivery method\",\"max\":30,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": 30
-      },
+      "typed": null,
       "source_urls": [
         "https://www.hopb.co/illinois-common-interest-community-association-act-765-ilcs-160"
       ],
@@ -95,11 +91,7 @@
       "meeting_type": "special",
       "status": "value",
       "text": "{\"delivery\":\"approved delivery method\",\"max\":30,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": 30
-      },
+      "typed": null,
       "source_urls": [
         "https://www.hopb.co/illinois-common-interest-community-association-act-765-ilcs-160"
       ],

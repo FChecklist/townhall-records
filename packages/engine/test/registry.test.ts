@@ -138,7 +138,7 @@ describe("registry: resolver", () => {
     expect(at("Stateland", null)).toMatchObject({ status: "ok", pack: { id: "yy-st" } });
     expect(at("st", "hoa")).toMatchObject({ status: "ok", pack: { id: "yy-nat" } });
     expect(at("zz", null)).toMatchObject({ status: "ok", pack: { id: "yy-nat" } });
-    expect(at(null, null)).toMatchObject({ status: "ok", pack: { id: "yy-nat" } });
+    expect(at(null, null)).toMatchObject({ status: "no_pack", question: expect.stringContaining("Which state") });
     const dup = loadRegistry([st, pack({ id: "yy-st2", country: "YY", country_name: "Yland", states: ["ST"], state_name: "Stateland", body_type: "condo" })]);
     const amb = resolvePack(dup, { country: "YY", state: "ST", bodyType: "condo", date: "2025-01-01" });
     expect(amb.status).toBe("ambiguous"); if (amb.status === "ambiguous") expect(amb.candidates.map((c) => c.id)).toEqual(["yy-st", "yy-st2"]);

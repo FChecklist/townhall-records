@@ -112,11 +112,7 @@
       "meeting_type": "annual-general-body-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":21}",
-      "typed": {
-        "kind": "days",
-        "min": 21,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://environment.rajasthan.gov.in/content/dam/industries/Bida/PDFs/Act_Bylaws/The%20Rajasthan%20Apartment%20Owners%20Model%20Bye-Laws,%202020.pdf"
       ],
@@ -138,11 +134,7 @@
       "meeting_type": "extra-ordinary-general-body-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":7}",
-      "typed": {
-        "kind": "days",
-        "min": 7,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://environment.rajasthan.gov.in/content/dam/industries/Bida/PDFs/Act_Bylaws/The%20Rajasthan%20Apartment%20Owners%20Model%20Bye-Laws,%202020.pdf"
       ],
@@ -164,11 +156,7 @@
       "meeting_type": "management-committee-regular-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":7}",
-      "typed": {
-        "kind": "days",
-        "min": 7,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://environment.rajasthan.gov.in/content/dam/industries/Bida/PDFs/Act_Bylaws/The%20Rajasthan%20Apartment%20Owners%20Model%20Bye-Laws,%202020.pdf"
       ],

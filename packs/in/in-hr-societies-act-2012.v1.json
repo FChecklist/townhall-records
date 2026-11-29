@@ -48,11 +48,7 @@
       "meeting_type": "regular-and-extraordinary-general-meetings",
       "status": "value",
       "text": "14",
-      "typed": {
-        "kind": "days",
-        "min": 14,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://indiankanoon.org/doc/67909276/"
       ],

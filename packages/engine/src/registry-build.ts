@@ -206,6 +206,35 @@ const isLeaf = (o: any): boolean => !!o && typeof o === "object" && !Array.isArr
 const LEAF_FIELDS: Array<[string, string]> = [["quorum", "quorum"], ["adjournedQuorum", "adjournment"], ["proxy", "proxy"], ["electronicVoting", "electronic_voting"], ["minutesDeadlineDays", "minutes_deadline_days"], ["recordRetentionYears", "record_retention_years"], ["memberInspectionRight", "records_access"], ["requisition", "special_meeting_caller"]];
 const stable = (v: unknown): string => JSON.stringify(v, (_k, x) => (x && typeof x === "object" && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).sort().map((k) => [k, (x as any)[k]])) : x));
 
+const NUM_UNIT_FIELDS = new Set(["minutes_deadline_days", "record_retention_years"]);
+const BOOL_FIELDS = new Set(["proxy", "electronic_voting", "records_access"]);
+/**
+ * Typed reading of a line A leaf value. A typed reading may never drop a condition, so it is given ONLY for:
+ *  - a plain boolean (boolean fields) or a plain finite number (only where the field name carries the unit), or
+ *  - for notice: an object whose keys are exactly min and/or max (min required), both whole numbers (max may be null = no upper limit),
+ * AND the leaf has no note and the text has no qualifier word.
+ * Anything else: null. The text and the note stay visible and the resolver asks the Organizer to confirm.
+ */
+export function lineATyped(field: string, v: unknown, note: string | null, _text: string): Typed | null {
+  if (note !== null) return null;
+  if (typeof v === "string") return null;
+  if (typeof v === "boolean") return BOOL_FIELDS.has(field) ? { kind: "boolean", value: v } : null;
+  if (typeof v === "number") {
+    if (!Number.isFinite(v)) return null;
+    if (NUM_UNIT_FIELDS.has(field)) return { kind: "number", value: v };
+    if (field === "notice" && Number.isInteger(v) && v >= 0) return { kind: "days", min: v, max: null };
+    return null;
+  }
+  if (v && typeof v === "object" && !Array.isArray(v) && field === "notice") {
+    const o = v as Record<string, unknown>; const keys = Object.keys(o);
+    if (!keys.length || keys.some((k) => k !== "min" && k !== "max")) return null;
+    const ok = (x: unknown): x is number => typeof x === "number" && Number.isInteger(x) && x >= 0;
+    if (!ok(o.min) || (o.max !== undefined && o.max !== null && !ok(o.max)) || (typeof o.max === "number" && o.min > o.max)) return null;
+    return { kind: "days", min: o.min, max: (o.max as number | null | undefined) ?? null };
+  }
+  return null;
+}
+
 function leafValue(field: string, meetingType: string | null, leaf: any, sourceYear: string | null): RegistryValue {
   const v = leaf.value;
   const none = v === null || v === undefined || v === "";
@@ -213,10 +242,7 @@ function leafValue(field: string, meetingType: string | null, leaf: any, sourceY
   const source = typeof leaf.source === "string" ? leaf.source : "";
   const rv = makeValue({ field, meetingType, text, urls: urlsOfProse(source), citation: source.trim() ? clean(source).slice(0, 400) : null, sourceYear, verifiedHow: null, confidence: typeof leaf.confidence === "string" ? leaf.confidence : null, scope: "leaf", note: typeof leaf.note === "string" && leaf.note.trim() ? clean(leaf.note) : null, leafLawyer: typeof leaf.needsLawyer === "boolean" ? leaf.needsLawyer : null, leafNoValue: none });
   if (rv.status === "value") {
-    let typed: Typed | null = null;
-    if (typeof v === "number" && Number.isFinite(v)) typed = { kind: "number", value: v };
-    else if (typeof v === "boolean") typed = { kind: "boolean", value: v };
-    rv.typed = typed;
+    rv.typed = lineATyped(field, v, rv.note, text);
   }
   return rv;
 }
@@ -232,10 +258,8 @@ export function buildLineAPacks(json: unknown, file: string): RegistryPack[] {
     for (const l of inst) if (isLeaf(l)) values.push(leafValue("governing_law", null, l, null));
     for (const m of Array.isArray(r.meetingTypes) ? r.meetingTypes : []) {
       if (m && typeof m.type === "string" && isLeaf(m.noticeDays)) {
-        const l = m.noticeDays; const nv = l.value;
+        const l = m.noticeDays;
         const v = leafValue("notice", slug(m.type), l, null);
-        if (v.status === "value" && nv && typeof nv === "object" && Number.isInteger(nv.min) && (nv.max === null || nv.max === undefined || Number.isInteger(nv.max))) v.typed = { kind: "days", min: nv.min, max: nv.max ?? null };
-        else if (v.status === "value" && typeof nv === "number" && Number.isInteger(nv)) v.typed = { kind: "days", min: nv, max: null };
         values.push(v);
       }
     }
@@ -333,7 +357,7 @@ function coverageMd(c: Coverage, lawyerCount: number): string {
   return [
     "# Rule-pack coverage (generated: do not edit)", "",
     "Research data, not legal advice. `not_found` counts the entries that carry no value and become a question for the Organizer.", "",
-    `Packs: ${c.packs}. Entries: ${c.values}. Typed readings (strict patterns only): ${c.typed_values}. Entries flagged verify_with_local_lawyer: ${c.verify_with_local_lawyer}. Lawyer-review list rows: ${lawyerCount} (packs/lawyer-review.csv).`, "",
+    `Packs: ${c.packs}. Entries: ${c.values}. Typed readings (strict rule, see docs/PACKS.md): ${c.typed_values}. Entries flagged verify_with_local_lawyer: ${c.verify_with_local_lawyer}. Lawyer-review list rows: ${lawyerCount} (packs/lawyer-review.csv).`, "",
     "## By confidence", "", head, row("all", c.by_confidence), "",
     "## By origin", "", head, ...Object.entries(c.by_origin).map(([k, v]) => row(`${k} (${v.packs} packs)`, v.by_confidence)), "",
     "## By country", "", head, ...Object.entries(c.by_country).map(([k, v]) => row(`${k} (${v.packs} packs)`, v.by_confidence)), "",

@@ -110,11 +110,7 @@
       "meeting_type": "board-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":3}",
-      "typed": {
-        "kind": "days",
-        "min": 3,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.tncu.tn.gov.in/doc/tnsc_act.pdf",
         "https://www.tncu.tn.gov.in/doc/tnsc_rules.pdf"

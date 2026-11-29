@@ -48,11 +48,7 @@
       "meeting_type": "annual",
       "status": "value",
       "text": "{\"max\":60,\"min\":14,\"note\":\"election notice for larger associations; associations under 50 units: 14-30 days per N.J.A.C. 5:26-8.9(k)1 (single secondary source)\"}",
-      "typed": {
-        "kind": "days",
-        "min": 14,
-        "max": 60
-      },
+      "typed": null,
       "source_urls": [
         "https://vote.direct/hoa-voting-rules/new-jersey"
       ],

@@ -103,7 +103,7 @@ export function validatePack(p: unknown): string[] {
   if (p.state_name !== null && typeof p.state_name !== "string") at("state_name must be a string or null");
   if (typeof p.body_type !== "string" || !/^[a-z0-9-]+$/.test(p.body_type)) at("body_type must be a slug");
   if (p.body_type_label !== null && typeof p.body_type_label !== "string") at("body_type_label must be a string or null");
-  for (const k of ["effective_from", "effective_to"] as const) if (p[k] !== null && !(typeof p[k] === "string" && ISO_DATE.test(p[k] as string))) at(`${k} must be YYYY-MM-DD or null`);
+  for (const k of ["effective_from", "effective_to"] as const) if (p[k] !== null && !(typeof p[k] === "string" && isRealDate(p[k] as string))) at(`${k} must be YYYY-MM-DD or null`);
   if (typeof p.effective_from === "string" && typeof p.effective_to === "string" && p.effective_from > p.effective_to) at("effective_from is after effective_to");
   if (!obj(p.origin) || !["csv-countries", "csv-us-states", "line-a"].includes(p.origin.kind as string) || typeof p.origin.file !== "string" || !Array.isArray(p.origin.records)) at("origin invalid");
   else if (/[\\]|^[A-Za-z]:|^\//.test(p.origin.file as string)) at("origin.file must be a bare file name, not a path");
@@ -204,6 +204,13 @@ export const PACK_JSON_SCHEMA = {
 // ---------------------------------------------------------------------------------------------------------------------
 // Registry + resolver
 // ---------------------------------------------------------------------------------------------------------------------
+/** YYYY-MM-DD that is a real calendar date (2026-13-45 and 2026-02-30 are refused) */
+export function isRealDate(d: unknown): d is string {
+  if (typeof d !== "string" || !ISO_DATE.test(d)) return false;
+  const [y, m, day] = d.split("-").map(Number) as [number, number, number];
+  const t = new Date(Date.UTC(y, m - 1, day));
+  return t.getUTCFullYear() === y && t.getUTCMonth() === m - 1 && t.getUTCDate() === day;
+}
 export class RegistryError extends Error {}
 
 export interface Registry { packs: RegistryPack[] }
@@ -236,22 +243,33 @@ export type PackResolution =
   | { status: "no_pack"; question: string };
 
 export type ValueResolution =
-  | { status: "value"; values: RegistryValue[]; pack: RegistryPack; dateNote: string | null }
+  | { status: "value"; values: RegistryValue[]; pack: RegistryPack; dateNote: string | null; /** non-null when any value carries a note or qualifier: show the text AND the note, and ask the Organizer to confirm */ confirm: string | null }
   | { status: "ask_organizer"; question: string; reason: AskReason | "no_pack" | "ambiguous_pack"; packId: string | null; candidates?: Array<{ id: string; name: string }> };
 
 const norm = (s: string) => s.normalize("NFKD").replace(/[^A-Za-z0-9]+/g, " ").trim().toUpperCase();
 const askQuestion = (field: string) => `What is ${FIELDS[field] ?? field}? The rule pack has no sourced value for this: ask the Organizer to enter it from the society's own bye-laws or a local lawyer.`;
+/** true when a value has a note, or has no typed reading (so its text may hold a condition no number carries) */
+export const isQualified = (v: RegistryValue): boolean => v.note !== null || v.typed === null;
+const confirmText = (vals: RegistryValue[]): string | null => {
+  const q = vals.filter(isQualified); if (!q.length) return null;
+  const parts = q.map((v) => `${v.field}${v.meeting_type ? " (" + v.meeting_type + ")" : ""}: ${v.text ?? ""}${v.note ? " | note: " + v.note : ""}`);
+  return `This research carries a condition or note; do not use a number from it alone. Read the full text and ask the Organizer to confirm: ${parts.join(" ; ")}`;
+};
 const label = (p: RegistryPack) => `${p.country_name}${p.state_name ? ", " + p.state_name : ""}${p.body_type_label ? ", " + p.body_type_label : ""}`;
 
 /** Picks the pack by country + state + body type + date. Never guesses between equally good packs: it returns a question. */
 export function resolvePack(reg: Registry, q: PackQuery): PackResolution {
-  if (!ISO_DATE.test(q.date ?? "")) return { status: "no_pack", question: "Which date is the meeting on? The rule pack in force depends on the date." };
+  if (!isRealDate(q.date)) return { status: "no_pack", question: "Which date is the meeting on? The rule pack in force depends on the date." };
   const country = norm(q.country ?? "");
   const state = q.state ? norm(q.state) : "";
   const body = q.bodyType ? q.bodyType.trim().toLowerCase() : "";
   const inCountry = reg.packs.filter((p) => norm(p.country) === country || norm(p.country_name) === country);
   if (!inCountry.length) return { status: "no_pack", question: `The registry has no rule pack for ${q.country}. Ask the Organizer to enter the values from the society's bye-laws.` };
   // place: a pack that lists the state beats a national pack; a state pack for another state is out
+  if (state === "" && inCountry.some((p) => p.states.length > 0)) {
+    const states = [...new Set(inCountry.filter((p) => p.states.length > 0).map((p) => p.state_name ?? p.states.join("/")))].sort();
+    return { status: "no_pack", question: `Which state or province is the society in? ${q.country} has rule packs per state (${states.length} states or provinces). Ask the Organizer; a country-wide pack is not used until the state is known.` };
+  }
   const placed = inCountry.filter((p) => p.states.length === 0 || (state !== "" && (p.states.some((s) => norm(s) === state) || (p.state_name !== null && norm(p.state_name) === state))));
   if (!placed.length) return { status: "no_pack", question: state ? `The registry has no rule pack for ${q.country}, ${q.state}. Ask the Organizer to enter the values from the society's bye-laws.` : `Which state or province is the society in? ${q.country} has rule packs only per state.` };
   const bodied = body ? placed.filter((p) => p.body_type === body || p.body_type === "any") : placed;
@@ -279,6 +297,6 @@ export function resolveValue(reg: Registry, q: PackQuery, field: string, meeting
   if (r.status === "ambiguous") return { status: "ask_organizer", question: r.question, reason: "ambiguous_pack", packId: null, candidates: r.candidates };
   const all = r.pack.values.filter((v) => v.field === field && (meetingType === null || v.meeting_type === meetingType));
   const have = all.filter((v) => v.status === "value");
-  if (have.length) return { status: "value", values: have, pack: r.pack, dateNote: r.dateNote };
+  if (have.length) return { status: "value", values: have, pack: r.pack, dateNote: r.dateNote, confirm: confirmText(have) };
   return { status: "ask_organizer", question: askQuestion(field), reason: all[0]?.reason ?? "no_value_in_research", packId: r.pack.id };
 }

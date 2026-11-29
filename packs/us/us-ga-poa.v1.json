@@ -48,11 +48,7 @@
       "meeting_type": "annual",
       "status": "value",
       "text": "{\"delivery\":\"in person, prepaid US mail, statutory overnight delivery, or electronically under Georgia's Uniform Electronic Transactions Act; to the owner's designated address or the unit/lot address\",\"max\":null,\"min\":21}",
-      "typed": {
-        "kind": "days",
-        "min": 21,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://codes.findlaw.com/ga/title-44-property/ga-code-sect-44-3-230/"
       ],
@@ -94,11 +90,7 @@
       "meeting_type": "special",
       "status": "value",
       "text": "{\"delivery\":\"in person, prepaid US mail, statutory overnight delivery, or electronically under Georgia's Uniform Electronic Transactions Act; to the owner's designated address or the unit/lot address\",\"max\":null,\"min\":7}",
-      "typed": {
-        "kind": "days",
-        "min": 7,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://codes.findlaw.com/ga/title-44-property/ga-code-sect-44-3-230/"
       ],

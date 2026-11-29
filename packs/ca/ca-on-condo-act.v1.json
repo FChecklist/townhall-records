@@ -92,11 +92,7 @@
       "meeting_type": "annual-general-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":15}",
-      "typed": {
-        "kind": "days",
-        "min": 15,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.ontario.ca/laws/statute/98c19"
       ],
@@ -118,11 +114,7 @@
       "meeting_type": "board-of-directors-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.ontario.ca/laws/statute/98c19"
       ],
@@ -144,11 +136,7 @@
       "meeting_type": "special-other-general-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":15}",
-      "typed": {
-        "kind": "days",
-        "min": 15,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.ontario.ca/laws/statute/98c19"
       ],

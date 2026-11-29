@@ -173,10 +173,7 @@
       "meeting_type": null,
       "status": "value",
       "text": "30",
-      "typed": {
-        "kind": "number",
-        "value": 30
-      },
+      "typed": null,
       "source_urls": [
         "https://www.service-public.gouv.fr/particuliers/vosdroits/N31341"
       ],

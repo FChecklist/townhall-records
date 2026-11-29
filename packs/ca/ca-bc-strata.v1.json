@@ -92,11 +92,7 @@
       "meeting_type": "annual-general-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":14}",
-      "typed": {
-        "kind": "days",
-        "min": 14,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_04"
       ],
@@ -118,11 +114,7 @@
       "meeting_type": "council-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":7}",
-      "typed": {
-        "kind": "days",
-        "min": 7,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_18"
       ],
@@ -144,11 +136,7 @@
       "meeting_type": "special-general-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":14}",
-      "typed": {
-        "kind": "days",
-        "min": 14,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_04"
       ],
@@ -322,10 +310,7 @@
       "meeting_type": null,
       "status": "value",
       "text": "6",
-      "typed": {
-        "kind": "number",
-        "value": 6
-      },
+      "typed": null,
       "source_urls": [
         "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/43_2000",
         "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/98043_04"

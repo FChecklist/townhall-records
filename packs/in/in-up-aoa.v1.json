@@ -113,11 +113,7 @@
       "meeting_type": "annual-general-meeting",
       "status": "value",
       "text": "{\"max\":7,\"min\":2}",
-      "typed": {
-        "kind": "days",
-        "min": 2,
-        "max": 7
-      },
+      "typed": null,
       "source_urls": [
         "https://up-rera.in/pdf/Model-By-Laws.pdf"
       ],
@@ -139,11 +135,7 @@
       "meeting_type": "board-of-management-regular-meeting",
       "status": "value",
       "text": "3",
-      "typed": {
-        "kind": "days",
-        "min": 3,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://up-rera.in/pdf/Model-By-Laws.pdf"
       ],
@@ -165,11 +157,7 @@
       "meeting_type": "board-special-meeting",
       "status": "value",
       "text": "3",
-      "typed": {
-        "kind": "days",
-        "min": 3,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://up-rera.in/pdf/Model-By-Laws.pdf"
       ],
@@ -191,11 +179,7 @@
       "meeting_type": "first-meeting-of-newly-elected-board",
       "status": "value",
       "text": "0",
-      "typed": {
-        "kind": "days",
-        "min": 0,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://up-rera.in/pdf/Model-By-Laws.pdf"
       ],
@@ -217,11 +201,7 @@
       "meeting_type": "special-general-meeting",
       "status": "value",
       "text": "{\"max\":7,\"min\":2}",
-      "typed": {
-        "kind": "days",
-        "min": 2,
-        "max": 7
-      },
+      "typed": null,
       "source_urls": [
         "https://up-rera.in/pdf/Model-By-Laws.pdf"
       ],

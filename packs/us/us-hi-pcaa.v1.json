@@ -48,11 +48,7 @@
       "meeting_type": "annual",
       "status": "value",
       "text": "{\"delivery\":\"as bylaws provide, or two or more of: hand delivery, US mail, email to a designated address, posting the full notice on a members-accessible website section\",\"max\":null,\"min\":14}",
-      "typed": {
-        "kind": "days",
-        "min": 14,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.hopb.co/hawaii-planned-community-associations-title-23-chapter-421j"
       ],
@@ -94,11 +90,7 @@
       "meeting_type": "special",
       "status": "value",
       "text": "{\"delivery\":\"as bylaws provide, or two or more of: hand delivery, US mail, email to a designated address, posting the full notice on a members-accessible website section\",\"max\":null,\"min\":14}",
-      "typed": {
-        "kind": "days",
-        "min": 14,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.hopb.co/hawaii-planned-community-associations-title-23-chapter-421j"
       ],

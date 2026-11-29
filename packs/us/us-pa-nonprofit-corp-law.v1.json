@@ -48,11 +48,7 @@
       "meeting_type": "annual",
       "status": "value",
       "text": "{\"max\":null,\"min\":5,\"note\":\"10 days for transactions under Ch. 3 or fundamental changes under Ch. 59\"}",
-      "typed": {
-        "kind": "days",
-        "min": 5,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/15/00.057.004.000..HTM"
       ],

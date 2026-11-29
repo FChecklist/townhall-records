@@ -90,11 +90,7 @@
       "meeting_type": "annual-general-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":14,\"note\":\"2 weeks for an ordinary development, 3 weeks for a 'parent' unit title development\"}",
-      "typed": {
-        "kind": "days",
-        "min": 14,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2011/122/en/latest/"
       ],
@@ -136,11 +132,7 @@
       "meeting_type": "extraordinary-general-meeting-other",
       "status": "value",
       "text": "{\"max\":null,\"min\":7,\"note\":\"at least 1 week; if the purpose is to elect a chairperson, subsidiary representative or committee member, a notice of intention is needed at least 2 weeks before (4 weeks for a parent development). In an emergency the chairperson or committee may give shorter notice if reasonable efforts are made to notify every owner.\"}",
-      "typed": {
-        "kind": "days",
-        "min": 7,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2011/122/en/latest/"
       ],
@@ -162,11 +154,7 @@
       "meeting_type": "extraordinary-general-meeting-requisitioned-by-25-of-princip",
       "status": "value",
       "text": "{\"max\":21,\"min\":7,\"note\":\"notice must go out within 5 working days of receiving the requisition and at least 1 week before the meeting; the meeting itself must be held within 3 weeks of receipt\"}",
-      "typed": {
-        "kind": "days",
-        "min": 7,
-        "max": 21
-      },
+      "typed": null,
       "source_urls": [
         "https://www.legislation.govt.nz/secondary-legislation/pco-drafted/2011/122/en/latest/"
       ],

@@ -66,11 +66,7 @@
       "meeting_type": "annual-general-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":14}",
-      "typed": {
-        "kind": "days",
-        "min": 14,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.elegislation.gov.hk/hk/cap344"
       ],
@@ -92,11 +88,7 @@
       "meeting_type": "general-meeting-special",
       "status": "value",
       "text": "{\"max\":null,\"min\":14}",
-      "typed": {
-        "kind": "days",
-        "min": 14,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.elegislation.gov.hk/hk/cap344"
       ],
@@ -249,10 +241,7 @@
       "meeting_type": null,
       "status": "value",
       "text": "28",
-      "typed": {
-        "kind": "number",
-        "value": 28
-      },
+      "typed": null,
       "source_urls": [
         "https://www.elegislation.gov.hk/hk/cap344"
       ],
@@ -274,10 +263,7 @@
       "meeting_type": null,
       "status": "value",
       "text": "6",
-      "typed": {
-        "kind": "number",
-        "value": 6
-      },
+      "typed": null,
       "source_urls": [
         "https://www.elegislation.gov.hk/hk/cap344"
       ],

@@ -49,11 +49,7 @@
       "meeting_type": "annual",
       "status": "value",
       "text": "{\"delivery\":null,\"max\":60,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": 60
-      },
+      "typed": null,
       "source_urls": [
         "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33"
       ],
@@ -95,11 +91,7 @@
       "meeting_type": "special",
       "status": "value",
       "text": "{\"delivery\":null,\"max\":60,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": 60
-      },
+      "typed": null,
       "source_urls": [
         "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33"
       ],

@@ -93,11 +93,7 @@
       "meeting_type": "annual-general-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":21}",
-      "typed": {
-        "kind": "days",
-        "min": 21,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://indiacode.gov.in/server/api/core/bitstreams/5d12114d-b8eb-4455-a2f8-52f511fadb4b/content"
       ],
@@ -139,11 +135,7 @@
       "meeting_type": "general-body-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":7}",
-      "typed": {
-        "kind": "days",
-        "min": 7,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://indiacode.gov.in/server/api/core/bitstreams/5d12114d-b8eb-4455-a2f8-52f511fadb4b/content"
       ],
@@ -165,11 +157,7 @@
       "meeting_type": "special-general-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":7}",
-      "typed": {
-        "kind": "days",
-        "min": 7,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://indiacode.gov.in/server/api/core/bitstreams/5d12114d-b8eb-4455-a2f8-52f511fadb4b/content"
       ],

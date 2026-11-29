@@ -256,10 +256,7 @@
       "meeting_type": null,
       "status": "value",
       "text": "30",
-      "typed": {
-        "kind": "number",
-        "value": 30
-      },
+      "typed": null,
       "source_urls": [
         "https://prsindia.org/files/bills_acts/acts_states/goa/2001/2001%20GOA%2036.pdf"
       ],

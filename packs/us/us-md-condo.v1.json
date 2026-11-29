@@ -48,11 +48,7 @@
       "meeting_type": "annual",
       "status": "value",
       "text": "{\"delivery\":\"mail, hand delivery, or electronic transmission where the electronic-notice rules are met\",\"max\":90,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": 90
-      },
+      "typed": null,
       "source_urls": [
         "https://codes.findlaw.com/md/real-property/md-code-real-prop-sect-11-109/"
       ],
@@ -96,11 +92,7 @@
       "meeting_type": "special",
       "status": "value",
       "text": "{\"delivery\":\"mail, hand delivery, or electronic transmission where the electronic-notice rules are met\",\"max\":90,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": 90
-      },
+      "typed": null,
       "source_urls": [
         "https://codes.findlaw.com/md/real-property/md-code-real-prop-sect-11-109/"
       ],

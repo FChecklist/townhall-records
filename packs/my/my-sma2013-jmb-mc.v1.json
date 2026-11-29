@@ -66,11 +66,7 @@
       "meeting_type": "annual-general-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":14}",
-      "typed": {
-        "kind": "days",
-        "min": 14,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://lawplayer.com/my/act/act-757"
       ],
@@ -92,11 +88,7 @@
       "meeting_type": "extraordinary-general-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":14}",
-      "typed": {
-        "kind": "days",
-        "min": 14,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://lawplayer.com/my/act/act-757"
       ],
@@ -246,10 +238,7 @@
       "meeting_type": null,
       "status": "value",
       "text": "28",
-      "typed": {
-        "kind": "number",
-        "value": 28
-      },
+      "typed": null,
       "source_urls": [
         "https://lawplayer.com/my/act/act-757"
       ],

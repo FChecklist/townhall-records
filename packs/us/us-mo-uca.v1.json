@@ -49,11 +49,7 @@
       "meeting_type": "annual",
       "status": "value",
       "text": "{\"delivery\":\"hand delivery or prepaid US mail to each unit's mailing address, or an address designated in writing\",\"max\":60,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": 60
-      },
+      "typed": null,
       "source_urls": [
         "https://www.hopb.co/missouri-uniform-condominium-act-title-xxix-section-448"
       ],
@@ -95,11 +91,7 @@
       "meeting_type": "special",
       "status": "value",
       "text": "{\"delivery\":\"hand delivery or prepaid US mail to each unit's mailing address, or an address designated in writing\",\"max\":60,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": 60
-      },
+      "typed": null,
       "source_urls": [
         "https://www.hopb.co/missouri-uniform-condominium-act-title-xxix-section-448"
       ],

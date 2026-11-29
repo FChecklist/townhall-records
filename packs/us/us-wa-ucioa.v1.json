@@ -48,11 +48,7 @@
       "meeting_type": "annual",
       "status": "value",
       "text": "{\"max\":50,\"min\":14}",
-      "typed": {
-        "kind": "days",
-        "min": 14,
-        "max": 50
-      },
+      "typed": null,
       "source_urls": [
         "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90.445"
       ],
@@ -74,11 +70,7 @@
       "meeting_type": "board",
       "status": "value",
       "text": "{\"max\":null,\"min\":14,\"note\":\"7 days for unforeseen urgent matters; no notice needed if in a schedule already given to owners\"}",
-      "typed": {
-        "kind": "days",
-        "min": 14,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://app.leg.wa.gov/rcw/default.aspx?cite=64.90.445"
       ],

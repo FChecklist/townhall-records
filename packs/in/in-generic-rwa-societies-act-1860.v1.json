@@ -132,11 +132,7 @@
       "meeting_type": "special-extraordinary-general-meeting",
       "status": "value",
       "text": "10",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://industries.delhi.gov.in/industries/registration-act"
       ],

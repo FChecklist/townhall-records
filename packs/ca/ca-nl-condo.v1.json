@@ -216,10 +216,7 @@
       "meeting_type": null,
       "status": "value",
       "text": "7",
-      "typed": {
-        "kind": "number",
-        "value": 7
-      },
+      "typed": null,
       "source_urls": [
         "https://www.assembly.nl.ca/legislation/sr/statutes/c29-1.htm"
       ],

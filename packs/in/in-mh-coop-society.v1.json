@@ -26,11 +26,7 @@
       "meeting_type": "annual-general-body-meeting-agm",
       "status": "value",
       "text": "14",
-      "typed": {
-        "kind": "days",
-        "min": 14,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://adda.io/blog/wp-content/uploads/2022/02/maharashtra-co-operative-housing-society-bye-laws.pdf",
         "https://taxguru.in/corporate-law/maharashtra-co-operative-societies-amendment-rules-2026.html"
@@ -79,11 +75,7 @@
       "meeting_type": "managing-committee-meeting",
       "status": "value",
       "text": "3",
-      "typed": {
-        "kind": "days",
-        "min": 3,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://adda.io/blog/wp-content/uploads/2022/02/maharashtra-co-operative-housing-society-bye-laws.pdf"
       ],
@@ -105,11 +97,7 @@
       "meeting_type": "redevelopment-sgm-2026-rules",
       "status": "value",
       "text": "14",
-      "typed": {
-        "kind": "days",
-        "min": 14,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://taxguru.in/corporate-law/maharashtra-co-operative-societies-amendment-rules-2026.html",
         "https://www.freepressjournal.in/amp/mumbai/consumer-connect-maharashtras-new-redevelopment-rules-allow-online-sgbms-registrar-noc-no-longer-required"
@@ -132,11 +120,7 @@
       "meeting_type": "special-general-body-meeting-sgm",
       "status": "value",
       "text": "5",
-      "typed": {
-        "kind": "days",
-        "min": 5,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://taxguru.in/corporate-law/maharashtra-co-operative-societies-amendment-rules-2026.html",
         "https://adda.io/blog/wp-content/uploads/2022/02/maharashtra-co-operative-housing-society-bye-laws.pdf"
@@ -274,10 +258,7 @@
       "meeting_type": null,
       "status": "value",
       "text": "90",
-      "typed": {
-        "kind": "number",
-        "value": 90
-      },
+      "typed": null,
       "source_urls": [
         "https://adda.io/blog/wp-content/uploads/2022/02/maharashtra-co-operative-housing-society-bye-laws.pdf"
       ],

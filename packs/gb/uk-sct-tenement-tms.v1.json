@@ -68,11 +68,7 @@
       "meeting_type": "owners-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":2}",
-      "typed": {
-        "kind": "days",
-        "min": 2,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.legislation.gov.uk/asp/2004/11/schedule/1"
       ],

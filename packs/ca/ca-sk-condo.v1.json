@@ -70,11 +70,7 @@
       "meeting_type": "annual-general-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":7}",
-      "typed": {
-        "kind": "days",
-        "min": 7,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://publications.saskatchewan.ca/api/v1/products/1005/formats/1647/download",
         "https://publications.saskatchewan.ca/api/v1/products/421/formats/483/download"
@@ -123,11 +119,7 @@
       "meeting_type": "general-special-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":7}",
-      "typed": {
-        "kind": "days",
-        "min": 7,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://publications.saskatchewan.ca/api/v1/products/1005/formats/1647/download"
       ],

@@ -250,10 +250,7 @@
       "meeting_type": null,
       "status": "value",
       "text": "30",
-      "typed": {
-        "kind": "number",
-        "value": 30
-      },
+      "typed": null,
       "source_urls": [
         "https://lawgist.in/states/telangana/telangana-mutually-aided-co-operative-societies-act-1995/24(4)-(6"
       ],

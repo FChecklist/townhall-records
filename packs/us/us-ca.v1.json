@@ -48,11 +48,7 @@
       "meeting_type": "annual-regular",
       "status": "value",
       "text": "{\"max\":90,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": 90
-      },
+      "typed": null,
       "source_urls": [
         "https://california.public.law/codes/corporations_code_section_7511"
       ],
@@ -74,11 +70,7 @@
       "meeting_type": "board",
       "status": "value",
       "text": "4",
-      "typed": {
-        "kind": "days",
-        "min": 4,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://california.public.law/codes/civil_code_section_4920"
       ],
@@ -100,11 +92,7 @@
       "meeting_type": "special",
       "status": "value",
       "text": "{\"max\":90,\"min\":10,\"onMemberRequest\":\"meeting set 35-150 days after request for CID; notice within 20 days\"}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": 90
-      },
+      "typed": null,
       "source_urls": [
         "https://california.public.law/codes/corporations_code_section_7511"
       ],
@@ -236,10 +224,7 @@
       "meeting_type": null,
       "status": "value",
       "text": "30",
-      "typed": {
-        "kind": "number",
-        "value": 30
-      },
+      "typed": null,
       "source_urls": [
         "https://california.public.law/codes/civil_code_section_4950"
       ],

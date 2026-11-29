@@ -69,11 +69,7 @@
       "meeting_type": "annual-general-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":14}",
-      "typed": {
-        "kind": "days",
-        "min": 14,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.nsw.gov.au/housing-and-construction/strata/living/meetings",
         "https://www.nsw.gov.au/housing-and-construction/strata/serving-on-a-committee/how-to-run-a-strata-meeting"
@@ -123,11 +119,7 @@
       "meeting_type": "strata-committee-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":3}",
-      "typed": {
-        "kind": "days",
-        "min": 3,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.nsw.gov.au/housing-and-construction/strata/serving-on-a-committee/how-to-run-a-strata-meeting"
       ],
@@ -281,10 +273,7 @@
       "meeting_type": null,
       "status": "value",
       "text": "7",
-      "typed": {
-        "kind": "number",
-        "value": 7
-      },
+      "typed": null,
       "source_urls": [
         "https://www.nsw.gov.au/housing-and-construction/strata/living/meetings",
         "https://www.nsw.gov.au/housing-and-construction/strata/serving-on-a-committee/how-to-run-a-strata-meeting"

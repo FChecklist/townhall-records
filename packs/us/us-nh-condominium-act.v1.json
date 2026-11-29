@@ -50,11 +50,7 @@
       "meeting_type": "annual",
       "status": "value",
       "text": "{\"max\":null,\"min\":21,\"note\":\"7 days for other meetings; emergency meetings may shorten or waive\"}",
-      "typed": {
-        "kind": "days",
-        "min": 21,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://vote.direct/hoa-voting-rules/new-hampshire",
         "https://www.grihak.com/hoa-laws/new-hampshire"
@@ -229,10 +225,7 @@
       "meeting_type": null,
       "status": "value",
       "text": "60",
-      "typed": {
-        "kind": "number",
-        "value": 60
-      },
+      "typed": null,
       "source_urls": [
         "https://www.grihak.com/hoa-laws/new-hampshire"
       ],

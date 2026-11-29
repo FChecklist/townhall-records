@@ -48,11 +48,7 @@
       "meeting_type": "annual",
       "status": "value",
       "text": "{\"delivery\":\"any method permitted under section 47-261c (not read)\",\"max\":60,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": 60
-      },
+      "typed": null,
       "source_urls": [
         "https://codes.findlaw.com/ct/title-47-land-and-land-titles/ct-gen-st-sect-47-250/"
       ],
@@ -75,11 +71,7 @@
       "meeting_type": "board",
       "status": "value",
       "text": "{\"max\":null,\"min\":5}",
-      "typed": {
-        "kind": "days",
-        "min": 5,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://codes.findlaw.com/ct/title-47-land-and-land-titles/ct-gen-st-sect-47-250/"
       ],
@@ -101,11 +93,7 @@
       "meeting_type": "special",
       "status": "value",
       "text": "{\"delivery\":\"any method permitted under section 47-261c (not read)\",\"max\":60,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": 60
-      },
+      "typed": null,
       "source_urls": [
         "https://codes.findlaw.com/ct/title-47-land-and-land-titles/ct-gen-st-sect-47-250/"
       ],

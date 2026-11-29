@@ -49,11 +49,7 @@
       "meeting_type": "annual",
       "status": "value",
       "text": "{\"delivery\":\"if sent other than by first-class or registered mail the minimum is 30 days\",\"max\":60,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": 60
-      },
+      "typed": null,
       "source_urls": [
         "https://hopb.co/mississippi-nonprofit-corporation-act-title-79-chapter-11"
       ],
@@ -95,11 +91,7 @@
       "meeting_type": "special",
       "status": "value",
       "text": "{\"delivery\":\"if sent other than by first-class or registered mail the minimum is 30 days\",\"max\":60,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": 60
-      },
+      "typed": null,
       "source_urls": [
         "https://hopb.co/mississippi-nonprofit-corporation-act-title-79-chapter-11"
       ],

@@ -70,11 +70,7 @@
       "meeting_type": "annual-general-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":14}",
-      "typed": {
-        "kind": "days",
-        "min": 14,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://kings-printer.alberta.ca/documents/Acts/C22.pdf"
       ],
@@ -116,11 +112,7 @@
       "meeting_type": "special-general-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":14}",
-      "typed": {
-        "kind": "days",
-        "min": 14,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://kings-printer.alberta.ca/documents/Acts/C22.pdf"
       ],
@@ -295,10 +287,7 @@
       "meeting_type": null,
       "status": "value",
       "text": "7",
-      "typed": {
-        "kind": "number",
-        "value": 7
-      },
+      "typed": null,
       "source_urls": [
         "https://kings-printer.alberta.ca/documents/Regs/2000_168.pdf"
       ],

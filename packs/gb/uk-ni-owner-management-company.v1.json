@@ -88,11 +88,7 @@
       "meeting_type": "general-meeting-company",
       "status": "value",
       "text": "{\"max\":null,\"min\":14}",
-      "typed": {
-        "kind": "days",
-        "min": 14,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.legislation.gov.uk/ukpga/2006/46/section/307"
       ],
@@ -178,10 +174,7 @@
       "meeting_type": null,
       "status": "value",
       "text": "true",
-      "typed": {
-        "kind": "boolean",
-        "value": true
-      },
+      "typed": null,
       "source_urls": [
         "https://www.legislation.gov.uk/ukpga/2006/46/section/360A"
       ],
@@ -267,10 +260,7 @@
       "meeting_type": null,
       "status": "value",
       "text": "10",
-      "typed": {
-        "kind": "number",
-        "value": 10
-      },
+      "typed": null,
       "source_urls": [
         "https://www.legislation.gov.uk/ukpga/2006/46/section/355"
       ],

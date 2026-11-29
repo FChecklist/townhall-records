@@ -128,10 +128,7 @@
       "meeting_type": null,
       "status": "value",
       "text": "false",
-      "typed": {
-        "kind": "boolean",
-        "value": false
-      },
+      "typed": null,
       "source_urls": [
         "https://prsindia.org/files/bills_acts/acts_states/sikkim/1978/1978Sikkim12.pdf"
       ],

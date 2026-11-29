@@ -48,11 +48,7 @@
       "meeting_type": "annual",
       "status": "value",
       "text": "{\"certifiedMailWindow\":\"30-60\",\"max\":null,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://mca.legmt.gov/bills/mca/title_0350/chapter_0020/part_0050/section_0300/0350-0020-0050-0300.html"
       ],
@@ -95,11 +91,7 @@
       "meeting_type": "special",
       "status": "value",
       "text": "{\"certifiedMailWindow\":\"30-60\",\"max\":null,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://mca.legmt.gov/bills/mca/title_0350/chapter_0020/part_0050/section_0300/0350-0020-0050-0300.html"
       ],

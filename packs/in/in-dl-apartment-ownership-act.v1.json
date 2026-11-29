@@ -91,11 +91,7 @@
       "meeting_type": "annual-meeting-of-the-association-elects-the-board",
       "status": "value",
       "text": "{\"max\":7,\"min\":2}",
-      "typed": {
-        "kind": "days",
-        "min": 2,
-        "max": 7
-      },
+      "typed": null,
       "source_urls": [
         "https://dda.gov.in/sites/default/files/inline-files/thedelhiapartmentownershipact1986_1_compressed.pdf"
       ],
@@ -117,11 +113,7 @@
       "meeting_type": "board-of-managers-regular-meeting",
       "status": "value",
       "text": "3",
-      "typed": {
-        "kind": "days",
-        "min": 3,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://dda.gov.in/sites/default/files/inline-files/thedelhiapartmentownershipact1986_1_compressed.pdf"
       ],
@@ -169,11 +161,7 @@
       "meeting_type": "special-meeting-of-the-association",
       "status": "value",
       "text": "{\"max\":7,\"min\":2}",
-      "typed": {
-        "kind": "days",
-        "min": 2,
-        "max": 7
-      },
+      "typed": null,
       "source_urls": [
         "https://dda.gov.in/sites/default/files/inline-files/thedelhiapartmentownershipact1986_1_compressed.pdf"
       ],

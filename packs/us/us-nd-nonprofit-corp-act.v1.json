@@ -48,11 +48,7 @@
       "meeting_type": "annual",
       "status": "value",
       "text": "{\"max\":50,\"min\":5,\"note\":\"5 days is the default when no other minimum is fixed by law; articles/bylaws may shorten it\"}",
-      "typed": {
-        "kind": "days",
-        "min": 5,
-        "max": 50
-      },
+      "typed": null,
       "source_urls": [
         "https://ndlegis.gov/cencode/t10c33.pdf"
       ],
@@ -252,10 +248,7 @@
       "meeting_type": null,
       "status": "value",
       "text": "6",
-      "typed": {
-        "kind": "number",
-        "value": 6
-      },
+      "typed": null,
       "source_urls": [
         "https://ndlegis.gov/cencode/t10c33.pdf"
       ],

@@ -156,10 +156,7 @@
       "meeting_type": null,
       "status": "value",
       "text": "false",
-      "typed": {
-        "kind": "boolean",
-        "value": false
-      },
+      "typed": null,
       "source_urls": [
         "https://prsindia.org/files/bills_acts/acts_states/tripura/1974/1974TRIPURA8.pdf"
       ],
@@ -181,10 +178,7 @@
       "meeting_type": null,
       "status": "value",
       "text": "2000",
-      "typed": {
-        "kind": "number",
-        "value": 2000
-      },
+      "typed": null,
       "source_urls": [
         "https://prsindia.org/files/bills_acts/acts_states/tripura/1974/1974TRIPURA8.pdf"
       ],

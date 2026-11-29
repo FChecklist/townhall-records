@@ -90,11 +90,7 @@
       "meeting_type": "annual-general-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":21,\"note\":\"meeting must be held at least 21 days after notice is given\"}",
-      "typed": {
-        "kind": "days",
-        "min": 21,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2020-0233"
       ],
@@ -136,11 +132,7 @@
       "meeting_type": "extraordinary-general-meeting-requested-by-owners",
       "status": "value",
       "text": "{\"max\":null,\"min\":21}",
-      "typed": {
-        "kind": "days",
-        "min": 21,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2020-0233"
       ],
@@ -292,10 +284,7 @@
       "meeting_type": null,
       "status": "value",
       "text": "21",
-      "typed": {
-        "kind": "number",
-        "value": 21
-      },
+      "typed": null,
       "source_urls": [
         "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2020-0233"
       ],

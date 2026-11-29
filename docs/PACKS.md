@@ -26,7 +26,12 @@ The raw research folder (`lawdata/`) is not committed. The build reads it from a
 
 1. **Every value carries source URL(s), confidence and `verify_with_local_lawyer`.**
 2. **No source URL, no value.** An entry with no valid http(s) URL is written as `status: "ask_organizer"` with no text and no typed value. The same for cells the research marked "not found", cells that are empty, and cells the research marked `draft_unverified` (model knowledge that was never read). The reason is in `reason`.
-3. **Nothing is invented, summarised or guessed.** `text` is the research text as found. `typed` (a number of days, yes/no) is filled **only** when the whole cell matches a strict pattern such as `14 days` or `Yes`; otherwise it is `null` and the quoted text is all there is. Line A leaves keep their own numeric values.
+3. **Nothing is invented, summarised or guessed, and a typed reading never drops a condition.** `text` is the research text as found, and the leaf `note` is kept beside it. `typed` is filled only in these cases:
+   - **CSV cells:** the whole cell matches a strict pattern such as `14 days`, `10 to 60 days` or `Yes` (5 readings, all "Yes").
+   - **Line A values:** the source is a plain boolean (on a yes/no field), a plain number (only where the field name carries the unit: `minutes_deadline_days`, `record_retention_years`, or a notice number of days), or a notice object with exactly the keys `min` and/or `max` (`min` required, `max` may be null) holding whole numbers, **and** the leaf has no note. Any other key (`note`, `delivery`, `onMemberRequest`...), any note, a string such as "48 hours by email", or a number with no unit (a quorum or caller threshold) gives `typed: null`.
+   - When `typed` is null the text and note are all there is. Hours are never turned into days.
+   - The resolver returns a `confirm` text whenever a returned value has a note or no typed reading. It quotes the text and note and says to ask the Organizer to confirm. A consumer must show it and must not use a number from the pack alone.
+   - Final count in this build: 26 typed readings (5 CSV, 21 line A, all notice days). The 224 other plain booleans, numbers and min/max objects in line A carry a note or a qualifier and stay text.
 4. **Confidence is the research's own grade.** A mixed grade takes the lower one (`low-medium` is `low`, `medium-high` is `medium`); a missing or "not verified" grade is `unverified`. The original word is kept in `confidence_original`.
 5. **`verify_with_local_lawyer` is true unless** the confidence is high **and** the research says the statute text itself was read **and** the text has no gap marker ("not found", "unclear", "not verified"...). Line A leaves also keep their own `needsLawyer`.
 6. **Source scope.** In the countries file the source URL belongs to the research row, not to each cell (`source_scope: "row"`). In the US file each cell has its own (`"cell"`). Line A leaves have their own (`"leaf"`). A reader should not assume a row URL proves each sentence in the row.
@@ -36,9 +41,9 @@ The raw research folder (`lawdata/`) is not committed. The build reads it from a
 
 `resolvePack(registry, { country, state, bodyType, date })` and `resolveValue(registry, query, field, meetingType?)` in `packages/engine/src/registry.ts`.
 
-- Country and state (code or name) pick the place. A pack that lists the state beats a national pack; another state's pack is never used.
+- Country and state (code or name) pick the place. A pack that lists the state beats a national pack; another state's pack is never used. **A country that has state-level packs (US, Canada, Australia...) queried without a state returns a question, "Which state or province is the society in?", never a generic pack.**
 - Body type (a slug, or `any` when the research did not split by body) narrows it.
-- Date: only a pack version in force on that date; the newest start date wins; a dated pack beats an undated one.
+- Date: must be a real calendar date (`2026-13-45` and `2026-02-30` are refused with a question). Only a pack version in force on that date; the newest start date wins; a dated pack beats an undated one.
 - **It never guesses between equally good packs.** If more than one fits (for example a CSV pack and a line A pack for the same state), it returns `ambiguous` with the candidates and a question for the Organizer.
 - **A missing value is a question.** `resolveValue` returns `{ status: "ask_organizer", question, reason }` when the field has no sourced value, no pack fits, or the choice is ambiguous.
 
@@ -55,6 +60,11 @@ The build is deterministic: same input, same bytes (LF endings, fixed key order,
 ## Lawyer-review list
 
 `packs/lawyer-review.csv` is generated at every build. It lists every entry that is low or unverified confidence, has no value (`not_found`, with its reason), or has a gap marker in its text. This is the list to hand a local lawyer.
+
+## Known limits
+
+- **Line A packs and CSV packs overlap and are not reconciled.** The same state or country can have a line A pack and a CSV pack with different wording or values. The resolver does not choose between them: it returns `ambiguous` and the Organizer picks. Nobody has compared their values.
+- **Only some line A fields are migrated:** instruments, notice per meeting type, quorum, adjourned quorum, proxy, electronic voting, minutes deadline, record retention, member inspection and requisition. Majorities, calledBy, per-type quorum, term years, election roles and the rest stay in line A only.
 
 ## What is not in the registry
 

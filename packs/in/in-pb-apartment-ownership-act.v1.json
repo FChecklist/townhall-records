@@ -93,11 +93,7 @@
       "meeting_type": "board-of-directors-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":3}",
-      "typed": {
-        "kind": "days",
-        "min": 3,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://indiankanoon.org/doc/104937576/"
       ],
@@ -119,11 +115,7 @@
       "meeting_type": "general-body-meeting-annual-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":15}",
-      "typed": {
-        "kind": "days",
-        "min": 15,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://indiankanoon.org/doc/104937576/"
       ],

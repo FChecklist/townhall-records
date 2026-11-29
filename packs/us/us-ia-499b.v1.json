@@ -71,11 +71,7 @@
       "meeting_type": "board",
       "status": "value",
       "text": "{\"max\":null,\"min\":7}",
-      "typed": {
-        "kind": "days",
-        "min": 7,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.hopb.co/iowa-horizontal-property-act-condominiums-title-xii-chapter-499b"
       ],

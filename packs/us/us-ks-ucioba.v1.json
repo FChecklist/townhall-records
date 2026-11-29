@@ -49,11 +49,7 @@
       "meeting_type": "annual",
       "status": "value",
       "text": "{\"delivery\":\"any method reasonably likely to reach the owner; minimum may be shortened or waived for emergency meetings\",\"max\":60,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": 60
-      },
+      "typed": null,
       "source_urls": [
         "https://www.ksrevisor.gov/statutes/chapters/ch58/058_046_0011.html"
       ],
@@ -75,11 +71,7 @@
       "meeting_type": "board",
       "status": "value",
       "text": "{\"max\":null,\"min\":5}",
-      "typed": {
-        "kind": "days",
-        "min": 5,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.ksrevisor.gov/statutes/chapters/ch58/058_046_0012.html"
       ],
@@ -101,11 +93,7 @@
       "meeting_type": "special",
       "status": "value",
       "text": "{\"delivery\":\"any method reasonably likely to reach the owner; minimum may be shortened or waived for emergency meetings\",\"max\":60,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": 60
-      },
+      "typed": null,
       "source_urls": [
         "https://www.ksrevisor.gov/statutes/chapters/ch58/058_046_0011.html"
       ],

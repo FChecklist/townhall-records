@@ -48,11 +48,7 @@
       "meeting_type": "annual",
       "status": "value",
       "text": "{\"delivery\":\"hand delivery, prepaid US mail to the unit or designated address, or email if the owner opted in writing\",\"max\":null,\"min\":14}",
-      "typed": {
-        "kind": "days",
-        "min": 14,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.hopb.co/hawaii-condominium-property-act-title-28-chapter-514b"
       ],
@@ -74,11 +70,7 @@
       "meeting_type": "board",
       "status": "value",
       "text": "{\"max\":null,\"min\":3}",
-      "typed": {
-        "kind": "days",
-        "min": 3,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.hopb.co/hawaii-condominium-property-act-title-28-chapter-514b"
       ],
@@ -100,11 +92,7 @@
       "meeting_type": "special",
       "status": "value",
       "text": "{\"delivery\":\"hand delivery, prepaid US mail to the unit or designated address, or email if the owner opted in writing\",\"max\":null,\"min\":14}",
-      "typed": {
-        "kind": "days",
-        "min": 14,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.hopb.co/hawaii-condominium-property-act-title-28-chapter-514b"
       ],

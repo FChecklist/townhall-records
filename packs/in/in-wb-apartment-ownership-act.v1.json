@@ -95,11 +95,7 @@
       "meeting_type": "special-general-meeting-to-decide-how-managers-are-elected",
       "status": "value",
       "text": "{\"max\":null,\"min\":7}",
-      "typed": {
-        "kind": "days",
-        "min": 7,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://indiankanoon.org/doc/154814895/",
         "https://indiankanoon.org/doc/99806483/"

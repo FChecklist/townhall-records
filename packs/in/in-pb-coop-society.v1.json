@@ -90,11 +90,7 @@
       "meeting_type": "annual-general-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":15}",
-      "typed": {
-        "kind": "days",
-        "min": 15,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://punjabcooperation.punjab.gov.in/sites/default/files/documents/Pb-Coop-Soc-rules-1963-v3.pdf"
       ],
@@ -136,11 +132,7 @@
       "meeting_type": "special-general-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":15}",
-      "typed": {
-        "kind": "days",
-        "min": 15,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://punjabcooperation.punjab.gov.in/sites/default/files/documents/Pb-Coop-Soc-rules-1963-v3.pdf"
       ],

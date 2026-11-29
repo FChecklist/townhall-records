@@ -48,11 +48,7 @@
       "meeting_type": "annual",
       "status": "value",
       "text": "{\"delivery\":\"hand delivery or prepaid US mail to each unit's address, or an address designated in writing\",\"max\":60,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": 60
-      },
+      "typed": null,
       "source_urls": [
         "https://codes.findlaw.com/ak/title-34-property/ak-st-sect-34-08-390/"
       ],
@@ -94,11 +90,7 @@
       "meeting_type": "special",
       "status": "value",
       "text": "{\"delivery\":\"hand delivery or prepaid US mail to each unit's address, or an address designated in writing\",\"max\":60,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": 60
-      },
+      "typed": null,
       "source_urls": [
         "https://codes.findlaw.com/ak/title-34-property/ak-st-sect-34-08-390/"
       ],

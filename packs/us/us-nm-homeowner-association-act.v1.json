@@ -49,11 +49,7 @@
       "meeting_type": "annual",
       "status": "value",
       "text": "{\"max\":50,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": 50
-      },
+      "typed": null,
       "source_urls": [
         "https://vote.direct/hoa-voting-rules/new-mexico",
         "https://www.grihak.com/hoa-laws/new-mexico"

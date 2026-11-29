@@ -48,11 +48,7 @@
       "meeting_type": "annual-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.princeedwardisland.ca/sites/default/files/legislation/C-16-Condominium%20Act.pdf"
       ],
@@ -74,11 +70,7 @@
       "meeting_type": "special-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.princeedwardisland.ca/sites/default/files/legislation/C-16-Condominium%20Act.pdf"
       ],

@@ -92,11 +92,7 @@
       "meeting_type": "annual-meeting-of-the-association",
       "status": "value",
       "text": "{\"max\":7,\"min\":2}",
-      "typed": {
-        "kind": "days",
-        "min": 2,
-        "max": 7
-      },
+      "typed": null,
       "source_urls": [
         "https://aptsocy.com/web/Act&Rules/Apartment%20Act%20&%20Rules/THE%20MAHARASHTRA%20APARTMENT%20OWNERSHIP%20RULES.pdf"
       ],
@@ -118,11 +114,7 @@
       "meeting_type": "board-of-managers-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":3}",
-      "typed": {
-        "kind": "days",
-        "min": 3,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://aptsocy.com/web/Act&Rules/Apartment%20Act%20&%20Rules/THE%20MAHARASHTRA%20APARTMENT%20OWNERSHIP%20RULES.pdf"
       ],
@@ -144,11 +136,7 @@
       "meeting_type": "special-meeting-of-the-association",
       "status": "value",
       "text": "{\"max\":7,\"min\":2}",
-      "typed": {
-        "kind": "days",
-        "min": 2,
-        "max": 7
-      },
+      "typed": null,
       "source_urls": [
         "https://aptsocy.com/web/Act&Rules/Apartment%20Act%20&%20Rules/THE%20MAHARASHTRA%20APARTMENT%20OWNERSHIP%20RULES.pdf"
       ],

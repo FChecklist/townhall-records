@@ -48,11 +48,7 @@
       "meeting_type": "annual",
       "status": "value",
       "text": "{\"max\":null,\"min\":14,\"note\":\"7 days for other meetings\"}",
-      "typed": {
-        "kind": "days",
-        "min": 14,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1815/"
       ],
@@ -246,10 +242,7 @@
       "meeting_type": null,
       "status": "value",
       "text": "60",
-      "typed": {
-        "kind": "number",
-        "value": 60
-      },
+      "typed": null,
       "source_urls": [
         "https://law.lis.virginia.gov/vacode/title55.1/chapter18/section55.1-1815/"
       ],

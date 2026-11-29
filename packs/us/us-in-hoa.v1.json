@@ -49,11 +49,7 @@
       "meeting_type": "annual",
       "status": "value",
       "text": "{\"delivery\":\"in person, mail or other delivery, or verifiable electronic means; if not sent by first-class or registered mail the window is 30 to 60 days; corporations with more than 1,000 members may publish in a newspaper 10 to 30 days before\",\"max\":null,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.hopb.co/indiana-nonprofit-corporation-act-of-1991-title-23-article-17"
       ],
@@ -75,11 +71,7 @@
       "meeting_type": "board",
       "status": "value",
       "text": "{\"max\":null,\"min\":4}",
-      "typed": {
-        "kind": "days",
-        "min": 4,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.hopb.co/indiana-homeowners-associations-act-title-32-article-255"
       ],
@@ -101,11 +93,7 @@
       "meeting_type": "special",
       "status": "value",
       "text": "{\"delivery\":\"in person, mail or other delivery, or verifiable electronic means; if not sent by first-class or registered mail the window is 30 to 60 days; corporations with more than 1,000 members may publish in a newspaper 10 to 30 days before\",\"max\":null,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.hopb.co/indiana-nonprofit-corporation-act-of-1991-title-23-article-17"
       ],

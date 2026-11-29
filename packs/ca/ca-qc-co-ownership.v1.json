@@ -68,11 +68,7 @@
       "meeting_type": "annual-general-meeting",
       "status": "value",
       "text": "{\"max\":45,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": 45
-      },
+      "typed": null,
       "source_urls": [
         "https://fisetlegal.com/en/le-deroulement-des-assemblees-des-coproprietaires/"
       ],
@@ -94,11 +90,7 @@
       "meeting_type": "special-extraordinary-meeting",
       "status": "value",
       "text": "{\"max\":45,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": 45
-      },
+      "typed": null,
       "source_urls": [
         "https://fisetlegal.com/en/le-deroulement-des-assemblees-des-coproprietaires/"
       ],

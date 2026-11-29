@@ -174,10 +174,7 @@
       "meeting_type": null,
       "status": "value",
       "text": "10",
-      "typed": {
-        "kind": "number",
-        "value": 10
-      },
+      "typed": null,
       "source_urls": [
         "https://www.boe.es/buscar/act.php?id=BOE-A-1960-10906"
       ],
@@ -199,10 +196,7 @@
       "meeting_type": null,
       "status": "value",
       "text": "5",
-      "typed": {
-        "kind": "number",
-        "value": 5
-      },
+      "typed": null,
       "source_urls": [
         "https://www.boe.es/buscar/act.php?id=BOE-A-1960-10906"
       ],

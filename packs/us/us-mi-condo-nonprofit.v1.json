@@ -48,11 +48,7 @@
       "meeting_type": "annual",
       "status": "value",
       "text": "{\"delivery\":\"personally, by mail or electronically, to each voting record holder (publication in a periodical issued at least semiannually and mailed 10-60 days ahead is an alternative)\",\"max\":60,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": 60
-      },
+      "typed": null,
       "source_urls": [
         "https://www.hopb.co/michigan-nonprofit-corporation-act-162-of-1982"
       ],
@@ -94,11 +90,7 @@
       "meeting_type": "special",
       "status": "value",
       "text": "{\"delivery\":\"personally, by mail or electronically, to each voting record holder (publication in a periodical issued at least semiannually and mailed 10-60 days ahead is an alternative)\",\"max\":60,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": 60
-      },
+      "typed": null,
       "source_urls": [
         "https://www.hopb.co/michigan-nonprofit-corporation-act-162-of-1982"
       ],

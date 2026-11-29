@@ -66,11 +66,7 @@
       "meeting_type": "general-meeting-of-the-condomini",
       "status": "value",
       "text": "{\"max\":null,\"min\":7}",
-      "typed": {
-        "kind": "days",
-        "min": 7,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://legislation.mt/eli/cap/398/eng"
       ],

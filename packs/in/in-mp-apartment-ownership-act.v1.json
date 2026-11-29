@@ -92,11 +92,7 @@
       "meeting_type": "annual-meeting",
       "status": "value",
       "text": "{\"max\":7,\"min\":2}",
-      "typed": {
-        "kind": "days",
-        "min": 2,
-        "max": 7
-      },
+      "typed": null,
       "source_urls": [
         "https://indiankanoon.org/doc/21982454/"
       ],
@@ -118,11 +114,7 @@
       "meeting_type": "board-of-managers-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":3}",
-      "typed": {
-        "kind": "days",
-        "min": 3,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://indiankanoon.org/doc/21982454/"
       ],
@@ -144,11 +136,7 @@
       "meeting_type": "special-meeting",
       "status": "value",
       "text": "{\"max\":7,\"min\":2}",
-      "typed": {
-        "kind": "days",
-        "min": 2,
-        "max": 7
-      },
+      "typed": null,
       "source_urls": [
         "https://indiankanoon.org/doc/21982454/"
       ],

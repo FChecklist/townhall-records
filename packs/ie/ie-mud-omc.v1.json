@@ -90,11 +90,7 @@
       "meeting_type": "annual-meeting-agm",
       "status": "value",
       "text": "{\"max\":null,\"min\":21}",
-      "typed": {
-        "kind": "days",
-        "min": 21,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.irishstatutebook.ie/eli/2011/act/2/section/17/enacted/en/html",
         "https://www.irishstatutebook.ie/eli/2014/act/38/section/181/enacted/en/html"
@@ -117,11 +113,7 @@
       "meeting_type": "extraordinary-general-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":7}",
-      "typed": {
-        "kind": "days",
-        "min": 7,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.irishstatutebook.ie/eli/2014/act/38/section/181/enacted/en/html"
       ],

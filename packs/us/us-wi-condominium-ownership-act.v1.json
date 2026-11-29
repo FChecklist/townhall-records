@@ -49,11 +49,7 @@
       "meeting_type": "annual",
       "status": "value",
       "text": "{\"max\":null,\"min\":10,\"note\":\"waivable if all owners sign; nonprofit act: 10 days (30 if not first-class mail), at most 60 days\"}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://vote.direct/hoa-voting-rules/wisconsin",
         "https://www.grihak.com/hoa-laws/wisconsin"
@@ -226,10 +222,7 @@
       "meeting_type": null,
       "status": "value",
       "text": "6",
-      "typed": {
-        "kind": "number",
-        "value": 6
-      },
+      "typed": null,
       "source_urls": [
         "https://www.grihak.com/hoa-laws/wisconsin"
       ],

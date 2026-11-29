@@ -48,11 +48,7 @@
       "meeting_type": "annual",
       "status": "value",
       "text": "{\"max\":50,\"min\":10,\"note\":\"30-60 days if sent by a class of mail other than first-class\"}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": 50
-      },
+      "typed": null,
       "source_urls": [
         "https://www.nysenate.gov/legislation/laws/NPC/605"
       ],
@@ -94,11 +90,7 @@
       "meeting_type": "special",
       "status": "value",
       "text": "{\"max\":50,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": 50
-      },
+      "typed": null,
       "source_urls": [
         "https://www.nysenate.gov/legislation/laws/NPC/605"
       ],

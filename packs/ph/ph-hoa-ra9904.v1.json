@@ -148,10 +148,7 @@
       "meeting_type": null,
       "status": "value",
       "text": "true",
-      "typed": {
-        "kind": "boolean",
-        "value": true
-      },
+      "typed": null,
       "source_urls": [
         "https://lawphil.net/statutes/repacts/ra2010/ra_9904_2010.html"
       ],

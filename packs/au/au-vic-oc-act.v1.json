@@ -88,11 +88,7 @@
       "meeting_type": "annual-general-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":14}",
-      "typed": {
-        "kind": "days",
-        "min": 14,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://content.legislation.vic.gov.au/sites/default/files/2026-09/06-69aa024-authorised.PDF"
       ],
@@ -114,11 +110,7 @@
       "meeting_type": "ballot-decision-without-a-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":14,\"note\":\"closing date 14 days after notice, or less if urgent\"}",
-      "typed": {
-        "kind": "days",
-        "min": 14,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://content.legislation.vic.gov.au/sites/default/files/2026-09/06-69aa024-authorised.PDF"
       ],
@@ -140,11 +132,7 @@
       "meeting_type": "special-general-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":14}",
-      "typed": {
-        "kind": "days",
-        "min": 14,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://content.legislation.vic.gov.au/sites/default/files/2026-09/06-69aa024-authorised.PDF"
       ],

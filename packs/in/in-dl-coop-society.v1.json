@@ -92,11 +92,7 @@
       "meeting_type": "annual-general-body-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":15}",
-      "typed": {
-        "kind": "days",
-        "min": 15,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://faolex.fao.org/docs/pdf/ind90616.pdf"
       ],
@@ -118,11 +114,7 @@
       "meeting_type": "committee-meeting",
       "status": "value",
       "text": "5",
-      "typed": {
-        "kind": "days",
-        "min": 5,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://faolex.fao.org/docs/pdf/ind90616.pdf"
       ],
@@ -164,11 +156,7 @@
       "meeting_type": "special-general-body-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":7}",
-      "typed": {
-        "kind": "days",
-        "min": 7,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://faolex.fao.org/docs/pdf/ind90616.pdf"
       ],
@@ -321,10 +309,7 @@
       "meeting_type": null,
       "status": "value",
       "text": "15",
-      "typed": {
-        "kind": "number",
-        "value": 15
-      },
+      "typed": null,
       "source_urls": [
         "https://faolex.fao.org/docs/pdf/ind90616.pdf"
       ],

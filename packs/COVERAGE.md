@@ -2,7 +2,7 @@
 
 Research data, not legal advice. `not_found` counts the entries that carry no value and become a question for the Organizer.
 
-Packs: 338. Entries: 4137. Typed readings (strict patterns only): 250. Entries flagged verify_with_local_lawyer: 3588. Lawyer-review list rows: 2293 (packs/lawyer-review.csv).
+Packs: 338. Entries: 4137. Typed readings (strict rule, see docs/PACKS.md): 26. Entries flagged verify_with_local_lawyer: 3588. Lawyer-review list rows: 2293 (packs/lawyer-review.csv).
 
 ## By confidence
 

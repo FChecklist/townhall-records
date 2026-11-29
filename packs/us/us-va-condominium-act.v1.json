@@ -48,11 +48,7 @@
       "meeting_type": "annual",
       "status": "value",
       "text": "{\"max\":null,\"min\":21,\"note\":\"7 days for other (non-annual, non-regular) meetings\"}",
-      "typed": {
-        "kind": "days",
-        "min": 21,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://law.lis.virginia.gov/vacode/title55.1/chapter19/section55.1-1949/"
       ],

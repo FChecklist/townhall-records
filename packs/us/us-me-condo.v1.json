@@ -49,11 +49,7 @@
       "meeting_type": "annual",
       "status": "value",
       "text": "{\"delivery\":\"hand delivery, prepaid US mail, or electronic means to an address the owner designated\",\"max\":60,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": 60
-      },
+      "typed": null,
       "source_urls": [
         "https://www.hopb.co/maine-condominium-act-title-33-chapter-31"
       ],
@@ -95,11 +91,7 @@
       "meeting_type": "special",
       "status": "value",
       "text": "{\"delivery\":\"hand delivery, prepaid US mail, or electronic means to an address the owner designated\",\"max\":60,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": 60
-      },
+      "typed": null,
       "source_urls": [
         "https://www.hopb.co/maine-condominium-act-title-33-chapter-31"
       ],

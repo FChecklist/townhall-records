@@ -48,11 +48,7 @@
       "meeting_type": "annual",
       "status": "value",
       "text": "{\"max\":60,\"min\":15}",
-      "typed": {
-        "kind": "days",
-        "min": 15,
-        "max": 60
-      },
+      "typed": null,
       "source_urls": [
         "https://nevada.public.law/statutes/nrs_116.3108"
       ],
@@ -74,11 +70,7 @@
       "meeting_type": "board",
       "status": "value",
       "text": "{\"max\":null,\"min\":10,\"note\":\"emergency: notice by mail if practicable, else hand delivery; bylaws may require longer\"}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://nevada.public.law/statutes/nrs_116.31083"
       ],
@@ -259,10 +251,7 @@
       "meeting_type": null,
       "status": "value",
       "text": "30",
-      "typed": {
-        "kind": "number",
-        "value": 30
-      },
+      "typed": null,
       "source_urls": [
         "https://nevada.public.law/statutes/nrs_116.3108"
       ],

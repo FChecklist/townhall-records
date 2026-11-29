@@ -88,11 +88,7 @@
       "meeting_type": "annual-general-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":14}",
-      "typed": {
-        "kind": "days",
-        "min": 14,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://prsindia.org/files/bills_acts/acts_states/madhya-pradesh/1961/1961MP17.pdf"
       ],

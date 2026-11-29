@@ -49,11 +49,7 @@
       "meeting_type": "annual",
       "status": "value",
       "text": "{\"delivery\":\"methods in 25 Del. C. 81-127 or prepaid US mail; emergency meetings excepted\",\"max\":60,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": 60
-      },
+      "typed": null,
       "source_urls": [
         "https://www.hopb.co/delaware-uniform-common-interest-ownership-act-title-25-chapter-81"
       ],
@@ -95,11 +91,7 @@
       "meeting_type": "special",
       "status": "value",
       "text": "{\"delivery\":\"methods in 25 Del. C. 81-127 or prepaid US mail; emergency meetings excepted\",\"max\":60,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": 60
-      },
+      "typed": null,
       "source_urls": [
         "https://www.hopb.co/delaware-uniform-common-interest-ownership-act-title-25-chapter-81"
       ],

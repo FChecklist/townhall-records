@@ -48,11 +48,7 @@
       "meeting_type": "annual",
       "status": "value",
       "text": "{\"delivery\":\"opt-in electronic notice allowed with the same dates and information as a mailed notice\",\"max\":60,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": 60
-      },
+      "typed": null,
       "source_urls": [
         "https://www.hopb.co/idaho-homeowners-association-act-title-55-chapter-32",
         "https://www.hopb.co/idaho-nonprofit-corporation-act-title-30-chapter-30"
@@ -95,11 +91,7 @@
       "meeting_type": "special",
       "status": "value",
       "text": "{\"delivery\":\"opt-in electronic notice allowed with the same dates and information as a mailed notice\",\"max\":60,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": 60
-      },
+      "typed": null,
       "source_urls": [
         "https://www.hopb.co/idaho-homeowners-association-act-title-55-chapter-32",
         "https://www.hopb.co/idaho-nonprofit-corporation-act-title-30-chapter-30"

@@ -152,10 +152,7 @@
       "meeting_type": null,
       "status": "value",
       "text": "true",
-      "typed": {
-        "kind": "boolean",
-        "value": true
-      },
+      "typed": null,
       "source_urls": [
         "https://www.gesetze-im-internet.de/woeigg/__24.html"
       ],

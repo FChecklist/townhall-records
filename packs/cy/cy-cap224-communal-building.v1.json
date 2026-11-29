@@ -88,11 +88,7 @@
       "meeting_type": "annual-ordinary-general-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":7}",
-      "typed": {
-        "kind": "days",
-        "min": 7,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.cylaw.org/nomoi/enop/non-ind/0_224/full.html"
       ],
@@ -114,11 +110,7 @@
       "meeting_type": "extraordinary-general-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":7}",
-      "typed": {
-        "kind": "days",
-        "min": 7,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.cylaw.org/nomoi/enop/non-ind/0_224/full.html"
       ],

@@ -48,11 +48,7 @@
       "meeting_type": "annual",
       "status": "value",
       "text": "{\"delivery\":\"hand delivery or prepaid US mail to each unit's mailing address (or an address the owner designated in writing); no email route in this section\",\"max\":30,\"min\":21}",
-      "typed": {
-        "kind": "days",
-        "min": 21,
-        "max": 30
-      },
+      "typed": null,
       "source_urls": [
         "https://www.revisor.mn.gov/statutes/cite/515B.3-108"
       ],
@@ -94,11 +90,7 @@
       "meeting_type": "special",
       "status": "value",
       "text": "{\"delivery\":\"hand delivery or prepaid US mail to each unit's mailing address (or an address the owner designated in writing); no email route in this section\",\"max\":30,\"min\":7}",
-      "typed": {
-        "kind": "days",
-        "min": 7,
-        "max": 30
-      },
+      "typed": null,
       "source_urls": [
         "https://www.revisor.mn.gov/statutes/cite/515B.3-108"
       ],

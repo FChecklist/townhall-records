@@ -90,11 +90,7 @@
       "meeting_type": "general-meeting-annual-or-other",
       "status": "value",
       "text": "{\"max\":null,\"min\":14}",
-      "typed": {
-        "kind": "days",
-        "min": 14,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.legislation.gov.uk/ukpga/2006/46/section/307",
         "https://www.legislation.gov.uk/uksi/2009/2767/made"
@@ -185,10 +181,7 @@
       "meeting_type": null,
       "status": "value",
       "text": "true",
-      "typed": {
-        "kind": "boolean",
-        "value": true
-      },
+      "typed": null,
       "source_urls": [
         "https://www.legislation.gov.uk/ukpga/2006/46/section/360A",
         "https://www.legislation.gov.uk/uksi/2009/2767/made"
@@ -276,10 +269,7 @@
       "meeting_type": null,
       "status": "value",
       "text": "10",
-      "typed": {
-        "kind": "number",
-        "value": 10
-      },
+      "typed": null,
       "source_urls": [
         "https://www.legislation.gov.uk/ukpga/2006/46/section/355",
         "https://www.legislation.gov.uk/ukpga/2006/46/section/358"

@@ -47,11 +47,7 @@
       "meeting_type": "annual",
       "status": "value",
       "text": "{\"max\":30,\"min\":21}",
-      "typed": {
-        "kind": "days",
-        "min": 21,
-        "max": 30
-      },
+      "typed": null,
       "source_urls": [
         "https://www.revisor.mn.gov/statutes/cite/515B.3-108"
       ],
@@ -94,11 +90,7 @@
       "meeting_type": "special",
       "status": "value",
       "text": "{\"max\":30,\"min\":7}",
-      "typed": {
-        "kind": "days",
-        "min": 7,
-        "max": 30
-      },
+      "typed": null,
       "source_urls": [
         "https://www.revisor.mn.gov/statutes/cite/515B.3-108"
       ],
@@ -211,10 +203,7 @@
       "meeting_type": null,
       "status": "value",
       "text": "true",
-      "typed": {
-        "kind": "boolean",
-        "value": true
-      },
+      "typed": null,
       "source_urls": [
         "https://www.revisor.mn.gov/statutes/cite/515B.3-118"
       ],

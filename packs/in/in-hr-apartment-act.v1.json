@@ -70,11 +70,7 @@
       "meeting_type": "annual-and-special-general-meetings-of-owners-model-bye-laws",
       "status": "value",
       "text": "{\"max\":7,\"min\":2}",
-      "typed": {
-        "kind": "days",
-        "min": 2,
-        "max": 7
-      },
+      "typed": null,
       "source_urls": [
         "https://indiankanoon.org/doc/18153909/"
       ],
@@ -96,11 +92,7 @@
       "meeting_type": "regular-and-special-board-meetings",
       "status": "value",
       "text": "{\"max\":null,\"min\":3}",
-      "typed": {
-        "kind": "days",
-        "min": 3,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://indiankanoon.org/doc/18153909/"
       ],

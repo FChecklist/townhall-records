@@ -48,11 +48,7 @@
       "meeting_type": "annual",
       "status": "value",
       "text": "{\"delivery\":null,\"max\":60,\"min\":30}",
-      "typed": {
-        "kind": "days",
-        "min": 30,
-        "max": 60
-      },
+      "typed": null,
       "source_urls": [
         "https://www.hopb.co/louisiana-homeowners-association-act-title-9-section-1141"
       ],
@@ -74,11 +70,7 @@
       "meeting_type": "board",
       "status": "value",
       "text": "{\"max\":null,\"min\":30}",
-      "typed": {
-        "kind": "days",
-        "min": 30,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.hopb.co/louisiana-homeowners-association-act-title-9-section-1141"
       ],
@@ -100,11 +92,7 @@
       "meeting_type": "special",
       "status": "value",
       "text": "{\"delivery\":null,\"max\":60,\"min\":30}",
-      "typed": {
-        "kind": "days",
-        "min": 30,
-        "max": 60
-      },
+      "typed": null,
       "source_urls": [
         "https://www.hopb.co/louisiana-homeowners-association-act-title-9-section-1141"
       ],

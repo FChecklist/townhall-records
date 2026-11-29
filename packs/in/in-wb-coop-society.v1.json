@@ -70,11 +70,7 @@
       "meeting_type": "annual-general-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":21}",
-      "typed": {
-        "kind": "days",
-        "min": 21,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://faolex.fao.org/docs/pdf/IND171102.pdf",
         "https://cooperation.wb.gov.in/assets/pdf/public/WBCS"
@@ -245,10 +241,7 @@
       "meeting_type": null,
       "status": "value",
       "text": "3",
-      "typed": {
-        "kind": "number",
-        "value": 3
-      },
+      "typed": null,
       "source_urls": [
         "https://cooperation.wb.gov.in/assets/pdf/public/WBCS"
       ],

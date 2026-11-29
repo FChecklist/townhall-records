@@ -135,11 +135,7 @@
       "meeting_type": "special-general-meeting-for-committee-election-primary-socie",
       "status": "value",
       "text": "7",
-      "typed": {
-        "kind": "days",
-        "min": 7,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.py.gov.in/sites/default/files/cooprules1973.pdf"
       ],

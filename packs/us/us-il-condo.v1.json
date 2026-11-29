@@ -49,11 +49,7 @@
       "meeting_type": "annual",
       "status": "value",
       "text": "{\"delivery\":\"written notice; electronic only if the condominium documents expressly permit it\",\"max\":30,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": 30
-      },
+      "typed": null,
       "source_urls": [
         "https://www.hopb.co/illinois-condominium-property-act-765-ilcs-605"
       ],
@@ -95,11 +91,7 @@
       "meeting_type": "special",
       "status": "value",
       "text": "{\"delivery\":\"written notice; electronic only if the condominium documents expressly permit it\",\"max\":30,\"min\":10}",
-      "typed": {
-        "kind": "days",
-        "min": 10,
-        "max": 30
-      },
+      "typed": null,
       "source_urls": [
         "https://www.hopb.co/illinois-condominium-property-act-765-ilcs-605"
       ],

@@ -68,11 +68,7 @@
       "meeting_type": "annual-general-meeting",
       "status": "value",
       "text": "{\"max\":null,\"min\":14,\"note\":\"notice must reasonably be expected to be received at least 14 days before; 21 days if an unopposed or unanimous resolution is proposed\"}",
-      "typed": {
-        "kind": "days",
-        "min": 14,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.legislation.act.gov.au/View/GetHTMLFile/a/2011-41/current/html/2011-41.html"
       ],
@@ -114,11 +110,7 @@
       "meeting_type": "general-meeting-other",
       "status": "value",
       "text": "{\"max\":null,\"min\":14,\"note\":\"21 days for unopposed/unanimous resolutions\"}",
-      "typed": {
-        "kind": "days",
-        "min": 14,
-        "max": null
-      },
+      "typed": null,
       "source_urls": [
         "https://www.legislation.act.gov.au/View/GetHTMLFile/a/2011-41/current/html/2011-41.html"
       ],
