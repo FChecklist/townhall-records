@@ -1,0 +1,79 @@
+// Types for the signoff module. No dependencies.
+
+export type RequestStatus = "OPEN" | "FINAL";
+export type InvitationState = "pending" | "used" | "declined" | "locked";
+export type RowAction = "sign" | "decline";
+
+export interface SignoffRequest {
+  id: string;
+  title: string;
+  docFingerprint: string; // SHA-256 hex of the document
+  threshold: number; // N
+  signers: string[]; // M people, normalised e-mail IDs
+  createdAt: string; // ISO time
+  status: RequestStatus;
+  headHash: string; // hash of the newest row (or genesis hash)
+  rowCount: number;
+}
+
+export interface Invitation {
+  requestId: string;
+  person: string;
+  tokenHash: string; // SHA-256 of the link token (token itself is never stored)
+  codeSalt: string; // per-request random salt (hex)
+  codeHash: string; // SHA-256(salt:code), the code itself is never stored
+  expiresAt: number; // ms since epoch
+  attempts: number; // wrong attempts so far
+  maxAttempts: number;
+  state: InvitationState;
+}
+
+export interface SignatureRow {
+  requestId: string;
+  seq: number; // 0-based position in the chain
+  action: RowAction;
+  person: string;
+  at: string; // ISO time
+  docFingerprint: string;
+  codeProof: string; // equals the invitation codeHash; proves a code was used, never reveals it
+  prevHash: string;
+  hash: string;
+}
+
+export interface SignoffStore {
+  putRequest(r: SignoffRequest): Promise<void>;
+  getRequest(id: string): Promise<SignoffRequest | undefined>;
+  setStatus(id: string, status: RequestStatus): Promise<void>;
+  putInvitation(i: Invitation): Promise<void>;
+  getInvitationByTokenHash(h: string): Promise<Invitation | undefined>;
+  listInvitations(requestId: string): Promise<Invitation[]>;
+  /** Atomic: moves pending -> to. Returns false if it was not pending (replay). */
+  claimInvitation(tokenHash: string, to: "used" | "declined"): Promise<boolean>;
+  /** Atomic: counts one wrong attempt, locks at maxAttempts. Returns the updated invitation. */
+  addWrongAttempt(tokenHash: string): Promise<Invitation | undefined>;
+  /** Atomic: appends only if row.prevHash is the current head and row.seq the current count. */
+  appendRow(row: SignatureRow): Promise<boolean>;
+  listRows(requestId: string): Promise<SignatureRow[]>;
+}
+
+export interface OutgoingMessage {
+  to: string;
+  subject: string;
+  body: string;
+  link: string;
+  code: string; // shown here once so the caller can send it; the module never stores it
+}
+
+export type RefusalReason =
+  | "invalid-link"
+  | "already-used"
+  | "locked"
+  | "expired"
+  | "request-final"
+  | "wrong-person"
+  | "wrong-code"
+  | "stale-document";
+
+export type Outcome =
+  | { ok: true; row: SignatureRow; status: RequestStatus }
+  | { ok: false; reason: RefusalReason; message: string; attemptsLeft?: number };
