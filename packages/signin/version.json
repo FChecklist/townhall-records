@@ -1,0 +1,15 @@
+{
+  "product": "Townhall Records shared sign-in package (packages/signin)",
+  "version": "0.1.0",
+  "releasedAt": "",
+  "releasedAtIST": "",
+  "commit": "a8cf1bc",
+  "deployed": false,
+  "changes": [
+    {
+      "version": "0.1.0",
+      "releasedAt": "",
+      "notes": "First slice of the shared sign-in: 6-digit code for an e-mail ID, signed session token with a public key set, roles per society. Not deployed and not wired into the live app."
+    }
+  ]
+}

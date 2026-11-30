@@ -2,6 +2,8 @@
 
 ## 0.1.0 - release date: (blank, not deployed)
 
+Version file: `packages/signin/version.json` (commit `a8cf1bc`, release date blank until deployed).
+
 First slice of the shared sign-in (TR-2). A new package; the live app's sign-in is unchanged.
 
 - Request and check a 6-digit code for an e-mail ID: salted scrypt hash, 10-minute default expiry, attempts counted atomically BEFORE the check, rate limits per e-mail ID and per address, same answer for known and unknown IDs. Store and mail sender are interfaces; no real sender.
