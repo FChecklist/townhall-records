@@ -60,7 +60,7 @@ describe("every local link and asset in site/ resolves", () => {
     test(f, () => {
       const t = read(f);
       for (const m of t.matchAll(/(?:href|src)="([^"]+)"/g)) {
-        const u = (m[1] ?? "").split("#")[0].split("?")[0];
+        const u = (m[1] ?? "").split("#")[0]!.split("?")[0]!;
         if (!u || /^(https?:|tel:|mailto:|data:)/.test(u)) continue;
         expect(u.startsWith("/")).toBe(true);
         const name = u.slice(1);
