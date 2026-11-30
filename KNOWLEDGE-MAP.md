@@ -14,7 +14,7 @@ Written by BOSS for every repository, so any session knows what is done and what
 ## Version
 
 - What this repository is: the **Meetings and Elections product** (Townhall Records) for AOA, RWA and HOA societies. It is neither a Corporate Game nor a shared tool.
-- Current version: **0.2.0** (27 Oct 2026). Work done after that (29 Oct, 2 Nov, 14 Nov 2026) is not yet versioned or deployed; see "Not yet versioned" in CHANGELOG.md. Give it a number in the pull request that deploys it.
+- Current version: **0.3.1** (not released; adds a real 404 page and /health; the live page is 0.3.0). 0.3.0 was (28 Nov 2026; new home page hero with the four products, offline/online and paper/paperless chips and three promises; 0.2.2 was 25 Nov 2026; home page content rewritten from the association's point of view; 0.2.1 added the small mark १३९). Work done after that (29 Oct, 2 Nov, 14 Nov 2026) is not yet versioned or deployed; see "Not yet versioned" in CHANGELOG.md. Give it a number in the pull request that deploys it.
 - Where the version lives: `apps/api/public/version.json` (served at /version.json once deployed), with notes in `CHANGELOG.md` at the repo root. The older in-app file `apps/api/public/release.json` (read by the What's new page) is still kept in step.
 - The shared `signin` package keeps its own version file, `packages/signin/version.json` (0.1.0, commit `a8cf1bc`, not deployed), with notes in `packages/signin/CHANGELOG.md`.
 - How to bump: for every deployed change, raise MAJOR.MINOR.PATCH, add the entry to CHANGELOG.md, update version.json (and release.json) and this section, all in the same pull request.

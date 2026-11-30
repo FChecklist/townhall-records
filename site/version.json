@@ -1,0 +1,7 @@
+{
+  "product": "Townhall Records home page",
+  "version": "0.3.1",
+  "releasedAt": "",
+  "releasedAtIST": "",
+  "notes": "Adds a real 404 page for unknown paths and a /health page. Marketing text unchanged. Previous version 0.3.0 (28 Nov 2026): new home page hero."
+}
