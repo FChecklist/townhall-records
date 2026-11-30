@@ -6,7 +6,13 @@ The live version file is `apps/api/public/version.json`. The older in-app releas
 
 Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry here, an updated `version.json` and an updated `KNOWLEDGE-MAP.md`, all in the same pull request.
 
-## 0.3.2 - release date: (blank, not released)
+## 0.3.3 - release date: 2026-12-01
+
+Home page 0.3.3: `site/version.json` carries a release date (it was empty) and `/health` reports 0.3.3. No page text change. The version test now accepts a filled date.
+
+Deploy of the home page: `wrangler pages deploy site --project-name townhall-site --branch main` from the repo root.
+
+## 0.3.2 - release date: 2026-11-30 (deployment 7ec81b81, rollback 8276ca6b)
 
 Home page 0.3.2: llms.txt and honest availability wording.
 
@@ -19,7 +25,7 @@ Home page 0.3.2: llms.txt and honest availability wording.
 - Not changed: present-tense descriptions of what the product does (meta description, cards, steps) and the sample record, which is labelled as an illustration.
 - KNOWLEDGE-MAP version line tidied. Tests: `apps/api/test/site-health.test.ts` (llms.txt links resolve, header set, no "your", no checkbox).
 
-## 0.3.1 - release date: (blank, not released)
+## 0.3.1 - release date: 2026-11-30 (deployment 8276ca6b, rollback 82701076)
 
 Home page 0.3.1: honest 404 and a /health page (TR-1). The marketing text is unchanged.
 

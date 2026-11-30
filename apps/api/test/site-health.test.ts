@@ -14,7 +14,7 @@ describe("health.json", () => {
     expect(h.homePageVersion).toBe(v.version);
     expect(readFileSync(join(root, "CHANGELOG.md"), "utf8")).toContain(`## ${v.version}`);
     expect(readFileSync(join(root, "KNOWLEDGE-MAP.md"), "utf8")).toContain(`**${v.version}**`);
-    expect(v.releasedAt).toBe("");
+    expect(v.releasedAt).toMatch(/^(|\d{4}-\d{2}-\d{2})$/);
   });
   test("lists the four products, each not live yet, no check claimed", () => {
     expect(h.products.map((p: { name: string }) => p.name)).toEqual([
