@@ -9,6 +9,7 @@ Written by BOSS for every repository, so any session knows what is done and what
 - Runs at: townhall-records.com
 
 - Status: Engine and screens built; the voter-list preview is tested; nothing new is live yet.
+- Shared building blocks in `packages/` (none wired into the live app yet): `signoff` (TR-5, 0.6.1), the rule-pack registry (TR-4, `packs/`), and `signin` (TR-2 first slice, 0.1.0: one e-mail-ID sign-in for the five products; design and open decisions in `docs/SIGNIN.md`; the way the token reaches each product, a D1 store and the HTTP routes are still open).
 
 ## Version
 

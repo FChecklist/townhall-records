@@ -18,15 +18,21 @@
       "name": "@aoa-rwa/engine",
       "version": "0.1.0",
     },
+    "packages/signin": {
+      "name": "@townhall/signin",
+      "version": "0.1.0",
+    },
     "packages/signoff": {
       "name": "@townhall/signoff",
-      "version": "0.6.0",
+      "version": "0.6.1",
     },
   },
   "packages": {
     "@aoa-rwa/api": ["@aoa-rwa/api@workspace:apps/api"],
 
     "@aoa-rwa/engine": ["@aoa-rwa/engine@workspace:packages/engine"],
+
+    "@townhall/signin": ["@townhall/signin@workspace:packages/signin"],
 
     "@townhall/signoff": ["@townhall/signoff@workspace:packages/signoff"],
 

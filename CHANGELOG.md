@@ -22,6 +22,7 @@ Rule-pack registry (TR-4). Research, not legal advice.
 
 This work is in the code but has no version number yet. Give it one (suggested 0.3.0) in the pull request that deploys it.
 
+- 30 Nov 2026: new shared package `packages/signin` 0.1.0 (TR-2 first slice: e-mail-ID code sign-in, signed session token, roles per society, sign-out). Not wired into the app, not deployed; `version.json` not changed. See `docs/SIGNIN.md` and `packages/signin/CHANGELOG.md`.
 - 14 Nov 2026: added the knowledge map (what this repository is for and what the other repositories are for).
 - 2 Nov 2026: Team Desk, one common page for Organizer, Host/Co-host and Attendance Monitor; parts a role may not use are greyed out, with the reason written out; works on a phone.
 - 2 Nov 2026: a meeting's title or place can be edited; after the notice, the change is mailed to flat holders who have an e-mail on the list, with the old and the new words.
