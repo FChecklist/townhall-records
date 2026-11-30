@@ -23,7 +23,7 @@ export interface Invitation {
   codeSalt: string; // random salt (hex), one per invitation
   codeHash: string; // scrypt(code, salt) hex; the code itself is never stored
   expiresAt: number; // ms since epoch
-  attempts: number; // wrong attempts so far
+  attempts: number; // code attempts claimed so far (counted before the code is checked)
   maxAttempts: number;
   state: InvitationState;
 }
@@ -45,6 +45,8 @@ export type AppendResult =
   | { result: "conflict" }
   | { result: "final" };
 
+export type AttemptClaim = { granted: true; attemptsLeft: number } | { granted: false };
+
 export interface SignoffStore {
   putRequest(r: SignoffRequest): Promise<void>;
   getRequest(id: string): Promise<SignoffRequest | undefined>;
@@ -53,8 +55,18 @@ export interface SignoffStore {
   listInvitations(requestId: string): Promise<Invitation[]>;
   /** Atomic: moves pending -> to. Returns false if it was not pending (replay). */
   claimInvitation(tokenHash: string, to: "used" | "declined"): Promise<boolean>;
-  /** Atomic: counts one wrong attempt, locks at maxAttempts. Returns the updated invitation. */
-  addWrongAttempt(tokenHash: string): Promise<Invitation | undefined>;
+  /**
+   * ATOMIC, and called BEFORE the code is checked. In ONE step (in a real database a single
+   * conditional update, e.g. `UPDATE ... SET attempts = attempts + 1 WHERE token_hash = ? AND
+   * state = 'pending' AND attempts < max_attempts`, granted when exactly one row changed):
+   * if the invitation is pending and attempts < maxAttempts, add 1 to attempts and return
+   * { granted: true, attemptsLeft: maxAttempts - attempts (after adding) };
+   * otherwise change nothing and return { granted: false }.
+   * It must never be a read followed by a separate write. There is no separate "locked" write: an invitation that is still pending with attempts >= maxAttempts counts as locked (a guess that is still being checked must be able to finish). A slot is never given back: not after
+   * a correct code, not after an error later on. Then parallel callers can never test more
+   * codes than maxAttempts.
+   */
+  claimAttempt(tokenHash: string): Promise<AttemptClaim>;
   /** Atomic: moves used/declined back to pending, only if it is still in state `from`. Used when the row could not be written. */
   releaseInvitation(tokenHash: string, from: "used" | "declined"): Promise<boolean>;
   /**

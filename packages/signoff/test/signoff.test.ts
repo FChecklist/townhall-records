@@ -10,8 +10,8 @@ const DOC = "Minutes of the town hall, version 1";
 const FP = fingerprintDocument(DOC);
 const PEOPLE = ["ann@example.org", "bob@example.org", "cy@example.org"] as const;
 
-async function setup(opts: { threshold?: number; maxAttempts?: number; ttlMs?: number } = {}) {
-  const store = new MemoryStore();
+async function setup(opts: { threshold?: number; maxAttempts?: number; ttlMs?: number; store?: MemoryStore } = {}) {
+  const store = opts.store ?? new MemoryStore();
   const { request, messages } = await createRequest({
     store, title: "Town hall result", docFingerprint: FP, signers: [...PEOPLE],
     threshold: opts.threshold ?? 2, baseUrl: "https://example.org/sign", now: T0,
@@ -490,5 +490,88 @@ describe("code proof is salted per invitation and slow to guess", () => {
     const t = performance.now();
     await hashCode("aa".repeat(16), "123456");
     expect(performance.now() - t).toBeGreaterThan(5);
+  });
+});
+
+// ---- Parallel calls against a store with artificial async delays (0.6.1) ----
+// Every store call waits a little BEFORE it runs, so parallel callers interleave between their
+// reads and writes. The store's own operations stay atomic, as the contract requires.
+function slowStore(): MemoryStore {
+  const inner = new MemoryStore();
+  return new Proxy(inner, {
+    get(t, k, r) {
+      const v = Reflect.get(t, k, r);
+      if (typeof v !== "function") return v;
+      return async (...a: unknown[]) => {
+        await new Promise((res) => setTimeout(res, 3)); // same delay for every call: timers fire in call order, so runs are deterministic
+        return v.apply(t, a);
+      };
+    },
+  });
+}
+const setupSlow = (opts: { threshold?: number; maxAttempts?: number } = {}) => setup({ ...opts, store: slowStore() });
+const wrongOf = (code: string) => (code === "000000" ? "111111" : "000000");
+
+describe("parallel calls (race checks)", () => {
+  test("10 parallel wrong guesses test at most maxAttempts codes", async () => {
+    const { store, by, request } = await setupSlow({ maxAttempts: 3 });
+    const a = by(PEOPLE[0]);
+    const rs = await Promise.all(Array.from({ length: 10 }, () => go(store, { ...a, code: wrongOf(a.code) })));
+    const tested = rs.filter((r) => !r.ok && r.reason === "wrong-code").length;
+    expect(tested).toBeLessThanOrEqual(2); // 3rd slot is the one that locks
+    expect(rs.filter((r) => !r.ok && r.reason === "locked").length).toBeGreaterThanOrEqual(8);
+    const inv = (await store.listInvitations(request.id)).find((v) => v.person === a.person)!;
+    expect(inv.attempts).toBe(3);
+    expect(inv.state).toBe("pending"); // locked is derived from attempts >= max
+  });
+  test("the right code is the 10th of 10 parallel guesses: it is refused", async () => {
+    const { store, by } = await setupSlow({ maxAttempts: 3 });
+    const a = by(PEOPLE[0]);
+    const calls = Array.from({ length: 10 }, (_, i) => go(store, { ...a, code: i === 9 ? a.code : wrongOf(a.code) }));
+    const rs = await Promise.all(calls);
+    expect(rs[9]).toMatchObject({ ok: false, reason: "locked" });
+    expect(rs.some((r) => r.ok)).toBe(false);
+  });
+  test("the right code within the limit still signs, even among parallel wrong guesses", async () => {
+    const { store, by } = await setupSlow({ maxAttempts: 3 });
+    const a = by(PEOPLE[0]);
+    const calls = Array.from({ length: 10 }, (_, i) => go(store, { ...a, code: i === 0 ? a.code : wrongOf(a.code) }));
+    const rs = await Promise.all(calls);
+    expect(rs[0]!.ok).toBe(true);
+    expect(rs.filter((r) => r.ok).length).toBe(1);
+  });
+  test("an error while checking the code does not give the slot back", async () => {
+    const { store, by } = await setupSlow({ maxAttempts: 2 });
+    const a = by(PEOPLE[0]);
+    const boom = { toString() { throw new Error("boom"); } } as unknown as string;
+    await expect(go(store, { ...a, code: boom })).rejects.toThrow("boom");
+    await expect(go(store, { ...a, code: boom })).rejects.toThrow("boom");
+    expect(await go(store, a)).toMatchObject({ ok: false, reason: "locked" });
+  });
+  test("the same link used 6 times in parallel signs exactly once", async () => {
+    const { store, by, request } = await setupSlow({ threshold: 3, maxAttempts: 20 });
+    const a = by(PEOPLE[0]);
+    const rs = await Promise.all(Array.from({ length: 6 }, () => go(store, a)));
+    expect(rs.filter((r) => r.ok).length).toBe(1);
+    expect(rs.filter((r) => !r.ok && r.reason === "already-used").length).toBe(5);
+    expect((await store.listRows(request.id)).length).toBe(1);
+  });
+  test("sign and decline with the same link in parallel: exactly one row", async () => {
+    const { store, by, request } = await setupSlow({ threshold: 3, maxAttempts: 20 });
+    const a = by(PEOPLE[0]);
+    const rs = await Promise.all([
+      go(store, a), decline({ store, ...a, now: T0 + 1000 }), go(store, a), decline({ store, ...a, now: T0 + 1000 }),
+    ]);
+    expect(rs.filter((r) => r.ok).length).toBe(1);
+    expect((await store.listRows(request.id)).length).toBe(1);
+    expect((await verifyRequest(store, request.id)).ok).toBe(true);
+  });
+  test("3 people sign in parallel with threshold 2: only 2 signatures, chain verifies", async () => {
+    const { store, by, request } = await setupSlow({ threshold: 2 });
+    const rs = await Promise.all(PEOPLE.map((p) => go(store, by(p))));
+    expect(rs.filter((r) => r.ok).length).toBe(2);
+    expect(rs.filter((r) => !r.ok && r.reason === "request-final").length).toBe(1);
+    expect((await store.getRequest(request.id))!.status).toBe("FINAL");
+    expect((await verifyRequest(store, request.id)).ok).toBe(true);
   });
 });

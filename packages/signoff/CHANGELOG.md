@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.6.1 - release date: (blank, not deployed)
+
+Security fix: the wrong-code limit was not strict under parallel guesses (the attempt was counted after the code was checked, so a burst could test more than `maxAttempts` codes).
+
+- New store operation `claimAttempt(tokenHash)` replaces `addWrongAttempt`. It is called BEFORE the code is checked and must be one atomic conditional update; contract documented in `src/types.ts` and the README. N parallel guesses can now test at most `maxAttempts` codes. A correct code within the limit still works.
+- The slot is never given back (not after an error while checking either).
+- Locked is derived: a pending invitation with `attempts >= maxAttempts` is locked (no separate lock write, so a correct guess already in flight can finish).
+- Checked for the same race, found sound (atomic store steps), no change: same link signed twice in parallel, sign vs decline on one link, threshold counting under parallel signs. No resend / new-code function exists in the package, so no counter reset to bound.
+- Breaking for store implementers: implement `claimAttempt`, drop `addWrongAttempt`.
+- 7 tests added (parallel calls, store with artificial async delays): 3 red on the old code, 4 are guards that pass on both.
+
 ## 0.6.0 - release date: (blank, not deployed)
 
 First version of the shared signoff module (TR-5).
