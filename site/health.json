@@ -1,6 +1,6 @@
 {
   "service": "townhall-records.com home page",
-  "homePageVersion": "0.3.2",
+  "homePageVersion": "0.3.3",
   "note": "A fixed file checked in with the site. It states what is known when the site is built; the site makes no live check of anything.",
   "products": [
     { "name": "Voter List Management", "state": "not live yet" },

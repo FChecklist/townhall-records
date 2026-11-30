@@ -1,7 +1,7 @@
 {
   "product": "Townhall Records home page",
-  "version": "0.3.2",
-  "releasedAt": "",
-  "releasedAtIST": "",
-  "notes": "Adds llms.txt for AI assistants and makes the \"Try it now. It works.\" line true: the four products are not open to the public yet. Previous 0.3.1 added the 404 page and /health; 0.3.0 (28 Nov 2026) was the new hero."
+  "version": "0.3.3",
+  "releasedAt": "2026-12-01",
+  "releasedAtIST": "2026-12-01 IST",
+  "notes": "0.3.3 fills in the release date; pages unchanged. 0.3.2 added llms.txt for AI assistants and made the \"Try it now. It works.\" line true: the four products are not open to the public yet. Previous 0.3.1 added the 404 page and /health; 0.3.0 (28 Nov 2026) was the new hero."
 }
