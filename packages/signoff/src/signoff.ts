@@ -122,18 +122,23 @@ async function respond(i: RespondInput, action: RowAction): Promise<Outcome> {
   const inv = await store.getInvitationByTokenHash(tokenHash);
   if (!inv) return refuse("invalid-link");
   if (inv.state === "used" || inv.state === "declined") return refuse("already-used");
-  if (inv.state === "locked") return refuse("locked");
+  if (inv.state === "locked" || inv.attempts >= inv.maxAttempts) return refuse("locked");
   if (i.now >= inv.expiresAt) return refuse("expired");
   const req = await store.getRequest(inv.requestId);
   if (!req) return refuse("invalid-link");
   if (req.status === "FINAL") return refuse("request-final");
   if (normalizeEmail(i.person ?? "") !== inv.person) return refuse("wrong-person");
 
+  // Claim an attempt slot BEFORE looking at the code. Parallel guesses each need their own slot,
+  // so never more than maxAttempts codes are tested. The slot is never handed back (not even if
+  // the check below throws), so an attacker cannot get extra guesses by causing errors.
+  const slot = await store.claimAttempt(tokenHash);
+  if (!slot.granted) return refuse("locked");
+
   const code = String(i.code ?? "").replace(/\s/g, "");
   if (!/^\d{6}$/.test(code) || !safeEqualHex(await hashCode(inv.codeSalt, code), inv.codeHash)) {
-    const after = await store.addWrongAttempt(tokenHash);
-    if (after?.state === "locked") return refuse("locked");
-    return refuse("wrong-code", { attemptsLeft: after ? after.maxAttempts - after.attempts : 0 });
+    if (slot.attemptsLeft <= 0) return refuse("locked");
+    return refuse("wrong-code", { attemptsLeft: slot.attemptsLeft });
   }
 
   if (action === "sign" && i.currentFingerprint !== req.docFingerprint) return refuse("stale-document");
@@ -216,8 +221,8 @@ export async function report(store: SignoffStore, requestId: string, now: number
   const invs = await store.listInvitations(requestId);
   const signed = rows.filter((r) => r.action === "sign").map((r) => ({ person: r.person, at: r.at }));
   const declined = rows.filter((r) => r.action === "decline").map((r) => ({ person: r.person, at: r.at }));
-  const pend = invs.filter((v) => v.state === "pending");
-  const locked = invs.filter((v) => v.state === "locked").map((v) => v.person);
+  const pend = invs.filter((v) => v.state === "pending" && v.attempts < v.maxAttempts);
+  const locked = invs.filter((v) => v.state === "locked" || (v.state === "pending" && v.attempts >= v.maxAttempts)).map((v) => v.person);
   const expired = pend.filter((v) => now >= v.expiresAt).map((v) => v.person);
   const waiting = pend.filter((v) => now < v.expiresAt).map((v) => v.person);
   const verification = await verifyRequest(store, requestId);

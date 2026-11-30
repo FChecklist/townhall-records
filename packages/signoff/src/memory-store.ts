@@ -1,4 +1,4 @@
-import type { AppendResult, Invitation, SignatureRow, SignoffRequest, SignoffStore } from "./types";
+import type { AppendResult, AttemptClaim, Invitation, SignatureRow, SignoffRequest, SignoffStore } from "./types";
 
 /** In-memory store, for tests and small tools. Single process only. */
 export class MemoryStore implements SignoffStore {
@@ -25,12 +25,12 @@ export class MemoryStore implements SignoffStore {
     i.state = to;
     return true;
   }
-  async addWrongAttempt(tokenHash: string) {
+  // No await inside: the check and the increment are one step.
+  async claimAttempt(tokenHash: string): Promise<AttemptClaim> {
     const i = this.invitations.get(tokenHash);
-    if (!i) return undefined;
+    if (!i || i.state !== "pending" || i.attempts >= i.maxAttempts) return { granted: false };
     i.attempts += 1;
-    if (i.attempts >= i.maxAttempts && i.state === "pending") i.state = "locked";
-    return structuredClone(i);
+    return { granted: true, attemptsLeft: i.maxAttempts - i.attempts };
   }
   async releaseInvitation(tokenHash: string, from: "used" | "declined") {
     const i = this.invitations.get(tokenHash);
