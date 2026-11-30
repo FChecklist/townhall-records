@@ -70,3 +70,33 @@ describe("every local link and asset in site/ resolves", () => {
     });
   }
 });
+
+describe("llms.txt", () => {
+  const t = read("llms.txt");
+  test("served as text/plain utf-8", () => {
+    const b = read("_headers").split(/\n\s*\n/).find((x) => x.startsWith("/llms.txt\n")) ?? "";
+    expect(b).toContain("Content-Type: text/plain; charset=utf-8");
+  });
+  test("every link is absolute on the real domain and resolves", () => {
+    const urls = [...t.matchAll(/https:\/\/[^\s)]+/g)].map((m) => m[0]);
+    expect(urls.length).toBeGreaterThan(0);
+    const routes = new Set(["/health"]);
+    for (const u of urls) {
+      const p = new URL(u).pathname;
+      expect(new URL(u).host).toBe("townhall-records.com");
+      const name = p.slice(1);
+      const ok = p === "/" || routes.has(p) || existsSync(join(site, name)) || existsSync(join(site, name + ".html"));
+      expect(ok ? u : `MISSING ${u}`).toBe(u);
+    }
+  });
+  test("says the products are not open yet, matches /health, no 'your', no checkbox", () => {
+    expect(t).toContain("not open to the public yet");
+    expect(read("index.html")).not.toContain("It works. <em>");
+    expect(t).not.toMatch(/\byour\b/i);
+    expect(t).not.toMatch(/\[[ x]\]/);
+  });
+  test("prices match the home page", () => {
+    const home = read("index.html");
+    for (const s of ["Rs 499", "Rs 1,499", "USD 5", "USD 15"]) { expect(t).toContain(s); expect(home).toContain(s); }
+  });
+});

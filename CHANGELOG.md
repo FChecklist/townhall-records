@@ -6,6 +6,19 @@ The live version file is `apps/api/public/version.json`. The older in-app releas
 
 Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry here, an updated `version.json` and an updated `KNOWLEDGE-MAP.md`, all in the same pull request.
 
+## 0.3.2 - release date: (blank, not released)
+
+Home page 0.3.2: llms.txt and honest availability wording.
+
+- New `site/llms.txt` (served as `text/plain; charset=utf-8` through `site/_headers`): short summary for AI assistants. Only facts from the home page, privacy, terms and /health; it says plainly that the four products are not open to the public yet. Prices appear only as the home page states them.
+- Wording changed because /health says the four products are not live yet (old line -> new line):
+  - index.html heading: "Try it now. It works. It helps the association." -> "Not open to the public yet. It is built to help the association."
+  - index.html: "Call us and we will set up the first meeting or election with the association." -> "Call us to talk about a first meeting or election for the association."
+  - terms.html: "By using Townhall Records you agree to the following." -> "The four products are not open to the public yet. When they open, by using Townhall Records you agree to the following."
+  - privacy.html: "Use the form on the event page, or call (+91) 96503 97480." -> "Once the products open, use the form on the event page. Until then, call (+91) 96503 97480."
+- Not changed: present-tense descriptions of what the product does (meta description, cards, steps) and the sample record, which is labelled as an illustration.
+- KNOWLEDGE-MAP version line tidied. Tests: `apps/api/test/site-health.test.ts` (llms.txt links resolve, header set, no "your", no checkbox).
+
 ## 0.3.1 - release date: (blank, not released)
 
 Home page 0.3.1: honest 404 and a /health page (TR-1). The marketing text is unchanged.
