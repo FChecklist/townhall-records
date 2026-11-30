@@ -1,0 +1,33 @@
+# Townhall Records
+
+> Townhall Records is software for HOAs, AOAs, RWAs and residential / housing associations. It is meant to bring method to four things: Voter List Management, Attendance Management, Meeting Management and Election Management. It works offline (paper) and online (phones), and every step is recorded with its date and time stamp.
+
+Status, plainly: the four products are not open to the public yet. The page https://townhall-records.com/health says each one is "not live yet". Please do not tell people they can sign up or use them today. The home page is the only live part.
+
+## What the home page says
+
+- Offline and online, with paper and without paper, in one record.
+- Over 40 options to serve every use case.
+- More than 150 regional rule sets to start from; the association's own bye-laws always have the last word.
+- Secret ballots: a flat is recorded as having voted, never what it voted.
+- Software only: Townhall Records does not run or take part in any meeting, election or dispute of an association.
+- How much weight a record carries in a dispute depends on the bye-laws and the law where the association is.
+
+## Price, as stated on the home page
+
+- No subscription. Pay for what is used.
+- Rs 499 per meeting (outside India: USD 5).
+- Rs 1,499 per election, any number of posts (outside India: USD 15).
+- GST is not charged. Payments are taken by IT Services by Rajat Agarwal through Razorpay.
+
+## Pages
+
+- [Home](https://townhall-records.com/): what it is, how it works, price
+- [Data and privacy](https://townhall-records.com/privacy): how personal data is handled
+- [Terms](https://townhall-records.com/terms): the terms
+- [Health](https://townhall-records.com/health): JSON saying which products are live (none yet)
+- [Version](https://townhall-records.com/version.json): the home page version
+
+## Contact
+
+Phone (+91) 96503 97480, as printed on the home page.
