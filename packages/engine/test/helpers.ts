@@ -8,9 +8,10 @@ export const PACKS = loadAllPacks(rulePacks);
 let keyP: Promise<KeyMaterial> | null = null;
 export const testKey = () => (keyP ??= generateSigningKey());
 
-export const ORG = { pid: "p_org0000000000001", name: "Rajat Agarwal", email: "rajat.agarwal@example.org", phone: "9876543210" };
-export const HOST = { pid: "p_host000000000001", name: "Neha Gupta", email: "neha.gupta@example.org", phone: "9123456780" };
-export const OFFICER = { pid: "p_offr000000000001", name: "Sunil Verma", email: "sunil.verma@example.org", phone: "9988776655" };
+// Secret names carry one non-ASCII letter (after the 3 shown letters), so they cannot occur by chance inside random hex or base64 (hashes, signatures, keys); the "must not contain" scans stay exact.
+export const ORG = { pid: "p_org0000000000001", name: "Rajāt Agarwāl", email: "rajat.agarwal@example.org", phone: "9876543210" };
+export const HOST = { pid: "p_host000000000001", name: "Nehā Guptā", email: "neha.gupta@example.org", phone: "9123456780" };
+export const OFFICER = { pid: "p_offr000000000001", name: "Sunīl Vermā", email: "sunil.verma@example.org", phone: "9988776655" };
 export const PRIVATE_STRINGS = [ORG, HOST, OFFICER].flatMap((p) => [p.name, p.email, p.phone, ...p.name.split(" ")]);
 
 export class Scenario {

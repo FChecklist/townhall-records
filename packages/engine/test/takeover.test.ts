@@ -34,7 +34,7 @@ describe("check-in take-over", () => {
     const e = await s.add("checkin_takeover", { pid: HOST.pid, role: "host" }, { on: true, reason: "The Monitor is ill", by: HOST.pid });
     const m = buildReportModel(await s.state());
     expect(m.checkinTakeover).toEqual({ seq: e.entry.seq, ts: e.entry.ts, byName: expect.any(String), reason: "The Monitor is ill" });
-    expect(m.checkinTakeover!.byName).not.toContain("Neha Gupta"); expect(m.checkinTakeover!.byName.length).toBeGreaterThan(3); // the hidden form, never the full name
+    expect(m.checkinTakeover!.byName).not.toContain(HOST.name); expect(m.checkinTakeover!.byName.length).toBeGreaterThan(3); // the hidden form, never the full name
     expect(m.chronology.some((c) => /Took over the check-in from the Attendance Monitor \(the Monitor is absent\): The Monitor is ill/.test(c.what))).toBe(true);
     expect(m.accountability.some((a) => a.role === "Host" && /Took over the check-in/.test(a.what))).toBe(true);
     await s.add("checkin_takeover", { pid: HOST.pid, role: "host" }, { on: false, by: HOST.pid, reason: "The Monitor arrived" });
