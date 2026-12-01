@@ -21,6 +21,12 @@ const cfgOf = (c?: Partial<SigninConfig>): SigninConfig => {
   }
   return m;
 };
+// A store answer that is not a real count (undefined, NaN, string, null, object, negative, fractional, infinite)
+// must never read as "under the limit": refuse the same way a store failure does (the call rejects).
+const countOf = (n: unknown): number => {
+  if (typeof n !== "number" || !Number.isInteger(n) || n < 0) throw new Error("rate-limit store returned an invalid count");
+  return n;
+};
 const addrOf = (a: unknown) => (typeof a === "string" && a.length > 0 && a.length <= 100 ? a : "unknown");
 
 /**
@@ -40,8 +46,8 @@ export async function requestCode(p: {
   if (typeof now !== "number" || !Number.isFinite(now)) throw new Error("now must be a finite number");
   const email = normaliseEmail(rawEmail);
   if (!email) return { ok: false, reason: "bad_email", message: "Please type an e-mail ID such as name@example.org." };
-  const a = await p.store.hit(`req:addr:${addrOf(address)}`, now, cfg.windowMs);
-  const e = await p.store.hit(`req:email:${email}`, now, cfg.windowMs);
+  const a = countOf(await p.store.hit(`req:addr:${addrOf(address)}`, now, cfg.windowMs));
+  const e = countOf(await p.store.hit(`req:email:${email}`, now, cfg.windowMs));
   if (a > cfg.requestPerAddress || e > cfg.requestPerEmail) return { ok: false, reason: "slow_down", message: SLOW_DOWN_TEXT };
 
   const known = p.isKnown ? await p.isKnown(email) : true;
@@ -79,9 +85,9 @@ export async function verifyCode(p: {
   if (typeof now !== "number" || !Number.isFinite(now)) throw new Error("now must be a finite number");
   const no: CheckAnswer = { ok: false, reason: "not_accepted", message: NOT_ACCEPTED_TEXT };
   const email = normaliseEmail(rawEmail);
-  const a = await p.store.hit(`chk:addr:${addrOf(address)}`, now, cfg.windowMs);
+  const a = countOf(await p.store.hit(`chk:addr:${addrOf(address)}`, now, cfg.windowMs));
   if (!email) return no;
-  const e = await p.store.hit(`chk:email:${email}`, now, cfg.windowMs);
+  const e = countOf(await p.store.hit(`chk:email:${email}`, now, cfg.windowMs));
   if (a > cfg.checkPerAddress || e > cfg.checkPerEmail) return { ok: false, reason: "slow_down", message: SLOW_DOWN_TEXT };
   if (typeof code !== "string" || !/^\d{6}$/.test(code)) return no;
 

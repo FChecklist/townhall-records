@@ -1,4 +1,4 @@
-# signin (TR-2, version 0.1.0)
+# signin (TR-2, version 0.1.2)
 
 One e-mail-ID sign-in that the five products (voter list, attendance, meeting, election, records) can share. First slice: a dependency-free package, not wired into the live app. Design, open decision and what is not built: `docs/SIGNIN.md`.
 

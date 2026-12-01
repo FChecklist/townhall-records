@@ -20,7 +20,7 @@
     },
     "packages/signin": {
       "name": "@townhall/signin",
-      "version": "0.1.0",
+      "version": "0.1.2",
     },
     "packages/signoff": {
       "name": "@townhall/signoff",

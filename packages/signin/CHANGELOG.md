@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.2 - release date: 2026-12-01 (not deployed)
+
+Version file: `packages/signin/version.json` (commit `COMMIT`, release date 2026-12-01, `deployed: false`).
+
+Fail-closed fix for the rate-limit store, found before the package is wired in. The live app is unchanged.
+
+- `requestCode` and `verifyCode` now check what `store.hit()` answers. Only a non-negative whole number counts. Anything else (undefined, NaN, a string, null, an object or array, a negative, a fraction, Infinity, a boolean) makes the call reject with an error, the same way a store failure already does. Before, every comparison with such a value was false, so the limit was silently off. In `requestCode` no code is stored and no mail is sent; in `verifyCode` no attempt is claimed.
+- 25 new tests in `test/ratelimit.test.ts` (12 bad answers x both functions, plus a control). With the `src` change removed, 24 of the 25 fail (the control passes). Package total 201 tests, all pass.
+- Correction to the 0.1.1 note below: it says 53 of the 58 snapshot tests fail "with the `src` changes removed". Measured again on 2026-12-01 with `bun test test/snapshot.test.ts` after restoring `packages/signin/src` to the commit before `7ccd80a` (i.e. only that commit's `src` changes removed): 53 fail, 5 pass. The same 58 tests against the 0.1.0 `src` (commit `a8cf1bc`, before both 0.1.1 fixes) give 33 fail, 25 pass; that is the figure an audit reported. Both are right for their baseline; the 0.1.1 line now names its baseline.
+
+
 ## 0.1.1 - release date: (blank, not deployed)
 
 Version file: `packages/signin/version.json` (commit `7ccd80a`, release date blank until deployed).
@@ -14,7 +25,7 @@ Fail-closed fix, found before the package is wired in. The live app is unchanged
 - 67 new tests in `test/clock.test.ts`; with the fixes removed 33 of them fail.
 - Read once, use the snapshot: `checkToken` reads `now`, `maxLifetimeMs`, token, keys, issuer, audience and society exactly once; `verifySession`, `signOut`, `issueSession`, `revokePerson`, `requestCode`, `verifyCode` and `signIn` do the same and pass the snapshot on (signIn gives one `now` to both steps). Before, an object whose getter answered with a finite number first and NaN, undefined or a string later got `ok: true` for an expired or over-long token.
 - `liveRoles` must return a real array of known roles. A string (`"voter"`), an object with `includes()`, an array-like, a Set or an array with an unknown entry is refused: `verifySession` answers `check_failed`, `issueSession` answers `bad_input`. `isRevoked` must answer with a boolean, else `check_failed`.
-- 58 new tests in `test/snapshot.test.ts` (getter objects for each function, expired and over-long tokens, bad `liveRoles` values). With the `src` changes removed, 53 of the 58 fail (the other 5 are controls or were already safe). Package total 176 tests, all pass.
+- 58 new tests in `test/snapshot.test.ts` (getter objects for each function, expired and over-long tokens, bad `liveRoles` values). With the `src` of commit `7ccd80a` removed (restored to its parent `87b504c`), 53 of the 58 fail, measured by running `bun test test/snapshot.test.ts` (against the 0.1.0 `src` it is 33 of 58; the rest are controls or were already safe). Package total 176 tests, all pass.
 
 
 ## 0.1.0 - release date: (blank, not deployed)
