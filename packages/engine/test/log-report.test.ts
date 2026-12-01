@@ -166,7 +166,9 @@ describe("the public page / report", () => {
     await s.appoint(HOST, "host", ORG.pid); await s.appoint(OFFICER, "attendance_officer", HOST.pid);
     const st = await s.state(); const m2 = buildReportModel(st); const k = await testKey();
     const page = renderReportHtml(m2, s.entries, k.publicKeyRaw, k.kid);
-    for (const text of [html, page, JSON.stringify(model), JSON.stringify(s.entries), JSON.stringify(m2)]) {
+    // Signatures and keys are long random base64 tokens; a short name such as "Neha" shows up inside one by chance (about 1 run in 80 was flaky), so tokens of 40+ opaque characters are blanked first. Names in visible text are still checked.
+    const noOpaque = (t: string) => t.replace(/[A-Za-z0-9+/_=-]{40,}/g, " ");
+    for (const text of [html, page, JSON.stringify(model), JSON.stringify(s.entries), JSON.stringify(m2)].map(noOpaque)) {
       expect(scanPublic(text, { allow: ["REG/2020/118"], forbidden: PRIVATE_STRINGS })).toEqual([]);
     }
     expect(page).toContain("Raj****** Aga******");

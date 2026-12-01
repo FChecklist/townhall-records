@@ -49,7 +49,7 @@ describe("who verified the ID and who marked the attendance, with role, date and
     expect(page).toContain("Who verified the ID"); expect(page).toContain("Who marked the attendance");
     expect(page).toContain("ID (Aadhaar card) verified by <b>Sun****** Ver******</b> (Attendance Monitor)"); expect(page).toContain("Marked present by <b>Sun****** Ver******</b> (Attendance Monitor)");
     expect(page).toMatch(/<small>[A-Za-z]+ [^<]*\d{2}:\d{2}[^<]*<\/small>/); // a day, date and time
-    expect(page).toContain("Ani****** Kum****** Sha******"); expect(page).not.toContain("Anil Kumar"); expect(page).not.toContain("7391");
+    expect(page).toContain("Ani****** Kum****** Sha******"); expect(page).not.toContain("Anil Kumar"); expect(page).not.toMatch(/(?<![0-9a-f])7391(?![0-9a-f])/i); /* a standalone 7391 would be a leak; 7391 inside a hex hash in the page is chance (this made the test flaky) */
     expect(h.raw.query("SELECT doc_last4, doc_type FROM attendance WHERE flat_no='A-101'").get()).toEqual({ doc_last4: null, doc_type: "Aadhaar card" });
     expect(page).toContain("Who did what, and when"); const m = (await h.call("GET", `/api/events/${e.eid}`)).body.model;
     const mine = m.accountability.filter((a: any) => a.who === "Sun****** Ver******"); expect(mine.length).toBeGreaterThanOrEqual(2);

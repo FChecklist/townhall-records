@@ -6,6 +6,10 @@ The live version file is `apps/api/public/version.json`. The older in-app releas
 
 Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry here, an updated `version.json` and an updated `KNOWLEDGE-MAP.md`, all in the same pull request.
 
+## Unreleased / tests
+
+Tests only, no version change: the ledger webhook test stamps events from the harness clock instead of the real date (the site-summary test failed from 1 Dec 2026), and two chance-collision flakes are fixed (a 4-digit ID fragment or a short name matching inside a hash or signature).
+
 ## 0.3.3 - release date: 2026-12-01
 
 Home page 0.3.3: `site/version.json` carries a release date (it was empty) and `/health` reports 0.3.3. No page text change. The version test now accepts a filled date.
