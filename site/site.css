@@ -71,3 +71,7 @@ footer{background:var(--deep);color:#B6C3E0;font-size:14px;padding:28px 0}footer
 .pp{position:relative;padding-left:48px}.pp h2{color:var(--brass2);font-size:21px;margin:0 0 .15em}.pp p{margin:0;color:#E4EBF8;font-size:16px;line-height:1.5}
 .pp .pn{position:absolute;left:0;top:2px;width:34px;height:34px;border-radius:50%;background:var(--brass2);color:var(--deep);font:700 16px system-ui;display:flex;align-items:center;justify-content:center}
 @media(max-width:860px){.proof .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* home page 0.3.4: not-open-yet notice in the hero */
+.hero .soon{margin:0 0 16px;max-width:560px;background:rgba(255,255,255,.09);border-left:4px solid var(--brass2);border-radius:0 10px 10px 0;padding:10px 14px;color:#fff;font-size:16px;line-height:1.45}
+.hero .soon b{color:var(--brass2)}

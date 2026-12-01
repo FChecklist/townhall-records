@@ -10,6 +10,28 @@ Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry 
 
 Tests only, no version change: the ledger webhook test stamps events from the harness clock instead of the real date (the site-summary test failed from 1 Dec 2026).
 
+## 0.3.4 - release date: 2026-12-01 (not deployed)
+
+Home page 0.3.4: the product lines no longer read as if the service is running today. Text only; the sample record is unchanged (it is already labelled "Sample record" and "An illustration").
+
+- "Try it now" check: no such line remains anywhere in `site/` (index, 404, privacy, terms, llms.txt, meta, JSON-LD). It was removed in 0.3.2. The only mention left is the history note in `version.json` and this file.
+- Wording (old -> new), index.html:
+  - meta description, og:description and JSON-LD description: "Townhall Records helps HOAs, AOAs, RWAs and associations, ... Every entry is dated and timed. No software to buy, no subscription: you pay for what you use." -> "Townhall Records is built to help HOAs, AOAs, RWAs and associations, ... Not open to the public yet. When it opens, every entry will be dated and timed, with no software to buy and no subscription: you will pay for what you use."
+  - "Each step is recorded with its date and time stamp." -> "When it opens, each step will be recorded with its date and time stamp."
+  - "Over 40 options to serve every use case." (promise card) -> "Over 40 options to serve every use case, when it opens."
+  - "No subscription. Pay for what you use." -> "No subscription. When it opens, you pay for what you use."
+  - New line under "Everything an association runs": "This is what it will cover when it opens."
+  - "It follows the order the meeting already follows, ..." -> "When it opens, it will follow the order the meeting already follows, ..."
+  - Price note: "Payments are taken by IT Services ..." -> "These are the prices for when it opens. Payments will be taken by IT Services ..."
+- llms.txt: intro "It works offline (paper) and online (phones), and every step is recorded ..." -> "When it opens, it will work offline (paper) and online (phones), and every step will be recorded ..."; headings "What the home page says" and "Price, as stated on the home page" now say they are about when the products open; "Payments are taken" -> "Payments will be taken".
+- `docs/DEPLOY-NOTES.md`: new section on how `site/` is deployed (own Pages project `townhall-site`, no Git integration, record the current deployment id first, preview checks, rollback).
+- Second pass after an audit found present-tense product lines (text only; no prices, terms, payee or privacy meaning changed):
+  - New notice in the hero, under the audience line: "Not open to the public yet. This page describes how Townhall Records will work when it opens." (new `.hero .soon` rule in `site.css`; no button or checkbox).
+  - Old -> new, index.html: "brings method to" -> "will bring method to"; "It works both offline and online." -> "It will work both offline and online."; "answers these" -> "will answer these"; the four "Why" cards ("is written down", "is updated", "is published", "are done by the software") -> "will be ..."; the four "What it covers" cards (e.g. "Works offline, on paper ..." -> "It will work offline, on paper ..."; "Members are checked in" -> "Members will be checked in"); the three offline/online cards ("Members attend and vote" -> "Members will attend and vote"; "Some members in the room" -> "Some members can be in the room"); "All of it goes on" -> "will go on"; "has options that meet" -> "will have options to meet"; rule list ("sets" -> "will set"; "More than 150 regional rule sets to start from" -> "... are planned to start from"; "always have" -> "will always have"); heading "The association sets the rules" -> "will set"; the five Documentation lines and the "Voting is secret" card -> "will"; the six step cards -> "will"; price heading "You pay" -> "You will pay"; the "Six simple reasons" list ("It is simple", "are set", "Pay only when it is used", "it all goes") -> "will" forms.
+  - llms.txt: "150 regional rule sets" -> "are planned", "bye-laws always" -> "will always", "is recorded" -> "will be recorded", "Pay for what is used" -> "You will pay for what is used", "how it works" -> "how it will work".
+  - Left in the present tense on purpose: the labelled "Sample record" and its caption; "Designed for ...", "Not open to the public yet", "is built to help"; the price figures and the "These are the prices for when it opens" note; headings that are noun phrases; the legal note and the "software owned by" footer.
+- `apps/api/public/version.json` and `release.json` (0.3.0) and the package.json versions are not changed: the home page 0.3.1 to 0.3.3 releases did not change them either.
+
 ## 0.3.3 - release date: 2026-12-01
 
 Home page 0.3.3: `site/version.json` carries a release date (it was empty) and `/health` reports 0.3.3. No page text change. The version test now accepts a filled date.

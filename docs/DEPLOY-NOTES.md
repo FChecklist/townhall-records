@@ -10,3 +10,29 @@
 7. **Scheduler**: call `POST /api/internal/tick` (header `x-internal-secret`, and an `x-device-id`) at least once a MINUTE from the owner-only scheduler: it closes live events at their scheduled end and publishes the report (the 120-second promise depends on it). Call `POST /api/internal/anchor` once a day.
 8. Migrations in order: 0001 records, 0002 operational, 0003 access audit, 0004 freeze after publication, 0005 handshake + paper.
 9. Before any customer: complete the gates in `docs/CONFIDENCE.md` section 6.
+
+---
+
+## The home page (`site/`): how it is deployed (written, NOT executed here; deploy only on the owner's order)
+
+What the repo supports:
+
+- `site/` is plain static files (HTML, CSS, `_headers`, `_redirects`, `health.json`, `version.json`, `llms.txt`). There is no build step.
+- It is its own Cloudflare Pages project, `townhall-site`. It is **not** deployed by `scripts/deploy-pages.ps1`: that script deploys the app (`apps/api/public`, default project `aoa-rwa`) and must not be used for the home page.
+- The command, from the repo root, as recorded in `CHANGELOG.md` (0.3.3) and the owner's register:
+  `wrangler pages deploy site --project-name townhall-site --branch main`
+- There is no Git integration: pushing or merging does not deploy. Only this command publishes. (The "no Git integration" setting lives in the Cloudflare dashboard; the repo cannot show it, so this is from the register.)
+- `CHANGELOG.md` records, for each deployed home page version, the deployment id and the rollback id (for example 0.3.2: deployment `7ec81b81`, rollback `8276ca6b`). Keep doing that.
+
+Steps:
+
+1. **Before anything: record the current production deployment id** (the one that is live now), for example with `wrangler pages deployment list --project-name townhall-site`, and write it down. This is the rollback target. Do not deploy until it is written down.
+2. Run the gates from the repo root: `bun install`, typecheck, and the whole test suite. All must pass. Check that `site/version.json` and `site/health.json` carry the new version and that `CHANGELOG.md` and `KNOWLEDGE-MAP.md` agree (the test `apps/api/test/site-health.test.ts` checks this).
+3. **Preview first.** Deploy with a branch that is not `main` (for example `--branch preview-check`), so that Cloudflare gives a preview address and production does not change. On that address check:
+   - `/health` returns JSON, `Content-Type: application/json`, `Cache-Control: no-store`, and says each of the four products is "not live yet".
+   - `/privacy` (and `/terms`) open and read correctly.
+   - An unknown path (for example `/no-such-page`) shows the 404 page, with status 404 and `X-Robots-Tag: noindex`.
+   - Headers on `/`: `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`, `Content-Security-Policy` as in `site/_headers`. Also `/llms.txt` is `text/plain; charset=utf-8`, and `/version.json` shows the new version.
+4. Only after the preview is right, deploy to production with the command above.
+5. Repeat the same checks on `https://townhall-records.com`. Add the new deployment id (and the rollback id from step 1) to the `CHANGELOG.md` entry.
+6. **Rollback:** in the Cloudflare dashboard (Workers & Pages, `townhall-site`, Deployments), use "Rollback to this deployment" on the id recorded in step 1. The home page is static and holds no data, so rolling back loses nothing.
