@@ -2,7 +2,7 @@
 
 ## 0.1.1 - release date: (blank, not deployed)
 
-Version file: `packages/signin/version.json` (commit `87b504c`, release date blank until deployed).
+Version file: `packages/signin/version.json` (commit `7ccd80a`, release date blank until deployed).
 
 Fail-closed fix, found before the package is wired in. The live app is unchanged.
 
