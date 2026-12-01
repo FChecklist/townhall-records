@@ -8,7 +8,7 @@ Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry 
 
 ## Unreleased / tests
 
-Tests only, no version change: the ledger webhook test stamps events from the harness clock instead of the real date (the site-summary test failed from 1 Dec 2026), and two chance-collision flakes are fixed (a 4-digit ID fragment or a short name matching inside a hash or signature).
+Tests only, no version change: the ledger webhook test stamps events from the harness clock instead of the real date (the site-summary test failed from 1 Dec 2026), and two chance-collision flakes are fixed without weakening any privacy check: the strict assertions are kept (no "7391", scanPublic over the full text), and only the exact random values (hashes, signatures, signing key, key id, ids, the `acc` HMAC field, taken from the ledger entries and the key, never from the rendered page) are removed from the text before the check, so a leak anywhere else is still caught.
 
 ## 0.3.3 - release date: 2026-12-01
 
