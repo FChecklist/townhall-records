@@ -161,16 +161,12 @@ describe("the public page / report", () => {
     expect(v.problems.join()).toContain("displayed figures do not match the log");
   });
   test("PUBLIC OUTPUT contains no complete e-mail, phone number or person name (scanner over HTML, JSON and log)", async () => {
-    const { html, s, model, seal } = await built();
+    const { html, s, model } = await built();
     // staff and an attendee all have real-looking private contacts in the test data
     await s.appoint(HOST, "host", ORG.pid); await s.appoint(OFFICER, "attendance_officer", HOST.pid);
     const st = await s.state(); const m2 = buildReportModel(st); const k = await testKey();
     const page = renderReportHtml(m2, s.entries, k.publicKeyRaw, k.kid);
-    // The Ed25519 key is random per run, so its public key, key id and every signature are random base64url strings, and a short name such as "Neha" can appear inside one by chance.
-    // Only those EXACT values are removed before the scan. They are read from the key, the seal and the signed log objects (never scraped from the rendered text), so a leak cannot add itself to the list; no payload, name, URL or free-text field is ever removed.
-    const random = [k.publicKeyRaw, k.kid, seal.sig, seal.fileSha256, ...s.entries.flatMap((e) => [e.sig, e.hash, e.hash.slice(0, 16), e.entry.prev])].filter((v, i, all) => v.length >= 16 && all.indexOf(v) === i).sort((x, y) => y.length - x.length);
-    const noRandom = (t: string) => random.reduce((acc, v) => acc.split(v).join(" "), t);
-    for (const text of [html, page, JSON.stringify(model), JSON.stringify(s.entries), JSON.stringify(m2)].map(noRandom)) {
+    for (const text of [html, page, JSON.stringify(model), JSON.stringify(s.entries), JSON.stringify(m2)]) {
       expect(scanPublic(text, { allow: ["REG/2020/118"], forbidden: PRIVATE_STRINGS })).toEqual([]);
     }
     expect(page).toContain("Raj****** Aga******");

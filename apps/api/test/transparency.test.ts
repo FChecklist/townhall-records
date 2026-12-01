@@ -45,12 +45,7 @@ describe("who verified the ID and who marked the attendance, with role, date and
     h.now += 3_600_000;
     await ok(h.call("POST", `/api/events/${e.eid}/attendance`, { flatNo: "A-101", attendeeName: "Anil Kumar Sharma", mode: "physical", method: "id_document", docType: "Aadhaar card", docLast4: "7391" }, e.off.token));
     await ok(h.call("POST", `/api/events/${e.eid}/attendance`, { flatNo: "A-102", attendeeName: "Beena Rao", mode: "physical", method: "known_person" }, e.off.token));
-    const shown = (await h.call("GET", `/api/r/${e.eid}`)).text;
-    // The page carries random hex (hashes, an HMAC "acc" field, ids and the signing key), and "7391" can appear inside one of them by chance. Those EXACT strings are removed before the strict checks below.
-    // They come from the ledger entries and the harness (never from the page), and only strings of the random shape are taken; no name, URL, payload or free text is removed, so a leaked 7391 anywhere else still fails the test.
-    const rnd = /^((p|pt|pay)_[0-9a-f]{8,}|[0-9a-f]{64})$/; const random = new Set<string>([e.eid, e.pid, e.off.pid, h.pub]);
-    for (const x of (await getLog(h, e.eid)).entries) { const pl = x.entry.payload as any; random.add(x.hash); random.add(x.hash.slice(0, 12)); random.add(x.hash.slice(0, 16)); random.add(x.entry.prev); random.add(x.sig); for (const v of [(x.entry.actor as any).pid, pl.pid, pl.pointId, pl.paymentId, pl.acc]) if (typeof v === "string" && rnd.test(v)) random.add(v); }
-    const page = [...random].filter((v) => v.length >= 12).sort((a, b) => b.length - a.length).reduce((t, v) => t.split(v).join(" "), shown);
+    const page = (await h.call("GET", `/api/r/${e.eid}`)).text;
     expect(page).toContain("Who verified the ID"); expect(page).toContain("Who marked the attendance");
     expect(page).toContain("ID (Aadhaar card) verified by <b>Sun****** Ver******</b> (Attendance Monitor)"); expect(page).toContain("Marked present by <b>Sun****** Ver******</b> (Attendance Monitor)");
     expect(page).toMatch(/<small>[A-Za-z]+ [^<]*\d{2}:\d{2}[^<]*<\/small>/); // a day, date and time
