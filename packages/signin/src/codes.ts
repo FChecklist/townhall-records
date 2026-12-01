@@ -11,8 +11,14 @@ export type RequestAnswer =
 
 const cfgOf = (c?: Partial<SigninConfig>): SigninConfig => {
   const m = { ...DEFAULT_CONFIG, ...c };
-  if (!(m.codeTtlMs > 0 && m.codeTtlMs <= 15 * 60_000)) throw new Error("codeTtlMs must be above 0 and at most 15 minutes");
-  if (!(m.maxAttempts >= 1)) throw new Error("maxAttempts must be at least 1");
+  // Every number must be a real, finite number: NaN, Infinity or a string would switch a limit off.
+  const num = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
+  if (!(num(m.codeTtlMs) && m.codeTtlMs > 0 && m.codeTtlMs <= 15 * 60_000)) throw new Error("codeTtlMs must be above 0 and at most 15 minutes");
+  if (!(num(m.maxAttempts) && m.maxAttempts >= 1)) throw new Error("maxAttempts must be a finite number, at least 1");
+  if (!(num(m.windowMs) && m.windowMs > 0)) throw new Error("windowMs must be a finite number above 0");
+  for (const k of ["requestPerEmail", "requestPerAddress", "checkPerEmail", "checkPerAddress"] as const) {
+    if (!(num(m[k]) && m[k] >= 0)) throw new Error(`${k} must be a finite number, 0 or more`);
+  }
   return m;
 };
 const addrOf = (a: unknown) => (typeof a === "string" && a.length > 0 && a.length <= 100 ? a : "unknown");

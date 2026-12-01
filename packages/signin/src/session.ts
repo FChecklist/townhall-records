@@ -25,7 +25,7 @@ export async function issueSession(p: {
   const person = normaliseEmail(p.person);
   const ttl = p.ttlMs ?? DEFAULT_TTL_MS;
   if (!person || !validSociety(p.society) || !(PRODUCTS as readonly string[]).includes(p.audience)
-    || !p.issuer || !Number.isFinite(p.now) || !(ttl > 0)) return { ok: false, reason: "bad_input" };
+    || !p.issuer || !Number.isFinite(p.now) || typeof ttl !== "number" || !Number.isFinite(ttl) || !(ttl > 0)) return { ok: false, reason: "bad_input" };
   const roles = [...(await p.liveRoles(p.society, person))];
   if (roles.length === 0) return { ok: false, reason: "no_role" };
   const claims: SessionClaims = {

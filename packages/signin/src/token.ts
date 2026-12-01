@@ -69,7 +69,8 @@ export async function signToken(p: { kid: string; privateJwk: JsonWebKey }, clai
 
 export type TokenFailure =
   | "malformed" | "bad_header" | "unknown_key" | "bad_signature" | "bad_claims"
-  | "wrong_issuer" | "wrong_audience" | "wrong_society" | "expired" | "not_yet_valid" | "too_long_lived";
+  | "wrong_issuer" | "wrong_audience" | "wrong_society" | "expired" | "not_yet_valid" | "too_long_lived"
+  | "bad_clock"; // `now` (or the lifetime cap) was not a usable finite number: refused, never guessed
 
 export type TokenCheck = { ok: true; claims: SessionClaims } | { ok: false; reason: TokenFailure };
 
@@ -98,6 +99,11 @@ export async function checkToken(p: {
   token: string; keys: PublicKeySet; issuer: string; audience: Product; society: string; now: number; maxLifetimeMs?: number;
 }): Promise<TokenCheck> {
   const bad = (reason: TokenFailure): TokenCheck => ({ ok: false, reason });
+  // A clock that is not a finite number makes every time comparison false, so an expired token would pass.
+  if (typeof p.now !== "number" || !Number.isFinite(p.now)) return bad("bad_clock");
+  // The caller may only LOWER the cap; it never goes above MAX_LIFETIME_MS (documented as the verifier's ceiling).
+  if (p.maxLifetimeMs !== undefined && (typeof p.maxLifetimeMs !== "number" || !Number.isFinite(p.maxLifetimeMs) || p.maxLifetimeMs <= 0)) return bad("bad_clock");
+  const lifetimeCap = Math.min(p.maxLifetimeMs ?? MAX_LIFETIME_MS, MAX_LIFETIME_MS);
   const { token } = p;
   if (typeof token !== "string" || token.length > MAX_TOKEN_CHARS) return bad("malformed");
   const parts = token.split(".");
@@ -133,7 +139,7 @@ export async function checkToken(p: {
   if (claims.iss !== p.issuer) return bad("wrong_issuer");
   if (claims.aud !== p.audience) return bad("wrong_audience");
   if (claims.soc !== p.society) return bad("wrong_society");
-  if (claims.exp_ms - claims.iat_ms > (p.maxLifetimeMs ?? MAX_LIFETIME_MS) || claims.exp_ms <= claims.iat_ms) return bad("too_long_lived");
+  if (claims.exp_ms - claims.iat_ms > lifetimeCap || claims.exp_ms <= claims.iat_ms) return bad("too_long_lived");
   if (p.now < claims.iat_ms) return bad("not_yet_valid");
   if (p.now >= claims.exp_ms) return bad("expired");
   return { ok: true, claims };
