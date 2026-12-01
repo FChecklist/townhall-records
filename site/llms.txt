@@ -8,21 +8,21 @@ Status, plainly: the four products are not open to the public yet. The page http
 
 - Offline and online, with paper and without paper, in one record.
 - Over 40 options to serve every use case.
-- More than 150 regional rule sets to start from; the association's own bye-laws always have the last word.
-- Secret ballots: a flat is recorded as having voted, never what it voted.
+- More than 150 regional rule sets are planned to start from; the association's own bye-laws will always have the last word.
+- Secret ballots: a flat will be recorded as having voted, never what it voted.
 - Software only: Townhall Records does not run or take part in any meeting, election or dispute of an association.
 - How much weight a record carries in a dispute depends on the bye-laws and the law where the association is.
 
 ## Price, as stated on the home page (for when the products open)
 
-- No subscription. Pay for what is used.
+- No subscription. You will pay for what is used.
 - Rs 499 per meeting (outside India: USD 5).
 - Rs 1,499 per election, any number of posts (outside India: USD 15).
 - GST is not charged. Payments will be taken by IT Services by Rajat Agarwal through Razorpay.
 
 ## Pages
 
-- [Home](https://townhall-records.com/): what it is, how it works, price
+- [Home](https://townhall-records.com/): what it is, how it will work, price
 - [Data and privacy](https://townhall-records.com/privacy): how personal data is handled
 - [Terms](https://townhall-records.com/terms): the terms
 - [Health](https://townhall-records.com/health): JSON saying which products are live (none yet)
