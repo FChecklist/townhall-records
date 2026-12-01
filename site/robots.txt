@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://townhall-records.com/sitemap.xml
+Sitemap: https://hoa.townhall-records.com/sitemap.xml

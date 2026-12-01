@@ -1,6 +1,6 @@
 # Changelog
 
-Townhall Records (Meetings and Elections for AOA, RWA and HOA societies). Newest first. Dates are in IST (India time).
+Townhall Records (meetings, voter lists and elections for homeowners associations; the website is for American HOAs only). Newest first. Dates are in IST (India time).
 
 The live version file is `apps/api/public/version.json`. The older in-app release file `apps/api/public/release.json` (read by the "What's new" page) carries the same two versions.
 
@@ -9,6 +9,31 @@ Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry 
 ## Unreleased / tests
 
 Tests only, no version change: the ledger webhook test stamps events from the harness clock instead of the real date (the site-summary test failed from 1 Dec 2026).
+
+## 0.4.0 - release date: 2026-12-01 (not deployed)
+
+Website 0.4.0: the one-page site in `site/` is rebuilt as a twelve-page website for American homeowners associations (HOAs) only, with every price in US dollars. Owner order of 1 Dec 2026. Nothing is deployed; the products are still not open to the public yet.
+
+- **Main address.** The site's main address is now `https://hoa.townhall-records.com`. `townhall-records.com` and `www.townhall-records.com` forward to it. The forwarding is two Cloudflare Page Rules (302); they live in the Cloudflare dashboard, not in this repo, and are not changed by this work. Every canonical tag, `og:url`, JSON-LD, `sitemap.xml`, `robots.txt` and `llms.txt` link now uses the new host. The e-mail address stays `grievance@townhall-records.com`.
+- **Pages (12):** `index`, `voter-list`, `attendance`, `meetings`, `elections`, `how-it-works`, `for-hoa-boards`, `pricing`, `contact`, `privacy`, `terms`, `404`. Sticky header (brand mark and name, nav, Dark button, "Talk to us"), a "Choose a product" card per product, and a footer with Products / This site / Legal columns and the operator line. Light and dark, mobile first.
+- **Four product logos**, simple hand-written SVGs on one 48-pixel grid (stroke 3, round caps and joins, no text), one accent colour each: `logo-voter-list.svg` (blue), `logo-attendance.svg` (green), `logo-meetings.svg` (amber), `logo-elections.svg` (plum). The Townhall Records mark (`logo-mark.svg`) is unchanged.
+- **Prices (US dollars only, per use, no subscription, associations up to 300 homes):** Voter List $19 per list; Attendance and Quorum $19 per meeting; Meetings $39 per meeting; Elections $59 per election; all four for one annual meeting with election $99. 301 to 1,000 homes: double each ($38, $38, $78, $118, $198). Over 1,000 homes: call or e-mail. They are the prices for when it opens. Removed: Rs 499 / Rs 1,499, "Outside India" USD prices, GST wording.
+- **Removed (aimed at India or other countries):** AOA, RWA and housing-society wording, "flat", "bye-laws" (now "bylaws"), "More than 150 regional rule sets are planned", "Over 40 options", the "Rs" and "Outside India" prices, "GST is not charged", `lang="en-IN"`. The footer operator line is now "Townhall Records is software owned by IT Services by Rajat Agarwal, a sole proprietorship in India."
+- **Law wording:** every product page, the boards page and the home page say that bylaws, CC&Rs and state law have the last word and that boards should check with the association's attorney. No compliance with any state's law is promised, and no certification, customer number, testimonial, saving or deadline is claimed. "Offline" now means paper in the room: "on paper, online, or both".
+- **Self-hosted, no build step at deploy time:** `site.css` (system fonts only; the reference site's two web fonts were not copied because its font files carry no licence file), `theme.js` and `site.js` (Dark / Light button and phone menu; the choice stays on the device, key `th-theme`; nothing is sent anywhere). No inline script or style, no third-party request, no form, no sign-in, no sign-up, no payment button. `_headers`, `_redirects`, `robots.txt` content apart from the host: unchanged; security headers not loosened.
+- **`scripts/make-site.ts`** is now the authoring helper for the twelve pages (one header, one footer, one template). The old script was out of date and would have overwritten `_headers` and the pages with older content; it is replaced. It writes only `site/*.html`. The deployed site is the committed files.
+- **Terms and privacy:** every term and right kept; only the vocabulary changed (society -> association, flat -> home, Organizer unchanged, "bye-laws" -> "bylaws"), plus one added contact line (below). The India and GDPR design statement is unchanged except "Your society" -> "Your association". Sentences changed:
+  - Terms 2: "by flat number" -> "by home number"; "The society's Organizer and Hosts" -> "The association's Organizer and Hosts"; "when a society, a court or a law-enforcement authority" -> "when an association, a court or a law-enforcement authority".
+  - Terms 3: "THAT your flat voted" -> "THAT your home voted"; "holds no flat number" -> "holds no home number".
+  - Terms 4: "If the society turns it on" -> "If the association turns it on".
+  - Terms 6: "vote more than once for a flat or for a flat that is not yours" -> "... for a home or for a home that is not yours".
+  - Terms 7: "meeting, election or dispute of a society" -> "... of an association"; "The society and its Organizer are responsible for their bye-laws" -> "The association and its Organizer are responsible for their bylaws"; "matters for the society and its members" -> "matters for the association and its members".
+  - Terms 8: "from a society's meeting" -> "from an association's meeting".
+  - Footer on every page: "Townhall Records is software owned by IT Services by Rajat Agarwal, India. GST is not charged." -> the new operator line above.
+  - Privacy: "Your society decides its own rules" -> "Your association decides its own rules". Added (not a new obligation, only the owner's grievance address): the Grievance Officer card now also lists "E-mail grievance@townhall-records.com".
+- **Hidden mark:** the approved small mark `१३९` is kept exactly on every page, as `apps/api/test/mark139.test.ts` requires; it is the only Devanagari in `site/` and is not part of the visible text.
+- **Tests:** `site-health.test.ts` updated (host `hoa.townhall-records.com`; USD prices on home, pricing and `llms.txt`; no "Rs " or rupee sign, with "CC&Rs" excluded because it contains the letters "Rs "). New `apps/api/test/site-hoa.test.ts` for the twelve pages, the new host, prices, the not-open-yet line, US wording, no India wording, no third-party request or inline code, contact details, the four logos, colour contrast in light and dark, terms and privacy keeping every term. No test was weakened.
+- Not done here: nothing is pushed, no pull request, no deploy. The Cloudflare Pages custom domain for `hoa.townhall-records.com` and the two Page Rules are dashboard work (see `docs/DEPLOY-NOTES.md`).
 
 ## 0.3.4 - release date: 2026-12-01 (not deployed)
 

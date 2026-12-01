@@ -83,7 +83,7 @@ describe("llms.txt", () => {
     const routes = new Set(["/health"]);
     for (const u of urls) {
       const p = new URL(u).pathname;
-      expect(new URL(u).host).toBe("townhall-records.com");
+      expect(new URL(u).host).toBe("hoa.townhall-records.com");
       const name = p.slice(1);
       const ok = p === "/" || routes.has(p) || existsSync(join(site, name)) || existsSync(join(site, name + ".html"));
       expect(ok ? u : `MISSING ${u}`).toBe(u);
@@ -95,8 +95,16 @@ describe("llms.txt", () => {
     expect(t).not.toMatch(/\byour\b/i);
     expect(t).not.toMatch(/\[[ x]\]/);
   });
-  test("prices match the home page", () => {
-    const home = read("index.html");
-    for (const s of ["Rs 499", "Rs 1,499", "USD 5", "USD 15"]) { expect(t).toContain(s); expect(home).toContain(s); }
+  test("prices match the home page and the pricing page (US dollars only, owner order 1 Dec 2026)", () => {
+    const home = read("index.html"), pricing = read("pricing.html");
+    for (const s of ["$19", "$39", "$59", "$99"]) { expect(t).toContain(s); expect(home).toContain(s); expect(pricing).toContain(s); }
+    for (const s of ["$38", "$78", "$118", "$198"]) { expect(t).toContain(s); expect(pricing).toContain(s); }
+    expect(t.replace(/CC&Rs/g, "")).not.toContain("Rs "); // "CC&Rs" is the HOA word, not a rupee prefix
+    for (const bad of ["₹", "INR", "rupee", "USD 5", "USD 15", "Outside India", "GST"]) expect(t).not.toContain(bad);
+  });
+  test("no link to the old host, and the sitemap and robots.txt use the new host", () => {
+    expect(t).not.toMatch(/https:\/\/(www\.)?townhall-records\.com/);
+    for (const u of read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)) expect(new URL(u[1]!).host).toBe("hoa.townhall-records.com");
+    expect(read("robots.txt")).toContain("Sitemap: https://hoa.townhall-records.com/sitemap.xml");
   });
 });
