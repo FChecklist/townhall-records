@@ -21,11 +21,11 @@ function central(o: { orderFails?: boolean; verify?: (b: any) => any } = {}): Se
 const live = () => H.make({ PAY_SERVICE_KEY: KEY, PAY_SITE: SITE, RAZORPAY_WEBHOOK_SECRET: HOOK, OWNER_LEDGER_KEY: "owner-ledger-key" });
 const hex = async (secret: string, data: string) => { const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]); return Array.from(new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(data))), (x) => x.toString(16).padStart(2, "0")).join(""); };
 async function hook(h: H, ev: any, o: { evId?: string; secret?: string } = {}) {
-  const raw = JSON.stringify(ev); const r = await handle(new Request("http://x/api/pay/webhook", { method: "POST", headers: { "content-type": "application/json", "x-razorpay-signature": await hex(o.secret ?? HOOK, raw), "x-razorpay-event-id": o.evId ?? "evt_" + Math.random().toString(16).slice(2), "x-device-id": "central-forwarder-0001" }, body: raw }), h.env, h.now);
+  const raw = JSON.stringify({ created_at: Math.floor(h.now / 1000), ...ev }); /* event time follows the harness clock, never the real one */ const r = await handle(new Request("http://x/api/pay/webhook", { method: "POST", headers: { "content-type": "application/json", "x-razorpay-signature": await hex(o.secret ?? HOOK, raw), "x-razorpay-event-id": o.evId ?? "evt_" + Math.random().toString(16).slice(2), "x-device-id": "central-forwarder-0001" }, body: raw }), h.env, h.now);
   return { status: r.status, body: (await r.json().catch(() => ({}))) as any };
 }
 const payEntity = (o: any, over: any = {}) => ({ id: "pay_rzp1", order_id: o.orderId, amount: 49900, currency: "INR", status: "captured", method: "upi", vpa: "buyer@okbank", email: "buyer@example.org", contact: "+919812345678", fee: 1178, tax: 180, international: false, acquirer_data: { rrn: "123456789012" }, notes: { payment_ref: o.paymentId, txn_id: o.txnId }, ...over });
-const ev = (event: string, entity: any, kind: "payment" | "refund" = "payment") => ({ event, created_at: Math.floor(Date.now() / 1000), payload: { [kind]: { entity } } });
+const ev = (event: string, entity: any, kind: "payment" | "refund" = "payment") => ({ event, payload: { [kind]: { entity } } });
 
 describe("every payment goes through IT SERVICES BY RAJAT AGARWAL", () => {
   test("the order is opened at the central service with our site key, the ledger path fields and our payment id; the event is not paid until the central service confirms", async () => {
