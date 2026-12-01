@@ -34,5 +34,13 @@ Steps:
    - An unknown path (for example `/no-such-page`) shows the 404 page, with status 404 and `X-Robots-Tag: noindex`.
    - Headers on `/`: `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`, `Content-Security-Policy` as in `site/_headers`. Also `/llms.txt` is `text/plain; charset=utf-8`, and `/version.json` shows the new version.
 4. Only after the preview is right, deploy to production with the command above.
-5. Repeat the same checks on `https://townhall-records.com`. Add the new deployment id (and the rollback id from step 1) to the `CHANGELOG.md` entry.
+5. Repeat the same checks on `https://hoa.townhall-records.com` (the main address from 0.4.0; before 0.4.0 it was `https://townhall-records.com`). Add the new deployment id (and the rollback id from step 1) to the `CHANGELOG.md` entry.
 6. **Rollback:** in the Cloudflare dashboard (Workers & Pages, `townhall-site`, Deployments), use "Rollback to this deployment" on the id recorded in step 1. The home page is static and holds no data, so rolling back loses nothing.
+
+### Main address and forwarding (from website 0.4.0; written, NOT executed here)
+
+- The website's main address is **`https://hoa.townhall-records.com`**. It must be added as a custom domain on the `townhall-site` Pages project (dashboard work; this repo cannot show whether it is done).
+- `townhall-records.com` and `www.townhall-records.com` forward to it. The forwarding is **two Cloudflare Page Rules, 302** (one per old host). They live in the Cloudflare dashboard, not in the repo, and are **not to be changed** by a deploy. Do not add a `_redirects` rule for them.
+- Every canonical tag, `og:url`, JSON-LD, `sitemap.xml`, `robots.txt` and `llms.txt` link in `site/` uses `https://hoa.townhall-records.com`; the tests `site-health.test.ts` and `site-hoa.test.ts` pin that. The e-mail address stays `grievance@townhall-records.com`.
+- Preview checks (step 3) now also cover: the twelve pages open (`/`, `/voter-list`, `/attendance`, `/meetings`, `/elections`, `/how-it-works`, `/for-hoa-boards`, `/pricing`, `/contact`, `/privacy`, `/terms`); the Dark button works and is remembered; no request leaves the site (browser network panel shows only the site's own files); `/health` still lists the four products as "not live yet".
+- After the production deploy, check that `https://townhall-records.com/` and `https://www.townhall-records.com/` answer with a 302 to `https://hoa.townhall-records.com/`, and that `/health` on the new host returns the JSON.

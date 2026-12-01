@@ -6,7 +6,7 @@ Written by BOSS for every repository, so any session knows what is done and what
 
 **Townhall Records** (townhall-records). Meetings, elections and the voter list for AOA, RWA and HOA societies (the minutes-of-meetings and voter-list apps belong to this family).
 
-- Runs at: townhall-records.com
+- Runs at: townhall-records.com (the home page); from 0.4.0 the website's main address is hoa.townhall-records.com (not deployed yet), and townhall-records.com and www forward to it
 
 - Status: Engine and screens built; the voter-list preview is tested; nothing new is live yet.
 - Shared building blocks in `packages/` (none wired into the live app yet): `signoff` (TR-5, 0.6.1), the rule-pack registry (TR-4, `packs/`), and `signin` (TR-2 first slice, 0.1.2: one e-mail-ID sign-in for the five products; design and open decisions in `docs/SIGNIN.md`; the way the token reaches each product, a D1 store and the HTTP routes are still open).
@@ -14,7 +14,7 @@ Written by BOSS for every repository, so any session knows what is done and what
 ## Version
 
 - What this repository is: the **Meetings and Elections product** (Townhall Records) for AOA, RWA and HOA societies. It is neither a Corporate Game nor a shared tool.
-- Current version: **0.3.4** (home page, release date 2026-12-01, not deployed; 0.3.3 filled the release date; 0.3.1 and 0.3.2 went live on 30 Nov 2026). It adds a real 404 page, /health, llms.txt and honest availability wording. History: 0.3.1 added the 404 page and /health; 0.3.0 (28 Nov 2026) was the new hero with the four products, offline/online and paper/paperless chips and three promises; 0.2.2 (25 Nov 2026) rewrote the content from the association's point of view; 0.2.1 added the small mark १३९. Work done on 29 Oct, 2 Nov and 14 Nov 2026 is not yet versioned or deployed; see "Not yet versioned" in CHANGELOG.md. Give it a number in the pull request that deploys it.
+- Current version: **0.4.0** (website, release date 2026-12-01, not deployed): a twelve-page website for American HOAs only, prices in US dollars only, four product logos, main address hoa.townhall-records.com. Before it: 0.3.4 (home page, not deployed; 0.3.3 filled the release date; 0.3.1 and 0.3.2 went live on 30 Nov 2026) added a real 404 page, /health, llms.txt and honest availability wording. History: 0.3.1 added the 404 page and /health; 0.3.0 (28 Nov 2026) was the new hero with the four products, offline/online and paper/paperless chips and three promises; 0.2.2 (25 Nov 2026) rewrote the content from the association's point of view; 0.2.1 added the small mark १३९. Work done on 29 Oct, 2 Nov and 14 Nov 2026 is not yet versioned or deployed; see "Not yet versioned" in CHANGELOG.md. Give it a number in the pull request that deploys it.
 - Where the version lives: `apps/api/public/version.json` (served at /version.json once deployed), with notes in `CHANGELOG.md` at the repo root. The older in-app file `apps/api/public/release.json` (read by the What's new page) is still kept in step.
 - The shared `signin` package keeps its own version file, `packages/signin/version.json` (0.1.2, commit `f0e3e93`, not deployed), with notes in `packages/signin/CHANGELOG.md`.
 - How to bump: for every deployed change, raise MAJOR.MINOR.PATCH, add the entry to CHANGELOG.md, update version.json (and release.json) and this section, all in the same pull request.
