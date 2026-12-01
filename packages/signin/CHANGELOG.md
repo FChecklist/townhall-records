@@ -11,7 +11,7 @@ Fail-closed fix, found before the package is wired in. The live app is unchanged
 - `issueSession` refuses a non-finite or string `ttlMs` (Infinity was accepted; a string was concatenated into the expiry).
 - Code config (`codeTtlMs`, `maxAttempts`, `windowMs`, `requestPerEmail`, `requestPerAddress`, `checkPerEmail`, `checkPerAddress`) must be finite numbers, else an error is thrown. Before, Infinity attempts or a NaN rate limit meant no limit.
 - Non-finite `iat_ms` / `exp_ms` in claims were already refused (`bad_claims`); now covered by a test.
-- 68 new tests in `test/clock.test.ts`; with the fixes removed 33 of them fail.
+- 67 new tests in `test/clock.test.ts`; with the fixes removed 33 of them fail.
 
 
 ## 0.1.0 - release date: (blank, not deployed)
