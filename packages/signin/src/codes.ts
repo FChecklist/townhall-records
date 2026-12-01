@@ -34,19 +34,21 @@ export async function requestCode(p: {
   config?: Partial<SigninConfig>;
   onSendError?: (e: unknown) => void;
 }): Promise<RequestAnswer> {
+  // Each caller value is read once; only these locals are used from here on (a getter may answer differently each time).
+  const now: unknown = p.now, rawEmail: unknown = p.email, address: unknown = p.address;
   const cfg = cfgOf(p.config);
-  if (!Number.isFinite(p.now)) throw new Error("now must be a finite number");
-  const email = normaliseEmail(p.email);
+  if (typeof now !== "number" || !Number.isFinite(now)) throw new Error("now must be a finite number");
+  const email = normaliseEmail(rawEmail);
   if (!email) return { ok: false, reason: "bad_email", message: "Please type an e-mail ID such as name@example.org." };
-  const a = await p.store.hit(`req:addr:${addrOf(p.address)}`, p.now, cfg.windowMs);
-  const e = await p.store.hit(`req:email:${email}`, p.now, cfg.windowMs);
+  const a = await p.store.hit(`req:addr:${addrOf(address)}`, now, cfg.windowMs);
+  const e = await p.store.hit(`req:email:${email}`, now, cfg.windowMs);
   if (a > cfg.requestPerAddress || e > cfg.requestPerEmail) return { ok: false, reason: "slow_down", message: SLOW_DOWN_TEXT };
 
   const known = p.isKnown ? await p.isKnown(email) : true;
   const code = randomCode();
   const salt = randomSalt();
   await p.store.putChallenge({
-    email, salt, hash: await hashCode(salt, code), expiresAt: p.now + cfg.codeTtlMs, attempts: 0, maxAttempts: cfg.maxAttempts,
+    email, salt, hash: await hashCode(salt, code), expiresAt: now + cfg.codeTtlMs, attempts: 0, maxAttempts: cfg.maxAttempts,
   });
   if (known) {
     const minutes = Math.max(1, Math.round(cfg.codeTtlMs / 60_000));
@@ -72,25 +74,26 @@ export type CheckAnswer =
 export async function verifyCode(p: {
   store: SigninStore; email: string; code: string; address: string; now: number; config?: Partial<SigninConfig>;
 }): Promise<CheckAnswer> {
+  const now: unknown = p.now, rawEmail: unknown = p.email, address: unknown = p.address, code: unknown = p.code;
   const cfg = cfgOf(p.config);
-  if (!Number.isFinite(p.now)) throw new Error("now must be a finite number");
+  if (typeof now !== "number" || !Number.isFinite(now)) throw new Error("now must be a finite number");
   const no: CheckAnswer = { ok: false, reason: "not_accepted", message: NOT_ACCEPTED_TEXT };
-  const email = normaliseEmail(p.email);
-  const a = await p.store.hit(`chk:addr:${addrOf(p.address)}`, p.now, cfg.windowMs);
+  const email = normaliseEmail(rawEmail);
+  const a = await p.store.hit(`chk:addr:${addrOf(address)}`, now, cfg.windowMs);
   if (!email) return no;
-  const e = await p.store.hit(`chk:email:${email}`, p.now, cfg.windowMs);
+  const e = await p.store.hit(`chk:email:${email}`, now, cfg.windowMs);
   if (a > cfg.checkPerAddress || e > cfg.checkPerEmail) return { ok: false, reason: "slow_down", message: SLOW_DOWN_TEXT };
-  if (typeof p.code !== "string" || !/^\d{6}$/.test(p.code)) return no;
+  if (typeof code !== "string" || !/^\d{6}$/.test(code)) return no;
 
   const claim = await p.store.claimAttempt(email); // counted BEFORE the check
   if (!claim.granted) {
-    await hashCode(randomSalt(), p.code); // similar work whether or not a code exists
+    await hashCode(randomSalt(), code); // similar work whether or not a code exists
     return no;
   }
   const c = claim.challenge;
-  const mine = await hashCode(c.salt, p.code);
+  const mine = await hashCode(c.salt, code);
   const match = safeEqualHex(mine, c.hash);
-  const fresh = p.now < c.expiresAt;
+  const fresh = now < c.expiresAt;
   if (!match || !fresh) return no;
   if (!(await p.store.consumeChallenge(email, c.hash))) return no; // already used, or replaced meanwhile
   return { ok: true, email };

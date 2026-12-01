@@ -99,12 +99,15 @@ export async function checkToken(p: {
   token: string; keys: PublicKeySet; issuer: string; audience: Product; society: string; now: number; maxLifetimeMs?: number;
 }): Promise<TokenCheck> {
   const bad = (reason: TokenFailure): TokenCheck => ({ ok: false, reason });
+  // Every caller value is read EXACTLY ONCE here. A getter may answer differently each time; only these locals are used below.
+  const now: unknown = p.now, cap: unknown = p.maxLifetimeMs;
+  const token: unknown = p.token, keys: unknown = p.keys;
+  const issuer: unknown = p.issuer, audience: unknown = p.audience, society: unknown = p.society;
   // A clock that is not a finite number makes every time comparison false, so an expired token would pass.
-  if (typeof p.now !== "number" || !Number.isFinite(p.now)) return bad("bad_clock");
+  if (typeof now !== "number" || !Number.isFinite(now)) return bad("bad_clock");
   // The caller may only LOWER the cap; it never goes above MAX_LIFETIME_MS (documented as the verifier's ceiling).
-  if (p.maxLifetimeMs !== undefined && (typeof p.maxLifetimeMs !== "number" || !Number.isFinite(p.maxLifetimeMs) || p.maxLifetimeMs <= 0)) return bad("bad_clock");
-  const lifetimeCap = Math.min(p.maxLifetimeMs ?? MAX_LIFETIME_MS, MAX_LIFETIME_MS);
-  const { token } = p;
+  if (cap !== undefined && (typeof cap !== "number" || !Number.isFinite(cap) || cap <= 0)) return bad("bad_clock");
+  const lifetimeCap = Math.min(cap ?? MAX_LIFETIME_MS, MAX_LIFETIME_MS);
   if (typeof token !== "string" || token.length > MAX_TOKEN_CHARS) return bad("malformed");
   const parts = token.split(".");
   if (parts.length !== 3) return bad("malformed");
@@ -117,7 +120,8 @@ export async function checkToken(p: {
   if (!head || !sameKeys(head, ["alg", "kid", "typ"]) || head.alg !== ALG || head.typ !== TYP || typeof head.kid !== "string") {
     return bad("bad_header");
   }
-  const jwk = Array.isArray(p.keys?.keys) ? p.keys.keys.find((k) => k && k.kid === head.kid) : undefined;
+  const keyList: unknown = (keys as PublicKeySet | undefined)?.keys;
+  const jwk = Array.isArray(keyList) ? (keyList as PublicJwk[]).find((k) => k && k.kid === head.kid) : undefined;
   if (!jwk) return bad("unknown_key");
   const key = await importPublic(jwk);
   if (!key) return bad("unknown_key");
@@ -136,12 +140,12 @@ export async function checkToken(p: {
   if (!Array.isArray(c.roles) || c.roles.length === 0 || !c.roles.every((r) => (ROLES as readonly string[]).includes(r as string))) return bad("bad_claims");
   const claims = c as unknown as SessionClaims;
 
-  if (claims.iss !== p.issuer) return bad("wrong_issuer");
-  if (claims.aud !== p.audience) return bad("wrong_audience");
-  if (claims.soc !== p.society) return bad("wrong_society");
+  if (claims.iss !== issuer) return bad("wrong_issuer");
+  if (claims.aud !== audience) return bad("wrong_audience");
+  if (claims.soc !== society) return bad("wrong_society");
   if (claims.exp_ms - claims.iat_ms > lifetimeCap || claims.exp_ms <= claims.iat_ms) return bad("too_long_lived");
-  if (p.now < claims.iat_ms) return bad("not_yet_valid");
-  if (p.now >= claims.exp_ms) return bad("expired");
+  if (now < claims.iat_ms) return bad("not_yet_valid");
+  if (now >= claims.exp_ms) return bad("expired");
   return { ok: true, claims };
 }
 

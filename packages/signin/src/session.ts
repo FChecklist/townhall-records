@@ -1,6 +1,6 @@
 import { verifyCode } from "./codes";
 import { checkToken, DEFAULT_TTL_MS, signToken, type TokenFailure } from "./token";
-import { PRODUCTS, type Product, type PublicKeySet, type Role, type SessionClaims, type SigninConfig, type SigninStore } from "./types";
+import { PRODUCTS, ROLES, type Product, type PublicKeySet, type Role, type SessionClaims, type SigninConfig, type SigninStore } from "./types";
 import { normaliseEmail, randomId, validSociety } from "./util";
 
 export interface Signer { kid: string; privateJwk: JsonWebKey }
@@ -13,6 +13,13 @@ export const liveChecksFrom = (store: SigninStore) => ({
   isRevoked: ((j, p, i) => store.isRevoked(j, p, i)) as IsRevoked,
 });
 
+/** A real array whose every entry is a known role, copied once; anything else (string, object with includes()) is refused. */
+function realRoles(v: unknown): Role[] | undefined {
+  if (!Array.isArray(v)) return undefined;
+  const copy: unknown[] = [...v];
+  return copy.every((r) => typeof r === "string" && (ROLES as readonly string[]).includes(r)) ? (copy as Role[]) : undefined;
+}
+
 export type IssueAnswer =
   | { ok: true; token: string; claims: SessionClaims }
   | { ok: false; reason: "bad_input" | "no_role" };
@@ -22,17 +29,22 @@ export async function issueSession(p: {
   signer: Signer; issuer: string; audience: Product; society: string; person: string; now: number;
   liveRoles: LiveRoles; ttlMs?: number;
 }): Promise<IssueAnswer> {
+  // Each caller value is read once; only these locals are used from here on (a getter may answer differently each time).
+  const now: unknown = p.now, ttlRaw: unknown = p.ttlMs, society: unknown = p.society, audience: unknown = p.audience;
+  const issuer: unknown = p.issuer, signer = p.signer, liveRoles = p.liveRoles;
   const person = normaliseEmail(p.person);
-  const ttl = p.ttlMs ?? DEFAULT_TTL_MS;
-  if (!person || !validSociety(p.society) || !(PRODUCTS as readonly string[]).includes(p.audience)
-    || !p.issuer || !Number.isFinite(p.now) || typeof ttl !== "number" || !Number.isFinite(ttl) || !(ttl > 0)) return { ok: false, reason: "bad_input" };
-  const roles = [...(await p.liveRoles(p.society, person))];
+  const ttl = ttlRaw ?? DEFAULT_TTL_MS;
+  if (!person || !validSociety(society) || typeof audience !== "string" || !(PRODUCTS as readonly string[]).includes(audience)
+    || typeof issuer !== "string" || !issuer || typeof now !== "number" || !Number.isFinite(now)
+    || typeof ttl !== "number" || !Number.isFinite(ttl) || !(ttl > 0) || typeof liveRoles !== "function") return { ok: false, reason: "bad_input" };
+  const roles = realRoles(await liveRoles(society, person));
+  if (!roles) return { ok: false, reason: "bad_input" };
   if (roles.length === 0) return { ok: false, reason: "no_role" };
   const claims: SessionClaims = {
-    iss: p.issuer, aud: p.audience, soc: p.society, sub: person, jti: randomId(),
-    iat_ms: p.now, exp_ms: p.now + ttl, roles,
+    iss: issuer, aud: audience as Product, soc: society, sub: person, jti: randomId(),
+    iat_ms: now, exp_ms: now + ttl, roles,
   };
-  return { ok: true, token: await signToken(p.signer, claims), claims };
+  return { ok: true, token: await signToken(signer, claims), claims };
 }
 
 export type SignInAnswer =
@@ -44,9 +56,14 @@ export async function signIn(p: {
   store: SigninStore; signer: Signer; issuer: string; audience: Product; society: string;
   email: string; code: string; address: string; now: number; ttlMs?: number; config?: Partial<SigninConfig>;
 }): Promise<SignInAnswer> {
-  const c = await verifyCode(p);
+  // One snapshot of the clock, ttl and config feeds BOTH steps (a getter could answer differently on a second read).
+  const now: unknown = p.now, ttlMs: unknown = p.ttlMs, config = p.config;
+  const c = await verifyCode({ store: p.store, email: p.email, code: p.code, address: p.address, now: now as number, config });
   if (!c.ok) return c;
-  const r = await issueSession({ ...p, person: c.email, liveRoles: (s, x) => p.store.getRoles(s, x) });
+  const r = await issueSession({
+    signer: p.signer, issuer: p.issuer, audience: p.audience, society: p.society, person: c.email, now: now as number,
+    ttlMs: ttlMs as number | undefined, liveRoles: (s, x) => p.store.getRoles(s, x),
+  });
   if (!r.ok) {
     return { ok: false, reason: r.reason, message: r.reason === "no_role" ? "This e-mail ID has no role in this society." : "The society or product was not understood." };
   }
@@ -68,18 +85,29 @@ export async function verifySession(p: {
   token: string; keys: PublicKeySet; issuer: string; audience: Product; society: string; now: number;
   liveRoles: LiveRoles; isRevoked: IsRevoked; requireAnyRole?: readonly Role[]; maxLifetimeMs?: number;
 }): Promise<VerifyAnswer> {
-  if (typeof p.liveRoles !== "function" || typeof p.isRevoked !== "function") return { ok: false, reason: "no_live_check" };
-  const t = await checkToken(p);
+  // Each caller value is read once; the snapshot is what checkToken sees too.
+  const liveRoles: unknown = p.liveRoles, isRevoked: unknown = p.isRevoked;
+  const requireAny: unknown = p.requireAnyRole;
+  if (typeof liveRoles !== "function" || typeof isRevoked !== "function") return { ok: false, reason: "no_live_check" };
+  const t = await checkToken({
+    token: p.token, keys: p.keys, issuer: p.issuer, audience: p.audience, society: p.society, now: p.now, maxLifetimeMs: p.maxLifetimeMs,
+  });
   if (!t.ok) return t;
   const c = t.claims;
-  let live: readonly Role[], revoked: boolean;
+  let liveRaw: unknown, revoked: unknown;
   try {
-    [live, revoked] = await Promise.all([p.liveRoles(c.soc, c.sub), p.isRevoked(c.jti, c.sub, c.iat_ms)]);
+    [liveRaw, revoked] = await Promise.all([(liveRoles as LiveRoles)(c.soc, c.sub), (isRevoked as IsRevoked)(c.jti, c.sub, c.iat_ms)]);
   } catch { return { ok: false, reason: "check_failed" }; }
+  const live = realRoles(liveRaw); // not a real array of known roles: refused, never guessed
+  if (!live || typeof revoked !== "boolean") return { ok: false, reason: "check_failed" };
   if (revoked) return { ok: false, reason: "revoked" };
   const roles = c.roles.filter((r) => live.includes(r));
   if (roles.length === 0) return { ok: false, reason: "no_role" };
-  if (p.requireAnyRole && !p.requireAnyRole.some((r) => roles.includes(r))) return { ok: false, reason: "role_not_allowed" };
+  if (requireAny !== undefined) {
+    if (!Array.isArray(requireAny)) return { ok: false, reason: "role_not_allowed" };
+    const need: unknown[] = [...requireAny];
+    if (!need.some((r) => roles.includes(r as Role))) return { ok: false, reason: "role_not_allowed" };
+  }
   return { ok: true, claims: c, roles };
 }
 
@@ -87,7 +115,9 @@ export async function verifySession(p: {
 export async function signOut(p: {
   store: SigninStore; token: string; keys: PublicKeySet; issuer: string; audience: Product; society: string; now: number;
 }): Promise<{ ok: boolean }> {
-  const t = await checkToken(p);
+  const t = await checkToken({
+    token: p.token, keys: p.keys, issuer: p.issuer, audience: p.audience, society: p.society, now: p.now,
+  });
   if (!t.ok) return { ok: false };
   await p.store.revokeSession(t.claims.jti, t.claims.exp_ms);
   return { ok: true };
@@ -100,8 +130,9 @@ export async function revokeById(p: { store: SigninStore; jti: string; expiresAt
 
 /** Sign out everywhere for one person: every session issued up to `now` stops working. Later sign-ins are fine. */
 export async function revokePerson(p: { store: SigninStore; person: string; now: number }): Promise<{ ok: boolean }> {
+  const now: unknown = p.now;
   const person = normaliseEmail(p.person);
-  if (!person || !Number.isFinite(p.now)) return { ok: false };
-  await p.store.revokePerson(person, p.now);
+  if (!person || typeof now !== "number" || !Number.isFinite(now)) return { ok: false };
+  await p.store.revokePerson(person, now);
   return { ok: true };
 }
