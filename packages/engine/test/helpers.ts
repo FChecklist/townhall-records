@@ -8,9 +8,10 @@ export const PACKS = loadAllPacks(rulePacks);
 let keyP: Promise<KeyMaterial> | null = null;
 export const testKey = () => (keyP ??= generateSigningKey());
 
-export const ORG = { pid: "p_org0000000000001", name: "Rajat Agarwal", email: "rajat.agarwal@example.org", phone: "9876543210" };
-export const HOST = { pid: "p_host000000000001", name: "Neha Gupta", email: "neha.gupta@example.org", phone: "9123456780" };
-export const OFFICER = { pid: "p_offr000000000001", name: "Sunil Verma", email: "sunil.verma@example.org", phone: "9988776655" };
+// Secret names carry one Latin-1 accented letter (U+0080..U+00FF) after the 3 shown letters, so they cannot occur by chance inside random hex or base64 (hashes, signatures, keys) AND still survive the PDF writer byte for byte (pdf.ts prints anything above U+00FF as "?", which would blind the PDF scan). Written as \u escapes so no editor can normalise them. scan-canary.test.ts enforces both properties.
+export const ORG = { pid: "p_org0000000000001", name: "Raját Agarwál", email: "rajat.agarwal@example.org", phone: "9876543210" };
+export const HOST = { pid: "p_host000000000001", name: "Nehá Guptá", email: "neha.gupta@example.org", phone: "9123456780" };
+export const OFFICER = { pid: "p_offr000000000001", name: "Sunïl Vermá", email: "sunil.verma@example.org", phone: "9988776655" };
 export const PRIVATE_STRINGS = [ORG, HOST, OFFICER].flatMap((p) => [p.name, p.email, p.phone, ...p.name.split(" ")]);
 
 export class Scenario {

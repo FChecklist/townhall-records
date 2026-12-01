@@ -1,11 +1,16 @@
 {
   "product": "Townhall Records shared sign-in package (packages/signin)",
-  "version": "0.1.1",
-  "releasedAt": "",
+  "version": "0.1.2",
+  "releasedAt": "2026-12-01",
   "releasedAtIST": "",
-  "commit": "7ccd80a",
+  "commit": "f0e3e93",
   "deployed": false,
   "changes": [
+    {
+      "version": "0.1.2",
+      "releasedAt": "2026-12-01",
+      "notes": "Fail closed on a bad rate-limit store answer: requestCode and verifyCode reject (like a store failure) when hit() returns anything but a non-negative whole number (undefined, NaN, string, null, object, negative, fraction, Infinity); before, the limit was silently off. Not deployed and not wired into the live app."
+    },
     {
       "version": "0.1.1",
       "releasedAt": "",
