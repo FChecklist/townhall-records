@@ -1,11 +1,16 @@
 {
   "product": "Townhall Records shared sign-in package (packages/signin)",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "releasedAt": "",
   "releasedAtIST": "",
-  "commit": "a8cf1bc",
+  "commit": "87b504c",
   "deployed": false,
   "changes": [
+    {
+      "version": "0.1.1",
+      "releasedAt": "",
+      "notes": "Fail closed on a non-number clock: checkToken refuses NaN, Infinity, undefined, null or string for now and for maxLifetimeMs (new reason bad_clock); the lifetime cap can only be lowered; issueSession and the code config refuse non-finite ttl, window, attempt and rate-limit values. Not deployed and not wired into the live app."
+    },
     {
       "version": "0.1.0",
       "releasedAt": "",

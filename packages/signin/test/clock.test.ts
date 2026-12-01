@@ -105,7 +105,7 @@ describe("clock: issuing and codes", () => {
   const issue = (o: Record<string, unknown>) => {
     const store = new MemoryStore();
     return bootstrapOrganizer({ store, society: SOC, person: ANN }).then(() =>
-      issueSession({ signer, issuer: ISS, audience: "meeting", society: SOC, person: ANN, now: T0, liveRoles: (s, p) => store.getRoles(s, p), ...o } as never));
+      issueSession({ signer, issuer: ISS, audience: "meeting", society: SOC, person: ANN, now: T0, liveRoles: (s: string, p: string) => store.getRoles(s, p), ...o } as never));
   };
   test("issueSession accepts a normal ttl (control)", async () => { expect((await issue({ ttlMs: 10 * MIN })).ok).toBe(true); });
   for (const [name, v] of [["NaN", NaN], ["Infinity", Infinity], ["string", "600000"], ["0", 0], ["negative", -1]] as [string, unknown][]) {

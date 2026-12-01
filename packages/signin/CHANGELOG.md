@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.1.1 - release date: (blank, not deployed)
+
+Version file: `packages/signin/version.json` (commit `87b504c`, release date blank until deployed).
+
+Fail-closed fix, found before the package is wired in. The live app is unchanged.
+
+- `checkToken` (and so `verifySession`, `signOut`) refuses with the new reason `bad_clock` when `now` is not a finite number (NaN, Infinity, undefined, null, string). Before, every time comparison was false and an expired token was accepted.
+- `maxLifetimeMs` must be a finite positive number, else `bad_clock`. It can only lower the cap; it can no longer raise it above `MAX_LIFETIME_MS` (2 hours, the documented ceiling). NaN used to switch the cap off.
+- `issueSession` refuses a non-finite or string `ttlMs` (Infinity was accepted; a string was concatenated into the expiry).
+- Code config (`codeTtlMs`, `maxAttempts`, `windowMs`, `requestPerEmail`, `requestPerAddress`, `checkPerEmail`, `checkPerAddress`) must be finite numbers, else an error is thrown. Before, Infinity attempts or a NaN rate limit meant no limit.
+- Non-finite `iat_ms` / `exp_ms` in claims were already refused (`bad_claims`); now covered by a test.
+- 68 new tests in `test/clock.test.ts`; with the fixes removed 33 of them fail.
+
+
 ## 0.1.0 - release date: (blank, not deployed)
 
 Version file: `packages/signin/version.json` (commit `a8cf1bc`, release date blank until deployed).
