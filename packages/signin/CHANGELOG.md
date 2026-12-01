@@ -2,7 +2,7 @@
 
 ## 0.1.2 - release date: 2026-12-01 (not deployed)
 
-Version file: `packages/signin/version.json` (commit `COMMIT`, release date 2026-12-01, `deployed: false`).
+Version file: `packages/signin/version.json` (commit `f0e3e93`, release date 2026-12-01, `deployed: false`).
 
 Fail-closed fix for the rate-limit store, found before the package is wired in. The live app is unchanged.
 
