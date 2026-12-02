@@ -1,9 +1,11 @@
 {
-  "version": "0.3.0",
-  "date": "2026-11-28",
+  "version": "0.3.2",
+  "date": "2026-12-02",
   "name": "Townhall",
   "stage": "live",
   "notes": [
+    { "version": "0.3.2", "date": "2026-12-02", "title": "Wording fixes", "items": ["The note under the Time zone box now says 'This is the zone your device uses.'", "The Start screen and the footer are worded in the third person (no we, our or us)."] },
+    { "version": "0.3.1", "date": "2026-12-02", "title": "Time zone first", "items": ["On the Start screen, 'When and where': the Time zone box now comes before the four time boxes.", "Changing the time zone never changes the times you already typed.", "The footer says only India, no town."] },
     { "version": "0.3.0", "date": "2026-11-28", "title": "New home page hero", "items": ["New home page hero: the four things Townhall Records manages (Voter List, Attendance, Meeting and Election Management), works offline and online and with and without paper, three promises (every step dated and time stamped, over 40 options, no subscription), the old 'madness' line removed."] },
     { "version": "0.2.2", "date": "2026-11-25", "title": "Home page rewritten", "items": ["The home page content was rewritten from the association's point of view.", "The small mark was added to the home, privacy and terms pages."] },
     { "version": "0.2.1", "date": "2026-11-25", "title": "Small mark", "items": ["The small mark १३९ at the very top centre of every page."] },
