@@ -77,13 +77,14 @@ describe("start: the time zone comes before the four times", () => {
     expect(pg.consoleErrors).toEqual([]); pg.done();
   });
 
-  test("the note says the times BELOW are in this zone, and 'We picked' only while the device zone is chosen", async () => {
+  test("the note says the times BELOW are in this zone, and 'This is the zone your device uses.' only while the device zone is chosen", async () => {
     const pg = await openStart(await H.make()); await toWhenStep(pg);
     const note = () => pg.q("[data-test=timezone-note]").textContent as string;
     const tz = pg.q("[data-test=timezone]");
     expect(note()).toContain("The times below are in this time zone.");
     expect(note()).not.toContain("Times above");
-    expect(note()).toContain("We picked the one your device uses.");
+    expect(note()).toContain("This is the zone your device uses.");
+    expect(note()).not.toMatch(/(we|our|us)/i); // owner ruling 2 Dec: no we/our/us in customer text
     const other = [...tz.options].map((o: any) => o.value).find((z: string) => z !== tz.value)!;
     tz.value = other; pg.fire(tz, "change");
     expect(note()).toBe("The times below are in this time zone.");
@@ -114,10 +115,12 @@ describe("start: the time zone comes before the four times", () => {
 
   test("Hindi: the two new note sentences are translated and the old 'above' sentence is gone", () => {
     const hi = JSON.parse(readFileSync(join(PUB, "assets", "ui-hi.json"), "utf8"));
-    expect(hi["The times below are in this time zone. We picked the one your device uses."]).toMatch(/[ऀ-ॿ]/);
+    expect(hi["The times below are in this time zone. This is the zone your device uses."]).toMatch(/[ऀ-ॿ]/);
     expect(hi["The times below are in this time zone."]).toMatch(/[ऀ-ॿ]/);
     const js = readFileSync(join(PUB, "assets", "start.js"), "utf8");
     expect(js).not.toContain("Times above are in this time zone");
+    expect(js).not.toContain("We picked");
+    expect(hi["The times below are in this time zone. We picked the one your device uses."]).toBeUndefined();
   });
 });
 

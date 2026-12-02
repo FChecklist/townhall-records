@@ -86,7 +86,7 @@ function stepKind() {
     });
   } }, t("Look it up"));
   const cloneWrap = h("details", { class: "card tint", open: !!S.clone }, h("summary", { style: "cursor:pointer;font-weight:600;min-height:32px" }, t("Start from an old event (optional)")),
-    h("p", { class: "muted", style: "margin-top:10px" }, t("Held a meeting with us before? Copy its society, rules and flat list. You will not have to type them again.")),
+    h("p", { class: "muted", style: "margin-top:10px" }, t("Held a meeting here before? Copy its society, rules and flat list. You will not have to type them again.")),
     field(t("Old event code"), h("div", { class: "row", "data-wrap": "1" }, code, look), t("The code is shown on the old event's page and in your e-mails.")), cloneOut);
   showClone();
   const node = h("div", null, h("h2", null, t("What do you want to run?")), kindR,
@@ -106,7 +106,7 @@ function stepSociety() {
   const reg = ti({ value: v.registrationNo, maxlength: 60, "data-test": "society-reg", "aria-label": t("Registration number"), oninput: (e) => { v.registrationNo = e.target.value; } });
   const kindR = radios("skind", KINDS.map(([val, lab, d]) => ({ value: val, label: lab, desc: t(d) })), v.kind, (x) => { v.kind = x; });
   const country = h("select", { "data-test": "country", "aria-label": t("Country"), onchange: (e) => { S.country = e.target.value; } }, COUNTRIES.map(([c, n]) => h("option", { value: c, selected: c === S.country }, n)));
-  const node = h("div", null, h("h2", null, t("Tell us about your society")),
+  const node = h("div", null, h("h2", null, t("About your society")),
     field(t("Society name"), name, t("As written in your registration papers.")),
     field(t("Address"), addr), field(t("Registration number"), reg, t("If you do not have one yet, type: not yet registered.")),
     h("label", { class: "f" }, t("What kind of society is it?")), kindR, field(t("Country"), country, t("This decides the price and the list of rule packs.")));
@@ -130,7 +130,7 @@ function stepRules() {
     const node = h("div", null, h("h2", null, t("The rules")), msg("info", t("The rules are copied from your old event."), (p ? p.name + ". " : "") + t("Every number and setting is copied. You can still change any of them in the next screens after you start."), t("To choose different rules, go back to step 1 and press \"Do not copy it\".")));
     return { node, check() { S.packId = c.packId; return true; } };
   }
-  const modeR = radios("rmode", [{ value: "pack", label: t("Use a ready rule pack"), desc: t("Pick your country or state. We fill in the usual notice, quorum and majority rules. You can change every number.") }, { value: "own", label: t("Any country: enter my own bye-law values"), desc: t("Use this if your country or state is not listed, or you want to type the numbers from your own bye-laws.") }], S.rulesMode, (v) => { S.rulesMode = v; sync(); });
+  const modeR = radios("rmode", [{ value: "pack", label: t("Use a ready rule pack"), desc: t("Pick your country or state. The usual notice, quorum and majority rules are filled in for you. You can change every number.") }, { value: "own", label: t("Any country: enter my own bye-law values"), desc: t("Use this if your country or state is not listed, or you want to type the numbers from your own bye-laws.") }], S.rulesMode, (v) => { S.rulesMode = v; sync(); });
   const rec = checks("rec", [{ value: "yes", label: t("Use the recommended settings"), desc: t("Switches on the options most societies need (like the attendance check-list). You can change them later.") }], S.useRecommended ? ["yes"] : [], (vals) => { S.useRecommended = vals.includes("yes"); });
   const search = ti({ type: "search", value: S.search, placeholder: t("Type a country, state or law name"), "data-test": "pack-search", "aria-label": t("Search rule packs"), oninput: (e) => { S.search = e.target.value; drawList(); } });
   const list = h("div", { "data-test": "pack-list", style: "max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:4px 12px" });
@@ -142,8 +142,8 @@ function stepRules() {
   function showDetail() {
     const p = packs.find((x) => x.id === S.packId); if (!p || S.rulesMode !== "pack") { detail.replaceChildren(); return; }
     detail.replaceChildren(h("div", { class: "card tint", style: "margin-top:12px" }, h("b", null, p.name),
-      h("p", { class: "small" }, t("How sure we are about our summary of this law: ") + (CONF[p.confidence] || p.confidence) + "."),
-      msg("info", t("These are your society's rules."), t("The values are a starting point. Your society decides its own rules; we provide software only."), null),
+      h("p", { class: "small" }, t("How sure the system is about its summary of this law: ") + (CONF[p.confidence] || p.confidence) + "."),
+      msg("info", t("These are your society's rules."), t("The values are a starting point. Your society decides its own rules; Townhall provides software only."), null),
       p.recommended && p.recommended.length ? h("div", null, h("b", { class: "small" }, t("Recommended settings in this pack:")), h("ul", { class: "small" }, p.recommended.map((r) => h("li", null, r)))) : null));
   }
   function drawList() {
@@ -156,7 +156,7 @@ function stepRules() {
     for (const g of order) {
       const arr = groups.get(g).sort((a, b) => a.jurisdiction.localeCompare(b.jurisdiction) || a.name.localeCompare(b.name));
       list.append(h("div", { class: "eyebrow", style: "margin:14px 0 2px" }, countryName(g) + (g === S.country ? " - " + t("your country") : "")),
-        radios("pack", arr.map((p) => ({ value: p.id, label: p.name, desc: p.jurisdiction + " · " + t("Our confidence: ") + (CONF[p.confidence] || p.confidence) + (p.needsLawyer ? " · " + t("Needs a lawyer's check") : "") })), S.packId, (v) => { S.packId = v; for (const r of list.querySelectorAll("label.choice")) r.classList.toggle("on", r.dataset.v === v); showDetail(); }));
+        radios("pack", arr.map((p) => ({ value: p.id, label: p.name, desc: p.jurisdiction + " · " + t("Confidence: ") + (CONF[p.confidence] || p.confidence) + (p.needsLawyer ? " · " + t("Needs a lawyer's check") : "") })), S.packId, (v) => { S.packId = v; for (const r of list.querySelectorAll("label.choice")) r.classList.toggle("on", r.dataset.v === v); showDetail(); }));
     }
     showDetail();
   }
@@ -174,7 +174,7 @@ const MILES = [["start", "The meeting starts", "When people begin to gather."], 
 function stepWhen() {
   const venue = ti({ value: S.venue, maxlength: 200, placeholder: t("Example: Clubhouse, Green Park Apartments"), "data-test": "venue", "aria-label": t("Venue"), oninput: (e) => { S.venue = e.target.value; } });
   // The time zone comes BEFORE the four times (owner order, 2 Dec 2026). Changing it never touches the typed times: they stay as wall-clock text in S.times and are only turned into real moments in check().
-  const zoneNote = () => (S.tz === browserTz ? t("The times below are in this time zone. We picked the one your device uses.") : t("The times below are in this time zone."));
+  const zoneNote = () => (S.tz === browserTz ? t("The times below are in this time zone. This is the zone your device uses.") : t("The times below are in this time zone."));
   const zoneHint = h("span", { "data-test": "timezone-note" }, zoneNote());
   const tz = h("select", { "data-test": "timezone", "aria-label": t("Time zone"), onchange: (e) => { S.tz = e.target.value; zoneHint.textContent = zoneNote(); } }, zones.map((z) => h("option", { value: z, selected: z === S.tz }, z)));
   const pick = {};
@@ -209,7 +209,7 @@ function stepYou() {
   const termsBox = h("div", { tabindex: "0", role: "region", "aria-label": t("Terms and conditions"), "data-test": "terms-text", style: "max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;white-space:pre-wrap;font-size:14px" }, terms?.text || "");
   const node = h("div", null, h("h2", null, t("About you")),
     msg("info", t("Price for this event: ") + priceFor(), t("You pay once per event, from your Team Desk, before you publish the notice. Nothing is charged now."), null),
-    h("p", { class: "muted" }, t("You become the Organizer. We send a 6-digit code to your e-mail so we know it is you.")),
+    h("p", { class: "muted" }, t("You become the Organizer. A 6-digit code is sent to your e-mail to confirm it is you.")),
     field(t("Your name"), name), field(t("Your e-mail"), email, t("The code and your sign-in link come here.")), field(t("Your mobile number (optional)"), phone, t("Only for the team. It is never shown to members.")),
     h("h3", { style: "margin-top:22px" }, t("The terms")), h("p", { class: "muted small" }, t("Please read them. Scroll to the end.")), termsBox, agreeBox);
   return { node, check() {
@@ -246,7 +246,7 @@ function render() {
 async function submit(errBox) {
   errBox.replaceChildren();
   let ts = ""; try { ts = await turnstileToken(); } catch { /* none */ }
-  if (!ts) { errBox.replaceChildren(errorBox({ code: "turnstile", message: t("We could not confirm you are a person.") })); return; }
+  if (!ts) { errBox.replaceChildren(errorBox({ code: "turnstile", message: t("The check that you are a person did not finish.") })); return; }
   const ms = S.ms; const place = S.venue;
   const body = {
     kind: S.kind, eventType: S.eventType, title: S.title, venue: place, scheduledMs: ms.start, timezone: S.tz, country: S.country,
@@ -272,7 +272,7 @@ function renderDone() {
   const r = S.done; const link = `/desk/#e=${r.eventId}&p=${r.personId}`;
   mount(app(), h("div", { class: "narrow", style: "margin:0 auto" },
     wwh(t("The Organizer"), t("Open your e-mail and find the 6-digit code."), t("Press the big button, then type the code. Or tap the link in the e-mail."), t("The code proves the e-mail is yours.")),
-    h("div", { class: "card center" }, h("h1", null, t("We e-mailed you a "), h("em", null, t("6-digit code"))),
+    h("div", { class: "card center" }, h("h1", null, t("Your "), h("em", null, t("6-digit code")), t(" is on its way.")),
       h("p", null, t("It was sent to ") + S.org.email + t(". It works once and lasts 15 minutes. If you cannot see it, look in Spam.")),
       h("a", { class: "btn gold big", href: link, "data-test": "go-desk" }, t("Enter my code")),
       h("p", { class: "muted small", style: "margin-top:18px" }, t("Your event code (keep it safe, you can share it with members): ")), h("div", { class: "code s mono", "data-test": "event-code" }, r.eventId)),
