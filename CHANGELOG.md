@@ -10,6 +10,16 @@ Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry 
 
 Tests only, no version change: the ledger webhook test stamps events from the harness clock instead of the real date (the site-summary test failed from 1 Dec 2026).
 
+## App 0.3.1 - 2 Dec 2026 (not deployed)
+
+Patch to the in-app product (`apps/api`, version file `apps/api/public/version.json`, which was 0.3.0). The website in `site/` stays at 0.4.0; nothing here changes `site/`. Owner order of 2 Dec 2026 (user test): "Choose a time zone should come before choose time."
+
+- **Start screen, step 4 "When and where" (`apps/api/public/assets/start.js`, `stepWhen`).** The Time zone box moved from below the four time boxes to directly under the Venue and above them. Its note now reads "The times below are in this time zone. We picked the one your device uses." The second sentence is shown only while the chosen zone is still the device's own zone (it stays true: after a person picks another zone, or a copied old event brings its own zone, only "The times below are in this time zone." is shown). Hindi added to `ui-hi.json` for both sentences; the old "Times above are in this time zone..." line is removed.
+- **Nothing is lost when the zone changes.** The four times are kept as typed wall-clock text (`2027-02-10T18:30`) and are turned into real moments only when Next is pressed, using the zone chosen at that moment. Changing the zone, going Next and then Back all keep the typed text exactly. A test pins this.
+- **Other screens checked, no change needed.** Team Desk "The four times" already says "Times are in your browser's time zone: ..." above the time boxes (display note only, no zone choice). End or move, postpone form: "Times are in the event's time zone: ..." is already above the time boxes. End or move, recreate form: the zone is already written in the label of the date and time box. The public event page shows times (no time input) with its zone note below the table; left as it is.
+- **Footer (`apps/api/public/assets/core.js`).** The in-app footer said "A product of IT Services by Rajat Agarwal, Indirapuram, Ghaziabad, India." It now says "A product of IT Services by Rajat Agarwal, India." (owner rule: no town, street, postal code or state in legal or footer text).
+- **Tests.** New `apps/api/test/timezone-first.test.ts` (7 tests): DOM order venue, zone, four time pickers, in a fake browser running the real `start.js`; the note wording; wall-clock text kept across a zone change, Next and Back; Hindi lines present; the other screens name the zone before the times.
+
 ## 0.4.0 - release date: 2026-12-01 (not deployed)
 
 Website 0.4.0: the one-page site in `site/` is rebuilt as a twelve-page website for American homeowners associations (HOAs) only, with every price in US dollars. Owner order of 1 Dec 2026. Nothing is deployed; the products are still not open to the public yet.

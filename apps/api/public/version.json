@@ -1,10 +1,15 @@
 {
   "product": "Townhall Records (Meetings and Elections for AOA, RWA and HOA societies)",
-  "version": "0.3.0",
-  "releasedAt": "2026-11-28",
-  "releasedAtIST": "2026-11-28 IST (build date; deploy date set when deployed)",
+  "version": "0.3.1",
+  "releasedAt": "2026-12-02",
+  "releasedAtIST": "2026-12-02 IST (build date; not deployed; deploy date set when deployed)",
   "commit": "fb43373",
   "changes": [
+    {
+      "version": "0.3.1",
+      "releasedAt": "2026-12-02",
+      "notes": "Time zone first: on the Start screen, 'When and where', the Time zone box now sits directly under the Venue and above the four time boxes, with the note 'The times below are in this time zone.' ('We picked the one your device uses.' is shown only while that zone is the chosen one). Changing the zone never changes the times already typed. The footer of every in-app page now says only 'India' (no town)."
+    },
     {
       "version": "0.3.0",
       "releasedAt": "2026-11-28",

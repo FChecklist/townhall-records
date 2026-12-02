@@ -173,12 +173,15 @@ function stepRules() {
 const MILES = [["start", "The meeting starts", "When people begin to gather."], ["votingStart", "Voting opens", "When the first question can be voted on."], ["votingEnd", "Voting closes", "The last moment to vote."], ["end", "The meeting ends", "When you close the meeting."]];
 function stepWhen() {
   const venue = ti({ value: S.venue, maxlength: 200, placeholder: t("Example: Clubhouse, Green Park Apartments"), "data-test": "venue", "aria-label": t("Venue"), oninput: (e) => { S.venue = e.target.value; } });
-  const tz = h("select", { "data-test": "timezone", "aria-label": t("Time zone"), onchange: (e) => { S.tz = e.target.value; } }, zones.map((z) => h("option", { value: z, selected: z === S.tz }, z)));
+  // The time zone comes BEFORE the four times (owner order, 2 Dec 2026). Changing it never touches the typed times: they stay as wall-clock text in S.times and are only turned into real moments in check().
+  const zoneNote = () => (S.tz === browserTz ? t("The times below are in this time zone. We picked the one your device uses.") : t("The times below are in this time zone."));
+  const zoneHint = h("span", { "data-test": "timezone-note" }, zoneNote());
+  const tz = h("select", { "data-test": "timezone", "aria-label": t("Time zone"), onchange: (e) => { S.tz = e.target.value; zoneHint.textContent = zoneNote(); } }, zones.map((z) => h("option", { value: z, selected: z === S.tz }, z)));
   const pick = {};
   const rows = MILES.map(([k, lab, d]) => { pick[k] = h("input", { type: "datetime-local", value: S.times[k], "data-test": "time-" + k, "aria-label": t(lab), oninput: (e) => { S.times[k] = e.target.value; } }); return field(t(lab), pick[k], t(d)); });
   const node = h("div", null, h("h2", null, t("When and where?")), field(t("Venue"), venue, t("The place where members meet. For an online-only meeting, type: Online.")),
+    field(t("Time zone"), tz, zoneHint),
     h("div", { class: "grid g2" }, h("div", null, rows.slice(0, 2)), h("div", null, rows.slice(2))),
-    field(t("Time zone"), tz, t("Times above are in this time zone. We picked the one your device uses.")),
     msg("info", t("Price for this event: ") + priceFor(), t("Paid once per event, later, from your Team Desk. Nothing is charged now."), null));
   return { node, check() {
     clearErrs(node); let ok = true; S.venue = venue.value.trim(); S.tz = tz.value;
