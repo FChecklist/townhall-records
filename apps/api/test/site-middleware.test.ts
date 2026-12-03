@@ -125,7 +125,7 @@ describe("the middleware agrees with the files", () => {
     expect(existsSync(join(site, "hoa", "404.html"))).toBe(true); // used for the hoa 404
   });
   test("every page in site/hoa/ except 404 is reachable on the hoa host", () => {
-    for (const f of ["index", "voter-list", "attendance", "meetings", "elections", "how-it-works", "for-hoa-boards", "pricing", "contact", "privacy", "terms"]) expect(HOA_OWN as string[]).toContain(f === "index" ? "" : f);
+    for (const f of ["index", "voter-list", "attendance", "meetings", "elections", "how-it-works", "for-hoa-boards", "pricing", "contact", "privacy", "terms", "california", "florida", "texas", "arizona", "colorado"]) expect(HOA_OWN as string[]).toContain(f === "index" ? "" : f);
   });
   test("the fallback security headers equal the global block of site/_headers", () => {
     const block = readFileSync(join(site, "_headers"), "utf8").split(/\n\s*\n/)[0]!;

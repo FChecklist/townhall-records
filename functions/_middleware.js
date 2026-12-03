@@ -12,7 +12,7 @@ const REDIRECT_HOSTS = ["townhall-records.com", "www.townhall-records.com"];
 const NOT_LIVE_HOSTS = ["strata.townhall-records.com", "rwa.townhall-records.com"];
 
 // What the hoa host serves from site/hoa/ (clean addresses, as before). Everything else (css, js, logos, /health, /version.json) is shared.
-const HOA_OWN = ["", "voter-list", "attendance", "meetings", "elections", "how-it-works", "for-hoa-boards", "pricing", "contact", "privacy", "terms", "robots.txt", "sitemap.xml", "llms.txt"];
+const HOA_OWN = ["", "voter-list", "attendance", "meetings", "elections", "how-it-works", "for-hoa-boards", "pricing", "contact", "privacy", "terms", "california", "florida", "texas", "arizona", "colorado", "robots.txt", "sitemap.xml", "llms.txt"];
 
 // Same as the global block of site/_headers; applied only if the asset layer did not already send them. A test keeps the two in step.
 const SECURITY_HEADERS = {

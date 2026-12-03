@@ -1,4 +1,4 @@
-// Authoring helper for the Townhall Records HOME site (site/*.html, served at home.townhall-records.com, website 0.5.1): one header, one footer, one template for all 11 pages.
+// Authoring helper for the Townhall Records HOME site (site/*.html, served at home.townhall-records.com, website 0.6.0): one header, one footer, one template for all 11 pages.
 // The 0.4.0 American-HOA pages are NOT made by this script any more: they are frozen files in site/hoa/ (served at hoa.townhall-records.com by functions/_middleware.js).
 // Run from the repo root:  bun scripts/make-site.ts
 // The deployed site is the committed files in site/ (plain static files, no build step at deploy time).
@@ -7,7 +7,7 @@
 import { writeFileSync } from "node:fs";
 
 const HOST = "https://home.townhall-records.com";
-const VERSION = "0.5.1";
+const VERSION = "0.6.0";
 const CONSOLE = "https://console.townhall-records.com/";
 const LOGIN = `<a class="btn ghost login" href="${CONSOLE}">Log in</a>`;
 const HOA_SITE = "https://hoa.townhall-records.com/", STRATA_SITE = "https://strata.townhall-records.com/", RWA_SITE = "https://rwa.townhall-records.com/";

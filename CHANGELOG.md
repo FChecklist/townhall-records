@@ -10,6 +10,19 @@ Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry 
 
 Tests only, no version change: the ledger webhook test stamps events from the harness clock instead of the real date (the site-summary test failed from 1 Dec 2026).
 
+## 0.6.0 - release date: 2026-12-03 (not deployed)
+
+Website 0.6.0 (step T3, wave 1 USA, owner-approved plan of 3 Dec 2026): five state pages on `hoa.townhall-records.com`. Built on branch `th-site-0.6.0`. Nothing is deployed; the products are still not open to the public yet.
+
+- **Five pages, one each:** `/california`, `/florida`, `/texas`, `/arizona`, `/colorado` (`site/hoa/<state>.html`, written by `scripts/make-hoa-states.ts`, routed by `functions/_middleware.js` like the other hoa pages). Each is written for its state: its own title and H1 in the words people search, its own vocabulary (California common interest development; Florida parcel owners and official records; Texas property owners' association and dedicatory instrument; Arizona planned community and community documents; Colorado unit owners' association), and sections for software, voting and elections, records and meetings, plus a four-question FAQ.
+- **The law, named correctly and kept small.** California: Davis-Stirling Common Interest Development Act (Civil Code from section 4000). Florida: Chapter 720, Florida Statutes. Texas: Property Code Chapter 209 (Texas Residential Property Owners Protection Act). Arizona: A.R.S. Title 33, Chapter 16, Planned Communities. Colorado: Colorado Common Interest Ownership Act, C.R.S. title 38, article 33.3. Only facts read on 3 Dec 2026 from an official legislature source are stated; every one is listed with its source in `REPORT.md`. Colorado carries the fewest facts, because the current C.R.S. text could not be fetched. No page promises compliance.
+- **Gentle line on each page:** "This page gives general information, not legal advice. Please check your governing documents and the law with your own lawyer."
+- **Same owner rules.** "Not open to the public yet", future tense, US dollars, only the prices already on the hoa pricing page (the pages say "from $19"), no address. Payment sentence on each page: All payments will be made in Moneypenny Credits, paid to IT Services by Rajat Agarwal through its Razorpay account.
+- **Structured data per page:** Organization, SoftwareApplication (areaServed the state) and FAQPage matching the visible FAQ; canonical and og:url `https://hoa.townhall-records.com/<state>`.
+- **Found by people and crawlers:** the five pages are in `site/hoa/sitemap.xml` and `site/hoa/llms.txt`, and the hoa home page has a "Your state" list linking to them.
+- **Version:** `version.json`, `health.json`, the footer of all 28 pages ("Website version 0.6.0") and `make-site.ts`. Home pages are otherwise unchanged.
+- **Tests.** New `apps/api/test/site-hoa-states.test.ts` (pages answer on the hoa host and name their own law and state and no other; not-legal-advice line; FAQPage matches the visible FAQ; one Log in link; pages are not near-copies; sitemap and llms.txt list all five). Existing tests updated for 17 hoa pages, 28 pages in all, version 0.6.0; the "differs from 0.5.0" check now ignores the new Your state list.
+
 ## 0.5.1 - release date: 2026-12-03 (not deployed)
 
 Website 0.5.1, owner decision of 3 Dec 2026: "Yes, add Login". Built on branch `th-site-0.5.1`. Nothing is deployed.
