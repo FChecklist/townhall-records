@@ -37,6 +37,11 @@ Payments will be taken by IT Services by Rajat Agarwal through Razorpay.
 - [For HOA boards](https://hoa.townhall-records.com/for-hoa-boards): who it is for, and common questions
 - [Pricing](https://hoa.townhall-records.com/pricing): the price list in US dollars
 - [Contact](https://hoa.townhall-records.com/contact): phone and e-mail
+- [California](https://hoa.townhall-records.com/california): HOA software page for California, naming its law (Davis-Stirling Common Interest Development Act); general information, not legal advice
+- [Florida](https://hoa.townhall-records.com/florida): HOA software page for Florida, naming its law (Chapter 720, Florida Statutes); general information, not legal advice
+- [Texas](https://hoa.townhall-records.com/texas): HOA software page for Texas, naming its law (Property Code Chapter 209); general information, not legal advice
+- [Arizona](https://hoa.townhall-records.com/arizona): HOA software page for Arizona, naming its law (Planned Communities, A.R.S. Title 33, Chapter 16); general information, not legal advice
+- [Colorado](https://hoa.townhall-records.com/colorado): HOA software page for Colorado, naming its law (Colorado Common Interest Ownership Act); general information, not legal advice
 - [Data and privacy](https://hoa.townhall-records.com/privacy): how personal data is handled
 - [Terms](https://hoa.townhall-records.com/terms): the terms
 - [Health](https://hoa.townhall-records.com/health): JSON saying which products are live (none yet)

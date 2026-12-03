@@ -16,17 +16,20 @@ const read = (f: string) => readFileSync(join(HOA_NAMES.has(f) ? hoaDir : site, 
 const HOST = "https://hoa.townhall-records.com";
 const PAGES = ["index", "voter-list", "attendance", "meetings", "elections", "how-it-works", "for-hoa-boards", "pricing", "contact", "privacy", "terms", "404"];
 const PRODUCT_PAGES = ["voter-list", "attendance", "meetings", "elections"];
+const STATE_PAGES = ["california", "florida", "texas", "arizona", "colorado"]; // 0.6.0: pinned in detail by site-hoa-states.test.ts; here they share the general rules
+const ALL_PAGES = [...PAGES, ...STATE_PAGES];
+const LEGAL_LINE = "This page gives general information, not legal advice. Please check your governing documents and the law with your own lawyer."; // owner-approved wording of 3 Dec 2026, one of the two places "your" is allowed
 const MARK = '<div class="mark139" lang="hi" aria-hidden="true"><span>१३९</span></div>'; // the one approved hidden mark; mark139.test.ts pins it
 const visible = (t: string) => t.replace(MARK, "").replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/&rarr;/g, "->").replace(/\s+/g, " ");
 const TEXT_FILES = () => [...readdirSync(site).filter((f) => /\.(html|css|js|json|txt|xml|svg)$/.test(f)), ...readdirSync(hoaDir).filter((f) => /\.(html|txt|xml)$/.test(f)).map((f) => "hoa/" + f)];
 
-describe("the twelve pages and the supporting files", () => {
-  test("exactly the twelve html pages", () => expect(readdirSync(hoaDir).filter((f) => f.endsWith(".html")).sort()).toEqual(PAGES.map((p) => p + ".html").sort()));
+describe("the seventeen pages and the supporting files", () => {
+  test("exactly the twelve 0.4.0 html pages and the five state pages", () => expect(readdirSync(hoaDir).filter((f) => f.endsWith(".html")).sort()).toEqual(ALL_PAGES.map((p) => p + ".html").sort()));
   for (const f of ["health.json", "version.json", "llms.txt", "robots.txt", "sitemap.xml", "_headers", "_redirects", "site.css", "theme.js", "site.js"]) test(`${f} exists`, () => expect(existsSync(join(site, f))).toBe(true));
 });
 
 describe("every page", () => {
-  for (const p of PAGES) {
+  for (const p of ALL_PAGES) {
     const t = read(p + ".html");
     const v = visible(t);
     test(`${p}: basics (lang, title, description, one h1, viewport, skip link, main)`, () => {
@@ -94,7 +97,7 @@ describe("every page", () => {
 });
 
 describe("not open yet, with 'will', on the home page, every product page and pricing", () => {
-  for (const p of ["index", ...PRODUCT_PAGES, "pricing"]) {
+  for (const p of ["index", ...PRODUCT_PAGES, "pricing", ...STATE_PAGES]) {
     test(`${p}: says "Not open to the public yet." and uses "will"`, () => {
       const v = visible(read(p + ".html"));
       expect(v).toContain("Not open to the public yet.");
@@ -104,7 +107,7 @@ describe("not open yet, with 'will', on the home page, every product page and pr
   }
   test("the home page hero opens with the notice", () => expect(read("index.html")).toMatch(/<section class="hero">[\s\S]*?<p class="soon"><span><b>Not open to the public yet\.<\/b>/));
   test("the primary button is 'Talk to us' and goes to the contact page", () => {
-    for (const p of PAGES.filter((x) => x !== "404")) expect(read(p + ".html")).toContain('<a class="btn" href="/contact">Talk to us</a>');
+    for (const p of ALL_PAGES.filter((x) => x !== "404")) expect(read(p + ".html")).toContain('<a class="btn" href="/contact">Talk to us</a>');
   });
 });
 
@@ -150,14 +153,14 @@ describe("prices: US dollars only, per use, the owner's table", () => {
   });
   test("every dollar amount anywhere on the site is one of the owner's", () => {
     const ok = new Set(["19", "38", "39", "78", "59", "118", "99", "198"]);
-    for (const p of PAGES) for (const m of visible(read(p + ".html")).matchAll(/\$\s?(\d[\d,]*\d|\d)/g)) expect(ok.has(m[1]!)).toBe(true);
+    for (const p of ALL_PAGES) for (const m of visible(read(p + ".html")).matchAll(/\$\s?(\d[\d,]*\d|\d)/g)) expect(ok.has(m[1]!)).toBe(true);
     for (const m of read("llms.txt").matchAll(/\$(\d[\d,]*\d|\d)/g)) expect(ok.has(m[1]!)).toBe(true);
   });
 });
 
 describe("contact details: only the two the owner gave", () => {
   test("phone +91 96503 97480 and grievance@townhall-records.com; no other e-mail, no other phone", () => {
-    for (const p of PAGES) {
+    for (const p of ALL_PAGES) {
       const t = read(p + ".html");
       for (const m of t.matchAll(/mailto:([^"]+)"/g)) expect(m[1]).toBe("grievance@townhall-records.com");
       for (const m of t.matchAll(/tel:([^"]+)"/g)) expect(m[1]).toBe("+919650397480");
@@ -227,9 +230,9 @@ describe("headers: security headers are not loosened", () => {
 });
 
 describe("the new main address and the version", () => {
-  test("the sitemap lists the eleven indexable pages on hoa.townhall-records.com and not the 404", () => {
+  test("the sitemap lists the sixteen indexable pages (eleven older, five state pages) on hoa.townhall-records.com and not the 404", () => {
     const locs = [...read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-    expect(locs.sort()).toEqual(["", "voter-list", "attendance", "meetings", "elections", "how-it-works", "for-hoa-boards", "pricing", "contact", "privacy", "terms"].map((p) => `${HOST}/${p}`).sort());
+    expect(locs.sort()).toEqual(["", "voter-list", "attendance", "meetings", "elections", "how-it-works", "for-hoa-boards", "pricing", "contact", "privacy", "terms", ...STATE_PAGES].map((p) => `${HOST}/${p}`).sort());
   });
   test("the JSON-LD on the home page points at the new host and the United States", () => {
     const m = [...read("index.html").matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)].map((x) => JSON.parse(x[1]!));
@@ -252,9 +255,15 @@ describe("audience pages: the American HOA words and the careful law line", () =
     expect(v).toContain("does not promise that any meeting or election meets a particular state's law");
   });
   test("no certifications, customer numbers, testimonials, savings, deadlines, or working without internet, on any page", () => {
-    for (const p of PAGES) expect(visible(read(p + ".html"))).not.toMatch(/\b(without (any )?internet|no internet|SOC ?2|CCPA|HIPAA|certified|trusted by|testimonial|guarantee[sd]?|compliant with|\d[\d,]* (associations|customers|communities) (use|trust|rely)|save[sd]? \$)\b/i);
+    for (const p of ALL_PAGES) expect(visible(read(p + ".html"))).not.toMatch(/\b(without (any )?internet|no internet|SOC ?2|CCPA|HIPAA|certified|trusted by|testimonial|guarantee[sd]?|compliant with|\d[\d,]* (associations|customers|communities) (use|trust|rely)|save[sd]? \$)\b/i);
   });
-  test("the new pages never use the word 'your'", () => { for (const p of PAGES.filter((x) => x !== "terms" && x !== "privacy")) expect(visible(read(p + ".html"))).not.toMatch(/\byour\b/i); });
+  test("the new pages never use the word 'your', except the two owner-approved phrases: the not-legal-advice line on a state page and the Your state heading on the hoa home page", () => {
+    for (const p of ALL_PAGES.filter((x) => x !== "terms" && x !== "privacy")) {
+      let v = visible(read(p + ".html")).split(LEGAL_LINE).join("");
+      if (p === "index") v = v.replace("Your state", "");
+      expect(v, p).not.toMatch(/\byour\b/i);
+    }
+  });
 });
 
 describe("terms and privacy: every term and right kept; only the vocabulary changed", () => {
