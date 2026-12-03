@@ -108,9 +108,9 @@ section.alt .card{background:var(--bg);box-shadow:none}
 .pcard{display:flex;flex-direction:column;gap:6px;border-top:5px solid var(--ac);transition:transform .15s,box-shadow .15s}
 .pcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift)}
 .pcard h3{margin:10px 0 2px}.pcard p{margin:0;color:var(--muted);font-size:16px}
-.pcard .tag{font:700 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.pcard .more{padding-top:10px;font-weight:700;text-decoration:none;color:var(--link)}
-.pcard .more:hover{text-decoration:underline}
+.pcard .tag,.mcard .tag{font:700 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pcard .more,.mcard .more{padding-top:10px;font-weight:700;text-decoration:none;color:var(--link)}
+.pcard .more:hover,.mcard .more:hover{text-decoration:underline}
 .pcard .pr{font:600 24px var(--serif);color:var(--ink);margin-top:auto;padding-top:10px}.pcard .pr small{font:500 14px var(--sans);color:var(--muted)}
 .step{position:relative;padding-top:56px}
 .step .n{position:absolute;top:18px;left:22px;display:inline-flex;width:32px;height:32px;border-radius:50%;background:var(--action);color:var(--on-action);align-items:center;justify-content:center;font:700 15px var(--sans)}
@@ -179,3 +179,6 @@ a.card.pcard{text-decoration:none;color:inherit}
 /* The small approved mark, kept exactly as the owner approved it (tests check these two rules). */
 .mark139{position:absolute;top:0;left:0;right:0;margin:0;padding:1px 0 0;text-align:center;line-height:1;pointer-events:none;user-select:none;z-index:2147483647;font-family:"Noto Sans Devanagari","Mukta","Nirmala UI","Mangal","Kohinoor Devanagari","Devanagari Sangam MN",sans-serif;font-size:6px;font-weight:700;color:#0B2A6B}
 .mark139 span{display:inline-block;border-bottom:.5px solid #7A1010;padding-bottom:.5px}
+
+/* Country cards on the home site (0.5.0) */
+.mcard{display:flex;flex-direction:column;gap:6px}.mcard h3{margin:10px 0 2px}.mcard p{margin:0;color:var(--muted);font-size:16px}

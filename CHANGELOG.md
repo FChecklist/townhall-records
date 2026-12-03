@@ -1,6 +1,6 @@
 # Changelog
 
-Townhall Records (meetings, voter lists and elections for homeowners associations; the website is for American HOAs only). Newest first. Dates are in IST (India time).
+Townhall Records (meetings, voter lists and elections for homeowners associations; the home website, home.townhall-records.com, is for every country; the American HOA site, hoa.townhall-records.com, is its own set of pages). Newest first. Dates are in IST (India time).
 
 The live version file is `apps/api/public/version.json`. The older in-app release file `apps/api/public/release.json` (read by the "What's new" page) carries the same two versions.
 
@@ -9,6 +9,17 @@ Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry 
 ## Unreleased / tests
 
 Tests only, no version change: the ledger webhook test stamps events from the harness clock instead of the real date (the site-summary test failed from 1 Dec 2026).
+
+## 0.5.0 - release date: 2026-12-03 (not deployed)
+
+Website 0.5.0 (step T1 of the owner-approved plan of 3 Dec 2026): `home.townhall-records.com` becomes the main site, one product for every country. Nothing is deployed; the products are still not open to the public yet. Built on branch `th-site-0.5.0`.
+
+- **Home site (`site/`, 11 pages).** `index`, the four product pages, `how-it-works`, `pricing`, `contact`, `privacy`, `terms`, `404`, written by `scripts/make-site.ts`. The home page introduces Townhall Records and has a Countries section with a link to each country site: USA and Canada -> `https://hoa.townhall-records.com/`; Australia, Singapore and British Columbia -> `https://strata.townhall-records.com/`; India -> `https://rwa.townhall-records.com/`. Wording is general (association, bylaws and governing documents, the law where it is). The "For HOA boards" page is not on the home site. Canonical, `og:url`, JSON-LD, `sitemap.xml`, `robots.txt` and `llms.txt` use `https://home.townhall-records.com`. There was no hreflang pattern in the repo, so none was added. Footer shows "Website version 0.5.0".
+- **The 0.4.0 American HOA pages are kept unchanged in `site/hoa/`** (12 pages plus their own `robots.txt`, `sitemap.xml`, `llms.txt`), served at `hoa.townhall-records.com` at the same addresses as before. They are frozen files now; `make-site.ts` no longer writes them.
+- **Host routing: `functions/_middleware.js`** (a Cloudflare Pages Function; it lives in `functions/` at the repository root, so the site is deployed from the root, see `docs/DEPLOY-NOTES.md`). `townhall-records.com` and `www.townhall-records.com` get a permanent 301 to `https://home.townhall-records.com` + the same path + query. `hoa.townhall-records.com` is served from `site/hoa/`. `strata.` and `rwa.` answer 404 "not live yet" (wave 1 comes later). Every other host gets the home site. This replaces the two 302 Page Rules of 0.4.0, which must be removed in the dashboard or they will stop the function from seeing those hosts.
+- **Login.** There is still no Login, Sign in or Open the app button or link on any page (the products are not open). The rule is pinned: any such link must go to `https://console.townhall-records.com/`, the one console, and a test fails on any other target.
+- **Payment wording.** On the home site, wherever payment is described: all payments will be made in Moneypenny Credits, paid to IT Services by Rajat Agarwal through its Razorpay account. Prices are exactly the 0.4.0 prices, unchanged, and are still listed in US dollars. The hoa pages keep their 0.4.0 payment sentence (they are frozen).
+- **Tests.** New `apps/api/test/site-home.test.ts` and `apps/api/test/site-middleware.test.ts`; `site-hoa.test.ts`, `site-health.test.ts` and the `no-address` and `mark139` scans now cover both folders.
 
 ## App 0.3.2 - 2 Dec 2026 (not deployed)
 

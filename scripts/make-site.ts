@@ -1,11 +1,14 @@
-// Authoring helper for the Townhall Records website (site/*.html): one header, one footer, one template for all 12 pages.
+// Authoring helper for the Townhall Records HOME site (site/*.html, served at home.townhall-records.com, website 0.5.0): one header, one footer, one template for all 11 pages.
+// The 0.4.0 American-HOA pages are NOT made by this script any more: they are frozen files in site/hoa/ (served at hoa.townhall-records.com by functions/_middleware.js).
 // Run from the repo root:  bun scripts/make-site.ts
 // The deployed site is the committed files in site/ (plain static files, no build step at deploy time).
-// This script writes ONLY the twelve .html pages. It never touches _headers, _redirects, health.json, version.json,
+// This script writes ONLY the eleven .html pages. It never touches _headers, _redirects, health.json, version.json,
 // llms.txt, robots.txt, sitemap.xml, the CSS, the JS or the logos.
 import { writeFileSync } from "node:fs";
 
-const HOST = "https://hoa.townhall-records.com";
+const HOST = "https://home.townhall-records.com";
+const VERSION = "0.5.0";
+const HOA_SITE = "https://hoa.townhall-records.com/", STRATA_SITE = "https://strata.townhall-records.com/", RWA_SITE = "https://rwa.townhall-records.com/";
 const PHONE = "(+91) 96503 97480", TEL = "+919650397480";
 const MAIL = "grievance@townhall-records.com";
 const OWNER = "IT Services by Rajat Agarwal";
@@ -20,22 +23,23 @@ const PRODUCTS: Prod[] = [
 ];
 const BUNDLE = { p1: 99, p2: 198 };
 const NOT_OPEN = "Not open to the public yet.";
+const PAY = `All payments will be made in Moneypenny Credits, paid to ${OWNER} through its Razorpay account.`;
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const money = (n: number) => "$" + n.toLocaleString("en-US");
 
-const NAV: Array<[string, string, string]> = [["/#products", "Products", ""], ["/how-it-works", "How it works", "how-it-works"], ["/for-hoa-boards", "For HOA boards", "for-hoa-boards"], ["/pricing", "Pricing", "pricing"]];
+const NAV: Array<[string, string, string]> = [["/#products", "Products", ""], ["/#markets", "Countries", ""], ["/how-it-works", "How it works", "how-it-works"], ["/pricing", "Pricing", "pricing"]];
 
-const header = (cur: string, bare = false) => `<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/logo-mark.svg" alt="" width="38" height="38"><span>Townhall Records<small>For HOAs</small></span></a>${bare ? "" : `
+const header = (cur: string, bare = false) => `<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/logo-mark.svg" alt="" width="38" height="38"><span>Townhall Records<small>Every country</small></span></a>${bare ? "" : `
 <button type="button" class="menubtn" id="menubtn" aria-expanded="false" aria-controls="mainnav">Menu</button>
 <nav id="mainnav" aria-label="Main">${NAV.map(([h, t, k]) => `<a class="nl" href="${h}"${k && k === cur ? ' aria-current="page"' : ""}>${t}</a>`).join("")}<button type="button" class="themebtn" id="themebtn" aria-pressed="false"><i aria-hidden="true"></i><span>Dark</span></button><a class="btn" href="/contact">Talk to us</a></nav>`}</div></header>`;
 
 const footer = () => `<footer class="foot"><div class="wrap"><div class="cols">
-<div><div class="brandline"><img src="/logo-mark.svg" alt="" width="32" height="32"><span>Townhall Records</span></div><p>Meetings, voter lists and board elections for homeowners associations in the United States. ${NOT_OPEN}</p></div>
+<div><div class="brandline"><img src="/logo-mark.svg" alt="" width="32" height="32"><span>Townhall Records</span></div><p>Meetings, voter lists and elections for associations in the USA, Canada, Australia, Singapore, British Columbia and India. ${NOT_OPEN}</p></div>
 <div><h2>Products</h2><ul>${PRODUCTS.map((p) => `<li><a href="/${p.slug}"><img src="${p.logo}" alt="" width="22" height="22">${p.name}</a></li>`).join("")}</ul></div>
-<div><h2>This site</h2><ul><li><a href="/">Home</a></li><li><a href="/how-it-works">How it works</a></li><li><a href="/for-hoa-boards">For HOA boards</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/contact">Contact</a></li></ul></div>
+<div><h2>This site</h2><ul><li><a href="/">Home</a></li><li><a href="/#markets">Countries</a></li><li><a href="/how-it-works">How it works</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/contact">Contact</a></li></ul></div>
 <div><h2>Legal</h2><ul><li><a href="/privacy">Data and privacy</a></li><li><a href="/terms">Terms</a></li></ul></div>
-</div><div class="legalline"><span>Townhall Records is software owned by ${OWNER}, a sole proprietorship in India.</span><span>&copy; 2026 Rajat Agarwal. All rights reserved.</span></div></div></footer>`;
+</div><div class="legalline"><span>Townhall Records is software owned by ${OWNER}, a sole proprietorship in India.</span><span>&copy; 2026 Rajat Agarwal. All rights reserved.</span><span>Website version ${VERSION}</span></div></div></footer>`;
 
 type Page = { file: string; path: string; title: string; desc: string; cur?: string; body: string; extraHead?: string; noindex?: boolean; bare?: boolean };
 const render = (p: Page) => `<!doctype html>
@@ -46,7 +50,7 @@ const render = (p: Page) => `<!doctype html>
 <link rel="canonical" href="${HOST}${p.path}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Townhall Records"><meta property="og:title" content="${p.title}"><meta property="og:description" content="${esc(p.desc)}"><meta property="og:url" content="${HOST}${p.path}">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="${p.title}"><meta name="twitter:description" content="${esc(p.desc)}">`}
-<link rel="icon" href="/logo-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css?v=10"><script src="/theme.js?v=1"></script>${p.extraHead ?? ""}
+<link rel="icon" href="/logo-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css?v=11"><script src="/theme.js?v=1"></script>${p.extraHead ?? ""}
 </head><body>${MARK}
 <a class="skip" href="#main">Skip to the content</a>
 ${header(p.cur ?? "", p.bare)}
@@ -89,22 +93,34 @@ const STEPS: Array<[string, string]> = [
 ];
 const stepCards = () => `<div class="grid g3">${STEPS.map(([a, b], i) => `<div class="card step"><span class="n" aria-hidden="true">${i + 1}</span><h3>${a}</h3><p>${b}</p></div>`).join("")}</div>`;
 
-const LAW = "Bylaws, CC&amp;Rs and state law have the last word. Rules for HOA meetings and elections differ from state to state, so boards should check with the association's attorney. Townhall Records is software only; it does not promise that any meeting or election meets a particular state's law.";
+const LAW = "The association's own bylaws and governing documents, and the law where it is, have the last word. Rules for meetings and elections differ from country to country and place to place, so boards should check with the association's lawyer. Townhall Records is software only; it does not promise that any meeting or election meets a particular law.";
+
+const MARKETS: Array<{ places: string; line: string; url: string; cta: string }> = [
+  { places: "USA and Canada", line: "Homeowners associations (HOAs).", url: HOA_SITE, cta: "Go to the USA and Canada site" },
+  { places: "Australia, Singapore and British Columbia", line: "Strata schemes and strata corporations.", url: STRATA_SITE, cta: "Go to the strata site" },
+  { places: "India", line: "Resident welfare associations (RWAs) and housing societies.", url: RWA_SITE, cta: "Go to the India site" },
+];
 
 const pages: Page[] = [];
 
 // ------------------------------------------------------------------ home
-const D_HOME = "Townhall Records is built to help homeowners associations with the voter list, attendance and quorum, meetings and board elections, on paper, online, or both. Not open to the public yet. When it opens, every entry will be dated and timed, with no subscription: pay per use, from $19, in US dollars.";
-pages.push({ file: "index.html", path: "/", title: "Townhall Records | Voter list, quorum, meetings and board elections for HOAs", desc: D_HOME, cur: "",
-  extraHead: `\n<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", name: "Townhall Records", url: HOST + "/", logo: HOST + "/logo-mark.svg", parentOrganization: { "@type": "Organization", name: OWNER }, description: D_HOME, areaServed: "US", contactPoint: { "@type": "ContactPoint", contactType: "customer support", telephone: "+91-9650397480", email: MAIL, availableLanguage: ["en"] } })}</script>
+const D_HOME = "Townhall Records is built to help associations in the USA, Canada, Australia, Singapore, British Columbia and India with the voter list, attendance and quorum, meetings and elections, on paper, online, or both. Not open to the public yet. When it opens, every entry will be dated and timed, with no subscription: pay per use, from $19, in US dollars.";
+pages.push({ file: "index.html", path: "/", title: "Townhall Records | Voter list, quorum, meetings and elections for associations", desc: D_HOME, cur: "",
+  extraHead: `\n<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", name: "Townhall Records", url: HOST + "/", logo: HOST + "/logo-mark.svg", parentOrganization: { "@type": "Organization", name: OWNER }, description: D_HOME, areaServed: ["US", "CA", "AU", "SG", "IN"], contactPoint: { "@type": "ContactPoint", contactType: "customer support", telephone: "+91-9650397480", email: MAIL, availableLanguage: ["en"] } })}</script>
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: "Townhall Records", url: HOST + "/", inLanguage: "en-US", publisher: { "@type": "Organization", name: OWNER } })}</script>`,
   body: `<section class="hero"><div class="wrap"><div>
-<div class="kicker">For homeowners associations in the United States</div>
+<div class="kicker">One product for every country</div>
 ${soon("This site describes how Townhall Records will work when it opens.")}
-<h1>Calm, dated records for <em>HOA meetings and board elections</em></h1>
-<p class="lead">Townhall Records is built to help an association keep the voter list, check members in and count the quorum, vote on agenda items and run board elections. On paper, online, or both. When it opens, every step will be dated and timed.</p>
-<div class="row"><a class="btn" href="/contact">Talk to us</a><a class="btn ghost" href="#products">Choose a product</a></div></div>
+<h1>Calm, dated records for <em>association meetings and elections</em></h1>
+<p class="lead">Townhall Records is built to help an association keep the voter list, check members in and count the quorum, vote on agenda items and run elections. On paper, online, or both. When it opens, every step will be dated and timed. It is one product for every country, with a site for each market.</p>
+<div class="row"><a class="btn" href="/contact">Talk to us</a><a class="btn ghost" href="#markets">Choose a country</a></div></div>
 ${RECORD}</div></section>
+
+<section class="s alt" id="markets"><div class="wrap">
+<div class="kicker">Countries</div>
+<h2>One product. <em>A site for each market.</em></h2>
+<p class="lede">The same four products will work in every market. Each country site uses that market's own words for the association and its rules. ${NOT_OPEN}</p>
+<div class="grid g3">${MARKETS.map((m) => `<article class="card mcard"><span class="tag">Not open yet</span><h3>${m.places}</h3><p>${m.line}</p><a class="more" href="${m.url}" aria-label="Open the site for ${m.places}">${m.cta} &rarr;</a></article>`).join("")}</div></div></section>
 
 <section class="s" id="products"><div class="wrap">
 <div class="kicker">Choose a product</div>
@@ -139,8 +155,8 @@ ${prodCards()}
 <div class="grid g2">
 <div class="card"><ul class="tick">
 <li>The association will set the rules before the event starts.</li>
-<li>Its own bylaws and CC&amp;Rs will always have the last word.</li>
-<li>For annual meetings, special meetings and board elections.</li></ul></div>
+<li>Its own bylaws and governing documents will always have the last word.</li>
+<li>For annual meetings, special meetings and elections.</li></ul></div>
 <div class="card"><h3>Software only</h3><p class="muted">Townhall Records does not run, supervise or take part in any meeting, election or dispute of an association. The association and its board stay in charge.</p></div></div>
 <p class="note">${LAW} How much weight a record carries in a dispute depends on the bylaws and the law where the association is.</p></div></section>
 
@@ -169,7 +185,7 @@ ${stepCards()}
 <p class="lede">These are the prices for when it opens, in US dollars, for associations of up to 300 homes. ${NOT_OPEN}</p>
 <div class="grid g4">${PRODUCTS.map((p) => `<div class="card ${p.cls}">${icon(p)}<h3>${p.name}</h3><div class="price">${money(p.p1)} <small>${p.unit}</small></div></div>`).join("")}</div>
 <div class="card pbig gap"><h3>All four together</h3><div class="price">${money(BUNDLE.p1)} <small>for one annual meeting with a board election</small></div></div>
-<p class="note">Larger associations: 301 to 1,000 homes, double each price; over 1,000 homes, call or e-mail. <a href="/pricing">See the full price list</a>. Payments will be taken by ${OWNER} through Razorpay.</p></div></section>
+<p class="note">Larger associations: 301 to 1,000 homes, double each price; over 1,000 homes, call or e-mail. <a href="/pricing">See the full price list</a>. ${PAY}</p></div></section>
 ${band("Not open to the public yet. <em>Built to help the association.</em>", "Talk to us about a first meeting or election for the association.")}` });
 
 // ------------------------------------------------------------------ product pages
@@ -179,13 +195,13 @@ const PD: Record<string, PD> = {
     intro: "The voter list is the list of members and homes that may take part in a vote. Voter List will keep it in one place, so everyone works from the same list.",
     does: ["The list will be kept in one place and updated as members change.", "It will be used on paper in the room and online on the phone.", "Every change will carry the date and time it was made.", "On public pages and in the PDF, names, e-mail addresses and phone numbers will show only in hidden form, partly covered with *.", "It will be able to start on its own. The association can add Attendance, Meetings and Elections later."],
     steps: [["Set the rules", "The association decides who may vote, as its bylaws say."], ["Keep the list", "Members and homes will be updated in one place."], ["Use it", "The list will be used in the room on paper, or online on phones."]],
-    note: "Who may vote is decided by the association's bylaws, CC&amp;Rs and state law, not by the software.", others: "Attendance and Quorum, Meetings and Elections",
+    note: "Who may vote is decided by the association's own rules and the law where it is, not by the software.", others: "Attendance and Quorum, Meetings and Elections",
   },
   attendance: {
     intro: "Attendance and Quorum will check members in and count the quorum as it happens, so the board knows at once whether a vote can go ahead.",
     does: ["Each person will be checked in by an officer, at the door with paper or from home on the phone.", "The quorum will be counted and shown live.", "Each check-in will carry the date and time, and who checked it.", "If the association turns it on, the Attendance Monitor may take a photo, only with the person's agreement. A person may refuse and ask for the Organizer's alternative. The photo is stored encrypted and is not public.", "It will be able to start on its own. The association can add the Voter List, Meetings and Elections later."],
     steps: [["Open check-in", "Officers open check-in for the meeting."], ["Check members in", "At the door with paper, or from home on a phone."], ["Watch the quorum", "The count of who is present will be shown live."]],
-    note: "Whether proxies count toward the quorum, and how many members make a quorum, is for the bylaws and state law to say. The association sets its rules before the event.", others: "the Voter List, Meetings and Elections",
+    note: "Whether proxies count toward the quorum, and how many members make a quorum, is for the association's rules and the law to say. The association sets its rules before the event.", others: "the Voter List, Meetings and Elections",
   },
   meetings: {
     intro: "Meetings will take up each agenda item in turn and record the vote on it, in the room, on paper, or online, with the result on record.",
@@ -197,13 +213,13 @@ const PD: Record<string, PD> = {
     intro: "Elections will run a board election by the association's own rules, with secret ballots on paper, on phones, or both, and a count done by the software.",
     does: ["The association's own rules will decide how the election runs.", "Members can vote on paper, on phones, or both.", "A home will be recorded as having voted, never what it voted.", "Each online voter will get a receipt code that proves the ballot was counted without showing the choice.", "Paper ballots will be entered by officers, and the paper stays as a second proof.", "Any number of seats in one election. The software counts; nobody counts by hand.", "It will be able to start on its own. The association can add the Voter List, Attendance and Meetings later."],
     steps: [["Set the rules", "Seats, who may vote and how votes are counted, as the bylaws say."], ["Vote", "Secret ballot, on paper, on phones, or both."], ["Count and publish", "The software counts and the record goes live when the event ends."]],
-    note: "Whether mail-in ballots or proxies are allowed is for the bylaws and state law to say. Boards should check with the association's attorney.", others: "the Voter List, Attendance and Meetings",
+    note: "Whether mail-in ballots or proxies are allowed is for the association's rules and the law to say. Boards should check with the association's lawyer.", others: "the Voter List, Attendance and Meetings",
   },
 };
 PRODUCTS.forEach((p, i) => {
   const d = PD[p.slug]!;
-  const desc = `${p.name} for HOAs: ${p.line} ${NOT_OPEN} Will be ${money(p.p1)} ${p.unit} for associations of up to 300 homes, no subscription.`;
-  pages.push({ file: `${p.slug}.html`, path: `/${p.slug}`, title: `${p.name} | Townhall Records for HOAs`, desc, cur: "",
+  const desc = `${p.name} for associations: ${p.line} ${NOT_OPEN} Will be ${money(p.p1)} ${p.unit} for associations of up to 300 homes, no subscription.`;
+  pages.push({ file: `${p.slug}.html`, path: `/${p.slug}`, title: `${p.name} | Townhall Records`, desc, cur: "",
     body: `<section class="hero slim ${p.cls}"><div class="wrap"><div>
 <div class="kicker">Product ${i + 1} of 4 &middot; ${p.full}</div>
 ${soon(`${p.name} will work as described here when it opens.`)}
@@ -212,8 +228,8 @@ ${soon(`${p.name} will work as described here when it opens.`)}
 <div class="row"><a class="btn" href="/contact">Talk to us</a><a class="btn ghost" href="/pricing">See the price</a></div></div></div></section>
 <section class="s"><div class="wrap ${p.cls}"><div class="grid g2">
 <div class="card"><h2 class="h3like">What it will do</h2><ul class="tick">${d.does.map((x) => `<li>${x}</li>`).join("")}</ul></div>
-<div class="card pbig"><div class="kicker">Price, for when it opens</div><div class="price">${money(p.p1)} <small>${p.unit}</small></div><p class="muted">For associations of up to 300 homes. 301 to 1,000 homes: ${money(p.p2)} ${p.unit}. Over 1,000 homes: call or e-mail. No subscription; pay per use, in US dollars.</p>
-<p class="muted">${NOT_OPEN} Payments will be taken by ${OWNER} through Razorpay.</p></div></div>
+<div class="card pbig"><div class="kicker">Price, for when it opens</div><div class="price">${money(p.p1)} <small>${p.unit}</small></div><p class="muted">For associations of up to 300 homes. 301 to 1,000 homes: ${money(p.p2)} ${p.unit}. Over 1,000 homes: call or e-mail. No subscription; pay per use. Prices are listed in US dollars.</p>
+<p class="muted">${NOT_OPEN} ${PAY}</p></div></div>
 <p class="note">${d.note} ${LAW}</p></div></section>
 <section class="s alt"><div class="wrap"><div class="kicker">How it will go</div><h2>Three simple steps</h2>
 <div class="grid g3">${d.steps.map(([a, b], j) => `<div class="card step"><span class="n" aria-hidden="true">${j + 1}</span><h3>${a}</h3><p>${b}</p></div>`).join("")}</div></div></section>
@@ -224,8 +240,8 @@ ${band("Talk to us about " + p.name, "Not open to the public yet. Call or write,
 });
 
 // ------------------------------------------------------------------ how it works
-pages.push({ file: "how-it-works.html", path: "/how-it-works", title: "How it works | Townhall Records for HOAs", cur: "how-it-works",
-  desc: "How Townhall Records will work for an HOA when it opens: rules first, attendance, quorum, vote, count, and a dated record published when the event ends. Not open to the public yet.",
+pages.push({ file: "how-it-works.html", path: "/how-it-works", title: "How it works | Townhall Records", cur: "how-it-works",
+  desc: "How Townhall Records will work for an association when it opens: rules first, attendance, quorum, vote, count, and a dated record published when the event ends. Not open to the public yet.",
   body: `<section class="hero slim"><div class="wrap"><div><div class="kicker">How it works</div>${soon()}
 <h1>Six steps, <em>in the order of the real room</em></h1>
 <p class="lead">A meeting already has an order. Townhall Records will follow it, so nobody has to learn a new way of doing things.</p></div></div></section>
@@ -248,48 +264,13 @@ pages.push({ file: "how-it-works.html", path: "/how-it-works", title: "How it wo
 <p class="note">${LAW}</p></div></section>
 ${band("Questions about how it works?", "Not open to the public yet. We are glad to talk it through.")}` });
 
-// ------------------------------------------------------------------ for boards
-const ROLES: Array<[string, string]> = [
-  ["Board president", "A calmer meeting, because the order of the room is followed and the result is on record."],
-  ["Secretary", "Attendance, quorum and votes will be recorded with the date and time as they happen, so there is less to piece together afterwards."],
-  ["Property manager", "One voter list in one place, and the same record whether members use paper or phones."],
-  ["Homeowners and members", "A secret ballot, a receipt code for online voters, and a published record any member can download."],
-  ["Inspector of elections", "The count will be done by the software, and paper ballots stay as a second proof."],
-  ["The association's attorney", "A dated record of each step, to read alongside the bylaws, CC&amp;Rs and state law."],
-];
-const FAQ: Array<[string, string]> = [
-  ["Is it open now?", "No. The four products are not open to the public yet. This site describes how they will work when they open. There is no sign-in and no sign-up, and nothing to buy today."],
-  ["Does it replace our bylaws?", `No. The association sets its rules before the event, and its bylaws, CC&amp;Rs and state law have the last word.`],
-  ["Does it meet my state's law?", "Rules differ from state to state. Townhall Records is software only and does not promise that any meeting or election meets a particular state's law. Boards should check with the association's attorney."],
-  ["Do we need all four products?", "No. Each is its own product. An association will be able to start with any one and add the others later."],
-  ["Can members still vote on paper?", "Yes. Paper ballots will be entered by officers and counted with the rest, and the paper stays as a second proof."],
-  ["Does Townhall Records run the meeting?", "No. It is software only. It does not run, supervise or take part in any meeting, election or dispute of an association."],
-  ["What does it cost?", "No subscription. Prices will be per use, in US dollars, from $19. See the <a href=\"/pricing\">pricing page</a>."],
-];
-pages.push({ file: "for-hoa-boards.html", path: "/for-hoa-boards", title: "For HOA boards | Townhall Records", cur: "for-hoa-boards",
-  desc: "Townhall Records is for American homeowners associations: board presidents, secretaries, property managers, members and inspectors of elections. Not open to the public yet.",
-  body: `<section class="hero slim"><div class="wrap"><div><div class="kicker">For HOA boards</div>${soon()}
-<h1>Made for the people who <em>run the room</em></h1>
-<p class="lead">Townhall Records is for homeowners associations in the United States. It is built to help boards, secretaries, property managers and members agree on what happened at a meeting or an election.</p>
-<ul class="pills"><li>Board president</li><li>Secretary</li><li>Property manager</li><li>Members</li><li>Inspector of elections</li></ul>
-<div class="row"><a class="btn" href="/contact">Talk to us</a><a class="btn ghost" href="/pricing">See prices</a></div></div></div></section>
-<section class="s"><div class="wrap"><div class="kicker">Who will use it</div><h2>What each person <em>will find</em></h2>
-<div class="grid g3">${ROLES.map(([a, b]) => `<div class="card"><h3>${a}</h3><p class="muted">${b}</p></div>`).join("")}</div></div></section>
-<section class="s alt"><div class="wrap"><div class="kicker">Annual meetings, special meetings, board elections</div><h2>One record <em>for every kind of event</em></h2>
-<div class="grid g2"><div class="card"><ul class="tick"><li>Annual meetings and special meetings.</li><li>Board elections, with a secret ballot.</li><li>Quorum counted as members check in.</li><li>Paper ballots and phone ballots in the same event.</li></ul></div>
-<div class="card"><h3>Rules first</h3><p class="muted">Notice, quorum, majorities, proxies and who may vote differ from one association to the next. The association will set them before the event starts.</p></div></div>
-<p class="note">${LAW}</p></div></section>
-<section class="s"><div class="wrap"><div class="kicker">Questions boards ask</div><h2>Plain answers</h2>
-<div class="faq">${FAQ.map(([q, a]) => `<details class="card"><summary>${q}</summary><p class="muted">${a}</p></details>`).join("")}</div></div></section>
-${band("Talk to us. <em>No obligation.</em>", "Not open to the public yet. Call or write about a first meeting or election for the association.")}` });
-
 // ------------------------------------------------------------------ pricing
 const row = (p: Prod) => `<tr><th scope="row"><span class="pn ${p.cls}">${icon(p)}<span><a href="/${p.slug}">${p.name}</a></span></span></th><td>${money(p.p1)}<small>${p.unit}</small></td><td>${money(p.p2)}<small>${p.unit}</small></td></tr>`;
-pages.push({ file: "pricing.html", path: "/pricing", title: "Pricing in US dollars | Townhall Records for HOAs", cur: "pricing",
-  desc: "Prices for when Townhall Records opens, in US dollars, pay per use, no subscription: Voter List $19, Attendance and Quorum $19, Meetings $39, Elections $59, all four for an annual meeting with election $99. Not open to the public yet.",
+pages.push({ file: "pricing.html", path: "/pricing", title: "Pricing | Townhall Records", cur: "pricing",
+  desc: "Prices for when Townhall Records opens, listed in US dollars, paid in Moneypenny Credits, pay per use, no subscription: Voter List $19, Attendance and Quorum $19, Meetings $39, Elections $59, all four for an annual meeting with election $99. Not open to the public yet.",
   body: `<section class="hero slim"><div class="wrap"><div><div class="kicker">Pricing</div>${soon("These are the prices for when it opens.")}
 <h1>Pay per use. <em>No subscription.</em></h1>
-<p class="lead">All prices are in US dollars. For associations of up to 300 homes the price is the first column. Nothing can be bought today.</p></div></div></section>
+<p class="lead">All prices are listed in US dollars. All payments will be made in Moneypenny Credits. For associations of up to 300 homes the price is the first column. Nothing can be bought today.</p></div></div></section>
 <section class="s"><div class="wrap">
 <table class="ptable"><caption>Price per use, for when it opens (US dollars)</caption>
 <thead><tr><th scope="col">Product</th><th scope="col">Up to 300 homes</th><th scope="col">301 to 1,000 homes</th></tr></thead>
@@ -302,19 +283,19 @@ pages.push({ file: "pricing.html", path: "/pricing", title: "Pricing in US dolla
 <li>No software to buy and no subscription. The price is per use: per list, per meeting or per election.</li>
 <li>Each of the four is its own product. An association will be able to start with any one and add the others later.</li>
 <li>Elections: one price for one election, with any number of seats.</li></ul></div>
-<div class="card"><h3>How payment will work</h3><p class="muted">Payments will be taken by ${OWNER} through Razorpay. There is no payment button on this site, because nothing is open yet.</p></div></div></div></section>
+<div class="card"><h3>How payment will work</h3><p class="muted">${PAY} There is no payment button on this site, because nothing is open yet.</p></div></div></div></section>
 ${band("Questions about price?", "Larger association, or a case that does not fit the table? Call or write.")}` });
 
 // ------------------------------------------------------------------ contact
-pages.push({ file: "contact.html", path: "/contact", title: "Talk to us | Townhall Records for HOAs", cur: "",
-  desc: "Talk to Townhall Records about a first meeting or board election for an HOA. Phone (+91) 96503 97480, e-mail grievance@townhall-records.com. Not open to the public yet.",
+pages.push({ file: "contact.html", path: "/contact", title: "Talk to us | Townhall Records", cur: "",
+  desc: "Talk to Townhall Records about a first meeting or election for an association. Phone (+91) 96503 97480, e-mail grievance@townhall-records.com. Not open to the public yet.",
   body: `<section class="hero slim"><div class="wrap"><div><div class="kicker">Contact</div>${soon("We are happy to talk about how it will work.")}
 <h1>Talk to <em>us</em></h1>
 <p class="lead">Townhall Records is not open to the public yet. If the association would like to talk about a first meeting or election, or has a question about how it will work, please call or write.</p></div></div></section>
 <section class="s"><div class="wrap"><div class="grid g2">
 <div class="card contactbox"><h3>Phone</h3><p><a class="tel" href="tel:${TEL}">${PHONE}</a></p><p class="muted">Rajat Agarwal, ${OWNER}. The number is in India, so the country code is +91.</p></div>
 <div class="card contactbox"><h3>E-mail</h3><p><a class="tel" href="mailto:${MAIL}">${MAIL}</a></p><p class="muted">Also the address for grievances and privacy requests. See <a href="/privacy">Data and privacy</a>.</p></div></div>
-<p class="note">There is no sign-in, sign-up or payment page yet, so there is nothing to fill in. Payments will be taken by ${OWNER} through Razorpay when it opens.</p></div></section>` });
+<p class="note">There is no sign-in, sign-up or payment page yet, so there is nothing to fill in. ${PAY} Nothing can be paid for yet.</p></div></section>` });
 
 // ------------------------------------------------------------------ privacy (vocabulary changes only: see the report)
 pages.push({ file: "privacy.html", path: "/privacy", title: "Data and privacy | Townhall Records", cur: "",
