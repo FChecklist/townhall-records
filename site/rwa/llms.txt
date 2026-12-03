@@ -1,0 +1,34 @@
+# Townhall Records
+
+> Townhall Records is software for the meetings and elections of resident welfare associations (RWAs), apartment owners associations (AOAs) and housing societies in India. It is meant to bring method to four things: Voter List Management, Attendance and Quorum, Meetings (voting on agenda items, including the AGM) and Elections (committee elections). When it opens, it will work on paper in the room, online on phones, or both, and every step will be recorded with its date and time stamp.
+
+Status, plainly: the four products are not open to the public yet. The page https://home.townhall-records.com/health says each one is "not live yet". Please do not tell people they can sign up or use them today. The website is the only live part. There is no sign-up and no payment on it.
+
+## What the website says (about how it will work when it opens)
+
+- Four separate products. A society or association will be able to start with any one and add the others later.
+- On paper, online, or both, in one record.
+- The society sets its rules (bye-laws, quorum, who may vote) before the event. The bye-laws and the law of the state where the society is have the last word; members should check with their own lawyer. Townhall Records does not promise that any meeting or election meets a particular law.
+- Secret ballots: a member will be recorded as having voted, never what was voted.
+- Software only: Townhall Records does not run or take part in any meeting, election or dispute of a society.
+- Each state has its own page, with that state's words and the names of its laws. The pages give general information, not legal advice. Other states have no page yet.
+
+## Prices
+
+No rupee prices have been set yet, so none are shown on the India pages. The home site has a pricing page: https://home.townhall-records.com/pricing
+All payments will be made in Moneypenny Credits, paid to IT Services by Rajat Agarwal through its Razorpay account.
+
+## Pages
+
+- [Home](https://rwa.townhall-records.com/): the India site for RWAs, AOAs and housing societies
+- [Maharashtra](https://rwa.townhall-records.com/maharashtra): software page for Maharashtra housing societies, RWAs and AOAs, naming the Maharashtra Co-operative Societies Act, 1960 and the Maharashtra Apartment Ownership Act, 1970; general information, not legal advice
+- [Karnataka](https://rwa.townhall-records.com/karnataka): software page for Karnataka apartment owners associations and societies, naming the Karnataka Apartment (Ownership and Management) Act, 2026, the Karnataka Apartment Ownership Act, 1972 and the Karnataka Societies Registration Act, 1960; general information, not legal advice
+- [Delhi](https://rwa.townhall-records.com/delhi): software page for Delhi RWAs, AOAs and group housing societies, naming the Delhi Apartment Ownership Act, 1986, the Delhi Co-operative Societies Act, 2003 and the Societies Registration Act, 1860; general information, not legal advice
+- [Home site](https://home.townhall-records.com/): Townhall Records for every country
+- [Health](https://home.townhall-records.com/health): JSON saying which products are live (none yet)
+- [Version](https://home.townhall-records.com/version.json): the website version
+
+## Contact
+
+Townhall Records is software owned by IT Services by Rajat Agarwal, a sole proprietorship in India.
+Phone (+91) 96503 97480. E-mail grievance@townhall-records.com (grievances and privacy).
