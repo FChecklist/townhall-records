@@ -1,10 +1,10 @@
 // Host routing for the one Cloudflare Pages project (functions/_middleware.js, website 0.5.0).
-// townhall-records.com and www -> 301 to home. (same path and query); hoa. keeps serving its own 0.4.0 pages; strata. serves site/strata/ (0.7.0); rwa. serves nothing; the rest is the home site.
+// townhall-records.com and www -> 301 to home. (same path and query); hoa. keeps serving its own 0.4.0 pages; strata. serves site/strata/ (0.7.0); rwa. serves site/rwa/ (0.8.0, see site-rwa.test.ts); the rest is the home site.
 import { describe, expect, test } from "bun:test";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 // @ts-ignore: plain JavaScript (Pages Functions are .js)
-import { HOA_OWN, SECURITY_HEADERS, onRequest } from "../../../functions/_middleware.js";
+import { HOA_OWN, NOT_LIVE_HOSTS, SECURITY_HEADERS, onRequest } from "../../../functions/_middleware.js";
 
 const root = join(import.meta.dir, "..", "..", "..");
 const site = join(root, "site");
@@ -95,7 +95,7 @@ describe("hoa.townhall-records.com is left alone: its own pages, no redirect", (
   });
 });
 
-describe("home. and every other host get the home site; rwa. is not live (strata. is served from site/strata/, see site-strata.test.ts)", () => {
+describe("home. and every other host get the home site (strata. and rwa. are served from their own folders, see site-strata.test.ts and site-rwa.test.ts; no host answers 'not live yet' any more)", () => {
   for (const h of ["home.townhall-records.com", "townhall-site.pages.dev", "abc123.townhall-site.pages.dev"]) {
     test(`${h}: passed straight to the static site, no redirect`, async () => {
       const { res, seen } = await run(`https://${h}/pricing`);
@@ -103,17 +103,13 @@ describe("home. and every other host get the home site; rwa. is not live (strata
       expect(seen.next).toBe(1); expect(seen.assets).toEqual([]);
     });
   }
-  for (const h of ["rwa.townhall-records.com"]) { // strata. went live in 0.7.0: see site-strata.test.ts
-    test(`${h}: serves nothing (404, no page, no redirect)`, async () => {
-      for (const p of ["/", "/pricing"]) {
-        const { res, seen } = await run(`https://${h}${p}`);
-        expect(res.status).toBe(404);
-        expect(res.headers.get("Location")).toBeNull();
-        expect(seen.next).toBe(0); expect(seen.assets).toEqual([]);
-        expect(await res.text()).toContain("not live yet");
-      }
-    });
-  }
+  test("rwa.: served from site/rwa/ since 0.8.0 (200, the rwa asset, no 'not live yet'); no host answers 'not live yet' any more", async () => {
+    const { res, seen } = await run("https://rwa.townhall-records.com/");
+    expect(res.status).toBe(200); expect(res.headers.get("Location")).toBeNull();
+    expect(seen.next).toBe(0); expect(seen.assets).toEqual(["/rwa/"]);
+    expect(await res.text()).not.toContain("not live yet");
+    expect(NOT_LIVE_HOSTS as string[]).toEqual([]);
+  });
 });
 
 describe("the middleware agrees with the files", () => {

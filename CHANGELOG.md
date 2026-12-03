@@ -10,6 +10,21 @@ Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry 
 
 Tests only, no version change: the ledger webhook test stamps events from the harness clock instead of the real date (the site-summary test failed from 1 Dec 2026).
 
+## 0.8.0 - release date: 2026-12-03 (not deployed)
+
+Website 0.8.0 (step T5, wave 1 India, owner-approved plan of 3 Dec 2026): `rwa.townhall-records.com` is live in the code. Built on branch `th-site-0.8.0`. Nothing is deployed; the products are still not open to the public yet.
+
+- **India site, `site/rwa/`**, written by `scripts/make-rwa.ts`: a home page (India: RWAs, AOAs and housing societies), three state pages `/maharashtra`, `/karnataka`, `/delhi`, a 404 page, and its own `robots.txt`, `sitemap.xml` and `llms.txt`. Like strata, it has no pricing, contact, privacy or terms pages of its own; those links go to the home site. Language tag `en-IN`.
+- **Each page is written for its state** in the words people search: title and H1 such as "RWA and society software in Maharashtra for voting, AGMs and records"; sections: the law, software, voting and meetings, records, and a four-question FAQ.
+- **The law, named and kept small.** Maharashtra: Maharashtra Co-operative Societies Act, 1960 and Maharashtra Apartment Ownership Act, 1970. Karnataka: Karnataka Apartment (Ownership and Management) Act, 2026 (which repeals the 1972 Act once in force; no commencement date could be found), Karnataka Apartment Ownership Act, 1972 and Karnataka Societies Registration Act, 1960. Delhi: Delhi Co-operative Societies Act, 2003, Societies Registration Act, 1860 and Delhi Apartment Ownership Act, 1986 (named only). Only facts read on 3 Dec 2026 on an official source are stated; each fact and its source URL is in `REPORT.md`. No page promises compliance.
+- **Gentle line on each page:** "This page gives general information, not legal advice. Please check your bye-laws and the law with your own lawyer."
+- **Same owner rules.** "Not open to the public yet", future tense, no prices (no rupee prices exist yet; a link to the home pricing page), no address, the 139 mark, one Log in link to the console, and the payment sentence.
+- **Structured data per page:** Organization, SoftwareApplication (areaServed the state, or India) and FAQPage matching the visible FAQ; canonical and og:url `https://rwa.townhall-records.com/<page>`.
+- **Host routing:** `functions/_middleware.js` serves `site/rwa/` on `rwa.townhall-records.com` the same way as strata.; apex and www 301, home., hoa. and strata. unchanged; the not-live list is empty, so no host answers "not live yet". `site/_headers` has the rwa `llms.txt` and 404 entries.
+- **Home site:** the India country card loses its "Not open yet" tag (only the USA and Canada card keeps it).
+- **Version:** `version.json`, `health.json`, the footer of all pages ("Website version 0.8.0"), `make-site.ts`, `make-strata.ts`.
+- **Tests.** New `apps/api/test/site-rwa.test.ts` (pages answer on the rwa host, each names its own laws and no other state's, only checked section numbers cited, not-legal-advice line, FAQPage matches the visible FAQ, en-IN, RWA/AOA/society words, one Log in link, no prices, similarity under the same 0.30 threshold, middleware, sitemap, robots, llms.txt, the India card). Existing tests updated for 0.8.0, the India card and rwa. being served.
+
 ## 0.7.0 - release date: 2026-12-03 (not deployed)
 
 Website 0.7.0 (step T4, wave 1 Australia and Singapore, owner-approved plan of 3 Dec 2026): `strata.townhall-records.com` is live in the code. Built on branch `th-site-0.7.0`. Nothing is deployed; the products are still not open to the public yet.

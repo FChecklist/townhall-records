@@ -7,7 +7,7 @@
 import { writeFileSync } from "node:fs";
 
 const HOST = "https://home.townhall-records.com";
-const VERSION = "0.7.0";
+const VERSION = "0.8.0";
 const CONSOLE = "https://console.townhall-records.com/";
 const LOGIN = `<a class="btn ghost login" href="${CONSOLE}">Log in</a>`;
 const HOA_SITE = "https://hoa.townhall-records.com/", STRATA_SITE = "https://strata.townhall-records.com/", RWA_SITE = "https://rwa.townhall-records.com/";
@@ -100,7 +100,7 @@ const LAW = "The association's own bylaws and governing documents, and the law w
 const MARKETS: Array<{ places: string; line: string; url: string; cta: string; live?: boolean }> = [
   { places: "USA and Canada", line: "Homeowners associations (HOAs).", url: HOA_SITE, cta: "Go to the USA and Canada site" },
   { places: "Australia, Singapore and British Columbia", line: "Strata schemes and strata corporations.", url: STRATA_SITE, cta: "Go to the strata site", live: true },
-  { places: "India", line: "Resident welfare associations (RWAs) and housing societies.", url: RWA_SITE, cta: "Go to the India site" },
+  { places: "India", line: "Resident welfare associations (RWAs) and housing societies.", url: RWA_SITE, cta: "Go to the India site", live: true },
 ];
 
 const pages: Page[] = [];

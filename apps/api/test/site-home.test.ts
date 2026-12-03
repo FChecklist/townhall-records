@@ -1,6 +1,6 @@
-// The Townhall Records HOME site (site/, served at home.townhall-records.com): website 0.7.0 (0.5.0 was step T1, 0.6.0 step T3, 0.7.0 step T4) of the owner-approved plan of 3 Dec 2026.
+// The Townhall Records HOME site (site/, served at home.townhall-records.com): website 0.8.0 (0.5.0 was step T1, 0.6.0 step T3, 0.7.0 step T4, 0.8.0 step T5) of the owner-approved plan of 3 Dec 2026.
 // Pins: one product for every country; the market links on the home page; every login link goes to the one console; payment wording (Moneypenny Credits,
-// IT Services by Rajat Agarwal, Razorpay) with the prices unchanged; the home host in canonical, og:url, sitemap, robots, llms.txt and JSON-LD; version 0.7.0.
+// IT Services by Rajat Agarwal, Razorpay) with the prices unchanged; the home host in canonical, og:url, sitemap, robots, llms.txt and JSON-LD; version 0.8.0.
 // The American HOA pages (site/hoa/) are pinned by site-hoa.test.ts; host routing by site-middleware.test.ts.
 import { describe, expect, test } from "bun:test";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -73,7 +73,7 @@ describe("the eleven pages of the home site", () => {
     });
     test(`${p}: operator line, version in the footer, one nav, header links`, () => {
       expect(v).toContain("Townhall Records is software owned by IT Services by Rajat Agarwal, a sole proprietorship in India.");
-      expect(v).toContain("Website version 0.7.0");
+      expect(v).toContain("Website version 0.8.0");
       for (const h of ["/privacy", "/terms", "/contact", "/"]) expect(t).toContain(`href="${h}"`);
       if (p !== "404") expect(t).toContain('aria-label="Main"');
       expect(t).not.toContain("for-hoa-boards");
@@ -101,14 +101,15 @@ describe("the eleven pages of the home site", () => {
 describe("(d) the home page shows the markets, each with a link to its country site", () => {
   const t = read("index.html"), v = visible(t);
   const section = /<section class="s alt" id="markets">[\s\S]*?<\/section>/.exec(t)?.[0] ?? "";
-  test("a Countries section exists, with one card per country site; the strata card (live since 0.7.0) has no 'not open yet' tag, the other two keep it", () => {
+  test("a Countries section exists, with one card per country site; the strata card (live since 0.7.0) and the India card (live since 0.8.0) have no 'not open yet' tag, the hoa card keeps it", () => {
     expect(section).not.toBe("");
     expect(section.split('class="card mcard"').length - 1).toBe(3);
-    expect(section.split("Not open yet").length - 1).toBe(2);
+    expect(section.split("Not open yet").length - 1).toBe(1);
     const cardFor = (u: string) => new RegExp(`<article class="card mcard">(?:(?!</article>)[\\s\\S])*?href="${u.replace(/\./g, "\\.")}"[\\s\\S]*?</article>`).exec(section)?.[0] ?? "";
     expect(cardFor("https://strata.townhall-records.com/")).not.toBe("");
     expect(cardFor("https://strata.townhall-records.com/")).not.toContain("Not open yet");
-    for (const u of ["https://hoa.townhall-records.com/", "https://rwa.townhall-records.com/"]) expect(cardFor(u), u).toContain("Not open yet");
+    expect(cardFor("https://rwa.townhall-records.com/")).not.toBe(""); expect(cardFor("https://rwa.townhall-records.com/")).not.toContain("Not open yet");
+    expect(cardFor("https://hoa.townhall-records.com/")).toContain("Not open yet");
     expect(t).toContain('href="#markets"'); expect(t).toContain('href="/#markets"');
   });
   test("USA and Canada -> hoa., Australia, Singapore and British Columbia -> strata., India -> rwa.", () => {
@@ -249,18 +250,20 @@ describe("(5) the home host everywhere: canonical, sitemap, robots.txt, llms.txt
   });
 });
 
-describe("(7) version 0.7.0", () => {
+describe("(7) version 0.8.0", () => {
   test("version.json, health.json, the changelog, the knowledge map and the deploy notes agree", () => {
     const v = JSON.parse(read("version.json")), h = JSON.parse(read("health.json"));
-    expect(v.version).toBe("0.7.0"); expect(v.releasedAt).toBe("2026-12-03"); expect(h.homePageVersion).toBe("0.7.0");
-    expect(v.notes.startsWith("0.7.0 makes strata.townhall-records.com live with pages for New South Wales, Victoria, Queensland and Singapore")).toBe(true);
+    expect(v.version).toBe("0.8.0"); expect(v.releasedAt).toBe("2026-12-03"); expect(h.homePageVersion).toBe("0.8.0");
+    expect(v.notes.startsWith("0.8.0 makes rwa.townhall-records.com live with pages for Maharashtra, Karnataka and Delhi")).toBe(true);
+    expect(v.notes).toContain("Previous: 0.7.0 makes strata.townhall-records.com live with pages for New South Wales, Victoria, Queensland and Singapore");
     for (const w of ["home.townhall-records.com", "console.townhall-records.com", "Moneypenny Credits", "301"]) expect(v.notes).toContain(w);
     const cl = readFileSync(join(root, "CHANGELOG.md"), "utf8");
+    expect(cl).toMatch(/## 0\.8\.0 - release date: 2026-12-03 \(not deployed\)/);
     expect(cl).toMatch(/## 0\.7\.0 - release date: 2026-12-03 \(not deployed\)/);
     expect(cl).toMatch(/## 0\.6\.0 - release date: 2026-12-03 \(not deployed\)/);
     expect(cl).toMatch(/## 0\.5\.1 - release date: 2026-12-03 \(not deployed\)/);
     expect(cl).toMatch(/## 0\.5\.0 - release date: 2026-12-03 \(not deployed\)/);
-    expect(readFileSync(join(root, "KNOWLEDGE-MAP.md"), "utf8")).toContain("**0.7.0**");
+    expect(readFileSync(join(root, "KNOWLEDGE-MAP.md"), "utf8")).toContain("**0.8.0**");
     expect(readFileSync(join(root, "docs", "DEPLOY-NOTES.md"), "utf8")).toContain("wrangler pages deploy site --project-name townhall-site --branch main");
   });
   test("every home page footer shows the version from version.json", () => {
@@ -274,7 +277,7 @@ describe("the generator and the shared files", () => {
     const g = readFileSync(join(root, "scripts", "make-site.ts"), "utf8");
     expect([...g.matchAll(/writeFileSync\(([^,]+),/g)].map((m) => m[1])).toEqual(["`site/${p.file}`"]);
     expect(g).toContain(`const HOST = "${HOST}";`);
-    expect(g).toContain('const VERSION = "0.7.0";');
+    expect(g).toContain('const VERSION = "0.8.0";');
   });
   test("the _headers file keeps its global block and adds only the two hoa entries", () => {
     const h = read("_headers");
@@ -317,10 +320,10 @@ describe("0.5.1 (b) the twelve older hoa pages differ from 0.5.0 only in the hea
     expect(old.length, "git show found the 0.5.0 file").toBeGreaterThan(1000);
     const back = now
       .replace('<a class="btn ghost login" href="https://console.townhall-records.com/">Log in</a></div></header>', "</div></header>")
-      .replace("<span>Website version 0.7.0</span></div></div></footer>", "</div></div></footer>")
+      .replace("<span>Website version 0.8.0</span></div></div></footer>", "</div></div></footer>")
       .replace(/<section class="s" id="your-state">[\s\S]*?<\/section>\n\n/, "");
     expect(back === old).toBe(true);
-    expect(now).toContain("Website version 0.7.0");
+    expect(now).toContain("Website version 0.8.0");
   });
 });
 

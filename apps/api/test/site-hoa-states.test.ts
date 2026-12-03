@@ -111,7 +111,7 @@ describe("(b) not-legal-advice line, structured data, one header Log in link, pa
       expect(v).toContain("Not open to the public yet.");
       expect(v).toMatch(/\bwill\b/);
       expect(v).not.toMatch(/\bfree\b/i);
-      expect(v).toContain("Website version 0.7.0");
+      expect(v).toContain("Website version 0.8.0");
     });
   }
   test("the checker for the FAQ pairing is not blind: a changed answer in the JSON-LD would differ from the visible text", () => {

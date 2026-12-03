@@ -10,7 +10,7 @@ import { writeFileSync } from "node:fs";
 const HOST = "https://strata.townhall-records.com";
 const HOME = "https://home.townhall-records.com";
 const CONSOLE = "https://console.townhall-records.com/";
-const VERSION = "0.7.0";
+const VERSION = "0.8.0";
 const OWNER = "IT Services by Rajat Agarwal";
 const PHONE = "(+91) 96503 97480", TEL = "+919650397480", MAIL = "grievance@townhall-records.com";
 const LEGAL = "This page gives general information, not legal advice. Please check your by-laws and the law with your own lawyer.";

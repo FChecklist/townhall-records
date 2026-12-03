@@ -1,7 +1,7 @@
 // The strata site, strata.townhall-records.com (website 0.7.0, step T4, wave 1 Australia and Singapore): home page plus /new-south-wales /victoria /queensland /singapore, made by scripts/make-strata.ts.
 // Pins: (a) each page answers on the strata host (through the real middleware), names its own law and place and no other; (b) the not-legal-advice line, FAQPage JSON-LD equal to the
 // visible FAQ, Organization and SoftwareApplication JSON-LD, correct language tag, one header Log in link to the console, payment sentence, no prices, only the legal facts that were checked;
-// (c) the pages are not near-copies of each other (same measure and threshold as the five hoa state pages); (d) host routing: strata. served, rwa. still 404, apex/www/hoa/home unchanged;
+// (c) the pages are not near-copies of each other (same measure and threshold as the five hoa state pages); (d) host routing: strata. served as before, rwa. served from site/rwa/ since 0.8.0 (see site-rwa.test.ts), apex/www/hoa/home unchanged;
 // (e) sitemap, robots, llms.txt and the home site's country card. The general owner rules (not open yet, no address, 139 mark) are also pinned here for these pages, because
 // mark139.test.ts and site-home.test.ts scan only site/*.html and site/hoa/*.html.
 import { describe, expect, test } from "bun:test";
@@ -150,7 +150,7 @@ describe("(b) not-legal-advice line, structured data, language, one header Log i
       expect(t).not.toMatch(/[$€£¥₹]|\b(AUD|SGD|USD|INR|GST)\b|\bA\$|\bS\$/);
       expect(v.split(LEGAL).join("")).not.toMatch(/\byour\b/i);
       expect(v).not.toMatch(/\b(guarantee[sd]?|compliant with|certified|trusted by|testimonial|sign[- ]?up now|buy now)\b/i);
-      expect(v).toContain("Website version 0.7.0");
+      expect(v).toContain("Website version 0.8.0");
       expect(v).toContain("Townhall Records is software owned by IT Services by Rajat Agarwal, a sole proprietorship in India.");
     });
     test(`${slug}: static and self-contained; absolute links go only to the strata, home and console addresses; the home site's pages are linked by full address`, () => {
@@ -173,12 +173,12 @@ describe("(b) not-legal-advice line, structured data, language, one header Log i
     expect(marked).toBe(shown);
     expect(marked.replace("14 days", "28 days")).not.toBe(shown);
   });
-  test("the 404 page is noindex, has the mark, one Log in link and the 0.7.0 footer", () => {
+  test("the 404 page is noindex, has the mark, one Log in link and the 0.8.0 footer", () => {
     const t = strata("404.html");
     expect(t).toContain('name="robots" content="noindex"'); expect(t).not.toContain("canonical");
     expect(t.split('class="mark139"').length - 1).toBe(1);
     expect(t.split(`href="${CONSOLE}"`).length - 1).toBe(1);
-    expect(visible(t)).toContain("Website version 0.7.0");
+    expect(visible(t)).toContain("Website version 0.8.0");
   });
 });
 
@@ -208,7 +208,7 @@ describe("(c) the pages are not near-copies of each other", () => {
   });
 });
 
-describe("(d) host routing: strata. is served, rwa. is still 404, apex, www, hoa. and home. are unchanged", () => {
+describe("(d) host routing: strata. is served as before; rwa. is served from site/rwa/ since 0.8.0 (see site-rwa.test.ts); apex, www, hoa. and home. are unchanged", () => {
   test("strata. serves its own files with the security headers; llms.txt is text/plain; robots.txt and sitemap.xml are the strata ones", async () => {
     const { res } = await ask("strata.townhall-records.com", "/");
     for (const [k, v] of Object.entries({ "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY" })) expect(res.headers.get(k)).toBe(v);
@@ -229,13 +229,10 @@ describe("(d) host routing: strata. is served, rwa. is still 404, apex, www, hoa
     const res = (await onRequest({ request: new Request("https://strata.townhall-records.com/victoria"), env, next: async () => new Response("NEXT") })) as Response;
     expect(res.status).toBe(308); expect(res.headers.get("Location")).toBe("/victoria");
   });
-  test("rwa. still answers 404 'not live yet', with nothing served and no redirect", async () => {
-    for (const p of ["/", "/victoria", "/pricing"]) {
-      const { res, seen } = await ask("rwa.townhall-records.com", p);
-      expect(res.status, p).toBe(404); expect(res.headers.get("Location")).toBeNull();
-      expect(seen.next).toBe(0); expect(seen.assets).toEqual([]);
-      expect(await res.text()).toContain("not live yet");
-    }
+  test("rwa. no longer answers 404 'not live yet' (served from site/rwa/ since 0.8.0), and strata. never serves the rwa pages", async () => {
+    const { res, seen } = await ask("rwa.townhall-records.com", "/");
+    expect(seen.assets).toEqual(["/rwa/"]); expect(seen.next).toBe(0); expect(await res.text()).not.toContain("not live yet"); // (this stand-in asset layer only knows the strata folder; site-rwa.test.ts serves the real rwa files)
+    const s2 = await ask("strata.townhall-records.com", "/maharashtra"); expect(s2.seen.assets).toEqual([]); expect(s2.seen.next).toBe(1);
   });
   test("apex and www still 301 to home. with path and query, also for the strata page names", async () => {
     for (const h of ["townhall-records.com", "www.townhall-records.com"]) {
@@ -289,19 +286,20 @@ describe("(e) sitemap.xml, robots.txt and llms.txt list the pages; the home site
       else { expect(url.host, u[0]).toBe("home.townhall-records.com"); expect(k === "" || k === "health" || existsSync(join(site, k)) || existsSync(join(site, k + ".html")), u[0]).toBe(true); }
     }
   });
-  test("the home site's country card for strata links to the strata host and has no 'Not open yet' tag; hoa. and rwa. keep it", () => {
+  test("the home site's country card for strata links to the strata host and has no 'Not open yet' tag; so has the India card since 0.8.0; hoa. keeps it", () => {
     const t = readFileSync(join(site, "index.html"), "utf8");
     const section = /<section class="s alt" id="markets">[\s\S]*?<\/section>/.exec(t)![0];
     const cards = section.split('<article class="card mcard">').slice(1);
     expect(cards.length).toBe(3);
     const c = cards.find((x) => x.includes('href="https://strata.townhall-records.com/"'))!;
     expect(c).toContain("Australia, Singapore and British Columbia"); expect(c).not.toContain("Not open yet");
-    for (const x of cards.filter((y) => y !== c)) expect(x).toContain("Not open yet");
+    expect(cards.find((x) => x.includes('href="https://rwa.townhall-records.com/"'))!).not.toContain("Not open yet");
+    expect(cards.filter((x) => x.includes("Not open yet")).length).toBe(1); // only hoa.
   });
   test("the strata pages are in the version notes and the footer of every strata page agrees with version.json", () => {
     const v = JSON.parse(readFileSync(join(site, "version.json"), "utf8"));
-    expect(v.version).toBe("0.7.0");
-    expect(v.notes.startsWith("0.7.0 makes strata.townhall-records.com live with pages for New South Wales, Victoria, Queensland and Singapore")).toBe(true);
+    expect(v.version).toBe("0.8.0");
+    expect(v.notes).toContain("Previous: 0.7.0 makes strata.townhall-records.com live with pages for New South Wales, Victoria, Queensland and Singapore");
     for (const s of [...ALL, "404"]) expect(visible(strata(s + ".html"))).toContain(`Website version ${v.version}`);
   });
 });
