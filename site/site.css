@@ -62,6 +62,8 @@ header.top nav a.nl:hover,header.top nav a.nl[aria-current=page]{background:var(
 .btn:hover{filter:brightness(1.08)}
 .btn.ghost{background:transparent;color:var(--link);border-color:var(--line)}.btn.ghost:hover{background:var(--tint);filter:none}
 header.top .btn{min-height:40px;padding:6px 16px;font-size:15px}
+header.top .btn.login{order:2;min-height:44px;min-width:44px;padding:6px 18px}
+header.top .brand + .btn.login{margin-left:auto}
 .themebtn,.menubtn{display:none;min-height:40px;padding:6px 14px;border-radius:12px;background:transparent;color:var(--ink);border:2px solid var(--line);font:600 14px var(--sans);cursor:pointer;align-items:center;gap:6px}
 .themebtn:hover,.menubtn:hover{background:var(--tint)}
 .js .themebtn{display:inline-flex}
@@ -163,7 +165,9 @@ footer.foot .legalline{margin-top:30px;padding-top:18px;border-top:1px solid rgb
   .js header.top nav.open{display:flex}
   .js header.top nav a.nl{padding:12px 10px}
   .js header.top nav .themebtn,.js header.top nav .btn{width:100%;justify-content:center;margin-top:6px}
-  header.top nav{margin-left:0}
+  header.top nav{margin-left:0;order:3}
+  .js header.top .btn.login{margin-left:auto}
+  .js header.top .menubtn{margin-left:0;order:2;min-height:44px}
 }
 @media(max-width:600px){section.s{padding:42px 0}.ptable th,.ptable td{padding:12px 9px}.ptable td{font-size:18px}.prodhead .ico{width:60px;height:60px}.price{font-size:38px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pcard{transition:none}.pcard:hover{transform:none}}

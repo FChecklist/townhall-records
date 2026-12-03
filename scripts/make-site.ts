@@ -1,4 +1,4 @@
-// Authoring helper for the Townhall Records HOME site (site/*.html, served at home.townhall-records.com, website 0.5.0): one header, one footer, one template for all 11 pages.
+// Authoring helper for the Townhall Records HOME site (site/*.html, served at home.townhall-records.com, website 0.5.1): one header, one footer, one template for all 11 pages.
 // The 0.4.0 American-HOA pages are NOT made by this script any more: they are frozen files in site/hoa/ (served at hoa.townhall-records.com by functions/_middleware.js).
 // Run from the repo root:  bun scripts/make-site.ts
 // The deployed site is the committed files in site/ (plain static files, no build step at deploy time).
@@ -7,7 +7,9 @@
 import { writeFileSync } from "node:fs";
 
 const HOST = "https://home.townhall-records.com";
-const VERSION = "0.5.0";
+const VERSION = "0.5.1";
+const CONSOLE = "https://console.townhall-records.com/";
+const LOGIN = `<a class="btn ghost login" href="${CONSOLE}">Log in</a>`;
 const HOA_SITE = "https://hoa.townhall-records.com/", STRATA_SITE = "https://strata.townhall-records.com/", RWA_SITE = "https://rwa.townhall-records.com/";
 const PHONE = "(+91) 96503 97480", TEL = "+919650397480";
 const MAIL = "grievance@townhall-records.com";
@@ -32,7 +34,7 @@ const NAV: Array<[string, string, string]> = [["/#products", "Products", ""], ["
 
 const header = (cur: string, bare = false) => `<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/logo-mark.svg" alt="" width="38" height="38"><span>Townhall Records<small>Every country</small></span></a>${bare ? "" : `
 <button type="button" class="menubtn" id="menubtn" aria-expanded="false" aria-controls="mainnav">Menu</button>
-<nav id="mainnav" aria-label="Main">${NAV.map(([h, t, k]) => `<a class="nl" href="${h}"${k && k === cur ? ' aria-current="page"' : ""}>${t}</a>`).join("")}<button type="button" class="themebtn" id="themebtn" aria-pressed="false"><i aria-hidden="true"></i><span>Dark</span></button><a class="btn" href="/contact">Talk to us</a></nav>`}</div></header>`;
+<nav id="mainnav" aria-label="Main">${NAV.map(([h, t, k]) => `<a class="nl" href="${h}"${k && k === cur ? ' aria-current="page"' : ""}>${t}</a>`).join("")}<button type="button" class="themebtn" id="themebtn" aria-pressed="false"><i aria-hidden="true"></i><span>Dark</span></button><a class="btn" href="/contact">Talk to us</a></nav>`}${LOGIN}</div></header>`;
 
 const footer = () => `<footer class="foot"><div class="wrap"><div class="cols">
 <div><div class="brandline"><img src="/logo-mark.svg" alt="" width="32" height="32"><span>Townhall Records</span></div><p>Meetings, voter lists and elections for associations in the USA, Canada, Australia, Singapore, British Columbia and India. ${NOT_OPEN}</p></div>
@@ -331,6 +333,8 @@ const TERMS = `The four products are not open to the public yet. When they open,
 8. How it performs. How the software performs depends on many things, including your internet connection, your device and the local laws that apply to you. The service is provided as it is. To the extent the law allows, IT Services by Rajat Agarwal is not liable for any loss arising from an association's meeting, election or dispute.
 
 9. The full record. We publish the complete record of each event, with every detail and with personal details hidden as ****. Anyone can download it and save it as a PDF.
+
+10. Payment. ${PAY}
 
 By using Townhall Records you confirm that you have read and accept these terms.`;
 pages.push({ file: "terms.html", path: "/terms", title: "Terms | Townhall Records", cur: "",
