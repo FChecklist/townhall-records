@@ -10,6 +10,14 @@ Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry 
 
 Tests only, no version change: the ledger webhook test stamps events from the harness clock instead of the real date (the site-summary test failed from 1 Dec 2026).
 
+## 0.5.1 - release date: 2026-12-03 (not deployed)
+
+Website 0.5.1, owner decision of 3 Dec 2026: "Yes, add Login". Built on branch `th-site-0.5.1`. Nothing is deployed.
+
+- **Log in button on every page.** One "Log in" link in the header of all 11 home pages and all 12 hoa pages, going to exactly `https://console.townhall-records.com/`. Same button look as the existing header buttons (ghost style), 44px minimum height and width, and it stays visible next to the Menu button on a phone. Added in `scripts/make-site.ts` and `site/site.css`. On the hoa pages only the header (the button) and the footer version text ("Website version 0.5.1", new there) changed; everything else is byte-for-byte as in 0.5.0.
+- **Terms.** `terms.html` now has a Payment clause with the same sentence as pricing: All payments will be made in Moneypenny Credits, paid to IT Services by Rajat Agarwal through its Razorpay account.
+- **Tests.** The rule against any sign-in link is relaxed in `site-home.test.ts` and `site-hoa.test.ts`: a sign-in link is allowed only with the href exactly `https://console.townhall-records.com/`; any other sign-in/login/app target still fails. New tests: exactly one header Log in link per page (23 pages); the hoa pages differ from 0.5.0 only in the header button and footer version (compared with `git show 2c5de65`); the terms page names Moneypenny Credits, IT Services by Rajat Agarwal and Razorpay; a price in a meta description must match the pricing table. All other owner rules are unchanged.
+
 ## 0.5.0 - release date: 2026-12-03 (not deployed)
 
 Website 0.5.0 (step T1 of the owner-approved plan of 3 Dec 2026): `home.townhall-records.com` becomes the main site, one product for every country. Nothing is deployed; the products are still not open to the public yet. Built on branch `th-site-0.5.0`.

@@ -1,6 +1,6 @@
-// The Townhall Records HOME site (site/, served at home.townhall-records.com): website 0.5.0, step T1 of the owner-approved plan of 3 Dec 2026.
+// The Townhall Records HOME site (site/, served at home.townhall-records.com): website 0.5.1 (0.5.0 was step T1) of the owner-approved plan of 3 Dec 2026.
 // Pins: one product for every country; the market links on the home page; every login link goes to the one console; payment wording (Moneypenny Credits,
-// IT Services by Rajat Agarwal, Razorpay) with the prices unchanged; the home host in canonical, og:url, sitemap, robots, llms.txt and JSON-LD; version 0.5.0.
+// IT Services by Rajat Agarwal, Razorpay) with the prices unchanged; the home host in canonical, og:url, sitemap, robots, llms.txt and JSON-LD; version 0.5.1.
 // The American HOA pages (site/hoa/) are pinned by site-hoa.test.ts; host routing by site-middleware.test.ts.
 import { describe, expect, test } from "bun:test";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -73,7 +73,7 @@ describe("the eleven pages of the home site", () => {
     });
     test(`${p}: operator line, version in the footer, one nav, header links`, () => {
       expect(v).toContain("Townhall Records is software owned by IT Services by Rajat Agarwal, a sole proprietorship in India.");
-      expect(v).toContain("Website version 0.5.0");
+      expect(v).toContain("Website version 0.5.1");
       for (const h of ["/privacy", "/terms", "/contact", "/"]) expect(t).toContain(`href="${h}"`);
       if (p !== "404") expect(t).toContain('aria-label="Main"');
       expect(t).not.toContain("for-hoa-boards");
@@ -140,8 +140,13 @@ describe("(a) every login link goes to the one console, https://console.townhall
     expect(names.length).toBe(23);
     expect(names).toContain("index.html"); expect(names).toContain("hoa/index.html"); expect(names).toContain("hoa/for-hoa-boards.html");
   });
-  test("every Login / Sign in / Open the app / console link on every page has exactly the console address", () => {
+  test("every Login / Sign in / Open the app / console link on every page has exactly the console address (0.5.1: such links are allowed, only to the console)", () => {
     for (const [f, html] of allHtml()) for (const l of loginLinks(html)) expect(`${f}: ${l.href}`).toBe(`${f}: ${CONSOLE}`);
+  });
+  test("the rule still fails on any other sign-in target (planted: app., /login, http, no trailing slash, a path, another console host)", () => {
+    for (const href of ["https://app.townhall-records.com/", "/login", "http://console.townhall-records.com/", "https://console.townhall-records.com", "https://console.townhall-records.com/login", "https://console2.townhall-records.com/"])
+      expect(loginLinks(`<a class="btn" href="${href}">Log in</a>`).every((l) => l.href === CONSOLE), href).toBe(false);
+    expect(loginLinks(`<a href="${CONSOLE}">Log in</a>`).every((l) => l.href === CONSOLE)).toBe(true);
   });
   test("no other login address anywhere in site/: no app., sign-in, login or old console address in any text file", () => {
     for (const f of [...readdirSync(site), ...readdirSync(join(site, "hoa")).map((x) => "hoa/" + x)]) {
@@ -240,15 +245,16 @@ describe("(5) the home host everywhere: canonical, sitemap, robots.txt, llms.txt
   });
 });
 
-describe("(7) version 0.5.0", () => {
+describe("(7) version 0.5.1", () => {
   test("version.json, health.json, the changelog, the knowledge map and the deploy notes agree", () => {
     const v = JSON.parse(read("version.json")), h = JSON.parse(read("health.json"));
-    expect(v.version).toBe("0.5.0"); expect(v.releasedAt).toBe("2026-12-03"); expect(h.homePageVersion).toBe("0.5.0");
-    expect(v.notes.startsWith("0.5.0 (not deployed)")).toBe(true);
+    expect(v.version).toBe("0.5.1"); expect(v.releasedAt).toBe("2026-12-03"); expect(h.homePageVersion).toBe("0.5.1");
+    expect(v.notes.startsWith("0.5.1 adds a Log in button to every page, linking to https://console.townhall-records.com/")).toBe(true);
     for (const w of ["home.townhall-records.com", "console.townhall-records.com", "Moneypenny Credits", "301"]) expect(v.notes).toContain(w);
     const cl = readFileSync(join(root, "CHANGELOG.md"), "utf8");
+    expect(cl).toMatch(/## 0\.5\.1 - release date: 2026-12-03 \(not deployed\)/);
     expect(cl).toMatch(/## 0\.5\.0 - release date: 2026-12-03 \(not deployed\)/);
-    expect(readFileSync(join(root, "KNOWLEDGE-MAP.md"), "utf8")).toContain("**0.5.0**");
+    expect(readFileSync(join(root, "KNOWLEDGE-MAP.md"), "utf8")).toContain("**0.5.1**");
     expect(readFileSync(join(root, "docs", "DEPLOY-NOTES.md"), "utf8")).toContain("wrangler pages deploy site --project-name townhall-site --branch main");
   });
   test("every home page footer shows the version from version.json", () => {
@@ -262,11 +268,79 @@ describe("the generator and the shared files", () => {
     const g = readFileSync(join(root, "scripts", "make-site.ts"), "utf8");
     expect([...g.matchAll(/writeFileSync\(([^,]+),/g)].map((m) => m[1])).toEqual(["`site/${p.file}`"]);
     expect(g).toContain(`const HOST = "${HOST}";`);
-    expect(g).toContain('const VERSION = "0.5.0";');
+    expect(g).toContain('const VERSION = "0.5.1";');
   });
   test("the _headers file keeps its global block and adds only the two hoa entries", () => {
     const h = read("_headers");
     expect(h).toContain("/hoa/llms.txt"); expect(h).toContain("/hoa/404.html");
     expect(h).not.toMatch(/unsafe-eval|script-src[^\n]*unsafe|default-src[^\n]*\*|https?:\/\/[^\s;]+/);
+  });
+});
+
+const HEADER = /<header class="top">[\s\S]*?<\/header>/;
+describe("0.5.1 (a) exactly one header Log in link on every page, to the console", () => {
+  test("23 pages, each with exactly one Log in link, in the header, to exactly https://console.townhall-records.com/", () => {
+    const pages = allHtml();
+    expect(pages.length).toBe(23);
+    for (const [f, html] of pages) {
+      const header = HEADER.exec(html)?.[0] ?? "";
+      expect(header, f).not.toBe("");
+      const inHeader = loginLinks(header);
+      expect(inHeader.length, f).toBe(1);
+      expect(inHeader[0]!.href, f).toBe(CONSOLE);
+      expect(inHeader[0]!.text.trim(), f).toBe("Log in");
+      expect(loginLinks(html).length, f + " (whole page)").toBe(1);
+      expect(html.split(`href="${CONSOLE}"`).length - 1, f).toBe(1);
+    }
+  });
+  test("the button has the header button look and a 44px touch target in the stylesheet", () => {
+    const css = read("site.css");
+    expect(css).toMatch(/header\.top \.btn\.login\{[^}]*min-height:44px/);
+    expect(css).toMatch(/header\.top \.btn\.login\{[^}]*min-width:44px/);
+    for (const [f, html] of allHtml()) expect(html, f).toContain('<a class="btn ghost login" href="https://console.townhall-records.com/">Log in</a></div></header>');
+  });
+});
+
+describe("0.5.1 (b) the hoa pages differ from 0.5.0 only in the header Log in button and the footer version", () => {
+  const git = (f: string) => Bun.spawnSync(["git", "show", `2c5de65:site/hoa/${f}`], { cwd: root }).stdout.toString();
+  const HOA = readdirSync(join(site, "hoa")).filter((f) => f.endsWith(".html"));
+  test("twelve hoa pages are compared", () => expect(HOA.length).toBe(12));
+  for (const f of HOA) test(`hoa/${f}: removing the button and the version span gives the 0.5.0 file byte for byte`, () => {
+    const old = git(f), now = read("hoa/" + f);
+    expect(old.length, "git show found the 0.5.0 file").toBeGreaterThan(1000);
+    const back = now
+      .replace('<a class="btn ghost login" href="https://console.townhall-records.com/">Log in</a></div></header>', "</div></header>")
+      .replace("<span>Website version 0.5.1</span></div></div></footer>", "</div></div></footer>");
+    expect(back === old).toBe(true);
+    expect(now).toContain("Website version 0.5.1");
+  });
+});
+
+describe("0.5.1 (c) the terms page names the payment arrangement", () => {
+  test("terms: Moneypenny Credits, IT Services by Rajat Agarwal, Razorpay, in the one agreed sentence", () => {
+    const v = visible(read("terms.html"));
+    expect(v).toContain("Moneypenny Credits");
+    expect(v).toContain("IT Services by Rajat Agarwal");
+    expect(v).toContain("Razorpay");
+    expect(v).toContain("All payments will be made in Moneypenny Credits, paid to IT Services by Rajat Agarwal through its Razorpay account.");
+  });
+});
+
+describe("0.5.1 (d) prices in meta descriptions match the pricing table", () => {
+  const metaPrices = (t: string) => [...t.matchAll(/<meta (?:name="description"|property="og:description"|name="twitter:description") content="([^"]*)"/g)].flatMap((m) => [...m[1]!.matchAll(/\$\s?(\d[\d,]*)/g)].map((x) => x[1]!.replace(/,/g, "")));
+  const tablePrices = (t: string) => new Set([...visible(/<table[\s\S]*?<\/table>/.exec(t)![0]).matchAll(/\$([\d,]+)/g)].map((m) => m[1]!.replace(/,/g, "")));
+  test("the checker: a changed price in a description is caught, the right ones pass", () => {
+    const table = tablePrices(read("pricing.html"));
+    const bad = (d: string) => metaPrices(`<meta name="description" content="${d}">`).filter((p) => !table.has(p));
+    expect(bad("Voter List $19, Elections $59")).toEqual([]);
+    expect(bad("Voter List $20")).toEqual(["20"]);
+    expect(bad("Elections $5")).toEqual(["5"]);
+  });
+  test("every price in the meta, og and twitter description of every page (both folders) is in that site's pricing table", () => {
+    const home = tablePrices(read("pricing.html")), hoa = tablePrices(read("hoa/pricing.html"));
+    expect([...home].sort()).toEqual(["118", "19", "198", "38", "39", "59", "78", "99"]);
+    let seen = 0;
+    for (const [f, html] of allHtml()) for (const p of metaPrices(html)) { seen++; expect((f.startsWith("hoa/") ? hoa : home).has(p), `${f}: $${p}`).toBe(true); }
+    expect(seen).toBeGreaterThan(4);
   });
 });

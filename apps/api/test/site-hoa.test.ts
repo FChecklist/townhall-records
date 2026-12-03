@@ -51,7 +51,7 @@ describe("every page", () => {
       expect(t).not.toMatch(/\son[a-z]+=/);
       for (const m of t.matchAll(/\b(?:href|src|action)="([^"]*)"/g)) {
         const u = m[1]!;
-        if (/^https?:/.test(u)) expect(new URL(u).host).toBe("hoa.townhall-records.com");
+        if (/^https?:/.test(u)) expect(u === "https://console.townhall-records.com/" || new URL(u).host === "hoa.townhall-records.com", u).toBe(true); // 0.5.1: the one console link is also allowed
         else expect(u).toMatch(/^(\/(?!\/)|#|tel:|mailto:)/);
       }
       expect(t).not.toMatch(/<(iframe|form|input|textarea|select|object|embed)\b/);
@@ -65,7 +65,10 @@ describe("every page", () => {
     test(`${p}: operator line; no sign-in, sign-up, payment or agree button; no checkbox`, () => {
       expect(v).toContain("Townhall Records is software owned by IT Services by Rajat Agarwal, a sole proprietorship in India.");
       // no such link or button; a sentence saying "there is no sign-in yet" is fine
-      for (const m of t.matchAll(/<(a|button)\b[^>]*>([\s\S]*?)<\/\1>/g)) expect(visible(m[2]!)).not.toMatch(/\b(sign[- ]?in|sign[- ]?up|log[- ]?in|register|buy|pay now|checkout|subscribe|start free)\b/i);
+      for (const m of t.matchAll(/<(a|button)\b([^>]*)>([\s\S]*?)<\/\1>/g)) {
+        if (m[1] === "a" && /\bhref="https:\/\/console\.townhall-records\.com\/"/.test(m[2]!) && visible(m[3]!).trim() === "Log in") continue; // 0.5.1: the one allowed sign-in link, to the console only
+        expect(visible(m[3]!)).not.toMatch(/\b(sign[- ]?in|sign[- ]?up|log[- ]?in|register|buy|pay now|checkout|subscribe|start free)\b/i);
+      }
       expect(t).not.toMatch(/type="(checkbox|radio|submit)"/);
       for (const m of t.matchAll(/<button\b[^>]*>/g)) expect(m[0]).toMatch(/id="(themebtn|menubtn)"/); // the only buttons are Dark / Light and Menu
       expect(v).not.toMatch(/\b(I agree|Agree and continue)\b/);
