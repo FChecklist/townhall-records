@@ -1,46 +1,51 @@
 # Townhall Records
 
-> Townhall Records is software for homeowners associations (HOAs) in the United States. It is meant to bring method to four things: Voter List Management, Attendance and Quorum, Meetings (voting on agenda items) and Elections (board elections). When it opens, it will work on paper in the room, online on phones, or both, and every step will be recorded with its date and time stamp.
+> Townhall Records is software for the meetings and elections of associations: homeowners associations (HOAs), strata schemes and corporations, and resident welfare associations (RWAs). It is meant to bring method to four things: Voter List Management, Attendance and Quorum, Meetings (voting on agenda items) and Elections. When it opens, it will work on paper in the room, online on phones, or both, and every step will be recorded with its date and time stamp. It is one product for every country, with a site for each market.
 
-Status, plainly: the four products are not open to the public yet. The page https://hoa.townhall-records.com/health says each one is "not live yet". Please do not tell people they can sign up or use them today. The website is the only live part. There is no sign-in, no sign-up and no payment on it.
+Status, plainly: the four products are not open to the public yet. The page https://home.townhall-records.com/health says each one is "not live yet". Please do not tell people they can sign up or use them today. The website is the only live part. There is no sign-up and no payment on it.
+
+## Markets
+
+- USA and Canada (homeowners associations): https://hoa.townhall-records.com/
+- Australia, Singapore and British Columbia (strata): https://strata.townhall-records.com/
+- India (resident welfare associations): https://rwa.townhall-records.com/
 
 ## What the website says (about how it will work when it opens)
 
 - Four separate products. An association will be able to start with any one and add the others later.
 - On paper, online, or both, in one record.
-- The association sets its rules (bylaws, quorum, who may vote) before the event. Bylaws, CC&Rs and state law have the last word; boards should check with the association's attorney. Townhall Records does not promise that any meeting or election meets a particular state's law.
+- The association sets its rules (bylaws, quorum, who may vote) before the event. The association's own bylaws and governing documents, and the law where it is, have the last word; boards should check with the association's lawyer. Townhall Records does not promise that any meeting or election meets a particular law.
 - Secret ballots: a home will be recorded as having voted, never what it voted.
 - Software only: Townhall Records does not run or take part in any meeting, election or dispute of an association.
 - How much weight a record carries in a dispute depends on the bylaws and the law where the association is.
 
 ## Prices, as stated on the website (for when the products open)
 
-All prices are in US dollars. No subscription: pay per use. For associations of up to 300 homes:
+Prices are listed in US dollars. No subscription: pay per use. For associations of up to 300 homes:
 
 - Voter List: $19 per list.
 - Attendance and Quorum: $19 per meeting.
 - Meetings: $39 per meeting.
 - Elections: $59 per election.
-- All four together for one annual meeting with a board election: $99.
+- All four together for one annual meeting with an election: $99.
 
 For associations of 301 to 1,000 homes, each price is doubled: $38, $38, $78, $118 and $198. Over 1,000 homes: call or e-mail.
-Payments will be taken by IT Services by Rajat Agarwal through Razorpay.
+All payments will be made in Moneypenny Credits, paid to IT Services by Rajat Agarwal through its Razorpay account.
 
 ## Pages
 
-- [Home](https://hoa.townhall-records.com/): what it is, the four products, how it will work, price
-- [Voter List](https://hoa.townhall-records.com/voter-list): the voter list product
-- [Attendance and Quorum](https://hoa.townhall-records.com/attendance): the attendance and quorum product
-- [Meetings](https://hoa.townhall-records.com/meetings): the meetings product
-- [Elections](https://hoa.townhall-records.com/elections): the board election product
-- [How it works](https://hoa.townhall-records.com/how-it-works): the six steps
-- [For HOA boards](https://hoa.townhall-records.com/for-hoa-boards): who it is for, and common questions
-- [Pricing](https://hoa.townhall-records.com/pricing): the price list in US dollars
-- [Contact](https://hoa.townhall-records.com/contact): phone and e-mail
-- [Data and privacy](https://hoa.townhall-records.com/privacy): how personal data is handled
-- [Terms](https://hoa.townhall-records.com/terms): the terms
-- [Health](https://hoa.townhall-records.com/health): JSON saying which products are live (none yet)
-- [Version](https://hoa.townhall-records.com/version.json): the website version
+- [Home](https://home.townhall-records.com/): what it is, the markets, the four products, how it will work, price
+- [Voter List](https://home.townhall-records.com/voter-list): the voter list product
+- [Attendance and Quorum](https://home.townhall-records.com/attendance): the attendance and quorum product
+- [Meetings](https://home.townhall-records.com/meetings): the meetings product
+- [Elections](https://home.townhall-records.com/elections): the election product
+- [How it works](https://home.townhall-records.com/how-it-works): the six steps
+- [Pricing](https://home.townhall-records.com/pricing): the price list
+- [Contact](https://home.townhall-records.com/contact): phone and e-mail
+- [Data and privacy](https://home.townhall-records.com/privacy): how personal data is handled
+- [Terms](https://home.townhall-records.com/terms): the terms
+- [Health](https://home.townhall-records.com/health): JSON saying which products are live (none yet)
+- [Version](https://home.townhall-records.com/version.json): the website version
 
 ## Contact
 

@@ -1,4 +1,5 @@
-// The Townhall Records website (site/) for American homeowners associations, owner order of 1 Dec 2026.
+// The American HOA site: the 0.4.0 pages, frozen in site/hoa/ and served at hoa.townhall-records.com (owner order of 1 Dec 2026; moved to site/hoa/ in 0.5.0, content unchanged).
+// Shared files (css, js, logos, headers, version.json, health.json) stay in site/. read() finds a file in site/hoa/ first, then in site/. The new home site is tested in site-home.test.ts.
 // Pins: the twelve pages, the new main address, US-dollar prices only, the "not open yet" line, US HOA words, no India or other-country wording,
 // plain static files with no inline script or style and no third-party request, no sign-in / sign-up / payment, the four product logos,
 // colour contrast in light and dark, and that terms and privacy keep every term (only the vocabulary changed).
@@ -8,16 +9,19 @@ import { join } from "node:path";
 
 const site = join(import.meta.dir, "..", "..", "..", "site");
 const root = join(site, "..");
-const read = (f: string) => readFileSync(join(site, f), "utf8");
+const hoaDir = join(site, "hoa");
+const HOA_NAMES = new Set(readdirSync(hoaDir));
+const raw = (f: string) => readFileSync(join(site, f), "utf8"); // exact path under site/
+const read = (f: string) => readFileSync(join(HOA_NAMES.has(f) ? hoaDir : site, f), "utf8");
 const HOST = "https://hoa.townhall-records.com";
 const PAGES = ["index", "voter-list", "attendance", "meetings", "elections", "how-it-works", "for-hoa-boards", "pricing", "contact", "privacy", "terms", "404"];
 const PRODUCT_PAGES = ["voter-list", "attendance", "meetings", "elections"];
 const MARK = '<div class="mark139" lang="hi" aria-hidden="true"><span>१३९</span></div>'; // the one approved hidden mark; mark139.test.ts pins it
 const visible = (t: string) => t.replace(MARK, "").replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/&rarr;/g, "->").replace(/\s+/g, " ");
-const TEXT_FILES = () => readdirSync(site).filter((f) => /\.(html|css|js|json|txt|xml|svg)$/.test(f));
+const TEXT_FILES = () => [...readdirSync(site).filter((f) => /\.(html|css|js|json|txt|xml|svg)$/.test(f)), ...readdirSync(hoaDir).filter((f) => /\.(html|txt|xml)$/.test(f)).map((f) => "hoa/" + f)];
 
 describe("the twelve pages and the supporting files", () => {
-  test("exactly the twelve html pages", () => expect(readdirSync(site).filter((f) => f.endsWith(".html")).sort()).toEqual(PAGES.map((p) => p + ".html").sort()));
+  test("exactly the twelve html pages", () => expect(readdirSync(hoaDir).filter((f) => f.endsWith(".html")).sort()).toEqual(PAGES.map((p) => p + ".html").sort()));
   for (const f of ["health.json", "version.json", "llms.txt", "robots.txt", "sitemap.xml", "_headers", "_redirects", "site.css", "theme.js", "site.js"]) test(`${f} exists`, () => expect(existsSync(join(site, f))).toBe(true));
 });
 
@@ -75,11 +79,11 @@ describe("every page", () => {
     });
   }
   test("the approved hidden mark is the only Devanagari anywhere in site/", () => {
-    for (const f of TEXT_FILES()) expect(read(f).replace(MARK, "")).not.toMatch(/[ऀ-ॿ]/);
+    for (const f of TEXT_FILES()) expect(raw(f).replace(MARK, "")).not.toMatch(/[ऀ-ॿ]/);
   });
   test("no rupee price, no 'USD n', no old host in any file in site/", () => {
     for (const f of TEXT_FILES()) {
-      const t = read(f);
+      const t = raw(f);
       expect(t).not.toMatch(/\bRs\b\.? ?\d|₹|\bINR\b|\bUSD ?\d/);
       expect(t).not.toMatch(/https:\/\/(www\.)?townhall-records\.com/);
     }
@@ -230,11 +234,7 @@ describe("the new main address and the version", () => {
     for (const j of m) expect(j.url).toBe(HOST + "/");
     expect(m[0].areaServed).toBe("US");
   });
-  test("version 0.4.0, released 2026-12-01, notes begin '0.4.0 (not deployed)', and the docs record the forwarding", () => {
-    const v = JSON.parse(read("version.json")), h = JSON.parse(read("health.json"));
-    expect(v.version).toBe("0.4.0"); expect(v.releasedAt).toBe("2026-12-01"); expect(h.homePageVersion).toBe("0.4.0");
-    expect(v.notes.startsWith("0.4.0 (not deployed)")).toBe(true);
-    expect(v.notes).toContain("hoa.townhall-records.com");
+  test("the 0.4.0 records still say how the old forwarding worked (Page Rules, 302) and name the hoa host", () => {
     const cl = readFileSync(join(root, "CHANGELOG.md"), "utf8"), dn = readFileSync(join(root, "docs", "DEPLOY-NOTES.md"), "utf8");
     expect(cl).toMatch(/## 0\.4\.0 .*not deployed/);
     expect(cl).toContain("hoa.townhall-records.com");

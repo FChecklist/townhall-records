@@ -1,7 +1,7 @@
 {
   "product": "Townhall Records home page",
-  "version": "0.4.0",
-  "releasedAt": "2026-12-01",
-  "releasedAtIST": "2026-12-01 IST",
-  "notes": "0.4.0 (not deployed) rebuilds the site as a 12-page website for American homeowners associations only, prices in US dollars only, one simple logo for each of the four products. The main address is now https://hoa.townhall-records.com; townhall-records.com and www forward to it (two Cloudflare Page Rules, 302, not changed here). The products are still not open to the public yet. Previous 0.3.4 moved product and offer lines into the future tense; 0.3.2 added llms.txt; 0.3.1 added the 404 page and /health."
+  "version": "0.5.0",
+  "releasedAt": "2026-12-03",
+  "releasedAtIST": "2026-12-03 IST",
+  "notes": "0.5.0 (not deployed) makes home.townhall-records.com the main site: one product for every country, with a link to the USA and Canada site (hoa.), the strata site (strata.: Australia, Singapore, British Columbia) and the India site (rwa.). One Pages Function (functions/_middleware.js) sends townhall-records.com and www to home. with a 301 and serves the unchanged 0.4.0 American HOA pages (now in site/hoa/) at hoa.townhall-records.com; strata. and rwa. are not live. The one console is https://console.townhall-records.com/. All payments are in Moneypenny Credits, paid to IT Services by Rajat Agarwal through its Razorpay account. The products are still not open to the public yet. Previous 0.4.0 was the twelve-page American HOA site; 0.3.4 moved product and offer lines into the future tense; 0.3.2 added llms.txt; 0.3.1 added the 404 page and /health."
 }
