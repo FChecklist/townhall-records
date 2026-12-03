@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://strata.townhall-records.com/sitemap.xml

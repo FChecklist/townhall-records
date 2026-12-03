@@ -1,4 +1,4 @@
-// Authoring helper for the Townhall Records HOME site (site/*.html, served at home.townhall-records.com, website 0.6.0): one header, one footer, one template for all 11 pages.
+// Authoring helper for the Townhall Records HOME site (site/*.html, served at home.townhall-records.com, website 0.7.0): one header, one footer, one template for all 11 pages.
 // The 0.4.0 American-HOA pages are NOT made by this script any more: they are frozen files in site/hoa/ (served at hoa.townhall-records.com by functions/_middleware.js).
 // Run from the repo root:  bun scripts/make-site.ts
 // The deployed site is the committed files in site/ (plain static files, no build step at deploy time).
@@ -7,7 +7,7 @@
 import { writeFileSync } from "node:fs";
 
 const HOST = "https://home.townhall-records.com";
-const VERSION = "0.6.0";
+const VERSION = "0.7.0";
 const CONSOLE = "https://console.townhall-records.com/";
 const LOGIN = `<a class="btn ghost login" href="${CONSOLE}">Log in</a>`;
 const HOA_SITE = "https://hoa.townhall-records.com/", STRATA_SITE = "https://strata.townhall-records.com/", RWA_SITE = "https://rwa.townhall-records.com/";
@@ -97,9 +97,9 @@ const stepCards = () => `<div class="grid g3">${STEPS.map(([a, b], i) => `<div c
 
 const LAW = "The association's own bylaws and governing documents, and the law where it is, have the last word. Rules for meetings and elections differ from country to country and place to place, so boards should check with the association's lawyer. Townhall Records is software only; it does not promise that any meeting or election meets a particular law.";
 
-const MARKETS: Array<{ places: string; line: string; url: string; cta: string }> = [
+const MARKETS: Array<{ places: string; line: string; url: string; cta: string; live?: boolean }> = [
   { places: "USA and Canada", line: "Homeowners associations (HOAs).", url: HOA_SITE, cta: "Go to the USA and Canada site" },
-  { places: "Australia, Singapore and British Columbia", line: "Strata schemes and strata corporations.", url: STRATA_SITE, cta: "Go to the strata site" },
+  { places: "Australia, Singapore and British Columbia", line: "Strata schemes and strata corporations.", url: STRATA_SITE, cta: "Go to the strata site", live: true },
   { places: "India", line: "Resident welfare associations (RWAs) and housing societies.", url: RWA_SITE, cta: "Go to the India site" },
 ];
 
@@ -122,7 +122,7 @@ ${RECORD}</div></section>
 <div class="kicker">Countries</div>
 <h2>One product. <em>A site for each market.</em></h2>
 <p class="lede">The same four products will work in every market. Each country site uses that market's own words for the association and its rules. ${NOT_OPEN}</p>
-<div class="grid g3">${MARKETS.map((m) => `<article class="card mcard"><span class="tag">Not open yet</span><h3>${m.places}</h3><p>${m.line}</p><a class="more" href="${m.url}" aria-label="Open the site for ${m.places}">${m.cta} &rarr;</a></article>`).join("")}</div></div></section>
+<div class="grid g3">${MARKETS.map((m) => `<article class="card mcard">${m.live ? "" : '<span class="tag">Not open yet</span>'}<h3>${m.places}</h3><p>${m.line}</p><a class="more" href="${m.url}" aria-label="Open the site for ${m.places}">${m.cta} &rarr;</a></article>`).join("")}</div></div></section>
 
 <section class="s" id="products"><div class="wrap">
 <div class="kicker">Choose a product</div>

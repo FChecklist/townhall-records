@@ -1,4 +1,4 @@
-// The five state pages on hoa.townhall-records.com (website 0.6.0, step T3, wave 1 USA): /california /florida /texas /arizona /colorado.
+// The five state pages on hoa.townhall-records.com (website 0.6.0, step T3; version line follows the current release, wave 1 USA): /california /florida /texas /arizona /colorado.
 // Pins: (a) each page answers on the hoa host (through the real middleware) and names its own law and state, and no other state's law or name;
 // (b) the not-legal-advice line, FAQPage JSON-LD equal to the visible FAQ, Organization and SoftwareApplication JSON-LD, one header Log in link to the console, the payment sentence;
 // (c) the pages are not near-copies of each other (word 4-gram similarity, threshold justified below); (d) the sitemap, llms.txt and the hoa home page list all five.
@@ -111,7 +111,7 @@ describe("(b) not-legal-advice line, structured data, one header Log in link, pa
       expect(v).toContain("Not open to the public yet.");
       expect(v).toMatch(/\bwill\b/);
       expect(v).not.toMatch(/\bfree\b/i);
-      expect(v).toContain("Website version 0.6.0");
+      expect(v).toContain("Website version 0.7.0");
     });
   }
   test("the checker for the FAQ pairing is not blind: a changed answer in the JSON-LD would differ from the visible text", () => {
