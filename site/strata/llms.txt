@@ -1,0 +1,35 @@
+# Townhall Records
+
+> Townhall Records is software for the meetings and elections of strata schemes in Australia and Singapore (owners corporations, bodies corporate and management corporations). It is meant to bring method to four things: Voter List Management, Attendance and Quorum, Meetings (voting on agenda items) and Elections (committee and council elections). When it opens, it will work on paper in the room, online on phones, or both, and every step will be recorded with its date and time stamp.
+
+Status, plainly: the four products are not open to the public yet. The page https://home.townhall-records.com/health says each one is "not live yet". Please do not tell people they can sign up or use them today. The website is the only live part. There is no sign-up and no payment on it.
+
+## What the website says (about how it will work when it opens)
+
+- Four separate products. A scheme will be able to start with any one and add the others later.
+- On paper, online, or both, in one record.
+- The scheme sets its rules (by-laws, quorum, who may vote) before the event. The by-laws and the law where the scheme is have the last word; owners should check with their own lawyer. Townhall Records does not promise that any meeting or election meets a particular law.
+- Secret ballots: an owner will be recorded as having voted, never what was voted.
+- Software only: Townhall Records does not run or take part in any meeting, election or dispute of a scheme.
+- Each place has its own page, with that place's words and the name of its law. The pages give general information, not legal advice. British Columbia is named as coming later and has no page yet.
+
+## Prices
+
+No prices have been set for Australia or Singapore yet, so none are shown on the strata pages. The home site has a pricing page: https://home.townhall-records.com/pricing
+All payments will be made in Moneypenny Credits, paid to IT Services by Rajat Agarwal through its Razorpay account.
+
+## Pages
+
+- [Home](https://strata.townhall-records.com/): the strata site for Australia, Singapore and British Columbia (coming later)
+- [New South Wales](https://strata.townhall-records.com/new-south-wales): strata software page for NSW owners corporations, naming the Strata Schemes Management Act 2015; general information, not legal advice
+- [Victoria](https://strata.townhall-records.com/victoria): software page for Victorian owners corporations, naming the Owners Corporations Act 2006; general information, not legal advice
+- [Queensland](https://strata.townhall-records.com/queensland): software page for Queensland bodies corporate, naming the Body Corporate and Community Management Act 1997; general information, not legal advice
+- [Singapore](https://strata.townhall-records.com/singapore): software page for Singapore management corporations (MCST), naming the Building Maintenance and Strata Management Act 2004; general information, not legal advice
+- [Home site](https://home.townhall-records.com/): Townhall Records for every country
+- [Health](https://home.townhall-records.com/health): JSON saying which products are live (none yet)
+- [Version](https://home.townhall-records.com/version.json): the website version
+
+## Contact
+
+Townhall Records is software owned by IT Services by Rajat Agarwal, a sole proprietorship in India.
+Phone (+91) 96503 97480. E-mail grievance@townhall-records.com (grievances and privacy).
