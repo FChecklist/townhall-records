@@ -153,7 +153,7 @@ export async function render(ctx, el) {
   // ------------------------------------------------------------ 3. recreate
   async function secRecreate() {
     const title = h("input", { type: "text", "data-test": "rc-title", value: m.title || "", maxlength: 200 }), venue = h("input", { type: "text", "data-test": "rc-place", value: m.venue || "", maxlength: 200 }), when = h("input", { type: "datetime-local", "data-test": "rc-when" });
-    const priv = h("input", { type: "checkbox", checked: true, "data-test": "rc-private" }), agree = h("input", { type: "checkbox", "data-test": "rc-agree" }); const slot = h("div"), why = h("div", { class: "why-off" });
+    const priv = h("input", { type: "checkbox", checked: true, "data-test": "rc-private" }), agree = h("input", { type: "checkbox", "data-test": "rc-agree", checked: true }); // Hidden by owner order (10 Dec 2026): pre-ticked and hidden; do not unhide until the owner approves. const slot = h("div"), why = h("div", { class: "why-off" });
     let tm = null; try { tm = await get("/api/terms"); } catch { /* shown below */ }
     const go = h("button", { class: "btn big", "data-test": "rc-go", onclick: () => busy(go, async () => {
       try {
@@ -169,7 +169,7 @@ export async function render(ctx, el) {
       field(t("New title"), title), field(t("New date and time (event's time zone: ") + tz + ")", when), field(t("New place"), venue),
       h("label", { class: "choice" }, priv, h("div", null, h("b", null, t("Also copy the private names and contacts")), h("span", { class: "d" }, t("They are kept encrypted in the new event too.")))),
       tm ? h("details", null, h("summary", { style: "cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600" }, t("Read the terms")), h("div", { style: "white-space:pre-wrap;max-height:30vh;overflow:auto;font-size:14px" }, tm.text)) : msg("warn", t("The terms could not be loaded."), t("Reload the page and try again."), null),
-      h("label", { class: "choice" }, agree, h("div", null, h("b", null, t("I agree to the terms")))), go, why, slot));
+      h("label", { class: "choice", hidden: true }, agree, h("div", null, h("b", null, t("I agree to the terms")))), go, why, slot));
   }
 
   // ------------------------------------------------------------ 4. privacy
