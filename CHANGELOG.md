@@ -10,6 +10,12 @@ Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry 
 
 Tests only, no version change: the ledger webhook test stamps events from the harness clock instead of the real date (the site-summary test failed from 1 Dec 2026).
 
+## 0.3.3 - in-app product (apps/api) - release date: 2026-12-10 (not deployed)
+
+Hide the I agree tick box on the team desk first sign-in and on the end-of-event recreate screen (owner order 10 Dec 2026). The box is pre-ticked and hidden; pressing the button is the acceptance and the server keeps the same terms record. Removed the dead please-tick messages. Test: apps/api/test/hide-agree-box.test.ts.
+
+Change id: CHG-TOWNHALL-20261210-002. Audit: PR 26 re-audit (ops-register audit-reports/2026-12-10/P5-P6-P7/AUDIT-TOWNHALL-PR26-f532c75-2026-12-10.md, then the re-audit record).
+
 ## 0.8.0 - release date: 2026-12-03 (not deployed)
 
 Website 0.8.0 (step T5, wave 1 India, owner-approved plan of 3 Dec 2026): `rwa.townhall-records.com` is live in the code. Built on branch `th-site-0.8.0`. Nothing is deployed; the products are still not open to the public yet.

@@ -136,7 +136,7 @@ async function viewTerms(eid, pid, code) {
   const agree = h("input", { type: "checkbox", "data-test": "agree", checked: true });
   const out = h("div");
   const go = h("button", { class: "btn gold big", "data-test": "agree-signin", onclick: (ev) => {
-    out.replaceChildren(); if (!agree.checked) { out.append(note("bad", t("Please tick \"I agree\" first."), t("The box is just above the button."))); return; }
+    out.replaceChildren();
     busy(ev.currentTarget, () => signIn(eid, pid, code, true, () => viewTerms(eid, pid, code), out));
   } }, t("I agree. Sign me in"));
   page(wwh(t("Team member, first sign-in"), t("Read the terms, then press the button."), t("Scroll the text, then press the button."), t("Everyone who works on a meeting accepts the same terms once.")),

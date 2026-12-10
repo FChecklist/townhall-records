@@ -153,7 +153,7 @@ export async function render(ctx, el) {
   // ------------------------------------------------------------ 3. recreate
   async function secRecreate() {
     const title = h("input", { type: "text", "data-test": "rc-title", value: m.title || "", maxlength: 200 }), venue = h("input", { type: "text", "data-test": "rc-place", value: m.venue || "", maxlength: 200 }), when = h("input", { type: "datetime-local", "data-test": "rc-when" });
-    const priv = h("input", { type: "checkbox", checked: true, "data-test": "rc-private" }), agree = h("input", { type: "checkbox", "data-test": "rc-agree", checked: true }); // Hidden by owner order (10 Dec 2026): pre-ticked and hidden; do not unhide until the owner approves. const slot = h("div"), why = h("div", { class: "why-off" });
+    const priv = h("input", { type: "checkbox", checked: true, "data-test": "rc-private" }), agree = h("input", { type: "checkbox", "data-test": "rc-agree", checked: true }); const slot = h("div"), why = h("div", { class: "why-off" }); // Hidden by owner order (10 Dec 2026): pre-ticked and hidden. Do not unhide until the owner approves.
     let tm = null; try { tm = await get("/api/terms"); } catch { /* shown below */ }
     const go = h("button", { class: "btn big", "data-test": "rc-go", onclick: () => busy(go, async () => {
       try {
@@ -162,7 +162,7 @@ export async function render(ctx, el) {
           h("div", { class: "row", style: "margin-top:10px" }, h("button", { class: "btn", onclick: () => copyText(r.eventId) }, t("Copy the event code")), h("a", { class: "btn ghost", href: "/desk/" }, t("Go to the sign-in page"))));
       } catch (e) { mount(slot, errorBox(e, () => go.click())); }
     }) }, t("Create the new event"));
-    const upd = () => { const miss = title.value.trim().length < 2 ? t("Give the new event a title.") : !when.value ? t("Choose the new date and time.") : venue.value.trim().length < 2 ? t("Give the place.") : !agree.checked ? t("Tick the box to agree to the terms.") : ""; go.disabled = !!miss; why.textContent = miss; };
+    const upd = () => { const miss = title.value.trim().length < 2 ? t("Give the new event a title.") : !when.value ? t("Choose the new date and time.") : venue.value.trim().length < 2 ? t("Give the place.") : ""; go.disabled = !!miss; why.textContent = miss; };
     for (const i of [title, venue, when, agree]) i.addEventListener("input", upd); upd();
     mount(body, h("div", { class: "card" }, h("h2", null, t("Recreate this event")), h("p", null, t("Start a new meeting or election from this one. You only give the new title, date and place.")),
       h("div", { class: "grid g2" }, h("div", { class: "msg ok" }, h("div", null, h("span", { class: "ti" }, t("Copied")), t("The society, rules and options, your own rules, the officials, the agenda with candidates and ballot design, the flat list, and (if ticked) the private names and contacts."))), h("div", { class: "msg warn" }, h("div", null, h("span", { class: "ti" }, t("Not copied")), t("Votes, attendance, codes, payments, photos, dates, and the team. Add your helpers again.")))),
