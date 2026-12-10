@@ -169,7 +169,7 @@ export async function render(ctx, el) {
       field(t("New title"), title), field(t("New date and time (event's time zone: ") + tz + ")", when), field(t("New place"), venue),
       h("label", { class: "choice" }, priv, h("div", null, h("b", null, t("Also copy the private names and contacts")), h("span", { class: "d" }, t("They are kept encrypted in the new event too.")))),
       tm ? h("details", null, h("summary", { style: "cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600" }, t("Read the terms")), h("div", { style: "white-space:pre-wrap;max-height:30vh;overflow:auto;font-size:14px" }, tm.text)) : msg("warn", t("The terms could not be loaded."), t("Reload the page and try again."), null),
-      h("label", { class: "choice", hidden: true }, agree, h("div", null, h("b", null, t("I agree to the terms")))), go, why, slot));
+      h("label", { class: "choice", style: "display:none" }, agree, h("div", null, h("b", null, t("I agree to the terms")))), go, why, slot));
   }
 
   // ------------------------------------------------------------ 4. privacy

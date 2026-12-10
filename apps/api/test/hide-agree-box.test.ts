@@ -12,11 +12,11 @@ const end = readFileSync("apps/api/public/assets/desk-end.js", "utf8");
 
 describe("terms tick box is hidden by owner order", () => {
   test("first sign-in terms label is hidden and the box is pre-ticked", () => {
-    expect(desk).toContain('{ class: "choice", hidden: true }, agree');
+    expect(desk).toContain('{ class: "choice", style: "display:none" }, agree');
     expect(desk).toContain('"data-test": "agree", checked: true');
   });
   test("end-event terms label is hidden and the box is pre-ticked", () => {
-    expect(end).toContain('{ class: "choice", hidden: true }, agree');
+    expect(end).toContain('{ class: "choice", style: "display:none" }, agree');
     expect(end).toContain('"data-test": "rc-agree", checked: true');
   });
   test("the hidden-by-owner-order comment is present", () => {

@@ -141,7 +141,7 @@ async function viewTerms(eid, pid, code) {
   } }, t("I agree. Sign me in"));
   page(wwh(t("Team member, first sign-in"), t("Read the terms, then press the button."), t("Scroll the text, then press the button."), t("Everyone who works on a meeting accepts the same terms once.")),
     h("div", { class: "card" }, h("h2", null, t("Terms")), h("div", { tabindex: "0", role: "region", "aria-label": t("Terms and conditions"), "data-test": "terms-text", style: "max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;white-space:pre-wrap;font-size:14px" }, tm.text),
-      h("label", { class: "choice", hidden: true }, agree, h("div", null, h("b", null, t("I agree to these terms")), h("span", { class: "d" }, t("Version ") + tm.version))), h("div", { style: "margin-top:14px" }, go), out));
+      h("label", { class: "choice", style: "display:none" }, agree, h("div", null, h("b", null, t("I agree to these terms")), h("span", { class: "d" }, t("Version ") + tm.version))), h("div", { style: "margin-top:14px" }, go), out));
 }
 
 // ---------------------------------------------------------------- session end
