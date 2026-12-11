@@ -32,6 +32,9 @@ bun scripts/sim-engine.ts            # 17M-case randomized check of the engine a
 EVENTS=240 SEED=11 bun scripts/sim-stack.ts   # random events end to end through the API with scripted cheaters
 bun scripts/gen-dev-vars.ts          # fresh local secrets into apps/api/.dev.vars (gitignored)
 ```
+<!-- Plain English: the Bun version is pinned in .bun-version so everyone runs the same tool. -->
+Bun version: use Bun 1.4.4 (the version in `.bun-version`). The engine test in `packages/engine/test/log-report.test.ts` rebuilds the in-page verifier and checks it is byte-for-byte the committed copy. Other Bun versions minify the same code into different bytes, so that test fails under them even when nothing is wrong. Check with `bun --version` before running the tests.
+
 Local server (heavy: needs free RAM above 1.2 GB and `C:/ct/heavy.lock`, see PM standards):
 ```
 cd apps/api
