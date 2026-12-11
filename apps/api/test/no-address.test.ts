@@ -76,7 +76,8 @@ describe("no address words in anything a customer can read (apps/api/public and 
     expect(findAddressWords(wordAt(3) + ", " + wordAt(0))).toEqual([wordAt(0), wordAt(3)]);
     // clean footer text, and numbers that merely contain the digits, are not flagged
     expect(findAddressWords("A product of IT Services by Rajat Agarwal, India. GST is not charged.")).toEqual([]);
-    expect(findAddressWords("Uttar Pradesh pack, order 1" + WORDS[5] + "x, " + WORDS[6] + "0, id " + WORDS[4] + "5")).toEqual([]);
+    // Plain English: these reads also go through the checked wordAt helper, so a bad position stops the test with a clear message instead of a blank word.
+    expect(findAddressWords("Uttar Pradesh pack, order 1" + wordAt(5) + "x, " + wordAt(6) + "0, id " + wordAt(4) + "5")).toEqual([]);
   });
 
   test("none of the address words appears in any text file of apps/api/public or site", () => {
