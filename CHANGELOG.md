@@ -10,6 +10,15 @@ Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry 
 
 Tests only, no version change: the ledger webhook test stamps events from the harness clock instead of the real date (the site-summary test failed from 1 Dec 2026).
 
+## 0.3.5 - in-app product (apps/api) - release date: 2026-12-11 (not deployed)
+
+Audit fixes for the 139 mark on top of 0.3.4 (same day, same unreleased batch). No page or mail format change: the mail stays plain text.
+
+- **Dictionary test (finding 1).** `apps/api/test/dictionary-mark.test.ts` scans the dictionary files (`packages/engine/src/i18n.ts` and the `apps/api/public/assets/ui-*.json` files) and fails if the digits 139 are written with ordinary Latin digits. The dictionaries hold UI words, not page or mail text, so the test does not require the mark to appear in them; presence on every page and every mail is checked by `mark139.test.ts` and `mail-mark.test.ts`. Confirmed once with a throwaway planted Latin 139 in `i18n.ts` (the test failed; the edit was reverted).
+- **Sign-in code mail (finding 2).** `requestCode` in `packages/signin/src/codes.ts` sent the code mail with no mark. It now starts with the same mark the app's `sendMail` uses. The shared sign-in package is not wired into the live app; see `packages/signin/CHANGELOG.md` 0.1.3. Test: `packages/signin/test/mail-mark.test.ts`.
+
+Version files: `apps/api/public/version.json`, `apps/api/public/release.json`, `KNOWLEDGE-MAP.md`. Change id: CHG-TOWNHALL-20261211-001 (proposed, not yet checked against the register).
+
 ## 0.3.4 - in-app product (apps/api) - release date: 2026-12-11 (not deployed)
 
 Owner steps 65 and 71 (11 Dec 2026, release S-B2).

@@ -1,10 +1,15 @@
 {
   "product": "Townhall Records (Meetings and Elections for AOA, RWA and HOA societies)",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "releasedAt": "2026-12-11",
   "releasedAtIST": "2026-12-11 IST (build date; not deployed; deploy date set when deployed)",
   "commit": "unverified until merge",
   "changes": [
+    {
+      "version": "0.3.5",
+      "releasedAt": "2026-12-11",
+      "notes": "Audit fixes for the 139 mark: a test now scans the dictionary files and fails on Latin digits 139 (apps/api/test/dictionary-mark.test.ts). The shared sign-in package (packages/signin 0.1.3, not wired into the live app) now puts the same mark on its code mail. No page or mail format change."
+    },
     {
       "version": "0.3.4",
       "releasedAt": "2026-12-11",

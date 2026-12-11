@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.3 - release date: 2026-12-11 (not deployed)
+
+Version file: `packages/signin/version.json` (commit `ac833c8`, release date 2026-12-11, `deployed: false`).
+
+Audit fix: the sign-in code e-mail carried no mark. Every outgoing Townhall mail starts with the small mark on its first line, so the code mail now does too. The mark is the same three Devanagari characters as the app's `MAIL_MARK`; this package keeps its own copy and a test checks the two are equal. The mail stays plain text: no HTML, no attributes. The live app is unchanged.
+
+- `requestCode` in `src/codes.ts` puts the mark on the first line of the body through `markedMailBody`.
+- New test file `test/mail-mark.test.ts` (3 tests): the mark matches the app's, the body starts with the mark on its own line, and the body has no HTML tags. Package total 204 tests, all pass.
+
 ## 0.1.2 - release date: 2026-12-01 (not deployed)
 
 Version file: `packages/signin/version.json` (commit `f0e3e93`, release date 2026-12-01, `deployed: false`).

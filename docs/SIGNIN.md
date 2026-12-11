@@ -1,6 +1,6 @@
 # One e-mail-ID sign-in (TR-2, first slice)
 
-Status: a new shared package, `packages/signin`, version 0.1.2. It is **not wired into the live app** and not deployed. The sign-in that exists today in `apps/api/src/handler.ts` is unchanged.
+Status: a new shared package, `packages/signin`, version 0.1.3. It is **not wired into the live app** and not deployed. The sign-in that exists today in `apps/api/src/handler.ts` is unchanged.
 
 This is not a legal or compliance claim of any kind. It is a design and a tested building block.
 

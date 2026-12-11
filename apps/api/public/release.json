@@ -1,9 +1,18 @@
 {
-  "version": "0.3.4",
+  "version": "0.3.5",
   "date": "2026-12-11",
   "name": "Townhall",
   "stage": "live",
   "notes": [
+    {
+      "version": "0.3.5",
+      "date": "2026-12-11",
+      "title": "Mark check on dictionaries",
+      "items": [
+        "A test now fails if the translation files use ordinary digits 139 for the small mark.",
+        "The sign-in code e-mail in the shared sign-in package now carries the same mark."
+      ]
+    },
     {
       "version": "0.3.4",
       "date": "2026-12-11",
