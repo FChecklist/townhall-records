@@ -5,6 +5,12 @@ export const ACCEPTED_TEXT = "If this e-mail ID can sign in, a code has been sen
 export const NOT_ACCEPTED_TEXT = "This code was not accepted. Please check it, or ask for a new one.";
 export const SLOW_DOWN_TEXT = "Too many tries just now. Please wait a few minutes and try again.";
 
+// Why: every outgoing mail starts with the small mark on its first line, so a person knows the mail is from Townhall.
+// This package cannot import the app, so the same three characters are written here. A test checks they match the app's MAIL_MARK.
+export const MAIL_MARK = "१३९";
+/** Puts the mark on the first line of a mail body (same shape as the app's markedMailBody). */
+export const markedMailBody = (text: string): string => MAIL_MARK + "\n" + text;
+
 export type RequestAnswer =
   | { ok: true; message: string } // the SAME answer for known and unknown e-mail IDs
   | { ok: false; reason: "bad_email" | "slow_down"; message: string };
@@ -62,7 +68,8 @@ export async function requestCode(p: {
       await p.mail.send({
         to: email,
         subject: "Sign-in code",
-        body: `The sign-in code is ${code}. It works for about ${minutes} minutes and only once.\nIf nobody asked for it, please ignore this message.`,
+        // The mark goes first, through the same one-line helper the app uses.
+        body: markedMailBody(`The sign-in code is ${code}. It works for about ${minutes} minutes and only once.\nIf nobody asked for it, please ignore this message.`),
       });
     } catch (err) { p.onSendError?.(err); } // a failure must not change the answer
   }
