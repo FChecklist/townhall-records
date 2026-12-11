@@ -319,6 +319,17 @@ function recordTab(m) {
     m.problems.length ? msg("warn", t("Problems found in the record"), m.problems.join("; "), null) : null,
     card(h("h3", null, t("Access trail")), h("p", { class: "small" }, m.access.termsAccepted + " " + t("terms acceptances are recorded. ") + m.access.entriesWithAccessFingerprint + " " + t("of") + " " + m.access.entries + " " + t("entries carry a coded fingerprint of the device that made the request. The addresses themselves are private.")), m.contactsReads ? h("p", { class: "small" }, t("Times private contact details were opened by staff: ") + m.contactsReads) : null));
 }
+// Owner ruling (a), 11 Dec 2026: committee, officer and observer names are masked on the public page,
+// the same way the report and its PDF mask them. This is a copy of maskName in packages/engine/src/masking.ts,
+// because a browser page cannot import that file. Rule: first 3 letters of the first name, of the middle name
+// (if there is one) and of the last name (1 letter if that part has 3 letters or fewer), then six stars.
+// The test apps/api/test/event-official-mask.test.ts checks that this copy and the engine helper give the same answer.
+function maskOfficialName(name) {
+  const w = String(name || "").trim().split(/\s+/).filter(Boolean);
+  if (!w.length) return "*";
+  const pick = w.length <= 2 ? w : [w[0], w[1], w[w.length - 1]]; // first, middle (second word), last
+  return pick.map((x) => { const c = Array.from(x); return c.slice(0, c.length <= 3 ? 1 : 3).join("") + "******"; }).join(" ");
+}
 function teamTab(m) {
   const roleWord = (r) => (r === "attendance_officer" ? t("Attendance Monitor") : r === "host" ? t("Host") : r === "organizer" ? t("Organizer") : r);
   function node(n) { return h("li", null, h("b", null, n.maskedName), " ", n.roles.map((r) => badge(roleWord(r), "gold")), n.label ? " " + badge(n.label) : null, n.children && n.children.length ? h("ul", null, n.children.map(node)) : null); }
@@ -326,7 +337,7 @@ function teamTab(m) {
   return h("div", null,
     card(h("h3", null, t("People who run this event")), h("p", { class: "small muted" }, t("Names are hidden on purpose. The tree shows who appointed whom.")), m.tree.length ? h("ul", null, m.tree.map(node)) : h("p", { class: "muted" }, t("Nobody yet.")),
       m.people.length ? table([t("Person (hidden)"), t("Role"), t("E-mail confirmed")], m.people.map((p) => [p.maskedName, p.roles.map(roleWord).join(" + ") + (p.label ? " · " + p.label : ""), p.verified ? t("Yes") : t("Not yet")]), "people") : null),
-    card(h("h3", null, t("Committee, officers and observers")), groups.size ? [...groups.entries()].map(([g, list]) => h("div", null, h("h3", { style: "margin-top:14px" }, g), table([t("Name"), t("Designation"), t("Authority"), t("Present"), t("Published")], list.map((o) => [o.name, o.designation, o.authority, o.present ? t("Yes") + (o.mode ? " (" + o.mode + ")" : "") : t("No"), o.beforeStart ? t("Before the start") : t("After the start")])))) : h("p", { class: "muted" }, t("None were named for this event."))));
+    card(h("h3", null, t("Committee, officers and observers")), groups.size ? [...groups.entries()].map(([g, list]) => h("div", null, h("h3", { style: "margin-top:14px" }, g), table([t("Name"), t("Designation"), t("Authority"), t("Present"), t("Published")], list.map((o) => [maskOfficialName(o.name), o.designation, o.authority, o.present ? t("Yes") + (o.mode ? " (" + o.mode + ")" : "") : t("No"), o.beforeStart ? t("Before the start") : t("After the start")])))) : h("p", { class: "muted" }, t("None were named for this event."))));
 }
 const TAB_FN = { overview: overviewTab, agenda: agendaTab, rules: rulesTab, attendance: attendanceTab, results: resultsTab, record: recordTab, team: teamTab };
 function setTab(k) { tab = k; try { history.replaceState(null, "", "#" + k); } catch { /* */ } renderBody(); }

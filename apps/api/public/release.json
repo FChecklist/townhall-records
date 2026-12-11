@@ -1,9 +1,17 @@
 {
-  "version": "0.3.6",
+  "version": "0.3.7",
   "date": "2026-12-11",
   "name": "Townhall",
   "stage": "live",
   "notes": [
+    {
+      "version": "0.3.7",
+      "date": "2026-12-11",
+      "title": "Officials masked on the public page",
+      "items": [
+        "Committee, officer and observer names on the public event page are masked the same way as the report."
+      ]
+    },
     {
       "version": "0.3.6",
       "date": "2026-12-11",

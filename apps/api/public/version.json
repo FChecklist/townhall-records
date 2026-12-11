@@ -1,10 +1,15 @@
 {
   "product": "Townhall Records (Meetings and Elections for AOA, RWA and HOA societies)",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "releasedAt": "2026-12-11",
   "releasedAtIST": "2026-12-11 IST (build date; not deployed; deploy date set when deployed)",
   "commit": "unverified until merge",
   "changes": [
+    {
+      "version": "0.3.7",
+      "releasedAt": "2026-12-11",
+      "notes": "Owner ruling (a) extended to the public event page: committee, officer and observer names on the Team & officials tab are masked the same way as the report (the first 3 letters of the first, middle and last name, then stars). The page's copy of the rule is checked against the engine's maskName. Test: apps/api/test/event-official-mask.test.ts. Not run (the machine had under 1.5 GB free RAM). The signed log still carries the full name; that needs an owner decision."
+    },
     {
       "version": "0.3.6",
       "releasedAt": "2026-12-11",

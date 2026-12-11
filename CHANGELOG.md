@@ -10,6 +10,16 @@ Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry 
 
 Tests only, no version change: the ledger webhook test stamps events from the harness clock instead of the real date (the site-summary test failed from 1 Dec 2026).
 
+## 0.3.7 - in-app product (apps/api) - release date: 2026-12-11 (not deployed)
+
+Owner ruling (a) of 11 Dec 2026, extended to the public event page. Branch `fix/townhall-owner-rulings-2026-12-11`, on top of 0.3.6 (5ea1d9b).
+
+- **Public event page masks officials (`apps/api/public/assets/event.js`, the Team & officials tab, the Committee, officers and observers table, about line 329).** The name column now shows `maskOfficialName(o.name)`, the same rule as `maskName` in `packages/engine/src/masking.ts` used by the report and PDF. A viewer sees for example `Ana****** Kum****** Ver******` for "Anand Kumar Verma", never the full name. The page cannot import the engine file, so the rule is a copy, with a plain-English comment above it; the test checks the copy against the engine.
+  - Test: `apps/api/test/event-official-mask.test.ts` (parity of the page rule with `maskName` for seven names; a full official name is not on the public page and the masked form is). Written, not run: the machine had under 1.5 GB free RAM, so tests were not run.
+  - **Still raw, needs an owner decision:** the public JSON `GET /api/events/:id` (used by the public page, the hall and voter pages) still carries the full `officials[].name`, and the signed log (`packages/engine/src/replay.ts` around line 142, embedded as `aoa-data` in the report) carries the full name in `official_set` entries. Both are unchanged here because the log is signed and the API is shared by other pages.
+
+Version files: `apps/api/public/version.json`, `apps/api/public/release.json`, `KNOWLEDGE-MAP.md`. Change id: CHG-TOWNHALL-20261211-003 (proposed, not yet checked against the register).
+
 ## 0.3.6 - in-app product (apps/api) - release date: 2026-12-11 (not deployed)
 
 Owner rulings of 11 Dec 2026, relayed by the coordinator, on release S-B2. Branch `fix/townhall-owner-rulings-2026-12-11`, cut from `fix/townhall-terms-139-2026-12-11` (7600c15).
