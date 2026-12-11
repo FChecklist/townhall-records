@@ -1,9 +1,18 @@
 {
-  "version": "0.3.3",
-  "date": "2026-12-10",
+  "version": "0.3.4",
+  "date": "2026-12-11",
   "name": "Townhall",
   "stage": "live",
   "notes": [
+    {
+      "version": "0.3.4",
+      "date": "2026-12-11",
+      "title": "Terms link and mail mark",
+      "items": [
+        "Every app page links to Terms: the offline and hall pages now carry the Terms link in their own footer.",
+        "Every outgoing e-mail starts with the small mark १३९ on its first line."
+      ]
+    },
     {
       "version": "0.3.3",
       "date": "2026-12-10",

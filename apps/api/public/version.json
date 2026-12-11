@@ -1,10 +1,15 @@
 {
   "product": "Townhall Records (Meetings and Elections for AOA, RWA and HOA societies)",
-  "version": "0.3.3",
-  "releasedAt": "2026-12-10",
-  "releasedAtIST": "2026-12-10 IST (build date; not deployed; deploy date set when deployed)",
+  "version": "0.3.4",
+  "releasedAt": "2026-12-11",
+  "releasedAtIST": "2026-12-11 IST (build date; not deployed; deploy date set when deployed)",
   "commit": "unverified until merge",
   "changes": [
+    {
+      "version": "0.3.4",
+      "releasedAt": "2026-12-11",
+      "notes": "Every app page links to Terms: the offline and hall pages now carry the Terms link in their own footer. Every outgoing e-mail starts with the small mark १३९ on its first line. Test: apps/api/test/terms-link.test.ts and apps/api/test/mail-mark.test.ts."
+    },
     {
       "version": "0.3.3",
       "releasedAt": "2026-12-10",

@@ -10,6 +10,16 @@ Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry 
 
 Tests only, no version change: the ledger webhook test stamps events from the harness clock instead of the real date (the site-summary test failed from 1 Dec 2026).
 
+## 0.3.4 - in-app product (apps/api) - release date: 2026-12-11 (not deployed)
+
+Owner steps 65 and 71 (11 Dec 2026, release S-B2).
+
+- **Terms link on every app page (step 65).** The pages that run the shared footer already get a Terms link from `core.js`. Two pages had no link at all, so each now carries the same `<a href="/terms/">Terms</a>` link: `offline/index.html` (added to its footer) and `hall/index.html` (a new one-line footer). Test: `apps/api/test/terms-link.test.ts` checks every page under `apps/api/public`.
+- **139 mark on outgoing mail (step 71).** `sendMail` in `apps/api/src/core.ts` puts the mark `१३९` (U+0967 U+0969 U+096F) on the first line of every mail body, through one helper `markedMailBody`. Mail is plain text, so the `translate="no"` and `notranslate` attributes do not apply and are not used. Test: `apps/api/test/mail-mark.test.ts`.
+- Not yet run: both tests were written on the branch `fix/townhall-terms-139-2026-12-11` and have not been run.
+
+Version files: `apps/api/public/version.json`, `apps/api/public/release.json`, `KNOWLEDGE-MAP.md`. Change id: CHG-TOWNHALL-20261211-001 (proposed, not yet checked against the register).
+
 ## 0.3.3 - in-app product (apps/api) - release date: 2026-12-10 (not deployed)
 
 Hide the I agree tick box on the team desk first sign-in and on the end-of-event recreate screen (owner order 10 Dec 2026). The box is pre-ticked and hidden; pressing the button is the acceptance and the server keeps the same terms record. Removed the dead please-tick messages. Test: apps/api/test/hide-agree-box.test.ts.

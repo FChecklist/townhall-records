@@ -121,8 +121,18 @@ class OutboxMailer implements Mailer {
 export async function mailsToday(c: Ctx): Promise<Array<{ provider: string; n: number }>> {
   return (await c.db.prepare("SELECT provider, n FROM mail_counter WHERE day=?").bind(dayOf(c.now)).all<{ provider: string; n: number }>()).results;
 }
+// Why: every page of the app shows the small mark १३९ at the top centre (see apps/api/public/*/index.html). The same mark goes at the top of every outgoing mail, so a person knows the mail is from Townhall.
+// The three characters are written as code points (U+0967 U+0969 U+096F) so the file itself does not depend on how the editor shows Devanagari digits.
+export const MAIL_MARK = "१३९";
+/** Puts the mark on the first line of a mail body. There is no shared helper for this in the repo, so this is the one place it is done. */
+export function markedMailBody(text: string): string {
+  return MAIL_MARK + "\n" + text;
+}
+
 /** Sends one mail through the first provider with quota left. Over quota everywhere -> 503 mail_quota_reached (shown in the super console). */
 export async function sendMail(c: Ctx, to: string, subject: string, text: string, attachments: Attachment[] = []): Promise<void> {
+  // Why: the mark is added here, once, so no caller can forget it. Mail is plain text, so the mark is plain text too.
+  const body = markedMailBody(text);
   const providers: Mailer[] = [];
   if (c.env.MAILER) providers.push(c.env.MAILER);
   else if (c.env.RESEND_API_KEY) providers.push(new ResendMailer(c.env.RESEND_API_KEY, c.env.MAIL_FROM ?? "Townhall <noreply@example.invalid>"));
@@ -132,7 +142,7 @@ export async function sendMail(c: Ctx, to: string, subject: string, text: string
   for (const p of providers) {
     const row = await c.db.prepare("SELECT n FROM mail_counter WHERE day=? AND provider=?").bind(day, p.name).first<{ n: number }>();
     if ((row?.n ?? 0) >= limit) continue;
-    if (await p.send(to, subject, text, attachments)) {
+    if (await p.send(to, subject, body, attachments)) {
       await c.db.prepare("INSERT INTO mail_counter(day,provider,n) VALUES(?,?,1) ON CONFLICT(day,provider) DO UPDATE SET n=n+1").bind(day, p.name).run();
       return;
     }
