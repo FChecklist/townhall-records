@@ -1,10 +1,15 @@
 {
   "product": "Townhall Records (Meetings and Elections for AOA, RWA and HOA societies)",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "releasedAt": "2026-12-11",
   "releasedAtIST": "2026-12-11 IST (build date; not deployed; deploy date set when deployed)",
   "commit": "unverified until merge",
   "changes": [
+    {
+      "version": "0.3.6",
+      "releasedAt": "2026-12-11",
+      "notes": "Owner rulings of 11 Dec 2026. (a) Committee, officer and observer names are masked on the public report and its PDF (same masking as people). (b) The world price in the code is now USD 19 per meeting and USD 19 per election (was USD 5 and USD 15); India is unchanged. (c) Plain-text mail is accepted for this release. No payment switch, key or live data changed. Tests: packages/engine/test/official-mask.test.ts, packages/engine/test/pdf.test.ts, apps/api/test/features.test.ts."
+    },
     {
       "version": "0.3.5",
       "releasedAt": "2026-12-11",

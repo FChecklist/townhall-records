@@ -28,7 +28,7 @@ Step 1 screen collects the four milestones (start, voting start, voting end, end
 * Show the **terms** (`GET /api/terms`) with one check box on: event creation, a Host/Officer's first sign-in, a voter's first login. Send `acceptTerms: true` and `termsVersion`.
 * **Ballot designer** for the Organizer (layout, columns, order, accent colour, title, instruction, numbers, box size) with a live phone-size preview; **election format** chooser (one post per election / one election for all posts / first N), post names, how many a voter may tick (min and max), candidates (ids come back from the server).
 * **Ballot** for voters: one big check box per option; ticked = yes, not ticked = no; send `marks`. Always one column on a phone. Show whether the point is an open vote or a secret ballot before voting.
-* **Prices** by country (`/api/schema` `priceText`): India Rs 499 / Rs 1499, elsewhere USD 5 / USD 15.
+* **Prices** by country (`/api/schema` `priceText`): India Rs 499 / Rs 1499, elsewhere USD 19 / USD 19 (owner ruling (b), 11 Dec 2026).
 * **Final report**: buttons "Download PDF" (`/api/r/:id/pdf`), "Save page", "E-mail report" (`/api/events/:id/report/email`).
 * Organizer view of the **audit trail** (`/api/events/:id/audit`).
 

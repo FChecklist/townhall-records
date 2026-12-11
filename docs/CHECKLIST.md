@@ -59,7 +59,7 @@ Evidence files are in `docs/evidence/`. Reproduce: `bun test --isolate --timeout
 - [x] one public page: live dashboard then sealed report; six-stage tracker - `features.test.ts`, E33, E48
 - [x] schedule with day / date / time / place; count-down timers - E34-E38, A24, A25
 - [x] everything logged with IP and device; terms ticked by everyone; fail-closed audit; masked views - `audit.test.ts`, A26-A32
-- [x] prices India Rs 499 / 1499, world USD 5 / 15 - A33
+- [x] prices India Rs 499 / 1499, world USD 19 / 19 (owner ruling (b), 11 Dec 2026; was USD 5 / 15) - A33
 - [x] PDF for signature; e-mail of the report; published within 120 s; frozen after publication - `features.test.ts`, A34-A39, E43
 - [x] unique ids; ballot design; check boxes; min / max ticks; election formats - `ballot.test.ts`, `features.test.ts`, E39-E42, E47
 - [x] 4-digit code exchange, device binding, optional SMS check - `offline.test.ts`

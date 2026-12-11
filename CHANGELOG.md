@@ -10,6 +10,18 @@ Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry 
 
 Tests only, no version change: the ledger webhook test stamps events from the harness clock instead of the real date (the site-summary test failed from 1 Dec 2026).
 
+## 0.3.6 - in-app product (apps/api) - release date: 2026-12-11 (not deployed)
+
+Owner rulings of 11 Dec 2026, relayed by the coordinator, on release S-B2. Branch `fix/townhall-owner-rulings-2026-12-11`, cut from `fix/townhall-terms-139-2026-12-11` (7600c15).
+
+- **Ruling (a): officials' names masked on the public report.** `packages/engine/src/render.ts` (the Committee, officers and observers table) and `packages/engine/src/pdf.ts` (section 7A and the signature lines) now show `maskName(o.name)` from `packages/engine/src/masking.ts`, the same helper used for people. Test: `packages/engine/test/official-mask.test.ts` (a full official name must not appear in the visible page or the PDF; the masked form must appear).
+  - **Known gap, needs an owner decision:** the sealed page still embeds the full signed log and model as JSON (`aoa-data`), and the `official_set` log entries carry the raw name. The log is signed and cannot be edited without breaking the chain, so the name stays in that embedded data. The visible page and the PDF are masked; the embedded data is not.
+- **Ruling (b): price.** `packages/engine/src/pricing.ts`, world prices. Before: meeting USD 5 (`amountMinor: 500`), election USD 15 (`amountMinor: 1500`). After: meeting USD 19 (`amountMinor: 1900`), election USD 19 (`amountMinor: 1900`). India is unchanged (Rs 499 and Rs 1499). The public site already says "from $19", so no site copy changed. Interpretation: both per-event prices were set to 19 to match "from $19"; if the owner meant the meeting price only, the election price needs a separate decision. No payment switch, key, secret or live data was changed. Tests updated: `packages/engine/test/pdf.test.ts` and `apps/api/test/features.test.ts`.
+- **Ruling (c): plain-text mail under rule 7.** Accepted for this release. Townhall mail stays plain text; HTML mail comes later. No mail format was changed.
+
+Version files: `apps/api/public/version.json`, `apps/api/public/release.json`, `KNOWLEDGE-MAP.md`. Change id: CHG-TOWNHALL-20261211-002 (proposed, not yet checked against the register).
+Tests: written, not run (the test lock could not be confirmed free). Tests written: `packages/engine/test/official-mask.test.ts`; price expectations updated in `packages/engine/test/pdf.test.ts` and `apps/api/test/features.test.ts`.
+
 ## 0.3.5 - in-app product (apps/api) - release date: 2026-12-11 (not deployed)
 
 Audit fixes for the 139 mark on top of 0.3.4 (same day, same unreleased batch). No page or mail format change: the mail stays plain text.

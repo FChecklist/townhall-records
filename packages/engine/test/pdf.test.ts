@@ -17,10 +17,10 @@ const unescapePdf = (s: string) => s.replace(/\\([()\\])/g, "$1");
 const text = (b: Uint8Array) => [...raw(b).matchAll(/\((.*)\) Tj ET/g)].map((m) => unescapePdf(m[1]!)).join("\n");
 
 describe("pricing", () => {
-  test("India: Rs 499 per meeting, Rs 1499 per election; everywhere else USD 5 and USD 15", () => {
+  test("India: Rs 499 per meeting, Rs 1499 per election; everywhere else USD 19 for both (owner ruling (b))", () => {
     expect(priceFor("meeting", "IN")).toEqual({ amountMinor: 49900, currency: "INR" }); expect(priceFor("election", "in")).toEqual({ amountMinor: 149900, currency: "INR" });
-    expect(priceFor("meeting", "US")).toEqual({ amountMinor: 500, currency: "USD" }); expect(priceFor("election", "GB")).toEqual({ amountMinor: 1500, currency: "USD" });
-    expect([formatPrice(priceFor("meeting", "IN")), formatPrice(priceFor("election", "IN")), formatPrice(priceFor("meeting", "AE")), formatPrice(priceFor("election", "AE"))]).toEqual(["Rs 499", "Rs 1499", "USD 5", "USD 15"]);
+    expect(priceFor("meeting", "US")).toEqual({ amountMinor: 1900, currency: "USD" }); expect(priceFor("election", "GB")).toEqual({ amountMinor: 1900, currency: "USD" });
+    expect([formatPrice(priceFor("meeting", "IN")), formatPrice(priceFor("election", "IN")), formatPrice(priceFor("meeting", "AE")), formatPrice(priceFor("election", "AE"))]).toEqual(["Rs 499", "Rs 1499", "USD 19", "USD 19"]);
   });
 });
 

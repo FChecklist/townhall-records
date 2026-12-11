@@ -26,17 +26,17 @@ async function liveElection(h: H, point: Record<string, unknown>, flats = 6, ove
 }
 
 describe("prices", () => {
-  test("India Rs 499 per meeting and Rs 1499 per election; everywhere else USD 5 and USD 15; the page shows the currency", async () => {
+  test("India Rs 499 per meeting and Rs 1499 per election; everywhere else USD 19 for both (owner ruling (b)); the page shows the currency", async () => {
     const h = await H.make(); const got: Record<string, unknown> = {};
     for (const [country, kind] of [["IN", "meeting"], ["IN", "election"], ["US", "meeting"], ["GB", "election"]] as const) {
       const e = await newEvent(h, { kind, country, packId: "custom-world" });
       const r = await h.call("POST", `/api/events/${e.eid}/pay`, {}, e.org); got[country + kind] = [r.body.amountMinor, r.body.currency, r.body.price];
     }
-    expect(got).toEqual({ INmeeting: [49900, "INR", "Rs 499"], INelection: [149900, "INR", "Rs 1499"], USmeeting: [500, "USD", "USD 5"], GBelection: [1500, "USD", "USD 15"] });
+    expect(got).toEqual({ INmeeting: [49900, "INR", "Rs 499"], INelection: [149900, "INR", "Rs 1499"], USmeeting: [1900, "USD", "USD 19"], GBelection: [1900, "USD", "USD 19"] });
     const us = await newEvent(h, { country: "US", packId: "custom-world" }); const pay = await h.call("POST", `/api/events/${us.eid}/pay`, {}, us.org);
     await h.call("POST", "/api/pay/test-confirm", { eventId: us.eid, paymentId: pay.body.paymentId }, us.org);
-    expect((await h.call("GET", `/api/r/${us.eid}`)).text).toContain("USD 5.00");
-    expect((await h.call("GET", "/api/schema")).body.priceText).toEqual({ india: ["Rs 499", "Rs 1499"], world: ["USD 5", "USD 15"] });
+    expect((await h.call("GET", `/api/r/${us.eid}`)).text).toContain("USD 19.00");
+    expect((await h.call("GET", "/api/schema")).body.priceText).toEqual({ india: ["Rs 499", "Rs 1499"], world: ["USD 19", "USD 19"] });
   });
   test("a society must say which country it is in unless the rule pack already says so", async () => {
     const h = await H.make();

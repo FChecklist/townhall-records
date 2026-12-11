@@ -7,6 +7,7 @@ import { sha256Hex, type Bytes } from "./crypto";
 import type { EmbeddedData, Seal } from "./model";
 import { FORMAT_LABEL } from "./ballot";
 import { BRAND } from "./brand";
+import { maskName } from "./masking"; // owner ruling (a): officials are shown masked in the PDF too
 
 const W = 595, H = 842, M = 48, LEAD = 1.28;
 type FontKey = "F1" | "F2" | "F3";
@@ -146,8 +147,8 @@ export async function renderReportPdf(data: EmbeddedData, seal: Seal | null, opt
   if (m.officials.length) {
     d.h("7A. Committee, officers and observers");
     d.row(["Role", "Name", "Designation / authority", "Attendance"], [110, 120, 170, 90], { font: "F2", size: 8 });
-    for (const o of m.officials.slice(0, 60)) d.row([o.groupLabel, o.name, [o.designation, o.authority].filter(Boolean).join(" - "), o.present ? "present " + isoZ(o.presentTs!).slice(0, 16) : "not marked"], [110, 120, 170, 90], { size: 8 });
-    d.space(4); for (const o of m.officials.slice(0, 60)) d.sig(`${o.name}${o.designation ? ", " + o.designation : ""} (${o.groupLabel})`);
+    for (const o of m.officials.slice(0, 60)) d.row([o.groupLabel, maskName(o.name), [o.designation, o.authority].filter(Boolean).join(" - "), o.present ? "present " + isoZ(o.presentTs!).slice(0, 16) : "not marked"], [110, 120, 170, 90], { size: 8 });
+    d.space(4); for (const o of m.officials.slice(0, 60)) d.sig(`${maskName(o.name)}${o.designation ? ", " + o.designation : ""} (${o.groupLabel})`);
   }
   d.h("7B. Chronology: every action, event and process in order");
   d.row(["#", "Date and time (UTC)", "Who", "What"], [26, 100, 130, 234], { font: "F2", size: 7.5 });
