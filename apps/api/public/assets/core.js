@@ -96,7 +96,7 @@ export const FIX = {
   rate_limited: ["Too many tries in a short time.", "Wait a few minutes and try again. This protects everyone's votes."],
   wrong_event: ["This sign-in belongs to a different event.", "Open the event from its own link, or sign in again."],
   wrong_device: ["This sign-in was made on another phone.", "Use the phone you started on, or ask the officer to check you in again."],
-  terms_required: ["The terms box is not ticked.", "Tick \"I agree\" below the terms and press the button again."],
+  terms_required: ["The terms box is not ticked.", "Read the terms below and press the button again."],
   device_required: ["Your browser did not send its device number.", "Reload the page. If it still fails, turn off private browsing and try again."],
   audit_unavailable: ["We could not record this action, so it was not done.", "Nothing was changed. Try again in a minute."],
   reason_required: ["A reason is needed for this change.", "Type a short reason (a few words) in the Reason box. It is shown on the public record."],

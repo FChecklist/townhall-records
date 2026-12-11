@@ -1,10 +1,15 @@
 {
   "product": "Townhall Records (Meetings and Elections for AOA, RWA and HOA societies)",
-  "version": "0.3.2",
-  "releasedAt": "2026-12-02",
-  "releasedAtIST": "2026-12-02 IST (build date; not deployed; deploy date set when deployed)",
-  "commit": "fb43373",
+  "version": "0.3.3",
+  "releasedAt": "2026-12-10",
+  "releasedAtIST": "2026-12-10 IST (build date; not deployed; deploy date set when deployed)",
+  "commit": "unverified until merge",
   "changes": [
+    {
+      "version": "0.3.3",
+      "releasedAt": "2026-12-10",
+      "notes": "Hide the I agree tick box on the team desk first sign-in and on the end-of-event recreate screen (owner order 10 Dec 2026). The box is pre-ticked and hidden; pressing the button is the acceptance and the server keeps the same terms record. Removed the dead please-tick messages. Test: apps/api/test/hide-agree-box.test.ts."
+    },
     {
       "version": "0.3.2",
       "releasedAt": "2026-12-02",
