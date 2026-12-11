@@ -10,6 +10,8 @@ Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry 
 
 Tests only, no version change: the ledger webhook test stamps events from the harness clock instead of the real date (the site-summary test failed from 1 Dec 2026).
 
+Tests only, no version change (11 Dec 2026, base 3d678c5): `apps/api/test/no-address.test.ts` reads its word list through a checked helper, because the strict TypeScript settings flagged two possibly-empty list reads (typecheck now clean). The verifier bundle needed no rebuild: rebuilt with Bun 1.4.4 (the version the repo's build script and CI use) it is byte-identical to the committed copy. The freshness test fails only when run under Bun 1.3.14, which produces different minified bytes, so run the engine tests with Bun 1.4.4.
+
 ## 0.3.3 - in-app product (apps/api) - release date: 2026-12-10 (not deployed)
 
 Hide the I agree tick box on the team desk first sign-in and on the end-of-event recreate screen (owner order 10 Dec 2026). The box is pre-ticked and hidden; pressing the button is the acceptance and the server keeps the same terms record. Removed the dead please-tick messages. Test: apps/api/test/hide-agree-box.test.ts.

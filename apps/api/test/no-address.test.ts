@@ -23,12 +23,21 @@ const PIECES: Array<{ parts: string[]; bounded?: boolean }> = [
   { parts: ["Gur", "gaon"] },
 ];
 const WORDS = PIECES.map((p) => p.parts.join(""));
+// Plain-English note for the owner: the tsconfig is strict about list lookups (a position might be empty), so every
+// lookup goes through this helper. The list is fixed in this file, so an empty position is a bug in the test itself and
+// the test stops with a clear message instead of quietly using a blank word.
+function wordAt(i: number): string {
+  const w = WORDS[i];
+  if (w === undefined) throw new Error("no address word at position " + i);
+  return w;
+}
 const PATTERNS = PIECES.map((p) => new RegExp((p.bounded ? "(?<![A-Za-z0-9])" : "") + p.parts.join("").replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+") + (p.bounded ? "(?![A-Za-z0-9])" : ""), "i"));
 
 /** Returns every address word found in `text` (empty list = clean). */
 export function findAddressWords(text: string): string[] {
   const hits: string[] = [];
-  PATTERNS.forEach((re, i) => { if (re.test(text)) hits.push(WORDS[i]); });
+  // Same position in both lists, so the word for a matching pattern is looked up with the checked helper above.
+  PATTERNS.forEach((re, i) => { if (re.test(text)) hits.push(wordAt(i)); });
   return hits;
 }
 
@@ -64,7 +73,7 @@ describe("no address words in anything a customer can read (apps/api/public and 
       expect(findAddressWords("x " + w.toUpperCase() + " y"), "upper " + w).toContain(w);
       expect(findAddressWords("x " + w.toLowerCase() + " y"), "lower " + w).toContain(w);
     }
-    expect(findAddressWords(WORDS[3] + ", " + WORDS[0])).toEqual([WORDS[0], WORDS[3]]);
+    expect(findAddressWords(wordAt(3) + ", " + wordAt(0))).toEqual([wordAt(0), wordAt(3)]);
     // clean footer text, and numbers that merely contain the digits, are not flagged
     expect(findAddressWords("A product of IT Services by Rajat Agarwal, India. GST is not charged.")).toEqual([]);
     expect(findAddressWords("Uttar Pradesh pack, order 1" + WORDS[5] + "x, " + WORDS[6] + "0, id " + WORDS[4] + "5")).toEqual([]);
