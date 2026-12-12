@@ -71,6 +71,12 @@ Shipping in this release, not announced before (honest list, from the unreleased
 - The 139 mark on e-mails.
 - Hiding the agree box on the page where it does not apply.
 
+Corrections to earlier notes in this file (12 Dec 2026, from audit A8). The 0.3.6 notes above say the public event API `GET /api/events/:id` still carries full official names. That is no longer true: it returns the masked model. Only the signed log keeps full names. The page script `event.js` does not call `maskOfficialName`; the server masks names, and the page shows the server's name once. Recreate copies officials only when the source Organizer or a verified Host asks (the code checks both roles).
+
+Also in this release (listed for completeness): the new CI workflow `.github/workflows/test.yml` (runs the full suite and the typecheck on every push); the staff-only route `GET /api/events/:id/officials/full`; the edit guard that keeps a real name when the masked form is sent back; the template route masks names; the notice text on the report and PDF; the changed wording of the terms-required message (`apps/api/public/assets/core.js`).
+
+Consent, stated plainly: the "I agree to these terms" tick box is hidden and pre-ticked on the first sign-in screen and on the Recreate screen (owner order of 10 Dec 2026, `f532c75`). On Recreate, pressing the button is the only acceptance. The owner has been asked whether the box should be shown again on Recreate.
+
 Known, not in 0.8.1:
 - Free-text fields (designation, authority, note, group label) still show on public pages. Planned for 0.8.2 (DEC-P06-002 phase 2).
 - The team-tab masking notice on the public event page (planned, 0.8.2 or later).
