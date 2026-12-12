@@ -143,7 +143,7 @@ ${RECORD}</div></section>
 <section class="s" id="products"><div class="wrap">
 <div class="kicker">Choose a product</div>
 <h2>Four products. <em>Start with one.</em></h2>
-<p class="lede">Each is its own product. An association will be able to start with any one and add the others later. ${NOT_OPEN} The prices shown are for when it opens, for associations of up to 300 homes.</p>
+<p class="lede">Start with the Voter List and add Attendance at the difference. Meetings and Elections are sold only with the Voter List. ${NOT_OPEN} The prices shown are for when it opens, for associations of up to 300 homes.</p>
 ${prodCards()}
 <p class="note">All four together for one annual meeting with a board election will be ${money(PACKS[4]!.price)}. <a href="/pricing">See all prices</a>.</p></div></section>
 
@@ -203,7 +203,7 @@ ${stepCards()}
 <p class="lede">These are the prices for when it opens, in US dollars, for associations of up to 300 homes. ${NOT_OPEN}</p>
 <div class="grid g4">${PRODUCTS.map((p) => `<div class="card ${p.cls}">${icon(p)}<h3>${p.name}</h3><div class="price">${OFFER[p.slug]!.price} <small>${OFFER[p.slug]!.unit}</small></div></div>`).join("")}</div>
 <div class="card pbig gap"><h3>All four together</h3><div class="price">${money(PACKS[4]!.price)} <small>for one annual meeting with a board election</small></div></div>
-<p class="note">Larger associations: 301 to 1,000 homes, double each price; over 1,000 homes, call or e-mail. <a href="/pricing">See the full price list</a>. ${PAY}</p></div></section>
+<p class="note">Meetings and Elections are sold only with the Voter List. Upgrades pay only the difference. <a href="/pricing">See the full price list</a>. ${PAY}</p></div></section>
 ${band("Not open to the public yet. <em>Built to help the association.</em>", "Talk to us about a first meeting or election for the association.")}` });
 
 // ------------------------------------------------------------------ product pages
@@ -252,7 +252,7 @@ ${soon(`${p.name} will work as described here when it opens.`)}
 <section class="s alt"><div class="wrap"><div class="kicker">How it will go</div><h2>Three simple steps</h2>
 <div class="grid g3">${d.steps.map(([a, b], j) => `<div class="card step"><span class="n" aria-hidden="true">${j + 1}</span><h3>${a}</h3><p>${b}</p></div>`).join("")}</div></div></section>
 <section class="s"><div class="wrap"><div class="kicker">The other three</div><h2>Start here. <em>Add the others later.</em></h2>
-<p class="lede">Each of the four is its own product. An association will be able to start with ${p.name} alone and add ${d.others} when it wishes.</p>
+<p class="lede">Each of the four is its own product, sold with the Voter List. Upgrades pay only the difference.</p>
 <div class="grid g3">${PRODUCTS.filter((o) => o !== p).map((o) => `<a class="card pcard ${o.cls}" href="/${o.slug}">${icon(o)}<h3>${o.name}</h3><p>${o.line}</p></a>`).join("")}</div></div></section>
 ${band("Talk to us about " + p.name, "Not open to the public yet. Call or write, and we will talk it through.")}` });
 });

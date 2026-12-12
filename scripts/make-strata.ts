@@ -47,7 +47,7 @@ const PLACES: Place[] = [
     ],
     lawMore: "An owners corporation should ask its own lawyer which sections apply to a particular scheme.",
     softH2: "Software for an NSW owners corporation",
-    softIntro: "Four separate products. A scheme will be able to start with the one it needs first, for example the Elections product before the annual general meeting, and add the others later.",
+    softIntro: "Four separate products. A scheme will be able to start with the Voter List, and add the others at the difference, for example the Elections product with the Voter List before the annual general meeting.",
     products: [
       "One roll of the lot owners entitled to vote, held in a single place, so the secretary and the strata committee all read the same names.",
       "Check owners and proxy holders in at the door of a general meeting and watch the count build towards a quorum.",
@@ -96,7 +96,7 @@ const PLACES: Place[] = [
     ],
     lawMore: "These are only some of the sections, and the Act is amended from time to time, so the current text should be read.",
     softH2: "Software for a Victorian owners corporation",
-    softIntro: "Four separate products. An owners corporation will be able to begin with whichever fits the next meeting and take up the others later.",
+    softIntro: "Four separate products. An owners corporation will be able to begin with the Voter List and take up the others at the difference later.",
     products: [
       "A single list of lot owners with one vote for each lot, so a ballot form goes to the right person and the committee works from the same list.",
       "Check lot owners and proxy holders in, and count the quorum by lots and by lot entitlement as people arrive.",
@@ -145,7 +145,7 @@ const PLACES: Place[] = [
     ],
     lawMore: "The regulation module that applies to a scheme matters as much as the Act, so the scheme's community management statement should be read with both.",
     softH2: "Software for a Queensland body corporate",
-    softIntro: "Four separate products. A body corporate will be able to start with one of them and add the rest when needed.",
+    softIntro: "Four separate products. A body corporate will be able to start with the Voter List and add the rest at the difference when needed.",
     products: [
       "One list of lot owners for the scheme, so a notice or a voting paper reaches the right owner and the committee uses the same names.",
       "Sign owners and proxy holders in to a general meeting and show how many lots are present as the meeting begins.",
@@ -191,7 +191,7 @@ const PLACES: Place[] = [
     ],
     lawMore: "Which provisions matter for a given development is a question for the council's lawyer.",
     softH2: "Software for a Singapore management corporation",
-    softIntro: "Four separate products, each on its own. The council of a development will be able to pick whichever suits the next AGM or EGM and add the rest later.",
+    softIntro: "Four separate products, each on its own. The council of a development will be able to start with the Voter List and add the rest at the difference later.",
     products: [
       "A single list of the owners in the development, shared by the council and the managing agent, so everybody reads the same names.",
       "Sign owners in at an AGM or EGM and watch the headcount rise, whether they sit in the hall or dial in.",
@@ -330,7 +330,7 @@ function renderHome(): string {
 <div class="grid g4">${cards}</div>
 <p class="note">British Columbia is next. It has no page yet, and there is nothing on this site about its law. ${esc(LEGAL)}</p></div></section>
 <section class="s alt" id="software"><div class="wrap"><div class="kicker">Software</div><h2>Four products. <em>Start with one.</em></h2>
-<p class="lede">Each is its own product. A scheme will be able to start with any one and add the others later. All four will work on paper in the room, online on phones, or both, on one dated record.</p>
+<p class="lede">Start with the Voter List and add the others at the difference. Meetings and Elections are sold only with the Voter List. All four will work on paper in the room, online on phones, or both, on one dated record.</p>
 <div class="grid g4">${productCards(["Keep one correct list of the owners entitled to vote.", "Check owners in and count the quorum as it happens.", "Take up each agenda item and vote on it, with the result on record.", "Run a committee or council election by the scheme's own rules."])}</div>
 <p class="note">No price has been set for Australia or Singapore yet, so none is shown here. See the <a href="${HOME}/pricing">pricing page</a> on the home site. ${esc(PAY)} ${esc(SOFTWARE_ONLY)}</p></div></section>
 ${faqHtml("strata schemes", h.faq)}

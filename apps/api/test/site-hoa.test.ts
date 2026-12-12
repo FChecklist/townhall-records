@@ -128,7 +128,7 @@ describe("products: four, each its own, each with a logo, a price and the owner'
       const [a, unit] = price[p]!;
       expect(v).toContain(`${a} ${unit}`);
       expect(v).not.toMatch(/\$(38|59|78|99|118|198)\b/);
-      expect(v).toMatch(/An association will be able to start with \S.*alone/);
+      expect(v).toMatch(/sold (only )?with the Voter List/); // DEC-P06-011: Meetings and Elections are sold only with the Voter List
       expect(v).toContain("Bylaws, CC&Rs and state law have the last word");
       expect(v).toContain("check with the association's attorney");
       expect(v).toContain("Payments will be taken by IT Services by Rajat Agarwal through Razorpay.");

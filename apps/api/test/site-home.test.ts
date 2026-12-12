@@ -214,8 +214,8 @@ describe("'Not open to the public yet' stays, with 'will'", () => {
     });
   }
   test("the home page hero opens with the notice", () => expect(read("index.html")).toMatch(/<section class="hero">[\s\S]*?<p class="soon"><span><b>Not open to the public yet\.<\/b>/));
-  test("every product page says the association can start with any one product", () => {
-    for (const p of PRODUCT_PAGES) expect(visible(read(p + ".html"))).toMatch(/An association will be able to start with \S.*alone/);
+  test("every product page says the product is sold with the Voter List (DEC-P06-011: Meetings and Elections only with the Voter List)", () => {
+    for (const p of PRODUCT_PAGES) expect(visible(read(p + ".html"))).toMatch(/sold (only )?with the Voter List/);
   });
 });
 
