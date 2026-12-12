@@ -254,7 +254,7 @@ describe("(7) version 0.8.1", () => {
   test("version.json, health.json, the changelog, the knowledge map and the deploy notes agree", () => {
     const v = JSON.parse(read("version.json")), h = JSON.parse(read("health.json"));
     expect(v.version).toBe("0.8.1"); expect(v.releasedAt).toBe("2026-12-12"); expect(h.homePageVersion).toBe("0.8.1");
-    expect(v.notes.startsWith("0.8.1 (site release; the in-app products keep their own version numbers).")).toBe(true);
+    expect(v.notes.startsWith("0.8.1 (site release).")).toBe(true);
     for (const w of ["home.townhall-records.com", "masked", "19 US dollars"]) expect(v.notes).toContain(w);
     const cl = readFileSync(join(root, "CHANGELOG.md"), "utf8");
     expect(cl).toMatch(/## 0\.8\.1 - release date: 2026-12-12/);

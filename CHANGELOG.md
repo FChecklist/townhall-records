@@ -85,10 +85,13 @@ These commits were not announced before. They ship together now, with the site r
 
 Pricing: the public pricing page (`site/pricing.html`) is UNCHANGED in this release and still lists Voter List $19, Attendance and Quorum $19, Meetings $39 and Elections $59. The app charges USD 19 per meeting and per election (DEC-OWN-005). This mismatch is known (K8) and open for the owner. Payments for Townhall are switched off, so no one is charged by this release.
 
+Test record for this release: GitHub Actions run 48956552285 on commit c528091 (branch ci/townhall-suite-e0522e8): all tests pass, the typecheck passes, and the workflow fails on any test or typecheck failure (`.github/workflows/test.yml`). Earlier notes in this file say "written, not run": those were true at the time and are kept as history.
+
 Known, not in 0.8.1:
 - Free-text fields (designation, authority, note, group label) still show on public pages. Planned for 0.8.2 (DEC-P06-002 phase 2).
 - The team-tab masking notice on the public event page (planned, 0.8.2 or later).
 - The payment SQL `docs/payments/0013_townhall_site.sql` still has the old labels; it is applied only by the owner.
+- K10, sealed reports: after this release the verification of a report sealed BEFORE this release can fail, because the rebuilt model now carries masked names and the stored one does not. Evidence: read-only counts on the live voter-list database (12 Dec 2026) show zero rows in the seven tables that hold sealed reports or official names. So no live report is affected today. Any future report sealed under this version is consistent.
 
 Tests: `apps/api/test/officials-release.test.ts` (staff route, edit guard, public template, attendance-officer refusal); version pins updated across the site tests.
 

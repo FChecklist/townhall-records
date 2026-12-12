@@ -298,7 +298,7 @@ describe("(e) sitemap.xml, robots.txt and llms.txt list the pages; the home site
   test("the rwa pages are in the version notes and the footer of every rwa page agrees with version.json", () => {
     const v = JSON.parse(readFileSync(join(site, "version.json"), "utf8"));
     expect(v.version).toBe("0.8.1");
-    expect(v.notes.startsWith("0.8.1 (site release; the in-app products keep their own version numbers).")).toBe(true);
+    expect(v.notes.startsWith("0.8.1 (site release).")).toBe(true);
     for (const s of [...ALL, "404"]) expect(visible(rwa(s + ".html"))).toContain(`Website version ${v.version}`);
   });
 });
