@@ -310,7 +310,7 @@ describe("(e) sitemap.xml, robots.txt and llms.txt list the pages; the home site
 // DEC-P06-012 (owner, 12 Dec 2026: "1 USD = 90 INR"): every India page shows the rupee figures of DEC-P06-009.
 describe("DEC-P06-012: the India pages show the rupee figures (1 USD = 90 INR)", () => {
   test("every India page shows the Voter List and the all-four rupee figures, and no 'no rupee price' text", () => {
-    for (const p of [...ALL, "404"]) {
+    for (const p of ALL) { // the 404 page carries no prices, so it is not in this list
       const v = visible(rwa(p + ".html"));
       expect(v).toContain("Rs 1,710");
       expect(v).toContain("Rs 6,120");
