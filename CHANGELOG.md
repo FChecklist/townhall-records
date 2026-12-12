@@ -85,7 +85,7 @@ Also in the unreleased app work (listed for completeness, not live): the new CI 
 Consent, stated plainly: the "I agree to these terms" tick box is hidden and pre-ticked on the first sign-in screen and on the Recreate screen (owner order of 10 Dec 2026, `f532c75`). On Recreate, pressing the button is the only acceptance. The owner chose to keep the box hidden on Recreate (decision DEC-P06-006, 12 Dec 2026, "Keep hidden"; the owner accepts audit A8's blocker in writing). The tick box is not shown again in this release.
 
 Release tracks in this release (DEC-P06-007). Each track has its own version and its own deploy and rollback ids in the registry:
-- Site release **0.8.1** (townhall-site Pages project): the home, state and country pages, footer version only, plus the changes listed above.
+- Site release **0.8.1** (townhall-site Pages project): the home, state and country pages, footer version only. Nothing else in this section is part of the site release; the app items above are unreleased.
 - App **voter-list 0.3.7** (apps/api, `apps/api/public/version.json`, `release.json`). Bumped from 0.3.2 across earlier branch commits: 6a15830 (0.3.4: Terms link on every app page; 139 mark on outgoing mail), f299fe3 (0.3.3: comment fixes, dead tick messages removed), 7600c15 (0.3.5, audit fixes), e0522e8 and later (0.3.6 and 0.3.7: officials masked on public pages; the price in the app USD 19).
 - Signin **0.1.3** (`packages/signin`): bumped from 0.1.2 in 7600c15 (audit fixes).
 These commits were not announced before. They are NOT released: apps/api is not deployed anywhere (see WHAT IS RELEASED above). They stay unreleased until the app has a deploy target and its own gate. The history is kept as it was; nothing was rewritten.
