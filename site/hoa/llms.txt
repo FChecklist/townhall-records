@@ -15,7 +15,7 @@ Status, plainly: the four products are not open to the public yet. The page http
 
 ## Prices, as stated on the website (for when the products open)
 
-All prices are in US dollars. No subscription: pay per use. For associations of up to 300 homes:
+All prices are in US dollars, per event. No subscription: pay per use:
 
 - Voter List: $19 per list.
 - Voter List with Attendance and Quorum: $28 (Attendance adds $9).

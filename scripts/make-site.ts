@@ -143,7 +143,7 @@ ${RECORD}</div></section>
 <section class="s" id="products"><div class="wrap">
 <div class="kicker">Choose a product</div>
 <h2>Four products. <em>Start with one.</em></h2>
-<p class="lede">Start with the Voter List and add Attendance at the difference. Meetings and Elections are sold only with the Voter List. ${NOT_OPEN} The prices shown are for when it opens, for associations of up to 300 homes.</p>
+<p class="lede">Start with the Voter List and add Attendance at the difference. Meetings and Elections are sold only with the Voter List. ${NOT_OPEN} The prices shown are for when it opens, per event.</p>
 ${prodCards()}
 <p class="note">All four together for one annual meeting with a board election will be ${money(PACKS[4]!.price)}. <a href="/pricing">See all prices</a>.</p></div></section>
 
@@ -200,7 +200,7 @@ ${stepCards()}
 <section class="s" id="price"><div class="wrap">
 <div class="kicker">Price</div>
 <h2>No software to buy. No subscription. <em>Pay per use.</em></h2>
-<p class="lede">These are the prices for when it opens, in US dollars, for associations of up to 300 homes. ${NOT_OPEN}</p>
+<p class="lede">These are the prices for when it opens, in US dollars, per event. ${NOT_OPEN}</p>
 <div class="grid g4">${PRODUCTS.map((p) => `<div class="card ${p.cls}">${icon(p)}<h3>${p.name}</h3><div class="price">${OFFER[p.slug]!.price} <small>${OFFER[p.slug]!.unit}</small></div></div>`).join("")}</div>
 <div class="card pbig gap"><h3>All four together</h3><div class="price">${money(PACKS[4]!.price)} <small>for one annual meeting with a board election</small></div></div>
 <p class="note">Meetings and Elections are sold only with the Voter List. Upgrades pay only the difference. <a href="/pricing">See the full price list</a>. ${PAY}</p></div></section>
