@@ -62,9 +62,10 @@ Change id: CHG-TOWNHALL-20261210-002. Audit: PR 26 re-audit (ops-register audit-
 Site release 0.8.3 (P06 Townhall): the follow-ups from the 0.8.2 audits (A25 and B25, both on head 1dbb358). No new prices. The approved packs are unchanged (DEC-P06-011, DEC-P06-012).
 
 What changes on the site:
-- Product pages and HOA state pages: "It will be able to start on its own" is removed. Attendance is added to the Voter List for $9 more; Meetings and Elections are sold only with the Voter List. Generators: `scripts/make-site.ts`, `scripts/make-hoa-states.ts`. The four HOA product pages (`site/hoa/voter-list.html`, `attendance.html`, `meetings.html`, `elections.html`) and `site/hoa/pricing.html` are hand copies and carry the same text.
+- Product pages and HOA state pages: "It will be able to start on its own" is removed. Attendance is added to the Voter List for $9 more; Meetings and Elections are sold only with the Voter List. Generators: `scripts/make-site.ts`, `scripts/make-hoa-states.ts`. The four HOA product pages (`site/hoa/voter-list.html`, `attendance.html`, `meetings.html`, `elections.html`) and `site/hoa/pricing.html` are hand copies. Their lede sentences were corrected in this release to match the home page (audit A on 48b0073: "An association will be sold with the Voter List: Meetings..." read as if Meetings could be bought first).
 - Pricing: the card for Voter List + Attendance shows $28 with no crossed-out price (the list price equals the pack price, so the strike-through showed no saving). The note reads "Meetings ($39) and Elections ($69) are sold only with the Voter List" (the word "alone" is removed).
 - Footer on every page: Website version 0.8.3.
+- Audit A on 48b0073 (FAIL) fixed in this head: the HOA product ledes (Critical); the rwa and strata softIntro lines "each on its own" and "take up the others later" (Major) in scripts/make-rwa.ts and scripts/make-strata.ts, and the regenerated pages site/rwa/*.html and site/strata/*.html.
 - Generators no longer carry the retired per-product price fields (p1, p2) in `scripts/make-site.ts`.
 - The four HOA product pages keep their 0.5.0 headings (the test freezes headings to the 0.5.0 file), so they still read "Start here. Add the others later." Owner to decide whether that heading changes.
 

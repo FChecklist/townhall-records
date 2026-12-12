@@ -96,7 +96,7 @@ const PLACES: Place[] = [
     ],
     lawMore: "These are only some of the sections, and the Act is amended from time to time, so the current text should be read.",
     softH2: "Software for a Victorian owners corporation",
-    softIntro: "Four separate products. An owners corporation will be able to begin with the Voter List and take up the others at the difference later.",
+    softIntro: "Four separate products. An owners corporation will be able to begin with the Voter List and add the others at the difference.",
     products: [
       "A single list of lot owners with one vote for each lot, so a ballot form goes to the right person and the committee works from the same list.",
       "Check lot owners and proxy holders in, and count the quorum by lots and by lot entitlement as people arrive.",
@@ -191,7 +191,7 @@ const PLACES: Place[] = [
     ],
     lawMore: "Which provisions matter for a given development is a question for the council's lawyer.",
     softH2: "Software for a Singapore management corporation",
-    softIntro: "Four separate products, each on its own. The council of a development will be able to start with the Voter List and add the rest at the difference later.",
+    softIntro: "Four separate products, sold with the Voter List. The council of a development will be able to start with the Voter List and add the rest at the difference later.",
     products: [
       "A single list of the owners in the development, shared by the council and the managing agent, so everybody reads the same names.",
       "Sign owners in at an AGM or EGM and watch the headcount rise, whether they sit in the hall or dial in.",

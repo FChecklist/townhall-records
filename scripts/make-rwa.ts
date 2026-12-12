@@ -105,7 +105,7 @@ const PLACES: Place[] = [
     ],
     lawMore: "Whether the 2026 Act has come into force, and which of these Acts and sections apply to a complex, are questions for its own lawyer.",
     softH2: "Software for a Karnataka AOA, RWA or society",
-    softIntro: "Four separate products, each on its own. The committee of an apartment complex will be able to start with the Voter List and add the rest at the difference later.",
+    softIntro: "Four separate products, sold with the Voter List. The committee of an apartment complex will be able to start with the Voter List and add the rest at the difference later.",
     products: [
       "A single list of the apartment owners, shared by the committee and the facility manager, so everybody reads the same names.",
       "Sign owners in at the general meeting and watch the headcount rise, whether they sit in the clubhouse or dial in.",
@@ -154,7 +154,7 @@ const PLACES: Place[] = [
     ],
     lawMore: "An RWA or society should ask its own lawyer which Act and which sections apply to it.",
     softH2: "Software for a Delhi RWA, AOA or group housing society",
-    softIntro: "Four separate products. An RWA will be able to begin with the Voter List and take up the others at the difference later.",
+    softIntro: "Four separate products. An RWA will be able to begin with the Voter List and add the others at the difference.",
     products: [
       "A list of the residents or members who may vote, kept in one place, so a notice or a voting paper reaches the right person and the executive committee works from the same list.",
       "Check members in, and count the quorum as people arrive at the park or community hall.",
