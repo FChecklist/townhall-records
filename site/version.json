@@ -1,7 +1,7 @@
 {
   "product": "Townhall Records home page",
-  "version": "0.8.2",
+  "version": "0.8.3",
   "releasedAt": "2026-12-12",
   "releasedAtIST": "2026-12-12 IST",
-  "notes": "0.8.2 (site release). Every site page shows one price scheme: the approved packs, per event, pay per use, not switched on yet (Voter List; with Attendance; with Attendance and Meetings; with Attendance and Elections; all four). The India pages show the rupee figures at a fixed rate of 1 US dollar = 90 rupees. The HOA pages are no longer byte-frozen: they take the same prices (one price scheme). Footer version on all pages. The app code in this repository (apps/api) is NOT deployed anywhere and is NOT live. Live home site: home.townhall-records.com."
+  "notes": "0.8.3 (site release). Corrections to the 0.8.2 wording and layout (see CHANGELOG 0.8.3): the product and HOA state pages say the Voter List comes first, Meetings and Elections are sold only with it, and the Voter List + Attendance card shows no crossed-out price. The strata pages show no price (none is approved for AUD or SGD). The card heading reads Add to the Voter List (owner wording to confirm). Every site page shows one price scheme: the approved packs, per event, pay per use, not switched on yet (Voter List; with Attendance; with Attendance and Meetings; with Attendance and Elections; all four). The India pages show the rupee figures at a fixed rate of 1 US dollar = 90 rupees. The HOA pages are no longer byte-frozen: they take the same prices (one price scheme). Footer version on all pages. The app code in this repository (apps/api) is NOT deployed anywhere and is NOT live. Live home site: home.townhall-records.com."
 }

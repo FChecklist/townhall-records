@@ -153,10 +153,6 @@ describe("prices: US dollars only, per use, the owner's table", () => {
     expect(pr).not.toContain("301 to 1,000 homes");
     expect(pr).toContain("Payments will be taken by IT Services by Rajat Agarwal through Razorpay.");
   });
-  test("the second tier is exactly double; the bundle is cheaper than the four singles", () => {
-    expect(19 + 19 + 39 + 59).toBeGreaterThan(99);
-    for (const [a, b] of [[19, 38], [39, 78], [59, 118], [99, 198]] as Array<[number, number]>) expect(b).toBe(a * 2);
-  });
   test("every dollar amount anywhere on the site is one of the owner's", () => {
     // DEC-P06-011 (0.8.2): the approved pack amounts, the Attendance add-on 9, and the Meetings and Elections list prices 39 and 69 (shown as "alone" or crossed out).
     const ok = new Set(["19", "9", "28", "33.50", "48.50", "68", "67", "97", "136", "39", "69"]);

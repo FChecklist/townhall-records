@@ -94,7 +94,7 @@ const STATES: State[] = [
     ],
     lawMore: "The association's lawyer should read the current text of the chapter.",
     softH2: "Software for a Florida homeowners' association",
-    softIntro: "Four separate products. A Florida association will be able to begin with any one and add the others later, for example the Attendance and Quorum product for the next annual members' meeting.",
+    softIntro: "Four separate products. A Florida association will be able to start with the Voter List and add Attendance and Quorum at the difference, for example before the next annual members' meeting. Meetings and Elections are sold only with the Voter List.",
     products: [
       "A current roll of parcel owners and their voting interests, held once, so a ballot goes to the right person.",
       "Check parcel owners in and count voting interests toward the quorum as they arrive, in person or from a phone.",
@@ -144,7 +144,7 @@ const STATES: State[] = [
     ],
     lawMore: "The chapter has more sections on records, notices and votes. The association's lawyer can say which apply.",
     softH2: "Software for a Texas property owners' association",
-    softIntro: "Four separate products. A Texas association will be able to start with whichever it needs first and add the rest later.",
+    softIntro: "Four separate products. A Texas association will be able to start with the Voter List and add Attendance at the difference. Meetings and Elections are sold only with the Voter List.",
     products: [
       "One owner list for the subdivision, so ballots and notices go to the right owner and the board works from the same list.",
       "Check owners in at a meeting, count those present and those who voted ahead by absentee or electronic ballot, and show the quorum as it builds.",
@@ -170,7 +170,7 @@ const STATES: State[] = [
     faq: [
       ["What is Chapter 209 of the Texas Property Code?", "It is the chapter that section 209.001 names the Texas Residential Property Owners Protection Act. It covers property owners' associations in residential subdivisions. This page names a few of its sections and does not summarise all of them."],
       ["Do Texas owners have to vote on signed ballots?", "Section 209.0058 says a vote to fill a board position generally must be in writing and signed by the member, and that electronic votes under section 209.00592 count as written and signed ballots. Please read the section or ask the association's lawyer how it applies."],
-      ["Can Texas associations use Townhall Records now?", "No. The products are not open to the public yet. When they open, an association will be able to start with one product and add others."],
+      ["Can Texas associations use Townhall Records now?", "No. The products are not open to the public yet. When they open, an association will be able to start with the Voter List and add the others at the difference."],
       ["Does Townhall Records vouch for a Texas election?", "No. It is software only and does not promise that any meeting or election meets a particular state's law. The association's attorney should be asked."],
     ],
   },
@@ -194,7 +194,7 @@ const STATES: State[] = [
     ],
     lawMore: "These are only some of the sections. Arizona law changes from time to time, so the current text should be read.",
     softH2: "Software for an Arizona planned community",
-    softIntro: "Four separate products. An Arizona association will be able to take up one first and add the others later, for instance Elections before the annual vote.",
+    softIntro: "Four separate products. An Arizona association will be able to start with the Voter List and add Elections before the annual vote, at the difference. Elections are sold only with the Voter List.",
     products: [
       "A single member list for the community, so each home gets its ballot and the board reads the same list.",
       "Check members in and count the quorum, including members who sent an absentee ballot, as the meeting begins.",
@@ -240,7 +240,7 @@ const STATES: State[] = [
     ],
     lawMore: "For meetings and elections, the declaration, bylaws and rules of the association, read together with the Act, set the process. The association's lawyer can say which sections apply.",
     softH2: "Software for a Colorado association",
-    softIntro: "Four separate products, which a Colorado association will be able to take up one at a time.",
+    softIntro: "Four separate products, which a Colorado association will be able to start with the Voter List, adding the others at the difference. Meetings and Elections are sold only with the Voter List.",
     products: [
       "One owner list for the community, kept in a single place and shared by the board and the manager.",
       "Check owners in at a meeting and show the count of those present, so the quorum is plain to everybody in the room.",

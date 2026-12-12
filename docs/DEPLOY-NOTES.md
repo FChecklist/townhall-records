@@ -45,7 +45,7 @@ Steps:
 - Preview checks (step 3) now also cover: the twelve pages open (`/`, `/voter-list`, `/attendance`, `/meetings`, `/elections`, `/how-it-works`, `/for-hoa-boards`, `/pricing`, `/contact`, `/privacy`, `/terms`); the Dark button works and is remembered; no request leaves the site (browser network panel shows only the site's own files); `/health` still lists the four products as "not live yet".
 - After the production deploy, check that `https://townhall-records.com/` and `https://www.townhall-records.com/` answer with a 302 to `https://hoa.townhall-records.com/`, and that `/health` on the new host returns the JSON.
 
-### Host routing and the home site (from website 0.5.0, current 0.8.0; written, NOT executed here)
+### Host routing and the home site (from website 0.5.0, current 0.8.3; written, NOT executed here)
 
 Supersedes the "Main address and forwarding" section above where they differ. One Pages project (`townhall-site`) serves every address; `functions/_middleware.js` decides by host.
 

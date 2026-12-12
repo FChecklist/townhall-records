@@ -57,6 +57,30 @@ Hide the I agree tick box on the team desk first sign-in and on the end-of-event
 
 Change id: CHG-TOWNHALL-20261210-002. Audit: PR 26 re-audit (ops-register audit-reports/2026-12-10/P5-P6-P7/AUDIT-TOWNHALL-PR26-f532c75-2026-12-10.md, then the re-audit record).
 
+## 0.8.3 - release date: 2026-12-12 (site release; not deployed until the gate passes and the owner-delegated OK is given)
+
+Site release 0.8.3 (P06 Townhall): the follow-ups from the 0.8.2 audits (A25 and B25, both on head 1dbb358). No new prices. The approved packs are unchanged (DEC-P06-011, DEC-P06-012).
+
+What changes on the site:
+- Product pages and HOA state pages: "It will be able to start on its own" is removed. Attendance is added to the Voter List for $9 more; Meetings and Elections are sold only with the Voter List. Generators: `scripts/make-site.ts`, `scripts/make-hoa-states.ts`. The four HOA product pages (`site/hoa/voter-list.html`, `attendance.html`, `meetings.html`, `elections.html`) and `site/hoa/pricing.html` are hand copies and carry the same text.
+- Pricing: the card for Voter List + Attendance shows $28 with no crossed-out price (the list price equals the pack price, so the strike-through showed no saving). The note reads "Meetings ($39) and Elections ($69) are sold only with the Voter List" (the word "alone" is removed).
+- Footer on every page: Website version 0.8.3.
+- Generators no longer carry the retired per-product price fields (p1, p2) in `scripts/make-site.ts`.
+
+Corrections to the 0.8.2 entry (disclosed; the owner should confirm the first):
+- Card heading: the page reads "Add to the Voter List". The owner's words were "Add to your Voter list". This wording is not confirmed by the owner. (Audit A25 B3.)
+- Strata pages: they show no price. The 0.8.2 entry said they show the packs; that was wrong. No AUD or SGD figure has been approved, so `site/strata/` keeps "No price has been set". (Audit A25 B4.)
+- HOA freeze (K11): the freeze test pins only the footer and the absence of the old prices. It does not pin the new text. The 0.8.2 entry said it pins the new text; that was wrong.
+- The retired-price test in `apps/api/test/site-hoa.test.ts` (it checked hard-coded old prices and could not fail) is removed. (Audit B25 M1.)
+- The India llms.txt rupee lines (Rs 1,710, Rs 2,520, Rs 6,120) are now pinned in `apps/api/test/site-rwa.test.ts`, section (8).
+
+Open, not changed in 0.8.3 (listed for the next release):
+- The single-product list prices $39 (Meetings) and $69 (Elections) are questioned by audit B25 (M2) as not being packs. DEC-P06-011 and the test comment treat them as approved list prices. Owner to confirm.
+- The HOA pricing page is a hand copy and its lead and "Good to know" lines differ from the home page (audit B25 m8).
+- Substring price checks are loose (`$19` also matches `$190`) (m3); the "sold with the Voter List" check passes on the Voter List page (m4); the India rupee test pins two figures, not the whole set (m2); the rwa rule matches any file name containing "rwa" (m1).
+
+Files: `scripts/make-site.ts`, `scripts/make-hoa-states.ts`, `scripts/make-rwa.ts`, `scripts/make-strata.ts`, `site/**` (generated and hand-copied pages), `site/version.json`, `site/health.json`, `KNOWLEDGE-MAP.md`, `docs/DEPLOY-NOTES.md`, `apps/api/test/site-*.test.ts`.
+
 ## 0.8.2 - release date: 2026-12-12 (site release; not deployed until the gate passes and the owner-delegated OK is given)
 
 Site release 0.8.2 (P06 Townhall). One price scheme on every site page, and the rupee figures on the India pages. Decisions: DEC-P06-011 (site pricing: the approved packs only, Voter List marked "Most popular"; home-count tiers and the bundle row dropped) and DEC-P06-012 (India rupee figures at 1 US dollar = 90 INR), under the owner's quoted words "PRICING IS APPROVED" and "1 USD = 90 INR" (12 Dec 2026) and the coordinator's delegated answers.
