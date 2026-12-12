@@ -6,7 +6,7 @@
 // Owner rule: DEC-P06-001 (officials' names are masked for the public; real names for staff only).
 // Run: bun test --isolate --timeout 120000 apps/api/test/officials-release.test.ts
 import { describe, expect, test } from "bun:test";
-import { H, newEvent, flatsOf } from "./harness";
+import { H, OFFP, newEvent, flatsOf, appointVerified } from "./harness";
 import { maskName } from "../../../packages/engine/src/masking";
 
 const ok = async (p: Promise<any>) => { const r = await p; if (r.status >= 300) throw new Error(JSON.stringify(r.body)); return r; };
@@ -30,6 +30,14 @@ describe("1. staff-only route for the full officials list", () => {
     const h = await H.make(); const e = await ready(h); const url = `/api/events/${e.eid}/officials`;
     await ok(h.call("POST", url, { group: "government_officer", name: REAL }, e.org));
     const r = await h.call("GET", `/api/events/${e.eid}/officials/full`);
+    expect(r.status).toBeGreaterThanOrEqual(400);
+    expect(JSON.stringify(r.body ?? {})).not.toContain(REAL);
+  });
+  test("a signed-in attendance officer (not the Organizer or a Host) is refused the staff route", async () => {
+    const h = await H.make(); const e = await ready(h); const url = `/api/events/${e.eid}/officials`;
+    await ok(h.call("POST", url, { group: "government_officer", name: REAL }, e.org));
+    const off = await appointVerified(h, e, OFFP, "attendance_officer");
+    const r = await h.call("GET", `/api/events/${e.eid}/officials/full`, undefined, off.token);
     expect(r.status).toBeGreaterThanOrEqual(400);
     expect(JSON.stringify(r.body ?? {})).not.toContain(REAL);
   });
