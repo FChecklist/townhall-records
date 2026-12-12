@@ -636,6 +636,11 @@ route("POST", "/api/events/:id/officials", async (c, m) => {
   const entry = { id, group, groupLabel: optStr(c.body.groupLabel, "groupLabel", 100) ?? "", name: prevName && typedName === maskName(prevName) ? prevName : typedName,designation: optStr(c.body.designation, "designation", 160) ?? "", authority: optStr(c.body.authority, "authority", 200) ?? "", note: optStr(c.body.note, "note", 300) ?? "" };
   await tx.add("official_set", ENTRY_ACTOR(st, pid), entry as any); await tx.commit(); return json({ ok: true, id, count: (await tx.st()).officials.size }, given ? 200 : 201);
 });
+// DEC-P06-002 (step 1): staff-only read of the full officials list, free-text fields included. Public reads never show these fields once hiding is switched on.
+route("GET", "/api/events/:id/officials/full", async (c, m) => {
+  const { tx } = await staff(c, m[1]!, "edit_setup"); const st = await tx.st();
+  return json({ officials: [...st.officials.values()].sort((a, b) => a.seq - b.seq).map((o) => ({ id: o.id, group: o.group, groupLabel: o.groupLabel, name: o.name, designation: o.designation, authority: o.authority, note: o.note })) });
+});
 route("POST", "/api/events/:id/officials/:oid/attendance", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "mark_attendance"); const st = await tx.st(); if (!st.officials.has(m[2]!)) throw err(404, "no_official", "No such entry.");
   const mode = c.body.mode === "online" ? "online" : "physical"; const present = c.body.present !== false;
