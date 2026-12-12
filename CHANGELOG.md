@@ -66,6 +66,7 @@ What changes on the site:
 - Pricing: the card for Voter List + Attendance shows $28 with no crossed-out price (the list price equals the pack price, so the strike-through showed no saving). The note reads "Meetings ($39) and Elections ($69) are sold only with the Voter List" (the word "alone" is removed).
 - Footer on every page: Website version 0.8.3.
 - Generators no longer carry the retired per-product price fields (p1, p2) in `scripts/make-site.ts`.
+- The four HOA product pages keep their 0.5.0 headings (the test freezes headings to the 0.5.0 file), so they still read "Start here. Add the others later." Owner to decide whether that heading changes.
 
 Corrections to the 0.8.2 entry (disclosed; the owner should confirm the first):
 - Card heading: the page reads "Add to the Voter List". The owner's words were "Add to your Voter list". This wording is not confirmed by the owner. (Audit A25 B3.)
