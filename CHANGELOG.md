@@ -73,14 +73,14 @@ What changes in the app code (UNRELEASED, not live; for the record):
 - Recreating a meeting from an old one copies no officials for anyone other than the verified Organizer of the old meeting.
 - The price in the app abroad for a meeting and for an election is USD 19 (was USD 5 and USD 15), NOT matching the site: the public pricing page (`site/pricing.html`) lists Voter List $19, Attendance and Quorum $19, Meetings $39 and Elections $59 (pay per use, Moneypenny Credits). The owner must decide which prices are right before release. The postponement fee abroad is half of that: USD 9.50. India prices are unchanged. The price was set by the owner's decision DEC-OWN-005 (11 Dec 2026). Townhall payments are switched off, so no one is charged by this release; the payment rows in `docs/payments/0013_townhall_site.sql` are not applied (owner only).
 
-Shipping in this release, not announced before (honest list, from the unreleased branch work):
+App changes listed here are UNRELEASED (not live, not in the site release). Honest list, from the unreleased branch work:
 - A link to the terms on every page.
 - The 139 mark on e-mails.
 - The "I agree to these terms" tick box is hidden and pre-ticked on the first sign-in screen and on the Recreate screen (owner order of 10 Dec 2026). On Recreate, pressing the button is the only acceptance. The owner chose to keep it hidden (DEC-P06-006, 12 Dec 2026).
 
 Corrections to earlier notes in this file (12 Dec 2026, from audit A8). The 0.3.6 notes above say the public event API `GET /api/events/:id` still carries full official names. That is no longer true: it returns the masked model. Only the signed log keeps full names. The page script `event.js` does not call `maskOfficialName`; the server masks names, and the page shows the server's name once. Recreate copies officials only when the source Organizer or a verified Host asks (the code checks both roles).
 
-Also in this release (listed for completeness): the new CI workflow `.github/workflows/test.yml` (runs the full suite and the typecheck on every push); the staff-only route `GET /api/events/:id/officials/full`; the edit guard that keeps a real name when the masked form is sent back; the template route masks names; the notice text on the report and PDF; the changed wording of the terms-required message (`apps/api/public/assets/core.js`).
+Also in the unreleased app work (listed for completeness, not live): the new CI workflow `.github/workflows/test.yml` (runs the full suite and the typecheck on every push); the staff-only route `GET /api/events/:id/officials/full`; the edit guard that keeps a real name when the masked form is sent back; the template route masks names; the notice text on the report and PDF; the changed wording of the terms-required message (`apps/api/public/assets/core.js`).
 
 Consent, stated plainly: the "I agree to these terms" tick box is hidden and pre-ticked on the first sign-in screen and on the Recreate screen (owner order of 10 Dec 2026, `f532c75`). On Recreate, pressing the button is the only acceptance. The owner chose to keep the box hidden on Recreate (decision DEC-P06-006, 12 Dec 2026, "Keep hidden"; the owner accepts audit A8's blocker in writing). The tick box is not shown again in this release.
 
