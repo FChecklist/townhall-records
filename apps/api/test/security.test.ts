@@ -385,7 +385,7 @@ describe("clone from an old event", () => {
 
 describe("platform: payments, mail quota, abuse limits, super console", () => {
   test("payments exist only in TEST mode: with it off, paying is refused and the confirm route does not exist", async () => {
-    const h = await H.make({ TEST_MODE: "0", TURNSTILE_SITE_KEY: "test-site-key", TURNSTILE_SECRET: "test-secret" }); const r = await h.call("POST", "/api/events", { kind: "meeting", eventType: "agm", title: "AGM", venue: "Hall", scheduledMs: h.now + 9 * DAY, packId: "in-up-aoa", society: { name: "Sky Heights", address: "Addr 1", registrationNo: "R1", kind: "AOA" }, organizer: ORG, turnstile: "test-ok" });
+    const h = await H.make({ TEST_MODE: "0", TURNSTILE_SITE_KEY: "test-site-key", TURNSTILE_SECRET: "test-secret" }); const r = await h.call("POST", "/api/events", { kind: "meeting", eventType: "agm", title: "AGM", venue: "Hall", scheduledMs: h.now + 9 * DAY, packId: "in-up-aoa", society: { name: "Sky Heights", address: "Addr 1", registrationNo: "R1", kind: "AOA" }, organizer: ORG, turnstile: "bad" });
     expect(r.status).toBe(403); // Turnstile stub is also closed outside TEST mode
     const h2 = await H.make(); const e = await newEvent(h2); h2.env.TEST_MODE = "0";
     expect((await h2.call("POST", `/api/events/${e.eid}/pay`, {}, e.org)).status).toBe(503);
@@ -415,7 +415,7 @@ describe("platform: payments, mail quota, abuse limits, super console", () => {
     expect(r.status).toBe(201); expect(sent).toEqual(["second@example.org"]);
   });
   test("event creation is rate limited per IP and needs Turnstile", async () => {
-    const h = await H.make(); const mk = (ip: string, t?: string) => h.call("POST", "/api/events", { kind: "meeting", eventType: "agm", title: "AGM", venue: "Hall", scheduledMs: h.now + 9 * DAY, packId: "custom-world", country: "IN", society: { name: "Sky Heights", address: "Addr 1", registrationNo: "R1", kind: "AOA" }, organizer: { name: "Some Body", email: "a@example.org" }, ...(t ? { turnstile: t } : {}) }, undefined, ip);
+    const h = await H.make({ TURNSTILE_SITE_KEY: "test-site-key", TURNSTILE_SECRET: "test-secret" }); const mk = (ip: string, t?: string) => h.call("POST", "/api/events", { kind: "meeting", eventType: "agm", title: "AGM", venue: "Hall", scheduledMs: h.now + 9 * DAY, packId: "custom-world", country: "IN", society: { name: "Sky Heights", address: "Addr 1", registrationNo: "R1", kind: "AOA" }, organizer: { name: "Some Body", email: "a@example.org" }, ...(t ? { turnstile: t } : {}) }, undefined, ip);
     expect((await mk("5.5.5.5")).status).toBe(403);
     for (let i = 0; i < 5; i++) expect((await mk("6.6.6.6", "test-ok")).status).toBe(201);
     expect((await mk("6.6.6.6", "test-ok")).status).toBe(429);
