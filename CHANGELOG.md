@@ -59,7 +59,7 @@ Change id: CHG-TOWNHALL-20261210-002. Audit: PR 26 re-audit (ops-register audit-
 
 ## 0.8.1 - release date: 2026-12-12 (site release; in-app products keep their own version numbers)
 
-Site release 0.8.1 (P06 Townhall). Branch `ci/townhall-suite-e0522e8`, audited commit 4d190e1 (the range from 030552f includes the version change, test pins and notes). Not deployed until the release gate passes and the deploy is recorded below.
+Site release 0.8.1 (P06 Townhall). Branch `ci/townhall-suite-e0522e8`, audited commit = the branch head at the release gate, recorded in the audit notes (range f9ca19a to that head). Test-mode switch removed from the deploy config (`apps/api/wrangler.toml`): test payments can no longer be enabled by a deploy. Not deployed until the release gate passes and the deploy is recorded below.
 
 What changes for users:
 - Officials' names (committee, officers, observers) are shown masked on public event pages, in the public report and PDF, and in the public template. The signed log keeps the original record unchanged; the report page and PDF say so.

@@ -12,4 +12,3 @@ database_id = "00000000-0000-0000-0000-000000000000"   # placeholder: local D1 o
 migrations_dir = "../../migrations"
 
 [vars]
-TEST_MODE = "1"   # local only. Never set in production: it enables the Turnstile test token and the test-payment confirm.
