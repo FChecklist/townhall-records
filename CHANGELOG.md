@@ -57,6 +57,14 @@ Hide the I agree tick box on the team desk first sign-in and on the end-of-event
 
 Change id: CHG-TOWNHALL-20261210-002. Audit: PR 26 re-audit (ops-register audit-reports/2026-12-10/P5-P6-P7/AUDIT-TOWNHALL-PR26-f532c75-2026-12-10.md, then the re-audit record).
 
+## 0.8.4 - release date: 2026-12-13 (style follow-ups, not deployed; no audit until the coordinator asks)
+
+Style follow-ups from the 0.8.3 audits (none is a price, a false claim or a leak):
+- KNOWLEDGE-MAP.md line 17 points at CHANGELOG 0.8.3.
+- The test title in apps/api/test/site-home.test.ts says footer 0.8.3.
+- Two CHANGELOG entries were headed 0.7.0; the blank one is renamed.
+- The rwa llms.txt test pins all five rupee figures.
+
 ## 0.8.3 - release date: 2026-12-12 (site release; not deployed until the gate passes and the owner-delegated OK is given)
 
 Site release 0.8.3 (P06 Townhall): the follow-ups from the 0.8.2 audits (A25 and B25, both on head 1dbb358). No new prices. The approved packs are unchanged (DEC-P06-011, DEC-P06-012).
@@ -305,7 +313,7 @@ Home page 0.3.1: honest 404 and a /health page (TR-1). The marketing text is unc
 - `site/version.json` is 0.3.1. Tests: `apps/api/test/site-health.test.ts`.
 - Merge note: merging the 0.3.0 home page branch conflicted only in this file; both sides were kept.
 
-## 0.7.0 - release date: (blank, not released)
+## 0.7.0 (second entry, blank, not released)
 
 Rule-pack registry (TR-4). Research, not legal advice.
 

@@ -323,6 +323,6 @@ describe("DEC-P06-012: the India pages show the rupee figures (1 USD = 90 INR)",
 describe("(8) India llms.txt carries the rupee figures (0.8.3)", () => {
   test("llms.txt pins the Rs figures at 1 US dollar = 90 rupees", () => {
     const t = readFileSync(join(import.meta.dir, "..", "..", "..", "site", "rwa", "llms.txt"), "utf8");
-    for (const s of ["Rs 1,710", "Rs 2,520", "Rs 6,120"]) expect(t).toContain(s);
+    for (const s of ["Rs 1,710", "Rs 2,520", "Rs 3,015", "Rs 4,365", "Rs 6,120"]) expect(t).toContain(s);
   });
 });

@@ -321,7 +321,7 @@ describe("0.5.1 (b) the twelve older hoa pages differ from 0.5.0 only in the hea
   // approved packs so the site shows one price scheme. What stays frozen is their structure: the same headings in the
   // same order as the 0.5.0 file. Only the footer and the absence of the old prices are pinned here (corrected in 0.8.3).
   const headings = (h: string) => [...h.matchAll(/<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>/g)].map((m) => m[1]!.replace(/<[^>]+>/g, "").trim());
-  for (const f of HOA) test(`hoa/${f}: same headings as the 0.5.0 file; approved pack prices; footer 0.8.2`, () => {
+  for (const f of HOA) test(`hoa/${f}: same headings as the 0.5.0 file; approved pack prices; footer 0.8.3`, () => {
     const old = git(f), now = read("hoa/" + f);
     expect(old.length, "git show found the 0.5.0 file").toBeGreaterThan(1000);
     // The 0.6.0 "Your state" section is not part of the 0.5.0 structure; leave it out of the comparison, as the old freeze test did.
