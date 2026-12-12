@@ -23,7 +23,8 @@ let counter = 0;
 
 // The page's own copy of the rule, taken from event.js so the test runs the code that ships (no duplicate to drift).
 const eventJs = readFileSync(join(PUB, "assets/event.js"), "utf8");
-const fnSrc = /function maskOfficialName\([\s\S]*?\n}\n/.exec(eventJs)?.[0] ?? "";
+// event.js uses Windows line endings (CRLF), so the end-of-function match allows \r before each \n.
+const fnSrc = /function maskOfficialName\([\s\S]*?\r?\n}\r?\n/.exec(eventJs)?.[0] ?? "";
 const pageMask = new Function(fnSrc + "; return maskOfficialName;")() as (n: string) => string;
 
 describe("the page's masking rule matches the engine's maskName", () => {
