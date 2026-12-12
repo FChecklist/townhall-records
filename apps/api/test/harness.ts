@@ -3,6 +3,18 @@ import { handle } from "../src/handler";
 import type { Env } from "../src/core";
 import { makeD1 } from "./d1-sqlite";
 
+// DEC-P06-010: the Turnstile check is on in tests only when both keys are set (live rule).
+// The provider call is answered here, with no network: only the test token passes.
+const realFetch = globalThis.fetch;
+globalThis.fetch = (async (input: any, init?: any) => {
+  const url = String(input?.url ?? input);
+  if (url.startsWith("https://challenges.cloudflare.com/turnstile/v0/siteverify")) {
+    const body = String(init?.body ?? "");
+    return new Response(JSON.stringify({ success: body.includes("response=test-ok") }), { headers: { "content-type": "application/json" } });
+  }
+  return realFetch(input, init);
+}) as typeof fetch;
+
 export const T0 = Date.UTC(2026, 10, 1, 9, 0, 0);
 export const DAY = 86_400_000;
 
@@ -10,7 +22,7 @@ export class H {
   raw!: ReturnType<typeof makeD1>["raw"]; env!: Env; now = T0; ip = 1;
   static async make(over: Partial<Env> = {}): Promise<H> {
     const h = new H(); const d = makeD1(); h.raw = d.raw; const k = await generateSigningKey(); h.pub = k.publicKeyRaw;
-    h.env = { DB: d.db, SIGNING_KEY: k.privateKeyPkcs8, PEPPER: "test-pepper", MASTER_SECRET: "test-master", TEST_MODE: "1", SUPER_EMAIL: "owner@platform.example", INTERNAL_SECRET: "tick", ...over };
+    h.env = { DB: d.db, SIGNING_KEY: k.privateKeyPkcs8, PEPPER: "test-pepper", MASTER_SECRET: "test-master", TEST_MODE: "1", TURNSTILE_SITE_KEY: "test-site-key", TURNSTILE_SECRET: "test-secret", SUPER_EMAIL: "owner@platform.example", INTERNAL_SECRET: "tick", ...over };
     return h;
   }
   pub = "";
