@@ -130,7 +130,12 @@ describe("(d) the home page shows the markets, each with a link to its country s
     expect(t.split('class="card pcard ').length - 1).toBe(4);
   });
   test("no other page has market links except through the footer text (links to the country sites live on the home page)", () => {
-    for (const p of PAGES.filter((x) => x !== "index")) for (const u of MARKET_LINKS) expect(read(p + ".html")).not.toContain(`href="${u}"`);
+    // 0.8.5 (step 90): the four product pages may link to the HOA site and nowhere else.
+    const HOA_FROM_PRODUCTS = ["voter-list", "attendance", "meetings", "elections"];
+    for (const p of PAGES.filter((x) => x !== "index")) for (const u of MARKET_LINKS) {
+      if (HOA_FROM_PRODUCTS.includes(p) && u === "https://hoa.townhall-records.com/") continue;
+      expect(read(p + ".html")).not.toContain(`href="${u}"`);
+    }
   });
 });
 
@@ -369,7 +374,7 @@ describe("0.5.1 (d) prices in meta descriptions match the pricing table", () => 
 describe("(9) product pages link to the HOA site (0.8.5)", () => {
   for (const f of ["voter-list.html", "attendance.html", "meetings.html", "elections.html"]) {
     test(`site/${f} links to https://hoa.townhall-records.com/`, () => {
-      const t = readFileSync(join(root, f), "utf8");
+      const t = read(f);
       expect(t).toContain('href="https://hoa.townhall-records.com/"');
       expect(t).toContain("Go to the USA and Canada site");
     });
