@@ -145,15 +145,19 @@ route("GET", "/api/schema", async () => json({ params: PARAMS.map(({ requiredWhe
 route("GET", "/api/packs", async () => json([...PACKS.values()].map((p) => ({ id: p.id, name: p.name, jurisdiction: p.jurisdiction, confidence: p.confidence, needsLawyer: p.needsLawyer, recommended: p.recommended }))));
 route("GET", "/api/packs/:id", async (c, m) => json(needPack(m[1])));
 
+/** Public copy of the officials list (committee, officers, observers): names masked the same way as the public page and the report (DEC-P06-017). The Organizer's private model is not changed, so the edit form keeps the full name. */
+function publicOfficials<T extends { name: string }>(list: T[]): T[] { return list.map((o) => ({ ...o, name: maskName(o.name) })); }
+/** Public copy of a clone template. Only the names are masked here; cloning from an event on the server still copies the full names. */
+function publicTemplate(s: EventState) { const t = cloneTemplate(s, { cloneIsVerifiedOrganizerOfSource: false }); return { ...t, officials: publicOfficials(t.officials) }; }
 route("GET", "/api/events/:id", async (c, m) => {
   const st = await (await Tx.load(c, m[1]!)).st();
-  return json({ model: buildReportModel(st), progress: progressOf(st) });
+  const model = buildReportModel(st); return json({ model: { ...model, officials: publicOfficials(model.officials) }, progress: progressOf(st) });
 });
 route("GET", "/api/events/:id/log", async (c, m) => {
   const e = await loadEntries(c.db, m[1]!); if (!e.length) throw err(404, "no_event", "No such event.");
   return json({ head: { seq: e.length, hash: e.at(-1)!.hash }, entries: e, ...(await publicKey(c.env)) });
 });
-route("GET", "/api/events/:id/template", async (c, m) => json(cloneTemplate(await (await Tx.load(c, m[1]!)).st(), { cloneIsVerifiedOrganizerOfSource: false })));
+route("GET", "/api/events/:id/template", async (c, m) => json(publicTemplate(await (await Tx.load(c, m[1]!)).st())));
 route("GET", "/api/events/:id/receipts/:pid", async (c, m) => {
   const st = await (await Tx.load(c, m[1]!)).st(); const seal = st.seals.get(m[2]!);
   if (!seal) throw err(404, "not_sealed", "The receipt list appears when voting on this point closes.");
