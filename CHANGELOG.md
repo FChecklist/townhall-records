@@ -75,7 +75,7 @@ Corrections to earlier notes in this file (12 Dec 2026, from audit A8). The 0.3.
 
 Also in this release (listed for completeness): the new CI workflow `.github/workflows/test.yml` (runs the full suite and the typecheck on every push); the staff-only route `GET /api/events/:id/officials/full`; the edit guard that keeps a real name when the masked form is sent back; the template route masks names; the notice text on the report and PDF; the changed wording of the terms-required message (`apps/api/public/assets/core.js`).
 
-Consent, stated plainly: the "I agree to these terms" tick box is hidden and pre-ticked on the first sign-in screen and on the Recreate screen (owner order of 10 Dec 2026, `f532c75`). On Recreate, pressing the button is the only acceptance. The owner has been asked whether the box should be shown again on Recreate.
+Consent, stated plainly: the "I agree to these terms" tick box is hidden and pre-ticked on the first sign-in screen and on the Recreate screen (owner order of 10 Dec 2026, `f532c75`). On Recreate, pressing the button is the only acceptance. The owner chose to keep the box hidden on Recreate (decision DEC-P06-006, 12 Dec 2026, "Keep hidden"; the owner accepts audit A8's blocker in writing). The tick box is not shown again in this release.
 
 Known, not in 0.8.1:
 - Free-text fields (designation, authority, note, group label) still show on public pages. Planned for 0.8.2 (DEC-P06-002 phase 2).
