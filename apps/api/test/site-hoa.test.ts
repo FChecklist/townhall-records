@@ -158,9 +158,10 @@ describe("prices: US dollars only, per use, the owner's table", () => {
     for (const [a, b] of [[19, 38], [39, 78], [59, 118], [99, 198]] as Array<[number, number]>) expect(b).toBe(a * 2);
   });
   test("every dollar amount anywhere on the site is one of the owner's", () => {
-    const ok = new Set(["19", "38", "39", "78", "59", "118", "99", "198"]);
-    for (const p of ALL_PAGES) for (const m of visible(read(p + ".html")).matchAll(/\$\s?(\d[\d,]*\d|\d)/g)) expect(ok.has(m[1]!)).toBe(true);
-    for (const m of read("llms.txt").matchAll(/\$(\d[\d,]*\d|\d)/g)) expect(ok.has(m[1]!)).toBe(true);
+    // DEC-P06-011 (0.8.2): the approved pack amounts, the Attendance add-on 9, and the Meetings and Elections list prices 39 and 69 (shown as "alone" or crossed out).
+    const ok = new Set(["19", "9", "28", "33.50", "48.50", "68", "67", "97", "136", "39", "69"]);
+    for (const p of ALL_PAGES) for (const m of visible(read(p + ".html")).matchAll(/\$\s?(\d[\d,]*(?:\.\d+)?)/g)) expect(ok.has(m[1]!)).toBe(true);
+    for (const m of read("llms.txt").matchAll(/\$(\d[\d,]*(?:\.\d+)?)/g)) expect(ok.has(m[1]!)).toBe(true);
   });
 });
 
