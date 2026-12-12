@@ -41,14 +41,13 @@ describe("unauthenticated routes show masked official names", () => {
     }
   });
 
-  test("public template GET /api/events/:id/template shows the masked names only", async () => {
+  test("public template GET /api/events/:id/template carries no official names", async () => {
     const w = await withOfficials();
     const r = await w.h.call("GET", `/api/events/${w.ctx.eid}/template`);
     expect(r.status).toBe(200);
-    for (const name of NAMES) {
-      expect(r.text).not.toContain(name);
-      expect(r.text).toContain(maskName(name));
-    }
+    // Officials are copied into a template only for the verified Organizer of the source event (clone.ts), so an anonymous read gets none.
+    expect(r.body.officials).toEqual([]);
+    for (const name of NAMES) expect(r.text).not.toContain(name);
   });
 
   test("public report page GET /api/r/:id: the officials table shows masked names", async () => {
