@@ -1,10 +1,15 @@
 {
   "product": "Townhall Records (Meetings and Elections for AOA, RWA and HOA societies)",
-  "version": "0.3.7",
-  "releasedAt": "2026-12-11",
-  "releasedAtIST": "2026-12-11 IST (build date; not deployed; deploy date set when deployed)",
+  "version": "0.3.8",
+  "releasedAt": "2026-12-13",
+  "releasedAtIST": "2026-12-13 IST (build date; not deployed; deploy date set when deployed)",
   "commit": "unverified until merge",
   "changes": [
+    {
+      "version": "0.3.8",
+      "releasedAt": "2026-12-13",
+      "notes": "Public masking of officials pinned by a test (DEC-P06-017): public event JSON, public template, the chronology and the public report officials table show masked names; the staff-only full read keeps names. No code change needed; the masking is in model.ts, handler.ts and lifecycle.ts of 0.3.7-083. Signed log and embedded report data keep the original entries (DEC-P06-001, DEC-P06-003)."
+    },
     {
       "version": "0.3.7",
       "releasedAt": "2026-12-11",
