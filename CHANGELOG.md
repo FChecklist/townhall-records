@@ -92,7 +92,7 @@ These commits were not announced before. They are NOT released: apps/api is not 
 
 Pricing: the public pricing page (`site/pricing.html`) is UNCHANGED in this release and still lists Voter List $19, Attendance and Quorum $19, Meetings $39 and Elections $59. The app charges USD 19 per meeting and per election (DEC-OWN-005). This mismatch is known (K8) and open for the owner. Payments for Townhall are switched off, so no one is charged by this release.
 
-Test record for this release: the GitHub Actions runs for branch ci/townhall-suite-e0522e8 (`.github/workflows/test.yml`, which fails on any test or typecheck failure). The run for the release head is recorded in the audit notes for that head. Earlier notes in this file say "written, not run": those were true at the time and are kept as history.
+Test record for this release: the GitHub Actions runs for branch ci/townhall-suite-e0522e8 (`.github/workflows/test.yml`, which fails on any test or typecheck failure). The release head is 085fecb: its CI run is GitHub Actions run 48966941688 (conclusion: success, all steps). Later commits that change only this changelog are recorded in the audit notes. Earlier notes in this file say "written, not run": those were true at the time and are kept as history.
 
 Turnstile (DEC-P06-010; app code, UNRELEASED): the server keeps the live rule of the voter-list app. The check is on only when both TURNSTILE_SITE_KEY and TURNSTILE_SECRET are set. Production has neither today, so no check runs and sign-in is unchanged. Turnstile not configured in production (owner item: add the site key and secret before public go-live).
 

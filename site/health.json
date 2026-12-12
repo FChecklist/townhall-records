@@ -2,10 +2,10 @@
   "service": "Townhall Records website",
   "homePageVersion": "0.8.1",
   "releasedAt": "2026-12-12",
-  "note": "A fixed file checked in with the site. It states what is known when the site is built; the site makes no live check of anything. The app code in the repository (apps/api) is NOT deployed anywhere and is NOT live.",
+  "note": "A fixed file checked in with the site. It states what is known when the site is built (12 Dec 2026; the live hosts were checked that day); the site makes no live check of anything. The app code in the repository (apps/api) is NOT deployed anywhere and is NOT live.",
   "products": [
-    { "name": "Voter List Management", "state": "not live yet" },
-    { "name": "Attendance Management", "state": "not live yet" },
+    { "name": "Voter List Management", "state": "live (console.townhall-records.com, a separate app)" },
+    { "name": "Attendance Management", "state": "live (attendance.townhall-records.com, a separate app)" },
     { "name": "Meeting Management", "state": "not live yet" },
     { "name": "Election Management", "state": "not live yet" }
   ]
