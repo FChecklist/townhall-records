@@ -1,0 +1,77 @@
+// Project: TOWNHALL (in-app product, apps/api public routes)
+// Version: 0.3.8 (change id CHG-TOWNHALL-20261213-004)
+// Date: 2026-12-13
+// Purpose: DEC-P06-017. A committee, officer or observer name must never show in full on an unauthenticated route
+//          (public JSON, public template, public report page). The Organizer's private view keeps the full name.
+//          Not checked here, by owner decision DEC-P06-001 and DEC-P06-003: the signed log and the report's
+//          embedded signed data keep the original entries.
+// Run: bun test --isolate apps/api/test/public-official-mask.test.ts
+import { describe, expect, test } from "bun:test";
+import { H } from "./harness";
+import { build } from "./states";
+import { maskName } from "../../../packages/engine/src/masking";
+import { describeAction } from "../../../packages/engine/src/lifecycle";
+
+// Seven representative official names: two, three and four words, one with a middle name, one short.
+const NAMES = ["Anand Kumar Verma", "Lakshmi Iyer", "Om Rao", "Ruth Jo Lee", "Mohammed Ali Khan", "Priya Sharma", "Devika Menon"];
+
+/** A published meeting with the seven officials added by the Organizer. */
+async function withOfficials() {
+  const w = await build(await H.make(), "published", "meeting", false);
+  for (const name of NAMES) {
+    const r = await w.h.call("POST", `/api/events/${w.ctx.eid}/officials`, { group: "committee", groupLabel: "Meeting Conduct Committee", name, designation: "Member", authority: "Helps conduct the meeting", note: "" }, w.tokens.organizer);
+    expect(r.status).toBeLessThan(300);
+  }
+  return w;
+}
+
+/** The report page without its embedded signed-data block (the signed log keeps the original entries by owner decision). */
+const visibleOf = (html: string) => html.replace(/<script type="application\/json" id="aoa-data">[\s\S]*?<\/script>/, "");
+
+describe("unauthenticated routes never show a full official name", () => {
+  test("public JSON GET /api/events/:id shows the masked names only", async () => {
+    const w = await withOfficials();
+    const r = await w.h.call("GET", `/api/events/${w.ctx.eid}`);
+    expect(r.status).toBe(200);
+    for (const name of NAMES) {
+      expect(r.text).not.toContain(name);
+      expect(r.text).toContain(maskName(name));
+    }
+  });
+
+  test("public template GET /api/events/:id/template shows the masked names only", async () => {
+    const w = await withOfficials();
+    const r = await w.h.call("GET", `/api/events/${w.ctx.eid}/template`);
+    expect(r.status).toBe(200);
+    for (const name of NAMES) {
+      expect(r.text).not.toContain(name);
+      expect(r.text).toContain(maskName(name));
+    }
+  });
+
+  test("public report page GET /api/r/:id shows the masked names in its visible text", async () => {
+    const w = await withOfficials();
+    const r = await w.h.call("GET", `/api/r/${w.ctx.eid}`);
+    expect(r.status).toBe(200);
+    const visible = visibleOf(r.text);
+    for (const name of NAMES) {
+      expect(visible).not.toContain(name);
+      expect(visible).toContain(maskName(name));
+    }
+  });
+
+  test("the chronology line for an added official is masked", () => {
+    const line = describeAction("official_set", { name: "Lakshmi Iyer", designation: "Member", group: "committee" });
+    expect(line).not.toContain("Lakshmi Iyer");
+    expect(line).toContain(maskName("Lakshmi Iyer"));
+  });
+});
+
+describe("the Organizer's private view keeps the full names", () => {
+  test("GET /api/events/:id/private with the Organizer's token shows every full name", async () => {
+    const w = await withOfficials();
+    const r = await w.h.call("GET", `/api/events/${w.ctx.eid}/private`, undefined, w.tokens.organizer);
+    expect(r.status).toBe(200);
+    for (const name of NAMES) expect(r.text).toContain(name);
+  });
+});
