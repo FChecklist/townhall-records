@@ -87,6 +87,10 @@ Pricing: the public pricing page (`site/pricing.html`) is UNCHANGED in this rele
 
 Test record for this release: GitHub Actions run 48956552285 on commit c528091 (branch ci/townhall-suite-e0522e8): all tests pass, the typecheck passes, and the workflow fails on any test or typecheck failure (`.github/workflows/test.yml`). Earlier notes in this file say "written, not run": those were true at the time and are kept as history.
 
+Turnstile (DEC-P06-010): the server keeps the live rule of the voter-list app. The check is on only when both TURNSTILE_SITE_KEY and TURNSTILE_SECRET are set. Production has neither today, so no check runs and sign-in is unchanged. Turnstile not configured in production (owner item: add the site key and secret before public go-live).
+
+Public config (`apps/api/public/config.json`): `testMode` is false and `turnstileSiteKey` is empty, as on the live site, which does not serve a config file today. The release does not send the test token to production.
+
 Known, not in 0.8.1:
 - Free-text fields (designation, authority, note, group label) still show on public pages. Planned for 0.8.2 (DEC-P06-002 phase 2).
 - The team-tab masking notice on the public event page (planned, 0.8.2 or later).
