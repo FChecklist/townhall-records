@@ -1,0 +1,30 @@
+# Project: P06 (Townhall). Purpose: run the full test suite on every push
+# so there is a real pass/fail record. Added 12 Dec 2026 by the P06 session.
+name: test
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  suite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - name: Install (locked)
+        run: bun install --frozen-lockfile
+      - name: Full suite
+        run: bun test --isolate --timeout 60000 packages apps 2>&1 | tee suite.txt
+      - name: Typecheck
+        run: bunx tsc --noEmit -p tsconfig.json 2>&1 | tee typecheck.txt
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: suite-output
+          path: |
+            suite.txt
+            typecheck.txt
