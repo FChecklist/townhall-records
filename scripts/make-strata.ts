@@ -47,7 +47,7 @@ const PLACES: Place[] = [
     ],
     lawMore: "An owners corporation should ask its own lawyer which sections apply to a particular scheme.",
     softH2: "Software for an NSW owners corporation",
-    softIntro: "Four separate products. A scheme will be able to start with the Voter List, and add the others at the difference, for example the Elections product with the Voter List before the annual general meeting.",
+    softIntro: "Four separate products, sold with the Voter List. A scheme will be able to start with the Voter List, and add the others at the difference, for example the Elections product with the Voter List before the annual general meeting.",
     products: [
       "One roll of the lot owners entitled to vote, held in a single place, so the secretary and the strata committee all read the same names.",
       "Check owners and proxy holders in at the door of a general meeting and watch the count build towards a quorum.",
@@ -96,7 +96,7 @@ const PLACES: Place[] = [
     ],
     lawMore: "These are only some of the sections, and the Act is amended from time to time, so the current text should be read.",
     softH2: "Software for a Victorian owners corporation",
-    softIntro: "Four separate products. An owners corporation will be able to begin with the Voter List and add the others at the difference.",
+    softIntro: "Four separate products, sold with the Voter List. An owners corporation will be able to begin with the Voter List and add the others at the difference.",
     products: [
       "A single list of lot owners with one vote for each lot, so a ballot form goes to the right person and the committee works from the same list.",
       "Check lot owners and proxy holders in, and count the quorum by lots and by lot entitlement as people arrive.",
@@ -145,7 +145,7 @@ const PLACES: Place[] = [
     ],
     lawMore: "The regulation module that applies to a scheme matters as much as the Act, so the scheme's community management statement should be read with both.",
     softH2: "Software for a Queensland body corporate",
-    softIntro: "Four separate products. A body corporate will be able to start with the Voter List and add the rest at the difference when needed.",
+    softIntro: "Four separate products, sold with the Voter List. A body corporate will be able to start with the Voter List and add the rest at the difference when needed.",
     products: [
       "One list of lot owners for the scheme, so a notice or a voting paper reaches the right owner and the committee uses the same names.",
       "Sign owners and proxy holders in to a general meeting and show how many lots are present as the meeting begins.",
