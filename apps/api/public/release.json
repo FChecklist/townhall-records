@@ -1,9 +1,17 @@
 {
-  "version": "0.3.7",
-  "date": "2026-12-11",
+  "version": "0.3.8",
+  "date": "2026-12-13",
   "name": "Townhall",
   "stage": "not deployed (unreleased app code; see CHANGELOG 0.8.1)",
   "notes": [
+    {
+      "version": "0.3.8",
+      "date": "2026-12-13",
+      "title": "Public masking pinned by tests",
+      "items": [
+        "Officials' names are masked on the public event JSON, the public template, the chronology and the public report officials table (DEC-P06-017). Staff full read keeps names."
+      ]
+    },
     {
       "version": "0.3.7",
       "date": "2026-12-11",
