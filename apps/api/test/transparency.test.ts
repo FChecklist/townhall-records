@@ -120,7 +120,7 @@ describe("recreate a new meeting or election from an old one", () => {
     const v = await ok(h.call("POST", "/api/auth/verify", { eventId: r.body.eventId, personId: r.body.personId, code: h.codeFor(ORG.email) }));
     const m = (await h.call("GET", `/api/events/${r.body.eventId}`)).body.model;
     expect(m.title).toBe("AGM 2027"); expect(m.society.name).toBe("Green Park Apartments"); expect(m.createdFrom).toBe(e.eid); expect(m.points.length).toBe(1);
-    expect(m.officials.map((o: any) => o.name)).toEqual(["Col****** R******** Set******"]); expect(m.customRules.map((c: any) => c.title)).toEqual(["Speaking time (minutes)"]);
+    expect(m.officials.map((o: any) => o.name)).toEqual(["Col****** R****** Set******"]); expect(m.customRules.map((c: any) => c.title)).toEqual(["Speaking time (minutes)"]);
     expect(m.attendance.present).toBe(0); expect(m.points[0].tally ?? null).toBeNull();
     const contacts = await ok(h.call("GET", `/api/events/${r.body.eventId}/contacts`, undefined, v.body.token)); expect(contacts.body.contacts.some((c: any) => c.name === "Meera Krishnan")).toBe(true);
   });

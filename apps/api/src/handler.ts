@@ -9,6 +9,7 @@ import {
   deriveKey32, effectiveWeight, extractData, fromB64url, issuePasscode, loadAllPacks, maskEmail, maskName, maskPhone, newRuleSet, parseMajority, progressOf, proxyAllowed, randomHex, renderReportHtml,
   sealReport, setOption, validateBallot, validateParam, verifyPasscode, LOGIN_TTL_MS, sha256Hex, type EnginePack, type EventState, type PointDef, type RuleSet, type Json, type Role,
 } from "../../../packages/engine/src";
+import { maskName } from "../../../packages/engine/src"; // DEC-P06-001: masking for the public template and the edit guard
 import { agendaPayload, openPointPayload, receiptOf, resultPayload, sealBoxPayload, type BoxBallot } from "../../../packages/engine/src/commands";
 import { centralConfigured, centralOrder, centralVerify, handleRazorpayWebhook, ownerLedger, pushSiteSummary, recordAttempt, hmacHex as payHmac, same as paySame } from "./payments";
 import {
@@ -153,7 +154,11 @@ route("GET", "/api/events/:id/log", async (c, m) => {
   const e = await loadEntries(c.db, m[1]!); if (!e.length) throw err(404, "no_event", "No such event.");
   return json({ head: { seq: e.length, hash: e.at(-1)!.hash }, entries: e, ...(await publicKey(c.env)) });
 });
-route("GET", "/api/events/:id/template", async (c, m) => json(cloneTemplate(await (await Tx.load(c, m[1]!)).st(), { cloneIsVerifiedOrganizerOfSource: false })));
+route("GET", "/api/events/:id/template", async (c, m) => {
+  const t = cloneTemplate(await (await Tx.load(c, m[1]!)).st(), { cloneIsVerifiedOrganizerOfSource: false });
+  // DEC-P06-001: the public template shows masked official names. The Organizer's own clone path keeps the real names.
+  return json({ ...t, officials: t.officials.map((o) => ({ ...o, name: maskName(o.name) })) });
+});
 route("GET", "/api/events/:id/receipts/:pid", async (c, m) => {
   const st = await (await Tx.load(c, m[1]!)).st(); const seal = st.seals.get(m[2]!);
   if (!seal) throw err(404, "not_sealed", "The receipt list appears when voting on this point closes.");
@@ -628,7 +633,9 @@ route("POST", "/api/events/:id/officials", async (c, m) => {
   const group = String(c.body.group ?? ""); if (!OFFICIAL_GROUP_IDS.has(group)) throw err(400, "bad_group", "Choose one of the groups, or Other and write the title yourself.");
   if (given && !st.officials.has(given)) throw err(404, "no_official", "No such entry."); if (!given && st.officials.size >= 60) throw err(400, "too_many", "That is enough entries (60).");
   const id = given || newId("of_", 6);
-  const entry = { id, group, groupLabel: optStr(c.body.groupLabel, "groupLabel", 100) ?? "", name: str(c.body.name, "name", 2, 120), designation: optStr(c.body.designation, "designation", 160) ?? "", authority: optStr(c.body.authority, "authority", 200) ?? "", note: optStr(c.body.note, "note", 300) ?? "" };
+  // DEC-P06-001: the Organizer's edit form shows masked names. If the form sends back the masked form unchanged, keep the real name.
+  const typedName = str(c.body.name, "name", 2, 120); const prevName = given ? st.officials.get(given)?.name : undefined;
+  const entry = { id, group, groupLabel: optStr(c.body.groupLabel, "groupLabel", 100) ?? "", name: prevName && typedName === maskName(prevName) ? prevName : typedName,designation: optStr(c.body.designation, "designation", 160) ?? "", authority: optStr(c.body.authority, "authority", 200) ?? "", note: optStr(c.body.note, "note", 300) ?? "" };
   await tx.add("official_set", ENTRY_ACTOR(st, pid), entry as any); await tx.commit(); return json({ ok: true, id, count: (await tx.st()).officials.size }, given ? 200 : 201);
 });
 route("POST", "/api/events/:id/officials/:oid/attendance", async (c, m) => {

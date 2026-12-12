@@ -2,7 +2,6 @@
 // Copied: society name/address/registration number, pack and chosen options/rules, flat list with weights, agenda structure, designation labels.
 // Also copied (owner directive 2026-10-24, "recreate from old data"): candidate names and ballot design of each point, the optional committee / officer entries, the society's own rules and the declarations for overridden options.
 // NEVER copied: e-mail addresses, phone numbers, names (unless the verified Organizer or a Host asks for the private roll), passcodes, images, votes, attendance, payments, dates, the people/roles themselves.
-import { maskName } from "./masking"; // owner ruling (a): officials are masked in the public template
 import type { Json } from "./canonical";
 import type { EventState } from "./replay";
 
@@ -32,7 +31,7 @@ export function cloneTemplate(s: EventState, opts: { cloneIsVerifiedOrganizerOfS
     options: { ...s.rules.options }, params: { ...s.rules.params },
     flats: s.roll.map((f) => ({ flatNo: f.flatNo, weight: f.weight, eligible: f.eligible })),
     points: s.pointOrder.map((id) => { const d = s.points.get(id)!.def; return { number: d.number, title: d.title, body: d.body, kind: d.kind, options: [...d.options], maxChoices: d.maxChoices, majorityClass: d.majorityClass, secret: d.secret, labels: { ...(d.labels ?? {}) }, minChoices: d.minChoices ?? 1, format: (d.format ?? null) as string | null, seats: [...(d.seats ?? [])], topN: d.topN ?? null, design: d.design ?? null }; }),
-    officials: [...s.officials.values()].sort((a, b) => a.seq - b.seq).map((o) => ({ group: o.group, groupLabel: o.groupLabel, name: maskName(o.name), designation: o.designation, authority: o.authority, note: o.note })),
+    officials: [...s.officials.values()].sort((a, b) => a.seq - b.seq).map((o) => ({ group: o.group, groupLabel: o.groupLabel, name: o.name, designation: o.designation, authority: o.authority, note: o.note })),
     customRules: [...s.customRules.values()].sort((a, b) => a.seq - b.seq).map((r) => ({ title: r.title, kind: r.kind, value: r.value, note: r.note })),
     overrides: s.overrides.map((o) => ({ key: o.key, value: o.value, declaration: o.declaration })),
     labels,
