@@ -57,7 +57,28 @@ Hide the I agree tick box on the team desk first sign-in and on the end-of-event
 
 Change id: CHG-TOWNHALL-20261210-002. Audit: PR 26 re-audit (ops-register audit-reports/2026-12-10/P5-P6-P7/AUDIT-TOWNHALL-PR26-f532c75-2026-12-10.md, then the re-audit record).
 
-## 0.8.0 - release date: 2026-12-03 (not deployed)
+## 0.8.1 - release date: 2026-12-12 (site release; in-app products keep their own version numbers)
+
+Site release 0.8.1 (P06 Townhall). Branch `ci/townhall-suite-e0522e8`, audited commit 030552f plus the version change. Not deployed until the release gate passes and the deploy is recorded below.
+
+What changes for users:
+- Officials' names (committee, officers, observers) are shown masked on public event pages, in the public report and PDF, and in the public template. The signed log keeps the original record unchanged; the report page and PDF say so.
+- Recreating a meeting from an old one copies no officials for anyone other than the verified Organizer of the old meeting.
+- The world price for a meeting and for an election is USD 19 (was USD 5 and USD 15). The postponement fee abroad is half of that: USD 9.50. India prices are unchanged. This is a charge change for customers abroad, set by the owner's ruling of 11 Dec 2026.
+
+Shipping in this release, not announced before (honest list, from the unreleased branch work):
+- A link to the terms on every page.
+- The 139 mark on e-mails.
+- Hiding the agree box on the page where it does not apply.
+
+Known, not in 0.8.1:
+- Free-text fields (designation, authority, note, group label) still show on public pages. Planned for 0.8.2 (DEC-P06-002 phase 2).
+- The team-tab masking notice on the public event page (planned, 0.8.2 or later).
+- The payment SQL `docs/payments/0013_townhall_site.sql` still has the old labels; it is applied only by the owner.
+
+Tests: `apps/api/test/officials-release.test.ts` (staff route, edit guard, public template, attendance-officer refusal); version pins updated across the site tests.
+
+## 0.8.0 - release date: 2026-12-03 (deployed: live on home.townhall-records.com, checked 12 Dec 2026)
 
 Website 0.8.0 (step T5, wave 1 India, owner-approved plan of 3 Dec 2026): `rwa.townhall-records.com` is live in the code. Built on branch `th-site-0.8.0`. Nothing is deployed; the products are still not open to the public yet.
 

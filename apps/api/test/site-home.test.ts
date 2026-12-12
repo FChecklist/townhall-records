@@ -73,7 +73,7 @@ describe("the eleven pages of the home site", () => {
     });
     test(`${p}: operator line, version in the footer, one nav, header links`, () => {
       expect(v).toContain("Townhall Records is software owned by IT Services by Rajat Agarwal, a sole proprietorship in India.");
-      expect(v).toContain("Website version 0.8.0");
+      expect(v).toContain("Website version 0.8.1");
       for (const h of ["/privacy", "/terms", "/contact", "/"]) expect(t).toContain(`href="${h}"`);
       if (p !== "404") expect(t).toContain('aria-label="Main"');
       expect(t).not.toContain("for-hoa-boards");
@@ -250,20 +250,20 @@ describe("(5) the home host everywhere: canonical, sitemap, robots.txt, llms.txt
   });
 });
 
-describe("(7) version 0.8.0", () => {
+describe("(7) version 0.8.1", () => {
   test("version.json, health.json, the changelog, the knowledge map and the deploy notes agree", () => {
     const v = JSON.parse(read("version.json")), h = JSON.parse(read("health.json"));
-    expect(v.version).toBe("0.8.0"); expect(v.releasedAt).toBe("2026-12-03"); expect(h.homePageVersion).toBe("0.8.0");
-    expect(v.notes.startsWith("0.8.0 makes rwa.townhall-records.com live with pages for Maharashtra, Karnataka and Delhi")).toBe(true);
-    expect(v.notes).toContain("Previous: 0.7.0 makes strata.townhall-records.com live with pages for New South Wales, Victoria, Queensland and Singapore");
-    for (const w of ["home.townhall-records.com", "console.townhall-records.com", "Moneypenny Credits", "301"]) expect(v.notes).toContain(w);
+    expect(v.version).toBe("0.8.1"); expect(v.releasedAt).toBe("2026-12-12"); expect(h.homePageVersion).toBe("0.8.1");
+    expect(v.notes.startsWith("0.8.1 (site release; the in-app products keep their own version numbers).")).toBe(true);
+    for (const w of ["home.townhall-records.com", "masked", "USD 19"]) expect(v.notes).toContain(w);
     const cl = readFileSync(join(root, "CHANGELOG.md"), "utf8");
-    expect(cl).toMatch(/## 0\.8\.0 - release date: 2026-12-03 \(not deployed\)/);
+    expect(cl).toMatch(/## 0\.8\.1 - release date: 2026-12-12/);
+    expect(cl).toMatch(/## 0\.8\.0 - release date: 2026-12-03 \(deployed: live on home\.townhall-records\.com, checked 12 Dec 2026\)/);
     expect(cl).toMatch(/## 0\.7\.0 - release date: 2026-12-03 \(not deployed\)/);
     expect(cl).toMatch(/## 0\.6\.0 - release date: 2026-12-03 \(not deployed\)/);
     expect(cl).toMatch(/## 0\.5\.1 - release date: 2026-12-03 \(not deployed\)/);
     expect(cl).toMatch(/## 0\.5\.0 - release date: 2026-12-03 \(not deployed\)/);
-    expect(readFileSync(join(root, "KNOWLEDGE-MAP.md"), "utf8")).toContain("**0.8.0**");
+    expect(readFileSync(join(root, "KNOWLEDGE-MAP.md"), "utf8")).toContain("**0.8.1**");
     expect(readFileSync(join(root, "docs", "DEPLOY-NOTES.md"), "utf8")).toContain("wrangler pages deploy site --project-name townhall-site --branch main");
   });
   test("every home page footer shows the version from version.json", () => {
@@ -277,7 +277,7 @@ describe("the generator and the shared files", () => {
     const g = readFileSync(join(root, "scripts", "make-site.ts"), "utf8");
     expect([...g.matchAll(/writeFileSync\(([^,]+),/g)].map((m) => m[1])).toEqual(["`site/${p.file}`"]);
     expect(g).toContain(`const HOST = "${HOST}";`);
-    expect(g).toContain('const VERSION = "0.8.0";');
+    expect(g).toContain('const VERSION = "0.8.1";');
   });
   test("the _headers file keeps its global block and adds only the two hoa entries", () => {
     const h = read("_headers");
@@ -320,10 +320,10 @@ describe("0.5.1 (b) the twelve older hoa pages differ from 0.5.0 only in the hea
     expect(old.length, "git show found the 0.5.0 file").toBeGreaterThan(1000);
     const back = now
       .replace('<a class="btn ghost login" href="https://console.townhall-records.com/">Log in</a></div></header>', "</div></header>")
-      .replace("<span>Website version 0.8.0</span></div></div></footer>", "</div></div></footer>")
+      .replace("<span>Website version 0.8.1</span></div></div></footer>", "</div></div></footer>")
       .replace(/<section class="s" id="your-state">[\s\S]*?<\/section>\n\n/, "");
     expect(back === old).toBe(true);
-    expect(now).toContain("Website version 0.8.0");
+    expect(now).toContain("Website version 0.8.1");
   });
 });
 

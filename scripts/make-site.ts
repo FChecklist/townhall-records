@@ -7,7 +7,7 @@
 import { writeFileSync } from "node:fs";
 
 const HOST = "https://home.townhall-records.com";
-const VERSION = "0.8.0";
+const VERSION = "0.8.1";
 const CONSOLE = "https://console.townhall-records.com/";
 const LOGIN = `<a class="btn ghost login" href="${CONSOLE}">Log in</a>`;
 const HOA_SITE = "https://hoa.townhall-records.com/", STRATA_SITE = "https://strata.townhall-records.com/", RWA_SITE = "https://rwa.townhall-records.com/";
