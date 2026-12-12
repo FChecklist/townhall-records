@@ -21,6 +21,7 @@ export interface Env {
   /** "1" only in local/test. Enables the Turnstile stub token and the test payment confirm. Payments are TEST-only in this build. */
   TEST_MODE?: string;
   TURNSTILE_SECRET?: string;
+  TURNSTILE_SITE_KEY?: string; // DEC-P06-010: the check is on only when both the site key and the secret are set
   RESEND_API_KEY?: string; MAIL_FROM?: string; MAIL_DAILY_LIMIT?: string;
   /** Injected mailers (local file stub, second provider). */
   MAILER?: Mailer; MAILER2?: Mailer;
@@ -86,15 +87,17 @@ export async function rateLimit(c: Ctx, kind: string, value: string, limit: numb
 // ---- turnstile (fails closed) ----
 export async function checkTurnstile(c: Ctx, token: unknown): Promise<void> {
   const t = typeof token === "string" ? token : "";
-  if (c.env.TURNSTILE_SECRET) {
+  // DEC-P06-010 (keeps the live rule of voter-list, FChecklist/voter-list 2614edc, src/auth.ts):
+  // "not set up = no check". The check is on only when BOTH the site key and the secret are set.
+  // Production has neither today, so sign-in works as it does live.
+  if (!c.env.TURNSTILE_SECRET || !c.env.TURNSTILE_SITE_KEY) return;
+  {
     try {
       const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body: `secret=${encodeURIComponent(c.env.TURNSTILE_SECRET)}&response=${encodeURIComponent(t)}&remoteip=${encodeURIComponent(c.ip)}` });
       const d: any = await r.json(); if (d?.success === true) return;
     } catch { /* fall through: closed */ }
     throw err(403, "turnstile", "Please complete the check and try again.");
   }
-  if (c.env.TEST_MODE === "1" && t === "test-ok") return;
-  throw err(403, "turnstile", "Please complete the check and try again.");
 }
 
 // ---- mail: interface, quota counter, second-provider slot ----
