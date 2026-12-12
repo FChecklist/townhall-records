@@ -64,7 +64,7 @@ Site release 0.8.1 (P06 Townhall). Branch `ci/townhall-suite-e0522e8`, audited c
 What changes for users:
 - Officials' names (committee, officers, observers) are shown masked on public event pages, in the public report and PDF, and in the public template. The signed log keeps the original record unchanged; the report page and PDF say so.
 - Recreating a meeting from an old one copies no officials for anyone other than the verified Organizer of the old meeting.
-- The price in the app abroad for a meeting and for an election is USD 19 (was USD 5 and USD 15), matching the site. The postponement fee abroad is half of that: USD 9.50. India prices are unchanged. The price was set by the owner's decision DEC-OWN-005 (11 Dec 2026). Townhall payments are switched off, so no one is charged by this release; the payment rows in `docs/payments/0013_townhall_site.sql` are not applied (owner only).
+- The price in the app abroad for a meeting and for an election is USD 19 (was USD 5 and USD 15), NOT matching the site: the public pricing page (`site/pricing.html`) lists Voter List $19, Attendance and Quorum $19, Meetings $39 and Elections $59 (pay per use, Moneypenny Credits). The owner must decide which prices are right before release. The postponement fee abroad is half of that: USD 9.50. India prices are unchanged. The price was set by the owner's decision DEC-OWN-005 (11 Dec 2026). Townhall payments are switched off, so no one is charged by this release; the payment rows in `docs/payments/0013_townhall_site.sql` are not applied (owner only).
 
 Shipping in this release, not announced before (honest list, from the unreleased branch work):
 - A link to the terms on every page.
