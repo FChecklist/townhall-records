@@ -84,7 +84,7 @@ Also in the unreleased app work (listed for completeness, not live): the new CI 
 
 Consent (app code, UNRELEASED), stated plainly: the "I agree to these terms" tick box is hidden and pre-ticked on the first sign-in screen and on the Recreate screen (owner order of 10 Dec 2026, `f532c75`). On Recreate, pressing the button is the only acceptance. The owner chose to keep the box hidden on Recreate (decision DEC-P06-006, 12 Dec 2026, "Keep hidden"; the owner accepts audit A8's blocker in writing). The tick box is not shown again in this release.
 
-Release tracks in this release (DEC-P06-007). Each track has its own version and its own deploy and rollback ids in the registry:
+Version tracks, named for the record (DEC-P06-007). Only the site track is released. The app and signin tracks below are UNRELEASED app code (not deployed, not live). Each track has its own version and its own deploy and rollback ids in the registry:
 - Site release **0.8.1** (townhall-site Pages project): the home, state and country pages, footer version only. Nothing else in this section is part of the site release; the app items above are unreleased.
 - App **voter-list 0.3.7** (apps/api, `apps/api/public/version.json`, `release.json`). Bumped from 0.3.2 across earlier branch commits: 6a15830 (0.3.4: Terms link on every app page; 139 mark on outgoing mail), f299fe3 (0.3.3: comment fixes, dead tick messages removed), 7600c15 (0.3.5, audit fixes), e0522e8 and later (0.3.6 and 0.3.7: officials masked on public pages; the price in the app USD 19).
 - Signin **0.1.3** (`packages/signin`): bumped from 0.1.2 in 7600c15 (audit fixes).
@@ -92,7 +92,7 @@ These commits were not announced before. They are NOT released: apps/api is not 
 
 Pricing: the public pricing page (`site/pricing.html`) is UNCHANGED in this release and still lists Voter List $19, Attendance and Quorum $19, Meetings $39 and Elections $59. The app charges USD 19 per meeting and per election (DEC-OWN-005). This mismatch is known (K8) and open for the owner. Payments for Townhall are switched off, so no one is charged by this release.
 
-Test record for this release: the GitHub Actions runs for branch ci/townhall-suite-e0522e8 (`.github/workflows/test.yml`, which fails on any test or typecheck failure). The release head reviewed by audit A19 is da786d3: its CI run is GitHub Actions run 48967961570 (conclusion: success). Earlier CI for the app work: run 48966941688 on 085fecb. Later commits that change only this changelog are recorded in the audit notes. Earlier notes in this file say "written, not run": those were true at the time and are kept as history.
+Test record for this release: the GitHub Actions runs for branch ci/townhall-suite-e0522e8 (`.github/workflows/test.yml`, which fails on any test or typecheck failure). The release head for the site track is 2d76156: its CI run is GitHub Actions run 48971752734 (conclusion: success). Earlier heads reviewed: da786d3 (run 48967961570, success). Earlier CI for the app work: run 48966941688 on 085fecb. Later commits that change only this changelog are recorded in the audit notes. Earlier notes in this file say "written, not run": those were true at the time and are kept as history.
 
 Turnstile (DEC-P06-010; app code, UNRELEASED): the server keeps the live rule of the voter-list app. The check is on only when both TURNSTILE_SITE_KEY and TURNSTILE_SECRET are set. Production has neither today, so no check runs and sign-in is unchanged. Turnstile not configured in production (owner item: add the site key and secret before public go-live).
 
