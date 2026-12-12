@@ -28,7 +28,7 @@ const PATTERNS = PIECES.map((p) => new RegExp((p.bounded ? "(?<![A-Za-z0-9])" : 
 /** Returns every address word found in `text` (empty list = clean). */
 export function findAddressWords(text: string): string[] {
   const hits: string[] = [];
-  PATTERNS.forEach((re, i) => { if (re.test(text)) hits.push(WORDS[i]); });
+  PATTERNS.forEach((re, i) => { if (re.test(text)) hits.push(WORDS[i]!); });
   return hits;
 }
 
@@ -64,7 +64,7 @@ describe("no address words in anything a customer can read (apps/api/public and 
       expect(findAddressWords("x " + w.toUpperCase() + " y"), "upper " + w).toContain(w);
       expect(findAddressWords("x " + w.toLowerCase() + " y"), "lower " + w).toContain(w);
     }
-    expect(findAddressWords(WORDS[3] + ", " + WORDS[0])).toEqual([WORDS[0], WORDS[3]]);
+    expect(findAddressWords(WORDS[3]! + ", " + WORDS[0]!)).toEqual([WORDS[0]!, WORDS[3]!]);
     // clean footer text, and numbers that merely contain the digits, are not flagged
     expect(findAddressWords("A product of IT Services by Rajat Agarwal, India. GST is not charged.")).toEqual([]);
     expect(findAddressWords("Uttar Pradesh pack, order 1" + WORDS[5] + "x, " + WORDS[6] + "0, id " + WORDS[4] + "5")).toEqual([]);
