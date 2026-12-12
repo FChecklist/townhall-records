@@ -66,7 +66,7 @@ WHAT IS RELEASED, STATED FIRST (12 Dec 2026, checked against Cloudflare and git)
 - Other Pages projects: `attendance` (repository `FChecklist/attendance`, live commit `d469417`) is not changed by this release.
 - Gate for this release: the site output only. The app items below are described for the record and will be released only when the app has a deploy target and its own gate.
 
-Site release 0.8.1 (P06 Townhall). Branch `ci/townhall-suite-e0522e8`, audited commit = the branch head at the release gate, recorded in the audit notes (range f9ca19a to that head). (App code, UNRELEASED.) Test-mode switch removed from the deploy config (`apps/api/wrangler.toml`): test payments can no longer be enabled by a deploy. Not deployed until the release gate passes and the deploy is recorded below.
+Site release 0.8.1 (P06 Townhall). Branch `ci/townhall-suite-e0522e8`, audited commit = the branch head at the release gate, recorded in the audit notes (range f9ca19a to that head). Not deployed until the release gate passes and the deploy is recorded below.
 
 What changes in the app code (UNRELEASED, not live; for the record):
 - Officials' names (committee, officers, observers) are shown masked on public event pages, in the public report and PDF, and in the public template. The signed log keeps the original record unchanged; the report page and PDF say so.
@@ -92,7 +92,7 @@ These commits were not announced before. They are NOT released: apps/api is not 
 
 Pricing: the public pricing page (`site/pricing.html`) is UNCHANGED in this release and still lists Voter List $19, Attendance and Quorum $19, Meetings $39 and Elections $59. The app charges USD 19 per meeting and per election (DEC-OWN-005). This mismatch is known (K8) and open for the owner. Payments for Townhall are switched off, so no one is charged by this release.
 
-Test record for this release: the GitHub Actions runs for branch ci/townhall-suite-e0522e8 (`.github/workflows/test.yml`, which fails on any test or typecheck failure). The release head is 085fecb: its CI run is GitHub Actions run 48966941688 (conclusion: success, all steps). Later commits that change only this changelog are recorded in the audit notes. Earlier notes in this file say "written, not run": those were true at the time and are kept as history.
+Test record for this release: the GitHub Actions runs for branch ci/townhall-suite-e0522e8 (`.github/workflows/test.yml`, which fails on any test or typecheck failure). The release head reviewed by audit A19 is da786d3: its CI run is GitHub Actions run 48967961570 (conclusion: success). Earlier CI for the app work: run 48966941688 on 085fecb. Later commits that change only this changelog are recorded in the audit notes. Earlier notes in this file say "written, not run": those were true at the time and are kept as history.
 
 Turnstile (DEC-P06-010; app code, UNRELEASED): the server keeps the live rule of the voter-list app. The check is on only when both TURNSTILE_SITE_KEY and TURNSTILE_SECRET are set. Production has neither today, so no check runs and sign-in is unchanged. Turnstile not configured in production (owner item: add the site key and secret before public go-live).
 
@@ -102,7 +102,7 @@ Known, not in 0.8.1:
 - Free-text fields (designation, authority, note, group label) still show on public pages. Planned for 0.8.2 (DEC-P06-002 phase 2).
 - The team-tab masking notice on the public event page (planned, 0.8.2 or later).
 - The payment SQL `docs/payments/0013_townhall_site.sql` still has the old labels; it is applied only by the owner.
-- K10, sealed reports: after this release the verification of a report sealed BEFORE this release can fail, because the rebuilt model now carries masked names and the stored one does not. Evidence: read-only counts on the live voter-list database (12 Dec 2026) show zero rows in the seven tables that hold sealed reports or official names. So no live report is affected today. Any future report sealed under this version is consistent.
+- K10, sealed reports (app code, UNRELEASED): once the app is released, the verification of a report sealed BEFORE this release can fail, because the rebuilt model now carries masked names and the stored one does not. Evidence: read-only counts on the live voter-list database (12 Dec 2026) show zero rows in the seven tables that hold sealed reports or official names. So no live report is affected today. Any future report sealed under this version is consistent.
 
 Tests: `apps/api/test/officials-release.test.ts` (staff route, edit guard, public template, attendance-officer refusal); version pins updated across the site tests.
 
