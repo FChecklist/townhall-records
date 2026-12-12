@@ -19,7 +19,13 @@ describe("health.json", () => {
   test("lists the four products, each not live yet, no check claimed", () => {
     expect(h.products.map((p: { name: string }) => p.name)).toEqual([
       "Voter List Management", "Attendance Management", "Meeting Management", "Election Management"]);
-    for (const p of h.products) expect(p.state).toBe("not live yet");
+    // The two products whose hosts answer live (checked 12 Dec 2026) say so; the other two are not live yet.
+    expect(h.products.map((p: { state: string }) => p.state)).toEqual([
+      "live (console.townhall-records.com, a separate app)",
+      "live (attendance.townhall-records.com, a separate app)",
+      "not live yet",
+      "not live yet",
+    ]);
     expect(JSON.stringify(h)).not.toMatch(/\b(ok|healthy|up|passing|checked at)\b/i);
   });
 });
