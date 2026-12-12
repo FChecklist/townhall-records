@@ -1,9 +1,17 @@
 {
-  "version": "0.3.7",
-  "date": "2026-12-11",
+  "version": "0.3.8",
+  "date": "2026-12-13",
   "name": "Townhall",
   "stage": "live",
   "notes": [
+    {
+      "version": "0.3.8",
+      "date": "2026-12-13",
+      "title": "Officials masked on public routes",
+      "items": [
+        "Officials' names are masked on the public event JSON, the public template and the chronology, the same way as the public report (DEC-P06-017). Organizer views keep full names."
+      ]
+    },
     {
       "version": "0.3.7",
       "date": "2026-12-11",

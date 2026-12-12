@@ -10,6 +10,18 @@ Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry 
 
 Tests only, no version change: the ledger webhook test stamps events from the harness clock instead of the real date (the site-summary test failed from 1 Dec 2026).
 
+## 0.3.8 - in-app product (apps/api) - release date: 2026-12-13 (not deployed)
+
+Owner delegation DEC-P06-017 (13 Dec 2026, recommended option taken by the coordinator): officials' names are masked on the public routes the same way as the public event page (0.3.7). Branch `fix/townhall-app-038-mask-public`, on top of 0.3.7 (`e0522e8`). Nothing is deployed.
+
+- **Public JSON `GET /api/events/:id`** (`apps/api/src/handler.ts`): `officials[].name` is masked with `maskName`. The Organizer's private model (`GET /api/events/:id/private`) is unchanged, so the edit form keeps the full name.
+- **Public template `GET /api/events/:id/template`**: officials' names masked. Cloning from an event on the server (`POST /api/events` with `cloneFrom`) still copies the full names, as before.
+- **Chronology and accountability text** (`packages/engine/src/lifecycle.ts`, `describeAction`): the "Listed ..." line shows the masked name.
+- **Not changed, by owner decision (DEC-P06-001, DEC-P06-003):** the signed log (`/api/events/:id/log`, the log array of `/api/r/:id/data`) and the signed data embedded in `/api/r/:id` keep the original entries. `packages/engine/src/replay.ts`, the signed log and `buildReportModel` are not changed (the Organizer's private view and the report verifier depend on them). OPEN: the owner must decide whether these routes also hide the names (see the PR).
+- **Tests:** new `apps/api/test/public-official-mask.test.ts`: seven representative names; the public JSON, the public template and the visible text of `/api/r/:id` never contain a full name; the chronology line is masked; the Organizer's private view still shows every full name.
+
+Change id: CHG-TOWNHALL-20261213-004 (proposed). Audits: pending (two audits before any deploy).
+
 ## 0.3.7 - in-app product (apps/api) - release date: 2026-12-11 (not deployed)
 
 Owner ruling (a) of 11 Dec 2026, extended to the public event page. Branch `fix/townhall-owner-rulings-2026-12-11`, on top of 0.3.6 (5ea1d9b).

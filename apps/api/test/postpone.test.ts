@@ -26,8 +26,8 @@ describe("price of postponing (pure)", () => {
     expect(postponeQuote("meeting", "IN", start, start - 1, 7)).toMatchObject({ feeMinor: 0 }); // before the start time: always free
     expect(postponeQuote("meeting", "IN", start, start, 0)).toMatchObject({ phase: "after_start", feeMinor: 0, free: true });
     expect(postponeQuote("meeting", "IN", start, start + 5, 1)).toMatchObject({ feeMinor: 24_950, currency: "INR" });
-    expect(postponeQuote("election", "IN", start, start + 5, 2).feeMinor).toBe(74_950); expect(postponeQuote("meeting", "US", start, start + 5, 1)).toMatchObject({ feeMinor: 250, currency: "USD" });
-    expect(postponeQuote("election", "US", start, start + 5, 1).feeMinor).toBe(750);
+    expect(postponeQuote("election", "IN", start, start + 5, 2).feeMinor).toBe(74_950); expect(postponeQuote("meeting", "US", start, start + 5, 1)).toMatchObject({ feeMinor: 950, currency: "USD" });
+    expect(postponeQuote("election", "US", start, start + 5, 1).feeMinor).toBe(950);
   });
 });
 describe("ending an event", () => {

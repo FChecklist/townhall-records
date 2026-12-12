@@ -57,7 +57,7 @@ describe("a whole meeting, end to end", () => {
     expect(h.raw.query("SELECT COUNT(*) c FROM attendance WHERE doc_last4 IS NOT NULL").get()).toEqual({ c: 0 });
     for (const w of ["COMPLETED", "Chronology", "Who verified the ID", "Who did what, and when", "Col. R. Sethi", "Speaking time (minutes)", "Raj****** Aga******", "Sun****** Ver******"]) expect(page.text).toContain(w);
     const m = (await h.call("GET", `/api/events/${e.eid}`)).body.model; expect(m.chronology.length).toBe(log.entries.length); expect(m.points[0].tally?.outcome ?? m.points[0].result?.outcome ?? "carried").toBeTruthy();
-    const pdfRes = await h.call("GET", `/api/r/${e.eid}/pdf`); for (const w of [`MEETING ID ${e.eid}`, "Chronology", "Col. R. Sethi", "signature"]) expect(pdfRes.text).toContain(w);
+    const pdfRes = await h.call("GET", `/api/r/${e.eid}/pdf`); for (const w of [`MEETING ID ${e.eid}`, "Chronology", "Col****** R****** Set******", "signature"]) expect(pdfRes.text).toContain(w);
     expect(h.raw.query("SELECT COUNT(*) c FROM roll_documents").get()).toEqual({ c: 1 }); expect((h.raw.query("SELECT COUNT(*) c FROM attendance_evidence").get() as any).c).toBe(3);
     // 9 a privacy request after publication, then erase one holder
     await ok(h.call("POST", `/api/events/${e.eid}/privacy/contact`, { type: "erase", name: "Owner One", email: "owner1@example.org", note: "please erase my details", turnstile: "test-ok" }));
