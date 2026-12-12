@@ -59,6 +59,13 @@ Change id: CHG-TOWNHALL-20261210-002. Audit: PR 26 re-audit (ops-register audit-
 
 ## 0.8.1 - release date: 2026-12-12 (site release; in-app products keep their own version numbers)
 
+WHAT IS RELEASED, STATED FIRST (12 Dec 2026, checked against Cloudflare and git):
+- Released: the site output only. Pages project `townhall-site`, built from `site/` in this repository (22 page footers, `version.json`, `health.json`). Live base before this release: commit `f9ca19a`.
+- NOT released: the app code in this repository (`apps/api`, `packages/*`). It is deployed nowhere: the planned Pages project `aoa-rwa` does not exist, and `apps/api/wrangler.toml` says "local use only until the owner orders a deploy". So the officials masking, the Turnstile rule, the app price (USD 19), the consent box and the app/signin version bumps are unreleased code. They do NOT change live sign-in or the live console.
+- The live console (`console.townhall-records.com`) is the Pages project `voter-list`, built from the separate repository `FChecklist/voter-list` (live commit `2614edc`). Its Turnstile rule was used as the reference for DEC-P06-010.
+- Other Pages projects: `attendance` (repository `FChecklist/attendance`, live commit `d469417`) is not changed by this release.
+- Gate for this release: the site output only. The app items below are described for the record and will be released only when the app has a deploy target and its own gate.
+
 Site release 0.8.1 (P06 Townhall). Branch `ci/townhall-suite-e0522e8`, audited commit = the branch head at the release gate, recorded in the audit notes (range f9ca19a to that head). Test-mode switch removed from the deploy config (`apps/api/wrangler.toml`): test payments can no longer be enabled by a deploy. Not deployed until the release gate passes and the deploy is recorded below.
 
 What changes for users:
