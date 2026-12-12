@@ -185,8 +185,8 @@ describe("(c) payment: Moneypenny Credits, IT Services by Rajat Agarwal, Razorpa
   test("llms.txt carries the same payment sentence", () => expect(read("llms.txt")).toContain(PAY));
   // DEC-P06-011 (owner "PRICING IS APPROVED", 12 Dec 2026): the table is the five approved packs, list then pack price.
   test("the price table is the approved packs (list, then pack price, for each pack), and the HOA pricing page matches it", () => {
-    const amounts = (t: string) => [...visible(/<table[\s\S]*?<\/table>/.exec(t)![0]).matchAll(/\$[\d,]+(\.\d+)?/g)].map((m) => m[0]);
-    expect(amounts(read("pricing.html"))).toEqual(["$19", "$19", "$28", "$28", "$67", "$33.50", "$97", "$48.50", "$136", "$68"]);
+    const amounts = (t: string) => [...visible(/<div class="packs">[\s\S]*?(?=<p class="note">Upgrades)/.exec(t)![0]).matchAll(/\$[\d,]+(\.\d+)?/g)].map((m) => m[0]);
+    expect(amounts(read("pricing.html"))).toEqual(["$19", "$28", "$28", "$67", "$33.50", "$97", "$48.50", "$136", "$68"]);
     expect(amounts(read("pricing.html"))).toEqual(amounts(read("hoa/pricing.html")));
   });
   test("every dollar amount on the site and in llms.txt is an approved pack amount (DEC-P06-011)", () => {
@@ -343,7 +343,7 @@ describe("0.5.1 (c) the terms page names the payment arrangement", () => {
 
 describe("0.5.1 (d) prices in meta descriptions match the pricing table", () => {
   const metaPrices = (t: string) => [...t.matchAll(/<meta (?:name="description"|property="og:description"|name="twitter:description") content="([^"]*)"/g)].flatMap((m) => [...m[1]!.matchAll(/\$\s?(\d[\d,]*(?:\.\d+)?)/g)].map((x) => x[1]!.replace(/,/g, "")));
-  const tablePrices = (t: string) => new Set([...visible(/<table[\s\S]*?<\/table>/.exec(t)![0]).matchAll(/\$([\d,]+(?:\.\d+)?)/g)].map((m) => m[1]!.replace(/,/g, "")));
+  const tablePrices = (t: string) => new Set([...visible(/<div class="packs">[\s\S]*?(?=<p class="note">Upgrades)/.exec(t)![0]).matchAll(/\$([\d,]+(?:\.\d+)?)/g)].map((m) => m[1]!.replace(/,/g, "")));
   test("the checker: a changed price in a description is caught, the right ones pass", () => {
     const table = tablePrices(read("pricing.html"));
     const bad = (d: string) => metaPrices(`<meta name="description" content="${d}">`).filter((p) => !table.has(p));

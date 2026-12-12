@@ -44,7 +44,7 @@ const STATES: State[] = [
     ],
     lawMore: "That is a short list. The Act has many more rules than these.",
     softH2: "Software for a California association",
-    softIntro: "Four separate products, and a California association will be able to start with the one it needs first, such as the Voter List before a director election.",
+    softIntro: "Four separate products, and a California association will be able to start with the Voter List and add the other products at the difference, such as the Voter List before a director election. Meetings and Elections are sold only with the Voter List.",
     products: [
       "One list of the memberships entitled to vote, kept in one place, so the board, the manager and the inspector of elections read the same list.",
       "Check members in at an annual or special meeting and watch the quorum count live, where the governing documents call for one.",

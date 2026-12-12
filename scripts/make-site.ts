@@ -284,15 +284,15 @@ ${band("Questions about how it works?", "Not open to the public yet. We are glad
 
 // ------------------------------------------------------------------ pricing
 const packRow = (p: { name: string; price: number; list: number; star: boolean }) => `<tr${p.star ? ' class="pick"' : ""}><th scope="row">${p.name}${p.star ? ' <span class="badge">Most popular</span>' : ""}</th><td><s class="was">${money(p.list)}</s></td><td><b>${money(p.price)}</b><small> per event</small></td></tr>`;
+// DEC-P06-011 layout (owner-approved): the Voter List is the one big "Most popular" card; the others are "Add to your Voter list" cards with the list price crossed out beside the pack price.
+const packCards = () => `<div class="packs"><article class="card pbig pick"><span class="badge">Most popular</span><h3>${PACKS[0]!.name}</h3><div class="price">${money(PACKS[0]!.price)} <small>per event</small></div><p class="muted">Pay per use, no subscription.</p></article><h3 class="add-h">Add to your Voter List</h3><div class="grid g2">${PACKS.slice(1).map((p) => `<article class="card"><h3>${p.name}</h3><p><s class="was">${money(p.list)}</s> <b>${money(p.price)}</b> <small>per event</small></p></article>`).join("")}</div></div>`;
 pages.push({ file: "pricing.html", path: "/pricing", title: "Pricing | Townhall Records", cur: "pricing",
   desc: "Prices for when Townhall Records opens, listed in US dollars, paid in Moneypenny Credits, pay per use, no subscription: Voter List $19; with Attendance $28; with Attendance and Meetings $33.50; with Attendance and Elections $48.50; all four $68. Not open to the public yet.",
   body: `<section class="hero slim"><div class="wrap"><div><div class="kicker">Pricing</div>${soon("These are the prices for when it opens.")}
 <h1>Pay per use. <em>No subscription.</em></h1>
 <p class="lead">All prices are listed in US dollars, per event. All payments will be made in Moneypenny Credits. Meetings and Elections are sold only together with the Voter List. Nothing can be bought today.</p></div></div></section>
 <section class="s"><div class="wrap">
-<table class="ptable"><caption>Packs, per event, for when it opens (US dollars)</caption>
-<thead><tr><th scope="col">Pack</th><th scope="col">Same products bought one by one</th><th scope="col">Pack price</th></tr></thead>
-<tbody>${PACKS.map(packRow).join("")}</tbody></table>
+${packCards()}
 <p class="note">Upgrades: pay only the difference. Attendance adds $9 to the Voter List. Meetings ($39 alone) and Elections ($69 alone) are sold only with the Voter List.</p></div></section>
 <section class="s alt"><div class="wrap"><div class="kicker">Good to know</div><h2>Simple, and <em>clear</em></h2>
 <div class="grid g2"><div class="card"><ul class="tick">
