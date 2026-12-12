@@ -7,7 +7,7 @@
 import { writeFileSync } from "node:fs";
 
 const HOST = "https://home.townhall-records.com";
-const VERSION = "0.8.4";
+const VERSION = "0.8.5";
 const CONSOLE = "https://console.townhall-records.com/";
 const LOGIN = `<a class="btn ghost login" href="${CONSOLE}">Log in</a>`;
 const HOA_SITE = "https://hoa.townhall-records.com/", STRATA_SITE = "https://strata.townhall-records.com/", RWA_SITE = "https://rwa.townhall-records.com/";
@@ -248,7 +248,7 @@ ${soon(`${p.name} will work as described here when it opens.`)}
 <div class="card"><h2 class="h3like">What it will do</h2><ul class="tick">${d.does.map((x) => `<li>${x}</li>`).join("")}</ul></div>
 <div class="card pbig"><div class="kicker">Price, for when it opens</div><div class="price">${OFFER[p.slug]!.price} <small>${OFFER[p.slug]!.unit}</small></div><p class="muted">Pay per use, no subscription. Meetings and Elections are sold only with the Voter List. The packs are on the <a href="/pricing">pricing page</a>. No subscription; pay per use. Prices are listed in US dollars.</p>
 <p class="muted">${NOT_OPEN} ${PAY}</p></div></div>
-<p class="note">${d.note} ${LAW}</p></div></section>
+<p class="note">${d.note} ${LAW}</p><p class="note">Homeowners associations in the USA and Canada: <a href="${HOA_SITE}">Go to the USA and Canada site</a>.</p></div></section>
 <section class="s alt"><div class="wrap"><div class="kicker">How it will go</div><h2>Three simple steps</h2>
 <div class="grid g3">${d.steps.map(([a, b], j) => `<div class="card step"><span class="n" aria-hidden="true">${j + 1}</span><h3>${a}</h3><p>${b}</p></div>`).join("")}</div></div></section>
 <section class="s"><div class="wrap"><div class="kicker">The other three</div><h2>Start with the Voter List. <em>Add the others at the difference.</em></h2>

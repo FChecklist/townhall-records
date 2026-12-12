@@ -68,12 +68,22 @@ Hide the I agree tick box on the team desk first sign-in and on the end-of-event
 
 Change id: CHG-TOWNHALL-20261210-002. Audit: PR 26 re-audit (ops-register audit-reports/2026-12-10/P5-P6-P7/AUDIT-TOWNHALL-PR26-f532c75-2026-12-10.md, then the re-audit record).
 
+## 0.8.5 - release date: 2026-12-13 (site release, not deployed until the coordinator deploys)
+
+Site release 0.8.5 (P06 Townhall): the four home product pages (voter-list, attendance, meetings, elections) link to the HOA site with the site's existing link text "Go to the USA and Canada site" (checklist step 90). Nothing else changes: same prices, pages and wording.
+
+- Style items left from the 0.8.4 audits: version.json releasedAt is now 2026-12-13 to match this log (it was 2026-12-12 at 0.8.4).
+- The 0.8.4 entry's bullet on a test title is corrected (an expectation changed, not a title).
+- Footers, version.json, health.json, KNOWLEDGE-MAP and the generator VERSION constants say 0.8.5.
+
+Open, not changed: the Voter List lede repetition, and the "Four separate products" openers (style, owner or coordinator to decide).
+
 ## 0.8.4 - release date: 2026-12-13 (site release, style follow-ups; app 0.3.8 is in its own entry; not deployed until the coordinator deploys)
 
 Site release 0.8.4 (P06 Townhall): style follow-ups from the 0.8.3 audits. No price, claim or leak change. The approved packs are unchanged (DEC-P06-011, DEC-P06-015).
 
 - KNOWLEDGE-MAP.md points at CHANGELOG 0.8.3 and says 0.8.4 as the current version.
-- The test title in the 0.5.1 (b) block says footer 0.8.4.
+- A test expectation in apps/api/test/site-hoa-states.test.ts now says Website version 0.8.4 (the title of the 0.5.1 (b) block was already generic).
 - Two CHANGELOG entries were headed 0.7.0; the blank one is renamed.
 - The rwa llms.txt test pins all five rupee figures (Rs 1,710, 2,520, 3,015, 4,365, 6,120).
 - Typo fixed in the 0.8.3 entry.
