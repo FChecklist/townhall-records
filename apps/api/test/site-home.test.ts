@@ -320,10 +320,10 @@ describe("0.5.1 (b) the twelve older hoa pages differ from 0.5.0 only in the hea
     expect(old.length, "git show found the 0.5.0 file").toBeGreaterThan(1000);
     const back = now
       .replace('<a class="btn ghost login" href="https://console.townhall-records.com/">Log in</a></div></header>', "</div></header>")
-      .replace("<span>Website version 0.8.1</span></div></div></footer>", "</div></div></footer>")
+      .replace("<span>Website version 0.8.0</span></div></div></footer>", "</div></div></footer>")
       .replace(/<section class="s" id="your-state">[\s\S]*?<\/section>\n\n/, "");
     expect(back === old).toBe(true);
-    expect(now).toContain("Website version 0.8.1");
+    expect(now).toContain("Website version 0.8.0");
   });
 });
 
