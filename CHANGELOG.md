@@ -68,7 +68,7 @@ WHAT IS RELEASED, STATED FIRST (12 Dec 2026, checked against Cloudflare and git)
 
 Site release 0.8.1 (P06 Townhall). Branch `ci/townhall-suite-e0522e8`, audited commit = the branch head at the release gate, recorded in the audit notes (range f9ca19a to that head). Test-mode switch removed from the deploy config (`apps/api/wrangler.toml`): test payments can no longer be enabled by a deploy. Not deployed until the release gate passes and the deploy is recorded below.
 
-What changes for users:
+What changes in the app code (UNRELEASED, not live; for the record):
 - Officials' names (committee, officers, observers) are shown masked on public event pages, in the public report and PDF, and in the public template. The signed log keeps the original record unchanged; the report page and PDF say so.
 - Recreating a meeting from an old one copies no officials for anyone other than the verified Organizer of the old meeting.
 - The price in the app abroad for a meeting and for an election is USD 19 (was USD 5 and USD 15), NOT matching the site: the public pricing page (`site/pricing.html`) lists Voter List $19, Attendance and Quorum $19, Meetings $39 and Elections $59 (pay per use, Moneypenny Credits). The owner must decide which prices are right before release. The postponement fee abroad is half of that: USD 9.50. India prices are unchanged. The price was set by the owner's decision DEC-OWN-005 (11 Dec 2026). Townhall payments are switched off, so no one is charged by this release; the payment rows in `docs/payments/0013_townhall_site.sql` are not applied (owner only).
@@ -88,11 +88,11 @@ Release tracks in this release (DEC-P06-007). Each track has its own version and
 - Site release **0.8.1** (townhall-site Pages project): the home, state and country pages, footer version only, plus the changes listed above.
 - App **voter-list 0.3.7** (apps/api, `apps/api/public/version.json`, `release.json`). Bumped from 0.3.2 across earlier branch commits: 6a15830 (0.3.4: Terms link on every app page; 139 mark on outgoing mail), f299fe3 (0.3.3: comment fixes, dead tick messages removed), 7600c15 (0.3.5, audit fixes), e0522e8 and later (0.3.6 and 0.3.7: officials masked on public pages; the price in the app USD 19).
 - Signin **0.1.3** (`packages/signin`): bumped from 0.1.2 in 7600c15 (audit fixes).
-These commits were not announced before. They ship together now, with the site release. The history is kept as it was; nothing was rewritten.
+These commits were not announced before. They are NOT released: apps/api is not deployed anywhere (see WHAT IS RELEASED above). They stay unreleased until the app has a deploy target and its own gate. The history is kept as it was; nothing was rewritten.
 
 Pricing: the public pricing page (`site/pricing.html`) is UNCHANGED in this release and still lists Voter List $19, Attendance and Quorum $19, Meetings $39 and Elections $59. The app charges USD 19 per meeting and per election (DEC-OWN-005). This mismatch is known (K8) and open for the owner. Payments for Townhall are switched off, so no one is charged by this release.
 
-Test record for this release: GitHub Actions run 48956552285 on commit c528091 (branch ci/townhall-suite-e0522e8): all tests pass, the typecheck passes, and the workflow fails on any test or typecheck failure (`.github/workflows/test.yml`). Earlier notes in this file say "written, not run": those were true at the time and are kept as history.
+Test record for this release: the GitHub Actions runs for branch ci/townhall-suite-e0522e8 (`.github/workflows/test.yml`, which fails on any test or typecheck failure). The run for the release head is recorded in the audit notes for that head. Earlier notes in this file say "written, not run": those were true at the time and are kept as history.
 
 Turnstile (DEC-P06-010): the server keeps the live rule of the voter-list app. The check is on only when both TURNSTILE_SITE_KEY and TURNSTILE_SECRET are set. Production has neither today, so no check runs and sign-in is unchanged. Turnstile not configured in production (owner item: add the site key and secret before public go-live).
 
