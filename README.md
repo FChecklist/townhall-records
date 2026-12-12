@@ -1,6 +1,6 @@
 # Townhall (working name)
 
-Rules, Attendance, Quorum, Vote, Count, Publish: run general meetings and elections for any AOA, RWA, HOA or housing society, online, on paper or both, transparently. Pay per event (India Rs 499 per meeting and Rs 1499 per election; elsewhere USD 5 and USD 15; TEST mode only until the owner switches payments on). Tamper-evident and independently verifiable: every action is an entry in a hash-chained, Ed25519-signed log; the public page is a deterministic function of that log and turns into a sealed, downloadable report when the event closes.
+Rules, Attendance, Quorum, Vote, Count, Publish: run general meetings and elections for any AOA, RWA, HOA or housing society, online, on paper or both, transparently. Pay per event (India Rs 499 per meeting and Rs 1499 per election; elsewhere USD 19 per meeting and USD 19 per election; TEST mode only until the owner switches payments on). Tamper-evident and independently verifiable: every action is an entry in a hash-chained, Ed25519-signed log; the public page is a deterministic function of that log and turns into a sealed, downloadable report when the event closes.
 
 **Status (2026-10-27): engine, API and the screens (12 addresses, laptop + phone, English + Hindi) are built and tested locally; nothing is deployed.** Read `docs/UI-STATUS.md` (what is built, tested, open), `docs/COMPLETION_PLAN.md`, `docs/CHECKLIST.md` and `docs/CONFIDENCE.md`.
 
