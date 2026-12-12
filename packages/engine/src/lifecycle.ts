@@ -1,6 +1,7 @@
 // How an event can end or be moved, in plain words: the four outcomes shown on the page, the tick-box reasons, and the price of postponing.
 // Postponing BEFORE the scheduled start is always free. AFTER the scheduled start the first postponement is free; every later one costs 50% of the event's price.
 import { priceFor, type EventKind } from "./pricing";
+import { maskName } from "./masking"; // owner ruling (a): official names are masked on every shown chronology line
 
 export type Outcome = "completed" | "stopped" | "postponed" | "cancelled";
 export const OUTCOMES: Array<{ id: Outcome; label: string; plain: string; final: boolean }> = [
@@ -77,7 +78,7 @@ export function describeAction(type: string, p: any): string {
       case "options_set": return "Changed options: " + Object.entries(p.options ?? {}).map(([k, v]) => `${k}=${v ? "yes" : "no"}`).join(", ");
       case "option_overridden": return `Overrode the locked option ${n(p.key)}: ${n(p.declaration)}`;
       case "custom_rule_set": return p.value === null ? `Withdrew the extra rule "${n(p.title)}"` : `Set the extra rule "${n(p.title)}"`;
-      case "official_set": return `Listed ${n(p.name)} (${n(p.designation) || n(p.group)})`;
+      case "official_set": return `Listed ${n(maskName(p.name))} (${n(p.designation) || n(p.group)})`;
       case "official_removed": return "Removed an entry from the committee / officers list";
       case "official_attendance": return `Marked an official ${p.present === false ? "not present" : "present"}`;
       case "point_added": return `Added agenda point ${n(p.number)}: ${n(p.title)}`;

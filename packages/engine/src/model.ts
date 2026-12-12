@@ -1,4 +1,5 @@
 import { REASON_CODES, officialGroupLabel, outcomeLabel } from "./lifecycle";
+import { maskName } from "./masking"; // owner ruling (a): officials are masked in the public model
 // The report/live-page model: a deterministic function of the replayed log. Integers and strings only (so it can be canonicalised and compared).
 import { canonical, type Json } from "./canonical";
 import { sha256Hex, verifyMessage } from "./crypto";
@@ -128,7 +129,7 @@ export function buildReportModel(s: EventState): ReportModel {
     roll: s.roll.map((f) => ({ flatNo: f.flatNo, weight: f.weight, eligible: f.eligible })), changeRequests: s.changeRequests.map((x) => ({ ...x })),
     checkinTakeover: s.checkinTakeover ? { seq: s.checkinTakeover.seq, ts: s.checkinTakeover.ts, byName: s.checkinTakeover.by ? nameOf(s, s.checkinTakeover.by) : "", reason: s.checkinTakeover.reason } : null,
     withdrawn: s.withdrawn.map((w) => ({ seq: w.seq, ts: w.ts, number: w.number, title: w.title, reason: w.reason, byName: w.by ? nameOf(s, w.by) : "" })),
-    officials: [...s.officials.values()].sort((a, b) => a.seq - b.seq).map((o) => ({ id: o.id, group: o.group, groupLabel: o.groupLabel || officialGroupLabel(o.group), name: o.name, designation: o.designation, authority: o.authority, note: o.note, present: s.officialPresence.has(o.id), presentTs: s.officialPresence.get(o.id)?.ts ?? null, mode: s.officialPresence.get(o.id)?.mode ?? null, publishedTs: o.ts, beforeStart: s.startedTs === null || o.ts < s.startedTs })),
+    officials: [...s.officials.values()].sort((a, b) => a.seq - b.seq).map((o) => ({ id: o.id, group: o.group, groupLabel: o.groupLabel || officialGroupLabel(o.group), name: maskName(o.name), designation: o.designation, authority: o.authority, note: o.note, present: s.officialPresence.has(o.id), presentTs: s.officialPresence.get(o.id)?.ts ?? null, mode: s.officialPresence.get(o.id)?.mode ?? null, publishedTs: o.ts, beforeStart: s.startedTs === null || o.ts < s.startedTs })),
     chronology: s.timeline.map((t) => ({ seq: t.seq, ts: t.ts, who: t.pid ? `${nameOf(s, t.pid)} (${roleOf(s, t.pid) || "participant"})` : t.flat ? `flat ${t.flat}` : "system", what: t.detail, hash: t.hash })),
     accountability: s.actions.map((a) => ({ seq: a.seq, ts: a.ts, who: nameOf(s, a.pid), email: s.people.get(a.pid)?.maskedEmail ?? "", role: roleOf(s, a.pid), what: a.detail })),
     overrides: s.overrides.map((o) => ({ seq: o.seq, ts: o.ts, key: o.key, label: OPTIONS.find((x) => x.key === o.key)?.label ?? o.key, value: o.value, declaration: o.declaration, lawReason: o.lawReason })),
