@@ -21,15 +21,15 @@ Status, plainly: the four products are not open to the public yet. The page http
 
 ## Prices, as stated on the website (for when the products open)
 
-Prices are listed in US dollars. No subscription: pay per use. For associations of up to 300 homes:
+Prices are listed in US dollars, per event. No subscription: pay per use. One price scheme (packs):
 
-- Voter List: $19 per list.
-- Attendance and Quorum: $19 per meeting.
-- Meetings: $39 per meeting.
-- Elections: $59 per election.
-- All four together for one annual meeting with an election: $99.
+- Voter List: $19.
+- Voter List with Attendance and Quorum: $28 (Attendance adds $9).
+- Voter List with Attendance and Meetings: $33.50 (the same products one by one: $67).
+- Voter List with Attendance and Elections: $48.50 (the same products one by one: $97).
+- All four together: $68 (one by one: $136).
 
-For associations of 301 to 1,000 homes, each price is doubled: $38, $38, $78, $118 and $198. Over 1,000 homes: call or e-mail.
+Meetings and Elections are sold only together with the Voter List. Upgrades pay only the difference.
 All payments will be made in Moneypenny Credits, paid to IT Services by Rajat Agarwal through its Razorpay account.
 
 ## Pages

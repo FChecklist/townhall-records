@@ -146,10 +146,14 @@ describe("(b) not-legal-advice line, structured data, en-IN, one header Log in l
       expect(v).toContain("Not open to the public yet.");
       expect(v).toMatch(/\bwill\b/);
       expect(v).not.toMatch(/\bfree\b/i);
-      expect(t).not.toMatch(/[$€£¥₹]|\b(AUD|SGD|USD|INR|GST)\b|\bRs\.? ?\d/);
+      // DEC-P06-012 (owner, 12 Dec 2026: "1 USD = 90 INR"): the only rupee figures allowed are the DEC-P06-009 figures.
+      const DEC_RUPEES = ["Rs 1,710", "Rs 810", "Rs 2,520", "Rs 3,015", "Rs 6,030", "Rs 4,365", "Rs 8,730", "Rs 6,120", "Rs 12,240", "Rs 3,510", "Rs 6,210"];
+      expect(t).not.toMatch(/[$€£¥₹]|\b(AUD|SGD|USD|INR|GST)\b/);
+      const otherRupees = (t.match(/\bRs\.? ?[\d,]+/g) || []).filter((m) => !DEC_RUPEES.includes(m));
+      expect(otherRupees).toEqual([]);
       expect(v.split(LEGAL).join("")).not.toMatch(/\byour\b/i);
       expect(v).not.toMatch(/\b(guarantee[sd]?|compliant with|certified|trusted by|testimonial|sign[- ]?up now|buy now)\b/i);
-      expect(v).toContain("Website version 0.8.1");
+      expect(v).toContain("Website version 0.8.2");
       expect(v).toContain("Townhall Records is software owned by IT Services by Rajat Agarwal, a sole proprietorship in India.");
     });
     test(`${slug}: static and self-contained; absolute links go only to the rwa, home and console addresses; the home site's pages are linked by full address`, () => {
@@ -176,7 +180,7 @@ describe("(b) not-legal-advice line, structured data, en-IN, one header Log in l
     expect(t).toContain('name="robots" content="noindex"'); expect(t).not.toContain("canonical");
     expect(t.split('class="mark139"').length - 1).toBe(1);
     expect(t.split(`href="${CONSOLE}"`).length - 1).toBe(1);
-    expect(visible(t)).toContain("Website version 0.8.1");
+    expect(visible(t)).toContain("Website version 0.8.2");
   });
 });
 
@@ -297,7 +301,7 @@ describe("(e) sitemap.xml, robots.txt and llms.txt list the pages; the home site
   });
   test("the rwa pages are in the version notes and the footer of every rwa page agrees with version.json", () => {
     const v = JSON.parse(readFileSync(join(site, "version.json"), "utf8"));
-    expect(v.version).toBe("0.8.1");
+    expect(v.version).toBe("0.8.2");
     expect(v.notes.startsWith("0.8.1 (site release).")).toBe(true);
     for (const s of [...ALL, "404"]) expect(visible(rwa(s + ".html"))).toContain(`Website version ${v.version}`);
   });

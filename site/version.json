@@ -1,7 +1,7 @@
 {
   "product": "Townhall Records home page",
-  "version": "0.8.1",
+  "version": "0.8.2",
   "releasedAt": "2026-12-12",
   "releasedAtIST": "2026-12-12 IST",
-  "notes": "0.8.1 (site release). This release changes the footer version line on the home, state and country pages (22 pages) and this file and health.json. No new wording and no new price on the pages. The app code in this repository (apps/api: officials masking, the Turnstile rule, the price in the app, the consent box) is NOT deployed anywhere and is NOT live: it is unreleased app code and is listed in the changelog as such. The live console is the voter-list app, which is a separate repository. Live home site: home.townhall-records.com. The public pricing page is unchanged in this release (owner decision DEC-P06-008 is planned for 0.8.2)."
+  "notes": "0.8.2 (site release). Every site page shows one price scheme: the approved packs, per event, pay per use, not switched on yet (Voter List; with Attendance; with Attendance and Meetings; with Attendance and Elections; all four). The India pages show the rupee figures at a fixed rate of 1 US dollar = 90 rupees. The HOA pages are no longer byte-frozen: they take the same prices (one price scheme). Footer version on all pages. The app code in this repository (apps/api) is NOT deployed anywhere and is NOT live. Live home site: home.townhall-records.com."
 }

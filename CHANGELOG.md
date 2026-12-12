@@ -57,6 +57,21 @@ Hide the I agree tick box on the team desk first sign-in and on the end-of-event
 
 Change id: CHG-TOWNHALL-20261210-002. Audit: PR 26 re-audit (ops-register audit-reports/2026-12-10/P5-P6-P7/AUDIT-TOWNHALL-PR26-f532c75-2026-12-10.md, then the re-audit record).
 
+## 0.8.2 - release date: 2026-12-12 (site release; not deployed until the gate passes and the owner-delegated OK is given)
+
+Site release 0.8.2 (P06 Townhall). One price scheme on every site page, and the rupee figures on the India pages. Decisions: DEC-P06-011 (site pricing: the approved packs only, Voter List marked "Most popular"; home-count tiers and the bundle row dropped) and DEC-P06-012 (India rupee figures at 1 US dollar = 90 INR), under the owner's quoted words "PRICING IS APPROVED" and "1 USD = 90 INR" (12 Dec 2026) and the coordinator's delegated answers.
+
+What changes on the site:
+- Pricing page: five packs, per event, the list price crossed out: Voter List $19; with Attendance $28 (Attendance adds $9); with Attendance and Meetings $33.50 (one by one $67); with Attendance and Elections $48.50 (one by one $97); all four $68 (one by one $136). Meetings and Elections are sold only together with the Voter List. Upgrades pay only the difference.
+- Home, product, HOA, RWA and strata pages: the same packs; the old per-product prices ($38, $39, $59, $78, $99, $118, $198 and the 301 to 1,000 homes tiers) are removed.
+- India (rwa) pages: the rupee figures of DEC-P06-009 at 1 US dollar = 90 rupees, replacing "No rupee price has been set yet". Rate: one named constant in scripts/make-rwa.ts (INR_PER_USD).
+- HOA pages: no longer byte-frozen (K11). They keep their 0.5.0 headings and take the same packs and the 0.8.2 footer. The freeze test pins the new text and footer.
+- llms.txt: the same packs.
+
+What does NOT change: payment is not switched on; nothing can be bought; the products are not live ("Not open to the public yet"); the payee and payment wording; no legal or policy text. The app code in apps/api is unchanged and not deployed.
+
+Tests: the pinned site tests now assert the approved packs (exact table amounts in order), the India rupee figures only on the rwa pages and only the DEC-P06-012 figures, and the HOA structure. CI and two audits on the exact head are the gate.
+
 ## 0.8.1 - release date: 2026-12-12 (site release; in-app products keep their own version numbers)
 
 WHAT IS RELEASED, STATED FIRST (12 Dec 2026, checked against Cloudflare and git):

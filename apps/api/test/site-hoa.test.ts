@@ -87,10 +87,14 @@ describe("every page", () => {
   test("the approved hidden mark is the only Devanagari anywhere in site/", () => {
     for (const f of TEXT_FILES()) expect(raw(f).replace(MARK, "")).not.toMatch(/[ऀ-ॿ]/);
   });
-  test("no rupee price, no 'USD n', no old host in any file in site/", () => {
+  test("rupee text only on the India pages, and only the DEC-P06-012 figures; no 'USD n', no old host in any file in site/", () => {
+    // DEC-P06-012 (owner, 12 Dec 2026: "1 USD = 90 INR"): the India (rwa) pages show the rupee figures of DEC-P06-009.
+    // Every other site file stays rupee-free.
     for (const f of TEXT_FILES()) {
       const t = raw(f);
-      expect(t).not.toMatch(/\bRs\b\.? ?\d|₹|\bINR\b|\bUSD ?\d/);
+      const indiaPage = /(^|[\\/])rwa[\\/]|^rwa/.test(f) || f.includes("rwa");
+      if (!indiaPage) expect(t).not.toMatch(/\bRs\b\.? ?\d|₹|\bINR\b/);
+      expect(t).not.toMatch(/\bUSD ?\d/);
       expect(t).not.toMatch(/https:\/\/(www\.)?townhall-records\.com/);
     }
   });
@@ -113,17 +117,17 @@ describe("not open yet, with 'will', on the home page, every product page and pr
 
 describe("products: four, each its own, each with a logo, a price and the owner's words", () => {
   const names: Record<string, string> = { "voter-list": "Voter List", attendance: "Attendance and Quorum", meetings: "Meetings", elections: "Elections" };
-  const price: Record<string, [string, string, string]> = { "voter-list": ["$19", "$38", "per list"], attendance: ["$19", "$38", "per meeting"], meetings: ["$39", "$78", "per meeting"], elections: ["$59", "$118", "per election"] };
+  // DEC-P06-011 (owner "PRICING IS APPROVED"): the offer each product card and page shows (the packs; Meetings and Elections only with the Voter List).
+  const price: Record<string, [string, string]> = { "voter-list": ["$19", "per list"], attendance: ["+$9", "to the Voter List"], meetings: ["from $33.50", "per meeting, with the Voter List and Attendance"], elections: ["from $48.50", "per election, with the Voter List and Attendance"] };
   const logo: Record<string, string> = { "voter-list": "/logo-voter-list.svg", attendance: "/logo-attendance.svg", meetings: "/logo-meetings.svg", elections: "/logo-elections.svg" };
   for (const p of PRODUCT_PAGES) {
     test(`${p}: name, logo, both prices, start-with-any-one line, bylaws and attorney line, payee`, () => {
       const t = read(p + ".html"), v = visible(t);
       expect(t).toContain(`<h1>${names[p]}</h1>`);
       expect(t).toContain(`src="${logo[p]}"`);
-      const [a, b, unit] = price[p]!;
+      const [a, unit] = price[p]!;
       expect(v).toContain(`${a} ${unit}`);
-      expect(v).toContain(`${b} ${unit}`);
-      expect(v).toContain("Over 1,000 homes: call or e-mail");
+      expect(v).not.toMatch(/\$(38|59|78|99|118|198)\b/);
       expect(v).toMatch(/An association will be able to start with \S.*alone/);
       expect(v).toContain("Bylaws, CC&Rs and state law have the last word");
       expect(v).toContain("check with the association's attorney");
@@ -140,11 +144,13 @@ describe("products: four, each its own, each with a logo, a price and the owner'
 describe("prices: US dollars only, per use, the owner's table", () => {
   const home = visible(read("index.html")), pr = visible(read("pricing.html"));
   test("home shows the first-tier prices, the bundle and the larger tiers", () => {
-    for (const s of ["$19 per list", "$19 per meeting", "$39 per meeting", "$59 per election", "$99"]) expect(home).toContain(s);
-    expect(home).toContain("301 to 1,000 homes, double each price; over 1,000 homes, call or e-mail");
+    for (const s of ["$19 per list", "+$9 to the Voter List", "from $33.50 per meeting", "from $48.50 per election", "$68"]) expect(home).toContain(s);
+    expect(home).not.toContain("301 to 1,000 homes, double each price");
   });
   test("pricing shows both columns, the bundle, and over 1,000 homes", () => {
-    for (const s of ["$19", "$38", "$39", "$78", "$59", "$118", "$99", "$198", "Over 1,000 homes: call", "Up to 300 homes", "301 to 1,000 homes", "No subscription", "These are the prices for when it opens", "US dollars"]) expect(pr).toContain(s);
+    for (const s of ["$19", "$28", "$33.50", "$48.50", "$68", "Most popular", "Upgrades: pay only the difference", "No subscription", "These are the prices for when it opens", "US dollars"]) expect(pr).toContain(s);
+    expect(pr).not.toContain("Up to 300 homes");
+    expect(pr).not.toContain("301 to 1,000 homes");
     expect(pr).toContain("Payments will be taken by IT Services by Rajat Agarwal through Razorpay.");
   });
   test("the second tier is exactly double; the bundle is cheaper than the four singles", () => {

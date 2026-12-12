@@ -10,7 +10,7 @@ import { writeFileSync } from "node:fs";
 const HOST = "https://rwa.townhall-records.com";
 const HOME = "https://home.townhall-records.com";
 const CONSOLE = "https://console.townhall-records.com/";
-const VERSION = "0.8.1";
+const VERSION = "0.8.2";
 const OWNER = "IT Services by Rajat Agarwal";
 // DEC-P06-009 (owner, 12 Dec 2026, "1 USD = 90 INR"): one fixed rate, whole rupees, no live conversion. Change it here only.
 const INR_PER_USD = 90;

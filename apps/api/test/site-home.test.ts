@@ -73,7 +73,7 @@ describe("the eleven pages of the home site", () => {
     });
     test(`${p}: operator line, version in the footer, one nav, header links`, () => {
       expect(v).toContain("Townhall Records is software owned by IT Services by Rajat Agarwal, a sole proprietorship in India.");
-      expect(v).toContain("Website version 0.8.1");
+      expect(v).toContain("Website version 0.8.2");
       for (const h of ["/privacy", "/terms", "/contact", "/"]) expect(t).toContain(`href="${h}"`);
       if (p !== "404") expect(t).toContain('aria-label="Main"');
       expect(t).not.toContain("for-hoa-boards");
@@ -183,21 +183,23 @@ describe("(c) payment: Moneypenny Credits, IT Services by Rajat Agarwal, Razorpa
     for (const p of ["index", ...PRODUCT_PAGES, "pricing", "contact"]) expect(visible(read(p + ".html")), p).toContain(PAY);
   });
   test("llms.txt carries the same payment sentence", () => expect(read("llms.txt")).toContain(PAY));
-  test("the price table is exactly the hoa price table: the same eight amounts in the same order", () => {
-    const amounts = (t: string) => [...visible(/<table[\s\S]*?<\/table>/.exec(t)![0]).matchAll(/\$[\d,]+/g)].map((m) => m[0]);
-    expect(amounts(read("pricing.html"))).toEqual(["$19", "$38", "$19", "$38", "$39", "$78", "$59", "$118", "$99", "$198"]);
+  // DEC-P06-011 (owner "PRICING IS APPROVED", 12 Dec 2026): the table is the five approved packs, list then pack price.
+  test("the price table is the approved packs (list, then pack price, for each pack), and the HOA pricing page matches it", () => {
+    const amounts = (t: string) => [...visible(/<table[\s\S]*?<\/table>/.exec(t)![0]).matchAll(/\$[\d,]+(\.\d+)?/g)].map((m) => m[0]);
+    expect(amounts(read("pricing.html"))).toEqual(["$19", "$19", "$28", "$28", "$67", "$33.50", "$97", "$48.50", "$136", "$68"]);
     expect(amounts(read("pricing.html"))).toEqual(amounts(read("hoa/pricing.html")));
   });
-  test("every dollar amount on the site (pages and llms.txt) is one of the owner's, and per-use wording and tiers are kept", () => {
-    const ok = new Set(["19", "38", "39", "78", "59", "118", "99", "198"]);
-    for (const p of PAGES) for (const m of visible(read(p + ".html")).matchAll(/\$\s?(\d[\d,]*\d|\d)/g)) expect(ok.has(m[1]!)).toBe(true);
-    for (const m of read("llms.txt").matchAll(/\$(\d[\d,]*\d|\d)/g)) expect(ok.has(m[1]!)).toBe(true);
+  test("every dollar amount on the site and in llms.txt is an approved pack amount (DEC-P06-011)", () => {
+    const ok = new Set(["19", "9", "28", "33.50", "48.50", "68", "67", "97", "136", "39", "69"]); // 39 and 69 are the Meetings and Elections list prices, shown only as the crossed-out or "alone" note
+    for (const p of PAGES) for (const m of visible(read(p + ".html")).matchAll(/\$\s?(\d[\d,]*(\.\d+)?)/g)) expect(ok.has(m[1]!)).toBe(true);
+    for (const m of read("llms.txt").matchAll(/\$(\d[\d,]*(\.\d+)?)/g)) expect(ok.has(m[1]!)).toBe(true);
     const pr = visible(read("pricing.html"));
-    for (const s of ["Up to 300 homes", "301 to 1,000 homes", "Over 1,000 homes: call", "No subscription", "These are the prices for when it opens", "US dollars"]) expect(pr).toContain(s);
+    for (const s of ["Most popular", "Upgrades: pay only the difference", "No subscription", "These are the prices for when it opens", "US dollars"]) expect(pr).toContain(s);
+    for (const s of ["Up to 300 homes", "301 to 1,000 homes", "Over 1,000 homes: call"]) expect(pr).not.toContain(s);
     const home = visible(read("index.html"));
-    for (const s of ["$19 per list", "$19 per meeting", "$39 per meeting", "$59 per election", "$99", "301 to 1,000 homes, double each price; over 1,000 homes, call or e-mail"]) expect(home).toContain(s);
-    for (const [p, a, b, unit] of [["voter-list", "$19", "$38", "per list"], ["attendance", "$19", "$38", "per meeting"], ["meetings", "$39", "$78", "per meeting"], ["elections", "$59", "$118", "per election"]] as const) {
-      const v = visible(read(p + ".html")); expect(v).toContain(`${a} ${unit}`); expect(v).toContain(`${b} ${unit}`); expect(v).toContain("Over 1,000 homes: call or e-mail");
+    for (const s of ["$19 per list", "+$9 to the Voter List", "from $33.50 per meeting", "from $48.50 per election", "$68"]) expect(home).toContain(s);
+    for (const [p, a, unit] of [["voter-list", "$19", "per list"], ["attendance", "+$9", "to the Voter List"], ["meetings", "from $33.50", "per meeting, with the Voter List and Attendance"], ["elections", "from $48.50", "per election, with the Voter List and Attendance"]] as const) {
+      const v = visible(read(p + ".html")); expect(v).toContain(`${a} ${unit}`);
     }
   });
 });
@@ -250,11 +252,11 @@ describe("(5) the home host everywhere: canonical, sitemap, robots.txt, llms.txt
   });
 });
 
-describe("(7) version 0.8.1", () => {
+describe("(7) version 0.8.2", () => {
   test("version.json, health.json, the changelog, the knowledge map and the deploy notes agree", () => {
     const v = JSON.parse(read("version.json")), h = JSON.parse(read("health.json"));
-    expect(v.version).toBe("0.8.1"); expect(v.releasedAt).toBe("2026-12-12"); expect(h.homePageVersion).toBe("0.8.1");
-    expect(v.notes.startsWith("0.8.1 (site release).")).toBe(true);
+    expect(v.version).toBe("0.8.2"); expect(v.releasedAt).toBe("2026-12-12"); expect(h.homePageVersion).toBe("0.8.1");
+    expect(v.notes.startsWith("0.8.2 (site release).")).toBe(true);
     for (const w of ["home.townhall-records.com", "NOT deployed", "22 pages"]) expect(v.notes).toContain(w);
     const cl = readFileSync(join(root, "CHANGELOG.md"), "utf8");
     expect(cl).toMatch(/## 0\.8\.1 - release date: 2026-12-12/);
@@ -263,7 +265,7 @@ describe("(7) version 0.8.1", () => {
     expect(cl).toMatch(/## 0\.6\.0 - release date: 2026-12-03 \(not deployed\)/);
     expect(cl).toMatch(/## 0\.5\.1 - release date: 2026-12-03 \(not deployed\)/);
     expect(cl).toMatch(/## 0\.5\.0 - release date: 2026-12-03 \(not deployed\)/);
-    expect(readFileSync(join(root, "KNOWLEDGE-MAP.md"), "utf8")).toContain("**0.8.1**");
+    expect(readFileSync(join(root, "KNOWLEDGE-MAP.md"), "utf8")).toContain("**0.8.2**");
     expect(readFileSync(join(root, "docs", "DEPLOY-NOTES.md"), "utf8")).toContain("wrangler pages deploy site --project-name townhall-site --branch main");
   });
   test("every home page footer shows the version from version.json", () => {
@@ -277,7 +279,7 @@ describe("the generator and the shared files", () => {
     const g = readFileSync(join(root, "scripts", "make-site.ts"), "utf8");
     expect([...g.matchAll(/writeFileSync\(([^,]+),/g)].map((m) => m[1])).toEqual(["`site/${p.file}`"]);
     expect(g).toContain(`const HOST = "${HOST}";`);
-    expect(g).toContain('const VERSION = "0.8.1";');
+    expect(g).toContain('const VERSION = "0.8.2";');
   });
   test("the _headers file keeps its global block and adds only the two hoa entries", () => {
     const h = read("_headers");
@@ -315,15 +317,16 @@ describe("0.5.1 (b) the twelve older hoa pages differ from 0.5.0 only in the hea
   const STATES = ["california", "florida", "texas", "arizona", "colorado"].map((s) => s + ".html");
   const HOA = readdirSync(join(site, "hoa")).filter((f) => f.endsWith(".html") && !STATES.includes(f));
   test("twelve hoa pages are compared", () => expect(HOA.length).toBe(12));
-  for (const f of HOA) test(`hoa/${f}: removing the button and the version span gives the 0.5.0 file byte for byte`, () => {
+  // DEC-P06-011 and K11 (12 Dec 2026, coordinator): the HOA pages are NO LONGER byte-frozen, because they take the
+  // approved packs so the site shows one price scheme. What stays frozen is their structure: the same headings in the
+  // same order as the 0.5.0 file. The price text and the footer are pinned to the new values here.
+  const headings = (h: string) => [...h.matchAll(/<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>/g)].map((m) => m[1]!.replace(/<[^>]+>/g, "").trim());
+  for (const f of HOA) test(`hoa/${f}: same headings as the 0.5.0 file; approved pack prices; footer 0.8.2`, () => {
     const old = git(f), now = read("hoa/" + f);
     expect(old.length, "git show found the 0.5.0 file").toBeGreaterThan(1000);
-    const back = now
-      .replace('<a class="btn ghost login" href="https://console.townhall-records.com/">Log in</a></div></header>', "</div></header>")
-      .replace("<span>Website version 0.8.0</span></div></div></footer>", "</div></div></footer>")
-      .replace(/<section class="s" id="your-state">[\s\S]*?<\/section>\n\n/, "");
-    expect(back === old).toBe(true);
-    expect(now).toContain("Website version 0.8.0");
+    expect(headings(now)).toEqual(headings(old));
+    expect(now).toContain("Website version 0.8.2");
+    expect(now).not.toMatch(/\$(38|59|78|99|118|198)\b/); // the old tier prices and the old Elections $59 and bundle $99 are gone ($39 is the approved Meetings list price)
   });
 });
 
