@@ -9,7 +9,6 @@ import { percentText } from "./tally";
 import { FORMAT_LABEL } from "./ballot";
 import { LANGUAGES, dictionary } from "./i18n";
 import { BRAND, BRAND_LINE } from "./brand";
-import { maskName } from "./masking"; // owner ruling (a): officials are shown masked on the public page
 import { MILESTONE_KEYS, dayParts, milestoneLabel } from "./schedule";
 import { VERIFIER_JS } from "./verifier.generated";
 

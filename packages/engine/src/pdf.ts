@@ -7,7 +7,6 @@ import { sha256Hex, type Bytes } from "./crypto";
 import type { EmbeddedData, Seal } from "./model";
 import { FORMAT_LABEL } from "./ballot";
 import { BRAND } from "./brand";
-import { maskName } from "./masking"; // owner ruling (a): officials are shown masked in the PDF too
 
 const W = 595, H = 842, M = 48, LEAD = 1.28;
 type FontKey = "F1" | "F2" | "F3";

@@ -14,8 +14,8 @@ UPDATE site SET key_hash='${sha}', active=1, name='Townhall (society meetings an
 INSERT OR IGNORE INTO plan_catalog(site,stream,plan,name,currency,amount_minor,notes) VALUES
 ('${host}','sales','meeting','Meeting (one event)','INR',49900,'US$19 abroad'),
 ('${host}','sales','election','Election (one event)','INR',149900,'US$19 abroad'),
-('${host}','sales','reschedule_meeting','Postponement of a meeting after its start (second and later)','INR',24950,'half the event price; US$2.50 abroad'),
-('${host}','sales','reschedule_election','Postponement of an election after its start (second and later)','INR',74950,'half the event price; US$7.50 abroad');
+('${host}','sales','reschedule_meeting','Postponement of a meeting after its start (second and later)','INR',24950,'half the event price; US$9.50 abroad'),
+('${host}','sales','reschedule_election','Postponement of an election after its start (second and later)','INR',74950,'half the event price; US$9.50 abroad');
 INSERT OR IGNORE INTO product_catalog(product,product_type,site,name,seller,notes) VALUES
 ('townhall','event','${host}','Townhall meeting or election','IT Services by Rajat Agarwal','plan = meeting | election | reschedule_meeting | reschedule_election; no refunds');
 `;
