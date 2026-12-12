@@ -255,7 +255,7 @@ describe("(5) the home host everywhere: canonical, sitemap, robots.txt, llms.txt
 describe("(7) version 0.8.2", () => {
   test("version.json, health.json, the changelog, the knowledge map and the deploy notes agree", () => {
     const v = JSON.parse(read("version.json")), h = JSON.parse(read("health.json"));
-    expect(v.version).toBe("0.8.2"); expect(v.releasedAt).toBe("2026-12-12"); expect(h.homePageVersion).toBe("0.8.1");
+    expect(v.version).toBe("0.8.2"); expect(v.releasedAt).toBe("2026-12-12"); expect(h.homePageVersion).toBe("0.8.2");
     expect(v.notes.startsWith("0.8.2 (site release).")).toBe(true);
     for (const w of ["home.townhall-records.com", "NOT deployed", "22 pages"]) expect(v.notes).toContain(w);
     const cl = readFileSync(join(root, "CHANGELOG.md"), "utf8");
@@ -355,8 +355,10 @@ describe("0.5.1 (d) prices in meta descriptions match the pricing table", () => 
     const home = tablePrices(read("pricing.html")), hoa = tablePrices(read("hoa/pricing.html"));
     // DEC-P06-011: the approved pack amounts (list and pack prices) of the pricing table.
     expect([...home].sort()).toEqual(["136", "19", "28", "33.50", "48.50", "67", "68", "97"]);
+    // "9" is the Attendance add-on (+$9, DEC-P06-011), shown in the product's own description; the pricing table shows the pack price.
+    const allowed = new Set([...home, "9"]); const allowedHoa = new Set([...hoa, "9"]);
     let seen = 0;
-    for (const [f, html] of allHtml()) for (const p of metaPrices(html)) { seen++; expect((f.startsWith("hoa/") ? hoa : home).has(p), `${f}: $${p}`).toBe(true); }
+    for (const [f, html] of allHtml()) for (const p of metaPrices(html)) { seen++; expect((f.startsWith("hoa/") ? allowedHoa : allowed).has(p), `${f}: $${p}`).toBe(true); }
     expect(seen).toBeGreaterThan(4);
   });
 });
