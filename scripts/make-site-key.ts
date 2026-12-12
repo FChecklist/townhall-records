@@ -12,8 +12,8 @@ const sql = `-- Registers the Townhall product (meetings and elections for housi
 INSERT OR IGNORE INTO site(host,name,webhook_url) VALUES('${host}','Townhall (society meetings and elections)','https://${host}/api/pay/webhook');
 UPDATE site SET key_hash='${sha}', active=1, name='Townhall (society meetings and elections)', webhook_url='https://${host}/api/pay/webhook' WHERE host='${host}';
 INSERT OR IGNORE INTO plan_catalog(site,stream,plan,name,currency,amount_minor,notes) VALUES
-('${host}','sales','meeting','Meeting (one event)','INR',49900,'US$5 abroad'),
-('${host}','sales','election','Election (one event)','INR',149900,'US$15 abroad'),
+('${host}','sales','meeting','Meeting (one event)','INR',49900,'US$19 abroad'),
+('${host}','sales','election','Election (one event)','INR',149900,'US$19 abroad'),
 ('${host}','sales','reschedule_meeting','Postponement of a meeting after its start (second and later)','INR',24950,'half the event price; US$2.50 abroad'),
 ('${host}','sales','reschedule_election','Postponement of an election after its start (second and later)','INR',74950,'half the event price; US$7.50 abroad');
 INSERT OR IGNORE INTO product_catalog(product,product_type,site,name,seller,notes) VALUES
