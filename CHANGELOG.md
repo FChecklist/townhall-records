@@ -10,6 +10,17 @@ Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry 
 
 Tests only, no version change: the ledger webhook test stamps events from the harness clock instead of the real date (the site-summary test failed from 1 Dec 2026).
 
+## 0.3.8 - in-app product (apps/api) - release date: 2026-12-13 (not deployed)
+
+Owner delegation DEC-P06-017 (13 Dec 2026, recommended option). Branch `fix/townhall-app-038-mask-public-2`, on top of `fix/townhall-083-followups` (80bc6e1).
+
+- **Masking was already in place on the base, so this release adds the pinning test and no code change.** Public event JSON `GET /api/events/:id`: officials' names masked in `packages/engine/src/model.ts`. Public template: masked in `apps/api/src/handler.ts`. Chronology "Listed ...": masked in `packages/engine/src/lifecycle.ts` (`describeAction`). Public report officials table: masked in `packages/engine/src/render.ts`.
+- **Staff full read:** `GET /api/events/:id/officials/full` (organizer only) keeps the full names (DEC-P06-002).
+- **Still raw, by earlier decisions (DEC-P06-001, DEC-P06-003):** the signed log `GET /api/events/:id/log` (`apps/api/src/handler.ts`), the log array of `GET /api/r/:id/data` (`handler.ts`), and the embedded signed data of `GET /api/r/:id` (`packages/engine/src/render.ts`, `aoa-data`). Signed log and `replay.ts` are not changed.
+- **Test:** new `apps/api/test/public-official-mask.test.ts`: seven representative names; public JSON, public template and the public report officials table never show a full name; the chronology line is masked; the staff full read shows every name.
+
+Change id: CHG-TOWNHALL-20261213-004 (proposed). Audits: pending (two audits before any deploy).
+
 ## 0.3.7 - in-app product (apps/api) - release date: 2026-12-11 (not deployed)
 
 Owner ruling (a) of 11 Dec 2026, extended to the public event page. Branch `fix/townhall-owner-rulings-2026-12-11`, on top of 0.3.6 (5ea1d9b).
