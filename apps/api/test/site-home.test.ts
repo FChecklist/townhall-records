@@ -324,7 +324,8 @@ describe("0.5.1 (b) the twelve older hoa pages differ from 0.5.0 only in the hea
   for (const f of HOA) test(`hoa/${f}: same headings as the 0.5.0 file; approved pack prices; footer 0.8.2`, () => {
     const old = git(f), now = read("hoa/" + f);
     expect(old.length, "git show found the 0.5.0 file").toBeGreaterThan(1000);
-    expect(headings(now)).toEqual(headings(old));
+    // The 0.6.0 "Your state" section is not part of the 0.5.0 structure; leave it out of the comparison, as the old freeze test did.
+    expect(headings(now.replace(/<section class="s" id="your-state">[\s\S]*?<\/section>\n\n/, ""))).toEqual(headings(old));
     expect(now).toContain("Website version 0.8.2");
     expect(now).not.toMatch(/\$(38|59|78|99|118|198)\b/); // the old tier prices and the old Elections $59 and bundle $99 are gone ($39 is the approved Meetings list price)
   });
