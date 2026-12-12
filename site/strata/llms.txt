@@ -6,7 +6,7 @@ Status, plainly: the four products are not open to the public yet. The page http
 
 ## What the website says (about how it will work when it opens)
 
-- Four separate products. A scheme will be able to start with any one and add the others later.
+- Four separate products. A scheme will be able to start with the Voter List and add the others at the difference; Meetings and Elections are sold only with the Voter List.
 - On paper, online, or both, in one record.
 - The scheme sets its rules (by-laws, quorum, who may vote) before the event. The by-laws and the law where the scheme is have the last word; owners should check with their own lawyer. Townhall Records does not promise that any meeting or election meets a particular law.
 - Secret ballots: an owner will be recorded as having voted, never what was voted.
