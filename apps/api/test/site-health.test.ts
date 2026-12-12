@@ -21,8 +21,8 @@ describe("health.json", () => {
       "Voter List Management", "Attendance Management", "Meeting Management", "Election Management"]);
     // The two products whose hosts answer live (checked 12 Dec 2026) say so; the other two are not live yet.
     expect(h.products.map((p: { state: string }) => p.state)).toEqual([
-      "live (console.townhall-records.com, a separate app)",
-      "live (attendance.townhall-records.com, a separate app)",
+      "host answers (console.townhall-records.com, a separate app); not open to the public yet",
+      "host answers (attendance.townhall-records.com, a separate app); not open to the public yet",
       "not live yet",
       "not live yet",
     ]);
