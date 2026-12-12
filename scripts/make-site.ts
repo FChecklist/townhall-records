@@ -23,12 +23,28 @@ const PRODUCTS: Prod[] = [
   { slug: "meetings", name: "Meetings", full: "Meeting Management", logo: "/logo-meetings.svg", cls: "p-meet", line: "Take up each agenda item and vote on it, with the result on record.", unit: "per meeting", p1: 39, p2: 78, per: "meeting" },
   { slug: "elections", name: "Elections", full: "Election Management", logo: "/logo-elections.svg", cls: "p-elect", line: "Run a board election by the association's own rules.", unit: "per election", p1: 59, p2: 118, per: "election" },
 ];
-const BUNDLE = { p1: 99, p2: 198 };
+// DEC-P06-011 (owner "PRICING IS APPROVED", 12 Dec 2026): one price scheme on every site page. USD per event.
+// price = what the pack costs; list = the same products bought one by one (the crossed-out price).
+const PACKS = [
+  { name: "Voter List", price: 19, list: 19, star: true },
+  { name: "Voter List + Attendance", price: 28, list: 28, star: false },
+  { name: "Voter List + Attendance + Meetings", price: 33.5, list: 67, star: false },
+  { name: "Voter List + Attendance + Elections", price: 48.5, list: 97, star: false },
+  { name: "All four", price: 68, list: 136, star: false },
+];
+// The price each product card shows, from the packs above (DEC-P06-011). Meetings and Elections are sold only in packs.
+const OFFER: Record<string, { price: string; unit: string }> = {
+  "voter-list": { price: "$19", unit: "per list" },
+  attendance: { price: "+$9", unit: "to the Voter List" },
+  meetings: { price: "from $33.50", unit: "per meeting, with the Voter List and Attendance" },
+  elections: { price: "from $48.50", unit: "per election, with the Voter List and Attendance" },
+};
 const NOT_OPEN = "Not open to the public yet.";
 const PAY = `All payments will be made in Moneypenny Credits, paid to ${OWNER} through its Razorpay account.`;
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
-const money = (n: number) => "$" + n.toLocaleString("en-US");
+// Whole dollars print without cents; 33.5 prints as $33.50 (DEC-P06-011 pack prices).
+const money = (n: number) => "$" + (Number.isInteger(n) ? n.toLocaleString("en-US") : n.toFixed(2));
 
 const NAV: Array<[string, string, string]> = [["/#products", "Products", ""], ["/#markets", "Countries", ""], ["/how-it-works", "How it works", "how-it-works"], ["/pricing", "Pricing", "pricing"]];
 
@@ -72,7 +88,7 @@ const soon = (t = "This page describes how it will work when it opens.") => `<p 
 
 const icon = (p: Prod, big = false) => `<span class="ico ${p.cls}"><img src="${p.logo}" alt="" width="${big ? 44 : 34}" height="${big ? 44 : 34}"></span>`;
 
-const prodCards = () => `<div class="grid g4">${PRODUCTS.map((p) => `<article class="card pcard ${p.cls}">${icon(p)}<span class="tag">Not open yet</span><h3>${p.name}</h3><p>${p.line}</p><div class="pr">${money(p.p1)} <small>${p.unit}</small></div><a class="more" href="/${p.slug}" aria-label="Learn more about ${p.name}">Learn more &rarr;</a></article>`).join("")}</div>`;
+const prodCards = () => `<div class="grid g4">${PRODUCTS.map((p) => `<article class="card pcard ${p.cls}">${icon(p)}<span class="tag">Not open yet</span><h3>${p.name}</h3><p>${p.line}</p><div class="pr">${OFFER[p.slug]!.price} <small>${OFFER[p.slug]!.unit}</small></div><a class="more" href="/${p.slug}" aria-label="Learn more about ${p.name}">Learn more &rarr;</a></article>`).join("")}</div>`;
 
 const RECORD = `<aside class="rec" aria-label="A sample record, for illustration">
 <div class="hd">Annual meeting <span>Sample record</span></div>
@@ -129,7 +145,7 @@ ${RECORD}</div></section>
 <h2>Four products. <em>Start with one.</em></h2>
 <p class="lede">Each is its own product. An association will be able to start with any one and add the others later. ${NOT_OPEN} The prices shown are for when it opens, for associations of up to 300 homes.</p>
 ${prodCards()}
-<p class="note">All four together for one annual meeting with a board election will be ${money(BUNDLE.p1)}. <a href="/pricing">See all prices</a>.</p></div></section>
+<p class="note">All four together for one annual meeting with a board election will be ${money(PACKS[4]!.price)}. <a href="/pricing">See all prices</a>.</p></div></section>
 
 <section class="s alt"><div class="wrap">
 <div class="kicker">Why an association needs it</div>
@@ -185,8 +201,8 @@ ${stepCards()}
 <div class="kicker">Price</div>
 <h2>No software to buy. No subscription. <em>Pay per use.</em></h2>
 <p class="lede">These are the prices for when it opens, in US dollars, for associations of up to 300 homes. ${NOT_OPEN}</p>
-<div class="grid g4">${PRODUCTS.map((p) => `<div class="card ${p.cls}">${icon(p)}<h3>${p.name}</h3><div class="price">${money(p.p1)} <small>${p.unit}</small></div></div>`).join("")}</div>
-<div class="card pbig gap"><h3>All four together</h3><div class="price">${money(BUNDLE.p1)} <small>for one annual meeting with a board election</small></div></div>
+<div class="grid g4">${PRODUCTS.map((p) => `<div class="card ${p.cls}">${icon(p)}<h3>${p.name}</h3><div class="price">${OFFER[p.slug]!.price} <small>${OFFER[p.slug]!.unit}</small></div></div>`).join("")}</div>
+<div class="card pbig gap"><h3>All four together</h3><div class="price">${money(PACKS[4]!.price)} <small>for one annual meeting with a board election</small></div></div>
 <p class="note">Larger associations: 301 to 1,000 homes, double each price; over 1,000 homes, call or e-mail. <a href="/pricing">See the full price list</a>. ${PAY}</p></div></section>
 ${band("Not open to the public yet. <em>Built to help the association.</em>", "Talk to us about a first meeting or election for the association.")}` });
 
@@ -220,7 +236,7 @@ const PD: Record<string, PD> = {
 };
 PRODUCTS.forEach((p, i) => {
   const d = PD[p.slug]!;
-  const desc = `${p.name} for associations: ${p.line} ${NOT_OPEN} Will be ${money(p.p1)} ${p.unit} for associations of up to 300 homes, no subscription.`;
+  const desc = `${p.name} for associations: ${p.line} ${NOT_OPEN} Will be ${OFFER[p.slug]!.price} ${OFFER[p.slug]!.unit}, pay per use, no subscription.`;
   pages.push({ file: `${p.slug}.html`, path: `/${p.slug}`, title: `${p.name} | Townhall Records`, desc, cur: "",
     body: `<section class="hero slim ${p.cls}"><div class="wrap"><div>
 <div class="kicker">Product ${i + 1} of 4 &middot; ${p.full}</div>
@@ -230,7 +246,7 @@ ${soon(`${p.name} will work as described here when it opens.`)}
 <div class="row"><a class="btn" href="/contact">Talk to us</a><a class="btn ghost" href="/pricing">See the price</a></div></div></div></section>
 <section class="s"><div class="wrap ${p.cls}"><div class="grid g2">
 <div class="card"><h2 class="h3like">What it will do</h2><ul class="tick">${d.does.map((x) => `<li>${x}</li>`).join("")}</ul></div>
-<div class="card pbig"><div class="kicker">Price, for when it opens</div><div class="price">${money(p.p1)} <small>${p.unit}</small></div><p class="muted">For associations of up to 300 homes. 301 to 1,000 homes: ${money(p.p2)} ${p.unit}. Over 1,000 homes: call or e-mail. No subscription; pay per use. Prices are listed in US dollars.</p>
+<div class="card pbig"><div class="kicker">Price, for when it opens</div><div class="price">${OFFER[p.slug]!.price} <small>${OFFER[p.slug]!.unit}</small></div><p class="muted">Pay per use, no subscription. Meetings and Elections are sold only with the Voter List. The packs are on the <a href="/pricing">pricing page</a>. No subscription; pay per use. Prices are listed in US dollars.</p>
 <p class="muted">${NOT_OPEN} ${PAY}</p></div></div>
 <p class="note">${d.note} ${LAW}</p></div></section>
 <section class="s alt"><div class="wrap"><div class="kicker">How it will go</div><h2>Three simple steps</h2>
@@ -262,28 +278,27 @@ pages.push({ file: "how-it-works.html", path: "/how-it-works", title: "How it wo
 <li>Names, e-mail addresses and phone numbers will appear only in hidden form, partly covered with *.</li></ul></div>
 <div class="card"><h3>Secret ballots stay secret</h3><p class="muted">For a secret ballot, a home will be recorded as having voted, and when, never what it voted. Each online voter will get a receipt code that proves the ballot was counted without showing the choice.</p></div></div></div></section>
 <section class="s alt"><div class="wrap"><div class="kicker">Four products</div><h2>Use one, or <em>all four</em></h2>
-<p class="lede">Each is its own product. An association will be able to start with any one and add the others later.</p>${prodCards()}
+<p class="lede">Start with the Voter List, and add Attendance later at the difference. Meetings and Elections are sold only with the Voter List.</p>${prodCards()}
 <p class="note">${LAW}</p></div></section>
 ${band("Questions about how it works?", "Not open to the public yet. We are glad to talk it through.")}` });
 
 // ------------------------------------------------------------------ pricing
-const row = (p: Prod) => `<tr><th scope="row"><span class="pn ${p.cls}">${icon(p)}<span><a href="/${p.slug}">${p.name}</a></span></span></th><td>${money(p.p1)}<small>${p.unit}</small></td><td>${money(p.p2)}<small>${p.unit}</small></td></tr>`;
+const packRow = (p: { name: string; price: number; list: number; star: boolean }) => `<tr${p.star ? ' class="pick"' : ""}><th scope="row">${p.name}${p.star ? ' <span class="badge">Most popular</span>' : ""}</th><td><s class="was">${money(p.list)}</s></td><td><b>${money(p.price)}</b><small> per event</small></td></tr>`;
 pages.push({ file: "pricing.html", path: "/pricing", title: "Pricing | Townhall Records", cur: "pricing",
-  desc: "Prices for when Townhall Records opens, listed in US dollars, paid in Moneypenny Credits, pay per use, no subscription: Voter List $19, Attendance and Quorum $19, Meetings $39, Elections $59, all four for an annual meeting with election $99. Not open to the public yet.",
+  desc: "Prices for when Townhall Records opens, listed in US dollars, paid in Moneypenny Credits, pay per use, no subscription: Voter List $19; with Attendance $28; with Attendance and Meetings $33.50; with Attendance and Elections $48.50; all four $68. Not open to the public yet.",
   body: `<section class="hero slim"><div class="wrap"><div><div class="kicker">Pricing</div>${soon("These are the prices for when it opens.")}
 <h1>Pay per use. <em>No subscription.</em></h1>
-<p class="lead">All prices are listed in US dollars. All payments will be made in Moneypenny Credits. For associations of up to 300 homes the price is the first column. Nothing can be bought today.</p></div></div></section>
+<p class="lead">All prices are listed in US dollars, per event. All payments will be made in Moneypenny Credits. Meetings and Elections are sold only together with the Voter List. Nothing can be bought today.</p></div></div></section>
 <section class="s"><div class="wrap">
-<table class="ptable"><caption>Price per use, for when it opens (US dollars)</caption>
-<thead><tr><th scope="col">Product</th><th scope="col">Up to 300 homes</th><th scope="col">301 to 1,000 homes</th></tr></thead>
-<tbody>${PRODUCTS.map(row).join("")}
-<tr><th scope="row"><span class="pn">All four together<br>(one annual meeting with a board election)</span></th><td>${money(BUNDLE.p1)}<small>for the set</small></td><td>${money(BUNDLE.p2)}<small>for the set</small></td></tr></tbody></table>
-<p class="note"><b>Over 1,000 homes:</b> call <a href="tel:${TEL}">${PHONE}</a> or e-mail <a href="mailto:${MAIL}">${MAIL}</a>.</p></div></section>
+<table class="ptable"><caption>Packs, per event, for when it opens (US dollars)</caption>
+<thead><tr><th scope="col">Pack</th><th scope="col">Same products bought one by one</th><th scope="col">Pack price</th></tr></thead>
+<tbody>${PACKS.map(packRow).join("")}</tbody></table>
+<p class="note">Upgrades: pay only the difference. Attendance adds $9 to the Voter List. Meetings ($39 alone) and Elections ($69 alone) are sold only with the Voter List.</p></div></section>
 <section class="s alt"><div class="wrap"><div class="kicker">Good to know</div><h2>Simple, and <em>clear</em></h2>
 <div class="grid g2"><div class="card"><ul class="tick">
 <li>Prices are for when it opens. ${NOT_OPEN}</li>
 <li>No software to buy and no subscription. The price is per use: per list, per meeting or per election.</li>
-<li>Each of the four is its own product. An association will be able to start with any one and add the others later.</li>
+<li>Meetings and Elections are sold only together with the Voter List. Add Attendance later at the difference.</li>
 <li>Elections: one price for one election, with any number of seats.</li></ul></div>
 <div class="card"><h3>How payment will work</h3><p class="muted">${PAY} There is no payment button on this site, because nothing is open yet.</p></div></div></div></section>
 ${band("Questions about price?", "Larger association, or a case that does not fit the table? Call or write.")}` });

@@ -12,6 +12,11 @@ const HOME = "https://home.townhall-records.com";
 const CONSOLE = "https://console.townhall-records.com/";
 const VERSION = "0.8.1";
 const OWNER = "IT Services by Rajat Agarwal";
+// DEC-P06-009 (owner, 12 Dec 2026, "1 USD = 90 INR"): one fixed rate, whole rupees, no live conversion. Change it here only.
+const INR_PER_USD = 90;
+const rs = (usd: number) => "Rs " + Math.round(usd * INR_PER_USD).toLocaleString("en-IN");
+// The rupee figures of the approved packs (DEC-P06-008 in rupees, DEC-P06-009). Shown on every India page.
+const RUPEE_PRICES = `Voter List ${rs(19)}; with Attendance ${rs(28)} (Attendance adds ${rs(9)}); with Attendance and Meetings ${rs(33.5)} (the same products one by one ${rs(67)}); with Attendance and Elections ${rs(48.5)} (one by one ${rs(97)}); all four ${rs(68)} (one by one ${rs(136)}). Meetings and Elections are sold only with the Voter List. Prices are per event, pay per use.`;
 const PHONE = "(+91) 96503 97480", TEL = "+919650397480", MAIL = "grievance@townhall-records.com";
 const LEGAL = "This page gives general information, not legal advice. Please check your bye-laws and the law with your own lawyer.";
 const PAY = `All payments will be made in Moneypenny Credits, paid to ${OWNER} through its Razorpay account.`;
@@ -35,7 +40,7 @@ const PLACES: Place[] = [
     slug: "maharashtra", name: "Maharashtra", area: { "@type": "State", name: "Maharashtra" },
     title: "RWA and society software in Maharashtra for voting, AGMs and records | Townhall Records",
     h1a: "RWA and society software in Maharashtra for", h1b: "voting, AGMs and records",
-    desc: "Townhall Records is built to help housing societies, RWAs and apartment owners associations in Maharashtra with the member list, quorum, general body meetings, AGM voting and managing committee elections. Not open to the public yet. No rupee prices have been set.",
+    desc: "Townhall Records is built to help housing societies, RWAs and apartment owners associations in Maharashtra with the member list, quorum, general body meetings, AGM voting and managing committee elections. Not open to the public yet. Rupee prices (1 US dollar = 90 rupees) are shown on the page.",
     kicker: "For housing societies, RWAs and AOAs in Maharashtra",
     lead: "Townhall Records is built to help a housing society, RWA or AOA in Maharashtra keep its member list, count who is present at the general body meeting, take votes and run a managing committee election, with every step dated and timed. This page uses the words people in Maharashtra use: housing society, managing committee, general body, AGM and bye-laws.",
     lawNames: ["Maharashtra Co-operative Societies Act, 1960", "Maharashtra Apartment Ownership Act, 1970"],
@@ -78,14 +83,14 @@ const PLACES: Place[] = [
       ["Which Maharashtra laws does this page name?", "The Maharashtra Co-operative Societies Act, 1960 and the Maharashtra Apartment Ownership Act, 1970. This page names them and says only what was read on an official source."],
       ["Can a Maharashtra housing society use Townhall Records today?", "No. The four products are not open to the public yet, and there is nothing to buy today. This page describes how they will work when they open."],
       ["Will the software make an AGM vote valid?", "No. Townhall Records is software only and does not promise that any meeting or election meets the law. The society, its bye-laws and its lawyer stay in charge."],
-      ["What will it cost in rupees?", "No rupee price has been set yet, so this page shows none. The home site has a pricing page for the prices already published."],
+      ["What will it cost in rupees?", RUPEE_PRICES + " The home site has the pricing page with the packs."],
     ],
   },
   {
     slug: "karnataka", name: "Karnataka", area: { "@type": "State", name: "Karnataka" },
     title: "AOA and society software in Karnataka for voting, AGMs and records | Townhall Records",
     h1a: "AOA and society software in Karnataka for", h1b: "voting, AGMs and records",
-    desc: "Townhall Records is built to help apartment owners associations (AOA), RWAs and housing societies in Karnataka with the owner list, quorum, general meetings, voting and committee elections. Not open to the public yet. No rupee prices have been set.",
+    desc: "Townhall Records is built to help apartment owners associations (AOA), RWAs and housing societies in Karnataka with the owner list, quorum, general meetings, voting and committee elections. Not open to the public yet. Rupee prices (1 US dollar = 90 rupees) are shown on the page.",
     kicker: "For apartment owners associations and societies in Karnataka",
     lead: "Townhall Records is built to help an apartment owners association (AOA), RWA or housing society in Karnataka keep its list of owners, run the annual general meeting, count a vote and elect a committee, each step dated and timed.",
     lawNames: ["Karnataka Apartment (Ownership and Management) Act, 2026", "Karnataka Apartment Ownership Act, 1972", "Karnataka Societies Registration Act, 1960"],
@@ -133,7 +138,7 @@ const PLACES: Place[] = [
     slug: "delhi", name: "Delhi", area: { "@type": "State", name: "Delhi" },
     title: "RWA and society software in Delhi for voting, AGMs and records | Townhall Records",
     h1a: "RWA and society software in Delhi for", h1b: "voting, AGMs and records",
-    desc: "Townhall Records is built to help RWAs, apartment owners associations and group housing societies in Delhi with the member list, quorum, general body meetings, voting and executive committee elections. Not open to the public yet. No rupee prices have been set.",
+    desc: "Townhall Records is built to help RWAs, apartment owners associations and group housing societies in Delhi with the member list, quorum, general body meetings, voting and executive committee elections. Not open to the public yet. Rupee prices (1 US dollar = 90 rupees) are shown on the page.",
     kicker: "For RWAs, AOAs and group housing societies in Delhi",
     lead: "Townhall Records is built to help a Delhi RWA, apartment owners association or group housing society keep its member list, run the general body meeting, take votes and hold an executive committee election, with each step dated and timed.",
     lawNames: ["Delhi Apartment Ownership Act, 1986", "Delhi Co-operative Societies Act, 2003", "Societies Registration Act, 1860"],
@@ -175,7 +180,7 @@ const PLACES: Place[] = [
       ["Which laws does the Delhi page name?", "The Delhi Apartment Ownership Act, 1986, the Delhi Co-operative Societies Act, 2003 and the Societies Registration Act, 1860. They are named so that readers know which laws to ask about."],
       ["Is Townhall Records open to Delhi RWAs yet?", "No. The four products are not open to the public yet. This page says how they will work when they open, and there is no sign-up today."],
       ["Does Townhall Records promise that an RWA election is valid?", "No. It is software only and does not promise that any meeting or election meets the law. Please ask the RWA's lawyer."],
-      ["Is there a rupee price for Delhi?", "No rupee price has been set yet, so this page shows none. The home site has a pricing page for the prices already published."],
+      ["Is there a rupee price for Delhi?", RUPEE_PRICES + " The same prices apply in Delhi."],
     ],
   },
 ];
@@ -184,7 +189,7 @@ type Overview = { title: string; h1a: string; h1b: string; desc: string; kicker:
 const HOME_PAGE: Overview = {
   title: "RWA, AOA and housing society software in India for voting, AGMs and records | Townhall Records",
   h1a: "RWA, AOA and housing society software in India for", h1b: "voting, AGMs and records",
-  desc: "Townhall Records is built to help resident welfare associations (RWA), apartment owners associations (AOA) and housing societies in India with the member list, quorum, general body meetings and committee elections. Pages for Maharashtra, Karnataka and Delhi. Not open to the public yet. No rupee prices have been set.",
+  desc: "Townhall Records is built to help resident welfare associations (RWA), apartment owners associations (AOA) and housing societies in India with the member list, quorum, general body meetings and committee elections. Pages for Maharashtra, Karnataka and Delhi. Not open to the public yet. Rupee prices (1 US dollar = 90 rupees) are shown on the page.",
   kicker: "For RWAs, AOAs and housing societies in India",
   lead: "Townhall Records is built to help a resident welfare association (RWA), apartment owners association (AOA) or housing society keep its member list, count who is at a general body meeting, take votes and run a committee election, with every step dated and timed. Each state has its own laws and its own words, so there is one page for each.",
   faq: [
@@ -263,7 +268,7 @@ function renderPlace(p: Place): string {
 <section class="s alt" id="software"><div class="wrap"><div class="kicker">Software</div><h2>${esc(p.softH2)}</h2>
 <p class="lede">${esc(p.softIntro)}</p>
 <div class="grid g4">${productCards(p.products)}</div>
-<p class="note">No rupee price has been set yet, so none is shown here. See the <a href="${HOME}/pricing">pricing page</a> on the home site. ${esc(PAY)}</p></div></section>
+<p class="note">${esc(RUPEE_PRICES)} See the <a href="${HOME}/pricing">pricing page</a> on the home site. ${esc(PAY)}</p></div></section>
 <section class="s" id="voting"><div class="wrap"><div class="kicker">Voting and meetings</div><h2>${esc(p.voteH2)}</h2>
 <div class="grid g2"><div class="card">${p.vote.map((x) => `<p class="muted">${esc(x)}</p>`).join("")}</div>
 <div class="card"><ul class="tick">${p.voteTicks.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div></div>
@@ -290,7 +295,7 @@ function renderHome(): string {
 <section class="s alt" id="software"><div class="wrap"><div class="kicker">Software</div><h2>Four products. <em>Start with one.</em></h2>
 <p class="lede">Each is its own product. A society will be able to start with any one and add the others later. All four will work on paper in the room, online on phones, or both, on one dated record.</p>
 <div class="grid g4">${productCards(["Keep one correct list of the members entitled to vote.", "Check members in and count the quorum as it happens.", "Take up each agenda item and vote on it, with the result on record.", "Run a committee election by the society's own rules."])}</div>
-<p class="note">No rupee price has been set yet, so none is shown here. See the <a href="${HOME}/pricing">pricing page</a> on the home site. ${esc(PAY)} ${esc(SOFTWARE_ONLY)}</p></div></section>
+<p class="note">${esc(RUPEE_PRICES)} See the <a href="${HOME}/pricing">pricing page</a> on the home site. ${esc(PAY)} ${esc(SOFTWARE_ONLY)}</p></div></section>
 ${faqHtml("RWAs and societies", h.faq)}
 ${band("an RWA or housing society")}`;
   return shell({ title: h.title, desc: h.desc, url, body, ld: jsonld(org(h.desc, "IN"), app(url, h.desc, { "@type": "Country", name: "India" }), faqLd(h.faq)) });
