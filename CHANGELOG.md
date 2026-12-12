@@ -59,7 +59,7 @@ Change id: CHG-TOWNHALL-20261210-002. Audit: PR 26 re-audit (ops-register audit-
 
 ## 0.8.1 - release date: 2026-12-12 (site release; in-app products keep their own version numbers)
 
-Site release 0.8.1 (P06 Townhall). Branch `ci/townhall-suite-e0522e8`, audited commit 030552f plus the version change. Not deployed until the release gate passes and the deploy is recorded below.
+Site release 0.8.1 (P06 Townhall). Branch `ci/townhall-suite-e0522e8`, audited commit 4d190e1 (the range from 030552f includes the version change, test pins and notes). Not deployed until the release gate passes and the deploy is recorded below.
 
 What changes for users:
 - Officials' names (committee, officers, observers) are shown masked on public event pages, in the public report and PDF, and in the public template. The signed log keeps the original record unchanged; the report page and PDF say so.
@@ -69,7 +69,7 @@ What changes for users:
 Shipping in this release, not announced before (honest list, from the unreleased branch work):
 - A link to the terms on every page.
 - The 139 mark on e-mails.
-- Hiding the agree box on the page where it does not apply.
+- The "I agree to these terms" tick box is hidden and pre-ticked on the first sign-in screen and on the Recreate screen (owner order of 10 Dec 2026). On Recreate, pressing the button is the only acceptance. The owner chose to keep it hidden (DEC-P06-006, 12 Dec 2026).
 
 Corrections to earlier notes in this file (12 Dec 2026, from audit A8). The 0.3.6 notes above say the public event API `GET /api/events/:id` still carries full official names. That is no longer true: it returns the masked model. Only the signed log keeps full names. The page script `event.js` does not call `maskOfficialName`; the server masks names, and the page shows the server's name once. Recreate copies officials only when the source Organizer or a verified Host asks (the code checks both roles).
 
