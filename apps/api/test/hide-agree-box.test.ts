@@ -15,9 +15,12 @@ describe("terms tick box is hidden by owner order", () => {
     expect(desk).toContain('{ class: "choice", style: "display:none" }, agree');
     expect(desk).toContain('"data-test": "agree", checked: true');
   });
-  test("end-event terms label is hidden and the box is pre-ticked", () => {
-    expect(end).toContain('{ class: "choice", style: "display:none" }, agree');
-    expect(end).toContain('"data-test": "rc-agree", checked: true');
+  test("VARIANT (Recreate): the box is visible and NOT pre-ticked; acceptance is the tick", () => {
+    expect(end).not.toContain('{ class: "choice", style: "display:none" }, agree');
+    expect(end).toContain('"data-test": "rc-agree" }');
+    expect(end).not.toContain('"data-test": "rc-agree", checked: true');
+    expect(end).toContain("acceptTerms: agree.checked");
+    expect(end).toContain("Tick the box to agree to the terms.");
   });
   test("the hidden-by-owner-order comment is present", () => {
     expect(desk).toContain("Do not unhide until the owner approves");
