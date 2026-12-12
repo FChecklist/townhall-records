@@ -68,6 +68,19 @@ Hide the I agree tick box on the team desk first sign-in and on the end-of-event
 
 Change id: CHG-TOWNHALL-20261210-002. Audit: PR 26 re-audit (ops-register audit-reports/2026-12-10/P5-P6-P7/AUDIT-TOWNHALL-PR26-f532c75-2026-12-10.md, then the re-audit record).
 
+## 0.8.4 - release date: 2026-12-13 (site release, style follow-ups; app 0.3.8 is in its own entry; not deployed until the coordinator deploys)
+
+Site release 0.8.4 (P06 Townhall): style follow-ups from the 0.8.3 audits. No price, claim or leak change. The approved packs are unchanged (DEC-P06-011, DEC-P06-015).
+
+- KNOWLEDGE-MAP.md points at CHANGELOG 0.8.3 and says 0.8.4 as the current version.
+- The test title in the 0.5.1 (b) block says footer 0.8.4.
+- Two CHANGELOG entries were headed 0.7.0; the blank one is renamed.
+- The rwa llms.txt test pins all five rupee figures (Rs 1,710, 2,520, 3,015, 4,365, 6,120).
+- Typo fixed in the 0.8.3 entry.
+- Footers, version.json, health.json and the generator VERSION constants say 0.8.4.
+
+Open, for the owner (not changed): the HOA product pages keep the frozen heading "Start here. Add the others later." (DEC-P06-016). The Voter List lede repeats "the Voter List" (style only).
+
 ## 0.8.3 - release date: 2026-12-12 (site release; not deployed until the gate passes and the owner-delegated OK is given)
 
 Site release 0.8.3 (P06 Townhall): the follow-ups from the 0.8.2 audits (A25 and B25, both on head 1dbb358). No new prices. The approved packs are unchanged (DEC-P06-011, DEC-P06-012).
@@ -77,7 +90,7 @@ What changes on the site:
 - Pricing: the card for Voter List + Attendance shows $28 with no crossed-out price (the list price equals the pack price, so the strike-through showed no saving). The note reads "Meetings ($39) and Elections ($69) are sold only with the Voter List" (the word "alone" is removed).
 - Footer on every page: Website version 0.8.3.
 - Audit A on 3840a66 (FAIL, Major): the California lede example named the Voter List as an add-on right after saying to start with it; now it says Elections before a director election.
-- Audit A on 48b0073 (FAIL) fixed in this head: the HOA product ledes (Critical); the rwa and strata softIntro lines "each on its own" and "take up the others later" (Major) in scripts/make-rwa.ts and scripts/make-strata.ts, and the the lead sentences of the affected rwa, strata and state pages ("sold with the Voter List" added), and the regenerated pages.
+- Audit A on 48b0073 (FAIL) fixed in this head: the HOA product ledes (Critical); the rwa and strata softIntro lines "each on its own" and "take up the others later" (Major) in scripts/make-rwa.ts and scripts/make-strata.ts, and the lead sentences of the affected rwa, strata and state pages ("sold with the Voter List" added), and the regenerated pages.
 - Generators no longer carry the retired per-product price fields (p1, p2) in `scripts/make-site.ts`.
 - The four HOA product pages keep their 0.5.0 headings (the test freezes headings to the 0.5.0 file), so they still read "Start here. Add the others later." Owner to decide whether that heading changes.
 
@@ -316,7 +329,7 @@ Home page 0.3.1: honest 404 and a /health page (TR-1). The marketing text is unc
 - `site/version.json` is 0.3.1. Tests: `apps/api/test/site-health.test.ts`.
 - Merge note: merging the 0.3.0 home page branch conflicted only in this file; both sides were kept.
 
-## 0.7.0 - release date: (blank, not released)
+## 0.7.0 (second entry, blank, not released)
 
 Rule-pack registry (TR-4). Research, not legal advice.
 

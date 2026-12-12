@@ -73,7 +73,7 @@ describe("the eleven pages of the home site", () => {
     });
     test(`${p}: operator line, version in the footer, one nav, header links`, () => {
       expect(v).toContain("Townhall Records is software owned by IT Services by Rajat Agarwal, a sole proprietorship in India.");
-      expect(v).toContain("Website version 0.8.3");
+      expect(v).toContain("Website version 0.8.4");
       for (const h of ["/privacy", "/terms", "/contact", "/"]) expect(t).toContain(`href="${h}"`);
       if (p !== "404") expect(t).toContain('aria-label="Main"');
       expect(t).not.toContain("for-hoa-boards");
@@ -252,11 +252,11 @@ describe("(5) the home host everywhere: canonical, sitemap, robots.txt, llms.txt
   });
 });
 
-describe("(7) version 0.8.3", () => {
+describe("(7) version 0.8.4", () => {
   test("version.json, health.json, the changelog, the knowledge map and the deploy notes agree", () => {
     const v = JSON.parse(read("version.json")), h = JSON.parse(read("health.json"));
-    expect(v.version).toBe("0.8.3"); expect(v.releasedAt).toBe("2026-12-12"); expect(h.homePageVersion).toBe("0.8.3");
-    expect(v.notes.startsWith("0.8.3 (site release).")).toBe(true);
+    expect(v.version).toBe("0.8.4"); expect(v.releasedAt).toBe("2026-12-12"); expect(h.homePageVersion).toBe("0.8.4");
+    expect(v.notes.startsWith("0.8.4 (site release).")).toBe(true);
     for (const w of ["home.townhall-records.com", "NOT deployed", "one price scheme", "1 US dollar = 90 rupees"]) expect(v.notes).toContain(w);
     const cl = readFileSync(join(root, "CHANGELOG.md"), "utf8");
     expect(cl).toMatch(/## 0\.8\.1 - release date: 2026-12-12/);
@@ -265,7 +265,7 @@ describe("(7) version 0.8.3", () => {
     expect(cl).toMatch(/## 0\.6\.0 - release date: 2026-12-03 \(not deployed\)/);
     expect(cl).toMatch(/## 0\.5\.1 - release date: 2026-12-03 \(not deployed\)/);
     expect(cl).toMatch(/## 0\.5\.0 - release date: 2026-12-03 \(not deployed\)/);
-    expect(readFileSync(join(root, "KNOWLEDGE-MAP.md"), "utf8")).toContain("**0.8.3**");
+    expect(readFileSync(join(root, "KNOWLEDGE-MAP.md"), "utf8")).toContain("**0.8.4**");
     expect(readFileSync(join(root, "docs", "DEPLOY-NOTES.md"), "utf8")).toContain("wrangler pages deploy site --project-name townhall-site --branch main");
   });
   test("every home page footer shows the version from version.json", () => {
@@ -279,7 +279,7 @@ describe("the generator and the shared files", () => {
     const g = readFileSync(join(root, "scripts", "make-site.ts"), "utf8");
     expect([...g.matchAll(/writeFileSync\(([^,]+),/g)].map((m) => m[1])).toEqual(["`site/${p.file}`"]);
     expect(g).toContain(`const HOST = "${HOST}";`);
-    expect(g).toContain('const VERSION = "0.8.3";');
+    expect(g).toContain('const VERSION = "0.8.4";');
   });
   test("the _headers file keeps its global block and adds only the two hoa entries", () => {
     const h = read("_headers");
@@ -327,7 +327,7 @@ describe("0.5.1 (b) the twelve older hoa pages differ from 0.5.0 only in the hea
     // The 0.6.0 "Your state" section is not part of the 0.5.0 structure; leave it out of the comparison, as the old freeze test did.
     // DEC-P06-011 layout (owner-approved): the pricing page is now a set of pack cards, so its headings (the pack names) are not the 0.5.0 headings. Every other HOA page keeps its 0.5.0 headings.
     if (f !== "pricing.html") expect(headings(now.replace(/<section class="s" id="your-state">[\s\S]*?<\/section>\n\n/, ""))).toEqual(headings(old));
-    expect(now).toContain("Website version 0.8.3");
+    expect(now).toContain("Website version 0.8.4");
     expect(now).not.toMatch(/\$(38|59|78|99|118|198)\b/); // the old tier prices and the old Elections $59 and bundle $99 are gone ($39 is the approved Meetings list price)
   });
 });
