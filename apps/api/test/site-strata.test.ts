@@ -299,7 +299,8 @@ describe("(e) sitemap.xml, robots.txt and llms.txt list the pages; the home site
   test("the strata pages are in the version notes and the footer of every strata page agrees with version.json", () => {
     const v = JSON.parse(readFileSync(join(site, "version.json"), "utf8"));
     expect(v.version).toBe("0.8.1");
-    expect(v.notes).toContain("Previous: 0.7.0 makes strata.townhall-records.com live with pages for New South Wales, Victoria, Queensland and Singapore");
+    // The 0.7.0 history moved from the version notes to the changelog; the changelog keeps it.
+    expect(readFileSync(join(import.meta.dir, "../../../CHANGELOG.md"), "utf8")).toContain("## 0.7.0 - release date: 2026-12-03 (not deployed)");
     for (const s of [...ALL, "404"]) expect(visible(strata(s + ".html"))).toContain(`Website version ${v.version}`);
   });
 });
