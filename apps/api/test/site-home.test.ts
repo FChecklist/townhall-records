@@ -341,18 +341,20 @@ describe("0.5.1 (c) the terms page names the payment arrangement", () => {
 });
 
 describe("0.5.1 (d) prices in meta descriptions match the pricing table", () => {
-  const metaPrices = (t: string) => [...t.matchAll(/<meta (?:name="description"|property="og:description"|name="twitter:description") content="([^"]*)"/g)].flatMap((m) => [...m[1]!.matchAll(/\$\s?(\d[\d,]*)/g)].map((x) => x[1]!.replace(/,/g, "")));
-  const tablePrices = (t: string) => new Set([...visible(/<table[\s\S]*?<\/table>/.exec(t)![0]).matchAll(/\$([\d,]+)/g)].map((m) => m[1]!.replace(/,/g, "")));
+  const metaPrices = (t: string) => [...t.matchAll(/<meta (?:name="description"|property="og:description"|name="twitter:description") content="([^"]*)"/g)].flatMap((m) => [...m[1]!.matchAll(/\$\s?(\d[\d,]*(?:\.\d+)?)/g)].map((x) => x[1]!.replace(/,/g, "")));
+  const tablePrices = (t: string) => new Set([...visible(/<table[\s\S]*?<\/table>/.exec(t)![0]).matchAll(/\$([\d,]+(?:\.\d+)?)/g)].map((m) => m[1]!.replace(/,/g, "")));
   test("the checker: a changed price in a description is caught, the right ones pass", () => {
     const table = tablePrices(read("pricing.html"));
     const bad = (d: string) => metaPrices(`<meta name="description" content="${d}">`).filter((p) => !table.has(p));
-    expect(bad("Voter List $19, Elections $59")).toEqual([]);
+    expect(bad("Voter List $19, Voter List + Attendance $28")).toEqual([]);
+    expect(bad("Elections $59")).toEqual(["59"]); // the old Elections price is not in the approved table any more
     expect(bad("Voter List $20")).toEqual(["20"]);
     expect(bad("Elections $5")).toEqual(["5"]);
   });
   test("every price in the meta, og and twitter description of every page (both folders) is in that site's pricing table", () => {
     const home = tablePrices(read("pricing.html")), hoa = tablePrices(read("hoa/pricing.html"));
-    expect([...home].sort()).toEqual(["118", "19", "198", "38", "39", "59", "78", "99"]);
+    // DEC-P06-011: the approved pack amounts (list and pack prices) of the pricing table.
+    expect([...home].sort()).toEqual(["136", "19", "28", "33.50", "48.50", "67", "68", "97"]);
     let seen = 0;
     for (const [f, html] of allHtml()) for (const p of metaPrices(html)) { seen++; expect((f.startsWith("hoa/") ? hoa : home).has(p), `${f}: $${p}`).toBe(true); }
     expect(seen).toBeGreaterThan(4);
