@@ -32,7 +32,7 @@ describe("sign-in mail and lookup", () => {
     expect(last).toBe(429);
   });
   test("the Turnstile check applies to lookup", async () => {
-    const h = await H.make(); const e = await newEvent(h);
+    const h = await H.make({ TURNSTILE_SITE_KEY: "test-site-key", TURNSTILE_SECRET: "test-secret" }); const e = await newEvent(h);
     const r = await h.call("POST", "/api/auth/lookup", { eventId: e.eid, email: ORG.email, turnstile: "bad" }); expect(r.status).toBe(403);
   });
 });

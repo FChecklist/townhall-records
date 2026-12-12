@@ -61,7 +61,7 @@ describe("passcodes through the API", () => {
     expect(h.raw.query("SELECT hash FROM passcodes LIMIT 1").get()).toMatchObject({ hash: expect.stringMatching(/^[0-9a-f]{64}$/) });
   });
   test("login requests are rate limited per person, and need Turnstile", async () => {
-    const h = await H.make(); const e = await newEvent(h);
+    const h = await H.make({ TURNSTILE_SITE_KEY: "test-site-key", TURNSTILE_SECRET: "test-secret" }); const e = await newEvent(h);
     expect((await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid })).status).toBe(403); // no Turnstile token
     let last = 0; for (let i = 0; i < 7; i++) last = (await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, turnstile: "test-ok" })).status;
     expect(last).toBe(429);
@@ -385,7 +385,7 @@ describe("clone from an old event", () => {
 
 describe("platform: payments, mail quota, abuse limits, super console", () => {
   test("payments exist only in TEST mode: with it off, paying is refused and the confirm route does not exist", async () => {
-    const h = await H.make({ TEST_MODE: "0" }); const r = await h.call("POST", "/api/events", { kind: "meeting", eventType: "agm", title: "AGM", venue: "Hall", scheduledMs: h.now + 9 * DAY, packId: "in-up-aoa", society: { name: "Sky Heights", address: "Addr 1", registrationNo: "R1", kind: "AOA" }, organizer: ORG, turnstile: "test-ok" });
+    const h = await H.make({ TEST_MODE: "0", TURNSTILE_SITE_KEY: "test-site-key", TURNSTILE_SECRET: "test-secret" }); const r = await h.call("POST", "/api/events", { kind: "meeting", eventType: "agm", title: "AGM", venue: "Hall", scheduledMs: h.now + 9 * DAY, packId: "in-up-aoa", society: { name: "Sky Heights", address: "Addr 1", registrationNo: "R1", kind: "AOA" }, organizer: ORG, turnstile: "test-ok" });
     expect(r.status).toBe(403); // Turnstile stub is also closed outside TEST mode
     const h2 = await H.make(); const e = await newEvent(h2); h2.env.TEST_MODE = "0";
     expect((await h2.call("POST", `/api/events/${e.eid}/pay`, {}, e.org)).status).toBe(503);
