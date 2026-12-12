@@ -1,5 +1,5 @@
 // /start/ : "Start a meeting or election" - five numbered steps with Back / Next, then the e-mailed code.
-import { h, $, frame, app, mount, t, get, post, store, field, radios, checks, wwh, stepBar, errorBox, msg, busy, fmtTime, turnstileToken, loading } from "/assets/core.js";
+import { h, $, frame, app, mount, t, get, post, store, field, radios, checks, wwh, stepBar, errorBox, msg, busy, fmtTime, turnstileToken, loading, config } from "/assets/core.js";
 await frame({ active: "/start/" });
 
 const COUNTRIES = [["IN", "India"], ["US", "United States"], ["GB", "United Kingdom"], ["AU", "Australia"], ["NZ", "New Zealand"], ["CA", "Canada"], ["SG", "Singapore"], ["HK", "Hong Kong"], ["MY", "Malaysia"], ["IE", "Ireland"], ["AE", "United Arab Emirates"], ["ZA", "South Africa"], ["DE", "Germany"], ["FR", "France"], ["ES", "Spain"], ["BR", "Brazil"], ["CO", "Colombia"], ["PH", "Philippines"], ["JP", "Japan"], ["TH", "Thailand"], ["CY", "Cyprus"], ["MT", "Malta"], ["NP", "Nepal"], ["LK", "Sri Lanka"], ["BD", "Bangladesh"], ["PK", "Pakistan"], ["KE", "Kenya"], ["NG", "Nigeria"], ["ID", "Indonesia"], ["SA", "Saudi Arabia"], ["QA", "Qatar"], ["KW", "Kuwait"], ["OM", "Oman"], ["BH", "Bahrain"]];
@@ -246,7 +246,10 @@ function render() {
 async function submit(errBox) {
   errBox.replaceChildren();
   let ts = ""; try { ts = await turnstileToken(); } catch { /* none */ }
-  if (!ts) { errBox.replaceChildren(errorBox({ code: "turnstile", message: t("The check that you are a person did not finish.") })); return; }
+  // Same rule as the server (DEC-P06-010): with no Turnstile site key set there is no check, so no token is needed.
+  // The box is required only when the site key is set; then an empty token means the check did not finish.
+  const siteKeySet = !!(await config()).turnstileSiteKey;
+  if (!ts && siteKeySet) { errBox.replaceChildren(errorBox({ code: "turnstile", message: t("The check that you are a person did not finish.") })); return; }
   const ms = S.ms; const place = S.venue;
   const body = {
     kind: S.kind, eventType: S.eventType, title: S.title, venue: place, scheduledMs: ms.start, timezone: S.tz, country: S.country,
