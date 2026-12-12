@@ -66,7 +66,7 @@ WHAT IS RELEASED, STATED FIRST (12 Dec 2026, checked against Cloudflare and git)
 - Other Pages projects: `attendance` (repository `FChecklist/attendance`, live commit `d469417`) is not changed by this release.
 - Gate for this release: the site output only. The app items below are described for the record and will be released only when the app has a deploy target and its own gate.
 
-Site release 0.8.1 (P06 Townhall). Branch `ci/townhall-suite-e0522e8`, audited commit = the branch head at the release gate, recorded in the audit notes (range f9ca19a to that head). Test-mode switch removed from the deploy config (`apps/api/wrangler.toml`): test payments can no longer be enabled by a deploy. Not deployed until the release gate passes and the deploy is recorded below.
+Site release 0.8.1 (P06 Townhall). Branch `ci/townhall-suite-e0522e8`, audited commit = the branch head at the release gate, recorded in the audit notes (range f9ca19a to that head). (App code, UNRELEASED.) Test-mode switch removed from the deploy config (`apps/api/wrangler.toml`): test payments can no longer be enabled by a deploy. Not deployed until the release gate passes and the deploy is recorded below.
 
 What changes in the app code (UNRELEASED, not live; for the record):
 - Officials' names (committee, officers, observers) are shown masked on public event pages, in the public report and PDF, and in the public template. The signed log keeps the original record unchanged; the report page and PDF say so.
@@ -82,7 +82,7 @@ Corrections to earlier notes in this file (12 Dec 2026, from audit A8). The 0.3.
 
 Also in the unreleased app work (listed for completeness, not live): the new CI workflow `.github/workflows/test.yml` (runs the full suite and the typecheck on every push); the staff-only route `GET /api/events/:id/officials/full`; the edit guard that keeps a real name when the masked form is sent back; the template route masks names; the notice text on the report and PDF; the changed wording of the terms-required message (`apps/api/public/assets/core.js`).
 
-Consent, stated plainly: the "I agree to these terms" tick box is hidden and pre-ticked on the first sign-in screen and on the Recreate screen (owner order of 10 Dec 2026, `f532c75`). On Recreate, pressing the button is the only acceptance. The owner chose to keep the box hidden on Recreate (decision DEC-P06-006, 12 Dec 2026, "Keep hidden"; the owner accepts audit A8's blocker in writing). The tick box is not shown again in this release.
+Consent (app code, UNRELEASED), stated plainly: the "I agree to these terms" tick box is hidden and pre-ticked on the first sign-in screen and on the Recreate screen (owner order of 10 Dec 2026, `f532c75`). On Recreate, pressing the button is the only acceptance. The owner chose to keep the box hidden on Recreate (decision DEC-P06-006, 12 Dec 2026, "Keep hidden"; the owner accepts audit A8's blocker in writing). The tick box is not shown again in this release.
 
 Release tracks in this release (DEC-P06-007). Each track has its own version and its own deploy and rollback ids in the registry:
 - Site release **0.8.1** (townhall-site Pages project): the home, state and country pages, footer version only. Nothing else in this section is part of the site release; the app items above are unreleased.
@@ -94,9 +94,9 @@ Pricing: the public pricing page (`site/pricing.html`) is UNCHANGED in this rele
 
 Test record for this release: the GitHub Actions runs for branch ci/townhall-suite-e0522e8 (`.github/workflows/test.yml`, which fails on any test or typecheck failure). The run for the release head is recorded in the audit notes for that head. Earlier notes in this file say "written, not run": those were true at the time and are kept as history.
 
-Turnstile (DEC-P06-010): the server keeps the live rule of the voter-list app. The check is on only when both TURNSTILE_SITE_KEY and TURNSTILE_SECRET are set. Production has neither today, so no check runs and sign-in is unchanged. Turnstile not configured in production (owner item: add the site key and secret before public go-live).
+Turnstile (DEC-P06-010; app code, UNRELEASED): the server keeps the live rule of the voter-list app. The check is on only when both TURNSTILE_SITE_KEY and TURNSTILE_SECRET are set. Production has neither today, so no check runs and sign-in is unchanged. Turnstile not configured in production (owner item: add the site key and secret before public go-live).
 
-Public config (`apps/api/public/config.json`): `testMode` is false and `turnstileSiteKey` is empty, as on the live site, which does not serve a config file today. The release does not send the test token to production.
+Public config (app code, UNRELEASED; `apps/api/public/config.json`): `testMode` is false and `turnstileSiteKey` is empty, as on the live site, which does not serve a config file today. The release does not send the test token to production.
 
 Known, not in 0.8.1:
 - Free-text fields (designation, authority, note, group label) still show on public pages. Planned for 0.8.2 (DEC-P06-002 phase 2).
