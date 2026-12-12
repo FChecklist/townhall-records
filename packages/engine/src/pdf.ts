@@ -146,6 +146,8 @@ export async function renderReportPdf(data: EmbeddedData, seal: Seal | null, opt
   if (opts.reportUrl) d.text(`Check the live record and run the verifier at: ${opts.reportUrl}`, { size: 9, font: "F2" });
   if (m.officials.length) {
     d.h("7A. Committee, officers and observers");
+    // DEC-P06-001: names are shown masked on the public PDF. The signed log keeps the original record.
+    d.row(["Names are shown masked here. The signed log keeps the original record unchanged."], [400], { font: "F1", size: 8 });
     d.row(["Role", "Name", "Designation / authority", "Attendance"], [110, 120, 170, 90], { font: "F2", size: 8 });
     for (const o of m.officials.slice(0, 60)) d.row([o.groupLabel, o.name,[o.designation, o.authority].filter(Boolean).join(" - "), o.present ? "present " + isoZ(o.presentTs!).slice(0, 16) : "not marked"], [110, 120, 170, 90], { size: 8 });
     d.space(4); for (const o of m.officials.slice(0, 60)) d.sig(`${o.name}${o.designation ? ", " + o.designation : ""} (${o.groupLabel})`);
