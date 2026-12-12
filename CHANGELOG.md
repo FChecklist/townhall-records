@@ -77,6 +77,14 @@ Also in this release (listed for completeness): the new CI workflow `.github/wor
 
 Consent, stated plainly: the "I agree to these terms" tick box is hidden and pre-ticked on the first sign-in screen and on the Recreate screen (owner order of 10 Dec 2026, `f532c75`). On Recreate, pressing the button is the only acceptance. The owner chose to keep the box hidden on Recreate (decision DEC-P06-006, 12 Dec 2026, "Keep hidden"; the owner accepts audit A8's blocker in writing). The tick box is not shown again in this release.
 
+Release tracks in this release (DEC-P06-007). Each track has its own version and its own deploy and rollback ids in the registry:
+- Site release **0.8.1** (townhall-site Pages project): the home, state and country pages, footer version only, plus the changes listed above.
+- App **voter-list 0.3.7** (apps/api, `apps/api/public/version.json`, `release.json`). Bumped from 0.3.2 across earlier branch commits: 6a15830 (0.3.4: Terms link on every app page; 139 mark on outgoing mail), f299fe3 (0.3.3: comment fixes, dead tick messages removed), 7600c15 (0.3.5, audit fixes), e0522e8 and later (0.3.6 and 0.3.7: officials masked on public pages; the price in the app USD 19).
+- Signin **0.1.3** (`packages/signin`): bumped from 0.1.2 in 7600c15 (audit fixes).
+These commits were not announced before. They ship together now, with the site release. The history is kept as it was; nothing was rewritten.
+
+Pricing: the public pricing page (`site/pricing.html`) is UNCHANGED in this release and still lists Voter List $19, Attendance and Quorum $19, Meetings $39 and Elections $59. The app charges USD 19 per meeting and per election (DEC-OWN-005). This mismatch is known (K8) and open for the owner. Payments for Townhall are switched off, so no one is charged by this release.
+
 Known, not in 0.8.1:
 - Free-text fields (designation, authority, note, group label) still show on public pages. Planned for 0.8.2 (DEC-P06-002 phase 2).
 - The team-tab masking notice on the public event page (planned, 0.8.2 or later).
