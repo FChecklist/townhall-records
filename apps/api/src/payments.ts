@@ -5,7 +5,9 @@
 //   summary-> POST {central}/api/pay/site-summary  (ledger C -> ledger B monthly totals)
 // Ledger C (this product) keeps one row per attempt, per refund and per delivery, with the same ids as A and B. Nothing here ever stores card data or a payer's full e-mail or mobile number.
 import { maskEmail, maskPhone } from "../../../packages/engine/src";
-import { err, type Ctx, type Env } from "./core";
+import { ApiError, bump, err, sendMail, type Ctx, type Env } from "./core";
+/** Tells the owner (SUPER_EMAIL) that a payment needs attention. Best effort; never blocks a delivery. */
+async function alertOwner(c: Ctx, what: string) { try { if (c.env.SUPER_EMAIL) await sendMail(c, c.env.SUPER_EMAIL, "A payment needs your attention", what + "\nSee the owner ledger (status held or amount mismatch). A held payment was captured by Razorpay but the event no longer accepts it: refund it from the Razorpay dashboard, or decide to accept it.\n"); } catch { /* the owner ledger still shows it */ } }
 
 /** Every payment of this product goes through the owner's central service, IT SERVICES BY RAJAT AGARWAL, unless a deployment points elsewhere. It needs this product's site key and its registered host name (PAY_SITE). */
 export const CENTRAL_DEFAULT = "https://itservices-rajat-agarwal.pages.dev";
@@ -70,7 +72,7 @@ export type PaidHook = (eventId: string, paymentId: string, via: string) => Prom
 export async function handleRazorpayWebhook(c: Ctx, raw: string, markPaid: PaidHook): Promise<{ result: string }> {
   const secret = c.env.RAZORPAY_WEBHOOK_SECRET; const sig = c.req.headers.get("x-razorpay-signature") ?? ""; const evId = c.req.headers.get("x-razorpay-event-id");
   if (!secret) throw err(404, "not_found", "Not found.");
-  if (!sig || !same(await hmacHex(secret, raw), sig)) { await logHook(c, evId ? "bad:" + evId : null, null, 0, "bad signature"); throw err(401, "bad_signature", "Bad signature."); }
+  if (!sig || !same(await hmacHex(secret, raw), sig)) { if (await bump(c, "badhook-log", c.ip, 20, 600)) await logHook(c, evId ? "bad:" + evId : null, null, 0, "bad signature"); // forged deliveries cannot fill the log throw err(401, "bad_signature", "Bad signature."); }
   if (evId && (await c.db.prepare("SELECT 1 x FROM webhook_log WHERE rzp_event_id=?").bind(evId).first())) return { result: "duplicate" };
   let ev: any; try { ev = JSON.parse(raw); } catch { await logHook(c, evId, null, 1, "not json"); return { result: "ignored" }; }
   const name = String(ev?.event ?? ""); const pay = ev?.payload?.payment?.entity; const ref = ev?.payload?.refund?.entity; const at = (ev?.created_at ? Number(ev.created_at) * 1000 : c.now);
@@ -84,9 +86,10 @@ export async function handleRazorpayWebhook(c: Ctx, raw: string, markPaid: PaidH
       // 0.3.9: the amount is compared BEFORE the attempt is filed. A captured payment with the wrong amount is filed as "created" (never "paid") and is not marked paid.
       const amountOk = Number(pay.amount) === ours.amount_minor && String(pay.currency) === ours.currency;
       // 0.3.9: "paid" is filed only after the event accepted it; if it cannot (event closed), it is held for review and the delivery is still answered 200 (no endless retries).
-      let settled = false, held = false;
-      if (status === "paid" && amountOk) { try { await markPaid(ours.event_id, ours.payment_id, "webhook"); settled = true; } catch { held = true; } }
-      await recordAttempt(c, { ...attemptOf(pay, ours, status === "paid" && !settled ? "created" : status, at), ...(held ? { errorCode: "held_event_closed" } : {}) });
+      let settled = false, held = false, heldCode = "held_mark_failed";
+      if (status === "paid" && amountOk) { try { await markPaid(ours.event_id, ours.payment_id, "webhook"); settled = true; } catch (e6) { held = true; heldCode = e6 instanceof ApiError && e6.code === "event_closed" ? "held_event_closed" : "held_mark_failed"; } }
+      await recordAttempt(c, { ...attemptOf(pay, ours, status === "paid" && !settled ? "created" : status, at), ...(held ? { errorCode: heldCode } : {}) });
+      if (status === "paid" && !settled) await alertOwner(c, held ? `Payment ${ours.payment_id} was captured (${heldCode}) and is held.` : `Payment ${ours.payment_id} was captured with the wrong amount (${pay.amount} ${pay.currency}) and is not marked paid.`);
       if (status === "paid") result = settled ? "paid" : held ? "held for review: the event no longer accepts payments" : "amount mismatch: not marked paid";
       else result = status;
     }
@@ -125,7 +128,7 @@ export async function ownerLedger(c: Ctx, month: string | null) {
     const atts = (await c.db.prepare("SELECT rzp_payment_id, status, method, bank, card_network, card_last4, rrn, fee_minor, tax_minor, error_code, error_reason, payer_email_masked, payer_phone_masked, created_ms, paid_ms, failed_ms FROM payment_attempt WHERE payment_id=? ORDER BY created_ms").bind(p.payment_id).all<any>()).results;
     const refs = (await c.db.prepare("SELECT rzp_refund_id, amount_minor, status, processed_ms FROM payment_refund WHERE payment_id=? ORDER BY created_ms").bind(p.payment_id).all<any>()).results;
     const paid = atts.find((a: any) => a.status === "paid" || a.status === "refunded"); const refunded = refs.filter((r: any) => r.status === "processed").reduce((s: number, r: any) => s + r.amount_minor, 0);
-    out.push({ ledgerPath: `razorpay / IT Services / ${c.env.PAY_SITE ?? "?"} / sales / ${p.purpose === "reschedule" ? "reschedule" : "event"}`, ...p, status: paid ? (refunded >= p.amount_minor ? "refunded" : "paid") : atts.some((a: any) => a.status === "failed") ? "failed_so_far" : "unpaid", attempts: atts, refunds: refs, refunded_minor: refunded, net_minor: paid ? p.amount_minor - (paid.fee_minor ?? 0) - (paid.tax_minor ?? 0) - refunded : 0 });
+    out.push({ ledgerPath: `razorpay / IT Services / ${c.env.PAY_SITE ?? "?"} / sales / ${p.purpose === "reschedule" ? "reschedule" : "event"}`, ...p, status: paid ? (refunded >= p.amount_minor ? "refunded" : "paid") : atts.some((a: any) => String(a.error_code ?? "").startsWith("held_")) ? "held" : atts.some((a: any) => a.status === "failed") ? "failed_so_far" : "unpaid", held_reason: paid ? null : (atts.find((a: any) => String(a.error_code ?? "").startsWith("held_")) as any)?.error_code ?? null, attempts: atts, refunds: refs, refunded_minor: refunded, net_minor: paid ? p.amount_minor - (paid.fee_minor ?? 0) - (paid.tax_minor ?? 0) - refunded : 0 });
   }
   return out;
 }

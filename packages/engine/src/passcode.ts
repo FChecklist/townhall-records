@@ -79,6 +79,7 @@ export async function verifyPasscode(a: VerifyArgs): Promise<VerifyResult> {
   if (row.expiresMs <= a.nowMs) return { ok: false, reason: "expired" };
   if (row.lockedUntilMs && row.lockedUntilMs <= a.nowMs) { row.tries = 0; row.lockedUntilMs = 0; } // lock served
   if (!match) {
+    // NOTE (0.3.9): this per-code count is load-then-save, so parallel wrong guesses can lose updates. It is NOT the real limit: the API reserves every guess atomically in a per-subject counter (core.ts reserveAttempt) before calling this.
     row.tries += 1;
     let lockedNow = false;
     if (row.tries >= MAX_TRIES) { row.lockedUntilMs = a.nowMs + LOCK_MS; lockedNow = true; }

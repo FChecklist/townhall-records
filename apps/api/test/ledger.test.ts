@@ -174,3 +174,26 @@ describe("0.3.9: payments on a closed or published event", () => {
     expect((await h.call("POST", `/api/pay/link/${t}/verify`, { razorpay_order_id: "order_stub1", razorpay_payment_id: "pay_rzp1", razorpay_signature: "abcdefghij" })).body.error).toBe("event_closed");
   });
 });
+
+// 0.3.9 (audit D): held payments are visible to the owner; cancelled events accept no payment either way.
+describe("0.3.9: held payments in the owner ledger, cancelled events", () => {
+  test("a held payment shows as 'held' with its reason in the owner ledger, and the owner is mailed", async () => {
+    central(); const h = await live(); const e = await newEvent(h); const p = (await h.call("POST", `/api/events/${e.eid}/pay`, {}, e.org)).body;
+    h.raw.exec(`INSERT INTO reports(event_id,rev,file_sha256,sig,head_seq,head_hash,html,published_ms) VALUES('${e.eid}',1,'x','x',1,'x','<html></html>',1)`);
+    await hook(h, ev("payment.captured", payEntity(p)));
+    const lg = await h.call("GET", "/api/owner/ledger", undefined, "owner-ledger-key"); expect(lg.status).toBe(200);
+    expect(lg.body.rows[0]).toMatchObject({ status: "held", held_reason: "held_event_closed" });
+    expect((h.raw.query("SELECT subject FROM mail_outbox WHERE subject LIKE 'A payment needs%'").all() as any[]).length).toBe(1);
+  });
+  test("a cancelled event: the webhook holds the capture (the same guard as the checkout link)", async () => {
+    central(); const h = await live(); const e = await newEvent(h); const p = (await h.call("POST", `/api/events/${e.eid}/pay`, {}, e.org)).body;
+    h.raw.exec(`INSERT INTO event_status(event_id,status,log_seq,at_ms) VALUES('${e.eid}','cancelled',1,1)`);
+    const r = await hook(h, ev("payment.captured", payEntity(p))); expect(r.status).toBe(200); expect(r.body.result).toContain("held");
+    expect(h.raw.query("SELECT status, error_code FROM payment_attempt").get()).toEqual({ status: "created", error_code: "held_event_closed" });
+  });
+  test("a wrong-amount capture also mails the owner", async () => {
+    central(); const h = await live(); const e = await newEvent(h); const p = (await h.call("POST", `/api/events/${e.eid}/pay`, {}, e.org)).body;
+    await hook(h, ev("payment.captured", payEntity(p, { id: "pay_short2", amount: 100 })));
+    expect((h.raw.query("SELECT subject FROM mail_outbox WHERE subject LIKE 'A payment needs%'").all() as any[]).length).toBe(1);
+  });
+});

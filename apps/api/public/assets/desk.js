@@ -115,7 +115,7 @@ function viewCode(e, p, notice, fresh) {
 async function signIn(eid, pid, code, accepted, retryView, out) {
   const show = (el) => { if (out) out.replaceChildren(el); };
   try {
-    let body = { eventId: eid, personId: pid, code };
+    let body = { eventId: eid, personId: pid, code, ...(oneTap ? { link: true } : {}) }; // link:true = the code came from the e-mailed one-tap link (still works when typed sign-in is switched off after many wrong guesses)
     if (accepted) { const tm = await getTerms(); body = { ...body, acceptTerms: true, termsVersion: tm.version }; }
     const r = await post("/api/auth/verify", body);
     oneTap = null; SES = { eid, pid, token: r.token, roles: r.roles || [] }; store.set("desk", SES); store.del("desk_pending");

@@ -167,13 +167,16 @@ describe("console: per-client caps, a slow global cap, an alert, and the owner's
     const h = await H.make(); const st: number[] = []; for (let i = 0; i < 8; i++) st.push((await h.call("POST", "/api/super/request", {}, undefined, "8.8.8.8")).status);
     expect(st.slice(6)).toEqual([429, 429]); expect((await h.call("POST", "/api/super/request", {}, undefined, "8.8.4.4")).status).toBe(200);
   });
-  test("break-glass: a global lock-out (60 requests an hour from many clients) is lifted with the internal secret", async () => {
-    const h = await H.make(); for (let i = 0; i < 62; i++) await h.call("POST", "/api/super/request", {}, undefined, IP(20 + (i % 200), i));
-    expect((await h.call("POST", "/api/super/request", {}, undefined, "1.1.1.1")).status).toBe(429);
-    const { handle } = await import("../src/handler"); const go = (sec?: string) => handle(new Request("http://x/api/internal/unlock", { method: "POST", headers: { "content-type": "application/json", "x-device-id": "scheduler-device-000001", ...(sec ? { "x-internal-secret": sec } : {}) }, body: JSON.stringify({ kind: "console" }) }), h.env, h.now);
-    expect((await go()).status).toBe(404); expect((await go("wrong")).status).toBe(404);
-    expect((await go("tick")).status).toBe(200);
+  test("many clients cannot lock the console: 70 requests from different addresses, a new client is still served", async () => {
+    const h = await H.make(); for (let i = 0; i < 70; i++) await h.call("POST", "/api/super/request", {}, undefined, IP(20 + (i % 200), i));
     expect((await h.call("POST", "/api/super/request", {}, undefined, "1.1.1.1")).status).toBe(200);
+  });
+  test("break-glass: a client locked out of guessing is freed with the internal secret (wrong or missing secret: 404)", async () => {
+    const h = await H.make(); await h.call("POST", "/api/super/request", {}, undefined, "10.0.0.1");
+    for (let i = 0; i < 6; i++) await superVerify(h, "11111" + i, "8.8.8.8"); expect((await superVerify(h, "111116", "8.8.8.8")).status).toBe(429);
+    const { handle } = await import("../src/handler"); const go = (sec?: string) => handle(new Request("http://x/api/internal/unlock", { method: "POST", headers: { "content-type": "application/json", "x-device-id": "scheduler-device-000001", ...(sec ? { "x-internal-secret": sec } : {}) }, body: JSON.stringify({ kind: "console" }) }), h.env, h.now);
+    expect((await go()).status).toBe(404); expect((await go("wrong")).status).toBe(404); expect((await go("tick")).status).toBe(200);
+    expect((await superVerify(h, "111117", "8.8.8.8")).status).toBe(401); // counted from zero again
   });
   test("break-glass for a person clears their counters (also a locked client)", async () => {
     const h = await H.make(); const e = await newEvent(h);
@@ -198,5 +201,29 @@ describe("mail quota: the same answer for known and unknown, and nothing written
     const h = await H.make({ MAIL_DAILY_LIMIT: "5" }); const e = await newEvent(h);
     for (let i = 0; i < 4; i++) await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: "p_nobody0000000" + i }, undefined, "3.3.3." + i);
     expect((await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid }, undefined, "3.3.9.9")).status).toBe(200);
+  });
+});
+
+describe("audit D: a daily cap, a sign-in that one visitor cannot block for the event, MAIL_FROM", () => {
+  test("D1: over a day, many clients cannot exceed the daily cap; typed sign-in then stops, the e-mailed link still works, one alert", async () => {
+    const h = await H.make(); const e = await newEvent(h); let wrong = 0, refused = 0; const before = h.count("SELECT COUNT(*) c FROM mail_outbox");
+    for (let b = 0; b < 5; b++) { h.now += 61 * 60_000; const rs = await Promise.all(Array.from({ length: 40 }, (_, i) => h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: "77777" + (i % 10) }, undefined, "5." + b + "." + i + ".1"))); for (const r of rs) { if (r.status === 401) wrong++; else if (r.status === 429) refused++; } }
+    expect(wrong).toBeLessThanOrEqual(150); expect(refused).toBeGreaterThanOrEqual(40);
+    expect((h.raw.query("SELECT subject FROM mail_outbox ORDER BY id").all() as any[]).slice(before).filter((m) => /trying to sign in/.test(m.subject)).length).toBe(1);
+    h.now += 61 * 60_000; await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid }, undefined, "6.6.6.6"); const code = h.codeFor("rajat.agarwal@example.org");
+    expect((await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code }, undefined, "6.6.6.7")).status).toBe(429); // typed: switched off for the day
+    expect((await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code, link: true }, undefined, "6.6.6.7")).status).toBe(200); // the e-mailed link works
+  });
+  test("D3: many visitors on one event do not block a new one (no event-wide refusal)", async () => {
+    const h = await H.make(); const e = await newEvent(h);
+    for (let i = 0; i < 70; i++) await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: "p_nobody00000000", code: "888888" }, undefined, "11." + (i % 250) + "." + i + ".1");
+    await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid }, undefined, "12.0.0.1"); const code = h.codeFor("rajat.agarwal@example.org");
+    expect((await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code }, undefined, "12.0.0.2")).status).toBe(200);
+  });
+  test("D6: with a mail key but no MAIL_FROM, production refuses to send and answers the neutral error", async () => {
+    const { mailConfigured } = await import("../src/core");
+    expect(mailConfigured({ RESEND_API_KEY: "k" } as any)).toBe(false); expect(mailConfigured({ RESEND_API_KEY: "k", MAIL_FROM: "Townhall <hello@example.org>" } as any)).toBe(true);
+    const h = await H.make({ TEST_MODE: undefined, RESEND_API_KEY: "k" }); const r = await h.call("POST", "/api/auth/request", { eventId: "0".repeat(32), personId: "p_nobody00000000" });
+    expect(r.status).toBe(503); expect(r.body.error).toBe("mail_unavailable");
   });
 });

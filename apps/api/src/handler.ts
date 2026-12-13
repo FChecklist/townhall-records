@@ -13,7 +13,7 @@ import { verifyChain } from "../../../packages/engine/src";
 import { maskOfficialEntries, officialNames, maskOfficialNamesInHtml, maskOfficialNamesInModel, PUBLIC_OFFICIAL_NOTICE, PUBLIC_VIEW_NOTICE, sameSecret } from "./public-mask";
 import { centralConfigured, centralOrder, centralVerify, handleRazorpayWebhook, ownerLedger, pushSiteSummary, recordAttempt, hmacHex as payHmac, same as paySame } from "./payments";
 import {
-  ApiError, D1PasscodeStore, Tx, missingSecrets, mailConfigured, reserveAttempt, refundAttempt, bump, actorOf, checkTurnstile, createSession, err, int, json, loadEntries, mailLimit, mailQuotaLeft, mailsToday, newId, optStr, pepperHash, publicKey, rateLimit, readBody, requireSession,
+  ApiError, D1PasscodeStore, Tx, missingSecrets, mailConfigured, reserveAttempt, refundAttempt, bump, type AttemptToken, actorOf, checkTurnstile, createSession, err, int, json, loadEntries, mailLimit, mailQuotaLeft, mailsToday, newId, optStr, pepperHash, publicKey, rateLimit, readBody, requireSession,
   sendMail, str, email as emailOf, type Ctx, type D1Stmt, type Env,
 } from "./core";
 
@@ -341,19 +341,27 @@ const subjEpoch = async (c: Ctx, key: string) => key + "|e" + ((await kvGet(c, "
  * Tier 2: per subject over everybody, loose: when it trips the person is told by e-mail, and from then on only a code issued AFTER the trip can be tried (a new code by the e-mail link works); it never refuses a new code.
  * A guess is reserved with one atomic upsert before the code is checked and given back only when the code was right.
  */
-async function guardedVerify(c: Ctx, kind: string, subjectKey: string, a: Parameters<typeof verifyPasscode>[0], o: { t1: number; t2: number; alert?: () => Promise<void> }) {
-  const sk = await subjEpoch(c, subjectKey);
-  const t1 = await reserveAttempt(c, kind + "1", sk + "|" + c.ip, o.t1);
-  const t2 = await reserveAttempt(c, kind + "2", sk, o.t2, 3600, true);
-  if (t2.over) {
-    const tripKey = "trip:" + t2.k + ":" + t2.bucket;
-    const first = ((await c.db.prepare("INSERT OR IGNORE INTO kv_state(k,v) VALUES(?,?)").bind(tripKey, String(c.now)).run())?.meta?.changes ?? 0) === 1; // atomic: exactly one request raises the alert
-    const tripMs = (await kvGet(c, tripKey)) ?? String(c.now);
-    if (first && o.alert) await o.alert().catch(() => {});
-    const rows = (await a.store.forSubject(a.eventId, a.purpose, a.subject)).filter((r) => !r.voidedMs); const last = rows[rows.length - 1];
-    if (!last || last.issuedMs <= Number(tripMs)) { await refundAttempt(c, t1); await refundAttempt(c, t2); throw err(429, "rate_limited", "Too many tries. Please wait a little and try again.", { retryAfterSec: 3600 }); }
-  }
-  const res = await verifyPasscode(a); if (res.ok) { await refundAttempt(c, t1); await refundAttempt(c, t2); } return res;
+async function guardedVerify(c: Ctx, kind: string, subjectKey: string, a: Parameters<typeof verifyPasscode>[0], o: { t1: number; t2: number; daily: number; alert?: () => Promise<void> }) {
+  const sk = await subjEpoch(c, subjectKey); const taken: AttemptToken[] = []; const giveBack = async () => { for (const t of taken) await refundAttempt(c, t); };
+  const take = async (k: string, subj: string, limit: number, win: number, soft: boolean) => { const t = await reserveAttempt(c, k, subj, limit, win, soft); taken.push(t); return t; };
+  const alertOnce = async (tripKey: string) => { const first = ((await c.db.prepare("INSERT OR IGNORE INTO kv_state(k,v) VALUES(?,?)").bind(tripKey, String(c.now)).run())?.meta?.changes ?? 0) === 1; if (first && o.alert) await o.alert().catch(() => {}); return (await kvGet(c, tripKey)) ?? String(c.now); }; // atomic: exactly one request raises the alert
+  try {
+    await take(kind + "1", sk + "|" + c.ip, o.t1, 3600, false);
+    const t2 = await take(kind + "2", sk, o.t2, 3600, true);
+    const day = await take(kind + "D", sk, o.daily, 86400, true);
+    if (day.over) {
+      // Daily cap tripped (a slow attacker over weeks): typed-code sign-in is OFF for the rest of the day. Only the e-mailed one-tap link (it sends link:true) may try, under a small budget shared by everybody; staff reset or the owner's break-glass also work.
+      await alertOnce("tripD:" + day.k + ":" + day.bucket);
+      if (c.body?.link !== true) throw err(429, "rate_limited", "Too many tries. Please use the link in your e-mail, or ask for a new one.", { retryAfterSec: 86400 });
+      await take(kind + "L", sk, 30, 86400, false);
+    }
+    if (t2.over) {
+      const tripMs = await alertOnce("trip:" + t2.k + ":" + t2.bucket);
+      const rows = (await a.store.forSubject(a.eventId, a.purpose, a.subject)).filter((r) => !r.voidedMs); const last = rows[rows.length - 1];
+      if (!last || last.issuedMs <= Number(tripMs)) throw err(429, "rate_limited", "Too many tries. Please wait a little and try again.", { retryAfterSec: 3600 });
+    }
+  } catch (e) { await giveBack(); throw e; } // a refused request is not counted as a guess
+  const res = await verifyPasscode(a); if (res.ok) await giveBack(); return res;
 }
 const mailDown = () => err(503, "mail_unavailable", "We cannot send e-mail right now. Please try again later.");
 async function issueLogin(c: Ctx, eid: string, pid: string, to: string, society: string): Promise<void> {
@@ -369,7 +377,7 @@ async function issueLogin(c: Ctx, eid: string, pid: string, to: string, society:
 }
 route("POST", "/api/auth/request", async (c) => {
   const { eventId, personId } = c.body; const eid = str(eventId, "eventId", 10, 64), pid = str(personId, "personId", 3, 40);
-  await rateLimit(c, "auth-ip", c.ip, 20, 600); await rateLimit(c, "auth-person-ip", eid + pid + "|" + c.ip, 5, 600); await rateLimit(c, "auth-person-ip-h", eid + pid + "|" + c.ip, 8, 3600); await rateLimit(c, "auth-event", eid, 60, 600); // per client: one visitor cannot use up the requests of another
+  await rateLimit(c, "auth-ip", c.ip, 20, 600); await rateLimit(c, "auth-person-ip", eid + pid + "|" + c.ip, 5, 600); await rateLimit(c, "auth-person-ip-h", eid + pid + "|" + c.ip, 8, 3600); await rateLimit(c, "auth-event-ip", eid + "|" + c.ip, 60, 600); if (!(await bump(c, "auth-event-all", eid, 300, 600))) console.error("townhall: heavy sign-in traffic on one event"); // the event-wide figure is only an alert threshold // per client: one visitor cannot use up the requests of another
   await checkTurnstile(c, c.body.turnstile);
   if (!mailConfigured(c.env)) throw mailDown(); // same answer for every address: no account-existence oracle, nothing stored
   if (!(await mailQuotaLeft(c))) throw err(503, "mail_quota_reached", "We cannot send e-mail right now (daily limit reached). Please try again tomorrow."); // same answer, known or not, before anything is written
@@ -380,7 +388,7 @@ route("POST", "/api/auth/request", async (c) => {
 /** Lost link? The event code plus the e-mail the person was added with. Same answer whether or not it matches (no account oracle). */
 route("POST", "/api/auth/lookup", async (c) => {
   const eid = str(c.body.eventId, "eventId", 10, 64); const em = emailOf(c.body.email);
-  await rateLimit(c, "auth-ip", c.ip, 20, 600); await rateLimit(c, "auth-event", eid, 60, 600); await rateLimit(c, "auth-lookup", (await pepperHash(c.env, "lk", eid + em)) + "|" + c.ip, 5, 600); await rateLimit(c, "auth-lookup-h", (await pepperHash(c.env, "lk", eid + em)) + "|" + c.ip, 8, 3600);
+  await rateLimit(c, "auth-ip", c.ip, 20, 600); await rateLimit(c, "auth-event-ip", eid + "|" + c.ip, 60, 600); if (!(await bump(c, "auth-event-all", eid, 300, 600))) console.error("townhall: heavy sign-in traffic on one event"); // the event-wide figure is only an alert threshold await rateLimit(c, "auth-lookup", (await pepperHash(c.env, "lk", eid + em)) + "|" + c.ip, 5, 600); await rateLimit(c, "auth-lookup-h", (await pepperHash(c.env, "lk", eid + em)) + "|" + c.ip, 8, 3600);
   await checkTurnstile(c, c.body.turnstile);
   if (!mailConfigured(c.env)) throw mailDown();
   if (!(await mailQuotaLeft(c))) throw err(503, "mail_quota_reached", "We cannot send e-mail right now (daily limit reached). Please try again tomorrow.");
@@ -391,10 +399,10 @@ route("POST", "/api/auth/lookup", async (c) => {
 });
 route("POST", "/api/auth/verify", async (c) => {
   const eid = str(c.body.eventId, "eventId", 10, 64), pid = str(c.body.personId, "personId", 3, 40), code = typeof c.body.code === "string" ? c.body.code : "";
-  await rateLimit(c, "auth-ip", c.ip, 20, 600); await rateLimit(c, "auth-event", eid, 60, 600);
+  await rateLimit(c, "auth-ip", c.ip, 20, 600); await rateLimit(c, "auth-event-ip", eid + "|" + c.ip, 60, 600); if (!(await bump(c, "auth-event-all", eid, 300, 600))) console.error("townhall: heavy sign-in traffic on one event"); // the event-wide figure is only an alert threshold
   c.eventId = eid;
   { const pre = await Tx.load(c, eid).catch(() => null); const stp = pre ? await pre.st() : null; if (stp?.people.has(pid) && !stp.terms.has("pid:" + pid)) await requireTerms(c); } // checked BEFORE the code is used up
-  const res = await guardedVerify(c, "login", eid + "|" + pid, { store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: eid, purpose: "login", subject: pid, code, nowMs: c.now }, { t1: 10, t2: 100, alert: async () => { const ct = await contactOf(c, eid, pid); await sendMail(c, ct.email, "Someone is trying to sign in", "Someone is trying to sign in to your account by guessing the code. No action is needed unless it was you. To sign in yourself, ask for a new code: only a new code will work now.\n"); } });
+  const res = await guardedVerify(c, "login", eid + "|" + pid, { store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: eid, purpose: "login", subject: pid, code, nowMs: c.now }, { t1: 10, t2: 100, daily: 150, alert: async () => { const ct = await contactOf(c, eid, pid); await sendMail(c, ct.email, "Someone is trying to sign in", "Someone is trying to sign in to your account by guessing the code. No action is needed unless it was you. To sign in yourself, ask for a new code: only a new code will work now.\n"); } });
   if (!res.ok) {
     if (res.lockedNow) { const tx = await Tx.load(c, eid).catch(() => null); if (tx) { await tx.add("passcode_locked", { system: true }, { purpose: "login", subjectKind: "person", subject: pid }); await tx.commit(); } }
     throw err(401, "invalid_code", "That code did not work. Check it and try again, or ask for a new one.");
@@ -796,8 +804,8 @@ route("POST", "/api/pay/link/:token/verify", async (c, m) => {
   // 0.3.9: the amount Razorpay holds must equal the amount of this payment BEFORE anything is written as paid. A reply with no amount is not enough: the signed webhook settles it instead.
   const paidAmount = typeof d.amount_minor === "number" ? d.amount_minor : null; const amountOk = !!d.paid && paidAmount === p.pay.amountMinor && (d.currency === undefined || String(d.currency) === p.pay.currency);
   // 0.3.9: "paid" is filed only AFTER the event accepted the payment. If it cannot (for example the report is already published) the attempt is filed as held for review, and Razorpay is not asked to retry.
-  let settled = false, held = false; if (amountOk) { try { await markPaid(c, p.eventId, p.paymentId, "central-verify"); settled = true; } catch { held = true; } }
-  await recordAttempt(c, { rzpPaymentId: pid2, rzpOrderId: oid, paymentId: p.paymentId, eventId: p.eventId, txnId: d.txn_id ?? row.txn_id, errorCode: held ? "held_event_closed" : null, status: d.paid ? (settled ? "paid" : "created") : d.status === "failed" ? "failed" : d.status === "authorized" ? "authorized" : "created", amountMinor: paidAmount ?? p.pay.amountMinor, currency: d.currency ? String(d.currency) : p.pay.currency, method: d.method ?? null, feeMinor: typeof d.fee_minor === "number" ? d.fee_minor : null, taxMinor: typeof d.tax_minor === "number" ? d.tax_minor : null, email: d.payer_email ?? null, atMs: c.now });
+  let settled = false, held = false, heldCode = "held_mark_failed"; if (amountOk) { try { await markPaid(c, p.eventId, p.paymentId, "central-verify"); settled = true; } catch (e5) { held = true; heldCode = e5 instanceof ApiError && e5.code === "event_closed" ? "held_event_closed" : "held_mark_failed"; } }
+  await recordAttempt(c, { rzpPaymentId: pid2, rzpOrderId: oid, paymentId: p.paymentId, eventId: p.eventId, txnId: d.txn_id ?? row.txn_id, errorCode: held ? heldCode : null, status: d.paid ? (settled ? "paid" : "created") : d.status === "failed" ? "failed" : d.status === "authorized" ? "authorized" : "created", amountMinor: paidAmount ?? p.pay.amountMinor, currency: d.currency ? String(d.currency) : p.pay.currency, method: d.method ?? null, feeMinor: typeof d.fee_minor === "number" ? d.fee_minor : null, taxMinor: typeof d.tax_minor === "number" ? d.tax_minor : null, email: d.payer_email ?? null, atMs: c.now });
   return json({ paid: settled, status: held ? "held_for_review" : d.paid && !amountOk ? "amount_not_confirmed" : d.status ?? null, txnId: d.txn_id ?? row.txn_id });
 });
 /** Ledger C for the owner: Bearer OWNER_LEDGER_KEY. ?month=YYYY-MM */
@@ -989,6 +997,8 @@ async function markPaid(c: Ctx, eid: string, paymentId: string, via: string): Pr
   const tx = await Tx.load(c, eid); const st = await tx.st();
   const created = st.payments.find((p) => p.paymentId === paymentId && p.state === "created"); if (!created) throw err(404, "no_payment", "No such payment.");
   if (st.payments.some((p) => p.paymentId === paymentId && p.state === "paid")) return; // idempotent
+  { const es = await c.db.prepare("SELECT status FROM event_status WHERE event_id=? ORDER BY id DESC LIMIT 1").bind(eid).first<{ status: string }>(); // 0.3.9: no payment is accepted on a closed, cancelled or suspended event, or after the report is published (webhook and checkout reply alike)
+    if ((es && ["closed", "cancelled", "suspended"].includes(es.status)) || (await c.db.prepare("SELECT 1 x FROM reports WHERE event_id=?").bind(eid).first())) throw err(409, "event_closed", "This event no longer accepts payments."); }
   await tx.add("payment_state", { system: true }, { paymentId, state: "paid", amountMinor: created.amountMinor, currency: created.currency, mode: created.mode, purpose: created.purpose }, (seq) => [c.db.prepare("INSERT INTO payments(payment_id,event_id,state,mode,order_id,amount_minor,currency,ref,log_seq,at_ms) VALUES(?,?,'paid',?,NULL,?,?,?,?,?)").bind(paymentId, eid, created.mode, created.amountMinor, created.currency, via, seq, c.now)]);
   await tx.commit();
   if (created.purpose === "reschedule") { // the postponement the payment was waiting for takes effect now
@@ -1456,12 +1466,12 @@ route("GET", "/api/super/events/:id/flats/:flat/dossier", async (c, m) => {
 route("POST", "/api/vote/login", async (c) => {
   const eid = str(c.body.eventId, "eventId", 10, 64), flatNo = str(c.body.flatNo, "flatNo", 1, 24), code = typeof c.body.code === "string" ? c.body.code : "";
   // a hall full of voters shares one Wi-Fi address, so the per-address limit is generous; guessing is stopped by the per-passcode lock (5 tries) and the per-address+flat limit
-  await rateLimit(c, "vote-ip", c.ip, 400, 600); await rateLimit(c, "vote-ipflat", c.ip + "|" + flatNo, 20, 600); await rateLimit(c, "vote-event", eid, 600, 600);
+  await rateLimit(c, "vote-ip", c.ip, 400, 600); await rateLimit(c, "vote-ipflat", c.ip + "|" + flatNo, 20, 600); if (!(await bump(c, "vote-event-all", eid, 3000, 600))) console.error("townhall: heavy voter sign-in traffic on one event"); // alert threshold only; the per-address limits above are the refusal
   await checkTurnstile(c, c.body.turnstile);
   c.eventId = eid;
   const ptx = await Tx.load(c, eid); const pst = await ptx.st(); const needTerms = !pst.terms.has("flat:" + flatNo);
   if (needTerms) await requireTerms(c); // before the code is used up
-  const res = await guardedVerify(c, "voter", eid + "|" + flatNo, { store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: eid, purpose: "voter", subject: flatNo, code, nowMs: c.now }, { t1: 10, t2: 100 });
+  const res = await guardedVerify(c, "voter", eid + "|" + flatNo, { store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: eid, purpose: "voter", subject: flatNo, code, nowMs: c.now }, { t1: 10, t2: 100, daily: 150 });
   if (!res.ok) {
     if (res.lockedNow) { const tx = await Tx.load(c, eid).catch(() => null); if (tx) { await tx.add("passcode_locked", { system: true }, { purpose: "voter", subjectKind: "flat", subject: flatNo }); await tx.commit(); } }
     throw err(401, "invalid_code", "That code did not work. Ask the person at the desk for a new one.");
@@ -1534,14 +1544,14 @@ route("POST", "/api/vote/cast", async (c) => {
 const superHash = (c: Ctx) => pepperHash(c.env, "super", c.env.SUPER_EMAIL ?? "").then((h) => h.slice(0, 16));
 route("POST", "/api/super/request", async (c) => {
   // 0.3.9: one limit per IP for asking, one for trying, and a lock per TARGET (the platform sign-in itself): however many addresses an attacker uses, asking for a new code (which voids the old one and resets its tries) is limited as a whole.
-  await rateLimit(c, "super-req-ip", c.ip, 6, 600); await rateLimit(c, "super-req-ip-h", c.ip, 12, 3600); await rateLimit(c, "super-req-all-h", await subjEpoch(c, "platform-super"), 60, 3600); // 60 an hour over everybody only slows things down; the owner has the break-glass route
+  await rateLimit(c, "super-req-ip", c.ip, 6, 600); await rateLimit(c, "super-req-ip-h", c.ip, 12, 3600); if (!(await bump(c, "super-req-all-h", await subjEpoch(c, "platform-super"), 60, 3600))) console.error("townhall: many console code requests"); // over everybody this is only an alert threshold; per-client caps refuse, and the owner has the break-glass route
   if (c.env.SUPER_EMAIL && !mailConfigured(c.env)) throw mailDown();
   if (c.env.SUPER_EMAIL) { const { code } = await issuePasscode({ store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: "platform", purpose: "super_login", subject: "super", nowMs: c.now, ttlMs: LOGIN_TTL_MS, newId: () => newId("pc_") }); await sendMail(c, c.env.SUPER_EMAIL, "Console code", `Your console code is ${code}. It works once for 15 minutes.\n`).catch((e) => { if (e instanceof ApiError && e.code === "mail_unavailable") throw e; }); }
   return json({ sent: true });
 });
 route("POST", "/api/super/verify", async (c) => {
   await rateLimit(c, "super-ver-ip", c.ip, 6, 600);
-  const res = await guardedVerify(c, "super", "platform-super", { store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: "platform", purpose: "super_login", subject: "super", code: typeof c.body.code === "string" ? c.body.code : "", nowMs: c.now }, { t1: 6, t2: 60, alert: async () => { if (c.env.SUPER_EMAIL) await sendMail(c, c.env.SUPER_EMAIL, "Console sign-in attempts", "Someone is trying to guess the console code. No action is needed unless it was you. Ask for a new code to sign in; only a new code will work now.\n"); } });
+  const res = await guardedVerify(c, "super", "platform-super", { store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: "platform", purpose: "super_login", subject: "super", code: typeof c.body.code === "string" ? c.body.code : "", nowMs: c.now }, { t1: 6, t2: 60, daily: 30, alert: async () => { if (c.env.SUPER_EMAIL) await sendMail(c, c.env.SUPER_EMAIL, "Console sign-in attempts", "Someone is trying to guess the console code. No action is needed unless it was you. Ask for a new code to sign in; only a new code will work now.\n"); } });
   if (!res.ok || !c.env.SUPER_EMAIL) throw err(401, "invalid_code", "That code did not work.");
   await sendMail(c, c.env.SUPER_EMAIL, "Console sign-in", `A console sign-in just succeeded (${new Date(c.now).toISOString()}).\n`).catch(() => {});
   return json({ token: await createSession(c, { kind: "super", eventId: null, personId: null, flatNo: null }, 2 * 3600_000) });
