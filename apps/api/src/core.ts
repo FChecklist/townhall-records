@@ -1,6 +1,6 @@
 // Shared plumbing for the Pages Function: environment, D1 shapes, HTTP helpers, rate limits, sessions, mail, Turnstile, the log transaction.
 import {
-  appendEntry, hex, hmacHex, publicKeyFromPrivate, replayLog, sha256Hex, randomHex, MemoryPasscodeStore,
+  appendEntry, flatProblem, hex, hmacHex, publicKeyFromPrivate, replayLog, sha256Hex, randomHex, MemoryPasscodeStore,
   type Actor, type EventState, type Json, type PasscodeRow, type PasscodeStore, type Purpose, type SignedEntry,
 } from "../../../packages/engine/src";
 
@@ -272,7 +272,7 @@ export async function loadEntries(db: D1, eid: string): Promise<SignedEntry[]> {
 
 /** One atomic write: new log entries (each signed on top of the previous) + the record rows that belong to them, in a single D1 batch. */
 /** audit AG2: flat numbers written to the log (the roll, a check-in ...) are not free text: they are checked by flatStr and are allowed through the phone scan, so a roll with a flat numbered 7000123456 saves. */
-const flatNumbersIn = (p: any): string[] => { const out: string[] = []; if (p && typeof p === "object") { if (typeof p.flatNo === "string") out.push(p.flatNo); if (typeof p.subject === "string" && p.subjectKind === "flat") out.push(p.subject); if (Array.isArray(p.flats)) for (const f of p.flats) if (f && typeof f.flatNo === "string") out.push(f.flatNo); if (p.diff && typeof p.diff === "object") for (const k of ["addedFlats", "removedFlats"]) if (Array.isArray(p.diff[k])) for (const f of p.diff[k]) { const v = typeof f === "string" ? f : f && typeof f.flatNo === "string" ? f.flatNo : ""; if (v) out.push(v); } if (Array.isArray(p.refs)) for (const r of p.refs) if (typeof r === "string" && r.startsWith("f:")) out.push(r.slice(2)); } return out.filter((x) => x.length > 0); };
+const flatNumbersIn = (p: any): string[] => { const out: string[] = []; if (p && typeof p === "object") { if (typeof p.flatNo === "string") out.push(p.flatNo); if (typeof p.subject === "string" && p.subjectKind === "flat") out.push(p.subject); if (Array.isArray(p.flats)) for (const f of p.flats) if (f && typeof f.flatNo === "string") out.push(f.flatNo); if (p.diff && typeof p.diff === "object") for (const k of ["addedFlats", "removedFlats"]) if (Array.isArray(p.diff[k])) for (const f of p.diff[k]) { const v = typeof f === "string" ? f : f && typeof f.flatNo === "string" ? f.flatNo : ""; if (v) out.push(v); } if (Array.isArray(p.refs)) for (const r of p.refs) if (typeof r === "string" && r.startsWith("f:")) out.push(r.slice(2)); } return out.filter((x) => x.length > 0 && !flatProblem(x)); };
 export class Tx {
   entries: SignedEntry[]; stmts: D1Stmt[] = []; state!: EventState; private dirty = true;
   constructor(public c: Ctx, public eid: string, entries: SignedEntry[]) { this.entries = entries; }

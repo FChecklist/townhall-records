@@ -252,9 +252,9 @@ describe("the public page / report", () => {
     }
     expect(scanPublic("Plan No. 1000000001").filter((f) => f.kind === "phone")).toEqual([]); expect(scanPublic("Call 9876543210").some((f) => f.kind === "phone")).toBe(true);
     for (const p of ["+91 9876 543210", "(98765) 43210", "98765 432 10", "9876 543210"]) expect(scanPublic("mobile " + p + " ok").some((f) => f.kind === "phone")).toBe(true);
-    // a bare 10-digit run is a phone number only if it starts 6 to 9 and is not named as a flat, plot, membership, receipt, agenda, amount, Rs or No.
-    for (const ok of ["Flat 7000123456", "Plot 6000012345 block", "Membership 2026121401", "Receipt 1400004567 issued", "Agenda 3210987654", "Amount 8500000000", "Rs 9000000000", "No. 8123456789", "unix 1765700000"]) { expect(scanPublic(ok).filter((f) => f.kind === "phone")).toEqual([]); await expect(appendEntry({ eid: "x".repeat(32), prev: null, type: "t", actor: { system: true }, payload: { note: ok }, ts: 1, privateKey: k.privateKeyPkcs8 })).resolves.toBeDefined(); }
-    for (const bad of ["9876543210", "Call 9876543210 now", "mobile 9876543210", "Call 9000000000"]) expect(scanPublic(bad).some((f) => f.kind === "phone")).toBe(true);
+    // a bare 10-digit run starting 6 to 9 is a phone number whatever word comes before it (labelled numbers are the usual way a phone appears); runs starting 0 to 5 may pass.
+    for (const ok of ["Membership 2026121401", "Plot 1000000001", "Receipt 1400004567 issued", "Agenda 3210987654", "unix 1765700000"]) { expect(scanPublic(ok).filter((f) => f.kind === "phone")).toEqual([]); await expect(appendEntry({ eid: "x".repeat(32), prev: null, type: "t", actor: { system: true }, payload: { note: ok }, ts: 1, privateKey: k.privateKeyPkcs8 })).resolves.toBeDefined(); }
+    for (const bad of ["9876543210", "Call 9876543210 now", "mobile 9876543210", "Contact No: 9876543210", "Mobile no 9876543210 for the Secretary", "Ph No. 9876543210", "Call Rs 9876543210", "Flat 7000123456", "Amount 8500000000"]) expect(scanPublic(bad).some((f) => f.kind === "phone")).toBe(true);
   });
   test("audit AG2: compliance line prints flats and distinct Monitors", async () => {
     const { complianceChecks } = await import("../src/compliance");
@@ -269,12 +269,20 @@ describe("the public page / report", () => {
     await one.appoint(OFFICER, "attendance_officer", ORG.pid); await one.start(); await one.attend("A-101", { pid: OFFICER.pid, role: "attendance_officer" }, true);
     expect(await line(one)).toContain("1 flat(s) marked by 1 Attendance Monitor(s).");
   });
-  test("audit AH: an allowed value matches only as a whole value, so short flat numbers cannot eat digits of a phone number", () => {
+  test("audit AH: an allowed value matches only as a whole value, so short flat numbers cannot eat digits of a phone number", async () => {
     const allow = ["101", "1201", "10", "1"];
     expect(scanPublic("Call 9876543210 for changes", { allow }).some((f) => f.kind === "phone")).toBe(true);
     expect(scanPublic("write 98765 43210 now", { allow }).some((f) => f.kind === "phone")).toBe(true);
     expect(scanPublic("flats 10 and 101 changed", { allow }).filter((f) => f.kind === "phone")).toEqual([]);
     expect(scanPublic("Reg 1234567890", { allow: ["1234567890"] })).toEqual([]);
+    expect(scanPublic("call 9876543210", { allow: ["1", "2"] }).some((f) => f.kind === "phone")).toBe(true);
+    expect(scanPublic("write to raman.kapoor@example.com", { allow: ["a"] }).some((f) => f.kind === "email")).toBe(true);
+    expect(scanPublic("write to a@example.com", { allow: ["a"] }).some((f) => f.kind === "email")).toBe(true);
+    expect(scanPublic("flats 1 and 2 and 10 and 101", { allow: ["1", "2", "10", "101"] }).filter((f) => f.kind === "phone")).toEqual([]);
+    const { flatProblem, cleanSchedule } = await import("../src");
+    for (const f of ["9876543210", "98765 43210", "a@example.com", "x".repeat(25), "A<b>"]) expect(flatProblem(f)).not.toBeNull();
+    for (const f of ["A-101", "10", "101", "B 4", "1201"]) expect(flatProblem(f)).toBeNull();
+    expect(Object.keys(cleanSchedule({ start: { atMs: 1, place: " Hall ", extra: "x" }, junk: 1 })).sort()).toEqual(["end", "start", "votingEnd", "votingStart"]);
   });
   test("provenance: who appointed whom is a tree rooted at the Organizer", async () => {
     const s = await Scenario.create();

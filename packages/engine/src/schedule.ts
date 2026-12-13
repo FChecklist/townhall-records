@@ -16,6 +16,13 @@ export const countdownLabel = (kind: string, key: MilestoneKey): string => {
   return key === "start" ? `${what} opens in` : key === "votingStart" ? "Voting opens in" : key === "votingEnd" ? "Voting closes in" : `${what} closes in`;
 };
 
+/** Keeps only the known keys (the four milestones, each with a time and a place), so extra keys sent by a client never reach the log. Validate afterwards. */
+export function cleanSchedule(x: any): Schedule {
+  const o: any = {};
+  for (const k of MILESTONE_KEYS) o[k] = { atMs: x?.[k]?.atMs, place: typeof x?.[k]?.place === "string" ? x[k].place.trim() : x?.[k]?.place };
+  return o as Schedule;
+}
+
 /** null when valid, otherwise a plain-words reason. Order must be start <= voting start <= voting end <= end. */
 export function validateSchedule(s: unknown): string | null {
   const x = s as Schedule;

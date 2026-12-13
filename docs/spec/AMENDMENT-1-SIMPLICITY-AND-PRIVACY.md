@@ -10,7 +10,7 @@ This amendment OVERRIDES any conflicting text in `PRODUCT-SPEC.md` (sections 3, 
 | **Attendance Officer** | Designated by the Organizer/Hosts for attendance, identity and voter confirmation. The Organizer decides how many (0, 1, 2 ... N). |
 - **One person can hold several roles**, for example Host and Attendance Officer together, or Organizer and Attendance Officer.
 - Co-host, Chairman, General Secretary, President, Vice President, Treasurer are no longer permission roles. They are optional free **designation labels** that can be attached to any person and are shown on the report. They grant no extra rights.
-- If no Attendance Officer is designated, the Organizer/Host may mark attendance themselves; the report then states in plain words: "Attendance was not independently verified". Transparency replaces compulsion.
+- If no Attendance Officer is designated, the Organizer/Host may mark attendance themselves; the report then states in plain words: "Attendance was not recorded by an Attendance Monitor". Transparency replaces compulsion.
 - Voters are not "roles": they are flats on the roll.
 
 ## A2. Everything optional, with checkboxes, super simple

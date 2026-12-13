@@ -48,7 +48,7 @@ const PHONE_SHAPES: RegExp[] = [
   /(?<![\w-])\d{3}[\s-]\d{3}[\s-]\d{4}(?![\w-])/g, // 987-654-3210
   /(?<!\d)91\d{10}(?!\d)/g, // 919876543210
   /(?<!\d)0\d{10}(?!\d)/g, // 09876543210 (trunk prefix)
-  /(?<!\d)(?<!\b(?:flat|plot|membership|receipt|agenda|amount|rs|no)\W{0,3})[6-9]\d{9}(?!\d)/gi, // 9876543210 (an Indian mobile number starts with 6 to 9; a plain number such as Plan No. 1000000001 is not flagged)
+  /(?<!\d)[6-9]\d{9}(?!\d)/gi, // 9876543210 (an Indian mobile number starts with 6 to 9, whatever word comes before it; a plain number such as Plot 1000000001 is not flagged)
 ];
 /** Hashes, signatures and ids are long opaque tokens; they can contain runs of digits by chance, so they are not phone numbers. */
 const OPAQUE = /[A-Za-z0-9_-]{14,}/g;
@@ -59,7 +59,7 @@ export function scanPublic(text: string, opt: ScanOptions = {}): ScanFinding[] {
   const out: ScanFinding[] = [];
   let t = text;
   // an allowed value (a registration number, a flat number) is removed only as a WHOLE value, never as part of a longer run of letters or digits (audit AH: "10" must not eat digits of a phone number)
-  for (const a of opt.allow ?? []) if (a) t = t.replace(new RegExp("(?<![A-Za-z0-9])" + a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![A-Za-z0-9])", "g"), " ");
+  for (const a of opt.allow ?? []) if (a) t = t.replace(new RegExp("(?<![A-Za-z0-9@_+-])(?<!\\w\\.)" + a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![A-Za-z0-9@_+-])(?!\\.\\w)", "g"), " ");
   // 0.3.9: only the exact masked form is skipped: eight stars right before the visible letters (********poor@example.com). One star ("Contact *a@example.com") no longer hides a real address.
   for (const m of t.matchAll(EMAIL)) { const i = m.index ?? 0; const local = m[0].slice(0, m[0].indexOf("@")); const maskedForm = i >= 8 && t.slice(i - 8, i) === "********" && t[i - 9] !== "*" && local.length <= 4; if (!maskedForm) out.push({ kind: "email", sample: m[0] }); }
   // opaque tokens that contain a letter are ids/hashes; pure digit tokens (13-digit timestamps) are numbers, kept visible only if exactly 10 or 12 digits

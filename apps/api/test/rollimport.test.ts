@@ -7,6 +7,17 @@ const b64 = (b: Uint8Array) => btoa(String.fromCharCode(...b));
 const rows = [["A-101", "Asha Rao", "1", "Yes", "9876543210", "asha@example.com"], ["A-102", "Bimal Sen", "2", "No", "", ""], ["B-7", "Charu Das", "", "", "", ""]];
 const pdf = async (r = rows) => b64(await excelLikePdf([sheet(r)]));
 
+describe("flat list from a PDF: flat numbers are checked", () => {
+  test("a phone-shaped or e-mail-shaped flat is refused row by row (a clear message, no server error) and nothing is saved", async () => {
+    const h = await H.make(); const e = await newEvent(h); const url = `/api/events/${e.eid}/roll/import`;
+    const bad = [["A-101", "Asha Rao", "1", "Yes", "", ""], ["9876543210", "Bimal Sen", "1", "Yes", "", ""], ["a@example.com", "Charu Das", "1", "Yes", "", ""], ["10", "Dev Rao", "1", "Yes", "", ""]];
+    const p = await h.call("POST", url, { pdfBase64: await pdf(bad) }, e.org); expect(p.status).toBe(200); expect(p.body.ok).toBe(false);
+    const msgs = JSON.stringify(p.body.problems); expect(msgs).toContain("cannot look like a mobile number"); expect(p.body.problems.length).toBe(2);
+    const ok = await h.call("POST", url, { pdfBase64: await pdf([["A-101", "Asha Rao", "1", "Yes", "", ""], ["1", "Bimal", "1", "Yes", "", ""], ["2", "Charu", "1", "Yes", "", ""], ["10", "Dev", "1", "Yes", "", ""], ["101", "Eli", "1", "Yes", "", ""]]) }, e.org);
+    expect(ok.body.ok).toBe(true); expect(ok.body.flats).toBe(5);
+  });
+});
+
 describe("flat list from a PDF", () => {
   test("template downloads; preview saves nothing; confirm saves; the PDF and its hash are kept; names become holders; the log says what and why", async () => {
     const h = await H.make(); const e = await newEvent(h); const url = `/api/events/${e.eid}/roll/import`;

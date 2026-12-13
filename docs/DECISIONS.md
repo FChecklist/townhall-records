@@ -7,7 +7,7 @@
 5. **Rule packs derived by an explicit table** (`packs.ts` DERIVED) from the prose research; nulls stay null. Maharashtra quorum uses 6666 bp so that 2/3 of 9 flats is 6, not 7. A `custom-world` pack was added for any country (owner instruction).
 6. **Proxy voting:** undecided in packs where the research says "unclear" - the Organizer must decide; recommended settings choose "no proxy". Locked off for the Maharashtra pack with the law reason.
 7. **Mixed roles:** one person may hold Host and Attendance Officer; as soon as any Attendance Officer exists the Organizer/Host may not mark attendance themselves.
-8. **Attendance marked by someone other than an officer** is `independent:false`; the page then says "not independently verified" (or "only partly").
+8. **Attendance marked by someone other than an officer** is `independent:false`; the page then says "not recorded by an Attendance Monitor" (or "only partly recorded").
 9. **Voter login rate limit is per address+flat**, not per address, because a hall shares one Wi-Fi address (found while simulating 120 voters).
 10. **Payment is TEST-only and uses the central-path call shape of Corporate Bingo** when `PAY_SERVICE_KEY` is set; otherwise a local test order. Live payments are not wired.
 11. **Super console login by e-mail code only** in this build; WebAuthn is a browser feature and goes to the UI session.

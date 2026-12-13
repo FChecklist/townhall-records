@@ -36,6 +36,14 @@ Second round (coordinator audit A on c95a3c1, 13 Dec 2026):
 - Not changed: free-text fields of an official (designation, authority, note, group label) are published as typed; the Organizer must not type a name there.
 - Weak static-wiring tests were replaced by behaviour tests.
 
+Fortieth round (coordinator audit AH2, 14 Dec 2026):
+- The keyword exemption for bare 10-digit runs is dropped (it let "Contact No: 9876543210" and "Ph No. 9876543210" through): a bare run starting 6 to 9 is always flagged; runs starting 0 to 5 may pass (Membership 2026121401, Plot 1000000001). Tests for the four labelled strings.
+- One flat-number rule for the desk, the API and the roll import (flatProblem in the engine): letters, digits, space, dot, slash, hyphen, 24 characters at most, and nothing the scanner would flag as a phone number or e-mail address. The roll import reports a refused flat as a clear per-row problem and saves nothing. A flat is passed around the log's phone guard only if it passes this rule.
+- Allow-list: whole values only, and never when joined to other text by @ . _ + - (so allow "a" does not hide a@example.com). Tests: the probes are flagged; a roll with flats 1, 2, 10, 101 saves.
+- The schedule (event creation, postponement, change) keeps only the four milestones with a time and a place; extra keys sent by a client are dropped before the log.
+- The app home page says "Check-ins are recorded by an officer." and "every step is recorded in the public record"; searched apps/api/public/assets for "member present" and "validated": no other hit. Docs reworded: API.md, DECISIONS.md, the amendment spec.
+- OWNER ITEMS: the six generated site pages and make-site.ts say "Check-ins will be recorded by an officer, with the member present"; "Dated. Verified. Impossible to quietly rewrite."
+
 Thirty-ninth round (coordinator audit AH1, 14 Dec 2026):
 - Allow-list bypass closed: the scanner removes an allowed value (a registration number, a flat number) only as a WHOLE value, not inside a longer run, so "Call 9876543210 for changes" is flagged even when flats "10", "101" and "1" are allowed. Tests added (and a legitimate roll with flats 10, 101 and 1201 saves).
 - Reasons that are published (roll change and replacement, rules, extend, schedule, role swap) now go through the same 200-character cap and e-mail and phone refusal as the address-line reasons; the roll upload reason is scanned too.

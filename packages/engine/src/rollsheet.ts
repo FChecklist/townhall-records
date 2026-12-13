@@ -2,6 +2,16 @@
 // a row with a problem is reported and the Organizer must fix the sheet (or use manual entry); the roll is only changed when there are zero problems and the Organizer confirms.
 import { ROLL_HEADERS, ROLL_TEMPLATE_ID } from "./rolltemplate";
 import type { PdfRead } from "./pdftext";
+import { scanPublic } from "./masking";
+
+/** audit AH: a flat number is written into the public roll and log, so it holds letters, digits, space, dot, slash and hyphen only (24 characters at most) and never looks like a mobile number or an e-mail address. null when fine, otherwise a plain-words problem. One rule for the desk, the API and the roll import. */
+export const FLAT_RE = /^[\p{L}\p{N}][\p{L}\p{N} .\/-]{0,23}$/u;
+export function flatProblem(f: string): string | null {
+  if (f.length > 24) return "the Flat / House No is too long (24 letters at most).";
+  if (!FLAT_RE.test(f)) return "the Flat / House No can hold letters, digits, space, dot, slash and hyphen only.";
+  if (/^[6-9]\d{9}$/.test(f) || scanPublic(f).length) return "a Flat / House No cannot look like a mobile number or an e-mail address.";
+  return null;
+}
 
 export interface SheetFlat { flatNo: string; weight: number; eligible: boolean; name: string; mobile: string; email: string; sheetRow: number }
 export interface SheetProblem { row: number | null; message: string }
@@ -32,7 +42,7 @@ export function parseRollTable(r: PdfRead): SheetResult {
     if (!flatNo && !name && !w && !el && !mobile && !email) continue;
     const here = `Filled row ${sheetRow}${flatNo ? " (flat " + flatNo + ")" : ""}`; const p = (message: string) => problems.push({ row: sheetRow, message: `${here}: ${message}` });
     if (!flatNo) { p("the Flat / House No is empty."); continue; }
-    if (flatNo.length > 24) p("the Flat / House No is too long (24 letters at most).");
+    { const fp = flatProblem(flatNo); if (fp) { p(fp); continue; } }
     if (seen.has(flatNo.toLowerCase())) p(`this flat is already listed in row ${seen.get(flatNo.toLowerCase())}.`); else seen.set(flatNo.toLowerCase(), sheetRow);
     let weight = 1; if (w) { if (!/^\d{1,10}$/.test(w.replace(/[, ]/g, "")) || +w.replace(/[, ]/g, "") < 1) p(`vote weightage "${w}" is not a whole number of 1 or more.`); else weight = +w.replace(/[, ]/g, ""); }
     let eligible = true; if (el) { const e = el.toLowerCase(); if (["yes", "y", "true"].includes(e)) eligible = true; else if (["no", "n", "false"].includes(e)) eligible = false; else p(`"Can vote?" says "${el}". Choose Yes or No.`); }

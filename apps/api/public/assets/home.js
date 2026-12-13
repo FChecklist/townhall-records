@@ -1,12 +1,12 @@
 import { h, frame, app, mount, t, get, STAGES, shortCode, field, msg } from "/assets/core.js";
 await frame({ active: "/" });
 const price = await get("/api/schema").then((s) => s.priceText).catch(() => null);
-const steps = [["Rules", "Your bye-laws set the rules before anyone votes."], ["Attendance", "Check-ins are recorded by an officer with the member present."], ["Quorum", "The count of who is present is shown live."], ["Vote", "Online on the phone, on paper, or both."], ["Count", "The count is done by the system, not by a person."], ["Publish", "A signed report is published within two minutes."]];
+const steps = [["Rules", "Your bye-laws set the rules before anyone votes."], ["Attendance", "Check-ins are recorded by an officer."], ["Quorum", "The count of who is present is shown live."], ["Vote", "Online on the phone, on paper, or both."], ["Count", "The count is done by the system, not by a person."], ["Publish", "A signed report is published within two minutes."]];
 const find = h("input", { type: "text", id: "code", placeholder: "e.g. the event link or code", "aria-label": "Event code" });
 mount(app(),
   h("section", { class: "hero" }, h("div", { class: "eyebrow", style: "color:var(--gold2)" }, t("Rules · Attendance · Quorum · Vote · Count · Publish")),
     h("h1", null, t("Order in every meeting."), h("br"), h("em", null, t("Proof in every vote."))),
-    h("p", null, t("Specialized software for the meetings and elections of your society, association, HOA, AOA or RWA. Members vote on their phone or on paper, following the same steps as your real process. Every rule can be configured as needed, and every step is validated, authenticated and auditable.")),
+    h("p", null, t("Specialized software for the meetings and elections of your society, association, HOA, AOA or RWA. Members vote on their phone or on paper, following the same steps as your real process. Every rule can be configured as needed, and every step is recorded in the public record.")),
     h("div", { class: "row" }, h("a", { class: "btn gold big", href: "/start/" }, t("Start a meeting or election")), h("a", { class: "btn ghost big", style: "color:#fff;border-color:#fff", href: "/help/" }, t("See how it works")))),
   h("div", { class: "grid g2", style: "margin-top:26px" },
     h("div", { class: "card" }, h("h3", null, t("Join an event")), h("p", { class: "muted" }, t("Voters: use the link your society sent you. Or type the event code to see the notice and the result.")),

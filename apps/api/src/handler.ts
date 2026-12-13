@@ -6,7 +6,7 @@ import {
   type Bytes, BRAND, journeyFor, OFFICIAL_GROUPS, OFFICIAL_GROUP_IDS, OUTCOMES, REASON_CODES, REASON_IDS, postponeQuote, anyOfficer, ROLE_LIMITS, roleCounts, appointProblem, missingChecks, geoFlags, buildRollTemplateXlsx, readPdfTable, parseRollTable, diffRoll, type SheetFlat, HANDSHAKE_MAX_TRIES, HANDSHAKE_TTL_MS, codeHash, openLink, voterConfirm, monitorConfirm, type Handshake, hmacHex, newSerial, paperToken, parsePaperToken, paperLayout, renderPaperSvg, LANGUAGES, coverage, dictionary, isLang, playbook,
   defaultSchedule, validateSchedule, type Schedule, TERMS_VERSION, TERMS_TEXT, termsSha256, priceFor, isCountry, formatPrice, renderReportPdf, pdfSha256, extractSeal, normalizeBallotDesign, defaultBallotDesign, ballotInstruction, type Actor,
   CUSTOM_WORLD_PACK, OPTIONS, PARAMS, RuleError, aesDecrypt, aesEncrypt, applyRecommended, b64url, buildReportModel, canAmendPoint, canChangeRoll, canChangeRule, canDo, canVote, cloneTemplate,
-  deriveKey32, ATTENDANCE_CHECKS, scanPublic, effectiveWeight, extractData, fromB64url, issuePasscode, loadAllPacks, maskEmail, maskName, maskPhone, newRuleSet, parseMajority, progressOf, proxyAllowed, randomHex, renderReportHtml,
+  deriveKey32, ATTENDANCE_CHECKS, flatProblem, cleanSchedule, scanPublic, effectiveWeight, extractData, fromB64url, issuePasscode, loadAllPacks, maskEmail, maskName, maskPhone, newRuleSet, parseMajority, progressOf, proxyAllowed, randomHex, renderReportHtml,
   sealReport, setOption, validateBallot, canonical, verifyReportHtml, verifyEmbedded, validateParam, verifyPasscode, LOGIN_TTL_MS, sha256Hex, type EnginePack, type EventState, type PointDef, type RuleSet, type Json, type Role,
 } from "../../../packages/engine/src";import { agendaPayload, openPointPayload, receiptOf, resultPayload, sealBoxPayload, type BoxBallot } from "../../../packages/engine/src/commands";
 import { verifyChain } from "../../../packages/engine/src";
@@ -243,7 +243,7 @@ route("POST", "/api/events", async (c) => {
   const country = (isCountry(b.country) ? b.country : pack.jurisdiction.split("-")[0]!).toUpperCase();
   if (!isCountry(country)) throw err(400, "bad_country", "Please choose the country of the society (two letters, for example IN or US).");
   const scheduledMs = int(b.schedule?.start?.atMs ?? b.scheduledMs, "scheduledMs", c.now - 86_400_000, c.now + 3 * 366 * 86_400_000);
-  let schedule: Schedule = b.schedule ?? defaultSchedule(scheduledMs, str(b.venue, "venue", 2, 200));
+  let schedule: Schedule = (b.schedule ? cleanSchedule(b.schedule) : null) ?? defaultSchedule(scheduledMs, str(b.venue, "venue", 2, 200));
   { const sv = validateSchedule(schedule); if (sv) throw err(400, "bad_schedule", sv); }
   const title = str(b.title ?? tpl?.title, "title", 3, 120), venue = str(b.venue, "venue", 2, 200), timezone = optStr(b.timezone ?? tpl?.timezone, "timezone", 60) || "UTC";
 
@@ -399,9 +399,8 @@ async function guardedVerify(c: Ctx, kind: string, subjectKey: string, a: Parame
 /** True once the report is published: from then on the chain accepts only a few entry types (migrations 0004 and 0009), so sign-in bookkeeping is not appended (the request audit already records every sign-in). */
 /** A flat number from the path: a malformed %-escape is a 400, never a 500. */
 /** audit AG: a flat number is written into the public log and the roll, so it is limited to letters, digits, space, dot, slash and hyphen (24 characters at most), wherever it comes from. */
-const FLAT_RE = /^[\p{L}\p{N}][\p{L}\p{N} .\/-]{0,23}$/u;
-const flatStr = (v: unknown, name: string): string => { const f = str(v, name, 1, 24); if (!FLAT_RE.test(f)) throw err(400, "bad_flat", "A flat number can hold letters, digits, space, dot, slash and hyphen only."); if (/^[6-9]\d{9}$/.test(f)) throw err(400, "bad_flat", "A flat number cannot look like a mobile number."); return f; };
-const decFlat = (s: string) => { let f: string; try { f = decodeURIComponent(s); } catch { throw err(400, "no_flat", "That flat is not on the list."); } if (!FLAT_RE.test(f) || /^[6-9]\d{9}$/.test(f)) throw err(400, "no_flat", "That flat is not on the list."); return f; };
+const flatStr = (v: unknown, name: string): string => { const f = str(v, name, 1, 24); if (flatProblem(f)) throw err(400, "bad_flat", "A flat number can hold letters, digits, space, dot, slash and hyphen only, and cannot look like a mobile number."); return f; };
+const decFlat = (s: string) => { let f: string; try { f = decodeURIComponent(s); } catch { throw err(400, "no_flat", "That flat is not on the list."); } if (flatProblem(f)) throw err(400, "no_flat", "That flat is not on the list."); return f; };
 const published = async (c: Ctx, eid: string) => !!(await c.db.prepare("SELECT 1 x FROM reports WHERE event_id=?").bind(eid).first());
 /** True when no attendance or sign-in bookkeeping may be written any more: the report is published, or the event is closed, cancelled or suspended. */
 const eventClosed = async (c: Ctx, eid: string) => { if (await published(c, eid)) return true; const es = await c.db.prepare("SELECT status FROM event_status WHERE event_id=? ORDER BY id DESC LIMIT 1").bind(eid).first<{ status: string }>(); return !!es && ["closed", "cancelled", "suspended"].includes(es.status); };
@@ -665,7 +664,7 @@ route("POST", "/api/events/:id/intent", async (c, m) => {
   const { codes, reason } = cleanReasons(c.body); if (action !== "complete" && !codes.length && !reason) throw err(400, "reason_needed", "Tick at least one reason, or write one.");
   let newSchedule: Schedule | undefined; let quote: ReturnType<typeof postponeQuote> | null = null;
   if (action === "postpone") {
-    newSchedule = c.body.newSchedule as Schedule; const why = validateSchedule(newSchedule); if (why) throw err(400, "bad_schedule", why);
+    newSchedule = cleanSchedule(c.body.newSchedule); const why = validateSchedule(newSchedule); if (why) throw err(400, "bad_schedule", why);
     if (newSchedule.start.atMs <= c.now) throw err(400, "past_date", "The new date and time must be in the future.");
     quote = postponeQuote(st.created!.kind, st.created!.country, st.created!.schedule.start.atMs, c.now, st.postponements.filter((x) => x.phase === "after_start").length);
   }
@@ -1130,7 +1129,7 @@ route("POST", "/api/events/:id/start", async (c, m) => {
 route("PUT", "/api/events/:id/schedule", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "edit_setup"); const st = await tx.st();
   if (st.status === "live" || st.status === "closed") throw err(403, "frozen", "The schedule can no longer be changed once the event has started.");
-  const schedule = c.body.schedule as Schedule; const why = validateSchedule(schedule); if (why) throw err(400, "bad_schedule", why);
+  const schedule = cleanSchedule(c.body.schedule); const why = validateSchedule(schedule); if (why) throw err(400, "bad_schedule", why);
   const reason = publicReason(c.body.reason, 3);
   await tx.add("schedule_set", ENTRY_ACTOR(st, pid), { schedule: schedule as any, reason, old: st.created!.schedule as any });
   await tx.commit([c.db.prepare("INSERT INTO event_rules(event_id,scope,param,value_json,rev,changed_by,reason,log_seq,at_ms) VALUES(?,?,?,?,?,?,?,?,?)").bind(tx.eid, "event", "schedule", JSON.stringify(schedule), st.scheduleChanges.length + 2, pid, reason, tx.entries.length, c.now)]);
