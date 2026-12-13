@@ -76,7 +76,7 @@ describe("0.3.9: member notices have their own pool and go out once an hour", ()
     const staffBefore = (h.raw.query("SELECT COALESCE(n,0) n FROM mail_counter WHERE provider='outbox'").get() as any)?.n ?? 0;
     const r = await ok(basics(h, e.eid, { venue: "Garden lawn" }, e.org)); expect(r.body.mailed).toBe(0); expect(r.body.mailFailed).toBe(3);
     expect((h.raw.query("SELECT COALESCE(n,0) n FROM mail_counter WHERE provider='outbox'").get() as any)?.n ?? 0).toBe(staffBefore);
-    const c0 = codeMails(h); await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: ORG.email }, undefined, "5.5.5.5"); expect(codeMails(h)).toBe(c0 + 1);
+    const c0 = codeMails(h); await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.org" }, undefined, "5.5.5.5"); expect(codeMails(h)).toBe(c0 + 1);
   });
   test("a second edit inside the hour sends no second notice; an edit an hour later does", async () => {
     const { h, e } = await world(); await ok(h.call("POST", `/api/events/${e.eid}/agenda/publish`, {}, e.org));
@@ -86,7 +86,7 @@ describe("0.3.9: member notices have their own pool and go out once an hour", ()
   });
   test("in production the mails go out after the answer (queued) and each member is mailed once", async () => {
     const { h, e } = await world(); await ok(h.call("POST", `/api/events/${e.eid}/agenda/publish`, {}, e.org)); const { handle } = await import("../src/handler"); const pending: Promise<unknown>[] = [];
-    const login = (await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: ORG.email }, undefined, "6.6.6.6")); void login;
+    const login = (await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.org" }, undefined, "6.6.6.6")); void login;
     const res = await handle(new Request(`http://localhost/api/events/${e.eid}/basics`, { method: "PUT", headers: { "content-type": "application/json", "x-device-id": "device-test-00000001", authorization: "Bearer " + e.org }, body: JSON.stringify({ venue: "Garden lawn" }) }), h.env, h.now, { waitUntil: (p) => { pending.push(p); } });
     const body: any = await res.json(); expect(body.queued).toBe(true); expect(sent(h).length).toBe(0); await Promise.all(pending); expect(sent(h).length).toBe(3);
   });
