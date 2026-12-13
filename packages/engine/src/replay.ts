@@ -8,7 +8,7 @@ import { defaultBallotDesign, normalizeBallotDesign } from "./ballot";
 import { roleCounts, roleLimitProblem } from "./attendance";
 import { describeAction, OFFICIAL_GROUP_IDS, REASON_IDS, postponeQuote, type Outcome, type PostponePhase } from "./lifecycle";
 import { defaultSchedule, validateSchedule, type Schedule } from "./schedule";
-import { aggregate, computeQuorum, effectiveWeight, secretMin, tallyAgg, type Aggregate, type Flat, type PointDef, type PointTally, type QuorumResult } from "./tally";
+import { aggregate, computeQuorum, effectiveWeight, secretMin, splitMin, tallyAgg, type Aggregate, type Flat, type PointDef, type PointTally, type QuorumResult } from "./tally";
 
 export type EventStatus = "setup" | "agenda_published" | "live" | "postponed" | "closed" | "suspended";
 export type Role = "organizer" | "host" | "attendance_officer";
@@ -85,7 +85,7 @@ export function aggregateFor(s: EventState, pr: PointRun): Aggregate {
   if (pr.def.secret) {
     if (!seal) return { n: 0, castWeight: 0, perOption: Object.fromEntries(pr.def.options.map((o) => [o, { weight: 0, count: 0 }])), split: null };
     if (seal.n < secretMin(rules)) return { n: seal.n, castWeight: seal.castWeight, perOption: Object.fromEntries(pr.def.options.map((o) => [o, { weight: 0, count: 0 }])), split: null, withheld: true }; // below the minimum: turnout only, whatever the entry says
-    return { n: seal.n, castWeight: seal.castWeight, perOption: seal.counts, split: seal.split };
+    return { n: seal.n, castWeight: seal.castWeight, perOption: seal.counts, split: seal.n >= 2 * splitMin(rules) ? seal.split : null }; // a split needs the minimum on EACH side, so at least twice that many ballots: a stored split below that is ignored (and the result then no longer matches)
   }
   const led = s.ledger.get(pr.def.pointId) ?? new Map();
   const rows = [...led.entries()].map(([flatNo, v]) => ({ choices: v.choices ?? [], weight: flatWeight(s, rules, flatNo), kind: v.kind }));
@@ -272,6 +272,7 @@ export async function replayLog(entries: SignedEntry[]): Promise<EventState> {
         } else if (p.castWeight !== wsum) bad(seq, "ballot box weight does not match the flats that voted");
         if ((p.receipts as string[]).length !== p.n) bad(seq, "receipt list length does not match");
         if (pt.def.secret && p.n < secretMin(rules) && (Object.values((p.counts ?? {}) as Record<string, { weight: number; count: number }>).some((v) => v.weight !== 0 || v.count !== 0) || p.split)) bad(seq, "counts were published for a secret box below the minimum"); // a box this small would show how a flat voted
+        if (p.split && p.n < 2 * splitMin(rules)) bad(seq, "a proxy split was published for a box below the minimum"); // would show who among a few ballots was a proxy
         s.seals.set(p.pointId, { n: p.n, receipts: p.receipts, counts: p.counts, castWeight: p.castWeight, digest: p.digest, split: p.split ?? null, paper }); break;
       }
       case "result_computed": {

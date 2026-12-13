@@ -26,7 +26,7 @@ export async function build(h: H, state: State, kind: "meeting" | "election", wi
   }
   if (state === "closed") { await ok(h.call("POST", `/api/events/${e.eid}/points/${e.pointId}/close`, {}, e.org)); await ok(h.call("POST", `/api/events/${e.eid}/close`, {}, e.org)); }
   // a second event whose Organizer is a "foreign" role here
-  const other = await h.call("POST", "/api/events", { kind: "meeting", eventType: "agm", title: "Another society", venue: "Hall", scheduledMs: h.now + 10 * DAY, packId: "in-up-aoa", country: "IN", useRecommended: true, society: { name: "Blue Park", address: "1 Road", registrationNo: "R/1", kind: "AOA" }, organizer: { name: "Other Organizer", email: "other.org@example.org", phone: "9000000009" }, turnstile: "test-ok" });
-  const ov = await h.call("POST", "/api/auth/verify", { eventId: other.body.eventId, personId: other.body.personId, code: h.codeFor("other.org@example.org") }); tokens.foreign = ov.body.token;
+  const other = await h.call("POST", "/api/events", { kind: "meeting", eventType: "agm", title: "Another society", venue: "Hall", scheduledMs: h.now + 10 * DAY, packId: "in-up-aoa", country: "IN", useRecommended: true, society: { name: "Blue Park", address: "1 Road", registrationNo: "R/1", kind: "AOA" }, organizer: { name: "Other Organizer", email: "other.org@example.com", phone: "9000000009" }, turnstile: "test-ok" });
+  const ov = await h.call("POST", "/api/auth/verify", { eventId: other.body.eventId, personId: other.body.personId, code: h.codeFor("other.org@example.com") }); tokens.foreign = ov.body.token;
   return { ctx, tokens, pids, h };
 }

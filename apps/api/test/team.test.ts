@@ -6,7 +6,7 @@ import { H, getLog, newEvent, flatsOf } from "./harness";
 
 const b64 = (b: Uint8Array) => btoa(String.fromCharCode(...b));
 const JPEG = b64(new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]));
-let n = 0; const person = () => { n++; return { name: "Person Number" + n, email: `person${n}@example.org`, phone: "98" + String(10000000 + n) }; };
+let n = 0; const person = () => { n++; return { name: "Person Number" + n, email: `person${n}@example.com`, phone: "98" + String(10000000 + n) }; };
 const add = (h: H, eid: string, org: string, role: string, extra: Record<string, unknown> = {}) => h.call("POST", `/api/events/${eid}/people`, { ...person(), role, ...extra }, org);
 
 describe("limits (pure)", () => {
@@ -48,7 +48,7 @@ describe("photo of the attendee", () => {
   async function ready(opts: Record<string, boolean> = { attendance_photo: true }) {
     const h = await H.make(); const e = await newEvent(h); await h.call("PUT", `/api/events/${e.eid}/roll`, { flats: flatsOf(4) }, e.org);
     expect((await h.call("PUT", `/api/events/${e.eid}/options`, { options: opts }, e.org)).status).toBe(200);
-    const mon = await add(h, e.eid, e.org, "attendance_officer"); const v = await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: mon.body.personId, code: h.codeFor(`person${n}@example.org`) });
+    const mon = await add(h, e.eid, e.org, "attendance_officer"); const v = await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: mon.body.personId, code: h.codeFor(`person${n}@example.com`) });
     await h.call("POST", `/api/events/${e.eid}/points`, { kind: "resolution", title: "Approve the accounts", secret: false }, e.org);
     const pay = await h.call("POST", `/api/events/${e.eid}/pay`, {}, e.org); await h.call("POST", "/api/pay/test-confirm", { eventId: e.eid, paymentId: pay.body.paymentId }, e.org);
     expect((await h.call("POST", `/api/events/${e.eid}/agenda/publish`, {}, e.org)).status).toBe(200);

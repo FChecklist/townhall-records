@@ -44,9 +44,9 @@ export class H {
   count(sql: string, ...a: any[]): number { return (this.raw.query(sql).get(...a) as any).c; }
 }
 
-export const ORG = { name: "Rajat Agarwal", email: "rajat.agarwal@example.org", phone: "9876543210" };
-export const HOSTP = { name: "Neha Gupta", email: "neha.gupta@example.org", phone: "9123456780" };
-export const OFFP = { name: "Sunil Verma", email: "sunil.verma@example.org", phone: "9988776655" };
+export const ORG = { name: "Rajat Agarwal", email: "rajat.agarwal@example.com", phone: "9876543210" };
+export const HOSTP = { name: "Neha Gupta", email: "neha.gupta@example.com", phone: "9123456780" };
+export const OFFP = { name: "Sunil Verma", email: "sunil.verma@example.com", phone: "9988776655" };
 /** What must never be public. ONE universal rule (owner directive 2026-10-24): on the public page, PDF, log and every public answer, nobody is shown in full, staff included. */
 export const PRIVATE = [ORG, HOSTP, OFFP].flatMap((p) => [p.name, p.email, p.phone, ...p.name.split(" ")]);
 /** Kept so older tests compile: nothing is public in full any more. */

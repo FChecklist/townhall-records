@@ -87,7 +87,7 @@ describe("static and public pages: every state x page x language x viewport", ()
       expect(text).toContain("Annual General Meeting");
       expect(text).not.toMatch(BAD_TEXT); expect(pg.consoleErrors).toEqual([]); expect(errors).toEqual([]);
       for (const v of PRIVATE) expect(text).not.toContain(v);
-      for (const v of ["owner1@example.org", "9876543210", "Owner Number"]) expect(text).not.toContain(v);
+      for (const v of ["owner1@example.com", "9876543210", "Owner Number"]) expect(text).not.toContain(v);
       if (route === "e") expect(pg.qa(".stages").length).toBeGreaterThan(0);
       pg.done();
     });

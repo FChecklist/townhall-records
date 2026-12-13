@@ -72,7 +72,7 @@ describe("postponing", () => {
     const token = second.c.body.payPath.replace("/pay/", "");
     const view = await ok(h.call("GET", `/api/pay/link/${token}`)); expect(view.body).toMatchObject({ purpose: "reschedule", amountMinor: 24_950, currency: "INR", paid: false }); expect(view.body.event.title).toBeTruthy();
     expect((await h.call("GET", `/api/pay/link/${token}x`)).status).toBe(404);
-    await ok(h.call("POST", `/api/pay/link/${token}/payer`, { name: "Neha Gupta", email: "neha.gupta@example.org" })); // a different person pays, no sign-in
+    await ok(h.call("POST", `/api/pay/link/${token}/payer`, { name: "Neha Gupta", email: "neha.gupta@example.com" })); // a different person pays, no sign-in
     await ok(h.call("POST", `/api/pay/link/${token}/test-pay`, {}));
     const log = await getLog(h, e.eid); const pp = log.entries.filter((x) => x.entry.type === "event_postponed"); expect(pp.length).toBe(2); expect((pp[1]!.entry.payload as any).feeMinor).toBe(24_950);
     expect((await h.call("GET", `/api/events/${e.eid}`)).body.model.status).toBe("postponed");

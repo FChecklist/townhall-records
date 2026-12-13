@@ -5,7 +5,7 @@ import { COLX, excelLikePdf, sheet, type Cell } from "./pdfmaker";
 
 const te = new TextEncoder();
 
-const good = [["A-101", "Asha Rao", "1", "Yes", "9876543210", "asha@example.org"], ["A-102", "Bimal Sen", "2", "No", "", ""], ["B-7", "", "", "", "", ""]];
+const good = [["A-101", "Asha Rao", "1", "Yes", "9876543210", "asha@example.com"], ["A-102", "Bimal Sen", "2", "No", "", ""], ["B-7", "", "", "", "", ""]];
 
 describe("template", () => {
   test("xlsx is a valid stored zip with the title, headings, dropdown and print setup", () => {
@@ -21,7 +21,7 @@ describe("reading the saved-as-PDF sheet", () => {
     test(`flats, weights, Yes/No, blanks - ${name}`, async () => {
       const tb = await readPdfTable(await excelLikePdf([sheet(good)], opt)); if (process.env.DBG) console.log(JSON.stringify(tb)); const r = parseRollTable(tb);
       expect(r.problems).toEqual([]); expect(r.ok).toBe(true); expect(r.flats.length).toBe(3);
-      expect(r.flats[0]).toMatchObject({ flatNo: "A-101", name: "Asha Rao", weight: 1, eligible: true, mobile: "9876543210", email: "asha@example.org" });
+      expect(r.flats[0]).toMatchObject({ flatNo: "A-101", name: "Asha Rao", weight: 1, eligible: true, mobile: "9876543210", email: "asha@example.com" });
       expect(r.flats[1]).toMatchObject({ flatNo: "A-102", weight: 2, eligible: false }); expect(r.flats[2]).toMatchObject({ flatNo: "B-7", weight: 1, eligible: true });
       expect(r.totalWeight).toBe(2); expect(r.eligibleCount).toBe(2);
     });

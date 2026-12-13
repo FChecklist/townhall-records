@@ -40,7 +40,7 @@ describe("passcodes through the API", () => {
     const h = await H.make(); const e = await liveEvent(h);
     const c = await h.call("POST", `/api/events/${e.eid}/passcodes/voter`, { flatNo: "A-103" }, e.off.token);
     const asStaff = await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: c.body.code }); expect(asStaff.status).toBe(401);
-    await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.org", turnstile: "test-ok" });
+    await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.com", turnstile: "test-ok" });
     const loginCode = h.codeFor(ORG.email);
     const asVoter = await h.call("POST", "/api/vote/login", { eventId: e.eid, flatNo: "A-103", code: loginCode, turnstile: "test-ok" }); expect(asVoter.status).toBe(401);
   });
@@ -62,8 +62,8 @@ describe("passcodes through the API", () => {
   });
   test("login requests are rate limited per person, and need Turnstile", async () => {
     const h = await H.make({ TURNSTILE_SITE_KEY: "test-site-key", TURNSTILE_SECRET: "test-secret" }); const e = await newEvent(h);
-    expect((await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.org" })).status).toBe(403); // no Turnstile token
-    let last = 0; for (let i = 0; i < 7; i++) last = (await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.org", turnstile: "test-ok" }, undefined, "9.9.9.9")).status; // one client (the limit is per client since 0.3.9)
+    expect((await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.com" })).status).toBe(403); // no Turnstile token
+    let last = 0; for (let i = 0; i < 7; i++) last = (await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.com", turnstile: "test-ok" }, undefined, "9.9.9.9")).status; // one client (the limit is per client since 0.3.9)
     expect(last).toBe(429);
   });
 });
@@ -287,7 +287,7 @@ describe("privacy: nothing personal in public output", () => {
   });
   test("the private store is encrypted: no plaintext e-mail in private_contacts; contacts readable only by verified staff, and each read is logged", async () => {
     const h = await H.make(); const e = await liveEvent(h);
-    expect(JSON.stringify(h.raw.query("SELECT * FROM private_contacts").all())).not.toContain("example.org");
+    expect(JSON.stringify(h.raw.query("SELECT * FROM private_contacts").all())).not.toContain("example.com");
     expect(JSON.stringify(h.raw.query("SELECT * FROM private_evidence").all())).not.toContain("Owner");
     const r = await h.call("GET", `/api/events/${e.eid}/contacts`, undefined, e.org);
     expect(r.status).toBe(200); expect(r.body.contacts.some((c: any) => c.email === ORG.email)).toBe(true);
@@ -405,9 +405,9 @@ describe("platform: payments, mail quota, abuse limits, super console", () => {
   test("MAIL QUOTA: when the daily limit is reached new events are refused with a clear state and the console shows it", async () => {
     const h = await H.make({ MAIL_DAILY_LIMIT: "2" });
     await newEvent(h); // 1 mail
-    const e2 = await h.call("POST", "/api/events", { kind: "meeting", eventType: "agm", title: "AGM 2", venue: "Hall", scheduledMs: h.now + 9 * DAY, packId: "in-up-aoa", society: { name: "Sky Two", address: "Addr 2", registrationNo: "R2", kind: "AOA" }, organizer: { name: "Second Org", email: "second@example.org" }, turnstile: "test-ok" });
+    const e2 = await h.call("POST", "/api/events", { kind: "meeting", eventType: "agm", title: "AGM 2", venue: "Hall", scheduledMs: h.now + 9 * DAY, packId: "in-up-aoa", society: { name: "Sky Two", address: "Addr 2", registrationNo: "R2", kind: "AOA" }, organizer: { name: "Second Org", email: "second@example.com" }, turnstile: "test-ok" });
     expect(e2.status).toBe(201); // 2nd mail
-    const e3 = await h.call("POST", "/api/events", { kind: "meeting", eventType: "agm", title: "AGM 3", venue: "Hall", scheduledMs: h.now + 9 * DAY, packId: "in-up-aoa", society: { name: "Sky Three", address: "Addr 3", registrationNo: "R3", kind: "AOA" }, organizer: { name: "Third Org", email: "third@example.org" }, turnstile: "test-ok" });
+    const e3 = await h.call("POST", "/api/events", { kind: "meeting", eventType: "agm", title: "AGM 3", venue: "Hall", scheduledMs: h.now + 9 * DAY, packId: "in-up-aoa", society: { name: "Sky Three", address: "Addr 3", registrationNo: "R3", kind: "AOA" }, organizer: { name: "Third Org", email: "third@example.com" }, turnstile: "test-ok" });
     expect(e3.status).toBe(503); expect(e3.body.error).toBe("mail_quota_reached");
     expect(h.count("SELECT COUNT(*) c FROM events")).toBe(2); // nothing half-created
   });
@@ -415,11 +415,11 @@ describe("platform: payments, mail quota, abuse limits, super console", () => {
     const sent: string[] = []; const second = { name: "second", send: async (to: string) => { sent.push(to); return true; } };
     const h = await H.make({ MAIL_DAILY_LIMIT: "1", MAILER2: second });
     await newEvent(h).catch(() => {}); // first mail uses the outbox provider
-    const r = await h.call("POST", "/api/events", { kind: "meeting", eventType: "agm", title: "AGM 2", venue: "Hall", scheduledMs: h.now + 9 * DAY, packId: "in-up-aoa", society: { name: "Sky Two", address: "Addr 2", registrationNo: "R2", kind: "AOA" }, organizer: { name: "Second Org", email: "second@example.org" }, turnstile: "test-ok" });
-    expect(r.status).toBe(201); expect(sent).toEqual(["second@example.org"]);
+    const r = await h.call("POST", "/api/events", { kind: "meeting", eventType: "agm", title: "AGM 2", venue: "Hall", scheduledMs: h.now + 9 * DAY, packId: "in-up-aoa", society: { name: "Sky Two", address: "Addr 2", registrationNo: "R2", kind: "AOA" }, organizer: { name: "Second Org", email: "second@example.com" }, turnstile: "test-ok" });
+    expect(r.status).toBe(201); expect(sent).toEqual(["second@example.com"]);
   });
   test("event creation is rate limited per IP and needs Turnstile", async () => {
-    const h = await H.make({ TURNSTILE_SITE_KEY: "test-site-key", TURNSTILE_SECRET: "test-secret" }); const mk = (ip: string, t?: string) => h.call("POST", "/api/events", { kind: "meeting", eventType: "agm", title: "AGM", venue: "Hall", scheduledMs: h.now + 9 * DAY, packId: "custom-world", country: "IN", society: { name: "Sky Heights", address: "Addr 1", registrationNo: "R1", kind: "AOA" }, organizer: { name: "Some Body", email: "a@example.org" }, ...(t ? { turnstile: t } : {}) }, undefined, ip);
+    const h = await H.make({ TURNSTILE_SITE_KEY: "test-site-key", TURNSTILE_SECRET: "test-secret" }); const mk = (ip: string, t?: string) => h.call("POST", "/api/events", { kind: "meeting", eventType: "agm", title: "AGM", venue: "Hall", scheduledMs: h.now + 9 * DAY, packId: "custom-world", country: "IN", society: { name: "Sky Heights", address: "Addr 1", registrationNo: "R1", kind: "AOA" }, organizer: { name: "Some Body", email: "a@example.com" }, ...(t ? { turnstile: t } : {}) }, undefined, ip);
     expect((await mk("5.5.5.5")).status).toBe(403);
     for (let i = 0; i < 5; i++) expect((await mk("6.6.6.6", "test-ok")).status).toBe(201);
     expect((await mk("6.6.6.6", "test-ok")).status).toBe(429);

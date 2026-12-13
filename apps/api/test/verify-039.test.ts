@@ -3,7 +3,7 @@
 // the public page, public log and public JSON show masked names; the public check runs on the server over the raw chain and says the record is intact.
 // Nothing here makes a test pass by showing a real name publicly.
 import { describe, expect, test } from "bun:test";
-import { verifyReportHtml, scanPublic, extractData } from "../../../packages/engine/src";
+import { verifyReportHtml, scanPublic, extractData, replayLog, type SignedEntry } from "../../../packages/engine/src";
 import { maskName } from "../../../packages/engine/src/masking";
 import { H, HOSTP, OFFP, appointVerified, setup } from "./harness";
 
@@ -109,9 +109,9 @@ describe("0.3.9 audit F1: signing in after the report is published", () => {
   const entries = (h: H, eid: string) => h.count("SELECT COUNT(*) c FROM log_entries WHERE event_id=?", eid);
   test("staff request a code and sign in (no 500), nothing is added to the chain, known and unknown get the same answer", async () => {
     const h = await H.make(); const e = await closedWithOfficial(h); const n0 = entries(h, e.eid);
-    const k = await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.org" }, undefined, "1.2.3.4"), u = await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: "p_nobody00000000" }, undefined, "1.2.3.5");
+    const k = await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.com" }, undefined, "1.2.3.4"), u = await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: "p_nobody00000000" }, undefined, "1.2.3.5");
     expect(k.status).toBe(200); expect(u.status).toBe(200); expect(k.body).toEqual(u.body);
-    const v = await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: h.codeFor("rajat.agarwal@example.org") }, undefined, "1.2.3.6"); expect(v.status).toBe(200);
+    const v = await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: h.codeFor("rajat.agarwal@example.com") }, undefined, "1.2.3.6"); expect(v.status).toBe(200);
     expect(entries(h, e.eid)).toBe(n0);
     expect((await h.call("GET", `/api/events/${e.eid}/report/original`, undefined, v.body.token)).status).toBe(200); // the original download is reachable again after a fresh sign-in
   });
@@ -180,5 +180,23 @@ describe("0.3.9 X-01: the minimum is law", () => {
       const data = (await h.call("GET", `/api/r/${e.eid}/data`)).body; const sealed = data.log.find((x: any) => x.entry.type === "ballot_box_sealed").entry.payload;
       expect(Object.values(sealed.counts as Record<string, { weight: number; count: number }>).every((v) => v.weight === 0 && v.count === 0)).toBe(true);
     } finally { if (keep !== undefined) g.AOA_SECRET_MIN = keep; }
+  });
+});
+
+describe("0.3.9 replay: a proxy split below the floor is rejected", () => {
+  test("a stored split on a box of 5 ballots makes the replay report a problem; the untouched log replays clean", async () => {
+    const g = globalThis as { AOA_SECRET_MIN?: number }; g.AOA_SECRET_MIN = 5;
+    try {
+      const h = await H.make({ SECRET_MIN_ROLL: "0" }); const e = await setup(h, { flats: 6, secret: true }); const off = await appointVerified(h, e, OFFP, "attendance_officer");
+      await h.call("POST", `/api/events/${e.eid}/agenda/publish`, {}, e.org); await h.call("POST", `/api/events/${e.eid}/start`, {}, e.org);
+      for (let i = 0; i < 6; i++) await h.call("POST", `/api/events/${e.eid}/attendance`, { flatNo: `A-${101 + i}`, attendeeName: "Owner " + i, mode: "physical", method: "visual" }, off.token);
+      await h.call("POST", `/api/events/${e.eid}/points/${e.pointId}/open`, { minutes: 20 }, e.org);
+      for (let i = 0; i < 5; i++) { const flat = `A-${101 + i}`; const c = await h.call("POST", `/api/events/${e.eid}/passcodes/voter`, { flatNo: flat }, off.token); const l = await h.call("POST", "/api/vote/login", { eventId: e.eid, flatNo: flat, code: c.body.code, turnstile: "test-ok" }); await h.call("POST", "/api/vote/cast", { pointId: e.pointId, choices: ["yes"] }, l.body.token); }
+      await h.call("POST", `/api/events/${e.eid}/close`, {}, e.org);
+      const entries = (h.raw.query("SELECT entry_json, hash, sig FROM log_entries WHERE event_id=? ORDER BY seq").all(e.eid) as any[]).map((r) => ({ entry: JSON.parse(r.entry_json), hash: r.hash, sig: r.sig }) as SignedEntry);
+      expect((await replayLog(entries)).problems).toEqual([]);
+      const bad = entries.map((x) => (x.entry.type === "ballot_box_sealed" ? { ...x, entry: { ...x.entry, payload: { ...(x.entry.payload as object), split: { official: { yes: 4 }, proxy: { yes: 1 } } } } } : x)) as SignedEntry[];
+      expect((await replayLog(bad)).problems.some((p) => /proxy split/.test(p))).toBe(true);
+    } finally { g.AOA_SECRET_MIN = 0; }
   });
 });

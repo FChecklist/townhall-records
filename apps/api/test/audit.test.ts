@@ -33,8 +33,8 @@ describe("terms and conditions: everyone ticks the box", () => {
   });
   test("an appointed Host/Officer must tick before their code is accepted, and the refused tick does NOT use the code up", async () => {
     const h = await H.make(); const e = await setup(h);
-    const r = await h.call("POST", `/api/events/${e.eid}/people`, { name: "Sunil Verma", email: "sunil.verma@example.org", role: "attendance_officer" }, e.org);
-    const code = h.codeFor("sunil.verma@example.org");
+    const r = await h.call("POST", `/api/events/${e.eid}/people`, { name: "Sunil Verma", email: "sunil.verma@example.com", role: "attendance_officer" }, e.org);
+    const code = h.codeFor("sunil.verma@example.com");
     const no = await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: r.body.personId, code, acceptTerms: false });
     expect(no.status).toBe(400); expect(no.body.error).toBe("terms_required");
     const yes = await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: r.body.personId, code }); // same code, now ticked

@@ -18,20 +18,20 @@ describe("one universal masking rule", () => {
     const page = (await h.call("GET", `/api/r/${e.eid}`)).text; const everything = page + (await h.call("GET", `/api/events/${e.eid}/log`)).text + JSON.stringify((await h.call("GET", `/api/events/${e.eid}`)).body);
     for (const p of [ORG, HOSTP, OFFP]) for (const secret of [p.email, p.phone, p.name, ...p.name.split(" ")]) expect(everything).not.toContain(secret);
     expect(page).toContain("Raj****** Aga******"); expect(page).toContain("Neh****** Gup******"); expect(page).toContain("Sun****** Ver******");
-    expect(page).toContain("********rwal@example.org");
+    expect(page).toContain("********rwal@example.com");
     expect(scanPublic(page, { allow: ["REG/2020/118"], forbidden: PRIVATE })).toEqual([]);
   });
-  test("a flat holder is hidden the same way: Mee****** Kri******, ********hnan@example.org, ******5678", async () => {
+  test("a flat holder is hidden the same way: Mee****** Kri******, ********hnan@example.com, ******5678", async () => {
     const h = await H.make(); const e = await newEvent(h); await ok(h.call("PUT", `/api/events/${e.eid}/roll`, { flats: flatsOf(2) }, e.org));
-    await ok(h.call("POST", `/api/events/${e.eid}/holders`, { flatNo: "A-101", name: "Meera Krishnan", email: "meera.krishnan@example.org", phone: "9812345678" }, e.org));
+    await ok(h.call("POST", `/api/events/${e.eid}/holders`, { flatNo: "A-101", name: "Meera Krishnan", email: "meera.krishnan@example.com", phone: "9812345678" }, e.org));
     const everything = JSON.stringify((await h.call("GET", `/api/events/${e.eid}`)).body) + (await h.call("GET", `/api/r/${e.eid}`)).text + (await h.call("GET", `/api/events/${e.eid}/log`)).text;
     for (const secret of ["Meera", "Krishnan", "meera.krishnan", "9812345678", "812345678"]) expect(everything).not.toContain(secret);
     expect((await getLog(h, e.eid)).entries.find((x) => x.entry.type === "holder_added")!.entry.payload).toMatchObject({ maskedName: "Mee****** Kri******" });
-    expect(h.raw.query("SELECT masked_email, masked_phone FROM people WHERE flat_no='A-101'").get()).toEqual({ masked_email: "********hnan@example.org", masked_phone: "******5678" });
+    expect(h.raw.query("SELECT masked_email, masked_phone FROM people WHERE flat_no='A-101'").get()).toEqual({ masked_email: "********hnan@example.com", masked_phone: "******5678" });
   });
   test("the WORKING view: the Attendance Monitor sees the full name while checking the person in; once marked present it is hidden again; each look is logged", async () => {
     const h = await H.make(); const e = await live(h);
-    await ok(h.call("POST", `/api/events/${e.eid}/holders`, { flatNo: "A-101", name: "Meera Krishnan", email: "meera.krishnan@example.org", phone: "9812345678" }, e.org));
+    await ok(h.call("POST", `/api/events/${e.eid}/holders`, { flatNo: "A-101", name: "Meera Krishnan", email: "meera.krishnan@example.com", phone: "9812345678" }, e.org));
     const before = await ok(h.call("GET", `/api/events/${e.eid}/verify/A-101`, undefined, e.off.token)); expect(before.body.alreadyPresent).toBe(false); expect(before.body.holders[0]).toMatchObject({ name: "Meera Krishnan", phone: "9812345678", hidden: false });
     expect((await h.call("GET", `/api/events/${e.eid}/verify/A-101`)).status).toBeGreaterThanOrEqual(401);
     await ok(h.call("POST", `/api/events/${e.eid}/attendance`, { flatNo: "A-101", attendeeName: "Meera Krishnan", mode: "physical", method: "id_document", docType: "Aadhaar card" }, e.off.token));
@@ -112,7 +112,7 @@ describe("browser protection on every answer", () => {
 describe("recreate a new meeting or election from an old one", () => {
   test("the Organizer gets the same society, rules, own rules, officials, agenda, flat list and private names in a new event; nothing about votes or attendance", async () => {
     const h = await H.make(); const e = await setup(h, { flats: 3 });
-    await ok(h.call("POST", `/api/events/${e.eid}/holders`, { flatNo: "A-101", name: "Meera Krishnan", email: "meera.krishnan@example.org", phone: "9812345678" }, e.org));
+    await ok(h.call("POST", `/api/events/${e.eid}/holders`, { flatNo: "A-101", name: "Meera Krishnan", email: "meera.krishnan@example.com", phone: "9812345678" }, e.org));
     await ok(h.call("POST", `/api/events/${e.eid}/officials`, { group: "returning_officer", name: "Col. R. Sethi", designation: "Returning Officer", authority: "Appointed 3 Oct" }, e.org));
     await ok(h.call("POST", `/api/events/${e.eid}/custom-rules`, { title: "Speaking time (minutes)", kind: "number", value: 3 }, e.org));
     const r = await h.call("POST", `/api/events/${e.eid}/recreate`, { title: "AGM 2027", venue: "Clubhouse", scheduledMs: h.now + 30 * DAY, turnstile: "test-ok", acceptTerms: true, termsVersion: (await import("../../../packages/engine/src")).TERMS_VERSION }, e.org);
@@ -128,8 +128,8 @@ describe("recreate a new meeting or election from an old one", () => {
 describe("privacy rights, one person at a time", () => {
   test("erase one holder: unreadable for ever, everyone else untouched, the public record still verifies and says it happened", async () => {
     const h = await H.make(); const e = await newEvent(h); await ok(h.call("PUT", `/api/events/${e.eid}/roll`, { flats: flatsOf(2) }, e.org));
-    const a = await ok(h.call("POST", `/api/events/${e.eid}/holders`, { flatNo: "A-101", name: "Meera Krishnan", email: "meera@example.org", phone: "9812345678" }, e.org));
-    await ok(h.call("POST", `/api/events/${e.eid}/holders`, { flatNo: "A-102", name: "Dev Anand", email: "dev@example.org", phone: "9812300000" }, e.org));
+    const a = await ok(h.call("POST", `/api/events/${e.eid}/holders`, { flatNo: "A-101", name: "Meera Krishnan", email: "meera@example.com", phone: "9812345678" }, e.org));
+    await ok(h.call("POST", `/api/events/${e.eid}/holders`, { flatNo: "A-102", name: "Dev Anand", email: "dev@example.com", phone: "9812300000" }, e.org));
     expect((await h.call("POST", `/api/events/${e.eid}/privacy/erase`, { personId: a.body.personId }, e.org)).status).toBe(400); // a reason is required
     expect((await ok(h.call("POST", `/api/events/${e.eid}/privacy/erase`, { personId: a.body.personId, reason: "She asked, DPDP s.12" }, e.org))).body.erased).toEqual(["p:" + a.body.personId]);
     const cs = (await ok(h.call("GET", `/api/events/${e.eid}/contacts`, undefined, e.org))).body.contacts; expect(cs.find((c: any) => c.pid === a.body.personId)).toMatchObject({ erased: true });
@@ -141,19 +141,19 @@ describe("privacy rights, one person at a time", () => {
     const h = await H.make(); const e = await newEvent(h);
     const mine = await ok(h.call("GET", "/api/me/data", undefined, e.org)); expect(mine.body.stored).toMatchObject({ name: ORG.name, email: ORG.email });
     const req = await ok(h.call("POST", "/api/privacy/request", { type: "correct", note: "my surname is spelt wrongly" }, e.org));
-    const pub = await ok(h.call("POST", `/api/events/${e.eid}/privacy/contact`, { type: "grievance", name: "A Neighbour", email: "neighbour@example.org", note: "I was photographed without asking", turnstile: "test-ok" }));
+    const pub = await ok(h.call("POST", `/api/events/${e.eid}/privacy/contact`, { type: "grievance", name: "A Neighbour", email: "neighbour@example.com", note: "I was photographed without asking", turnstile: "test-ok" }));
     expect((await h.call("POST", "/api/privacy/request", { type: "nonsense" }, e.org)).status).toBe(400);
     const list = (await ok(h.call("GET", `/api/events/${e.eid}/privacy/requests`, undefined, e.org))).body.requests; expect(list.length).toBe(2); expect(list.find((x: any) => x.id === req.body.requestId).note).toContain("spelt");
     await ok(h.call("POST", `/api/events/${e.eid}/privacy/requests/${req.body.requestId}/resolve`, { action: "done", note: "Corrected on 24 Oct" }, e.org));
     expect((await ok(h.call("GET", `/api/events/${e.eid}/privacy/requests`, undefined, e.org))).body.requests.find((x: any) => x.id === req.body.requestId).status).toBe("done");
     const exp = await ok(h.call("GET", `/api/events/${e.eid}/privacy/export/${e.pid}?reason=${encodeURIComponent("subject access request")}`, undefined, e.org)); expect(exp.body.stored.email).toBe(ORG.email);
     const types = (await getLog(h, e.eid)).entries.map((x) => x.entry.type); for (const t of ["privacy_request", "privacy_resolved", "subject_access"]) expect(types).toContain(t);
-    expect(JSON.stringify((await getLog(h, e.eid)).entries)).not.toContain("neighbour@example.org"); void pub;
+    expect(JSON.stringify((await getLog(h, e.eid)).entries)).not.toContain("neighbour@example.com"); void pub;
     expect(() => h.raw.query("DELETE FROM privacy_requests").run()).toThrow(/append-only/);
   });
   test("requests are still accepted after the report is published", async () => {
     const h = await H.make(); const e = await live(h); await ok(h.call("POST", `/api/events/${e.eid}/close`, {}, e.org));
-    expect((await h.call("POST", `/api/events/${e.eid}/privacy/contact`, { type: "access", name: "A Voter", email: "voter@example.org", note: "please send me my data", turnstile: "test-ok" })).status).toBe(201);
+    expect((await h.call("POST", `/api/events/${e.eid}/privacy/contact`, { type: "access", name: "A Voter", email: "voter@example.com", note: "please send me my data", turnstile: "test-ok" })).status).toBe(201);
     expect((await h.call("POST", `/api/events/${e.eid}/privacy/erase`, { flatNo: "A-101", reason: "owner asked" }, e.org)).status).toBe(200);
   });
 });

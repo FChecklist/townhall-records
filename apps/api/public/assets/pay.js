@@ -105,7 +105,7 @@ function receipt() {
       h("dl", { class: "kv" }, h("dt", null, t("Event")), h("dd", null, d.event?.title || ""), h("dt", null, t("Paid for")), h("dd", null, reasonWords(d)), h("dt", null, t("Amount")), h("dd", { style: "font-weight:700", "data-test": "receipt-amount" }, fmtMoney(d.amountMinor, d.currency)),
         h("dt", null, t("Status")), h("dd", null, h("span", { class: "badge ok" }, t("Paid"))), S.payer ? [h("dt", null, t("Paid by")), h("dd", null, S.payer.name + " (" + maskMail(S.payer.email) + ")")] : null,
         h("dt", null, t("Receipt number")), h("dd", { class: "mono", "data-test": "receipt-no" }, ref), d.txnId ? [h("dt", null, t("Transaction")), h("dd", { class: "mono" }, d.txnId)] : null, h("dt", null, t("Shown on")), h("dd", null, fmtTime(Date.now()))),
-      h("p", { class: "muted small" }, t("Personal details are partly hidden on this receipt. Records are tamper-evident and can be checked by anyone."))),
+      h("p", { class: "muted small" }, t("Personal details are partly hidden on this receipt. The record is kept so that anyone can check it."))),
     h("div", { class: "row" }, h("button", { class: "btn big", onclick: () => window.print(), "data-test": "print" }, t("Print this receipt")), h("button", { class: "btn ghost big", onclick: () => copyText(location.origin + location.pathname), "data-test": "copy-link" }, t("Copy this page's link"))));
 }
 

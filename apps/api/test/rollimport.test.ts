@@ -4,7 +4,7 @@ import { H, getLog, newEvent } from "./harness";
 import { excelLikePdf, sheet } from "../../../packages/engine/test/pdfmaker";
 
 const b64 = (b: Uint8Array) => btoa(String.fromCharCode(...b));
-const rows = [["A-101", "Asha Rao", "1", "Yes", "9876543210", "asha@example.org"], ["A-102", "Bimal Sen", "2", "No", "", ""], ["B-7", "Charu Das", "", "", "", ""]];
+const rows = [["A-101", "Asha Rao", "1", "Yes", "9876543210", "asha@example.com"], ["A-102", "Bimal Sen", "2", "No", "", ""], ["B-7", "Charu Das", "", "", "", ""]];
 const pdf = async (r = rows) => b64(await excelLikePdf([sheet(r)]));
 
 describe("flat list from a PDF", () => {
@@ -21,7 +21,7 @@ describe("flat list from a PDF", () => {
     expect(rs.source).toBe("pdf"); expect(rs.pdfSha256).toBe(p.body.fileSha256); expect(rs.flats.length).toBe(3); expect(log.entries.filter((x) => x.entry.type === "holder_added").length).toBeGreaterThanOrEqual(3);
     expect(h.count("SELECT COUNT(*) c FROM roll_documents WHERE event_id=? AND sha256=?", e.eid, p.body.fileSha256)).toBe(1);
     expect(h.raw.query("SELECT size, LENGTH(pdf) l FROM roll_documents WHERE event_id=?").get(e.eid)).toMatchObject({ l: 0 }); // the PDF holds names: only its size and fingerprint are kept, the file is not stored
-    expect(JSON.stringify(log.entries)).not.toContain("Asha Rao"); expect(JSON.stringify(log.entries)).not.toContain("asha@example.org");
+    expect(JSON.stringify(log.entries)).not.toContain("Asha Rao"); expect(JSON.stringify(log.entries)).not.toContain("asha@example.com");
     expect(() => h.raw.query("DELETE FROM roll_documents").run()).toThrow(/append-only/); expect(() => h.raw.query("UPDATE roll_documents SET size=1").run()).toThrow(/append-only/);
     expect(h.count("SELECT COUNT(*) c FROM access_audit WHERE event_id=? AND route LIKE '%roll/import%' AND phase='result'", e.eid)).toBeGreaterThanOrEqual(3);
   });

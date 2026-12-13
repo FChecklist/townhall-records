@@ -12,7 +12,7 @@ export const FIXES = {
   bad_candidate_id: "Reload the page and choose the candidate again.",
   bad_changes: "Change at least one value before saving.",
   bad_country: "Choose the country from the list (two letters, for example IN).",
-  bad_email: "Check the e-mail address for typing mistakes, for example name@example.org.",
+  bad_email: "Check the e-mail address for typing mistakes, for example name@example.com.",
   bad_event_type: "Choose one of the event types shown.",
   bad_file: "Choose the PDF again. If it keeps failing, save it again from Excel as PDF.",
   bad_flats: "The flat list must have between 1 and 3000 flats.",

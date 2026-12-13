@@ -50,7 +50,7 @@ describe("replace the Attendance Monitor", () => {
   test("one request removes the old Monitor (with the reason) and appoints the new one; the old sign-in stops working, the new one works", async () => {
     const h = await H.make(); const e = await setup(h); const mon = await appointVerified(h, e, OFFP, "attendance_officer");
     await ok(h.call("POST", `/api/events/${e.eid}/agenda/publish`, {}, e.org)); await ok(mark(h, e.eid, "A-101", mon.token));
-    const NEW = { name: "Kiran Mehta", email: "kiran.mehta@example.org", phone: "9000011111" };
+    const NEW = { name: "Kiran Mehta", email: "kiran.mehta@example.com", phone: "9000011111" };
     const post = (b: unknown, tok = e.org) => h.call("POST", `/api/events/${e.eid}/people`, b, tok);
     expect((await post({ role: "attendance_officer", ...NEW, replaces: mon.pid })).status).toBe(400); // the reason is needed
     expect((await post({ role: "host", ...NEW, replaces: mon.pid, reason: "ill" })).status).toBe(400); // only a Monitor is replaced this way
@@ -70,8 +70,8 @@ describe("replace the Attendance Monitor", () => {
   });
   test("at the limit of ten Monitors a plain add is refused, but a replacement works (the old role is removed first)", async () => {
     const h = await H.make(); const e = await setup(h); const pids: string[] = [];
-    for (let i = 0; i < 10; i++) pids.push((await ok(h.call("POST", `/api/events/${e.eid}/people`, { role: "attendance_officer", name: `Monitor Number${i}`, email: `monitor${i}@example.org` }, e.org))).body.personId);
-    const extra = { role: "attendance_officer", name: "Eleventh Person", email: "eleventh@example.org" };
+    for (let i = 0; i < 10; i++) pids.push((await ok(h.call("POST", `/api/events/${e.eid}/people`, { role: "attendance_officer", name: `Monitor Number${i}`, email: `monitor${i}@example.com` }, e.org))).body.personId);
+    const extra = { role: "attendance_officer", name: "Eleventh Person", email: "eleventh@example.com" };
     const plain = await h.call("POST", `/api/events/${e.eid}/people`, extra, e.org); expect(plain.status).toBe(409); expect(plain.body.error).toBe("role_limit");
     await ok(h.call("POST", `/api/events/${e.eid}/people`, { ...extra, replaces: pids[0], reason: "moved away" }, e.org));
     const m = await model(h, e.eid); expect(m.people.filter((p: any) => p.roles.includes("attendance_officer")).length).toBe(10);

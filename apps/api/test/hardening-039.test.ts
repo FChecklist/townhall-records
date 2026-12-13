@@ -32,9 +32,9 @@ describe("production (TEST_MODE off) with no mail provider: nothing is stored an
   test("a login code request: nothing stored before the mail key is checked, and the same answer for a known and an unknown person (no account oracle)", async () => {
     const h = await H.make(); const e = await newEvent(h); const cnt = () => [h.count("SELECT COUNT(*) c FROM mail_outbox"), h.count("SELECT COUNT(*) c FROM passcodes"), h.count("SELECT COUNT(*) c FROM log_entries")];
     const before = cnt(); h.env.TEST_MODE = undefined;
-    const known = await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.org" });
+    const known = await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.com" });
     const unknown = await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: "p_nobody00000000" });
-    const lk1 = await h.call("POST", "/api/auth/lookup", { eventId: e.eid, email: "rajat.agarwal@example.org" }), lk2 = await h.call("POST", "/api/auth/lookup", { eventId: e.eid, email: "nobody@example.org" });
+    const lk1 = await h.call("POST", "/api/auth/lookup", { eventId: e.eid, email: "rajat.agarwal@example.com" }), lk2 = await h.call("POST", "/api/auth/lookup", { eventId: e.eid, email: "nobody@example.com" });
     for (const r of [known, unknown, lk1, lk2]) { expect(r.status).toBe(503); expect(r.body.error).toBe("mail_unavailable"); expect(r.body.sent).toBeUndefined(); }
     expect(known.body).toEqual(unknown.body); expect(lk1.body).toEqual(lk2.body);
     expect(cnt()).toEqual(before); // nothing in the outbox, the passcodes or the log
@@ -48,7 +48,7 @@ describe("production (TEST_MODE off) with no mail provider: nothing is stored an
     expect(r.status).toBe(503); expect(h.count("SELECT COUNT(*) c FROM mail_outbox")).toBe(0);
   });
   test("with TEST_MODE on the local outbox still works (tests only)", async () => {
-    const h = await H.make(); const e = await newEvent(h); expect(h.codeFor("rajat.agarwal@example.org")).toMatch(/^\d{6}$/); void e;
+    const h = await H.make(); const e = await newEvent(h); expect(h.codeFor("rajat.agarwal@example.com")).toMatch(/^\d{6}$/); void e;
   });
 });
 
@@ -58,7 +58,7 @@ describe("the privacy scanner no longer skips an e-mail just because a star come
     expect(scanPublic("x **a@b.com").map((f) => f.kind)).toEqual(["email"]);
     expect(scanPublic("x *******a@b.com").map((f) => f.kind)).toEqual(["email"]); // seven stars is not the masked form
     expect(scanPublic("mail ********poor@example.com ok")).toEqual([]);
-    expect(scanPublic("********rajat.agarwal@example.org").map((f) => f.kind)).toEqual(["email"]); // a long visible part is not the masked form
+    expect(scanPublic("********rajat.agarwal@example.com").map((f) => f.kind)).toEqual(["email"]); // a long visible part is not the masked form
     expect(scanPublic("*********poor@example.com").map((f) => f.kind)).toEqual(["email"]); // nine stars is not the masked form
     expect(scanPublic("********a@b.co.in")).toEqual([]);
   });
@@ -110,7 +110,7 @@ describe("the scheduler secret is compared by value (behaviour)", () => {
 });
 
 const IP = (a: number, b: number) => a + ".9." + b + ".1";
-const ORGMAIL = "rajat.agarwal@example.org";
+const ORGMAIL = "rajat.agarwal@example.com";
 /** Asks for a new code the way the person does (with the registered e-mail) and returns it. */
 async function liveCode(h: H, e: { eid: string; pid: string }, ip: string) { await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: ORGMAIL }, undefined, ip); return h.codeFor(ORGMAIL); }
 describe("a guess costs budget only against a LIVE code (audit J root fix)", () => {
@@ -183,15 +183,15 @@ describe("mail quota: the same answer for known and unknown, and nothing written
   test("with the daily quota used up, every request gets the same 503 and nothing is stored", async () => {
     const h = await H.make({ MAIL_DAILY_LIMIT: "1" }); const e = await newEvent(h); // newEvent used the one mail of the day
     const cnt = () => [h.count("SELECT COUNT(*) c FROM passcodes"), h.count("SELECT COUNT(*) c FROM log_entries"), h.count("SELECT COUNT(*) c FROM mail_outbox")]; const before = cnt();
-    const k = await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.org" }, undefined, "2.2.2.2"), u = await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: "p_nobody00000000" }, undefined, "2.2.2.3");
-    const l1 = await h.call("POST", "/api/auth/lookup", { eventId: e.eid, email: "rajat.agarwal@example.org" }, undefined, "2.2.2.4"), l2 = await h.call("POST", "/api/auth/lookup", { eventId: e.eid, email: "nobody@example.org" }, undefined, "2.2.2.5");
+    const k = await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.com" }, undefined, "2.2.2.2"), u = await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: "p_nobody00000000" }, undefined, "2.2.2.3");
+    const l1 = await h.call("POST", "/api/auth/lookup", { eventId: e.eid, email: "rajat.agarwal@example.com" }, undefined, "2.2.2.4"), l2 = await h.call("POST", "/api/auth/lookup", { eventId: e.eid, email: "nobody@example.com" }, undefined, "2.2.2.5");
     for (const r of [k, u, l1, l2]) { expect(r.status).toBe(503); expect(r.body.error).toBe("mail_quota_reached"); }
     expect(k.body).toEqual(u.body); expect(cnt()).toEqual(before);
   });
   test("requests for people who do not exist use no quota", async () => {
     const h = await H.make({ MAIL_DAILY_LIMIT: "20" }); const e = await newEvent(h);
     for (let i = 0; i < 4; i++) await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: "p_nobody0000000" + i }, undefined, "3.3.3." + i);
-    expect((await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.org" }, undefined, "3.3.9.9")).status).toBe(200);
+    expect((await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.com" }, undefined, "3.3.9.9")).status).toBe(200);
   });
 });
 
@@ -246,18 +246,18 @@ describe("audit D: a daily cap, a sign-in that one visitor cannot block for the 
   });
   test("an anonymous flood for one known person costs at most a handful of mails and one alert", async () => {
     const h = await H.make(); const e = await newEvent(h); h.device = "attacker-device-0000001"; const before = (h.raw.query("SELECT COALESCE(SUM(n),0) n FROM mail_counter").get() as any).n;
-    for (let i = 0; i < 20; i++) await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.org" }, undefined, "13." + i + ".0.1");
+    for (let i = 0; i < 20; i++) await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.com" }, undefined, "13." + i + ".0.1");
     expect((h.raw.query("SELECT COALESCE(SUM(n),0) n FROM mail_counter").get() as any).n - before).toBeLessThanOrEqual(4);
   });
   test("D3: many visitors on one event do not block a new one (no event-wide refusal)", async () => {
     const h = await H.make(); const e = await newEvent(h);
     for (let i = 0; i < 70; i++) await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: "p_nobody00000000", code: "888888" }, undefined, "11." + (i % 250) + "." + i + ".1");
-    await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.org" }, undefined, "12.0.0.1"); const code = h.codeFor("rajat.agarwal@example.org");
+    await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.com" }, undefined, "12.0.0.1"); const code = h.codeFor("rajat.agarwal@example.com");
     expect((await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code }, undefined, "12.0.0.2")).status).toBe(200);
   });
   test("D6: with a mail key but no MAIL_FROM, production refuses to send and answers the neutral error", async () => {
     const { mailConfigured } = await import("../src/core");
-    expect(mailConfigured({ RESEND_API_KEY: "k" } as any)).toBe(false); expect(mailConfigured({ RESEND_API_KEY: "k", MAIL_FROM: "Townhall <hello@example.org>" } as any)).toBe(true);
+    expect(mailConfigured({ RESEND_API_KEY: "k" } as any)).toBe(false); expect(mailConfigured({ RESEND_API_KEY: "k", MAIL_FROM: "Townhall <hello@example.com>" } as any)).toBe(true);
     const h = await H.make({ TEST_MODE: undefined, RESEND_API_KEY: "k" }); const r = await h.call("POST", "/api/auth/request", { eventId: "0".repeat(32), personId: "p_nobody00000000" });
     expect(r.status).toBe(503); expect(r.body.error).toBe("mail_unavailable");
   });
@@ -268,7 +268,7 @@ describe("audit F: mail pools, per-person code mails, Turnstile, TEST_MODE, sing
   test("F2: when voter and anonymous mail has used up the day, the owner still gets the console code (reserved pool)", async () => {
     const h = await H.make({ MAIL_DAILY_LIMIT: "40", MAIL_OWNER_RESERVE: "5" }); const e = await newEvent(h);
     h.raw.exec(`INSERT INTO mail_counter(day,provider,n) VALUES('${new Date(h.now).toISOString().slice(0, 10)}','outbox',25) ON CONFLICT(day,provider) DO UPDATE SET n=25`); // the general pool (40 minus 5 owner minus 10 creation) is used up
-    expect((await h.call("POST", "/api/auth/lookup", { eventId: e.eid, email: "x@example.org" }, undefined, "3.5.0.1")).status).toBe(503);
+    expect((await h.call("POST", "/api/auth/lookup", { eventId: e.eid, email: "x@example.com" }, undefined, "3.5.0.1")).status).toBe(503);
     await h.call("POST", "/api/super/request", { email: "owner@platform.example" }, undefined, "3.6.0.1");
     expect(mails(h, "Console code")).toBe(1);
   });
@@ -278,19 +278,19 @@ describe("audit F: mail pools, per-person code mails, Turnstile, TEST_MODE, sing
   });
   test("F3: no more than 4 code mails per person per hour from outside; the person is told once; their own device is still served", async () => {
     const h = await H.make(); const e = await newEvent(h); const n0 = mails(h, "Your %code");
-    h.device = "attacker-device-0000001"; for (let i = 0; i < 9; i++) await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.org" }, undefined, "5.5." + i + ".1");
+    h.device = "attacker-device-0000001"; for (let i = 0; i < 9; i++) await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.com" }, undefined, "5.5." + i + ".1");
     expect(mails(h, "Your %code") - n0).toBeLessThanOrEqual(3); expect(mails(h, "Sign-in codes for%")).toBe(1);
-    h.device = "device-test-00000001"; const before = mails(h, "Your %code"); await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.org" }, undefined, "5.6.0.1");
+    h.device = "device-test-00000001"; const before = mails(h, "Your %code"); await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.com" }, undefined, "5.6.0.1");
     expect(mails(h, "Your %code")).toBe(before + 1); // the device that signed in before is served
   });
   test("F3: with Turnstile keys set, the console request needs the check", async () => {
     const h = await H.make({ TURNSTILE_SITE_KEY: "test-site-key", TURNSTILE_SECRET: "test-secret" }); expect((await h.call("POST", "/api/super/request", { email: "owner@platform.example" })).status).toBe(403);
   });
   test("TEST_MODE together with a real mail provider: the service refuses to run", async () => {
-    const h = await H.make({ RESEND_API_KEY: "k", MAIL_FROM: "Townhall <a@example.org>" }); const r = await h.call("GET", "/api/pubkey"); expect(r.status).toBe(503); expect(r.body.error).toBe("not_configured");
+    const h = await H.make({ RESEND_API_KEY: "k", MAIL_FROM: "Townhall <a@example.com>" }); const r = await h.call("GET", "/api/pubkey"); expect(r.status).toBe(503); expect(r.body.error).toBe("not_configured");
   });
   test("a code can be used once even when correct guesses arrive in parallel", async () => {
-    const h = await H.make(); const e = await newEvent(h); await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.org" }, undefined, "6.1.1.1"); const code = h.codeFor("rajat.agarwal@example.org");
+    const h = await H.make(); const e = await newEvent(h); await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.com" }, undefined, "6.1.1.1"); const code = h.codeFor("rajat.agarwal@example.com");
     const rs = await Promise.all([0, 1, 2, 3, 4].map((i) => h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code }, undefined, "6.2." + i + ".1")));
     expect(rs.filter((r) => r.status === 200).length).toBe(1);
   });
@@ -306,12 +306,12 @@ describe("audit G: a code request needs the registered e-mail (a second factor t
   const snap = (h: H) => JSON.stringify([h.count("SELECT COUNT(*) c FROM mail_outbox"), h.count("SELECT COUNT(*) c FROM passcodes"), h.count("SELECT COUNT(*) c FROM mail_counter"), (h.raw.query("SELECT COALESCE(SUM(n),0) n FROM mail_counter").get() as any).n]);
   test("a public person id alone, or with a wrong e-mail, costs no mail, no quota and no code; the answer is the same as for a right one", async () => {
     const h = await H.make(); const e = await newEvent(h); const before = snap(h);
-    const rs = [await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid }, undefined, "1.1.1.1"), await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "nobody@example.org" }, undefined, "1.1.1.2"),
-      await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: "p_nobody00000000", email: "rajat.agarwal@example.org" }, undefined, "1.1.1.3"), await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: 42 }, undefined, "1.1.1.4")];
+    const rs = [await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid }, undefined, "1.1.1.1"), await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "nobody@example.com" }, undefined, "1.1.1.2"),
+      await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: "p_nobody00000000", email: "rajat.agarwal@example.com" }, undefined, "1.1.1.3"), await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: 42 }, undefined, "1.1.1.4")];
     for (const r of rs) { expect(r.status).toBe(200); expect(r.body).toEqual({ sent: true }); }
     expect(snap(h)).toBe(before);
     const ok1 = await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: " Rajat.Agarwal@Example.org " }, undefined, "1.1.1.5"); expect(ok1.body).toEqual({ sent: true });
-    expect(snap(h)).not.toBe(before); expect(h.codeFor("rajat.agarwal@example.org")).toMatch(/^\d{6}$/);
+    expect(snap(h)).not.toBe(before); expect(h.codeFor("rajat.agarwal@example.com")).toMatch(/^\d{6}$/);
   });
   test("a flood of requests with only public data (many addresses) drains no quota", async () => {
     const h = await H.make(); const e = await newEvent(h); const before = snap(h);
@@ -319,7 +319,7 @@ describe("audit G: a code request needs the registered e-mail (a second factor t
   });
   test("console: no e-mail or a wrong one issues and mails nothing; the owner's address does", async () => {
     const h = await H.make(); const before = snap(h);
-    for (const body of [{}, { email: "someone@example.org" }, { email: 5 }]) expect((await h.call("POST", "/api/super/request", body, undefined, "2.2.2." + Math.floor(Math.random() * 200))).body).toEqual({ sent: true });
+    for (const body of [{}, { email: "someone@example.com" }, { email: 5 }]) expect((await h.call("POST", "/api/super/request", body, undefined, "2.2.2." + Math.floor(Math.random() * 200))).body).toEqual({ sent: true });
     expect(snap(h)).toBe(before);
     await h.call("POST", "/api/super/request", { email: "OWNER@platform.example" }, undefined, "2.2.3.1"); expect(h.codeFor("owner@platform.example")).toMatch(/^\d{6}$/);
   });
@@ -340,9 +340,9 @@ describe("audit G: a code request needs the registered e-mail (a second factor t
 
 describe("audit H: public forms cannot fill the log, and a close voids open handshakes", () => {
   test("anonymous privacy forms: at most 30 a day per event are filed; the 31st is refused honestly (429) with the grievance e-mail, never 'received'", async () => {
-    const h = await H.make({ GRIEVANCE_EMAIL: "grievance@example.org" }); const e = await newEvent(h); const st: number[] = []; let last: any = null;
-    for (let i = 0; i < 40; i++) { last = await h.call("POST", `/api/events/${e.eid}/privacy/contact`, { type: "access", name: "Some One", email: "some.one@example.org", note: "please tell me what you hold", turnstile: "test-ok" }, undefined, "17." + i + ".0.1"); st.push(last.status); }
-    expect(st.filter((x) => x === 201).length).toBe(30); expect(st.slice(30).every((x) => x === 429)).toBe(true); expect(last.body.grievanceEmail).toBe("grievance@example.org"); expect(last.body.message).toContain("grievance@example.org"); expect(last.body.message).not.toContain("Received");
+    const h = await H.make({ GRIEVANCE_EMAIL: "grievance@example.com" }); const e = await newEvent(h); const st: number[] = []; let last: any = null;
+    for (let i = 0; i < 40; i++) { last = await h.call("POST", `/api/events/${e.eid}/privacy/contact`, { type: "access", name: "Some One", email: "some.one@example.com", note: "please tell me what you hold", turnstile: "test-ok" }, undefined, "17." + i + ".0.1"); st.push(last.status); }
+    expect(st.filter((x) => x === 201).length).toBe(30); expect(st.slice(30).every((x) => x === 429)).toBe(true); expect(last.body.grievanceEmail).toBe("grievance@example.com"); expect(last.body.message).toContain("grievance@example.com"); expect(last.body.message).not.toContain("Received");
     expect(h.count("SELECT COUNT(*) c FROM privacy_requests WHERE event_id=?", e.eid)).toBe(30);
   });
 });
@@ -353,13 +353,13 @@ describe("audit J: event creation has its own pool and caps; TEST_MODE is unreac
   test("the staff pool used up does not stop event creation, and the creation pool used up does not stop sign-in mail", async () => {
     const h = await H.make({ MAIL_DAILY_LIMIT: "40" }); // pools: owner 10, create 10, staff 20
     h.raw.exec(`INSERT INTO mail_counter(day,provider,n) VALUES('${day(h)}','outbox',20)`);
-    expect((await create(h, "a@example.org", "1.1.1.1")).status).toBe(201);
+    expect((await create(h, "a@example.com", "1.1.1.1")).status).toBe(201);
     h.raw.exec(`INSERT INTO mail_counter(day,provider,n) VALUES('${day(h)}','outbox:create',10) ON CONFLICT(day,provider) DO UPDATE SET n=10`); h.raw.exec(`UPDATE mail_counter SET n=0 WHERE provider='outbox'`);
-    const r = await create(h, "b@example.org", "1.1.1.2"); expect(r.status).toBe(503); expect(r.body.error).toBe("mail_quota_reached");
-    expect((await h.call("POST", "/api/auth/lookup", { eventId: "0".repeat(32), email: "x@example.org" }, undefined, "1.1.1.3")).status).toBe(200); // sign-in mail still has its pool
+    const r = await create(h, "b@example.com", "1.1.1.2"); expect(r.status).toBe(503); expect(r.body.error).toBe("mail_quota_reached");
+    expect((await h.call("POST", "/api/auth/lookup", { eventId: "0".repeat(32), email: "x@example.com" }, undefined, "1.1.1.3")).status).toBe(200); // sign-in mail still has its pool
   });
   test("at most 3 events a day for one organizer address", async () => {
-    const h = await H.make({ CREATE_PER_ADDRESS: "3" }); const st: number[] = []; for (let i = 0; i < 5; i++) st.push((await create(h, "same@example.org", "2.2.2." + i)).status);
+    const h = await H.make({ CREATE_PER_ADDRESS: "3" }); const st: number[] = []; for (let i = 0; i < 5; i++) st.push((await create(h, "same@example.com", "2.2.2." + i)).status);
     expect(st.slice(0, 3)).toEqual([201, 201, 201]); expect(st.slice(3)).toEqual([429, 429]);
   });
   test("with TEST_MODE on, a request on a public host cannot reach the test payment confirm or anything else", async () => {
@@ -375,10 +375,10 @@ describe("audit I and L: work shape of the console request, alert pool, Turnstil
     const call = (email: string, ip: string) => handle(new Request("http://localhost/api/super/request", { method: "POST", headers: { "content-type": "application/json", "x-device-id": "device-test-00000001", "cf-connecting-ip": ip }, body: JSON.stringify({ email, turnstile: "test-ok" }) }), h.env, h.now, ctx);
     const r1 = await call("owner@platform.example", "3.3.3.1"); expect(r1.status).toBe(200); expect(await r1.json()).toEqual({ sent: true }); expect(sent.length).toBe(0); expect(pending.length).toBe(1); // the answer is out before any mail call
     await Promise.all(pending); expect(sent.length).toBe(1);
-    const before = pending.length; const r2 = await call("someone@example.org", "3.3.3.2"); expect(await r2.json()).toEqual({ sent: true }); expect(pending.length).toBe(before); expect(sent.length).toBe(1); // a non-match: same answer, nothing deferred, nothing sent
+    const before = pending.length; const r2 = await call("someone@example.com", "3.3.3.2"); expect(await r2.json()).toEqual({ sent: true }); expect(pending.length).toBe(before); expect(sent.length).toBe(1); // a non-match: same answer, nothing deferred, nothing sent
   });
   test("console request with no SUPER_EMAIL set: neutral answer and a platform alert row (deploy-gate setting)", async () => {
-    const h = await H.make({ SUPER_EMAIL: undefined }); expect((await h.call("POST", "/api/super/request", { email: "x@example.org" }, undefined, "4.4.4.4")).body).toEqual({ sent: true });
+    const h = await H.make({ SUPER_EMAIL: undefined }); expect((await h.call("POST", "/api/super/request", { email: "x@example.com" }, undefined, "4.4.4.4")).body).toEqual({ sent: true });
     expect(h.count("SELECT COUNT(*) c FROM super_admin_actions WHERE action='super_email_missing'")).toBe(1);
   });
   test("owner pool used up: neutral answer, the live code stays, and a platform alert row is written", async () => {
@@ -408,12 +408,12 @@ describe("audit I and L: work shape of the console request, alert pool, Turnstil
   });
   test("a provider that refuses a mail is reported as mail_provider_failed, not as a quota problem", async () => {
     const { sendMail } = await import("../src/core"); const h = await H.make();
-    await expect(sendMail({ env: { ...h.env, MAILER: { name: "m", send: async () => false } }, db: h.env.DB, now: h.now } as any, "a@example.org", "s", "t")).rejects.toMatchObject({ code: "mail_provider_failed" });
+    await expect(sendMail({ env: { ...h.env, MAILER: { name: "m", send: async () => false } }, db: h.env.DB, now: h.now } as any, "a@example.com", "s", "t")).rejects.toMatchObject({ code: "mail_provider_failed" });
   });
 });
 
 describe("audit K: alerts again after 24 hours, floods that cannot touch owner or staff codes, a failing event does not stop the tick", () => {
-  const ORGM = "rajat.agarwal@example.org";
+  const ORGM = "rajat.agarwal@example.com";
   const tripDaily = async (h: H, e: { eid: string; pid: string }, tag: string) => { for (let r = 0; r < 8; r++) { h.now += 20 * 60_000; await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: ORGM }, undefined, tag + "." + r + ".0.1"); for (let i = 0; i < 4; i++) await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: "77777" + i }, undefined, tag + "." + r + "." + i + ".2"); } };
   const alerts = (h: H) => (h.raw.query("SELECT subject FROM mail_outbox").all() as any[]).filter((m) => /trying to sign in/.test(m.subject)).length;
   test("the daily trip alert fires once per 24 hours: once for the first trip, not again inside the day, and again after a day", async () => {
@@ -431,14 +431,14 @@ describe("audit K: alerts again after 24 hours, floods that cannot touch owner o
     expect(alerts(h)).toBe(1);
   });
   test("a console flood (matching and non-matching requests from many addresses) still lets the owner get a code and sign in", async () => {
-    const h = await H.make(); for (let i = 0; i < 150; i++) await h.call("POST", "/api/super/request", { email: i % 2 ? "owner@platform.example" : "other@example.org" }, undefined, "31." + (i % 250) + "." + i + ".1");
+    const h = await H.make(); for (let i = 0; i < 150; i++) await h.call("POST", "/api/super/request", { email: i % 2 ? "owner@platform.example" : "other@example.com" }, undefined, "31." + (i % 250) + "." + i + ".1");
     expect(h.count("SELECT COUNT(*) c FROM mail_outbox WHERE subject='Console code'")).toBe(1);
     h.now += 11 * 60_000; await h.call("POST", "/api/super/request", { email: "owner@platform.example" }, undefined, "32.0.0.1"); expect(h.count("SELECT COUNT(*) c FROM mail_outbox WHERE subject='Console code'")).toBe(2);
     expect((await h.call("POST", "/api/super/verify", { code: h.codeFor("owner@platform.example") }, undefined, "32.0.0.2")).status).toBe(200);
   });
   test("an event-creation flood cannot touch staff codes", async () => {
     const h = await H.make({ MAIL_DAILY_LIMIT: "40" }); const e = await newEvent(h); let created = 0, refused = 0;
-    for (let i = 0; i < 20; i++) { const r = await h.call("POST", "/api/events", { kind: "meeting", eventType: "agm", title: "AGM", venue: "Hall", scheduledMs: h.now + 9 * 86_400_000, packId: "in-up-aoa", society: { name: "Sky", address: "Addr 1", registrationNo: "R1", kind: "AOA" }, organizer: { name: "Org " + i, email: "flood" + i + "@example.org", phone: "9876543210" }, turnstile: "test-ok" }, undefined, "33." + i + ".0.1"); if (r.status === 201) created++; else if (r.status === 503) refused++; }
+    for (let i = 0; i < 20; i++) { const r = await h.call("POST", "/api/events", { kind: "meeting", eventType: "agm", title: "AGM", venue: "Hall", scheduledMs: h.now + 9 * 86_400_000, packId: "in-up-aoa", society: { name: "Sky", address: "Addr 1", registrationNo: "R1", kind: "AOA" }, organizer: { name: "Org " + i, email: "flood" + i + "@example.com", phone: "9876543210" }, turnstile: "test-ok" }, undefined, "33." + i + ".0.1"); if (r.status === 201) created++; else if (r.status === 503) refused++; }
     expect(refused).toBeGreaterThan(0); expect(created).toBeLessThanOrEqual(10);
     const code = await liveCode(h, e, "34.0.0.1"); expect(code).toMatch(/^\d{6}$/); // the staff pool was not touched
   });
@@ -457,7 +457,7 @@ describe("audit N: malformed paths and a mail failure at event creation", () => 
     const h = await H.make(); const e = await newEvent(h); const r = await h.call("GET", `/api/events/${e.eid}/verify/%E0%A4%A`, undefined, e.org); expect(r.status).toBeLessThan(500); expect(r.status).toBeGreaterThanOrEqual(400);
   });
   test("when the organizer's code mail fails the caller still gets the event id and the way back in (no orphan event)", async () => {
-    const h = await H.make({ MAILER: { name: "m", send: async () => false } }); const r = await h.call("POST", "/api/events", { kind: "meeting", eventType: "agm", title: "AGM", venue: "Hall", scheduledMs: h.now + 9 * 86_400_000, packId: "in-up-aoa", society: { name: "Sky", address: "Addr 1", registrationNo: "R1", kind: "AOA" }, organizer: { name: "Org One", email: "o@example.org", phone: "9876543210" }, turnstile: "test-ok" }, undefined, "9.9.9.1");
+    const h = await H.make({ MAILER: { name: "m", send: async () => false } }); const r = await h.call("POST", "/api/events", { kind: "meeting", eventType: "agm", title: "AGM", venue: "Hall", scheduledMs: h.now + 9 * 86_400_000, packId: "in-up-aoa", society: { name: "Sky", address: "Addr 1", registrationNo: "R1", kind: "AOA" }, organizer: { name: "Org One", email: "o@example.com", phone: "9876543210" }, turnstile: "test-ok" }, undefined, "9.9.9.1");
     expect(r.status).toBe(201); expect(r.body.mailSent).toBe(false); expect(r.body.eventId).toMatch(/^[0-9a-f]{32}$/);
   });
 });
@@ -471,9 +471,9 @@ describe("audit M: flat reset, privacy answers, console recovery", () => {
     expect(h.count("SELECT COUNT(*) c FROM mail_outbox")).toBe(mails); expect((await h.call("POST", `/api/events/${e.eid}/flats/%E0%A4%A/unlock`, {}, e.org)).status).toBe(400); // a malformed escape is a 400
   });
   test("the signed-in privacy route names the grievance e-mail when it cannot file", async () => {
-    const h = await H.make({ GRIEVANCE_EMAIL: "grievance@example.org" }); const e = await newEvent(h); let last: any = null;
+    const h = await H.make({ GRIEVANCE_EMAIL: "grievance@example.com" }); const e = await newEvent(h); let last: any = null;
     for (let i = 0; i < 31; i++) last = await h.call("POST", "/api/privacy/request", { type: "access", note: "what do you hold" }, e.org, "18." + i + ".0.1");
-    expect(last.status).toBe(429); expect(last.body.grievanceEmail).toBe("grievance@example.org"); expect(last.body.message).toContain("grievance@example.org");
+    expect(last.status).toBe(429); expect(last.body.grievanceEmail).toBe("grievance@example.com"); expect(last.body.message).toContain("grievance@example.com");
   });
   test("console lock-out recovery: after the daily cap the owner's correct code is refused; the break-glass call restores sign-in", async () => {
     const h = await H.make(); let code = "";
@@ -505,7 +505,7 @@ describe("audit P: small boxes, owner pool, sign-in pool, logout", () => {
   });
   test("X-03: a looped request for one known address costs at most one extra code mail an hour from an unknown device and at most 6 from one address", async () => {
     const h = await H.make(); const e = await newEvent(h); h.device = "attacker-device-0000001"; const n0 = h.count("SELECT COUNT(*) c FROM mail_outbox WHERE subject LIKE 'Your %code'");
-    for (let i = 0; i < 12; i++) await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.org" }, undefined, "52." + i + ".0.1");
+    for (let i = 0; i < 12; i++) await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.com" }, undefined, "52." + i + ".0.1");
     expect(h.count("SELECT COUNT(*) c FROM mail_outbox WHERE subject LIKE 'Your %code'") - n0).toBeLessThanOrEqual(1);
   });
   test("X-14: logout ends the session at once", async () => {
@@ -513,16 +513,16 @@ describe("audit P: small boxes, owner pool, sign-in pool, logout", () => {
     expect((await h.call("POST", "/api/auth/logout", {}, e.org)).status).toBe(200); expect((await h.call("GET", `/api/events/${e.eid}/privacy/requests`, undefined, e.org)).status).toBe(401); expect((await h.call("POST", "/api/auth/logout", {})).status).toBe(401);
   });
   test("X-09: the anonymous privacy form names the grievance e-mail when this address has sent too many", async () => {
-    const h = await H.make({ GRIEVANCE_EMAIL: "grievance@example.org" }); const e = await newEvent(h); let last: any = null;
-    for (let i = 0; i < 6; i++) last = await h.call("POST", `/api/events/${e.eid}/privacy/contact`, { type: "access", name: "Some One", email: "some.one@example.org", note: "what do you hold", turnstile: "test-ok" }, undefined, "53.0.0.1");
-    expect(last.status).toBe(429); expect(last.body.grievanceEmail).toBe("grievance@example.org");
+    const h = await H.make({ GRIEVANCE_EMAIL: "grievance@example.com" }); const e = await newEvent(h); let last: any = null;
+    for (let i = 0; i < 6; i++) last = await h.call("POST", `/api/events/${e.eid}/privacy/contact`, { type: "access", name: "Some One", email: "some.one@example.com", note: "what do you hold", turnstile: "test-ok" }, undefined, "53.0.0.1");
+    expect(last.status).toBe(429); expect(last.body.grievanceEmail).toBe("grievance@example.com");
   });
 });
 
 describe("0.3.9 X-03: one address cannot drain the event-wide sign-in pool", () => {
   test("100 requests for one known address (many IPs, an unknown device) leave the pool usable for another person", async () => {
     const h = await H.make(); const e = await newEvent(h); const host = await appointVerified(h, e, HOSTP, "host"); h.device = "attacker-device-0000001";
-    for (let i = 0; i < 100; i++) await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.org" }, undefined, "60." + (i % 250) + "." + i + ".1");
+    for (let i = 0; i < 100; i++) await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.com" }, undefined, "60." + (i % 250) + "." + i + ".1");
     const before = h.count("SELECT COUNT(*) c FROM mail_outbox WHERE to_addr=? AND subject LIKE 'Your %code'", HOSTP.email);
     await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: host.pid, email: HOSTP.email }, undefined, "61.0.0.1");
     expect(h.count("SELECT COUNT(*) c FROM mail_outbox WHERE to_addr=? AND subject LIKE 'Your %code'", HOSTP.email)).toBe(before + 1);

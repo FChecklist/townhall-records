@@ -36,6 +36,11 @@ Second round (coordinator audit A on c95a3c1, 13 Dec 2026):
 - Not changed: free-text fields of an official (designation, authority, note, group label) are published as typed; the Organizer must not type a name there.
 - Weak static-wiring tests were replaced by behaviour tests.
 
+Twenty-second round (coordinator audit X, 13 Dec 2026):
+- The replay now applies the same floor to the official/proxy split as the tally (max(5, rule) on EACH side, so a box of fewer than twice that many ballots cannot carry a split): a stored split below it is reported as a problem and ignored, so the result no longer matches. Replay-level test with a tampered sealed entry.
+- Check-in wording on the officer's checklist: "I have seen the member in person (ID or a known face)" and "Look at the ID, or recognise the member ..."; "As the member gives it ..."; the receipt footer no longer says "tamper-evident" ("The record is kept so that anyone can check it."). The Hindi dictionary follows (new Hindi lines need the native read), and two orphan keys with the old sentences are removed.
+- Test and UI example addresses use example.com only (the rule for example addresses).
+
 Twenty-first round (final head request, 13 Dec 2026):
 - BEFORE LAUNCH, native read needed for the Hindi lines added in rounds 18 to 20 (they were written by the builder, not by a native speaker): the three approved check-in lines in apps/api/public/assets/ui-hi.json ("Attendance is confirmed together ...", "For each check-in, we ask ...", "The person must look at their own name, flat and status on their own phone."), the guide sentences in packages/engine/src/guide.ts for the check-in (line 95 "We check in together, side by side ..." and line 147 "To check in together, side by side ...").
 - The per-check-in limit on the officer's side (30 numbers per 10 minutes) stays as a cheap extra on top of the reserved tries; it can be removed without changing the rest.

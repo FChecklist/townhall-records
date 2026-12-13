@@ -102,6 +102,8 @@ export interface PointTally {
   split: { official: Record<string, number>; proxy: Record<string, number> } | null;
 }
 
+/** Fewest ballots on EACH side before an official/proxy split may be shown: max(5, rule). The floor is law: an Organizer rule of 0 may not show who among a few ballots was a proxy. Used by the tally AND by the replay. */
+export const splitMin = (rs: RuleSet): number => { const v = Number(rs.params["smallCell.threshold"] ?? 5); return Math.max(5, Number.isFinite(v) ? v : 5); };
 export function aggregate(p: PointDef, ballots: BallotRow[], rs: RuleSet): Aggregate {
   const per: Aggregate["perOption"] = {};
   for (const o of p.options) per[o] = { weight: 0, count: 0 };
@@ -109,7 +111,7 @@ export function aggregate(p: PointDef, ballots: BallotRow[], rs: RuleSet): Aggre
   if (p.secret && ballots.length < secretMin(rs)) { for (const b of ballots) cast += b.weight; return { n: ballots.length, castWeight: cast, perOption: per, split: null, withheld: true }; } // too few ballots to hide who voted how: turnout only
   for (const b of ballots) { cast += b.weight; for (const c of b.choices) { const e = (per[c] ??= { weight: 0, count: 0 }); e.weight += b.weight; e.count += 1; } }
   // small-cell rule: official/proxy split only when each side meets the threshold
-  const thr = Math.max(5, Number.isFinite(Number(rs.params["smallCell.threshold"] ?? 5)) ? Number(rs.params["smallCell.threshold"] ?? 5) : 5); // the floor is law here too: an Organizer rule of 0 may not show who among a few ballots was a proxy
+  const thr = splitMin(rs);
   let split: Aggregate["split"] = null;
   const proxies = ballots.filter((b) => b.kind === "proxy");
   if (proxies.length && proxies.length >= thr && ballots.length - proxies.length >= thr) {

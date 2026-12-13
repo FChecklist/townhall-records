@@ -18,7 +18,7 @@ describe("a whole meeting, end to end", () => {
     // 1 options chosen by the Organizer (all tick-boxes)
     await ok(h.call("PUT", `/api/events/${e.eid}/options`, { options: { attendance_photo: true, attendance_checklist: true, vote_lock_code: true } }, e.org));
     // 2 flat list: PDF only, preview then confirm
-    const rows = [1, 2, 3, 4].map((i) => [`A-10${i}`, `Owner Number${i} Kumar`, "1", "Yes", `98765432${10 + i}`, `owner${i}@example.org`]);
+    const rows = [1, 2, 3, 4].map((i) => [`A-10${i}`, `Owner Number${i} Kumar`, "1", "Yes", `98765432${10 + i}`, `owner${i}@example.com`]);
     const pdf = b64(await excelLikePdf([sheet(rows)])); const pv = await ok(h.call("POST", `/api/events/${e.eid}/roll/import`, { pdfBase64: pdf }, e.org)); expect(pv.body.ok).toBe(true);
     await ok(h.call("POST", `/api/events/${e.eid}/roll/import`, { pdfBase64: pdf, confirm: pv.body.confirmCode }, e.org));
     // 3 team and optional officials
@@ -28,7 +28,7 @@ describe("a whole meeting, end to end", () => {
     // 4 agenda and payment by someone who is not the Organizer
     const pt = await ok(h.call("POST", `/api/events/${e.eid}/points`, { kind: "resolution", title: "Approve the accounts", secret: false, majorityClass: "simple" }, host.token));
     const link = await ok(h.call("POST", `/api/events/${e.eid}/pay-link`, {}, host.token)); const tok = link.body.payPath.replace("/pay/", "");
-    await ok(h.call("POST", `/api/pay/link/${tok}/payer`, { name: "A Well Wisher", email: "wellwisher@example.org" })); await ok(h.call("POST", `/api/pay/link/${tok}/test-pay`, {}));
+    await ok(h.call("POST", `/api/pay/link/${tok}/payer`, { name: "A Well Wisher", email: "wellwisher@example.com" })); await ok(h.call("POST", `/api/pay/link/${tok}/test-pay`, {}));
     await ok(h.call("POST", `/api/events/${e.eid}/agenda/publish`, {}, e.org));
     // 5 the day: start, check-in (working view -> photo -> ID -> mark), officials present
     advance(h, 11 * DAY); await ok(h.call("POST", `/api/events/${e.eid}/start`, {}, host.token));
@@ -62,10 +62,10 @@ describe("a whole meeting, end to end", () => {
     const pdfRes = await h.call("GET", `/api/r/${e.eid}/pdf`); for (const w of [`MEETING ID ${e.eid}`, "Chronology", "Col****** R****** Set******", "signature"]) expect(pdfRes.text).toContain(w);
     expect(h.raw.query("SELECT COUNT(*) c FROM roll_documents").get()).toEqual({ c: 1 }); expect((h.raw.query("SELECT COUNT(*) c FROM attendance_evidence").get() as any).c).toBe(3);
     // 9 a privacy request after publication, then erase one holder
-    await ok(h.call("POST", `/api/events/${e.eid}/privacy/contact`, { type: "erase", name: "Owner One", email: "owner1@example.org", note: "please erase my details", turnstile: "test-ok" }));
+    await ok(h.call("POST", `/api/events/${e.eid}/privacy/contact`, { type: "erase", name: "Owner One", email: "owner1@example.com", note: "please erase my details", turnstile: "test-ok" }));
     const holder = h.raw.query("SELECT id FROM people WHERE flat_no='A-101' LIMIT 1").get() as any;
     await ok(h.call("POST", `/api/events/${e.eid}/privacy/erase`, { personId: holder.id, flatNo: "A-101", reason: "owner asked on 24 Oct" }, e.org));
-    const cs = (await ok(h.call("GET", `/api/events/${e.eid}/contacts`, undefined, e.org))).body.contacts; expect(cs.find((c: any) => c.pid === holder.id)).toMatchObject({ erased: true }); expect(cs.find((c: any) => c.email === "owner2@example.org")).toBeTruthy();
+    const cs = (await ok(h.call("GET", `/api/events/${e.eid}/contacts`, undefined, e.org))).body.contacts; expect(cs.find((c: any) => c.pid === holder.id)).toMatchObject({ erased: true }); expect(cs.find((c: any) => c.email === "owner2@example.com")).toBeTruthy();
     // 10 retention: after the keeping period everything private is erased by the scheduler, the public record still verifies
     advance(h, 400 * DAY); const { handle } = await import("../src/handler");
     const tick = await handle(new Request("http://localhost/api/internal/tick", { method: "POST", headers: { "x-internal-secret": "tick", "x-device-id": "scheduler-device-000001", "content-type": "application/json" }, body: "{}" }), h.env, h.now); const tb: any = await tick.json();

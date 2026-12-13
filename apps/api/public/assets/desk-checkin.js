@@ -7,7 +7,7 @@ import { wrongNameScreen } from "./desk-items.js";
 import { takeoverBanner } from "./desk-absent.js";
 
 const ALL_CHECKS = [
-  ["proof_seen", "I have seen the person's proof (ID or a known face)", "Look at the proof. Do not copy or photograph the ID number."],
+  ["proof_seen", "I have seen the member in person (ID or a known face)", "Look at the ID, or recognise the member. Do not copy or photograph the ID number."],
   ["name_matches", "The name matches the flat in the list", "If it does not match, do not edit anything. Use the red button to tell the Organizer or Host."],
   ["flat_matches", "This person lives in, or holds the vote for, this flat", "For a proxy, tick this and give the holder reference when you issue the voter code."],
   ["person_agrees", "The person agreed to the photo and to the record", "Without a Yes, do not take a photo. Ask the Organizer for another way."],
@@ -134,7 +134,7 @@ function screenCheck() {
   }
   const ticks = base.map((id) => tick(id, labelOf(id), t(ALL_CHECKS.find((c) => c[0] === id)[2]), sync));
   const node = [stepTitle(2, `${t("Check the person for flat")} ${s.flat}`), workingBox(),
-    h("div", { class: "card", style: "margin-top:14px" }, field(t("Name of the person in front of you"), name, t("As on the proof. It is kept private and shown hidden on the public page.")), h("div", { style: "margin-top:10px" }, ticks),
+    h("div", { class: "card", style: "margin-top:14px" }, field(t("Name of the person in front of you"), name, t("As the member gives it. It is kept private and shown hidden on the public page.")), h("div", { style: "margin-top:10px" }, ticks),
       h("button", { class: "btn wine", style: "margin-top:8px", "data-test": "name-wrong", onclick: () => { s.sent = false; go("wrong"); } }, t("The name is wrong: send a change to the Organizer or Host"))),
     why, bar(backBtn("pick"), next)];
   sync(); return node;

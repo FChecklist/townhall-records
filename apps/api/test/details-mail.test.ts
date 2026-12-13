@@ -12,8 +12,8 @@ const sent = (h: H) => h.raw.query("SELECT to_addr, subject, body FROM mail_outb
 /** An event with a flat list whose holders have e-mails (owner1..owner4, owner4 shares owner3's address), one point, paid; the notice is NOT published yet. */
 async function world() {
   const h = await H.make(); const e = await newEvent(h, { eventType: "agm" });
-  const rows = [["A-101", "Owner Number1 Kumar", "1", "Yes", "9876543211", "owner1@example.org"], ["A-102", "Owner Number2 Kumar", "1", "Yes", "9876543212", "owner2@example.org"],
-    ["A-103", "Owner Number3 Kumar", "1", "Yes", "9876543213", "owner3@example.org"], ["A-104", "Owner Number4 Kumar", "1", "Yes", "9876543214", "Owner3@Example.org"], ["A-105", "Owner Number5 Kumar", "1", "Yes", "9876543215", ""]];
+  const rows = [["A-101", "Owner Number1 Kumar", "1", "Yes", "9876543211", "owner1@example.com"], ["A-102", "Owner Number2 Kumar", "1", "Yes", "9876543212", "owner2@example.com"],
+    ["A-103", "Owner Number3 Kumar", "1", "Yes", "9876543213", "owner3@example.com"], ["A-104", "Owner Number4 Kumar", "1", "Yes", "9876543214", "Owner3@Example.org"], ["A-105", "Owner Number5 Kumar", "1", "Yes", "9876543215", ""]];
   const pdf = b64(await excelLikePdf([sheet(rows)])); const pv = await ok(h.call("POST", `/api/events/${e.eid}/roll/import`, { pdfBase64: pdf }, e.org)); expect(pv.body.ok).toBe(true);
   await ok(h.call("POST", `/api/events/${e.eid}/roll/import`, { pdfBase64: pdf, confirm: pv.body.confirmCode }, e.org));
   await ok(h.call("POST", `/api/events/${e.eid}/points`, { kind: "resolution", title: "Approve the accounts", secret: false, majorityClass: "simple" }, e.org));
@@ -30,7 +30,7 @@ describe("meeting details changed: mail to the members", () => {
     await ok(h.call("POST", `/api/events/${e.eid}/agenda/publish`, {}, e.org));
     const r = await ok(basics(h, e.eid, { venue: "Garden lawn", reason: "The hall roof is being repaired" }, e.org));
     expect(r.body).toEqual({ ok: true, title: "Annual General Meeting 2026", venue: "Garden lawn", mailed: 3, mailFailed: 0 }); // owner3 and owner4 share one address: one mail; A-105 has none
-    const mails = sent(h); expect(mails.map((x) => x.to_addr.toLowerCase()).sort()).toEqual(["owner1@example.org", "owner2@example.org", "owner3@example.org"]);
+    const mails = sent(h); expect(mails.map((x) => x.to_addr.toLowerCase()).sort()).toEqual(["owner1@example.com", "owner2@example.com", "owner3@example.com"]);
     for (const m of mails) {
       expect(m.subject).toBe("Meeting details changed: Annual General Meeting 2026");
       expect(m.body).toContain('Place: was "Community hall", now "Garden lawn"'); expect(m.body).not.toContain("Title:"); expect(m.body).toContain("Reason: The hall roof is being repaired"); expect(m.body).toContain(`/e/${e.eid}`);
@@ -76,7 +76,7 @@ describe("0.3.9: member notices have their own pool and go out once an hour", ()
     const staffBefore = (h.raw.query("SELECT COALESCE(n,0) n FROM mail_counter WHERE provider='outbox'").get() as any)?.n ?? 0;
     const r = await ok(basics(h, e.eid, { venue: "Garden lawn" }, e.org)); expect(r.body.mailed).toBe(0); expect(r.body.mailFailed).toBe(3);
     expect((h.raw.query("SELECT COALESCE(n,0) n FROM mail_counter WHERE provider='outbox'").get() as any)?.n ?? 0).toBe(staffBefore);
-    const c0 = codeMails(h); await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.org" }, undefined, "5.5.5.5"); expect(codeMails(h)).toBe(c0 + 1);
+    const c0 = codeMails(h); await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.com" }, undefined, "5.5.5.5"); expect(codeMails(h)).toBe(c0 + 1);
   });
   test("a second edit inside the hour sends no second notice; an edit an hour later does", async () => {
     const { h, e } = await world(); await ok(h.call("POST", `/api/events/${e.eid}/agenda/publish`, {}, e.org));
@@ -86,7 +86,7 @@ describe("0.3.9: member notices have their own pool and go out once an hour", ()
   });
   test("in production the mails go out after the answer (queued) and each member is mailed once", async () => {
     const { h, e } = await world(); await ok(h.call("POST", `/api/events/${e.eid}/agenda/publish`, {}, e.org)); const { handle } = await import("../src/handler"); const pending: Promise<unknown>[] = [];
-    const login = (await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.org" }, undefined, "6.6.6.6")); void login;
+    const login = (await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.com" }, undefined, "6.6.6.6")); void login;
     const res = await handle(new Request(`http://localhost/api/events/${e.eid}/basics`, { method: "PUT", headers: { "content-type": "application/json", "x-device-id": "device-test-00000001", authorization: "Bearer " + e.org }, body: JSON.stringify({ venue: "Garden lawn" }) }), h.env, h.now, { waitUntil: (p) => { pending.push(p); } });
     const body: any = await res.json(); expect(body.queued).toBe(true); expect(sent(h).length).toBe(0); await Promise.all(pending); expect(sent(h).length).toBe(3);
   });
