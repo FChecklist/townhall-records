@@ -29,7 +29,7 @@ type Handler = (c: Ctx, m: RegExpMatchArray) => Promise<Response>;
 const routes: Array<{ method: string; re: RegExp; h: Handler }> = [];
 /** audit AI: the words that appear in the route table. The audit log stores the path of every request, so any other segment (client text) is stored as :x. */
 const KNOWN_WORDS = new Set<string>();
-const route = (method: string, path: string, h: Handler) => { for (const w of path.split("/")) if (w && !w.startsWith(":")) KNOWN_WORDS.add(w); routes.push({ method, re: new RegExp("^" + path.replace(/:(\w+)/g, "([^/]+)") + "/?$"), h })); };
+const route = (method: string, path: string, h: Handler) => { for (const w of path.split("/")) if (w && !w.startsWith(":")) KNOWN_WORDS.add(w); routes.push({ method, re: new RegExp("^" + path.replace(/:(\w+)/g, "([^/]+)") + "/?$"), h }); };
 
 // ------------------------------------------------------------------------------------------------ private store
 async function wrapKey(env: Env) { return deriveKey32(env.MASTER_SECRET, "wrap"); }
