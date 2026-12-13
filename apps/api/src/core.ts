@@ -148,7 +148,7 @@ class ResendMailer implements Mailer {
   constructor(private key: string, private from: string) {}
   async send(to: string, subject: string, text: string, attachments: Attachment[] = []) {
     const b64 = (u: Uint8Array) => { let s = ""; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(s); };
-    try { const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { authorization: `Bearer ${this.key}`, "content-type": "application/json" }, body: JSON.stringify({ from: this.from, to: [to], subject, text, ...(attachments.length ? { attachments: attachments.map((a) => ({ filename: a.filename, content: b64(a.content) })) } : {}), headers: { "Auto-Submitted": "auto-generated" } }) }); return r.ok; } catch { return false; }
+    try { const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { authorization: `Bearer ${this.key}`, "content-type": "application/json" }, signal: AbortSignal.timeout(10_000), body: JSON.stringify({ from: this.from, to: [to], subject, text, ...(attachments.length ? { attachments: attachments.map((a) => ({ filename: a.filename, content: b64(a.content) })) } : {}), headers: { "Auto-Submitted": "auto-generated" } }) }); return r.ok; } catch { return false; }
   }
 }
 /** Local stub: the mail stays in mail_outbox so tests and a developer can read it. Never used when a real provider is configured. */
@@ -212,9 +212,9 @@ export async function sendMail(c: Ctx, to: string, subject: string, text: string
     const got = await c.db.prepare("INSERT INTO mail_counter(day,provider,n) VALUES(?,?,1) ON CONFLICT(day,provider) DO UPDATE SET n=n+1 WHERE n<?").bind(day, key, limit).run();
     if ((got?.meta?.changes ?? 0) !== 1) continue;
     attempted = true;
-    let sent = false; try { sent = await p.send(to, subject, body, attachments); } catch { sent = false; }
+    let sent = false;
+    try { sent = await p.send(to, subject, body, attachments); } catch { sent = false; } finally { if (!sent) await c.db.prepare("UPDATE mail_counter SET n=n-1 WHERE day=? AND provider=? AND n>0").bind(day, key).run(); } // the slot always goes back when nothing was sent
     if (sent) return;
-    await c.db.prepare("UPDATE mail_counter SET n=n-1 WHERE day=? AND provider=? AND n>0").bind(day, key).run();
   }
   if (attempted) throw err(503, "mail_provider_failed", "We cannot send e-mail right now. Please try again later."); // a provider refused the mail: not a quota problem
   throw err(503, "mail_quota_reached", "We cannot send e-mail right now (daily limit reached). Please try again tomorrow.");

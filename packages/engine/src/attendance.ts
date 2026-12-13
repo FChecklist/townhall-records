@@ -53,7 +53,7 @@ export function haversineKm(a: { lat: number; lon: number }, b: { lat: number; l
   const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLon / 2) ** 2; return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
 }
 export type GeoFlag = "ok" | "no_location" | "far_from_network" | "bad_location" | "time_off";
-/** Honest cross-check, not proof: the phone's own place against where the network says it is, and the phone's clock against ours. Flags are for a human to look at. */
+/** Honest cross-check, only a hint: the phone's own place against where the network says it is, and the phone's clock against ours. Flags are for a human to look at. */
 export function geoFlags(client: { lat: number; lon: number; accuracyM?: number } | null, network: { lat: number; lon: number } | null, capturedMs: number | null, serverMs: number): GeoFlag[] {
   const f: GeoFlag[] = [];
   if (!client) f.push("no_location");

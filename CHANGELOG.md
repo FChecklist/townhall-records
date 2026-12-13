@@ -36,6 +36,13 @@ Second round (coordinator audit A on c95a3c1, 13 Dec 2026):
 - Not changed: free-text fields of an official (designation, authority, note, group label) are published as typed; the Organizer must not type a name there.
 - Weak static-wiring tests were replaced by behaviour tests.
 
+Twenty-sixth round (coordinator audit AA1, 14 Dec 2026):
+- Attendance photos: the body limit for /attendance/photo is now 600,000 characters (a 400 KB photo is about 533,000 in base64); before, anything over about 49 KB got a 413. Test posts a 300 KB JPEG.
+- The check-in lookup note says "Compare the name with the ID shown, or with the member in front of you"; a test checks that the lookup and photo responses never contain "proof". The comment in attendance.ts no longer uses the word.
+- The mail slot is given back in a finally block; the Resend call times out after 10 seconds.
+- Fixtures: no pages.dev host or live-looking key in ledger.test.ts; example.com in signoff tests and the masking comment. The verifier bundle was rebuilt with the CI workflow.
+- docs/payments/0013_townhall_site.sql is for the central payment service, not applied by any path of this app (note in DEPLOY-NOTES.md).
+
 Twenty-fifth round (coordinator audit Z1, 14 Dec 2026):
 - The paper_voided log entry no longer carries a hash of the paper's serial (it was searchable offline and would tie a voided serial to its flat); it holds only the point and the flat. Replay and the verifier never used it. Test added.
 - Mail pool slots are taken before sending with one conditional statement and given back if the provider refuses, so concurrent requests cannot go over a pool.

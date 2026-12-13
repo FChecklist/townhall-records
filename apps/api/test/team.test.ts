@@ -54,6 +54,11 @@ describe("photo of the attendee", () => {
     expect((await h.call("POST", `/api/events/${e.eid}/agenda/publish`, {}, e.org)).status).toBe(200);
     return { h, e, mon: v.body.token as string };
   }
+  test("audit AA: a normal-sized photo (about 300 KB, as the desk sends it) is accepted; nothing on the check-in path says 'proof'", async () => {
+    const { h, e, mon } = await ready(); const big = new Uint8Array(300_000).fill(7); big.set([0xff, 0xd8, 0xff, 0xe0], 0);
+    const r = await h.call("POST", `/api/events/${e.eid}/attendance/photo`, { flatNo: "A-101", photoBase64: b64(big), consent: true, capturedAtMs: h.now, geoError: "off" }, mon); expect(r.status).toBe(201);
+    const look = await h.call("GET", `/api/events/${e.eid}/verify/A-101`, undefined, mon); expect(look.status).toBe(200); expect(look.text).not.toMatch(/proof/i); expect(r.text).not.toMatch(/proof/i);
+  });
   test("saved with time and place; photo is private and encrypted; the public log holds only hash, flags and the monitor", async () => {
     const { h, e, mon } = await ready(); const url = `/api/events/${e.eid}/attendance/photo`;
     const geo = { lat: 28.6139, lon: 77.209, accuracyM: 12 };

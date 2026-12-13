@@ -5,14 +5,14 @@ import { DAY, H, ORG, getLog, newEvent } from "./harness";
 import { handle } from "../src/handler";
 import { maskEmail } from "../../../packages/engine/src";
 
-const SITE = "townhall.pages.dev", KEY = "site-key-123", HOOK = "whsec_test_secret";
+const SITE = "townhall.example.com", KEY = "site-key-123", HOOK = "whsec_test_secret";
 interface Seen { orders: any[]; verifies: any[]; summaries: any[]; headers: Array<string | null> }
 const realFetch = globalThis.fetch; afterEach(() => { globalThis.fetch = realFetch; });
 function central(o: { orderFails?: boolean; verify?: (b: any) => any } = {}): Seen {
   const seen: Seen = { orders: [], verifies: [], summaries: [], headers: [] }; let n = 0;
   globalThis.fetch = (async (url: any, init: any) => {
     const u = String(url); const body = init?.body ? JSON.parse(init.body) : {}; seen.headers.push(new Headers(init?.headers).get("x-site-key"));
-    if (u === "https://itservices-rajat-agarwal.pages.dev/api/pay/order") { seen.orders.push(body); if (o.orderFails) return new Response(JSON.stringify({ error: "x" }), { status: 502 }); n++; return new Response(JSON.stringify({ ok: true, txn_id: "TWN-" + body.payment_ref, keyId: "rzp_live_stub", orderId: "order_stub" + n, amount_minor: body.amount_minor, currency: body.currency })); }
+    if (u === "https://itservices-rajat-agarwal.pages.dev/api/pay/order") { seen.orders.push(body); if (o.orderFails) return new Response(JSON.stringify({ error: "x" }), { status: 502 }); n++; return new Response(JSON.stringify({ ok: true, txn_id: "TWN-" + body.payment_ref, keyId: "rzp_test_stub", orderId: "order_stub" + n, amount_minor: body.amount_minor, currency: body.currency })); }
     if (u.endsWith("/api/pay/verify")) { seen.verifies.push(body); { const v = o.verify ? o.verify(body) : { ok: true, paid: true, status: "captured", fee_minor: 1178, tax_minor: 180, method: "upi", payer_email: "buyer@example.com", txn_id: "TWN-x", amount_minor: (seen.orders[Number(String(body.razorpay_order_id).replace("order_stub", "")) - 1] ?? {}).amount_minor, currency: (seen.orders[Number(String(body.razorpay_order_id).replace("order_stub", "")) - 1] ?? {}).currency }; return new Response(JSON.stringify(v), { status: v.error ? 409 : 200 }); } }
     if (u.endsWith("/api/pay/site-summary")) { seen.summaries.push(body); return new Response(JSON.stringify({ ok: true })); }
     return realFetch(url, init);
@@ -30,7 +30,7 @@ const ev = (event: string, entity: any, kind: "payment" | "refund" = "payment") 
 describe("every payment goes through IT SERVICES BY RAJAT AGARWAL", () => {
   test("the order is opened at the central service with our site key, the ledger path fields and our payment id; the event is not paid until the central service confirms", async () => {
     const seen = central(); const h = await live(); const e = await newEvent(h);
-    const r = await h.call("POST", `/api/events/${e.eid}/pay`, {}, e.org); expect(r.status).toBe(201); expect(r.body.mode).toBe("test"); // the test harness runs with the Turnstile/test switch on; the order still goes through the central service expect(r.body.orderId).toBe("order_stub1"); expect(r.body.txnId).toBe("TWN-" + r.body.paymentId); expect(r.body.keyId).toBe("rzp_live_stub");
+    const r = await h.call("POST", `/api/events/${e.eid}/pay`, {}, e.org); expect(r.status).toBe(201); expect(r.body.mode).toBe("test"); // the test harness runs with the Turnstile/test switch on; the order still goes through the central service expect(r.body.orderId).toBe("order_stub1"); expect(r.body.txnId).toBe("TWN-" + r.body.paymentId); expect(r.body.keyId).toBe("rzp_test_stub");
     expect(seen.orders[0]).toMatchObject({ site: SITE, product: "townhall", plan: "meeting", amount_minor: 49900, currency: "INR", payment_ref: r.body.paymentId }); expect(seen.headers[0]).toBe(KEY);
     expect((await h.call("GET", `/api/events/${e.eid}`)).body.model.payments.some((p: any) => p.state === "paid")).toBe(false);
     expect(h.raw.query("SELECT txn_id, order_id, mode FROM payments WHERE state='created'").get()).toEqual({ txn_id: "TWN-" + r.body.paymentId, order_id: "order_stub1", mode: "test" });

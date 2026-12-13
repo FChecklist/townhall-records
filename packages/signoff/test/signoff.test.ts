@@ -42,10 +42,10 @@ describe("request and message", () => {
   test("rejects bad input", async () => {
     const store = new MemoryStore();
     const base = { store, title: "t", docFingerprint: FP, baseUrl: "x", now: T0 };
-    await expect(createRequest({ ...base, signers: ["a@b.co", "A@B.co"], threshold: 1 })).rejects.toThrow();
+    await expect(createRequest({ ...base, signers: ["a@example.com", "A@example.com"], threshold: 1 })).rejects.toThrow();
     await expect(createRequest({ ...base, signers: ["nope"], threshold: 1 })).rejects.toThrow();
-    await expect(createRequest({ ...base, signers: ["a@b.co"], threshold: 2 })).rejects.toThrow();
-    await expect(createRequest({ ...base, signers: ["a@b.co"], threshold: 1, docFingerprint: "abc" })).rejects.toThrow();
+    await expect(createRequest({ ...base, signers: ["a@example.com"], threshold: 2 })).rejects.toThrow();
+    await expect(createRequest({ ...base, signers: ["a@example.com"], threshold: 1, docFingerprint: "abc" })).rejects.toThrow();
   });
 });
 
@@ -456,7 +456,7 @@ describe("a failure does not burn the signer's link", () => {
 });
 
 describe("ttlMs must be a sensible number", () => {
-  const base = { store: new MemoryStore(), title: "t", docFingerprint: FP, signers: ["a@b.co"], threshold: 1, baseUrl: "x", now: T0 };
+  const base = { store: new MemoryStore(), title: "t", docFingerprint: FP, signers: ["a@example.com"], threshold: 1, baseUrl: "x", now: T0 };
   for (const bad of [-1, 0, NaN, Infinity, -Infinity])
     test(`rejects ${bad}`, async () => {
       await expect(createRequest({ ...base, store: new MemoryStore(), ttlMs: bad })).rejects.toThrow();
