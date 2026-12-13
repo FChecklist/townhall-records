@@ -310,7 +310,7 @@ describe("audit G: a code request needs the registered e-mail (a second factor t
       await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: "p_nobody00000000", email: "rajat.agarwal@example.com" }, undefined, "1.1.1.3"), await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: 42 }, undefined, "1.1.1.4")];
     for (const r of rs) { expect(r.status).toBe(200); expect(r.body).toEqual({ sent: true }); }
     expect(snap(h)).toBe(before);
-    const ok1 = await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: " Rajat.Agarwal@Example.org " }, undefined, "1.1.1.5"); expect(ok1.body).toEqual({ sent: true });
+    const ok1 = await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: " Rajat.Agarwal@example.com " }, undefined, "1.1.1.5"); expect(ok1.body).toEqual({ sent: true });
     expect(snap(h)).not.toBe(before); expect(h.codeFor("rajat.agarwal@example.com")).toMatch(/^\d{6}$/);
   });
   test("a flood of requests with only public data (many addresses) drains no quota", async () => {

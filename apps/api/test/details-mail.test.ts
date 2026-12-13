@@ -13,7 +13,7 @@ const sent = (h: H) => h.raw.query("SELECT to_addr, subject, body FROM mail_outb
 async function world() {
   const h = await H.make(); const e = await newEvent(h, { eventType: "agm" });
   const rows = [["A-101", "Owner Number1 Kumar", "1", "Yes", "9876543211", "owner1@example.com"], ["A-102", "Owner Number2 Kumar", "1", "Yes", "9876543212", "owner2@example.com"],
-    ["A-103", "Owner Number3 Kumar", "1", "Yes", "9876543213", "owner3@example.com"], ["A-104", "Owner Number4 Kumar", "1", "Yes", "9876543214", "Owner3@Example.org"], ["A-105", "Owner Number5 Kumar", "1", "Yes", "9876543215", ""]];
+    ["A-103", "Owner Number3 Kumar", "1", "Yes", "9876543213", "owner3@example.com"], ["A-104", "Owner Number4 Kumar", "1", "Yes", "9876543214", "Owner3@example.com"], ["A-105", "Owner Number5 Kumar", "1", "Yes", "9876543215", ""]];
   const pdf = b64(await excelLikePdf([sheet(rows)])); const pv = await ok(h.call("POST", `/api/events/${e.eid}/roll/import`, { pdfBase64: pdf }, e.org)); expect(pv.body.ok).toBe(true);
   await ok(h.call("POST", `/api/events/${e.eid}/roll/import`, { pdfBase64: pdf, confirm: pv.body.confirmCode }, e.org));
   await ok(h.call("POST", `/api/events/${e.eid}/points`, { kind: "resolution", title: "Approve the accounts", secret: false, majorityClass: "simple" }, e.org));
