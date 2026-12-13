@@ -1163,7 +1163,7 @@ const minutesOf = (v: unknown, d = 30) => (v === undefined ? d : int(v, "minutes
 route("POST", "/api/events/:id/points/:pid/open", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "open_point", { pointId: m[2]!, adjourned: c.body.adjourned === true }); const st = await tx.st();
   // 0.3.9 small-cell rule for counts: a secret ballot over fewer eligible flats than the threshold (default 5) would show how individual flats voted, so such a point cannot be opened
-  { const sp = st.points.get(m[2]!); const thr = Number(st.rules?.params["smallCell.threshold"] ?? 5); if (sp?.def.secret && st.roll.filter((f) => f.eligible).length < thr) throw err(409, "box_too_small", `A secret ballot needs at least ${thr} eligible flats, or how a flat voted could be traced.`); }
+  { const sp = st.points.get(m[2]!); const thr = Number(c.env.SECRET_MIN_ROLL ?? st.rules?.params["smallCell.threshold"] ?? 5); if (sp?.def.secret && st.roll.filter((f) => f.eligible).length < thr) throw err(409, "box_too_small", `A secret ballot needs at least ${thr} eligible flats, or how a flat voted could be traced.`); }
   const endsMs = c.now + minutesOf(c.body.minutes) * 60_000;
   await tx.add("point_opened", ENTRY_ACTOR(st, pid), await openPointPayload(st, m[2]!, endsMs), (seq) => [c.db.prepare("INSERT INTO point_state(point_id,event_id,state,ends_ms,log_seq,at_ms) VALUES(?,?,'open',?,?,?)").bind(m[2]!, tx.eid, endsMs, seq, c.now)]);
   await tx.commit(); return json({ ok: true, endsMs });
@@ -1638,7 +1638,7 @@ route("POST", "/api/super/request", async (c) => {
   const poolOk = !c.env.SUPER_EMAIL || (await mailQuotaLeft(c, "owner"));
   const ownerDev = !!c.deviceId && (await kvGet(c, "trusted-super:" + (await pepperHash(c.env, "trusted-super", c.deviceId)))) !== null; // a device that has signed in to the console before
   const cool = await bump(c, match ? "super-mail" : "super-mail-dummy", await subjEpoch(c, "platform-super"), 1, 600); // at most one code mail per 10 minutes whoever asks
-  const dayOk = ownerDev || (await bump(c, match ? "super-mail-day" : "super-mail-day-dummy", "platform-super", 4, 86400)); // a caller that is not a known owner device gets at most 4 code mails a day, so someone who learns the owner's address cannot use up the owner pool
+  const dayOk = ownerDev || (await bump(c, match && cool ? "super-mail-day" : "super-mail-day-dummy", "platform-super", 4, 86400)); // only a request that really gets a mail counts toward the 4 // a caller that is not a known owner device gets at most 4 code mails a day, so someone who learns the owner's address cannot use up the owner pool
   const firstInWindow = cool && dayOk;
   if (!c.env.SUPER_EMAIL) await platformAlert(c, "super_email_missing", "SUPER_EMAIL is not set, so the console cannot send codes (deploy-gate setting)");
   else if (match && !poolOk) await platformAlert(c, "owner_mail_pool_exhausted", "the owner mail pool is used up; a console code could not be sent and the live code was left as it is"); // BEFORE issuing: a live code is never voided unless a new one is really sent

@@ -24,7 +24,7 @@ export interface Env {
   TURNSTILE_SITE_KEY?: string; // DEC-P06-010: the check is on only when both the site key and the secret are set
   RESEND_API_KEY?: string; MAIL_FROM?: string; MAIL_DAILY_LIMIT?: string;
   /** Injected mailers (local file stub, second provider). */
-  MAILER?: Mailer; MAILER2?: Mailer; MAIL_OWNER_RESERVE?: string; MAIL_CREATE_POOL?: string; MAIL_ALERT_POOL?: string; MAIL_NOTICE_POOL?: string; CREATE_PER_ADDRESS?: string;
+  MAILER?: Mailer; MAILER2?: Mailer; MAIL_OWNER_RESERVE?: string; MAIL_CREATE_POOL?: string; MAIL_ALERT_POOL?: string; MAIL_NOTICE_POOL?: string; SECRET_MIN_ROLL?: string; CREATE_PER_ADDRESS?: string;
   RAZORPAY_WEBHOOK_SECRET?: string; OWNER_LEDGER_KEY?: string; GRIEVANCE_NAME?: string; GRIEVANCE_EMAIL?: string; PAY_SERVICE_KEY?: string; PAY_SERVICE_URL?: string; PAY_SITE?: string; PAY_WEBHOOK_SECRET?: string;
   PUBLIC_ORIGIN?: string;
   /** "1" = also write an audit row for anonymous reads of public pages (off by default: public data, read-heavy). */
