@@ -238,7 +238,7 @@ describe("audit AA2: report wording and the masked-form scan", () => {
     await h.call("POST", `/api/events/${e.eid}/agenda/publish`, {}, e.org); await h.call("POST", `/api/events/${e.eid}/start`, {}, e.org);
     for (let i = 0; i < 3; i++) await h.call("POST", `/api/events/${e.eid}/attendance`, { flatNo: `A-${101 + i}`, attendeeName: "Owner " + i, mode: "physical", method: "visual", docType: i === 0 ? "ID card" : undefined }, off.token);
     expect((await h.call("POST", `/api/events/${e.eid}/close`, {}, e.org)).status).toBeLessThan(300);
-    const page = await h.call("GET", `/api/r/${e.eid}`); expect(page.status).toBe(200); expect(page.text).toContain("seen by"); expect(page.text).toContain("and the member was present");
+    const page = await h.call("GET", `/api/r/${e.eid}`); expect(page.status).toBe(200); expect(page.text).toContain("seen by"); expect(page.text).not.toContain("and the member was present"); /* owner ruling: no per-row presence claim */
     expect(page.text).not.toMatch(/verified by|independently verified|tamper-evident/i);
   });
 });
