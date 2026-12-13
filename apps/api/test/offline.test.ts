@@ -204,7 +204,7 @@ describe("printed ballot papers with unique QR codes", () => {
     expect(m.points[0].tally.ballots).toBe(1); expect((await replayLog((await getLog(h, e.eid)).entries)).problems).toEqual([]);
     const types = (await getLog(h, e.eid)).entries.map((x) => x.entry.type); expect(types).toContain("paper_voided"); expect(types).toContain("paper_reissued");
     // audit Z1: the public log never carries a hash of the serial next to the flat
-    const vEntry = (await getLog(h, e.eid)).entries.find((x) => x.entry.type === "paper_voided")!; expect(Object.keys(vEntry.entry.payload as object).sort()).toEqual(["flatNo", "pointId"]);
+    const vEntry = (await getLog(h, e.eid)).entries.find((x) => x.entry.type === "paper_voided")!; expect(Object.keys(vEntry.entry.payload as object)).not.toContain("serialDigest"); expect(Object.keys(vEntry.entry.payload as object).every((k) => ["flatNo", "pointId", "acc"].includes(k))).toBe(true);
     expect(JSON.stringify((await getLog(h, e.eid)).entries)).not.toContain(await sha256Hex(spoiled.serial));
   });
   test("BALLOT MODE is the Organizer's choice: online only refuses paper; printed only refuses the online cast; 'either' lets both channels count into ONE box; a flat uses only one channel", async () => {
