@@ -287,3 +287,25 @@ describe("audit AD: every text field that publishes free text is marked so the n
     expect(core).toContain("[data-publishes]"); expect(core).toContain("FREE_TEXT_NOTE");
   });
 });
+
+describe("audit AE: reasons from the address line, and officer counts from the rows", () => {
+  test("a reason taken from the address line is capped at 200 characters and refused with an e-mail address or a phone number (export, audit, dossier)", async () => {
+    const h = await H.make(); const e = await setup(h, { flats: 5 });
+    await h.call("POST", "/api/super/request", { email: "owner@example.com" }); const sup = (await h.call("POST", "/api/super/verify", { code: h.codeFor("owner@example.com") })).body.token;
+    const q = (r: string) => encodeURIComponent(r);
+    for (const [path, tok] of [[`/api/events/${e.eid}/privacy/export/${e.pid}`, e.org], [`/api/super/events/${e.eid}/audit`, sup], [`/api/super/events/${e.eid}/flats/A-101/dossier`, sup]] as const) {
+      const bad1 = await h.call("GET", `${path}?reason=${q("write to a.b@example.com about it")}`, undefined, tok); expect(bad1.status).toBe(400); expect(bad1.body.error).toBe("reason_has_contact");
+      expect((await h.call("GET", `${path}?reason=${q("call 9876543210 please")}`, undefined, tok)).body.error).toBe("reason_has_contact");
+      expect((await h.call("GET", `${path}?reason=${q("x".repeat(201))}`, undefined, tok)).status).toBe(400);
+      { const okr = await h.call("GET", `${path}?reason=${q("court order 123")}`, undefined, tok); expect(okr.body?.error).not.toBe("reason_has_contact"); expect(okr.body?.error).not.toBe("bad_reason"); }
+    }
+  });
+  test("two Monitors appointed and none recording: the page and the model say nothing about a count", async () => {
+    const { readFileSync } = await import("node:fs"); const { join } = await import("node:path");
+    const ev = readFileSync(join(import.meta.dir, "../public/assets/event.js"), "utf8"); expect(ev).not.toContain("Checked in by"); expect(ev).toContain("a.officers > 0");
+    const h = await H.make(); const e = await setup(h, { flats: 5 }); await appointVerified(h, e, OFFP, "attendance_officer");
+    await appointVerified(h, e, HOSTP, "attendance_officer");
+    const m = (await h.call("GET", `/api/events/${e.eid}`)).body.model; expect(m.attendance.officers).toBe(0); expect(m.attendance.line).toBe("Attendance was not recorded by an Attendance Monitor.");
+    expect(JSON.stringify(m)).not.toMatch(/Checked in by|marked by an Attendance Officer/);
+  });
+});

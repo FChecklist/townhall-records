@@ -103,7 +103,7 @@ const RECORD = `<aside class="rec" aria-label="A sample record, for illustration
 
 const STEPS: Array<[string, string]> = [
   ["Rules", "The association's bylaws and voting rules will be fixed before anyone votes."],
-  ["Attendance", "Each person will be checked in by an officer, with paper or on a phone."],
+  ["Attendance", "Check-ins will be recorded by an officer, with the member present, with paper or on a phone."],
   ["Quorum", "Who is present will be counted and shown live."],
   ["Vote", "On a phone, on paper, or both."],
   ["Count", "The software will count. Nobody counts by hand."],
@@ -217,7 +217,7 @@ const PD: Record<string, PD> = {
   },
   attendance: {
     intro: "Attendance and Quorum will check members in and count the quorum as it happens, so the board knows at once whether a vote can go ahead.",
-    does: ["Each person will be checked in by an officer, at the door with paper or from home on the phone.", "The quorum will be counted and shown live.", "Each check-in will carry the date and time, and who checked it.", "If the association turns it on, the Attendance Monitor may take a photo, only with the person's agreement. A person may refuse and ask for the Organizer's alternative. The photo is stored encrypted and is not public.", "It is added to the Voter List for $9 more."],
+    does: ["Check-ins will be recorded by an officer, with the member present, at the door with paper or from home on the phone.", "The quorum will be counted and shown live.", "Each check-in will carry the date and time, and who checked it.", "If the association turns it on, the Attendance Monitor may take a photo, only with the person's agreement. A person may refuse and ask for the Organizer's alternative. The photo is stored encrypted and is not public.", "It is added to the Voter List for $9 more."],
     steps: [["Open check-in", "Officers open check-in for the meeting."], ["Check members in", "At the door with paper, or from home on a phone."], ["Watch the quorum", "The count of who is present will be shown live."]],
     note: "Whether proxies count toward the quorum, and how many members make a quorum, is for the association's rules and the law to say. The association sets its rules before the event.", others: "the Voter List, Meetings and Elections",
   },

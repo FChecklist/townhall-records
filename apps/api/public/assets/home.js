@@ -1,7 +1,7 @@
 import { h, frame, app, mount, t, get, STAGES, shortCode, field, msg } from "/assets/core.js";
 await frame({ active: "/" });
 const price = await get("/api/schema").then((s) => s.priceText).catch(() => null);
-const steps = [["Rules", "Your bye-laws set the rules before anyone votes."], ["Attendance", "Every person is checked in by an officer."], ["Quorum", "The count of who is present is shown live."], ["Vote", "Online on the phone, on paper, or both."], ["Count", "The count is done by the system, not by a person."], ["Publish", "A signed report is published within two minutes."]];
+const steps = [["Rules", "Your bye-laws set the rules before anyone votes."], ["Attendance", "Check-ins are recorded by an officer with the member present."], ["Quorum", "The count of who is present is shown live."], ["Vote", "Online on the phone, on paper, or both."], ["Count", "The count is done by the system, not by a person."], ["Publish", "A signed report is published within two minutes."]];
 const find = h("input", { type: "text", id: "code", placeholder: "e.g. the event link or code", "aria-label": "Event code" });
 mount(app(),
   h("section", { class: "hero" }, h("div", { class: "eyebrow", style: "color:var(--gold2)" }, t("Rules · Attendance · Quorum · Vote · Count · Publish")),

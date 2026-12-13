@@ -83,7 +83,6 @@ export const roleOf = (s: EventState, pid: string) => (s.people.get(pid)?.roles 
 export function buildReportModel(s: EventState): ReportModel {
   const c = s.created;
   const rules = s.rules;
-  const officers = officerCount(s);
   const rows = [...s.attendance.values()].sort((a, b) => (a.flatNo < b.flatNo ? -1 : 1));
   const allInd = rows.length > 0 && rows.every((r) => r.independent);
   const recorders = new Set(rows.filter((r) => r.independent).map((r) => r.by)).size; // audit AC: the officers who actually recorded, not everyone appointed
@@ -123,7 +122,7 @@ export function buildReportModel(s: EventState): ReportModel {
     ruleHistory: s.ruleHistory.map((r) => ({ seq: r.seq, ts: r.ts, scope: r.scope, param: r.param, old: r.old, new: r.new, reason: r.reason, by: r.by })),
     rejected: s.rejectedChanges.map((r) => ({ seq: r.seq, scope: r.scope, param: r.param, reason: r.reason })),
     notice: s.agenda ? { givenDays: s.agenda.givenDays, minDays: s.agenda.minDays, maxDays: s.agenda.maxDays, met: s.agenda.met } : null,
-    attendance: { line, officers, present: s.attendance.size, total: s.roll.filter((f) => f.eligible).length, presentWeight: w.present, totalWeight: w.total, rows: rows.map((r) => ({ flatNo: r.flatNo, maskedName: r.maskedName, mode: r.mode, method: r.method, docType: r.docType, docLast4: null, by: r.by, byName: nameOf(s, r.by), ts: r.ts, byRole: roleOf(s, r.by), idVerifiedByName: r.idVerifiedBy ? nameOf(s, r.idVerifiedBy) : "", idVerifiedByRole: r.idVerifiedBy ? roleOf(s, r.idVerifiedBy) : "", independent: r.independent })) },
+    attendance: { line, officers: recorders, present: s.attendance.size, total: s.roll.filter((f) => f.eligible).length, presentWeight: w.present, totalWeight: w.total, rows: rows.map((r) => ({ flatNo: r.flatNo, maskedName: r.maskedName, mode: r.mode, method: r.method, docType: r.docType, docLast4: null, by: r.by, byName: nameOf(s, r.by), ts: r.ts, byRole: roleOf(s, r.by), idVerifiedByName: r.idVerifiedBy ? nameOf(s, r.idVerifiedBy) : "", idVerifiedByRole: r.idVerifiedBy ? roleOf(s, r.idVerifiedBy) : "", independent: r.independent })) },
     quorum, points,
     payments: s.payments.map((p) => ({ state: p.state, amountMinor: p.amountMinor, currency: p.currency, mode: p.mode })),
     platformActions: s.platformActions, clones: s.clones, anchors: s.anchors, problems: s.problems, contactsReads: s.contactsReads,

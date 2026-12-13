@@ -7,7 +7,7 @@ The society (Organizer) is the data fiduciary / controller of its members' data;
 |---|---|---|---|---|
 | Lawful purpose, consent or legitimate use | s.4, s.6, s.7 | 5(1)(a), 6, 7 | Terms ticked once by every Organizer, Host, Monitor and voter, recorded as a signed log entry; photo needs a separate consent tick; purpose is only to run the meeting/election | Built |
 | Notice in plain words | s.5 | 12-14 | Terms text lists what is recorded, what is public (hidden form only), what is private, who sees it, retention, rights | Built; Owner: translate and have a lawyer review |
-| Data minimisation | s.6 | 5(1)(c) | No ID numbers kept (only "verified by ID type"), no addresses of people, photo/location optional, contact is name + e-mail + mobile only | Built |
+| Data minimisation | s.6 | 5(1)(c) | No ID numbers kept (only "ID seen, with its type"), no addresses of people, photo/location optional, contact is name + e-mail + mobile only | Built |
 | Purpose limitation | s.6 | 5(1)(b) | Contacts are used to sign in, to e-mail the report and to run the meeting; the platform owner can read audit values only with a typed reason that is logged publicly | Built |
 | Accuracy and correction | s.12 | 5(1)(d), 16 | Correction request route; the Organizer corrects through the flat list or a new holder | Partly: correcting an existing holder's name in place is not built |
 | Storage limitation | s.8(7) | 5(1)(e), 17 | Private details are erased automatically after the retention period (default 365 days after the report, never shorter than the pack's record-keeping period); erasure on request any time | Built (retention job tested end to end) |
@@ -31,7 +31,7 @@ The society (Organizer) is the data fiduciary / controller of its members' data;
 | Mobile | `******3210` | full | full only while checking that flat in | own |
 | ID number | never kept | never kept | never kept | n/a |
 | Flat number, weight | shown | shown | shown | shown |
-| ID verified by / attendance marked by | role, hidden name, date and time | same | same | same |
+| ID seen by / attendance marked by | role, hidden name, date and time | same | same | same |
 | Photo, location | not public (only a fingerprint and flags) | view (logged) | takes it | n/a |
 | Vote (secret ballot) | never recorded with the person | never | never | receipt code only |
 | IP, device, browser | fingerprint only | not shown | not shown | n/a |

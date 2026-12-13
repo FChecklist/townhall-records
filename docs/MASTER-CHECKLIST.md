@@ -78,7 +78,7 @@ Evidence: tests live in `apps/api/test/*.test.ts` and `packages/engine/test/*.te
 ## 9. Attendance (the heart of credibility)
 - [x] the member is seen in person (ID or a known face); the Monitor sees the name in full on the WORKING screen, compares, ticks the boxes (proof seen, name matches, flat matches, person agreed, photo taken, person checked); it is hidden again the moment attendance is marked (`transparency`)
 - [x] 4-digit exchange: the person checks name, flat and status on their own phone; each side types the other's 4-digit number; 5 tries; 10 minutes; the two devices must differ (`offline`)
-- [x] an ID number, even its last digits, is never kept; the page says "ID (type) verified by <hidden name> (role), <date time>" and "Marked present by <hidden name> (role), <date time>" (`transparency`)
+- [x] an ID number, even its last digits, is never kept; the page says "ID (type) seen by <hidden name> (role), <date time>" and "Marked present by <hidden name> (role), <date time>" (`transparency`)
 - [x] optional photo with date, time, phone location and network location side by side; consent required; encrypted per flat; flags for missing/impossible/far/time-off place (`team`)
 - [x] optional text-message check of the mobile number (`offline`)
 - [x] same-link resume on the same phone/browser; another phone refused and logged (`resume`)
@@ -117,7 +117,7 @@ Evidence: tests live in `apps/api/test/*.test.ts` and `packages/engine/test/*.te
 ## 14. Privacy: DPDP Act 2023 and GDPR
 - [x] ONE universal masking rule on the public page, PDF, log and every public answer: name `Raj****** Aga******` (first 3 letters of first, middle if any, last; 6 stars always), e-mail `********rwal@gmail.com` (last 4 letters before @, domain visible), mobile `******3210` (last 4 digits). Applies to everyone including Organizer, Hosts and Monitors. (`basics`, `transparency`)
 - [x] full values appear only on the working screen of the person doing the verification, only while they do it, and each look is logged (`transparency`)
-- [x] flat number visible; ID number never kept; only "verified by ID (type)" (`transparency`)
+- [x] flat number visible; ID number never kept; only "ID (type) seen by" (`transparency`)
 - [x] data minimisation: no addresses of people, no ID numbers, optional photo and location only on consent
 - [x] encryption: each person's contact under its own key, each flat's photo and attendee name under its own key, all wrapped under the event key, wrapped under the master secret (`transparency`)
 - [x] erasure of ONE person or flat by destroying their key, also after publication; the public record keeps verifying (`transparency`)

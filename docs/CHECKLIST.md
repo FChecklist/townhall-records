@@ -52,7 +52,7 @@ Evidence files are in `docs/evidence/`. Reproduce: `bun test --isolate --timeout
 | clone never copies contacts, passcodes, images, votes | log-report.test.ts, security.test.ts | E29, A07 |
 | Organizer cannot be the only unverified person acting | machine.test.ts, security.test.ts | E25 |
 | one person Host + Attendance Officer works | machine.test.ts, security.test.ts | E26 |
-| zero officers shows "not independently verified" | machine.test.ts, security.test.ts | E31 |
+| zero officers shows "not recorded by an Attendance Monitor" | machine.test.ts, security.test.ts | E31 |
 
 ## Owner directives (2026-10-23)
 - [x] stepwise console with progress, simple picture steps, Hindi + English - progress.ts, `log-report.test.ts`

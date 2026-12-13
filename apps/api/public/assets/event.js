@@ -176,7 +176,7 @@ function livePanel(m, pr) {
     bigCountdown(m),
     h("div", { class: "grid g2" },
       card(h("h3", null, t("Quorum")), q ? [h("div", { class: "mono", style: "font-size:30px;font-weight:700", "data-test": "quorum-line" }, q.present + " " + t("of") + " " + q.total + " " + t("present")), h("p", { class: "muted" }, t("Needed: ") + q.required + " · " + (q.met ? t("quorum is complete") : t("quorum is not complete yet"))), bar(q.required ? q.present / q.required : 0), badge(q.met ? t("Quorum met") : t("Quorum not met"), q.met ? "ok" : "warn")] : h("p", { class: "muted" }, t("The quorum check is switched off for this event."))),
-      card(h("h3", null, t("Who is here")), h("div", { class: "mono", style: "font-size:30px;font-weight:700", "data-test": "attendance-count" }, a.present + " " + t("of") + " " + a.total + " " + t("flats")), h("p", { class: "muted" }, a.line), h("p", { class: "small muted" }, t("Checked in by ") + a.officers + " " + t("Attendance Monitor(s)")))),
+      card(h("h3", null, t("Who is here")), h("div", { class: "mono", style: "font-size:30px;font-weight:700", "data-test": "attendance-count" }, a.present + " " + t("of") + " " + a.total + " " + t("flats")), h("p", { class: "muted" }, a.line), a.officers > 0 ? h("p", { class: "small muted" }, t("Recorded by ") + a.officers + " " + t("Attendance Monitor(s)")) : null)),
     h("h2", null, t("Questions")), pointRows,
     msg("info", t("This page updates by itself."), t("You do not need to reload it."), null));
 }

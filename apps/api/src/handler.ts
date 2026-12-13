@@ -6,7 +6,7 @@ import {
   type Bytes, BRAND, journeyFor, OFFICIAL_GROUPS, OFFICIAL_GROUP_IDS, OUTCOMES, REASON_CODES, REASON_IDS, postponeQuote, anyOfficer, ROLE_LIMITS, roleCounts, appointProblem, missingChecks, geoFlags, buildRollTemplateXlsx, readPdfTable, parseRollTable, diffRoll, type SheetFlat, HANDSHAKE_MAX_TRIES, HANDSHAKE_TTL_MS, codeHash, openLink, voterConfirm, monitorConfirm, type Handshake, hmacHex, newSerial, paperToken, parsePaperToken, paperLayout, renderPaperSvg, LANGUAGES, coverage, dictionary, isLang, playbook,
   defaultSchedule, validateSchedule, type Schedule, TERMS_VERSION, TERMS_TEXT, termsSha256, priceFor, isCountry, formatPrice, renderReportPdf, pdfSha256, extractSeal, normalizeBallotDesign, defaultBallotDesign, ballotInstruction, type Actor,
   CUSTOM_WORLD_PACK, OPTIONS, PARAMS, RuleError, aesDecrypt, aesEncrypt, applyRecommended, b64url, buildReportModel, canAmendPoint, canChangeRoll, canChangeRule, canDo, canVote, cloneTemplate,
-  deriveKey32, effectiveWeight, extractData, fromB64url, issuePasscode, loadAllPacks, maskEmail, maskName, maskPhone, newRuleSet, parseMajority, progressOf, proxyAllowed, randomHex, renderReportHtml,
+  deriveKey32, scanPublic, effectiveWeight, extractData, fromB64url, issuePasscode, loadAllPacks, maskEmail, maskName, maskPhone, newRuleSet, parseMajority, progressOf, proxyAllowed, randomHex, renderReportHtml,
   sealReport, setOption, validateBallot, canonical, verifyReportHtml, verifyEmbedded, validateParam, verifyPasscode, LOGIN_TTL_MS, sha256Hex, type EnginePack, type EventState, type PointDef, type RuleSet, type Json, type Role,
 } from "../../../packages/engine/src";import { agendaPayload, openPointPayload, receiptOf, resultPayload, sealBoxPayload, type BoxBallot } from "../../../packages/engine/src/commands";
 import { verifyChain } from "../../../packages/engine/src";
@@ -812,8 +812,10 @@ route("GET", "/api/me/data", async (c) => {
   const s = await requireSession(c, "staff"); const tx = await Tx.load(c, s.eventId!); const st = await tx.st();
   await tx.add("subject_access", ENTRY_ACTOR(st, s.personId!), { by: s.personId!, self: true } as any); await tx.commit(); return json(await subjectExport(c, tx, st, s.personId!));
 });
+/** audit AE: a reason taken from the address line goes into the public log, so it is capped at 200 characters and refused if it holds an e-mail address or a phone number. */
+const publicReason = (v: unknown): string => { const r = str(v, "reason", 5, 200); if (scanPublic(r).length) throw err(400, "reason_has_contact", "A reason in the public record cannot hold an e-mail address or a phone number."); return r; };
 route("GET", "/api/events/:id/privacy/export/:pid", async (c, m) => {
-  const { tx, pid } = await staff(c, m[1]!, "read_contacts"); const st = await tx.st(); const reason = str(c.url.searchParams.get("reason"), "reason", 5, 300);
+  const { tx, pid } = await staff(c, m[1]!, "read_contacts"); const st = await tx.st(); const reason = publicReason(c.url.searchParams.get("reason"));
   await tx.add("subject_access", ENTRY_ACTOR(st, pid), { by: pid, subject: m[2]!, reason } as any); await tx.commit(); return json(await subjectExport(c, tx, st, m[2]!));
 });
 /** A signed-in person (staff or voter) files a request about their own data; or anyone files one through the public form with an e-mail the Organizer can reply to. */
@@ -1569,7 +1571,7 @@ route("GET", "/api/events/:id/flats/:flat/evidence", async (c, m) => {
   const { tx } = await staff(c, m[1]!, "read_contacts"); return json(await flatEvidence(c, tx, decFlat(m[2]!), false)); // shortened addresses and ids for office-bearers
 });
 route("GET", "/api/super/events/:id/flats/:flat/dossier", async (c, m) => {
-  await requireSession(c, "super"); const tx = await Tx.load(c, m[1]!); const reason = str(c.url.searchParams.get("reason"), "reason", 5, 300); const flat = decFlat(m[2]!);
+  await requireSession(c, "super"); const tx = await Tx.load(c, m[1]!); const reason = publicReason(c.url.searchParams.get("reason")); const flat = decFlat(m[2]!);
   await tx.add("platform_action", { system: true }, { action: "dossier_read", reason, flatNo: flat }, (seq) => [c.db.prepare("INSERT INTO super_admin_actions(at_ms,actor_hash,action,event_id,reason,log_seq) VALUES(?,?,?,?,?,?)").bind(c.now, "super", "dossier_read", tx.eid, reason, seq)]);
   await tx.commit(); return json(await flatEvidence(c, tx, flat, true)); // full values; the viewing is on the public page
 });
@@ -1705,7 +1707,7 @@ route("POST", "/api/super/events/:id/suspend", async (c, m) => {
   await tx.commit(); return json({ ok: true });
 });
 route("GET", "/api/super/events/:id/audit", async (c, m) => {
-  await requireSession(c, "super"); const tx = await Tx.load(c, m[1]!); const reason = str(c.url.searchParams.get("reason"), "reason", 5, 300);
+  await requireSession(c, "super"); const tx = await Tx.load(c, m[1]!); const reason = publicReason(c.url.searchParams.get("reason"));
   await tx.add("platform_action", { system: true }, { action: "audit_read", reason }, (seq) => [c.db.prepare("INSERT INTO super_admin_actions(at_ms,actor_hash,action,event_id,reason,log_seq) VALUES(?,?,?,?,?,?)").bind(c.now, "super", "audit_read", tx.eid, reason, seq)]);
   await tx.commit(); return json({ rows: await readAudit(c, tx.eid, true) }); // every full read is itself on the public page
 });

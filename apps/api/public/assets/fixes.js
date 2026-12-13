@@ -61,6 +61,7 @@ export const FIXES = {
   cookie_required: "Allow cookies for this page in your browser, then open the link again.",
   paper_not_for_flat: "Check the flat number and the paper. Each paper can only be voided for the flat it was given to.",
   secret_weighted: "Use an open vote for this point, or give every flat the same voting weight first.",
+  reason_has_contact: "Write the reason again without an e-mail address or a phone number.",
   box_too_small: "Use an open vote for this point, or add the missing flats to the list first.",
   mail_provider_failed: "E-mail is not working right now. Nothing was sent. Try again later.",
   mail_unavailable: "E-mail is not working right now. Nothing was sent. Try again later.",

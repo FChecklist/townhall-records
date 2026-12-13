@@ -45,7 +45,7 @@ Step 1 screen collects the four milestones (start, voting start, voting end, end
 ## Attendance Monitor screen (owner directive 2026-10-23): one screen, tick-boxes, nothing to type except the name
 Order on the screen, top to bottom; each line is a big tick-box (min 48 px). The "Mark present" button stays grey until every required box is ticked, and the grey button says which box is missing.
 1. Flat picker (search by flat or house number) -> shows the name already on the list and the published vote weightage.
-2. [ ] I have seen the person's proof (ID or a known face)   - `checks.proof_seen`
+2. [ ] I have seen the member in person (ID or a known face)   - `checks.proof_seen`
 3. [ ] The name matches the flat in the list  - `name_matches`  (if not: button "Send change to Organizer/Host" instead of editing)
 4. [ ] This person lives in, or holds the vote for, this flat  - `flat_matches` (proxy: second box "Proxy" + holder reference)
 5. [ ] The person agreed to the photo and to the record - `person_agrees` (only when the event uses photos); then the camera opens: **Take photo** -> `POST /attendance/photo` with `photoBase64` (JPEG, resized on the phone to under 400 KB), `capturedAtMs`, `geo` from the browser's location (`lat`, `lon`, `accuracyM`) or `geoError`, `consent: true`. The screen shows the saved time and place, and a yellow note for any flag (`no_location`, `far_from_network`, `time_off`, `bad_location`) in plain words.
