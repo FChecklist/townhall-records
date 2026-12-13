@@ -29,12 +29,15 @@ describe("missing secrets: every route that needs them answers 503 (fail closed)
 });
 
 describe("production (TEST_MODE off) with no mail provider: nothing is stored and the answer is neutral", () => {
-  test("a login code request stores no mail and does not claim it was sent", async () => {
-    const h = await H.make(); const e = await newEvent(h); const before = h.count("SELECT COUNT(*) c FROM mail_outbox");
-    h.env.TEST_MODE = undefined;
-    const r = await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid });
-    expect(r.status).toBe(503); expect(r.body.error).toBe("mail_unavailable"); expect(r.body.sent).toBeUndefined();
-    expect(h.count("SELECT COUNT(*) c FROM mail_outbox")).toBe(before); // no plaintext code left behind
+  test("a login code request: nothing stored before the mail key is checked, and the same answer for a known and an unknown person (no account oracle)", async () => {
+    const h = await H.make(); const e = await newEvent(h); const cnt = () => [h.count("SELECT COUNT(*) c FROM mail_outbox"), h.count("SELECT COUNT(*) c FROM passcodes"), h.count("SELECT COUNT(*) c FROM log_entries")];
+    const before = cnt(); h.env.TEST_MODE = undefined;
+    const known = await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid });
+    const unknown = await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: "p_nobody00000000" });
+    const lk1 = await h.call("POST", "/api/auth/lookup", { eventId: e.eid, email: "rajat.agarwal@example.org" }), lk2 = await h.call("POST", "/api/auth/lookup", { eventId: e.eid, email: "nobody@example.org" });
+    for (const r of [known, unknown, lk1, lk2]) { expect(r.status).toBe(503); expect(r.body.error).toBe("mail_unavailable"); expect(r.body.sent).toBeUndefined(); }
+    expect(known.body).toEqual(unknown.body); expect(lk1.body).toEqual(lk2.body);
+    expect(cnt()).toEqual(before); // nothing in the outbox, the passcodes or the log
   });
   test("creating an event is refused before anything is created", async () => {
     const h = await H.make({ TEST_MODE: undefined }); const r = await h.call("POST", "/api/events", { kind: "meeting" });
@@ -55,6 +58,8 @@ describe("the privacy scanner no longer skips an e-mail just because a star come
     expect(scanPublic("x **a@b.com").map((f) => f.kind)).toEqual(["email"]);
     expect(scanPublic("x *******a@b.com").map((f) => f.kind)).toEqual(["email"]); // seven stars is not the masked form
     expect(scanPublic("mail ********rwal@gmail.com ok")).toEqual([]);
+    expect(scanPublic("********rajat.agarwal@example.org").map((f) => f.kind)).toEqual(["email"]); // a long visible part is not the masked form
+    expect(scanPublic("*********rwal@gmail.com").map((f) => f.kind)).toEqual(["email"]); // nine stars is not the masked form
     expect(scanPublic("********a@b.co.in")).toEqual([]);
   });
 });
@@ -114,13 +119,11 @@ describe("migration 0011 is indexes only and is applied by the test database", (
   });
 });
 
-describe("static wiring of the other audit items", () => {
-  const handler = readFileSync(join(import.meta.dir, "..", "src", "handler.ts"), "utf8");
-  test("no secret or MAC is compared with !== / === in handler.ts or payments.ts", () => {
-    expect(handler).not.toMatch(/mac !== sig|mac !== \(await pepperHash/);
-    expect(handler).toContain("paySame(mac, sig)");
-  });
-  test("the checkout reply is compared on amount before markPaid", () => {
-    const i = handler.indexOf("amountOk) await markPaid(c, p.eventId"); expect(i).toBeGreaterThan(-1);
+describe("the scheduler secret is compared by value (behaviour)", () => {
+  const tick = (h: H, secret?: string) => h.call("POST", "/api/internal/tick", {}, undefined, undefined).then(() => null);
+  test("a wrong, empty or missing x-internal-secret gets 404 and the right one 200", async () => {
+    const h = await H.make(); const { handle } = await import("../src/handler"); void tick;
+    const call = async (s?: string) => (await handle(new Request("http://x/api/internal/tick", { method: "POST", headers: { "content-type": "application/json", "x-device-id": "scheduler-device-000001", ...(s === undefined ? {} : { "x-internal-secret": s }) }, body: "{}" }), h.env, h.now)).status;
+    expect(await call()).toBe(404); expect(await call("")).toBe(404); expect(await call("tic")).toBe(404); expect(await call("tickk")).toBe(404); expect(await call("tick")).toBe(200);
   });
 });

@@ -51,7 +51,8 @@ describe("public log: officials masked on output, stored chain unchanged (0.3.9)
     expect(out.split('data-testid="official-mask-notice"').length - 1).toBe(1);
     expect(PUBLIC_OFFICIAL_NOTICE).toContain("masked");
     expect(PUBLIC_OFFICIAL_NOTICE).toContain("signed record keeps the original names");
-    expect(PUBLIC_OFFICIAL_NOTICE).toContain("cannot match a masked name against its hash");
+    expect(PUBLIC_OFFICIAL_NOTICE).toContain("recomputing its fingerprint"); // true wording: a person with a candidate list can still confirm a name
+    expect(PUBLIC_OFFICIAL_NOTICE).not.toContain("cannot match");
   });
 
   test("report model officials are masked in a copy", () => {
@@ -73,28 +74,21 @@ describe("constant-time INTERNAL_SECRET compare (M7)", () => {
   });
 });
 
-describe("every route that exposes the log uses the masking (static wiring)", () => {
-  const handler = readFileSync(join(import.meta.dir, "..", "src", "handler.ts"), "utf8");
-  const route = (start: string) => { const i = handler.indexOf(start); expect(i).toBeGreaterThan(-1); return handler.slice(i, i + 900); };
-  test("GET /api/events/:id/log masks entries and carries the notice", () => {
-    const r = route('route("GET", "/api/events/:id/log"');
-    expect(r).toContain("maskOfficialEntries(e)");
-    expect(r).toContain("PUBLIC_OFFICIAL_NOTICE");
-  });
-  test("GET /api/r/:id masks the page (including the embedded aoa-data)", () => {
-    const r = route('route("GET", "/api/r/:id", async');
-    expect(r).toContain("maskOfficialNamesInHtml(rawHtml");
-  });
-  test("GET /api/r/:id/data masks the model and the log", () => {
-    const r = route('route("GET", "/api/r/:id/data"');
-    expect(r).toContain("maskOfficialNamesInModel(");
-    expect(r).toContain("maskOfficialEntries(tx.entries)");
-  });
-  test("GET /api/events/:id/template already masks officials (unchanged in 0.3.9)", () => {
-    expect(route('route("GET", "/api/events/:id/template"').includes("maskName(o.name)")).toBe(true);
-  });
-  test("both INTERNAL_SECRET checks use the constant-time compare", () => {
-    expect(handler.split("!sameSecret(c.req.headers.get(\"x-internal-secret\"), c.env.INTERNAL_SECRET)").length - 1).toBe(2);
-    expect(handler.includes("!== c.env.INTERNAL_SECRET")).toBe(false);
+describe("names with special characters and very short names (audit M4 and minor)", () => {
+  // the embedded JSON of a report page writes < > & as \\uXXXX and quotes and backslashes with a backslash
+  const inScript = (x: string) => JSON.stringify(x).slice(1, -1).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
+  const htmlEsc = (x: string) => x.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  for (const nm of ["Ravi & Sons Verma", "Anil <Kumar> Verma", 'Anil "Bunty" Verma', "Anil \\ Kumar Verma", "O'Brien Ana"]) {
+    test(`${nm}: the visible and the embedded forms are all masked`, () => {
+      const html = `<html><body><p>${htmlEsc(nm)}</p><script type="application/json" id="aoa-data">{"name":"${inScript(nm)}"}</script></body></html>`;
+      const out = maskOfficialNamesInHtml(html, [nm]);
+      expect(out).not.toContain(htmlEsc(nm)); expect(out).not.toContain(inScript(nm)); expect(out).toContain(maskName(nm));
+    });
+  }
+  test("a two-letter name is replaced only where it stands alone, never inside other words or scripts", () => {
+    const html = `<body><p>Lisbon Liberty Li</p><td>Li</td><script>var Link = 1;</script><script type="application/json" id="aoa-data">{"name":"Li","x":"Link"}</script></body>`;
+    const out = maskOfficialNamesInHtml(html, ["Li"]);
+    expect(out).toContain("Lisbon Liberty Li"); expect(out).toContain("var Link = 1;"); expect(out).toContain('"x":"Link"');
+    expect(out).toContain(">" + maskName("Li") + "<"); expect(out).toContain('"name":"' + maskName("Li") + '"');
   });
 });

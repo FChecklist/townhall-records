@@ -12,7 +12,7 @@ import {
 import { maskOfficialEntries, officialNames, maskOfficialNamesInHtml, maskOfficialNamesInModel, PUBLIC_OFFICIAL_NOTICE, PUBLIC_VIEW_NOTICE, sameSecret } from "./public-mask";
 import { centralConfigured, centralOrder, centralVerify, handleRazorpayWebhook, ownerLedger, pushSiteSummary, recordAttempt, hmacHex as payHmac, same as paySame } from "./payments";
 import {
-  ApiError, D1PasscodeStore, Tx, missingSecrets, actorOf, checkTurnstile, createSession, err, int, json, loadEntries, mailLimit, mailQuotaLeft, mailsToday, newId, optStr, pepperHash, publicKey, rateLimit, readBody, requireSession,
+  ApiError, D1PasscodeStore, Tx, missingSecrets, mailConfigured, actorOf, checkTurnstile, createSession, err, int, json, loadEntries, mailLimit, mailQuotaLeft, mailsToday, newId, optStr, pepperHash, publicKey, rateLimit, readBody, requireSession,
   sendMail, str, email as emailOf, type Ctx, type D1Stmt, type Env,
 } from "./core";
 
@@ -326,7 +326,9 @@ async function mailDetailsChanged(c: Ctx, eid: string, society: string, kind: st
 }
 
 // ------------------------------------------------------------------------------------------------ e-mail passcode login
+const mailDown = () => err(503, "mail_unavailable", "We cannot send e-mail right now. Please try again later.");
 async function issueLogin(c: Ctx, eid: string, pid: string, to: string, society: string): Promise<void> {
+  if (!mailConfigured(c.env)) throw mailDown(); // 0.3.9: checked BEFORE any passcode or log entry is written
   const tx = await Tx.load(c, eid);
   const { code, voidedIds } = await issuePasscode({ store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: eid, purpose: "login", subject: pid, nowMs: c.now, ttlMs: LOGIN_TTL_MS, newId: () => newId("pc_"), issuedBy: null });
   await tx.add("passcode_issued", { system: true }, { purpose: "login", subjectKind: "person", subject: pid, voided: voidedIds.length });
@@ -338,6 +340,7 @@ route("POST", "/api/auth/request", async (c) => {
   const { eventId, personId } = c.body; const eid = str(eventId, "eventId", 10, 64), pid = str(personId, "personId", 3, 40);
   await rateLimit(c, "auth-ip", c.ip, 20, 600); await rateLimit(c, "auth-person", eid + pid, 5, 600); await rateLimit(c, "auth-event", eid, 60, 600);
   await checkTurnstile(c, c.body.turnstile);
+  if (!mailConfigured(c.env)) throw mailDown(); // same answer for every address: no account-existence oracle, nothing stored
   const known = await c.db.prepare("SELECT 1 x FROM people WHERE id=? AND event_id=?").bind(pid, eid).first();
   if (known) { const ct = await contactOf(c, eid, pid); const tx = await Tx.load(c, eid); await issueLogin(c, eid, pid, ct.email, (await tx.st()).created?.society.name ?? "your society"); }
   return json({ sent: true }); // same answer whether or not the person exists
@@ -347,6 +350,7 @@ route("POST", "/api/auth/lookup", async (c) => {
   const eid = str(c.body.eventId, "eventId", 10, 64); const em = emailOf(c.body.email);
   await rateLimit(c, "auth-ip", c.ip, 20, 600); await rateLimit(c, "auth-event", eid, 60, 600); await rateLimit(c, "auth-lookup", await pepperHash(c.env, "lk", eid + em), 5, 600);
   await checkTurnstile(c, c.body.turnstile);
+  if (!mailConfigured(c.env)) throw mailDown();
   const idx = await pepperHash(c.env, "email:" + eid, em);
   const row = await c.db.prepare("SELECT person_id FROM private_contacts WHERE event_id=? AND email_idx=? ORDER BY created_ms LIMIT 1").bind(eid, idx).first<{ person_id: string }>();
   if (row) { const tx = await Tx.load(c, eid).catch(() => null); if (tx) await issueLogin(c, eid, row.person_id, em, (await tx.st()).created?.society.name ?? "your society"); }
@@ -1123,16 +1127,17 @@ route("POST", "/api/internal/tick", async (c) => {
   const summaries = await pushSiteSummary(c).catch(() => 0);
   return json({ closed: closed.length, events: closed, erased: erased.length, summariesSent: summaries });
 });
-async function reportBytes(c: Ctx, eid: string): Promise<{ html: string; pdf: Uint8Array; pdfSha256: string; fileSha256: string }> {
+async function reportBytes(c: Ctx, eid: string, publicView = false): Promise<{ html: string; pdf: Uint8Array; pdfSha256: string; fileSha256: string }> {
   const rep = await c.db.prepare("SELECT html FROM reports WHERE event_id=? ORDER BY rev DESC LIMIT 1").bind(eid).first<{ html: string }>();
   if (!rep) throw err(409, "not_published", "The report is published when the event closes.");
   const data = extractData(rep.html)!, seal = extractSeal(rep.html);
-  const pdf = await renderReportPdf(data, seal, { reportUrl: `${(c.env.PUBLIC_ORIGIN ?? c.url.origin).replace(/\/+$/, "")}/api/r/${eid}` });
+  const pdf = await renderReportPdf(data, publicView ? null : seal, { publicView, reportUrl: `${(c.env.PUBLIC_ORIGIN ?? c.url.origin).replace(/\/+$/, "")}/api/r/${eid}` });
   return { html: rep.html, pdf, pdfSha256: await pdfSha256(pdf), fileSha256: seal?.fileSha256 ?? "" };
 }
 route("GET", "/api/r/:id/pdf", async (c, m) => {
-  const b = await reportBytes(c, m[1]!);
-  return new Response(b.pdf as unknown as BodyInit, { headers: { "content-type": "application/pdf", "cache-control": "no-store", "content-disposition": `attachment; filename="aoa-rwa-${m[1]!.slice(0, 8)}-report.pdf"`, "x-pdf-sha256": b.pdfSha256, "x-report-sha256": b.fileSha256, "x-content-type-options": "nosniff" } });
+  // 0.3.9: the public PDF is the masked public view. It neither prints nor sends the sealed file's digest.
+  const b = await reportBytes(c, m[1]!, true);
+  return new Response(b.pdf as unknown as BodyInit, { headers: { "content-type": "application/pdf", "cache-control": "no-store", "content-disposition": `attachment; filename="aoa-rwa-${m[1]!.slice(0, 8)}-public-view.pdf"`, "x-pdf-sha256": b.pdfSha256, "x-townhall-view": "public-masked", "x-content-type-options": "nosniff" } });
 });
 async function emailReport(c: Ctx, eid: string, to: string[], actor: Actor): Promise<void> {
   const tx = await Tx.load(c, eid); const st = await tx.st(); const b = await reportBytes(c, eid);
@@ -1495,6 +1500,7 @@ const superHash = (c: Ctx) => pepperHash(c.env, "super", c.env.SUPER_EMAIL ?? ""
 route("POST", "/api/super/request", async (c) => {
   // 0.3.9: one limit per IP for asking, one for trying, and a lock per TARGET (the platform sign-in itself): however many addresses an attacker uses, asking for a new code (which voids the old one and resets its tries) is limited as a whole.
   await rateLimit(c, "super-req-ip", c.ip, 6, 600); await rateLimit(c, "super-req-target", "platform-super", 3, 600);
+  if (c.env.SUPER_EMAIL && !mailConfigured(c.env)) throw mailDown();
   if (c.env.SUPER_EMAIL) { const { code } = await issuePasscode({ store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: "platform", purpose: "super_login", subject: "super", nowMs: c.now, ttlMs: LOGIN_TTL_MS, newId: () => newId("pc_") }); await sendMail(c, c.env.SUPER_EMAIL, "Console code", `Your console code is ${code}. It works once for 15 minutes.\n`).catch((e) => { if (e instanceof ApiError && e.code === "mail_unavailable") throw e; }); }
   return json({ sent: true });
 });

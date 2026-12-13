@@ -188,7 +188,7 @@ function sealedPanel(m) {
     card(h("h3", null, t("The record")),
       h("p", null, t("The record of this event is closed and signed. You can keep a copy and check it later, even if this website is gone.")),
       h("div", { class: "row" },
-        h("a", { class: "btn", href: "/api/r/" + EID + "/pdf", "data-test": "dl-pdf" }, t("Download PDF")),
+        h("a", { class: "btn", href: "/api/r/" + EID + "/pdf", "data-test": "dl-pdf" }, t("Download the public view as PDF (names masked)")),
         h("a", { class: "btn ghost", href: "/api/r/" + EID + "?download=1", "data-test": "dl-report" }, t("Download the public view (names masked)")),
         h("a", { class: "btn ghost", href: "/api/r/" + EID, "data-test": "open-report" }, t("Open the full official report")),
         h("a", { class: "btn gold", href: "/verify/?e=" + EID, "data-test": "verify-btn" }, t("Verify"))),

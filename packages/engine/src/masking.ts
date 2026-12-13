@@ -57,7 +57,7 @@ export function scanPublic(text: string, opt: ScanOptions = {}): ScanFinding[] {
   let t = text;
   for (const a of opt.allow ?? []) if (a) t = t.split(a).join(" ");
   // 0.3.9: only the exact masked form is skipped: eight stars right before the visible letters (********rwal@gmail.com). One star ("Contact *a@b.com") no longer hides a real address.
-  for (const m of t.matchAll(EMAIL)) { const i = m.index ?? 0; if (!(i >= 8 && t.slice(i - 8, i) === "********")) out.push({ kind: "email", sample: m[0] }); }
+  for (const m of t.matchAll(EMAIL)) { const i = m.index ?? 0; const local = m[0].slice(0, m[0].indexOf("@")); const maskedForm = i >= 8 && t.slice(i - 8, i) === "********" && t[i - 9] !== "*" && local.length <= 4; if (!maskedForm) out.push({ kind: "email", sample: m[0] }); }
   // opaque tokens that contain a letter are ids/hashes; pure digit tokens (13-digit timestamps) are numbers, kept visible only if exactly 10 or 12 digits
   const stripped = t.replace(OPAQUE, (tok) => (/[A-Za-z]/.test(tok) || /^\d{13,}$/.test(tok) ? " " : tok));
   const strippedHex = stripped.replace(HEXID, " "); // short id fragments such as 9761113379ed (digits then hex letters) are ids, not phone numbers

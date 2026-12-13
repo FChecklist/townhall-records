@@ -82,7 +82,7 @@ class Doc {
 const isoZ = (ms: number) => new Date(ms).toISOString().replace("T", " ").slice(0, 19) + "Z";
 const pct = (bp: number) => `${Math.floor(bp / 100)}.${String(bp % 100).padStart(2, "0")}%`;
 
-export interface PdfOptions { reportUrl?: string }
+export interface PdfOptions { reportUrl?: string; /** public PDF: labelled as the masked public view; no sealed-file digest is printed (the caller passes no seal) */ publicView?: boolean }
 export async function renderReportPdf(data: EmbeddedData, seal: Seal | null, opts: PdfOptions = {}): Promise<Bytes> {
   const m = data.model, kindWord = m.kind === "election" ? "Election" : "Meeting";
   const d = new Doc(`Event ${m.eid}   Log head ${m.head?.hash.slice(0, 16) ?? ""}...`, watermarkText(m.kind, m.eid));
@@ -142,6 +142,7 @@ export async function renderReportPdf(data: EmbeddedData, seal: Seal | null, opt
   d.row(["Log head", `#${m.head?.seq ?? 0}  ${m.head?.hash ?? ""}`], [90, 400], { font: "F3", size: 8 });
   d.row(["Signing key", data.kid], [90, 400], { font: "F3", size: 8 });
   if (seal) { d.row(["Report file SHA-256", seal.fileSha256], [90, 400], { font: "F3", size: 8 }); d.row(["Report signature", seal.sig.slice(0, 64) + "..."], [90, 400], { font: "F3", size: 8 }); }
+  if (opts.publicView) d.text("This PDF is the public view of the report, with names masked. It is not the sealed file, so it carries no sealed-file fingerprint. The organizer holds the original sealed file.", { size: 9, font: "F2" });
   if (opts.reportUrl) d.text(`Check the live record and run the verifier at: ${opts.reportUrl}`, { size: 9, font: "F2" });
   if (m.officials.length) {
     d.h("7A. Committee, officers and observers");
