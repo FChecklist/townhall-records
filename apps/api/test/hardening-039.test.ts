@@ -15,8 +15,9 @@ describe("missing secrets: every route that needs them answers 503 (fail closed)
         const r = await h.call(m, p, m === "POST" ? {} : undefined); expect(r.status, `${m} ${p}`).toBe(503); expect(r.body.error).toBe("not_configured");
         expect(r.text).not.toContain(name === "PEPPER" ? "undefined" : "test-master");
       }
-      expect((await h.call("GET", "/api/health")).status).toBe(200); // the pages that need no secret still answer
-      expect((await h.call("GET", "/api/schema")).status).toBe(200);
+      // the pages that need no secret still answer (without PEPPER even these refuse, because the per-visitor limit is keyed with it: fail closed)
+      expect((await h.call("GET", "/api/health")).status).toBe(name === "PEPPER" ? 503 : 200);
+      expect((await h.call("GET", "/api/schema")).status).toBe(name === "PEPPER" ? 503 : 200);
     });
   }
   test("an empty-string secret counts as missing", async () => {
@@ -94,6 +95,7 @@ describe("reconcile writes a log entry and keeps the payment's mode", () => {
   });
   test("a live payment is reconciled as live", async () => {
     const h = await H.make(); const e = await newEvent(h); const pay = await h.call("POST", `/api/events/${e.eid}/pay`, {}, e.org);
+    h.raw.exec("DROP TRIGGER payments_no_update"); // the table is append-only; a database admin is simulated here only to start from a live payment
     h.raw.exec("UPDATE payments SET mode='live' WHERE payment_id='" + pay.body.paymentId + "'");
     const sup = await superLogin(h); await h.call("POST", "/api/super/payments/reconcile", { paymentId: pay.body.paymentId, note: "bank ok" }, sup);
     expect((h.raw.query("SELECT mode FROM payments WHERE state='reconciled'").get() as any).mode).toBe("live");

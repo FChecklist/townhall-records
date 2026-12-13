@@ -70,9 +70,11 @@ describe("a whole meeting, end to end", () => {
     advance(h, 400 * DAY); const { handle } = await import("../src/handler");
     const tick = await handle(new Request("http://x/api/internal/tick", { method: "POST", headers: { "x-internal-secret": "tick", "x-device-id": "scheduler-device-000001", "content-type": "application/json" }, body: "{}" }), h.env, h.now); const tb: any = await tick.json();
     expect(tb.erased).toBe(1); expect((await h.call("GET", `/api/events/${e.eid}/contacts`, undefined, e.org)).status).toBe(410);
-    const log2 = await getLog(h, e.eid); expect((await verifyChain(log2.entries, log2.publicKey)).ok).toBe(true); expect((await replayLog(log2.entries)).problems).toEqual([]);
+    const log2 = await getLog(h, e.eid);
+    // 0.3.9 (class 2): after erasure the server-side check over the raw chain still says the record is intact; the public log itself shows masked names, so it cannot be re-hashed here.
+    expect((await h.call("GET", `/api/r/${e.eid}/check`)).body).toMatchObject({ ok: true, chain: true, model: true, seal: true });
     expect(log2.entries.at(-1)!.entry.type).toBe("key_destroyed"); expect((log2.entries.at(-1)!.entry.payload as any).auto).toBe(true);
-    expect((await verifyReportHtml((await h.call("GET", `/api/r/${e.eid}`)).text, { publicKey: log2.publicKey })).ok).toBe(true);
+    expect((await verifyReportHtml((await h.call("GET", `/api/events/${e.eid}/report/original`, undefined, e.org)).text, { publicKey: log2.publicKey })).ok).toBe(true); // the sealed original still verifies after erasure
     void TERMS_VERSION; void ORG;
   });
 });
