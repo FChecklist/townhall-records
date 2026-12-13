@@ -111,6 +111,15 @@ export async function bump(c: Ctx, kind: string, value: string, limit: number, w
   await c.db.prepare("INSERT INTO rate_limits(k,bucket,n) VALUES(?,?,1) ON CONFLICT(k,bucket) DO UPDATE SET n=n+1").bind(k, bucket).run();
   return ((await c.db.prepare("SELECT n FROM rate_limits WHERE k=? AND bucket=?").bind(k, bucket).first<{ n: number }>())?.n ?? 0) <= limit;
 }
+/** A SLIDING window of `hours` hourly buckets (no midnight doubling): this hour's use plus the previous hours'. */
+export async function reserveSliding(c: Ctx, kind: string, subject: string, limit: number, hours = 24, soft = false): Promise<AttemptToken> {
+  const k = (await pepperHash(c.env, "fail:" + kind, subject)).slice(0, 32); const bucket = Math.floor(c.now / 3_600_000);
+  await c.db.prepare("INSERT INTO rate_limits(k,bucket,n) VALUES(?,?,1) ON CONFLICT(k,bucket) DO UPDATE SET n=n+1").bind(k, bucket).run();
+  const s = await c.db.prepare("SELECT COALESCE(SUM(n),0) s FROM rate_limits WHERE k=? AND bucket>=? AND bucket<=?").bind(k, bucket - hours + 1, bucket).first<{ s: number }>();
+  const over = (s?.s ?? 0) > limit;
+  if (over && !soft) throw err(429, "rate_limited", "Too many tries. Please wait a little and try again.", { retryAfterSec: 3600 });
+  return { k, bucket, over };
+}
 export async function refundAttempt(c: Ctx, t: AttemptToken): Promise<void> { await c.db.prepare("UPDATE rate_limits SET n=n-1 WHERE k=? AND bucket=? AND n>0").bind(t.k, t.bucket).run(); }
 
 // ---- turnstile (fails closed) ----
@@ -188,12 +197,12 @@ export async function sendMail(c: Ctx, to: string, subject: string, text: string
   }
   throw err(503, "mail_quota_reached", "We cannot send e-mail right now (daily limit reached). Please try again tomorrow.");
 }
-export async function mailQuotaLeft(c: Ctx): Promise<boolean> {
+export async function mailQuotaLeft(c: Ctx, pool: "owner" | "staff" = "staff"): Promise<boolean> {
   if (!mailConfigured(c.env)) return false;
-  const day = dayOf(c.now), limit = mailLimit(c.env) - ownerMailReserve(c.env);
+  const day = dayOf(c.now), limit = pool === "owner" ? ownerMailReserve(c.env) : mailLimit(c.env) - ownerMailReserve(c.env);
   const rows = await mailsToday(c);
   const used = (p: string) => rows.find((r) => r.provider === p)?.n ?? 0;
-  const names = [c.env.MAILER?.name ?? (c.env.RESEND_API_KEY ? "resend" : "outbox"), ...(c.env.MAILER2 ? [c.env.MAILER2.name] : [])];
+  const names = [c.env.MAILER?.name ?? (c.env.RESEND_API_KEY ? "resend" : "outbox"), ...(c.env.MAILER2 ? [c.env.MAILER2.name] : [])].map((n) => (pool === "owner" ? n + ":owner" : n));
   void day; return names.some((n) => used(n) < limit);
 }
 

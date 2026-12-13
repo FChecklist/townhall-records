@@ -78,7 +78,6 @@ describe("reconcile writes a log entry and keeps the payment's mode", () => {
     expect(ent.type).toBe("platform_action"); expect(ent.payload).toMatchObject({ action: "reconcile", reason: "matched to bank" });
     const row = h.raw.query("SELECT mode, log_seq FROM payments WHERE state='reconciled'").get() as any; expect(row.mode).toBe("test"); expect(row.log_seq).toBe(ent.seq);
     expect((h.raw.query("SELECT log_seq FROM super_admin_actions WHERE action='reconcile'").get() as any).log_seq).toBe(ent.seq);
-    expect(readFileSync(join(import.meta.dir, "..", "src", "handler.ts"), "utf8")).not.toContain("'reconciled','test'"); // the mode is no longer hard-coded
   });
   test("a live payment is reconciled as live", async () => {
     const h = await H.make(); const e = await newEvent(h); const pay = await h.call("POST", `/api/events/${e.eid}/pay`, {}, e.org);
@@ -91,9 +90,9 @@ describe("reconcile writes a log entry and keeps the payment's mode", () => {
 
 describe("migration 0011 is indexes only and is applied by the test database", () => {
   const sql = readFileSync(join(import.meta.dir, "..", "..", "..", "migrations", "0011_indexes.sql"), "utf8");
-  test("only CREATE INDEX statements; no table, trigger or data change", () => {
-    const stmts = sql.split("\n").filter((l) => !l.trim().startsWith("--") && l.trim()).join(" ").split(";").map((s) => s.trim()).filter(Boolean);
-    expect(stmts.length).toBe(3); for (const s of stmts) expect(s).toMatch(/^CREATE INDEX IF NOT EXISTS /);
+  test("applying it again changes nothing (indexes only: no table, trigger or row is touched)", async () => {
+    const h = await H.make(); const e = await newEvent(h); const snap = () => JSON.stringify([h.raw.query("SELECT name FROM sqlite_master WHERE type IN ('table','trigger') ORDER BY name").all(), h.count("SELECT COUNT(*) c FROM log_entries WHERE event_id=?", e.eid)]);
+    const before = snap(); h.raw.exec(sql); expect(snap()).toBe(before);
   });
   test("the three indexes exist", async () => {
     const h = await H.make(); const names = (h.raw.query("SELECT name FROM sqlite_master WHERE type='index'").all() as any[]).map((r) => r.name);
@@ -134,8 +133,8 @@ describe("two tiers: one client cannot lock out another (audit C)", () => {
     const alerts = (h.raw.query("SELECT subject, body FROM mail_outbox ORDER BY id").all() as any[]).slice(before).filter((m) => /trying to sign in/.test(m.subject));
     expect(alerts.length).toBe(1);
     const old = h.codeFor("rajat.agarwal@example.org"); void old;
-    h.now += 1000; await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid }, undefined, "6.6.6.6"); const code = h.codeFor("rajat.agarwal@example.org");
-    expect((await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code }, undefined, "6.6.6.7")).status).toBe(200);
+    h.now += 1000; await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid }, undefined, "6.6.6.6"); const code = h.codeFor("rajat.agarwal@example.org"); const tk = (h.raw.query("SELECT body FROM mail_outbox WHERE to_addr='rajat.agarwal@example.org' ORDER BY id DESC").get() as any).body.match(/[&#]t=([0-9a-f]{32})/)[1];
+    expect((await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code, linkToken: tk }, undefined, "6.6.6.7")).status).toBe(200); // the e-mailed link works
   });
   test("parallel guesses from one client: no more than the strict cap get through", async () => {
     const h = await H.make(); const e = await newEvent(h);
@@ -206,14 +205,46 @@ describe("mail quota: the same answer for known and unknown, and nothing written
 });
 
 describe("audit D: a daily cap, a sign-in that one visitor cannot block for the event, MAIL_FROM", () => {
-  test("D1: over a day, many clients cannot exceed the daily cap; typed sign-in then stops, the e-mailed link still works, one alert", async () => {
+  const linkTokenFor = (h: H, to: string) => { const rows = h.raw.query("SELECT body FROM mail_outbox WHERE to_addr=? ORDER BY id DESC").all(to) as any[]; const m = rows.map((r) => /[&#]t=([0-9a-f]{32})/.exec(r.body)).find(Boolean); if (!m) throw new Error("no link token for " + to); return m[1]!; };
+  test("D1: over 24 hours many clients cannot exceed 60 wrong guesses; typed sign-in stops; only the e-mailed link token works; strangers cannot spend it; one alert", async () => {
     const h = await H.make(); const e = await newEvent(h); let wrong = 0, refused = 0; const before = h.count("SELECT COUNT(*) c FROM mail_outbox");
     for (let b = 0; b < 5; b++) { h.now += 61 * 60_000; const rs = await Promise.all(Array.from({ length: 40 }, (_, i) => h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: "77777" + (i % 10) }, undefined, "5." + b + "." + i + ".1"))); for (const r of rs) { if (r.status === 401) wrong++; else if (r.status === 429) refused++; } }
-    expect(wrong).toBeLessThanOrEqual(150); expect(refused).toBeGreaterThanOrEqual(40);
+    expect(wrong).toBeLessThanOrEqual(60); expect(refused).toBeGreaterThanOrEqual(100);
     expect((h.raw.query("SELECT subject FROM mail_outbox ORDER BY id").all() as any[]).slice(before).filter((m) => /trying to sign in/.test(m.subject)).length).toBe(1);
-    h.now += 61 * 60_000; await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid }, undefined, "6.6.6.6"); const code = h.codeFor("rajat.agarwal@example.org");
-    expect((await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code }, undefined, "6.6.6.7")).status).toBe(429); // typed: switched off for the day
-    expect((await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code, link: true }, undefined, "6.6.6.7")).status).toBe(200); // the e-mailed link works
+    h.now += 61 * 60_000; await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid }, undefined, "6.6.6.6"); const code = h.codeFor("rajat.agarwal@example.org"), tok = linkTokenFor(h, "rajat.agarwal@example.org");
+    for (let i = 0; i < 40; i++) expect((await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code, linkToken: "a".repeat(31) + (i % 10) }, undefined, "7.7." + i + ".1")).status).toBe(429); // strangers with made-up tokens (or link:true) get nowhere ...
+    expect((await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code, link: true }, undefined, "6.6.6.7")).status).toBe(429);
+    expect((await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code }, undefined, "6.6.6.7")).status).toBe(429); // typed: switched off
+    expect((await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code, linkToken: tok }, undefined, "6.6.6.7")).status).toBe(200); // ... and the real link is untouched
+  });
+  test("the 24 hours slide: guesses just before and just after midnight are counted together", async () => {
+    const h = await H.make(); const e = await newEvent(h); h.now = Date.UTC(2026, 10, 2, 23, 30); let wrong = 0;
+    for (let b = 0; b < 2; b++) { const rs = await Promise.all(Array.from({ length: 40 }, (_, i) => h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: "99999" + (i % 10) }, undefined, "8." + b + "." + i + ".1"))); wrong += rs.filter((r) => r.status === 401).length; h.now += 61 * 60_000; }
+    expect(wrong).toBeLessThanOrEqual(60);
+  });
+  test("staff reset: the Organizer frees a locked person of their own event; others cannot", async () => {
+    const h = await H.make(); const e = await newEvent(h); const other = await newEvent(h);
+    for (let i = 0; i < 10; i++) await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: "11111" + (i % 10) }, undefined, "8.8.8.8");
+    expect((await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: "111110" }, undefined, "8.8.8.8")).status).toBe(429);
+    expect((await h.call("POST", `/api/events/${e.eid}/people/${e.pid}/unlock`, {})).status).toBe(401); expect((await h.call("POST", `/api/events/${e.eid}/people/${e.pid}/unlock`, {}, other.org)).status).toBe(403);
+    expect((await h.call("POST", `/api/events/${e.eid}/people/${e.pid}/unlock`, {}, e.org)).status).toBe(200);
+    expect((await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: "111110" }, undefined, "8.8.8.8")).status).toBe(401);
+  });
+  test("voter trip: after 60 wrong guesses in 24 hours the organizer is alerted", async () => {
+    const h = await H.make(); const e = await newEvent(h); const before = h.count("SELECT COUNT(*) c FROM mail_outbox");
+    for (let b = 0; b < 4; b++) { h.now += 11 * 60_000; await Promise.all(Array.from({ length: 20 }, (_, i) => h.call("POST", "/api/vote/login", { eventId: e.eid, flatNo: "A-101", code: "12345" + (i % 10), turnstile: "test-ok" }, undefined, "9." + b + "." + i + ".1"))); }
+    expect((h.raw.query("SELECT subject FROM mail_outbox ORDER BY id").all() as any[]).slice(before).filter((m) => /Voter sign-in attempts/.test(m.subject)).length).toBe(1);
+  });
+  test("console: a request that cannot be mailed never voids the live code", async () => {
+    const h = await H.make({ MAIL_DAILY_LIMIT: "20", MAIL_OWNER_RESERVE: "5" }); await h.call("POST", "/api/super/request", {}, undefined, "2.2.2.2"); const code = h.codeFor("owner@platform.example");
+    h.raw.exec(`INSERT INTO mail_counter(day,provider,n) VALUES('${new Date(h.now).toISOString().slice(0, 10)}','outbox:owner',5) ON CONFLICT(day,provider) DO UPDATE SET n=5`); // the owner pool is used up
+    h.now += 11 * 60_000; expect((await h.call("POST", "/api/super/request", {}, undefined, "2.2.2.3")).status).toBe(200); // neutral answer ...
+    expect((await h.call("POST", "/api/super/verify", { code }, undefined, "2.2.2.4")).status).toBe(200); // ... and the live code still works
+  });
+  test("an anonymous flood for one known person costs at most a handful of mails and one alert", async () => {
+    const h = await H.make(); const e = await newEvent(h); h.device = "attacker-device-0000001"; const before = (h.raw.query("SELECT COALESCE(SUM(n),0) n FROM mail_counter").get() as any).n;
+    for (let i = 0; i < 20; i++) await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid }, undefined, "13." + i + ".0.1");
+    expect((h.raw.query("SELECT COALESCE(SUM(n),0) n FROM mail_counter").get() as any).n - before).toBeLessThanOrEqual(4);
   });
   test("D3: many visitors on one event do not block a new one (no event-wide refusal)", async () => {
     const h = await H.make(); const e = await newEvent(h);

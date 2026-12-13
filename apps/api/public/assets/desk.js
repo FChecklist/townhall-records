@@ -16,11 +16,11 @@ let shell = null;
 // ---------------------------------------------------------------- read the one-tap link, then take it out of the address bar
 (function readFragment() {
   if (!location.hash) return;
-  const q = new URLSearchParams(location.hash.slice(1)); const e = q.get("e") || "", p = q.get("p") || "", c = q.get("c") || "";
+  const q = new URLSearchParams(location.hash.slice(1)); const e = q.get("e") || "", p = q.get("p") || "", c = q.get("c") || "", tk = q.get("t") || "";
   try { history.replaceState(null, "", location.pathname + location.search); } catch { /* old browser */ }
   if (/^[0-9a-f]{32}$/.test(e) && /^p_[0-9a-f]{8,40}$/.test(p)) {
     store.set("desk_pending", { e, p });
-    if (/^\d{6}$/.test(c)) oneTap = { e, p, c };
+    if (/^\d{6}$/.test(c)) oneTap = { e, p, c, t: /^[0-9a-f]{32}$/.test(tk) ? tk : "" };
   }
 })();
 
@@ -115,7 +115,7 @@ function viewCode(e, p, notice, fresh) {
 async function signIn(eid, pid, code, accepted, retryView, out) {
   const show = (el) => { if (out) out.replaceChildren(el); };
   try {
-    let body = { eventId: eid, personId: pid, code, ...(oneTap ? { link: true } : {}) }; // link:true = the code came from the e-mailed one-tap link (still works when typed sign-in is switched off after many wrong guesses)
+    let body = { eventId: eid, personId: pid, code, ...(oneTap && oneTap.t ? { linkToken: oneTap.t } : {}) }; // the token of the e-mailed link: the only thing that still works when typed sign-in is switched off after many wrong guesses
     if (accepted) { const tm = await getTerms(); body = { ...body, acceptTerms: true, termsVersion: tm.version }; }
     const r = await post("/api/auth/verify", body);
     oneTap = null; SES = { eid, pid, token: r.token, roles: r.roles || [] }; store.set("desk", SES); store.del("desk_pending");

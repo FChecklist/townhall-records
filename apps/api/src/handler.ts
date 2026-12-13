@@ -11,9 +11,9 @@ import {
 } from "../../../packages/engine/src";import { agendaPayload, openPointPayload, receiptOf, resultPayload, sealBoxPayload, type BoxBallot } from "../../../packages/engine/src/commands";
 import { verifyChain } from "../../../packages/engine/src";
 import { maskOfficialEntries, officialNames, maskOfficialNamesInHtml, maskOfficialNamesInModel, PUBLIC_OFFICIAL_NOTICE, PUBLIC_VIEW_NOTICE, sameSecret } from "./public-mask";
-import { centralConfigured, centralOrder, centralVerify, handleRazorpayWebhook, ownerLedger, pushSiteSummary, recordAttempt, hmacHex as payHmac, same as paySame } from "./payments";
+import { alertOwner, centralConfigured, centralOrder, centralVerify, handleRazorpayWebhook, ownerLedger, pushSiteSummary, recordAttempt, hmacHex as payHmac, same as paySame } from "./payments";
 import {
-  ApiError, D1PasscodeStore, Tx, missingSecrets, mailConfigured, reserveAttempt, refundAttempt, bump, type AttemptToken, actorOf, checkTurnstile, createSession, err, int, json, loadEntries, mailLimit, mailQuotaLeft, mailsToday, newId, optStr, pepperHash, publicKey, rateLimit, readBody, requireSession,
+  ApiError, D1PasscodeStore, Tx, missingSecrets, mailConfigured, reserveAttempt, reserveSliding, refundAttempt, bump, type AttemptToken, actorOf, checkTurnstile, createSession, err, int, json, loadEntries, mailLimit, mailQuotaLeft, mailsToday, newId, optStr, pepperHash, publicKey, rateLimit, readBody, requireSession,
   sendMail, str, email as emailOf, type Ctx, type D1Stmt, type Env,
 } from "./core";
 
@@ -341,6 +341,12 @@ const subjEpoch = async (c: Ctx, key: string) => key + "|e" + ((await kvGet(c, "
  * Tier 2: per subject over everybody, loose: when it trips the person is told by e-mail, and from then on only a code issued AFTER the trip can be tried (a new code by the e-mail link works); it never refuses a new code.
  * A guess is reserved with one atomic upsert before the code is checked and given back only when the code was right.
  */
+/** The one-tap link token of a code: stored (hashed) when the code is issued, compared in constant time. */
+async function linkTokenOk(c: Ctx, codeId: string, tok: unknown): Promise<boolean> {
+  if (typeof tok !== "string" || !/^[0-9a-f]{32}$/.test(tok)) return false;
+  const v = await kvGet(c, "ltok:" + codeId); if (!v) return false;
+  return sameSecret(await pepperHash(c.env, "ltok", tok), v.slice(v.indexOf(":") + 1));
+}
 async function guardedVerify(c: Ctx, kind: string, subjectKey: string, a: Parameters<typeof verifyPasscode>[0], o: { t1: number; t2: number; daily: number; alert?: () => Promise<void> }) {
   const sk = await subjEpoch(c, subjectKey); const taken: AttemptToken[] = []; const giveBack = async () => { for (const t of taken) await refundAttempt(c, t); };
   const take = async (k: string, subj: string, limit: number, win: number, soft: boolean) => { const t = await reserveAttempt(c, k, subj, limit, win, soft); taken.push(t); return t; };
@@ -348,12 +354,13 @@ async function guardedVerify(c: Ctx, kind: string, subjectKey: string, a: Parame
   try {
     await take(kind + "1", sk + "|" + c.ip, o.t1, 3600, false);
     const t2 = await take(kind + "2", sk, o.t2, 3600, true);
-    const day = await take(kind + "D", sk, o.daily, 86400, true);
-    if (day.over) {
-      // Daily cap tripped (a slow attacker over weeks): typed-code sign-in is OFF for the rest of the day. Only the e-mailed one-tap link (it sends link:true) may try, under a small budget shared by everybody; staff reset or the owner's break-glass also work.
-      await alertOnce("tripD:" + day.k + ":" + day.bucket);
-      if (c.body?.link !== true) throw err(429, "rate_limited", "Too many tries. Please use the link in your e-mail, or ask for a new one.", { retryAfterSec: 86400 });
-      await take(kind + "L", sk, 30, 86400, false);
+    const dayTok = await reserveSliding(c, kind + "D", sk, o.daily, 24, true); taken.push(dayTok);
+    if (dayTok.over) {
+      // Daily cap tripped (a slow attacker): typed-code sign-in is OFF while it lasts (a sliding 24 hours). The ONLY way in is the e-mailed link: it carries a token that exists only in that e-mail and is bound to the code that was issued with it. A right token costs nothing from any shared budget, and a stranger cannot spend anybody's link. A staff reset or the owner's break-glass also frees the subject.
+      await alertOnce("tripD:" + dayTok.k + ":" + Math.floor(c.now / 86_400_000));
+      const rows0 = (await a.store.forSubject(a.eventId, a.purpose, a.subject)).filter((r) => !r.voidedMs); const last0 = rows0[rows0.length - 1];
+      if (!last0 || !(await linkTokenOk(c, last0.id, c.body?.linkToken))) throw err(429, "rate_limited", "Too many tries. Please use the link in your e-mail, or ask for a new one.", { retryAfterSec: 86400 });
+      await refundAttempt(c, dayTok); // a right link token is not counted against the daily cap
     }
     if (t2.over) {
       const tripMs = await alertOnce("trip:" + t2.k + ":" + t2.bucket);
@@ -376,14 +383,15 @@ async function issueLogin(c: Ctx, eid: string, pid: string, to: string, society:
     return;
   }
   const tx = await Tx.load(c, eid); const pub = await published(c, eid);
-  const { code, voidedIds } = await issuePasscode({ store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: eid, purpose: "login", subject: pid, nowMs: c.now, ttlMs: LOGIN_TTL_MS, newId: () => newId("pc_"), issuedBy: null });
+  const { code, voidedIds, row: codeRow } = await issuePasscode({ store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: eid, purpose: "login", subject: pid, nowMs: c.now, ttlMs: LOGIN_TTL_MS, newId: () => newId("pc_"), issuedBy: null });
   if (!pub) { await tx.add("passcode_issued", { system: true }, { purpose: "login", subjectKind: "person", subject: pid, voided: voidedIds.length }); await tx.commit(); }
+  const linkTok = randomHex(16); await kvSet(c, "ltok:" + codeRow.id, c.now + ":" + (await pepperHash(c.env, "ltok", linkTok))); // the link token is bound to THIS code and lives only in this e-mail
   const origin = (c.env.PUBLIC_ORIGIN ?? c.url.origin).replace(/\/+$/, "");
-  await sendMail(c, to, `Your ${BRAND} code`, `Your 6-digit code for ${society} is ${code}.\nIt works once and expires in 15 minutes. Never share it.\n\nOr tap this one-tap link on the phone or laptop where you want to work:\n${origin}/desk/#e=${eid}&p=${pid}&c=${code}\n`);
+  await sendMail(c, to, `Your ${BRAND} code`, `Your 6-digit code for ${society} is ${code}.\nIt works once and expires in 15 minutes. Never share it.\n\nOr tap this one-tap link on the phone or laptop where you want to work:\n${origin}/desk/#e=${eid}&p=${pid}&c=${code}&t=${linkTok}\n`);
 }
 route("POST", "/api/auth/request", async (c) => {
   const { eventId, personId } = c.body; const eid = str(eventId, "eventId", 10, 64), pid = str(personId, "personId", 3, 40);
-  await rateLimit(c, "auth-ip", c.ip, 20, 600); await rateLimit(c, "auth-person-ip", eid + pid + "|" + c.ip, 5, 600); await rateLimit(c, "auth-person-ip-h", eid + pid + "|" + c.ip, 8, 3600); await rateLimit(c, "auth-event-ip", eid + "|" + c.ip, 60, 600); if (!(await bump(c, "auth-event-all", eid, 300, 600))) console.error("townhall: heavy sign-in traffic on one event"); /* the event-wide figure is only an alert threshold */ // per client: one visitor cannot use up the requests of another
+  await rateLimit(c, "auth-ip", c.ip, 20, 600); await rateLimit(c, "auth-person-ip", eid + pid + "|" + c.ip, 5, 600); await rateLimit(c, "auth-person-ip-h", eid + pid + "|" + c.ip, 3, 3600); await rateLimit(c, "auth-event-ip", eid + "|" + c.ip, 60, 600); if (!(await bump(c, "auth-event-all", eid, 300, 600))) console.error("townhall: heavy sign-in traffic on one event"); /* the event-wide figure is only an alert threshold */ // per client: one visitor cannot use up the requests of another
   await checkTurnstile(c, c.body.turnstile);
   if (!mailConfigured(c.env)) throw mailDown(); // same answer for every address: no account-existence oracle, nothing stored
   if (!(await mailQuotaLeft(c))) throw err(503, "mail_quota_reached", "We cannot send e-mail right now (daily limit reached). Please try again tomorrow."); // same answer, known or not, before anything is written
@@ -414,7 +422,7 @@ route("POST", "/api/auth/verify", async (c) => {
   await rateLimit(c, "auth-ip", c.ip, 20, 600); await rateLimit(c, "auth-event-ip", eid + "|" + c.ip, 60, 600); if (!(await bump(c, "auth-event-all", eid, 300, 600))) console.error("townhall: heavy sign-in traffic on one event"); /* the event-wide figure is only an alert threshold */
   c.eventId = eid;
   { const pre = await Tx.load(c, eid).catch(() => null); const stp = pre ? await pre.st() : null; if (stp?.people.has(pid) && !stp.terms.has("pid:" + pid)) await requireTerms(c); } // checked BEFORE the code is used up
-  const res = await guardedVerify(c, "login", eid + "|" + pid, { store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: eid, purpose: "login", subject: pid, code, nowMs: c.now }, { t1: 10, t2: 100, daily: 150, alert: async () => { const ct = await contactOf(c, eid, pid); await sendMail(c, ct.email, "Someone is trying to sign in", "Someone is trying to sign in to your account by guessing the code. No action is needed unless it was you. To sign in yourself, ask for a new code: only a new code will work now.\n"); } });
+  const res = await guardedVerify(c, "login", eid + "|" + pid, { store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: eid, purpose: "login", subject: pid, code, nowMs: c.now }, { t1: 10, t2: 100, daily: 60, alert: async () => { const ct = await contactOf(c, eid, pid); await sendMail(c, ct.email, "Someone is trying to sign in", "Someone is trying to sign in to your account by guessing the code. No action is needed unless it was you. To sign in yourself, ask for a new code: only a new code will work now.\n"); } });
   if (!res.ok) {
     if (res.lockedNow && !(await published(c, eid))) { const tx = await Tx.load(c, eid).catch(() => null); if (tx) { await tx.add("passcode_locked", { system: true }, { purpose: "login", subjectKind: "person", subject: pid }); await tx.commit(); } }
     throw err(401, "invalid_code", "That code did not work. Check it and try again, or ask for a new one.");
@@ -821,6 +829,7 @@ route("POST", "/api/pay/link/:token/verify", async (c, m) => {
   // 0.3.9: "paid" is filed only AFTER the event accepted the payment. If it cannot (for example the report is already published) the attempt is filed as held for review, and Razorpay is not asked to retry.
   let settled = false, held = false, heldCode = "held_mark_failed"; if (amountOk) { try { await markPaid(c, p.eventId, p.paymentId, "central-verify"); settled = true; } catch (e5) { held = true; heldCode = e5 instanceof ApiError && e5.code === "event_closed" ? "held_event_closed" : "held_mark_failed"; } }
   await recordAttempt(c, { rzpPaymentId: pid2, rzpOrderId: oid, paymentId: p.paymentId, eventId: p.eventId, txnId: d.txn_id ?? row.txn_id, errorCode: held ? heldCode : d.paid && !amountOk ? "held_amount_mismatch" : null, status: d.paid ? (settled ? "paid" : "created") : d.status === "failed" ? "failed" : d.status === "authorized" ? "authorized" : "created", amountMinor: paidAmount ?? p.pay.amountMinor, currency: d.currency ? String(d.currency) : p.pay.currency, method: d.method ?? null, feeMinor: typeof d.fee_minor === "number" ? d.fee_minor : null, taxMinor: typeof d.tax_minor === "number" ? d.tax_minor : null, email: d.payer_email ?? null, atMs: c.now });
+  if (!settled && (held || (d.paid && !amountOk))) await alertOwner(c, p.eventId, p.paymentId, held ? `Payment ${p.paymentId} was captured (${heldCode}) and is held.` : `Payment ${p.paymentId} was captured with the wrong amount and is not marked paid.`);
   return json({ paid: settled, status: held ? "held_for_review" : d.paid && !amountOk ? "amount_not_confirmed" : d.status ?? null, txnId: d.txn_id ?? row.txn_id });
 });
 /** Ledger C for the owner: Bearer OWNER_LEDGER_KEY. ?month=YYYY-MM */
@@ -1169,8 +1178,9 @@ route("POST", "/api/internal/tick", async (c) => {
   if (!c.env.INTERNAL_SECRET || !sameSecret(c.req.headers.get("x-internal-secret"), c.env.INTERNAL_SECRET)) throw err(404, "not_found", "Not found.");
   const live = (await c.db.prepare("SELECT event_id FROM event_status s WHERE id=(SELECT MAX(id) FROM event_status WHERE event_id=s.event_id) AND status='live'").all<{ event_id: string }>()).results;
   { // prune counters that can no longer matter (windows: 60 s, 10 min, 1 h, 1 day; the bucket size tells them apart)
-    for (const [lo, hi, win] of [[0, 100_000, 86_400], [100_000, 1_200_000, 3_600], [1_200_000, 10_000_000, 600], [10_000_000, 1e12, 60]] as const) await c.db.prepare("DELETE FROM rate_limits WHERE bucket>=? AND bucket<? AND bucket < ?").bind(lo, hi, Math.floor(c.now / (win * 1000)) - 2).run();
-    await c.db.prepare("DELETE FROM kv_state WHERE (k LIKE 'trip:%' OR k LIKE 'tripD:%') AND CAST(v AS INTEGER) < ?").bind(c.now - 2 * 86_400_000).run();
+    for (const [lo, hi, win] of [[0, 100_000, 86_400], [100_000, 1_200_000, 3_600], [1_200_000, 10_000_000, 600], [10_000_000, 1e12, 60]] as const) await c.db.prepare("DELETE FROM rate_limits WHERE bucket>=? AND bucket<? AND bucket < ?").bind(lo, hi, Math.floor(c.now / (win * 1000)) - (win === 3_600 ? 26 : 2)).run(); // hourly buckets also carry the sliding 24 hours
+    await c.db.prepare("DELETE FROM kv_state WHERE (k LIKE 'trip:%' OR k LIKE 'tripD:%' OR k LIKE 'alerted:%') AND CAST(v AS INTEGER) < ?").bind(c.now - 2 * 86_400_000).run();
+    await c.db.prepare("DELETE FROM kv_state WHERE k LIKE 'ltok:%' AND CAST(substr(v,1,instr(v,':')-1) AS INTEGER) < ?").bind(c.now - 2 * 86_400_000).run();
   }
   const closed: string[] = [];
   for (const r of live) {
@@ -1490,7 +1500,7 @@ route("POST", "/api/vote/login", async (c) => {
   c.eventId = eid;
   const ptx = await Tx.load(c, eid); const pst = await ptx.st(); const needTerms = !pst.terms.has("flat:" + flatNo);
   if (needTerms) await requireTerms(c); // before the code is used up
-  const res = await guardedVerify(c, "voter", eid + "|" + flatNo, { store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: eid, purpose: "voter", subject: flatNo, code, nowMs: c.now }, { t1: 10, t2: 100, daily: 150 });
+  const res = await guardedVerify(c, "voter", eid + "|" + flatNo, { store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: eid, purpose: "voter", subject: flatNo, code, nowMs: c.now }, { t1: 10, t2: 100, daily: 60, alert: async () => { const st = await (await Tx.load(c, eid)).st(); const org = [...st.people.values()].find((p) => p.roles.includes("organizer")); if (org) { const ct = await contactOf(c, eid, org.pid); await sendMail(c, ct.email, "Voter sign-in attempts", "Someone is trying to guess a voter code for flat " + flatNo + ". No action is needed unless it was you. Give the voter a new code at the desk.\n"); } } });
   if (!res.ok) {
     if (res.lockedNow && !(await published(c, eid))) { const tx = await Tx.load(c, eid).catch(() => null); if (tx) { await tx.add("passcode_locked", { system: true }, { purpose: "voter", subjectKind: "flat", subject: flatNo }); await tx.commit(); } }
     throw err(401, "invalid_code", "That code did not work. Ask the person at the desk for a new one.");
@@ -1566,13 +1576,14 @@ route("POST", "/api/super/request", async (c) => {
   await rateLimit(c, "super-req-ip", c.ip, 6, 600); await rateLimit(c, "super-req-ip-h", c.ip, 12, 3600); if (!(await bump(c, "super-req-all-h", await subjEpoch(c, "platform-super"), 60, 3600))) console.error("townhall: many console code requests"); // over everybody this is only an alert threshold; per-client caps refuse, and the owner has the break-glass route
   await checkTurnstile(c, c.body.turnstile); // with the keys set this never fails open; without them it is a deploy-gate item (CHANGELOG)
   if (c.env.SUPER_EMAIL && !mailConfigured(c.env)) throw mailDown();
+  if (c.env.SUPER_EMAIL && !(await mailQuotaLeft(c, "owner"))) { console.error("townhall PLATFORM ALERT: the owner mail pool is used up; the live console code was left as it is"); return json({ sent: true }); } // BEFORE issuing: a live code is never voided unless a new one is really sent
   if (c.env.SUPER_EMAIL && !(await bump(c, "super-mail", await subjEpoch(c, "platform-super"), 1, 600))) return json({ sent: true }); // at most one code mail per 10 minutes whoever asks; the later asks are accepted silently
   if (c.env.SUPER_EMAIL) { const { code } = await issuePasscode({ store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: "platform", purpose: "super_login", subject: "super", nowMs: c.now, ttlMs: LOGIN_TTL_MS, newId: () => newId("pc_") }); await sendMail(c, c.env.SUPER_EMAIL, "Console code", `Your console code is ${code}. It works once for 15 minutes.\n`, [], "owner").catch((e) => { if (e instanceof ApiError && e.code === "mail_unavailable") throw e; console.error("townhall PLATFORM ALERT: the console code could not be mailed (" + String((e as any)?.code ?? e).slice(0, 60) + ")"); }); }
   return json({ sent: true });
 });
 route("POST", "/api/super/verify", async (c) => {
   await rateLimit(c, "super-ver-ip", c.ip, 6, 600);
-  const res = await guardedVerify(c, "super", "platform-super", { store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: "platform", purpose: "super_login", subject: "super", code: typeof c.body.code === "string" ? c.body.code : "", nowMs: c.now }, { t1: 6, t2: 60, daily: 30, alert: async () => { if (c.env.SUPER_EMAIL) await sendMail(c, c.env.SUPER_EMAIL, "Console sign-in attempts", "Someone is trying to guess the console code. No action is needed unless it was you. Ask for a new code to sign in; only a new code will work now.\n", [], "owner"); } });
+  const res = await guardedVerify(c, "super", "platform-super", { store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: "platform", purpose: "super_login", subject: "super", code: typeof c.body.code === "string" ? c.body.code : "", nowMs: c.now }, { t1: 6, t2: 60, daily: 20, alert: async () => { if (c.env.SUPER_EMAIL) await sendMail(c, c.env.SUPER_EMAIL, "Console sign-in attempts", "Someone is trying to guess the console code. No action is needed unless it was you. Ask for a new code to sign in; only a new code will work now.\n", [], "owner"); } });
   if (!res.ok || !c.env.SUPER_EMAIL) throw err(401, "invalid_code", "That code did not work.");
   await sendMail(c, c.env.SUPER_EMAIL, "Console sign-in", `A console sign-in just succeeded (${new Date(c.now).toISOString()}).\n`, [], "owner").catch(() => {});
   return json({ token: await createSession(c, { kind: "super", eventId: null, personId: null, flatNo: null }, 2 * 3600_000) });
@@ -1616,6 +1627,11 @@ route("POST", "/api/internal/unlock", async (c) => {
   const b = c.body ?? {}; const key = b.kind === "console" ? "platform-super" : typeof b.eventId === "string" && typeof b.personId === "string" ? b.eventId + "|" + b.personId : typeof b.eventId === "string" && typeof b.flatNo === "string" ? b.eventId + "|" + b.flatNo : null;
   if (!key) throw err(400, "bad_unlock", "Say what to unlock: the console, a person or a flat.");
   await kvSet(c, "epoch:" + key, String(Number((await kvGet(c, "epoch:" + key)) ?? "0") + 1)); return json({ unlocked: true });
+});
+/** Staff reset: the Organizer or a Host starts the guess and request counters of a person of THEIR OWN event from zero (audited like every request). If the Organizer is the one locked out, another Host or the owner's break-glass does it. */
+route("POST", "/api/events/:id/people/:pid/unlock", async (c, m) => {
+  const { tx } = await staff(c, m[1]!, "read_contacts"); const st = await tx.st(); if (!st.people.has(m[2]!)) throw err(404, "no_person", "No such person.");
+  const key = tx.eid + "|" + m[2]!; await kvSet(c, "epoch:" + key, String(Number((await kvGet(c, "epoch:" + key)) ?? "0") + 1)); return json({ unlocked: true });
 });
 route("POST", "/api/internal/anchor", async (c) => {
   if (!c.env.INTERNAL_SECRET || !sameSecret(c.req.headers.get("x-internal-secret"), c.env.INTERNAL_SECRET)) throw err(404, "not_found", "Not found.");

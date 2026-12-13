@@ -212,3 +212,13 @@ describe("0.3.9 audit F: second capture and wrong amount are held", () => {
     expect((await h.call("GET", "/api/owner/ledger", undefined, "owner-ledger-key")).body.rows[0]).toMatchObject({ status: "held", held_reason: "held_amount_mismatch" });
   });
 });
+
+describe("0.3.9: the owner is mailed once per held checkout, however often Razorpay or the buyer retries", () => {
+  test("held checkout reply: one mail for two retries", async () => {
+    central(); const h = await live(); const e = await newEvent(h); const link = await h.call("POST", `/api/events/${e.eid}/pay-link`, {}, e.org); const t = link.body.payPath.replace("/pay/", "");
+    h.raw.exec(`INSERT INTO reports(event_id,rev,file_sha256,sig,head_seq,head_hash,html,published_ms) VALUES('${e.eid}',1,'x','x',1,'x','<html></html>',1)`);
+    const body = { razorpay_order_id: "order_stub1", razorpay_payment_id: "pay_rzp1", razorpay_signature: "abcdefghij" };
+    await h.call("POST", `/api/pay/link/${t}/verify`, body); await h.call("POST", `/api/pay/link/${t}/verify`, body);
+    expect((h.raw.query("SELECT subject FROM mail_outbox WHERE subject LIKE 'A payment needs%'").all() as any[]).length).toBe(1);
+  });
+});
