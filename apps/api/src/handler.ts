@@ -380,6 +380,8 @@ async function guardedVerify(c: Ctx, kind: string, subjectKey: string, a: Parame
   else if (res.lockedNow) await alertOnce("burn:" + live0.id, "burned"); // the code was burned by wrong guesses: the person is told ONCE
   return res;
 }
+/** True once the report is published: from then on the chain accepts only a few entry types (migrations 0004 and 0009), so sign-in bookkeeping is not appended (the request audit already records every sign-in). */
+const published = async (c: Ctx, eid: string) => !!(await c.db.prepare("SELECT 1 x FROM reports WHERE event_id=?").bind(eid).first());
 /** True when no attendance or sign-in bookkeeping may be written any more: the report is published, or the event is closed, cancelled or suspended. */
 const eventClosed = async (c: Ctx, eid: string) => { if (await published(c, eid)) return true; const es = await c.db.prepare("SELECT status FROM event_status WHERE event_id=? ORDER BY id DESC LIMIT 1").bind(eid).first<{ status: string }>(); return !!es && ["closed", "cancelled", "suspended"].includes(es.status); };
 const closedAttendance = () => err(409, "event_closed", "This event is closed, so attendance can no longer be marked.");
