@@ -51,7 +51,7 @@ export function absentCard(ctx, done, fail) {
   function openReplace() {
     if (!need()) return;
     const which = mons.length > 1 ? h("select", { "aria-label": t("Which Attendance Monitor is replaced"), "data-test": "replace-which" }, mons.map((p) => h("option", { value: p.pid }, p.maskedName))) : null;
-    const nm = h("input", { type: "text", maxlength: 80, autocomplete: "off", "data-test": "replace-name", "aria-label": t("Name of the new Attendance Monitor") });
+    const nm = h("input", { type: "text", maxlength: 80, autocomplete: "off", "data-publishes": "person", "data-test": "replace-name", "aria-label": t("Name of the new Attendance Monitor") });
     const em = h("input", { type: "email", maxlength: 120, autocomplete: "off", "data-test": "replace-email", "aria-label": t("E-mail of the new Attendance Monitor") });
     const ph = h("input", { type: "tel", maxlength: 20, autocomplete: "off", "data-test": "replace-phone", "aria-label": t("Mobile number (optional)") });
     const eout = h("div");

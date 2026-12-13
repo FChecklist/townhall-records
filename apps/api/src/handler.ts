@@ -6,7 +6,7 @@ import {
   type Bytes, BRAND, journeyFor, OFFICIAL_GROUPS, OFFICIAL_GROUP_IDS, OUTCOMES, REASON_CODES, REASON_IDS, postponeQuote, anyOfficer, ROLE_LIMITS, roleCounts, appointProblem, missingChecks, geoFlags, buildRollTemplateXlsx, readPdfTable, parseRollTable, diffRoll, type SheetFlat, HANDSHAKE_MAX_TRIES, HANDSHAKE_TTL_MS, codeHash, openLink, voterConfirm, monitorConfirm, type Handshake, hmacHex, newSerial, paperToken, parsePaperToken, paperLayout, renderPaperSvg, LANGUAGES, coverage, dictionary, isLang, playbook,
   defaultSchedule, validateSchedule, type Schedule, TERMS_VERSION, TERMS_TEXT, termsSha256, priceFor, isCountry, formatPrice, renderReportPdf, pdfSha256, extractSeal, normalizeBallotDesign, defaultBallotDesign, ballotInstruction, type Actor,
   CUSTOM_WORLD_PACK, OPTIONS, PARAMS, RuleError, aesDecrypt, aesEncrypt, applyRecommended, b64url, buildReportModel, canAmendPoint, canChangeRoll, canChangeRule, canDo, canVote, cloneTemplate,
-  deriveKey32, scanPublic, effectiveWeight, extractData, fromB64url, issuePasscode, loadAllPacks, maskEmail, maskName, maskPhone, newRuleSet, parseMajority, progressOf, proxyAllowed, randomHex, renderReportHtml,
+  deriveKey32, ATTENDANCE_CHECKS, scanPublic, effectiveWeight, extractData, fromB64url, issuePasscode, loadAllPacks, maskEmail, maskName, maskPhone, newRuleSet, parseMajority, progressOf, proxyAllowed, randomHex, renderReportHtml,
   sealReport, setOption, validateBallot, canonical, verifyReportHtml, verifyEmbedded, validateParam, verifyPasscode, LOGIN_TTL_MS, sha256Hex, type EnginePack, type EventState, type PointDef, type RuleSet, type Json, type Role,
 } from "../../../packages/engine/src";import { agendaPayload, openPointPayload, receiptOf, resultPayload, sealBoxPayload, type BoxBallot } from "../../../packages/engine/src/commands";
 import { verifyChain } from "../../../packages/engine/src";
@@ -1137,8 +1137,9 @@ route("POST", "/api/events/:id/attendance", async (c, m) => {
   if (!f || !f.eligible) throw err(400, "no_flat", "That flat is not on the voting list.");
   const attendee = str(c.body.attendeeName, "attendeeName", 2, 80), mode = c.body.mode === "online" ? "online" : "physical";
   const method = str(c.body.method ?? "visual", "method", 2, 40), docType = optStr(c.body.docType, "docType", 30) || null, docLast4: string | null = null; if (!CHECKIN_METHODS.includes(method)) throw err(400, "bad_method", "That way of checking in is not known."); if (docType && !CHECKIN_DOCS.includes(docType)) throw err(400, "bad_doctype", "That kind of ID is not on the list."); /* audit AE2: both are published as typed, so only the values the app knows are accepted */ // an ID number, even its last digits, is never kept: only the kind of document and who checked it
-  const evidenceHash = optStr(c.body.evidenceHash, "evidenceHash", 64) || null; const present = c.body.present !== false;
+  const evidenceHash = optStr(c.body.evidenceHash, "evidenceHash", 64) || null; if (evidenceHash && !/^[0-9a-f]{64}$/.test(evidenceHash)) throw err(400, "bad_evidence_hash", "The photo fingerprint is not in the right form."); const present = c.body.present !== false;
   const checks = c.body.checks && typeof c.body.checks === "object" ? Object.fromEntries(Object.entries(c.body.checks).filter(([, v]) => typeof v === "boolean").slice(0, 12)) as Record<string, boolean> : null;
+  if (checks && Object.keys(c.body.checks).some((k) => !ATTENDANCE_CHECKS.some((x) => x.id === k))) throw err(400, "bad_checks", "One of the ticked boxes is not known."); /* audit AF2: the keys go into the public log, so only the known box ids are accepted */
   if (present && st.rules?.options.attendance_checklist) {
     const miss = missingChecks({ attendance_photo: !!st.rules.options.attendance_photo, id_check: !!st.rules.options.id_check }, checks);
     if (miss.length) throw err(400, "tick_all_boxes", "Please tick every box before marking present: " + miss.map((x) => x.label).join("; ") + ".");

@@ -256,11 +256,11 @@ describe("audit AC2: free-text notice and wording", () => {
 describe("audit AD: every text field that publishes free text is marked so the notice appears", () => {
   // Fields that are NOT published as typed, each with the reason. Anything else that is a text box in a desk or owner asset must carry data-publishes.
   const UNPUBLISHED: Record<string, string> = {
-    "flat-search": "search box", "rec-search": "search box", "attendee-name": "person field: stored and shown only in hidden form", "voter-number": "4-digit exchange number",
+    "flat-search": "search box", "rec-search": "search box", "voter-number": "4-digit exchange number",
     "scan-code": "paper code, not published", "code-proxy-ref": "holder reference stays in the private code row", "report-emails": "e-mail addresses, private",
     "confirm-input": "4-digit confirmation", "shred-input": "4-digit confirmation", "erase-flat": "flat number", "res-note": "privacy resolution note: the log keeps only the action", "report-to": "e-mail addresses, private",
-    "replace-name": "person field (hidden form)", "flat-no": "flat number", "flat-name": "person field (hidden form)", "holder-flat": "flat number", "holder-name": "person field (hidden form)",
-    "pay-link-url": "a link", "public-link": "a link", "add-name": "person field (hidden form)", "off-name": "person field (hidden form)", 
+    "flat-no": "flat number", "flat-name": "person field (hidden form)", "holder-flat": "flat number", "holder-name": "person field (hidden form)",
+    "pay-link-url": "a link", "public-link": "a link", 
     "lost-event": "event code", "code": "sign-in code", "owner-code": "sign-in code", "rec-id": "payment id, owner console only", "ledger-month": "month", "payer-name": "person field, private", "pf-event": "event code", "pf-name": "private request", "pf-details": "private request",
     "clone-code": "event code", "org-name": "person field (hidden form)", "verify-code": "event code", "resume-link": "link", "officer-code": "4-digit number", "login-flat": "flat number", "login-code": "sign-in code", "lock-input": "4-digit number", "rc-input": "receipt",
     "home.js:(none)": "the public home page box for pasting an event link", "start.js:(none)": "the ti() helper definition; every call of it passes its own data-test",
@@ -276,7 +276,7 @@ describe("audit AD: every text field that publishes free text is marked so the n
         const eol = text.indexOf("\n", start); const end = Math.min(i + 1 < idx.length ? idx[i + 1]! : text.length, eol < 0 ? text.length : eol); const seg = text.slice(start, end);
         const ty = /type:\s*"([^"]+)"/.exec(seg)?.[1] ?? (kinds[i] === "textarea" ? "textarea" : "text"); if (SKIP.has(ty)) return;
         const dt = /"data-test":\s*"([^"]*)"/.exec(seg)?.[1] || "(none)"; seen++;
-        const pub = /"data-publishes":\s*"([^"]*)"/.exec(seg)?.[1]; if (pub !== undefined) { if (pub !== "1" && pub !== "candidates") missing.push(`${f}: ${dt} has an unknown notice kind`); marked++; return; }
+        const pub = /"data-publishes":\s*"([^"]*)"/.exec(seg)?.[1]; if (pub !== undefined) { if (pub !== "1" && pub !== "candidates" && pub !== "person") missing.push(`${f}: ${dt} has an unknown notice kind`); marked++; return; }
         const key = dt === "(none)" ? `${f}:(none)` : dt; if (UNPUBLISHED[key]) return; missing.push(`${f}: ${dt}`);
       });
     }
@@ -307,6 +307,18 @@ describe("audit AE: reasons from the address line, and officer counts from the r
     await appointVerified(h, e, HOSTP, "attendance_officer");
     const m = (await h.call("GET", `/api/events/${e.eid}`)).body.model; expect(m.attendance.officers).toBe(0); expect(m.attendance.line).toBe("Attendance was not recorded by an Attendance Monitor.");
     expect(JSON.stringify(m)).not.toMatch(/Checked in by|marked by an Attendance Officer/);
+  });
+});
+
+describe("audit AF2: checks keys and photo fingerprint reach the public log, so they are whitelisted", () => {
+  test("unknown check ids and a fingerprint that is not 64 lowercase hex characters are refused (400)", async () => {
+    const h = await H.make(); const e = await setup(h, { flats: 5 }); const off = await appointVerified(h, e, OFFP, "attendance_officer");
+    await h.call("POST", `/api/events/${e.eid}/agenda/publish`, {}, e.org); await h.call("POST", `/api/events/${e.eid}/start`, {}, e.org);
+    const mark = (flat: string, extra: object) => h.call("POST", `/api/events/${e.eid}/attendance`, { flatNo: flat, attendeeName: "Owner One", mode: "physical", method: "visual", ...extra }, off.token);
+    const b1 = await mark("A-101", { checks: { "Rajat Agarwal was here": true } }); expect(b1.status).toBe(400); expect(b1.body.error).toBe("bad_checks");
+    const b2 = await mark("A-101", { evidenceHash: "Rajat Agarwal" }); expect(b2.status).toBe(400); expect(b2.body.error).toBe("bad_evidence_hash");
+    expect((await mark("A-101", { evidenceHash: "A".repeat(64) })).status).toBe(400);
+    expect((await mark("A-101", { checks: { name_matches: true, flat_matches: true }, evidenceHash: "a".repeat(64) })).status).toBe(200);
   });
 });
 

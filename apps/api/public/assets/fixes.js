@@ -62,6 +62,8 @@ export const FIXES = {
   paper_not_for_flat: "Check the flat number and the paper. Each paper can only be voided for the flat it was given to.",
   secret_weighted: "Use an open vote for this point, or give every flat the same voting weight first.",
   reason_has_contact: "Write the reason again without an e-mail address or a phone number.",
+  bad_evidence_hash: "Take the photo again, so the app can make a fresh fingerprint of it.",
+  bad_checks: "Reload the screen and tick the boxes again.",
   bad_method: "Use the check-in buttons on the screen instead of typing a way of checking in.",
   bad_doctype: "Choose the kind of ID from the list.",
   box_too_small: "Use an open vote for this point, or add the missing flats to the list first.",

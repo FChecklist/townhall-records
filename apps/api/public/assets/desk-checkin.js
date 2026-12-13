@@ -123,7 +123,7 @@ function workingBox() {
 }
 function screenCheck() {
   const s = C.s, photo = needPhoto();
-  const name = h("input", { type: "text", value: s.attendee, maxlength: 80, autocomplete: "off", "data-test": "attendee-name", "aria-label": t("Name of the person in front of you"), style: "min-height:56px;font-size:18px", oninput: () => { s.attendee = name.value; sync(); } });
+  const name = h("input", { type: "text", value: s.attendee, maxlength: 80, autocomplete: "off", "data-publishes": "person", "data-test": "attendee-name", "aria-label": t("Name of the person in front of you"), style: "min-height:56px;font-size:18px", oninput: () => { s.attendee = name.value; sync(); } });
   const why = h("div", { class: "why-off", "data-test": "why-off" });
   const next = h("button", { class: "btn gold big", "data-test": "next", onclick: () => go(photo ? "photo" : "phone") }, t("Next"));
   const base = ["proof_seen", "name_matches", "flat_matches", ...(photo ? ["person_agrees"] : [])];

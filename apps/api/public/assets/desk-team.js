@@ -82,7 +82,7 @@ export async function renderTeam(ctx, el) {
   const list = h("div", { "data-test": "people" }, people.map(personRow));
 
   // ---- add person
-  const name = h("input", { type: "text", maxlength: 80, autocomplete: "off", "data-test": "add-name", "aria-label": t("Name") });
+  const name = h("input", { type: "text", maxlength: 80, autocomplete: "off", "data-publishes": "person", "data-test": "add-name", "aria-label": t("Name") });
   const email = h("input", { type: "email", maxlength: 120, autocomplete: "off", "data-test": "add-email", "aria-label": t("E-mail") });
   const phone = h("input", { type: "tel", maxlength: 20, autocomplete: "off", "data-test": "add-phone", "aria-label": t("Mobile number") });
   const label = h("input", { type: "text", maxlength: 40, autocomplete: "off", "data-publishes": "1", "data-test": "add-label", "aria-label": t("Label") });
@@ -124,7 +124,7 @@ export async function renderTeam(ctx, el) {
       const sel = h("select", { "aria-label": t("Group"), "data-test": "off-group", onchange: () => { const x = g.find((q) => q.id === sel.value); head.value = x && x.id !== "other" ? x.label : ""; head.placeholder = x ? x.example : ""; } }, g.map((x) => h("option", { value: x.id, selected: o && o.group === x.id }, x.label)));
       const x0 = g.find((q) => q.id === (o ? o.group : g[0].id)) || g[0];
       const head = h("input", { type: "text", maxlength: 100, value: o ? o.groupLabel || "" : x0.id !== "other" ? x0.label : "", placeholder: x0.example, "data-publishes": "1", "data-test": "off-heading", "aria-label": t("Heading") });
-      const nm = h("input", { type: "text", maxlength: 120, value: o ? o.name : "", "data-test": "off-name", "aria-label": t("Name") });
+      const nm = h("input", { type: "text", maxlength: 120, value: o ? o.name : "", "data-publishes": "person", "data-test": "off-name", "aria-label": t("Name") });
       const des = h("input", { type: "text", maxlength: 160, value: o ? o.designation || "" : "", "data-publishes": "1", "data-test": "off-designation", "aria-label": t("Designation") });
       const aut = h("input", { type: "text", maxlength: 200, value: o ? o.authority || "" : "", "data-publishes": "1", "data-test": "off-authority", "aria-label": t("Authority or status") });
       const nt = h("input", { type: "text", maxlength: 300, value: o ? o.note || "" : "", "data-publishes": "1", "data-test": "off-note", "aria-label": t("Note") });
