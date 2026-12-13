@@ -237,3 +237,13 @@ describe("0.3.9 audit H: an owner alert that could not be sent is tried again", 
     expect((h.raw.query("SELECT subject FROM mail_outbox WHERE subject LIKE 'A payment needs%'").all() as any[]).length).toBe(1);
   });
 });
+
+describe("0.3.9: refunds of other sites are ignored", () => {
+  test("a refund for a payment that is not ours is not stored and does not enter the totals sent to ledger B", async () => {
+    central(); const h = await live(); const e = await newEvent(h); const p = (await h.call("POST", `/api/events/${e.eid}/pay`, {}, e.org)).body;
+    await hook(h, ev("payment.captured", payEntity(p)));
+    const foreign = await hook(h, ev("refund.processed", { id: "rfnd_other", payment_id: "pay_someone_elses", amount: 99900, currency: "INR", status: "processed" }, "refund")); expect(foreign.body.result).toContain("not ours");
+    const own = await hook(h, ev("refund.processed", { id: "rfnd_own", payment_id: "pay_rzp1", amount: 100, currency: "INR", status: "processed" }, "refund")); expect(own.body.result).toContain("refund");
+    expect(h.raw.query("SELECT rzp_refund_id FROM payment_refund").all()).toEqual([{ rzp_refund_id: "rfnd_own" }]);
+  });
+});

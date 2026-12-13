@@ -293,7 +293,8 @@ route("POST", "/api/events", async (c) => {
   }
   await tx.commit(stmts);
   // issue the e-mail passcode (organizer must verify before anything else, including payment)
-  await issueLogin(c, eid, pid, org.email, society.name, "create");
+  try { await issueLogin(c, eid, pid, org.email, society.name, "create"); }
+  catch (e) { if (!(e instanceof ApiError)) throw e; return json({ eventId: eid, personId: pid, mailSent: false, next: "The event was created but the code could not be e-mailed. Ask for a new code on the sign-in page with your e-mail address." }, 201); } // the event exists, so the caller is told its id and the way back in (no orphan)
   return json({ eventId: eid, personId: pid, next: "Enter the 6-digit code we e-mailed you." }, 201);
 });
 async function eventKey2(c: Ctx, eid: string, stmts: D1Stmt[]): Promise<Bytes> {
@@ -312,25 +313,32 @@ const pointStmt = (c: Ctx, eid: string, pointId: string, p: any, rev: number, se
 const NOTICE_MAX = 500;
 async function mailDetailsChanged(c: Ctx, eid: string, society: string, kind: string, was: { title: string; venue: string }, now: { title: string; venue: string }, reason: string): Promise<{ mailed: number; mailFailed: number }> {
   const rows = (await c.db.prepare("SELECT id FROM people WHERE event_id=? AND flat_no IS NOT NULL ORDER BY id").bind(eid).all<{ id: string }>()).results;
-  const seen = new Set<string>(); const to: string[] = [];
-  for (const r of rows) {
-    let ct: Contact | null = null; try { ct = await contactOf(c, eid, r.id); } catch { continue; } // erased or unreadable: skip
-    const em = (ct.email ?? "").trim().toLowerCase(); if (!em || seen.has(em)) continue; seen.add(em); to.push(ct.email.trim()); if (to.length >= NOTICE_MAX) break;
-  }
-  if (!to.length) return { mailed: 0, mailFailed: 0 };
-  const what = kind === "election" ? "election" : "meeting"; const origin = (c.env.PUBLIC_ORIGIN ?? c.url.origin).replace(/\/+$/, "");
-  const lines = [`Dear member, a small but important note about the ${what} of ${society}.`, "", `The Organizer has changed its details. Please keep the new ones:`, ""];
-  if (now.title !== was.title) lines.push(`Title: was "${was.title}", now "${now.title}"`);
-  if (now.venue !== was.venue) lines.push(`Place: was "${was.venue}", now "${now.venue}"`);
-  if (reason) lines.push("", `Reason: ${reason}`);
-  lines.push("", `The full record, with the old and the new words, is here:`, `${origin}/e/${eid}`, "", `With thanks, ${BRAND}`);
-  const subject = `Meeting details changed: ${now.title}`; const text = lines.join("\n") + "\n";
-  let mailed = 0, mailFailed = 0;
-  for (let i = 0; i < to.length; i++) {
-    try { await sendMail(c, to[i]!, subject, text); mailed++; }
-    catch (e) { mailFailed++; if (e instanceof ApiError && e.code === "mail_quota_reached") { mailFailed += to.length - i - 1; break; } } // over the daily limit: the rest are not tried
-  }
-  return { mailed, mailFailed };
+  const out = { mailed: 0, mailFailed: 0 };
+  // at most one notice batch per event per hour (a second edit inside the hour sends nothing more; the notice links to the full record with the old and the new words) and 3 batches a day
+  if (!(await bump(c, "notice-hour", eid, 1, 3600)) || !(await bump(c, "notice-day", eid, 3, 86400))) return { ...out, coalesced: true } as any;
+  const work = async () => {
+    const seen = new Set<string>(); const to: string[] = [];
+    for (const r of rows) {
+      let ct: Contact | null = null; try { ct = await contactOf(c, eid, r.id); } catch { continue; } // erased or unreadable: skip
+      const em = (ct.email ?? "").trim().toLowerCase(); if (!em || seen.has(em)) continue; seen.add(em); to.push(ct.email.trim()); if (to.length >= NOTICE_MAX) break;
+    }
+    if (!to.length) return;
+    const what = kind === "election" ? "election" : "meeting"; const origin = (c.env.PUBLIC_ORIGIN ?? c.url.origin).replace(/\/+$/, "");
+    const lines = [`Dear member, a small but important note about the ${what} of ${society}.`, "", `The Organizer has changed its details. Please keep the new ones:`, ""];
+    if (now.title !== was.title) lines.push(`Title: was "${was.title}", now "${now.title}"`);
+    if (now.venue !== was.venue) lines.push(`Place: was "${was.venue}", now "${now.venue}"`);
+    if (reason) lines.push("", `Reason: ${reason}`);
+    lines.push("", `The full record, with the old and the new words, is here:`, `${origin}/e/${eid}`, "", `With thanks, ${BRAND}`);
+    const subject = `Meeting details changed: ${now.title}`; const text = lines.join("\n") + "\n"; const batch = Math.floor(c.now / 3_600_000);
+    for (let i = 0; i < to.length; i++) {
+      const mark = "noticed:" + eid + ":" + batch + ":" + (await pepperHash(c.env, "noticed", to[i]!.toLowerCase())).slice(0, 24); // who was mailed in this batch (hashed): never twice
+      if (await kvGet(c, mark)) continue;
+      try { await sendMail(c, to[i]!, subject, text, [], "notice"); await kvSet(c, mark, String(c.now)); out.mailed++; }
+      catch (e) { out.mailFailed++; if (e instanceof ApiError && e.code === "mail_quota_reached") { out.mailFailed += to.length - i - 1; break; } } // over the notice pool: the rest are not tried
+    }
+  };
+  if (c.wait) { await defer(c, work); return { ...out, queued: true } as any; } // in production the mails go out after the answer
+  await work(); return out;
 }
 
 // ------------------------------------------------------------------------------------------------ e-mail passcode login
@@ -387,6 +395,8 @@ async function guardedVerify(c: Ctx, kind: string, subjectKey: string, a: Parame
   return res;
 }
 /** True once the report is published: from then on the chain accepts only a few entry types (migrations 0004 and 0009), so sign-in bookkeeping is not appended (the request audit already records every sign-in). */
+/** A flat number from the path: a malformed %-escape is a 400, never a 500. */
+const decFlat = (s: string) => { try { return decodeURIComponent(s); } catch { throw err(400, "no_flat", "That flat is not on the list."); } };
 const published = async (c: Ctx, eid: string) => !!(await c.db.prepare("SELECT 1 x FROM reports WHERE event_id=?").bind(eid).first());
 /** True when no attendance or sign-in bookkeeping may be written any more: the report is published, or the event is closed, cancelled or suspended. */
 const eventClosed = async (c: Ctx, eid: string) => { if (await published(c, eid)) return true; const es = await c.db.prepare("SELECT status FROM event_status WHERE event_id=? ORDER BY id DESC LIMIT 1").bind(eid).first<{ status: string }>(); return !!es && ["closed", "cancelled", "suspended"].includes(es.status); };
@@ -838,7 +848,7 @@ route("POST", "/api/events/:id/privacy/erase", async (c, m) => {
 });
 /** The WORKING view: while an Attendance Monitor is checking a person in, they see that person's name in full to compare with the ID; the moment the flat is marked present it is hidden again. Every look is logged. */
 route("GET", "/api/events/:id/verify/:flat", async (c, m) => {
-  const { tx, pid } = await staff(c, m[1]!, "mark_attendance"); const st = await tx.st(); const flatNo = decodeURIComponent(m[2]!); const f = st.roll.find((x) => x.flatNo === flatNo);
+  const { tx, pid } = await staff(c, m[1]!, "mark_attendance"); const st = await tx.st(); const flatNo = decFlat(m[2]!); const f = st.roll.find((x) => x.flatNo === flatNo);
   if (!f) throw err(404, "no_flat", "That flat is not on the list."); const present = st.attendance.has(flatNo);
   const rows = (await c.db.prepare("SELECT p.id, p.masked_name, p.masked_phone, c.ct FROM people p JOIN private_contacts c ON c.person_id=p.id WHERE p.event_id=? AND p.flat_no=?").bind(tx.eid, flatNo).all<any>()).results;
   const holders = []; for (const r of rows) { if (present) { holders.push({ name: r.masked_name, phone: r.masked_phone, hidden: true }); continue; } const ct = await openContact(c, tx.eid, r.id, r.ct); holders.push(ct ? { name: ct.name, phone: ct.phone, hidden: false } : { name: r.masked_name, phone: r.masked_phone, erased: true, hidden: true }); }
@@ -936,7 +946,7 @@ route("POST", "/api/events/:id/points/:pid/remove", async (c, m) => {
   await tx.commit(); return json({ ok: true, withdrawn: false });
 });
 route("POST", "/api/events/:id/flats/:flat/change-request", async (c, m) => {
-  const { tx, pid } = await staff(c, m[1]!, "mark_attendance"); const st = await tx.st(); const flatNo = decodeURIComponent(m[2]!);
+  const { tx, pid } = await staff(c, m[1]!, "mark_attendance"); const st = await tx.st(); const flatNo = decFlat(m[2]!);
   if (!st.roll.some((f) => f.flatNo === flatNo)) throw err(404, "no_flat", "That flat is not on the list.");
   const reason = String(c.body.reason ?? ""); if (!["spelling", "owner_changed", "wrong_flat", "other"].includes(reason)) throw err(400, "bad_reason", "Choose why the name needs a correction.");
   await tx.add("name_change_requested", ENTRY_ACTOR(st, pid), { flatNo, reason } as any); await tx.commit(); return json({ ok: true });
@@ -1520,10 +1530,10 @@ route("GET", "/api/vote/me", async (c) => {
   const s = await requireSession(c, "voter"); const tx = await Tx.load(c, s.eventId!); return json(await flatEvidence(c, tx, s.flatNo!, false));
 });
 route("GET", "/api/events/:id/flats/:flat/evidence", async (c, m) => {
-  const { tx } = await staff(c, m[1]!, "read_contacts"); return json(await flatEvidence(c, tx, decodeURIComponent(m[2]!), false)); // shortened addresses and ids for office-bearers
+  const { tx } = await staff(c, m[1]!, "read_contacts"); return json(await flatEvidence(c, tx, decFlat(m[2]!), false)); // shortened addresses and ids for office-bearers
 });
 route("GET", "/api/super/events/:id/flats/:flat/dossier", async (c, m) => {
-  await requireSession(c, "super"); const tx = await Tx.load(c, m[1]!); const reason = str(c.url.searchParams.get("reason"), "reason", 5, 300); const flat = decodeURIComponent(m[2]!);
+  await requireSession(c, "super"); const tx = await Tx.load(c, m[1]!); const reason = str(c.url.searchParams.get("reason"), "reason", 5, 300); const flat = decFlat(m[2]!);
   await tx.add("platform_action", { system: true }, { action: "dossier_read", reason, flatNo: flat }, (seq) => [c.db.prepare("INSERT INTO super_admin_actions(at_ms,actor_hash,action,event_id,reason,log_seq) VALUES(?,?,?,?,?,?)").bind(c.now, "super", "dossier_read", tx.eid, reason, seq)]);
   await tx.commit(); return json(await flatEvidence(c, tx, flat, true)); // full values; the viewing is on the public page
 });

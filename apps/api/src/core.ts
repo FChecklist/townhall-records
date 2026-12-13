@@ -24,7 +24,7 @@ export interface Env {
   TURNSTILE_SITE_KEY?: string; // DEC-P06-010: the check is on only when both the site key and the secret are set
   RESEND_API_KEY?: string; MAIL_FROM?: string; MAIL_DAILY_LIMIT?: string;
   /** Injected mailers (local file stub, second provider). */
-  MAILER?: Mailer; MAILER2?: Mailer; MAIL_OWNER_RESERVE?: string; MAIL_CREATE_POOL?: string; MAIL_ALERT_POOL?: string; CREATE_PER_ADDRESS?: string;
+  MAILER?: Mailer; MAILER2?: Mailer; MAIL_OWNER_RESERVE?: string; MAIL_CREATE_POOL?: string; MAIL_ALERT_POOL?: string; MAIL_NOTICE_POOL?: string; CREATE_PER_ADDRESS?: string;
   RAZORPAY_WEBHOOK_SECRET?: string; OWNER_LEDGER_KEY?: string; GRIEVANCE_NAME?: string; GRIEVANCE_EMAIL?: string; PAY_SERVICE_KEY?: string; PAY_SERVICE_URL?: string; PAY_SITE?: string; PAY_WEBHOOK_SECRET?: string;
   PUBLIC_ORIGIN?: string;
   /** "1" = also write an audit row for anonymous reads of public pages (off by default: public data, read-heavy). */
@@ -176,17 +176,20 @@ export const mailConfigured = (env: Env): boolean => !!(env.MAILER || (env.RESEN
 /** 0.3.9: part of the daily mail quota is reserved for the owner (console codes, payment alerts), so voter or anonymous traffic can never starve it. */
 export const ownerMailReserve = (env: Env) => (mailLimit(env) < 40 ? 0 : Math.min(Math.max(0, parseInt(env.MAIL_OWNER_RESERVE ?? "10", 10) || 0), Math.floor(mailLimit(env) / 4))); // a tiny limit (tests, trials) has no reserved pools
 /** Event creation has its OWN small pool (anyone can start an event with any address, so it must not be able to starve sign-in mail). */
-export const createMailReserve = (env: Env) => (mailLimit(env) < 40 ? 0 : Math.min(Math.max(0, parseInt(env.MAIL_CREATE_POOL ?? "20", 10) || 0), Math.floor(mailLimit(env) / 4)));
+export const createMailReserve = (env: Env) => (mailLimit(env) < 40 ? 0 : Math.min(Math.max(0, parseInt(env.MAIL_CREATE_POOL ?? "10", 10) || 0), Math.floor(mailLimit(env) / 4)));
 /** Security alerts (someone is guessing a code, a sign-in was unlocked) have their OWN small pool: they can never starve sign-in code mail. */
-export const alertMailReserve = (env: Env) => (mailLimit(env) < 40 ? 0 : Math.min(Math.max(0, parseInt(env.MAIL_ALERT_POOL ?? "20", 10) || 0), Math.floor(mailLimit(env) / 4)));
-export type MailPool = "owner" | "staff" | "create" | "alert";
+export const alertMailReserve = (env: Env) => (mailLimit(env) < 40 ? 0 : Math.min(Math.max(0, parseInt(env.MAIL_ALERT_POOL ?? "10", 10) || 0), Math.floor(mailLimit(env) / 4)));
+/** Member notices (a title or place change mailed to up to 500 holders) have their OWN pool, so one edit can never starve the sign-in codes of the Organizer and Hosts. */
+export const noticeMailReserve = (env: Env) => (mailLimit(env) < 40 ? 0 : Math.min(Math.max(0, parseInt(env.MAIL_NOTICE_POOL ?? "30", 10) || 0), Math.floor(mailLimit(env) / 4)));
+export type MailPool = "owner" | "staff" | "create" | "alert" | "notice";
 /** The counter row and the daily limit of one pool at one provider. With no reserves (tiny limits) every pool shares the whole limit. */
 export function poolInfo(env: Env, pool: MailPool, provider: string): { key: string; limit: number } {
-  const o = ownerMailReserve(env), cr = createMailReserve(env), al = alertMailReserve(env);
+  const o = ownerMailReserve(env), cr = createMailReserve(env), al = alertMailReserve(env), nt = noticeMailReserve(env);
+  if (pool === "notice" && nt > 0) return { key: provider + ":notice", limit: nt };
   if (pool === "alert" && al > 0) return { key: provider + ":alert", limit: al };
   if (pool === "owner" && o > 0) return { key: provider + ":owner", limit: o };
   if (pool === "create" && cr > 0) return { key: provider + ":create", limit: cr };
-  return { key: provider, limit: mailLimit(env) - o - cr - al };
+  return { key: provider, limit: Math.max(mailLimit(env) - o - cr - al - nt, Math.ceil(mailLimit(env) / 4)) }; // the sign-in pool never falls below a quarter of the day
 }
 export async function sendMail(c: Ctx, to: string, subject: string, text: string, attachments: Attachment[] = [], pool: MailPool = "staff"): Promise<void> {
   // 0.3.9: in production with no mail provider nothing is stored (the outbox would hold a login code in plain text) and the caller gets a neutral error.

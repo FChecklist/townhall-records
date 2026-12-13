@@ -43,6 +43,7 @@ describe("meeting details changed: mail to the members", () => {
     const same = await ok(basics(h, e.eid, { title: "Annual General Meeting 2026", venue: "Clubhouse" }, e.org)); expect(same.body.mailed).toBe(0); expect(sent(h).length).toBe(0);
     const t = await ok(basics(h, e.eid, { title: "Annual General Meeting 2026 (adjourned)" }, e.org)); expect(t.body.mailed).toBe(3);
     const first = sent(h)[0]!; expect(first.subject).toBe("Meeting details changed: Annual General Meeting 2026 (adjourned)"); expect(first.body).toContain('Title: was "Annual General Meeting 2026", now "Annual General Meeting 2026 (adjourned)"'); expect(first.body).not.toContain("Place:");
+    h.now += 2 * 3600_000; // the member notice is sent at most once an hour per event
     const both = await ok(basics(h, e.eid, { title: "AGM 2026", venue: "Hall B" }, e.org)); expect(both.body.mailed).toBe(3);
     const last = sent(h).at(-1)!; expect(last.body).toContain('Title: was "Annual General Meeting 2026 (adjourned)", now "AGM 2026"'); expect(last.body).toContain('Place: was "Clubhouse", now "Hall B"');
   });
@@ -64,5 +65,29 @@ describe("meeting details changed: mail to the members", () => {
     const pay = await ok(h.call("POST", `/api/events/${e.eid}/pay`, {}, e.org)); await ok(h.call("POST", "/api/pay/test-confirm", { eventId: e.eid, paymentId: pay.body.paymentId }, e.org));
     await ok(h.call("POST", `/api/events/${e.eid}/agenda/publish`, {}, e.org));
     const r = await ok(basics(h, e.eid, { venue: "Hall D" }, e.org)); expect(r.body.mailed).toBe(0); expect(r.body.mailFailed).toBe(0); expect(sent(h).length).toBe(0);
+  });
+});
+
+describe("0.3.9: member notices have their own pool and go out once an hour", () => {
+  const codeMails = (h: H) => (h.raw.query("SELECT COUNT(*) c FROM mail_outbox WHERE subject LIKE 'Your %code'").get() as any).c as number;
+  test("with the notice pool used up the Organizer's sign-in codes still work, and nothing is taken from the staff pool", async () => {
+    const { h, e } = await world(); h.env.MAIL_DAILY_LIMIT = "40"; await ok(h.call("POST", `/api/events/${e.eid}/agenda/publish`, {}, e.org));
+    h.raw.exec(`INSERT INTO mail_counter(day,provider,n) VALUES('${new Date(h.now).toISOString().slice(0, 10)}','outbox:notice',10) ON CONFLICT(day,provider) DO UPDATE SET n=10`);
+    const staffBefore = (h.raw.query("SELECT COALESCE(n,0) n FROM mail_counter WHERE provider='outbox'").get() as any)?.n ?? 0;
+    const r = await ok(basics(h, e.eid, { venue: "Garden lawn" }, e.org)); expect(r.body.mailed).toBe(0); expect(r.body.mailFailed).toBe(3);
+    expect((h.raw.query("SELECT COALESCE(n,0) n FROM mail_counter WHERE provider='outbox'").get() as any)?.n ?? 0).toBe(staffBefore);
+    const c0 = codeMails(h); await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: ORG.email }, undefined, "5.5.5.5"); expect(codeMails(h)).toBe(c0 + 1);
+  });
+  test("a second edit inside the hour sends no second notice; an edit an hour later does", async () => {
+    const { h, e } = await world(); await ok(h.call("POST", `/api/events/${e.eid}/agenda/publish`, {}, e.org));
+    const a = await ok(basics(h, e.eid, { venue: "Garden lawn" }, e.org)); expect(a.body.mailed).toBe(3);
+    const b = await ok(basics(h, e.eid, { venue: "Terrace" }, e.org)); expect(b.body.coalesced).toBe(true); expect(sent(h).length).toBe(3);
+    h.now += 2 * 3600_000; const c2 = await ok(basics(h, e.eid, { venue: "Hall B" }, e.org)); expect(c2.body.mailed).toBe(3); expect(sent(h).length).toBe(6);
+  });
+  test("in production the mails go out after the answer (queued) and each member is mailed once", async () => {
+    const { h, e } = await world(); await ok(h.call("POST", `/api/events/${e.eid}/agenda/publish`, {}, e.org)); const { handle } = await import("../src/handler"); const pending: Promise<unknown>[] = [];
+    const login = (await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: ORG.email }, undefined, "6.6.6.6")); void login;
+    const res = await handle(new Request(`http://localhost/api/events/${e.eid}/basics`, { method: "PUT", headers: { "content-type": "application/json", "x-device-id": "device-test-00000001", authorization: "Bearer " + e.org }, body: JSON.stringify({ venue: "Garden lawn" }) }), h.env, h.now, { waitUntil: (p) => { pending.push(p); } });
+    const body: any = await res.json(); expect(body.queued).toBe(true); expect(sent(h).length).toBe(0); await Promise.all(pending); expect(sent(h).length).toBe(3);
   });
 });

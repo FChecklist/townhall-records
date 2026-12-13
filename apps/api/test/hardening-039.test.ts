@@ -451,3 +451,13 @@ describe("audit K: alerts again after 24 hours, floods that cannot touch owner o
     expect(h.count("SELECT COUNT(*) c FROM super_admin_actions WHERE action='tick_close_failed'")).toBe(1);
   });
 });
+
+describe("audit N: malformed paths and a mail failure at event creation", () => {
+  test("a malformed %-escape in a flat number is not a 500", async () => {
+    const h = await H.make(); const e = await newEvent(h); const r = await h.call("GET", `/api/events/${e.eid}/verify/%E0%A4%A`, undefined, e.org); expect(r.status).toBeLessThan(500); expect(r.status).toBeGreaterThanOrEqual(400);
+  });
+  test("when the organizer's code mail fails the caller still gets the event id and the way back in (no orphan event)", async () => {
+    const h = await H.make({ MAILER: { name: "m", send: async () => false } }); const r = await h.call("POST", "/api/events", { kind: "meeting", eventType: "agm", title: "AGM", venue: "Hall", scheduledMs: h.now + 9 * 86_400_000, packId: "in-up-aoa", society: { name: "Sky", address: "Addr 1", registrationNo: "R1", kind: "AOA" }, organizer: { name: "Org One", email: "o@example.org", phone: "9876543210" }, turnstile: "test-ok" }, undefined, "9.9.9.1");
+    expect(r.status).toBe(201); expect(r.body.mailSent).toBe(false); expect(r.body.eventId).toMatch(/^[0-9a-f]{32}$/);
+  });
+});
