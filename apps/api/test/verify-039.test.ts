@@ -218,7 +218,8 @@ describe("audit Z: replay checks each side of a split, seals once; check-in word
       expect(side((await replayLog(withSeal({ splitN: { proxy: 2, official: 8 } }))).problems)).toBe(true);
       expect(side((await replayLog(withSeal({ splitN: { proxy: 8, official: 2 } }))).problems)).toBe(true);
       expect(side((await replayLog(withSeal({ splitN: { proxy: 5, official: 5 } }))).problems)).toBe(false);
-      expect(side((await replayLog(withSeal({}))).problems)).toBe(false); // an old record without side counts stays valid
+      expect((await replayLog(withSeal({}))).problems.some((m) => /without the ballot counts/.test(m))).toBe(true); // a new record (sealV 2) cannot drop the side counts
+      expect((await replayLog(withSeal({ sealV: undefined }))).problems.some((m) => /without the ballot counts|one side holds/.test(m))).toBe(false); // an old record without sealV or side counts stays valid
       const sealed = entries.find((x) => x.entry.type === "ballot_box_sealed")!; const twice = [...entries, sealed];
       expect((await replayLog(twice)).problems.some((m) => /sealed twice/.test(m))).toBe(true);
     } finally { g.AOA_SECRET_MIN = 0; }
