@@ -75,6 +75,7 @@ export async function handleRazorpayWebhook(c: Ctx, raw: string, markPaid: PaidH
   let ev: any; try { ev = JSON.parse(raw); } catch { await logHook(c, evId, null, 1, "not json"); return { result: "ignored" }; }
   const name = String(ev?.event ?? ""); const pay = ev?.payload?.payment?.entity; const ref = ev?.payload?.refund?.entity; const at = (ev?.created_at ? Number(ev.created_at) * 1000 : c.now);
   let result = "ignored";
+  if (pay && name === "payment.captured" && (await c.db.prepare("SELECT 1 x FROM payment_attempt WHERE rzp_payment_id=? AND status IN ('paid','refunded')").bind(String(pay.id ?? "")).first())) { await logHook(c, evId, name, 1, "duplicate (payment already paid)"); return { result: "duplicate" }; } // 0.3.9: also deduplicated by payment id, not only by event id
   if (pay && /^payment\.(authorized|captured|failed)$|^order\.paid$/.test(name)) {
     const ours = await ourPayment(c, pay);
     if (!ours) result = "not ours";

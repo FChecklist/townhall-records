@@ -47,7 +47,8 @@ describe("attendance by exchanging two 4-digit codes (no SMS cost)", () => {
     // 0.3.9: the attendee name and the hand-over token are stored encrypted, never in plain text
     { const row = h.raw.query("SELECT attendee_name, voter_token FROM handshakes").get() as any; expect(row.attendee_name.startsWith("enc1:")).toBe(true); expect(row.attendee_name).not.toContain("Owner"); expect(row.voter_token.startsWith("enc1:")).toBe(true); expect(row.voter_token).not.toMatch(/^[0-9a-f]{64}$/); }
     const model = await e.model(); expect(model.attendance.present).toBe(1); expect(model.attendance.rows[0]).toMatchObject({ flatNo: "A-101", method: "mutual_code_exchange", independent: true });
-    h.device = VOTER_DEV; const st1 = await ok(h.call("GET", `/api/h/${hs.body.token}/status`)); expect(st1.body.state).toBe("complete"); expect(st1.body.token).toMatch(/^[0-9a-f]{64}$/);
+    h.device = VOTER_DEV; const sts = await Promise.all([0, 1, 2, 3].map(() => h.call("GET", `/api/h/${hs.body.token}/status`))); // parallel: the token goes out exactly once
+    expect(sts.every((x) => x.body.state === "complete")).toBe(true); expect(sts.filter((x) => x.body.token).length).toBe(1); expect(sts.find((x) => x.body.token)!.body.token).toMatch(/^[0-9a-f]{64}$/);
     const st2 = await ok(h.call("GET", `/api/h/${hs.body.token}/status`)); expect(st2.body.token).toBeUndefined(); // handed over once
     const types = (await getLog(h, e.eid)).entries.map((x) => x.entry.type); expect(types).toContain("handshake_started"); expect(types).toContain("device_bound");
     expect(h.raw.query("SELECT voter_token FROM handshakes").get()).toEqual({ voter_token: null });

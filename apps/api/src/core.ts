@@ -95,14 +95,21 @@ export async function rateLimit(c: Ctx, kind: string, value: string, limit: numb
 // ---- failure counter that survives re-issue of a code (0.3.9, audit B1/B2/B3) ----
 // A new code voids the old one and resets ITS tries, so tries alone cannot stop guessing. This counter is per SUBJECT (a person, a flat, the platform sign-in) and is never cleared by a new code.
 // An attempt is RESERVED first with one atomic upsert (parallel guesses each take their own slot; none can read a stale count) and given back only when the code was right.
-export interface AttemptToken { k: string; bucket: number }
-export async function reserveAttempt(c: Ctx, kind: string, subject: string, limit: number, windowSec = 3600): Promise<AttemptToken> {
+export interface AttemptToken { k: string; bucket: number; over?: boolean }
+export async function reserveAttempt(c: Ctx, kind: string, subject: string, limit: number, windowSec = 3600, soft = false): Promise<AttemptToken> {
   const k = (await pepperHash(c.env, "fail:" + kind, subject)).slice(0, 32); const bucket = Math.floor(c.now / (windowSec * 1000));
   await c.db.prepare("INSERT INTO rate_limits(k,bucket,n) VALUES(?,?,1) ON CONFLICT(k,bucket) DO UPDATE SET n=n+1").bind(k, bucket).run();
   const cur = await c.db.prepare("SELECT n FROM rate_limits WHERE k=? AND bucket=?").bind(k, bucket).first<{ n: number }>();
   const prev = await c.db.prepare("SELECT n FROM rate_limits WHERE k=? AND bucket=?").bind(k, bucket - 1).first<{ n: number }>();
-  if ((cur?.n ?? 0) + (prev?.n ?? 0) > limit) throw err(429, "rate_limited", "Too many tries. Please wait a little and try again.", { retryAfterSec: windowSec });
-  return { k, bucket };
+  const over = (cur?.n ?? 0) + (prev?.n ?? 0) > limit;
+  if (over && !soft) throw err(429, "rate_limited", "Too many tries. Please wait a little and try again.", { retryAfterSec: windowSec });
+  return { k, bucket, over };
+}
+/** Counts one use and says whether it is still within the limit (never throws): used for caps that must slow things down but never reveal who exists. */
+export async function bump(c: Ctx, kind: string, value: string, limit: number, windowSec = 3600): Promise<boolean> {
+  const k = (await pepperHash(c.env, "bump:" + kind, value)).slice(0, 32); const bucket = Math.floor(c.now / (windowSec * 1000));
+  await c.db.prepare("INSERT INTO rate_limits(k,bucket,n) VALUES(?,?,1) ON CONFLICT(k,bucket) DO UPDATE SET n=n+1").bind(k, bucket).run();
+  return ((await c.db.prepare("SELECT n FROM rate_limits WHERE k=? AND bucket=?").bind(k, bucket).first<{ n: number }>())?.n ?? 0) <= limit;
 }
 export async function refundAttempt(c: Ctx, t: AttemptToken): Promise<void> { await c.db.prepare("UPDATE rate_limits SET n=n-1 WHERE k=? AND bucket=? AND n>0").bind(t.k, t.bucket).run(); }
 

@@ -9,10 +9,11 @@ import {
   deriveKey32, effectiveWeight, extractData, fromB64url, issuePasscode, loadAllPacks, maskEmail, maskName, maskPhone, newRuleSet, parseMajority, progressOf, proxyAllowed, randomHex, renderReportHtml,
   sealReport, setOption, validateBallot, canonical, verifyReportHtml, verifyEmbedded, validateParam, verifyPasscode, LOGIN_TTL_MS, sha256Hex, type EnginePack, type EventState, type PointDef, type RuleSet, type Json, type Role,
 } from "../../../packages/engine/src";import { agendaPayload, openPointPayload, receiptOf, resultPayload, sealBoxPayload, type BoxBallot } from "../../../packages/engine/src/commands";
+import { verifyChain } from "../../../packages/engine/src";
 import { maskOfficialEntries, officialNames, maskOfficialNamesInHtml, maskOfficialNamesInModel, PUBLIC_OFFICIAL_NOTICE, PUBLIC_VIEW_NOTICE, sameSecret } from "./public-mask";
 import { centralConfigured, centralOrder, centralVerify, handleRazorpayWebhook, ownerLedger, pushSiteSummary, recordAttempt, hmacHex as payHmac, same as paySame } from "./payments";
 import {
-  ApiError, D1PasscodeStore, Tx, missingSecrets, mailConfigured, reserveAttempt, refundAttempt, actorOf, checkTurnstile, createSession, err, int, json, loadEntries, mailLimit, mailQuotaLeft, mailsToday, newId, optStr, pepperHash, publicKey, rateLimit, readBody, requireSession,
+  ApiError, D1PasscodeStore, Tx, missingSecrets, mailConfigured, reserveAttempt, refundAttempt, bump, actorOf, checkTurnstile, createSession, err, int, json, loadEntries, mailLimit, mailQuotaLeft, mailsToday, newId, optStr, pepperHash, publicKey, rateLimit, readBody, requireSession,
   sendMail, str, email as emailOf, type Ctx, type D1Stmt, type Env,
 } from "./core";
 
@@ -191,16 +192,17 @@ route("GET", "/api/r/:id/check", async (c, m) => {
   const scrub = (s: string) => names.reduce((acc, n) => acc.split(n).join(maskName(n)), s);
   const rep = await c.db.prepare("SELECT html FROM reports WHERE event_id=? ORDER BY rev DESC LIMIT 1").bind(eid).first<{ html: string }>();
   const model = buildReportModel(await tx.st());
-  let ok: boolean, problems: string[], seal: boolean | null = null, chain: boolean, replayOk: boolean, keyMatches: boolean | null = null;
+  let afterSeal = 0; let ok: boolean, problems: string[], seal: boolean | null = null, chain: boolean, replayOk: boolean, keyMatches: boolean | null = null;
   if (rep) {
     const v = await verifyReportHtml(rep.html, { publicKey: pk.publicKey }); ok = v.ok; problems = [...v.problems]; seal = v.seal; chain = v.chain; replayOk = v.model; keyMatches = v.keyMatches;
     // 0.3.9: the STORED chain must still start with exactly the sealed log (entries added after publication, such as a platform action, are legitimate).
-    const sealed = extractData(rep.html)?.log ?? []; const stored = tx.entries;
+    const sealed = extractData(rep.html)?.log ?? []; const stored = tx.entries; afterSeal = Math.max(0, stored.length - sealed.length);
+    const full = await verifyChain(stored, pk.publicKey); if (!full.ok) { ok = false; chain = false; problems.push("log chain fails: an entry added after publication does not fit with the entries around it"); }
     if (sealed.length > stored.length || sealed.some((s, i) => stored[i]?.hash !== s.hash || stored[i]?.sig !== s.sig || canonical(stored[i]!.entry as any) !== canonical(s.entry as any))) { ok = false; chain = false; problems.push("log chain fails: the stored record differs from the sealed record"); }
   }
   else { const v = await verifyEmbedded({ model, log: tx.entries, publicKey: pk.publicKey, kid: pk.kid }); ok = v.ok; problems = v.problems; chain = !v.problems.some((p) => /log chain/.test(p)); replayOk = !v.problems.some((p) => /replay|displayed figures/.test(p)); }
   const ts = tx.entries.map((e) => e.entry.ts);
-  return json({ ok, problems: problems.map(scrub), seal, chain, model: replayOk, keyMatches, live: !rep, entries: tx.entries.length, firstTs: ts[0] ?? null, lastTs: ts.at(-1) ?? null, kid: pk.kid, head: { seq: tx.entries.length, hash: tx.entries.at(-1)!.hash }, officialsMasked: names.length > 0, notice: PUBLIC_OFFICIAL_NOTICE, viewNotice: PUBLIC_VIEW_NOTICE });
+  return json({ ok, problems: problems.map(scrub), seal, chain, model: replayOk, keyMatches, live: !rep, afterSeal, entries: tx.entries.length, firstTs: ts[0] ?? null, lastTs: ts.at(-1) ?? null, kid: pk.kid, head: { seq: tx.entries.length, hash: tx.entries.at(-1)!.hash }, officialsMasked: names.length > 0, notice: PUBLIC_OFFICIAL_NOTICE, viewNotice: PUBLIC_VIEW_NOTICE });
 });
 /** 0.3.9: the SEALED file, byte for byte as published, for the signed-in Organizer (or anyone who may edit the setup). This is the file whose seal verifies. */
 route("GET", "/api/events/:id/report/original", async (c, m) => {
@@ -331,13 +333,31 @@ async function mailDetailsChanged(c: Ctx, eid: string, society: string, kind: st
 }
 
 // ------------------------------------------------------------------------------------------------ e-mail passcode login
-/** 0.3.9: every passcode check (login, voter, console) goes through a per-subject failure counter that a new code does not reset. */
-async function guardedVerify(c: Ctx, kind: string, subjectKey: string, limit: number, a: Parameters<typeof verifyPasscode>[0]) {
-  const tok = await reserveAttempt(c, kind, subjectKey, limit); const res = await verifyPasscode(a); if (res.ok) await refundAttempt(c, tok); return res;
+/** The epoch of a subject (a person, a flat, the console). The break-glass route raises it, which starts every counter of that subject from zero. */
+const subjEpoch = async (c: Ctx, key: string) => key + "|e" + ((await kvGet(c, "epoch:" + key)) ?? "0");
+/**
+ * 0.3.9: every passcode check goes through TWO counters of wrong guesses that a new code does not reset.
+ * Tier 1: per subject AND client (hashed IP), strict: only the client that keeps guessing is blocked, nobody else.
+ * Tier 2: per subject over everybody, loose: when it trips the person is told by e-mail, and from then on only a code issued AFTER the trip can be tried (a new code by the e-mail link works); it never refuses a new code.
+ * A guess is reserved with one atomic upsert before the code is checked and given back only when the code was right.
+ */
+async function guardedVerify(c: Ctx, kind: string, subjectKey: string, a: Parameters<typeof verifyPasscode>[0], o: { t1: number; t2: number; alert?: () => Promise<void> }) {
+  const sk = await subjEpoch(c, subjectKey);
+  const t1 = await reserveAttempt(c, kind + "1", sk + "|" + c.ip, o.t1);
+  const t2 = await reserveAttempt(c, kind + "2", sk, o.t2, 3600, true);
+  if (t2.over) {
+    const tripKey = "trip:" + t2.k + ":" + t2.bucket; let tripMs = await kvGet(c, tripKey);
+    if (tripMs === null) { tripMs = String(c.now); await kvSet(c, tripKey, tripMs); if (o.alert) await o.alert().catch(() => {}); }
+    const rows = (await a.store.forSubject(a.eventId, a.purpose, a.subject)).filter((r) => !r.voidedMs); const last = rows[rows.length - 1];
+    if (!last || last.issuedMs <= Number(tripMs)) { await refundAttempt(c, t1); await refundAttempt(c, t2); throw err(429, "rate_limited", "Too many tries. Please wait a little and try again.", { retryAfterSec: 3600 }); }
+  }
+  const res = await verifyPasscode(a); if (res.ok) { await refundAttempt(c, t1); await refundAttempt(c, t2); } return res;
 }
 const mailDown = () => err(503, "mail_unavailable", "We cannot send e-mail right now. Please try again later.");
 async function issueLogin(c: Ctx, eid: string, pid: string, to: string, society: string): Promise<void> {
   if (!mailConfigured(c.env)) throw mailDown(); // 0.3.9: checked BEFORE any passcode or log entry is written
+  if (!(await mailQuotaLeft(c))) throw err(503, "mail_quota_reached", "We cannot send e-mail right now (daily limit reached). Please try again tomorrow."); // before any write, the same for every address
+  if (!(await bump(c, "reissue-person", await subjEpoch(c, eid + "|" + pid), 30))) return; // loose cap over everybody: slows a flood down, never says who exists
   const tx = await Tx.load(c, eid);
   const { code, voidedIds } = await issuePasscode({ store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: eid, purpose: "login", subject: pid, nowMs: c.now, ttlMs: LOGIN_TTL_MS, newId: () => newId("pc_"), issuedBy: null });
   await tx.add("passcode_issued", { system: true }, { purpose: "login", subjectKind: "person", subject: pid, voided: voidedIds.length });
@@ -347,9 +367,10 @@ async function issueLogin(c: Ctx, eid: string, pid: string, to: string, society:
 }
 route("POST", "/api/auth/request", async (c) => {
   const { eventId, personId } = c.body; const eid = str(eventId, "eventId", 10, 64), pid = str(personId, "personId", 3, 40);
-  await rateLimit(c, "auth-ip", c.ip, 20, 600); await rateLimit(c, "auth-person", eid + pid, 5, 600); await rateLimit(c, "auth-person-h", eid + pid, 8, 3600); await rateLimit(c, "auth-event", eid, 60, 600);
+  await rateLimit(c, "auth-ip", c.ip, 20, 600); await rateLimit(c, "auth-person-ip", eid + pid + "|" + c.ip, 5, 600); await rateLimit(c, "auth-person-ip-h", eid + pid + "|" + c.ip, 8, 3600); await rateLimit(c, "auth-event", eid, 60, 600); // per client: one visitor cannot use up the requests of another
   await checkTurnstile(c, c.body.turnstile);
   if (!mailConfigured(c.env)) throw mailDown(); // same answer for every address: no account-existence oracle, nothing stored
+  if (!(await mailQuotaLeft(c))) throw err(503, "mail_quota_reached", "We cannot send e-mail right now (daily limit reached). Please try again tomorrow."); // same answer, known or not, before anything is written
   const known = await c.db.prepare("SELECT 1 x FROM people WHERE id=? AND event_id=?").bind(pid, eid).first();
   if (known) { const ct = await contactOf(c, eid, pid); const tx = await Tx.load(c, eid); await issueLogin(c, eid, pid, ct.email, (await tx.st()).created?.society.name ?? "your society"); }
   return json({ sent: true }); // same answer whether or not the person exists
@@ -357,9 +378,10 @@ route("POST", "/api/auth/request", async (c) => {
 /** Lost link? The event code plus the e-mail the person was added with. Same answer whether or not it matches (no account oracle). */
 route("POST", "/api/auth/lookup", async (c) => {
   const eid = str(c.body.eventId, "eventId", 10, 64); const em = emailOf(c.body.email);
-  await rateLimit(c, "auth-ip", c.ip, 20, 600); await rateLimit(c, "auth-event", eid, 60, 600); await rateLimit(c, "auth-lookup", await pepperHash(c.env, "lk", eid + em), 5, 600);
+  await rateLimit(c, "auth-ip", c.ip, 20, 600); await rateLimit(c, "auth-event", eid, 60, 600); await rateLimit(c, "auth-lookup", (await pepperHash(c.env, "lk", eid + em)) + "|" + c.ip, 5, 600); await rateLimit(c, "auth-lookup-h", (await pepperHash(c.env, "lk", eid + em)) + "|" + c.ip, 8, 3600);
   await checkTurnstile(c, c.body.turnstile);
   if (!mailConfigured(c.env)) throw mailDown();
+  if (!(await mailQuotaLeft(c))) throw err(503, "mail_quota_reached", "We cannot send e-mail right now (daily limit reached). Please try again tomorrow.");
   const idx = await pepperHash(c.env, "email:" + eid, em);
   const row = await c.db.prepare("SELECT person_id FROM private_contacts WHERE event_id=? AND email_idx=? ORDER BY created_ms LIMIT 1").bind(eid, idx).first<{ person_id: string }>();
   if (row) { const tx = await Tx.load(c, eid).catch(() => null); if (tx) await issueLogin(c, eid, row.person_id, em, (await tx.st()).created?.society.name ?? "your society"); }
@@ -370,7 +392,7 @@ route("POST", "/api/auth/verify", async (c) => {
   await rateLimit(c, "auth-ip", c.ip, 20, 600); await rateLimit(c, "auth-event", eid, 60, 600);
   c.eventId = eid;
   { const pre = await Tx.load(c, eid).catch(() => null); const stp = pre ? await pre.st() : null; if (stp?.people.has(pid) && !stp.terms.has("pid:" + pid)) await requireTerms(c); } // checked BEFORE the code is used up
-  const res = await guardedVerify(c, "login", eid + "|" + pid, 10, { store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: eid, purpose: "login", subject: pid, code, nowMs: c.now });
+  const res = await guardedVerify(c, "login", eid + "|" + pid, { store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: eid, purpose: "login", subject: pid, code, nowMs: c.now }, { t1: 10, t2: 100, alert: async () => { const ct = await contactOf(c, eid, pid); await sendMail(c, ct.email, "Someone is trying to sign in", "Someone is trying to sign in to your account by guessing the code. No action is needed unless it was you. To sign in yourself, ask for a new code: only a new code will work now.\n"); } });
   if (!res.ok) {
     if (res.lockedNow) { const tx = await Tx.load(c, eid).catch(() => null); if (tx) { await tx.add("passcode_locked", { system: true }, { purpose: "login", subjectKind: "person", subject: pid }); await tx.commit(); } }
     throw err(401, "invalid_code", "That code did not work. Check it and try again, or ask for a new one.");
@@ -1437,7 +1459,7 @@ route("POST", "/api/vote/login", async (c) => {
   c.eventId = eid;
   const ptx = await Tx.load(c, eid); const pst = await ptx.st(); const needTerms = !pst.terms.has("flat:" + flatNo);
   if (needTerms) await requireTerms(c); // before the code is used up
-  const res = await guardedVerify(c, "voter", eid + "|" + flatNo, 10, { store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: eid, purpose: "voter", subject: flatNo, code, nowMs: c.now });
+  const res = await guardedVerify(c, "voter", eid + "|" + flatNo, { store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: eid, purpose: "voter", subject: flatNo, code, nowMs: c.now }, { t1: 10, t2: 100 });
   if (!res.ok) {
     if (res.lockedNow) { const tx = await Tx.load(c, eid).catch(() => null); if (tx) { await tx.add("passcode_locked", { system: true }, { purpose: "voter", subjectKind: "flat", subject: flatNo }); await tx.commit(); } }
     throw err(401, "invalid_code", "That code did not work. Ask the person at the desk for a new one.");
@@ -1510,14 +1532,14 @@ route("POST", "/api/vote/cast", async (c) => {
 const superHash = (c: Ctx) => pepperHash(c.env, "super", c.env.SUPER_EMAIL ?? "").then((h) => h.slice(0, 16));
 route("POST", "/api/super/request", async (c) => {
   // 0.3.9: one limit per IP for asking, one for trying, and a lock per TARGET (the platform sign-in itself): however many addresses an attacker uses, asking for a new code (which voids the old one and resets its tries) is limited as a whole.
-  await rateLimit(c, "super-req-ip", c.ip, 6, 600); await rateLimit(c, "super-req-target", "platform-super", 3, 600); await rateLimit(c, "super-req-target-h", "platform-super", 6, 3600);
+  await rateLimit(c, "super-req-ip", c.ip, 6, 600); await rateLimit(c, "super-req-ip-h", c.ip, 12, 3600); await rateLimit(c, "super-req-all-h", await subjEpoch(c, "platform-super"), 60, 3600); // 60 an hour over everybody only slows things down; the owner has the break-glass route
   if (c.env.SUPER_EMAIL && !mailConfigured(c.env)) throw mailDown();
   if (c.env.SUPER_EMAIL) { const { code } = await issuePasscode({ store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: "platform", purpose: "super_login", subject: "super", nowMs: c.now, ttlMs: LOGIN_TTL_MS, newId: () => newId("pc_") }); await sendMail(c, c.env.SUPER_EMAIL, "Console code", `Your console code is ${code}. It works once for 15 minutes.\n`).catch((e) => { if (e instanceof ApiError && e.code === "mail_unavailable") throw e; }); }
   return json({ sent: true });
 });
 route("POST", "/api/super/verify", async (c) => {
-  await rateLimit(c, "super-ver-ip", c.ip, 6, 600); await rateLimit(c, "super-ver-target", "platform-super", 12, 600);
-  const res = await guardedVerify(c, "super", "platform-super", 6, { store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: "platform", purpose: "super_login", subject: "super", code: typeof c.body.code === "string" ? c.body.code : "", nowMs: c.now });
+  await rateLimit(c, "super-ver-ip", c.ip, 6, 600);
+  const res = await guardedVerify(c, "super", "platform-super", { store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: "platform", purpose: "super_login", subject: "super", code: typeof c.body.code === "string" ? c.body.code : "", nowMs: c.now }, { t1: 6, t2: 60, alert: async () => { if (c.env.SUPER_EMAIL) await sendMail(c, c.env.SUPER_EMAIL, "Console sign-in attempts", "Someone is trying to guess the console code. No action is needed unless it was you. Ask for a new code to sign in; only a new code will work now.\n"); } });
   if (!res.ok || !c.env.SUPER_EMAIL) throw err(401, "invalid_code", "That code did not work.");
   await sendMail(c, c.env.SUPER_EMAIL, "Console sign-in", `A console sign-in just succeeded (${new Date(c.now).toISOString()}).\n`).catch(() => {});
   return json({ token: await createSession(c, { kind: "super", eventId: null, personId: null, flatNo: null }, 2 * 3600_000) });
@@ -1554,6 +1576,13 @@ route("POST", "/api/super/payments/reconcile", async (c) => {
     c.db.prepare("INSERT INTO super_admin_actions(at_ms,actor_hash,action,event_id,reason,log_seq) VALUES(?,?,?,?,?,?)").bind(c.now, who, "reconcile", p.event_id, note, seq)]);
   await tx.commit();
   return json({ ok: true });
+});
+/** Break-glass for the owner (x-internal-secret): starts every guess and re-issue counter of one subject from zero. Body: {"kind":"console"} or {"eventId","personId"} or {"eventId","flatNo"}. Documented in the CHANGELOG. */
+route("POST", "/api/internal/unlock", async (c) => {
+  if (!c.env.INTERNAL_SECRET || !sameSecret(c.req.headers.get("x-internal-secret"), c.env.INTERNAL_SECRET)) throw err(404, "not_found", "Not found.");
+  const b = c.body ?? {}; const key = b.kind === "console" ? "platform-super" : typeof b.eventId === "string" && typeof b.personId === "string" ? b.eventId + "|" + b.personId : typeof b.eventId === "string" && typeof b.flatNo === "string" ? b.eventId + "|" + b.flatNo : null;
+  if (!key) throw err(400, "bad_unlock", "Say what to unlock: the console, a person or a flat.");
+  await kvSet(c, "epoch:" + key, String(Number((await kvGet(c, "epoch:" + key)) ?? "0") + 1)); return json({ unlocked: true });
 });
 route("POST", "/api/internal/anchor", async (c) => {
   if (!c.env.INTERNAL_SECRET || !sameSecret(c.req.headers.get("x-internal-secret"), c.env.INTERNAL_SECRET)) throw err(404, "not_found", "Not found.");

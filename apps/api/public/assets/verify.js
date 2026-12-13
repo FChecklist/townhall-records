@@ -79,6 +79,7 @@ async function checkCode(code) {
     [t("Entries in the record"), String(r.entries)],
     [t("First entry"), fmtUtc(r.firstTs)],
     [t("Last entry"), fmtUtc(r.lastTs)],
+    r.afterSeal ? [t("Entries added after the report was published (checked for linking, not part of the seal)"), String(r.afterSeal)] : null,
     [t("Signing key id"), h("span", { class: "mono" }, r.kid || "-")],
     [t("Last entry fingerprint"), h("span", { class: "mono small", style: "word-break:break-all" }, r.head ? r.head.hash : "-")],
     [t("Every entry linked to the one before and every signature valid"), r.chain ? t("Yes") : t("No")],

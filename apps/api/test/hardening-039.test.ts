@@ -68,24 +68,6 @@ async function superLogin(h: H): Promise<string> {
   await h.call("POST", "/api/super/request", {}); const code = h.codeFor("owner@platform.example");
   const v = await h.call("POST", "/api/super/verify", { code }); if (v.status !== 200) throw new Error(v.text); return v.body.token;
 }
-describe("super console: a lock per target, separate from the per-IP limits", () => {
-  test("asking for codes from many addresses is limited as a whole; trying a code is not blocked by it", async () => {
-    const h = await H.make();
-    const st = []; for (let i = 0; i < 5; i++) st.push((await h.call("POST", "/api/super/request", {}, undefined, "7.7.7." + i)).status);
-    expect(st).toEqual([200, 200, 200, 429, 429]); // 3 per 10 minutes for the whole platform sign-in, however many IPs
-    expect((await h.call("POST", "/api/super/verify", { code: "000000" }, undefined, "7.7.8.1")).status).toBe(401); // still answers 401, not 429: its own limit
-  });
-  test("wrong guesses are limited for the target across IPs, and the right code still works inside the limit", async () => {
-    const h = await H.make(); await h.call("POST", "/api/super/request", {});
-    const codes: number[] = []; for (let i = 0; i < 14; i++) codes.push((await h.call("POST", "/api/super/verify", { code: "00000" + (i % 10) }, undefined, "6.6.6." + i)).status);
-    expect(codes.includes(429)).toBe(true);
-  });
-  test("one IP still has its own limit of 6", async () => {
-    const h = await H.make(); const st = []; for (let i = 0; i < 8; i++) st.push((await h.call("POST", "/api/super/verify", { code: "000000" }, undefined, "5.5.5.5")).status);
-    expect(st.slice(6)).toEqual([429, 429]);
-  });
-});
-
 describe("reconcile writes a log entry and keeps the payment's mode", () => {
   test("a platform_action 'reconcile' is in the event log; the new payment row carries the same mode and the log sequence", async () => {
     const h = await H.make(); const e = await newEvent(h); const pay = await h.call("POST", `/api/events/${e.eid}/pay`, {}, e.org); expect(pay.status).toBe(201);
@@ -128,27 +110,89 @@ describe("the scheduler secret is compared by value (behaviour)", () => {
   });
 });
 
-describe("0.3.9 audit B: a new code never resets the guess counter; guesses are counted atomically", () => {
-  test("console: wrong guesses across re-issued codes are capped; the right code is then refused too", async () => {
-    const h = await H.make(); await h.call("POST", "/api/super/request", {}); const code = h.codeFor("owner@platform.example");
-    const st: number[] = []; for (let i = 0; i < 6; i++) st.push((await h.call("POST", "/api/super/verify", { code: "11111" + i }, undefined, "3.3.3." + i)).status);
-    expect(st).toEqual([401, 401, 401, 401, 401, 401]);
-    expect((await h.call("POST", "/api/super/verify", { code }, undefined, "3.3.4.1")).status).toBe(429); // the target is locked, even for the right digits
-  });
-  test("a person's login code: re-requesting between guesses does not give a fresh set of tries", async () => {
-    const h = await H.make(); const e = await newEvent(h); let n = 0;
-    for (let i = 0; i < 10; i++) { if (i % 3 === 0) await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid }, undefined, "2.2." + i + ".9"); const r = await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: "22222" + (i % 10) }, undefined, "2.2." + i + ".1"); if (r.status === 401) n++; }
-    expect(n).toBe(10);
-    await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid }, undefined, "2.2.99.9"); const code = h.codeFor("rajat.agarwal@example.org");
-    expect((await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code }, undefined, "2.2.99.1")).status).toBe(429);
-  });
-  test("a right code is refunded, so normal logins are never counted against the cap (a normal login still works many times)", async () => {
+const IP = (a: number, b: number) => a + ".9." + b + ".1";
+describe("two tiers: one client cannot lock out another (audit C)", () => {
+  test("login: an anonymous client with a known person id is blocked alone; a different client still signs in with the right code", async () => {
     const h = await H.make(); const e = await newEvent(h);
-    for (let i = 0; i < 12; i++) { h.now += 61 * 60_000; await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid }, undefined, "1.1." + i + ".9"); const code = h.codeFor("rajat.agarwal@example.org"); expect((await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code }, undefined, "1.1." + i + ".1")).status).toBe(200); }
+    for (let i = 0; i < 10; i++) expect((await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: "22222" + (i % 10) }, undefined, "8.8.8.8")).status).toBe(401);
+    expect((await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: "222229" }, undefined, "8.8.8.8")).status).toBe(429); // that client only
+    await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid }, undefined, "1.2.3.4"); const code = h.codeFor("rajat.agarwal@example.org");
+    expect((await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code }, undefined, "1.2.3.4")).status).toBe(200); // a different client: signed in
   });
-  test("parallel guesses: no more than the cap get through, the rest are refused (the counter is atomic)", async () => {
+  test("a client that keeps guessing cannot get fresh tries by asking for new codes", async () => {
+    const h = await H.make(); const e = await newEvent(h); let wrong = 0;
+    for (let i = 0; i < 14; i++) { await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid }, undefined, "8.8.8.8"); const r = await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: "33333" + (i % 10) }, undefined, "8.8.8.8"); if (r.status === 401) wrong++; }
+    expect(wrong).toBeLessThanOrEqual(10);
+  });
+  test("many clients: wrong guesses cannot exceed tier 2 (100 an hour); after it trips the person is alerted by e-mail and a NEW code works, an old one does not", async () => {
+    const h = await H.make(); const e = await newEvent(h); const before = h.count("SELECT COUNT(*) c FROM mail_outbox"); let wrong = 0, blocked = 0;
+    const rs = await Promise.all(Array.from({ length: 130 }, (_, i) => h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: "44444" + (i % 10) }, undefined, "5." + (i % 200) + "." + i + ".1")));
+    for (const r of rs) { if (r.status === 401) wrong++; else if (r.status === 429) blocked++; }
+    expect(wrong).toBeLessThanOrEqual(100); expect(blocked).toBeGreaterThanOrEqual(30);
+    const alerts = (h.raw.query("SELECT subject, body FROM mail_outbox ORDER BY id").all() as any[]).slice(before).filter((m) => /trying to sign in/.test(m.subject));
+    expect(alerts.length).toBe(1);
+    const old = h.codeFor("rajat.agarwal@example.org"); void old;
+    h.now += 1000; await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid }, undefined, "6.6.6.6"); const code = h.codeFor("rajat.agarwal@example.org");
+    expect((await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code }, undefined, "6.6.6.7")).status).toBe(200);
+  });
+  test("parallel guesses from one client: no more than the strict cap get through", async () => {
     const h = await H.make(); const e = await newEvent(h);
-    const rs = await Promise.all(Array.from({ length: 40 }, (_, i) => h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: "33333" + (i % 10) }, undefined, "4.4." + i + ".1")));
+    const rs = await Promise.all(Array.from({ length: 40 }, (_, i) => h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: "55555" + (i % 10) }, undefined, "7.7.7.7")));
     expect(rs.filter((r) => r.status === 401).length).toBeLessThanOrEqual(10); expect(rs.filter((r) => r.status === 429).length).toBeGreaterThanOrEqual(30);
+  });
+  test("a right code is refunded, so normal sign-ins are never counted against the cap, and the right code works", async () => {
+    const h = await H.make(); const e = await newEvent(h);
+    for (let i = 0; i < 12; i++) { h.now += 61 * 60_000; await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid }, undefined, "1.1." + i + ".9"); const code = h.codeFor("rajat.agarwal@example.org"); expect((await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code }, undefined, "1.1.1.1")).status).toBe(200); }
+  });
+  test("a lookup by e-mail is under the same per-client request cap", async () => {
+    const h = await H.make(); const e = await newEvent(h); const st: number[] = [];
+    for (let i = 0; i < 7; i++) st.push((await h.call("POST", "/api/auth/lookup", { eventId: e.eid, email: "rajat.agarwal@example.org" }, undefined, "9.9.9.9")).status);
+    expect(st.slice(5)).toEqual([429, 429]);
+  });
+});
+
+describe("console: per-client caps, a slow global cap, an alert, and the owner's break-glass", () => {
+  const superVerify = (h: H, code: string, ip: string) => h.call("POST", "/api/super/verify", { code }, undefined, ip);
+  test("one client's wrong guesses block only that client; the owner from another address still signs in", async () => {
+    const h = await H.make(); await h.call("POST", "/api/super/request", {}, undefined, "10.0.0.1"); const code = h.codeFor("owner@platform.example");
+    for (let i = 0; i < 6; i++) expect((await superVerify(h, "11111" + i, "8.8.8.8")).status).toBe(401);
+    expect((await superVerify(h, "111116", "8.8.8.8")).status).toBe(429);
+    expect((await superVerify(h, code, "10.0.0.2")).status).toBe(200);
+  });
+  test("code requests are capped per client, not for everybody", async () => {
+    const h = await H.make(); const st: number[] = []; for (let i = 0; i < 8; i++) st.push((await h.call("POST", "/api/super/request", {}, undefined, "8.8.8.8")).status);
+    expect(st.slice(6)).toEqual([429, 429]); expect((await h.call("POST", "/api/super/request", {}, undefined, "8.8.4.4")).status).toBe(200);
+  });
+  test("break-glass: a global lock-out (60 requests an hour from many clients) is lifted with the internal secret", async () => {
+    const h = await H.make(); for (let i = 0; i < 62; i++) await h.call("POST", "/api/super/request", {}, undefined, IP(20 + (i % 200), i));
+    expect((await h.call("POST", "/api/super/request", {}, undefined, "1.1.1.1")).status).toBe(429);
+    const { handle } = await import("../src/handler"); const go = (sec?: string) => handle(new Request("http://x/api/internal/unlock", { method: "POST", headers: { "content-type": "application/json", "x-device-id": "scheduler-device-000001", ...(sec ? { "x-internal-secret": sec } : {}) }, body: JSON.stringify({ kind: "console" }) }), h.env, h.now);
+    expect((await go()).status).toBe(404); expect((await go("wrong")).status).toBe(404);
+    expect((await go("tick")).status).toBe(200);
+    expect((await h.call("POST", "/api/super/request", {}, undefined, "1.1.1.1")).status).toBe(200);
+  });
+  test("break-glass for a person clears their counters (also a locked client)", async () => {
+    const h = await H.make(); const e = await newEvent(h);
+    for (let i = 0; i < 10; i++) await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: "66666" + (i % 10) }, undefined, "8.8.8.8");
+    expect((await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: "666660" }, undefined, "8.8.8.8")).status).toBe(429);
+    const { handle } = await import("../src/handler");
+    const r = await handle(new Request("http://x/api/internal/unlock", { method: "POST", headers: { "content-type": "application/json", "x-device-id": "scheduler-device-000001", "x-internal-secret": "tick" }, body: JSON.stringify({ eventId: e.eid, personId: e.pid }) }), h.env, h.now); expect(r.status).toBe(200);
+    expect((await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: "666660" }, undefined, "8.8.8.8")).status).toBe(401); // counted from zero again
+  });
+});
+
+describe("mail quota: the same answer for known and unknown, and nothing written first (audit C B2)", () => {
+  test("with the daily quota used up, every request gets the same 503 and nothing is stored", async () => {
+    const h = await H.make({ MAIL_DAILY_LIMIT: "1" }); const e = await newEvent(h); // newEvent used the one mail of the day
+    const cnt = () => [h.count("SELECT COUNT(*) c FROM passcodes"), h.count("SELECT COUNT(*) c FROM log_entries"), h.count("SELECT COUNT(*) c FROM mail_outbox")]; const before = cnt();
+    const k = await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid }, undefined, "2.2.2.2"), u = await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: "p_nobody00000000" }, undefined, "2.2.2.3");
+    const l1 = await h.call("POST", "/api/auth/lookup", { eventId: e.eid, email: "rajat.agarwal@example.org" }, undefined, "2.2.2.4"), l2 = await h.call("POST", "/api/auth/lookup", { eventId: e.eid, email: "nobody@example.org" }, undefined, "2.2.2.5");
+    for (const r of [k, u, l1, l2]) { expect(r.status).toBe(503); expect(r.body.error).toBe("mail_quota_reached"); }
+    expect(k.body).toEqual(u.body); expect(cnt()).toEqual(before);
+  });
+  test("requests for people who do not exist use no quota", async () => {
+    const h = await H.make({ MAIL_DAILY_LIMIT: "5" }); const e = await newEvent(h);
+    for (let i = 0; i < 4; i++) await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: "p_nobody0000000" + i }, undefined, "3.3.3." + i);
+    expect((await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid }, undefined, "3.3.9.9")).status).toBe(200);
   });
 });
