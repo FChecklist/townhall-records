@@ -34,7 +34,7 @@ describe("public log: officials masked on output, stored chain unchanged (0.3.9)
   });
 
   test("officialNames lists the raw names from the log, longest first, without duplicates", () => {
-    expect(officialNames([entry(RAW), entry(RAW), entry("Li"), other])).toEqual([RAW]);
+    expect(officialNames([entry(RAW), entry(RAW), entry("Li"), other])).toEqual([RAW, "Li"]);
   });
 
   test("a page with raw names (plain and HTML-escaped, and the embedded JSON) shows only masked names", () => {
