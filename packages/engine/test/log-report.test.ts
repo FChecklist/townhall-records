@@ -278,6 +278,7 @@ describe("the public page / report", () => {
     expect(scanPublic("call 9876543210", { allow: ["1", "2"] }).some((f) => f.kind === "phone")).toBe(true);
     expect(scanPublic("write to raman.kapoor@example.com", { allow: ["a"] }).some((f) => f.kind === "email")).toBe(true);
     expect(scanPublic("write to a@example.com", { allow: ["a"] }).some((f) => f.kind === "email")).toBe(true);
+    for (const [t, al] of [["98 76 54 32 10", ["10"]], ["98 7 6 5 4 3 2 1 0", ["1"]], ["98765/43210", ["43210"]], ["+91 9876 543210", ["543210"]]] as const) expect(scanPublic("call " + t, { allow: [...al] }).some((f) => f.kind === "phone")).toBe(true);
     expect(scanPublic("flats 1 and 2 and 10 and 101", { allow: ["1", "2", "10", "101"] }).filter((f) => f.kind === "phone")).toEqual([]);
     const { flatProblem, cleanSchedule } = await import("../src");
     for (const f of ["9876543210", "98765 43210", "a@example.com", "x".repeat(25), "A<b>"]) expect(flatProblem(f)).not.toBeNull();

@@ -257,8 +257,7 @@ describe("audit AD: every text field that publishes free text is marked so the n
   // Fields that are NOT published as typed, each with the reason. Anything else that is a text box in a desk or owner asset must carry data-publishes.
   const UNPUBLISHED: Record<string, string> = {
     "flat-search": "search box", "rec-search": "search box", "voter-number": "4-digit exchange number",
-    "scan-code": "paper code, not published", "code-proxy-ref": "holder reference stays in the private code row", "report-emails": "e-mail addresses, private",
-    "confirm-input": "4-digit confirmation", "shred-input": "4-digit confirmation", "erase-flat": "flat number", "res-note": "privacy resolution note: the log keeps only the action", 
+    "scan-code": "paper code, not published", "code-proxy-ref": "holder reference stays in the private code row",     "confirm-input": "4-digit confirmation", "shred-input": "4-digit confirmation", "erase-flat": "flat number", "res-note": "privacy resolution note: the log keeps only the action", 
  "holder-name": "person field (hidden form)",
     "pay-link-url": "a link", "public-link": "a link", 
     "lost-event": "event code", "code": "sign-in code", "owner-code": "sign-in code", "rec-id": "payment id, owner console only", "ledger-month": "month", "payer-name": "person field, private", "pf-event": "event code", "pf-name": "private request", "pf-details": "private request",
@@ -360,5 +359,20 @@ describe("audit AH: roll reasons, path ids and flat numbers", () => {
     const before = (await entries()).length;
     const ex = await h.call("GET", `/api/events/${e.eid}/privacy/export/${encodeURIComponent("Rajat Agarwal")}?reason=${encodeURIComponent("subject access request")}`, undefined, e.org); expect(ex.status).toBe(404);
     expect((await entries()).length).toBe(before);
+  });
+});
+
+describe("audit AI: registration number, whole-token allow list, field-named refusals", () => {
+  test("a registration number shaped like a phone number is refused; MH/1234/2020 saves; the address then cannot hide a phone number behind it", async () => {
+    const h = await H.make();
+    const body = (reg: string, address: string) => ({ kind: "meeting", eventType: "agm", title: "Annual General Meeting 2026", venue: "Clubhouse", scheduledMs: h.now + 10 * 86_400_000, packId: "in-up-aoa", country: "IN", useRecommended: true, society: { name: "Green Park Apartments", address, registrationNo: reg, kind: "AOA" }, organizer: { name: "Raj Agarwal", email: "org@example.com", phone: "9123456780" }, turnstile: "test-ok" });
+    const bad = await h.call("POST", "/api/events", body("9876543210", "Block A, call 9876543210 after 6pm")); expect(bad.status).toBe(400); expect(bad.body.error).toBe("text_has_contact");
+    const bad2 = await h.call("POST", "/api/events", body("MH/1234/2020", "Block A, call 9876543210 after 6pm")); expect(bad2.status).toBe(400);
+    expect((await h.call("POST", "/api/events", body("MH/1234/2020", "Block A, Park Road"))).status).toBe(201);
+  });
+  test("published free text names the field when it is refused", async () => {
+    const h = await H.make(); const e = await setup(h, { flats: 5 });
+    const r = await h.call("POST", `/api/events/${e.eid}/custom-rules`, { title: "Call 9876543210 rule", kind: "text", value: "x" }, e.org); expect(r.status).toBe(400); expect(r.body.error).toBe("text_has_contact"); expect(r.body.message).toContain("title");
+    const o = await h.call("POST", `/api/events/${e.eid}/officials`, { group: "other", groupLabel: "Chair", name: "Anil Mehta", designation: "write to a.b@example.com" }, e.org); expect(o.status).toBe(400); expect(o.body.message).toContain("designation");
   });
 });

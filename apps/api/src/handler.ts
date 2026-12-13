@@ -237,7 +237,7 @@ route("POST", "/api/events", async (c) => {
   const soc = b.society ?? {};
   const society = {
     name: str(soc.name ?? tpl?.society.name, "society name", 2, 120), address: str(soc.address ?? tpl?.society.address, "society address", 2, 240),
-    registrationNo: str(soc.registrationNo ?? tpl?.society.registrationNo, "registration number", 1, 60), kind: str(soc.kind ?? tpl?.society.kind ?? "AOA", "society kind", 2, 30),
+    registrationNo: pstr(soc.registrationNo ?? tpl?.society.registrationNo, "registration number", 1, 60), kind: str(soc.kind ?? tpl?.society.kind ?? "AOA", "society kind", 2, 30),
   };
   const pack = needPack(b.packId ?? tpl?.packId);
   const country = (isCountry(b.country) ? b.country : pack.jurisdiction.split("-")[0]!).toUpperCase();
@@ -400,6 +400,10 @@ async function guardedVerify(c: Ctx, kind: string, subjectKey: string, a: Parame
 /** A flat number from the path: a malformed %-escape is a 400, never a 500. */
 /** audit AG: a flat number is written into the public log and the roll, so it is limited to letters, digits, space, dot, slash and hyphen (24 characters at most), wherever it comes from. */
 const flatStr = (v: unknown, name: string): string => { const f = str(v, name, 1, 24); if (flatProblem(f)) throw err(400, "bad_flat", "A flat number can hold letters, digits, space, dot, slash and hyphen only, and cannot look like a mobile number."); return f; };
+/** audit AI: free text that is published is scanned (no allow list) and a refusal names the field. */
+const textCheck = (r: string, name: string): string => { if (r && scanPublic(r).length) throw err(400, "text_has_contact", `${name} cannot hold an e-mail address or a phone number.`); return r; };
+const pstr = (v: unknown, name: string, min: number, max: number): string => textCheck(str(v, name, min, max), name);
+const popt = (v: unknown, name: string, max: number): string => textCheck(optStr(v, name, max), name);
 const decFlat = (s: string) => { let f: string; try { f = decodeURIComponent(s); } catch { throw err(400, "no_flat", "That flat is not on the list."); } if (flatProblem(f)) throw err(400, "no_flat", "That flat is not on the list."); return f; };
 const published = async (c: Ctx, eid: string) => !!(await c.db.prepare("SELECT 1 x FROM reports WHERE event_id=?").bind(eid).first());
 /** True when no attendance or sign-in bookkeeping may be written any more: the report is published, or the event is closed, cancelled or suspended. */
@@ -574,7 +578,7 @@ route("POST", "/api/events/:id/roll/import", async (c, m) => {
   if (c.body.confirm === undefined) return json({ applied: false, ...preview, next: res.ok ? "Check the table. If it is right, send the same PDF again with confirm set to the confirmCode." : "Fix the sheet and upload the PDF again. Nothing was saved." });
   if (!res.ok) throw err(422, "sheet_has_problems", "The sheet still has problems. Nothing was saved. Fix them and upload again.");
   if (String(c.body.confirm) !== sha.slice(0, 8)) throw err(409, "confirm_mismatch", "The confirm code does not match this file. Upload the file again and check the table.");
-  const reason = optStr(c.body.reason, "reason", 200) ?? ""; if (reason && scanPublic(reason).length) throw err(400, "reason_has_contact", "A reason in the public record cannot hold an e-mail address or a phone number."); if (st.roll.length && reason.length < 5) throw err(400, "reason_required", "This replaces the list you already have. Please write why (at least 5 letters).");
+  const reason = popt(c.body.reason, "reason", 200) ?? ""; if (reason && scanPublic(reason).length) throw err(400, "reason_has_contact", "A reason in the public record cannot hold an e-mail address or a phone number."); if (st.roll.length && reason.length < 5) throw err(400, "reason_required", "This replaces the list you already have. Please write why (at least 5 letters).");
   const r = await setRoll(c, tx, st, pid, clean, { source: "pdf", reason: reason || "first upload", pdfSha256: sha, diff }, res.flats, { name: str(c.body.fileName ?? "flat-list.pdf", "fileName", 1, 120), bytes, sha });
   return json({ applied: true, rev: r.rev, flats: clean.length, namesAdded: r.named, pdfSha256: sha });
 });
@@ -751,19 +755,19 @@ route("POST", "/api/pay/link/:token/test-pay", async (c, m) => {
 // ---- the society's own rules: say where its bye-laws differ from the law pack, and add any rule the pack has no field for
 route("POST", "/api/events/:id/options/override", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "edit_setup"); const st = await tx.st(); const key = str(c.body.key, "key", 2, 60);
-  if (typeof c.body.value !== "boolean") throw err(400, "bad_value", "value must be yes or no."); const declaration = str(c.body.declaration, "declaration", 10, 400);
+  if (typeof c.body.value !== "boolean") throw err(400, "bad_value", "value must be yes or no."); const declaration = pstr(c.body.declaration, "declaration", 10, 400);
   const lock = st.rules?.locked[key]; if (!lock) throw err(409, "not_locked", "The law pack does not lock that option, so you can change it normally.");
   if (st.status === "live" || [...st.points.values()].some((x) => x.state !== "pending")) throw err(403, "frozen", "This cannot change once the event has started.");
   await tx.add("option_overridden", ENTRY_ACTOR(st, pid), { key, value: c.body.value, declaration, lawReason: lock.reason } as any, (seq) => [c.db.prepare("INSERT INTO event_options(event_id,key,value,locked,locked_reason,rev,log_seq) VALUES(?,?,?,0,NULL,?,?)").bind(tx.eid, key, c.body.value ? 1 : 0, 1000 + st.overrides.length, seq)]);
   await tx.commit(); return json({ ok: true, shownOnReport: true, message: "Recorded. The report will show what the law pack said and your declaration." });
 });
 route("POST", "/api/events/:id/custom-rules", async (c, m) => {
-  const { tx, pid } = await staff(c, m[1]!, "edit_setup"); const st = await tx.st(); const title = str(c.body.title, "title", 2, 80);
+  const { tx, pid } = await staff(c, m[1]!, "edit_setup"); const st = await tx.st(); const title = pstr(c.body.title, "title", 2, 80);
   if (st.status === "live" || [...st.points.values()].some((x) => x.state !== "pending")) throw err(403, "frozen", "This cannot change once the event has started.");
   const remove = c.body.remove === true; const kind = String(c.body.kind ?? "text"); if (!["text", "number", "yes_no"].includes(kind)) throw err(400, "bad_kind", "kind must be text, number or yes_no.");
   if (!remove) { if (st.customRules.size >= 60 && !st.customRules.has(title)) throw err(400, "too_many", "That is enough extra rules (60)."); }
-  const value = remove ? null : kind === "number" ? (Number.isFinite(Number(c.body.value)) && c.body.value !== "" && c.body.value !== null ? Number(c.body.value) : (() => { throw err(400, "bad_value", "Give a number."); })()) : kind === "yes_no" ? (typeof c.body.value === "boolean" ? c.body.value : (() => { throw err(400, "bad_value", "Give yes or no."); })()) : str(c.body.value, "value", 1, 1000);
-  await tx.add("custom_rule_set", ENTRY_ACTOR(st, pid), { title, kind, value, note: optStr(c.body.note, "note", 300) ?? "" } as any); await tx.commit();
+  const value = remove ? null : kind === "number" ? (Number.isFinite(Number(c.body.value)) && c.body.value !== "" && c.body.value !== null ? Number(c.body.value) : (() => { throw err(400, "bad_value", "Give a number."); })()) : kind === "yes_no" ? (typeof c.body.value === "boolean" ? c.body.value : (() => { throw err(400, "bad_value", "Give yes or no."); })()) : pstr(c.body.value, "value", 1, 1000);
+  await tx.add("custom_rule_set", ENTRY_ACTOR(st, pid), { title, kind, value, note: popt(c.body.note, "note", 300) ?? "" } as any); await tx.commit();
   return json({ ok: true, count: (await tx.st()).customRules.size });
 });
 // ---- committee, returning officers, government officers, observers ... (all optional, all typed by the Organizer; attendance is marked; signature lines are printed)
@@ -778,7 +782,7 @@ route("POST", "/api/events/:id/officials", async (c, m) => {
   const id = given || newId("of_", 6);
   // DEC-P06-001: the Organizer's edit form shows masked names. If the form sends back the masked form unchanged, keep the real name.
   const typedName = str(c.body.name, "name", 2, 120); const prevName = given ? st.officials.get(given)?.name : undefined;
-  const entry = { id, group, groupLabel: optStr(c.body.groupLabel, "groupLabel", 100) ?? "", name: prevName && typedName === maskName(prevName) ? prevName : typedName,designation: optStr(c.body.designation, "designation", 160) ?? "", authority: optStr(c.body.authority, "authority", 200) ?? "", note: optStr(c.body.note, "note", 300) ?? "" };
+  const entry = { id, group, groupLabel: popt(c.body.groupLabel, "groupLabel", 100) ?? "", name: prevName && typedName === maskName(prevName) ? prevName : typedName,designation: popt(c.body.designation, "designation", 160) ?? "", authority: popt(c.body.authority, "authority", 200) ?? "", note: popt(c.body.note, "note", 300) ?? "" };
   await tx.add("official_set", ENTRY_ACTOR(st, pid), entry as any); await tx.commit(); return json({ ok: true, id, count: (await tx.st()).officials.size }, given ? 200 : 201);
 });
 // DEC-P06-002 (step 1): staff-only read of the full officials list, free-text fields included. Public reads never show these fields once hiding is switched on.
@@ -950,8 +954,8 @@ route("PUT", "/api/events/:id/points/:pid", async (c, m) => {
 route("PUT", "/api/events/:id/basics", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "edit_setup"); const st = await tx.st();
   if (st.status === "live" || st.status === "closed") throw err(403, "frozen", "The title and place can no longer be changed.");
-  const title = c.body.title === undefined ? st.created!.title : str(c.body.title, "title", 3, 160), venue = c.body.venue === undefined ? st.created!.venue : str(c.body.venue, "venue", 2, 200);
-  const was = { title: st.created!.title, venue: st.created!.venue }, why = optStr(c.body.reason, "reason", 200) ?? "";
+  const title = c.body.title === undefined ? st.created!.title : pstr(c.body.title, "title", 3, 160), venue = c.body.venue === undefined ? st.created!.venue : pstr(c.body.venue, "venue", 2, 200);
+  const was = { title: st.created!.title, venue: st.created!.venue }, why = popt(c.body.reason, "reason", 200) ?? "";
   await tx.add("basics_set", ENTRY_ACTOR(st, pid), { title, venue, reason: why, old: was } as any); // no row change: events is append-only (a trigger refuses UPDATE); the signed log is the record, and every page reads the replayed model
   await tx.commit();
   const changed = title !== was.title || venue !== was.venue; // members hear of it only once the notice has gone out (before that nobody has been told anything)
@@ -963,11 +967,11 @@ route("POST", "/api/events/:id/points/:pid/remove", async (c, m) => {
   const cur = st.points.get(m[2]!); if (!cur) throw err(404, "unknown_point", "No such agenda point.");
   // Before the notice went out the point is simply taken off. After that it is NEVER deleted: it becomes "Withdrawn", with a reason and the time, and stays on the record, in the report and in the minutes.
   if (st.status !== "setup") {
-    const reason = optStr(c.body.reason, "reason", 200); if (reason.trim().length < 3) throw err(400, "reason_needed", "The notice has already gone out, so say why this point is withdrawn (a few words).");
+    const reason = popt(c.body.reason, "reason", 200); if (reason.trim().length < 3) throw err(400, "reason_needed", "The notice has already gone out, so say why this point is withdrawn (a few words).");
     await tx.add("point_withdrawn", ENTRY_ACTOR(st, pid), { pointId: m[2]!, number: cur.def.number, title: cur.def.title, reason: reason.trim() } as any);
     await tx.commit(); return json({ ok: true, withdrawn: true });
   }
-  await tx.add("point_removed", ENTRY_ACTOR(st, pid), { pointId: m[2]!, number: cur.def.number, reason: optStr(c.body.reason, "reason", 200) ?? "" } as any);
+  await tx.add("point_removed", ENTRY_ACTOR(st, pid), { pointId: m[2]!, number: cur.def.number, reason: popt(c.body.reason, "reason", 200) ?? "" } as any);
   await tx.commit(); return json({ ok: true, withdrawn: false });
 });
 route("POST", "/api/events/:id/flats/:flat/change-request", async (c, m) => {
@@ -1017,7 +1021,7 @@ route("POST", "/api/events/:id/people/:pid/remove", async (c, m) => {
   const role = c.body.role as Role; const p = st.people.get(m[2]!);
   if (!p || !p.roles.includes(role)) throw err(404, "no_role", "That person does not hold that role.");
   if (role === "organizer") throw err(403, "organizer_fixed", "The Organizer cannot be removed.");
-  const why = optStr(c.body.reason, "reason", 160); // optional: why the role ended (for example "absent on the day"); it is written in the signed log
+  const why = popt(c.body.reason, "reason", 160); // optional: why the role ended (for example "absent on the day"); it is written in the signed log
   await tx.add("role_removed", ENTRY_ACTOR(st, pid), { pid: m[2]!, role, removedBy: pid, ...(why ? { reason: why } : {}) }, (seq) => [roleStmt(c, tx.eid, m[2]!, role, "remove", pid, seq)]);
   await tx.commit(); return json({ ok: true });
 });
@@ -1029,11 +1033,11 @@ route("POST", "/api/events/:id/checkin/takeover", async (c, m) => {
   if (on) {
     if (!anyOfficer(st)) throw err(409, "no_monitor", "No Attendance Monitor is appointed, so the Organizer and Hosts already do the check-in.");
     if (st.checkinTakeover) throw err(409, "already_taken", "The check-in is already taken over.");
-    const reason = optStr(c.body.reason, "reason", 160).trim(); if (reason.length < 3) throw err(400, "reason_needed", "Say why you are taking the check-in over (for example: the Monitor is absent).");
+    const reason = popt(c.body.reason, "reason", 160).trim(); if (reason.length < 3) throw err(400, "reason_needed", "Say why you are taking the check-in over (for example: the Monitor is absent).");
     await tx.add("checkin_takeover", ENTRY_ACTOR(st, pid), { on: true, reason, by: pid });
   } else {
     if (!st.checkinTakeover) throw err(409, "not_taken", "The check-in has not been taken over.");
-    const reason = optStr(c.body.reason, "reason", 160).trim();
+    const reason = popt(c.body.reason, "reason", 160).trim();
     await tx.add("checkin_takeover", ENTRY_ACTOR(st, pid), { on: false, by: pid, ...(reason ? { reason } : {}) });
   }
   await tx.commit(); return json({ ok: true, takenOver: on });

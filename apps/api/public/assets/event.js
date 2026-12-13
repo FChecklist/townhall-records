@@ -295,7 +295,7 @@ function attendanceTab(m) {
   return h("div", null,
     card(h("h3", null, t("Who is present")), h("div", { class: "mono", style: "font-size:30px;font-weight:700" }, a.present + " " + t("of") + " " + a.total + " " + t("flats")), h("p", { class: "muted" }, a.line), kv([[t("Vote weight present"), a.presentWeight + " " + t("of") + " " + a.totalWeight], q ? [t("Quorum"), q.present + " " + t("present, ") + q.required + " " + t("needed: ") + (q.met ? t("met") : t("not met"))] : [t("Quorum"), t("check was off")]])),
     card(h("h3", null, t("Check-in list")), h("p", { class: "small muted" }, t("Only flat numbers and hidden names are shown here.")),
-      a.rows.length ? table([t("Flat"), t("Attendee (hidden)"), t("How"), t("ID seen by"), t("Marked by"), t("Time")], a.rows.map((r) => [h("b", null, r.flatNo), r.maskedName, r.mode + (r.method ? " / " + r.method : ""), r.idVerifiedByName ? r.idVerifiedByName + " (" + r.idVerifiedByRole + ")" : "-", r.byName + " (" + r.byRole + ")", when(r.ts, m.timezone)]), "attendance-table") : h("p", { class: "muted" }, t("Nobody has been checked in yet."))));
+      a.rows.length ? table([t("Flat"), t("Attendee (hidden)"), t("How"), t("ID"), t("Recorded by"), t("Time")], a.rows.map((r) => [h("b", null, r.flatNo), r.maskedName, r.mode + (r.method ? " / " + r.method : ""), r.docType ? "ID (" + r.docType + ") seen by " + (r.idVerifiedByName || r.byName) + " (" + (r.idVerifiedByRole || r.byRole) + ")" : "-", r.byName + " (" + r.byRole + ")", when(r.ts, m.timezone)]), "attendance-table") : h("p", { class: "muted" }, t("Nobody has been checked in yet."))));
 }
 function resultsTab(m) {
   const pts = m.points.filter((p) => p.kind !== "discussion");

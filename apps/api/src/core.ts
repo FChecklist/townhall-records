@@ -1,6 +1,6 @@
 // Shared plumbing for the Pages Function: environment, D1 shapes, HTTP helpers, rate limits, sessions, mail, Turnstile, the log transaction.
 import {
-  appendEntry, flatProblem, hex, hmacHex, publicKeyFromPrivate, replayLog, sha256Hex, randomHex, MemoryPasscodeStore,
+  appendEntry, flatProblem, scanPublic, hex, hmacHex, publicKeyFromPrivate, replayLog, sha256Hex, randomHex, MemoryPasscodeStore,
   type Actor, type EventState, type Json, type PasscodeRow, type PasscodeStore, type Purpose, type SignedEntry,
 } from "../../../packages/engine/src";
 
@@ -293,7 +293,7 @@ export class Tx {
     this.stmts.push(insertEntry(this.c.db, se), ...rows(se.entry.seq));
     return se;
   }
-  private allow(): string[] { const reg = this.state?.created?.society.registrationNo; return [...(reg ? [reg] : []), ...this.regAllow]; } // plus the e-mail a staff member agreed to publish
+  private allow(): string[] { const reg = this.state?.created?.society.registrationNo; return [...(reg && !scanPublic(reg).length ? [reg] : []), ...this.regAllow.filter((x) => !scanPublic(x).length)]; } // plus the e-mail a staff member agreed to publish
   regAllow: string[] = [];
   get nextSeq() { return this.entries.length + 1; }
   async commit(extra: D1Stmt[] = []): Promise<void> {

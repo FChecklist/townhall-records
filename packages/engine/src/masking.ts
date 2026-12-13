@@ -59,7 +59,7 @@ export function scanPublic(text: string, opt: ScanOptions = {}): ScanFinding[] {
   const out: ScanFinding[] = [];
   let t = text;
   // an allowed value (a registration number, a flat number) is removed only as a WHOLE value, never as part of a longer run of letters or digits (audit AH: "10" must not eat digits of a phone number)
-  for (const a of opt.allow ?? []) if (a) t = t.replace(new RegExp("(?<![A-Za-z0-9@_+-])(?<!\\w\\.)" + a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![A-Za-z0-9@_+-])(?!\\.\\w)", "g"), " ");
+  for (const a of opt.allow ?? []) if (a) t = t.replace(new RegExp("(?<![A-Za-z0-9@_+-])(?<!\\w\\.)(?<!\\d[ \\t/.()-]+)" + a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![A-Za-z0-9@_+-])(?!\\.\\w)(?![ \\t/.()-]+\\d)", "g"), " ");
   // 0.3.9: only the exact masked form is skipped: eight stars right before the visible letters (********poor@example.com). One star ("Contact *a@example.com") no longer hides a real address.
   for (const m of t.matchAll(EMAIL)) { const i = m.index ?? 0; const local = m[0].slice(0, m[0].indexOf("@")); const maskedForm = i >= 8 && t.slice(i - 8, i) === "********" && t[i - 9] !== "*" && local.length <= 4; if (!maskedForm) out.push({ kind: "email", sample: m[0] }); }
   // opaque tokens that contain a letter are ids/hashes; pure digit tokens (13-digit timestamps) are numbers, kept visible only if exactly 10 or 12 digits

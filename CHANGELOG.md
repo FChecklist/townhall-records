@@ -36,6 +36,13 @@ Second round (coordinator audit A on c95a3c1, 13 Dec 2026):
 - Not changed: free-text fields of an official (designation, authority, note, group label) are published as typed; the Organizer must not type a name there.
 - Weak static-wiring tests were replaced by behaviour tests.
 
+Forty-first round (coordinator audit AI1, 14 Dec 2026):
+- App pages follow the report: the public attendance table says "ID", "Recorded by", with "ID (type) seen by <officer>" in the row; the staff check-in table says "Recorded by" (Hindi key added: native read). Searched apps/api/public/assets, packages/engine/src, docs and scripts for "Marked by", "Marked present" and "marked present": what is left is the rule that a flat must be marked present before it can vote, which is a precondition, not a claim about check-in.
+- Registration number: an e-mail- or phone-shaped one is refused (400 text_has_contact, named field) and is no longer added to the scan allow list unless it passes; MH/1234/2020 saves. The only other values on an allow list are flat numbers, which pass the flat rule first. Owner note: a registration number of exactly ten digits starting 6 to 9 is refused.
+- Allow list tightened: an allowed value is skipped only when no digit sits next to it across only spaces, slashes, dots, hyphens or brackets, so "98 76 54 32 10" with 10, "98 7 6 5 4 3 2 1 0" with 1, "98765/43210" with 43210 and "+91 9876 543210" with 543210 are all still flagged (tests); the legitimate roll tests still pass.
+- Published free text is now scanned field by field with a refusal that names the field (400 text_has_contact): custom-rule title, value and note, officials' group label, designation, authority and note, option declaration, basics title, venue and reason, withdraw, remove and role-removal reasons, check-in takeover reasons, the roll reason, and the registration number. Private fields (privacy request note, paper void reason) are not scanned.
+- Owner item: a reference shaped like "Resolution 9876-2026-01" (leading digit 6 to 9) is refused.
+
 Fortieth round (coordinator audit AH2, 14 Dec 2026):
 - The keyword exemption for bare 10-digit runs is dropped (it let "Contact No: 9876543210" and "Ph No. 9876543210" through): a bare run starting 6 to 9 is always flagged; runs starting 0 to 5 may pass (Membership 2026121401, Plot 1000000001). Tests for the four labelled strings.
 - One flat-number rule for the desk, the API and the roll import (flatProblem in the engine): letters, digits, space, dot, slash, hyphen, 24 characters at most, and nothing the scanner would flag as a phone number or e-mail address. The roll import reports a refused flat as a clear per-row problem and saves nothing. A flat is passed around the log's phone guard only if it passes this rule.

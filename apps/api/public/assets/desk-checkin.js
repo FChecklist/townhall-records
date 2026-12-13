@@ -86,7 +86,7 @@ function screenPick() {
 function checkedList() {
   const rows = presentRows();
   return h("div", { class: "card", "data-test": "checked-list" }, h("h3", null, t("Checked in so far")),
-    rows.length ? h("div", { class: "tw" }, h("table", { class: "t" }, h("thead", null, h("tr", null, [t("Flat"), t("Person"), t("Marked by"), t("When")].map((x) => h("th", null, x)))),
+    rows.length ? h("div", { class: "tw" }, h("table", { class: "t" }, h("thead", null, h("tr", null, [t("Flat"), t("Person"), t("Recorded by"), t("When")].map((x) => h("th", null, x)))),
       h("tbody", null, rows.map((r) => h("tr", null, h("td", null, r.flatNo), h("td", null, r.maskedName), h("td", null, `${r.byName || ""}${r.byRole ? " (" + r.byRole + ")" : ""}`), h("td", null, fmtTime(r.ts, C.ctx.model.timezone))))))) : h("p", { class: "muted" }, t("Nobody yet.")));
 }
 async function pickFlat(f) {
