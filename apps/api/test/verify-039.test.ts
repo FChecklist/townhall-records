@@ -200,3 +200,32 @@ describe("0.3.9 replay: a proxy split below the floor is rejected", () => {
     } finally { g.AOA_SECRET_MIN = 0; }
   });
 });
+
+describe("audit Z: replay checks each side of a split, seals once; check-in wording has no 'proof'", () => {
+  test("a sealed split whose proxy or official side is below the floor is rejected; a balanced one and an old record without side counts are not", async () => {
+    const g = globalThis as { AOA_SECRET_MIN?: number }; g.AOA_SECRET_MIN = 5;
+    try {
+      const h = await H.make({ SECRET_MIN_ROLL: "0" }); const e = await setup(h, { flats: 10, secret: true }); const off = await appointVerified(h, e, OFFP, "attendance_officer");
+      await h.call("POST", `/api/events/${e.eid}/agenda/publish`, {}, e.org); await h.call("POST", `/api/events/${e.eid}/start`, {}, e.org);
+      for (let i = 0; i < 10; i++) await h.call("POST", `/api/events/${e.eid}/attendance`, { flatNo: `A-${101 + i}`, attendeeName: "Owner " + i, mode: "physical", method: "visual" }, off.token);
+      await h.call("POST", `/api/events/${e.eid}/points/${e.pointId}/open`, { minutes: 20 }, e.org);
+      for (let i = 0; i < 10; i++) { const flat = `A-${101 + i}`; const c = await h.call("POST", `/api/events/${e.eid}/passcodes/voter`, { flatNo: flat }, off.token); const l = await h.call("POST", "/api/vote/login", { eventId: e.eid, flatNo: flat, code: c.body.code, turnstile: "test-ok" }); await h.call("POST", "/api/vote/cast", { pointId: e.pointId, choices: ["yes"] }, l.body.token); }
+      await h.call("POST", `/api/events/${e.eid}/close`, {}, e.org);
+      const entries = (h.raw.query("SELECT entry_json, hash, sig FROM log_entries WHERE event_id=? ORDER BY seq").all(e.eid) as any[]).map((r) => ({ entry: JSON.parse(r.entry_json), hash: r.hash, sig: r.sig }) as SignedEntry);
+      expect((await replayLog(entries)).problems).toEqual([]);
+      const withSeal = (extra: object) => entries.map((x) => (x.entry.type === "ballot_box_sealed" ? { ...x, entry: { ...x.entry, payload: { ...(x.entry.payload as object), split: { official: { yes: 8 }, proxy: { yes: 2 } }, ...extra } } } : x)) as SignedEntry[];
+      const side = (p: string[]) => p.some((m) => /one side holds fewer/.test(m));
+      expect(side((await replayLog(withSeal({ splitN: { proxy: 2, official: 8 } }))).problems)).toBe(true);
+      expect(side((await replayLog(withSeal({ splitN: { proxy: 8, official: 2 } }))).problems)).toBe(true);
+      expect(side((await replayLog(withSeal({ splitN: { proxy: 5, official: 5 } }))).problems)).toBe(false);
+      expect(side((await replayLog(withSeal({}))).problems)).toBe(false); // an old record without side counts stays valid
+      const sealed = entries.find((x) => x.entry.type === "ballot_box_sealed")!; const twice = [...entries, sealed];
+      expect((await replayLog(twice)).problems.some((m) => /sealed twice/.test(m))).toBe(true);
+    } finally { g.AOA_SECRET_MIN = 0; }
+  });
+  test("the check-in tick labels and the 400 error text never say 'proof'", async () => {
+    const { ATTENDANCE_CHECKS, missingChecks } = await import("../../../packages/engine/src/attendance");
+    for (const c of ATTENDANCE_CHECKS) expect(`${c.label} ${c.help}`).not.toMatch(/proof/i);
+    expect(missingChecks({ attendance_photo: true, id_check: true }, {}).map((c) => c.label).join(" ")).not.toMatch(/proof/i);
+  });
+});

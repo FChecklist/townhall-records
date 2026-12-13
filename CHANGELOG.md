@@ -36,6 +36,12 @@ Second round (coordinator audit A on c95a3c1, 13 Dec 2026):
 - Not changed: free-text fields of an official (designation, authority, note, group label) are published as typed; the Organizer must not type a name there.
 - Weak static-wiring tests were replaced by behaviour tests.
 
+Twenty-fourth round (coordinator audit Z, 14 Dec 2026):
+- Check-in tick-boxes in the engine (attendance.ts) now use the desk wording ("I have seen the member in person (ID or a known face)" and the desk help texts), so the 400 `tick_all_boxes` message no longer says "proof". Test: no label or help text contains "proof".
+- A sealed box now records how many ballots sit on each side of a published official/proxy split (`splitN`); the replay and the browser verifier reject a split when either side is below the floor max(5, rule) or the two sides do not add up to the box. Records sealed before this field existed carry no `splitN` and stay valid. A second seal for the same point is now a replay problem. The verifier bundle was rebuilt.
+- The seal digest is now the hash of the sorted receipts only (never the choices), so a public digest cannot be used to guess the choices of a small box.
+- Known, not changed: the replay does not re-check the weighted-secret rule (the server refuses it at point open, 409 `secret_weighted`; old sealed records stay valid). The site track (site/version.json, 0.8.3) is separate from the app track (0.3.9, not deployed).
+
 Twenty-third round (coordinator audit Y, 14 Dec 2026):
 - Weighted secret ballots are refused at point open (409 `secret_weighted`) when eligible flats have different weights (per-option weight totals could reveal each flat's choice); equal weights or an open vote work. Docs: SECURITY.md item 5, THREAT-MODEL.md section 3.7.
 - Paper receipts now use a private 256-bit nonce derived from the server secret (not the printed serial), so a receipt cannot be searched offline from the paper; the serial stays on the paper and unique in paper_marks.

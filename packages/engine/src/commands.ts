@@ -18,9 +18,10 @@ export async function sealBoxPayload(s: EventState, pointId: string, box: BoxBal
   const rows: BallotRow[] = box.map((b) => ({ choices: b.choices, weight: b.weight, kind: b.kind }));
   const agg = aggregate(pt.def, rows, rules);
   const receipts = box.map((b) => b.receipt).sort();
-  const lines = box.map((b) => `${b.receipt}|${[...b.choices].sort().join(",")}|${b.weight}`).sort();
-  const digest = await sha256Hex(agg.withheld ? receipts.join("\n") : lines.join("\n")); // a box below the minimum is fingerprinted by its receipts only: the lines hold the choices, and with a few ballots they could be guessed from the fingerprint
-  return { pointId, n: agg.n, castWeight: agg.castWeight, receipts, counts: agg.perOption as unknown as Json, split: (agg.split ?? null) as unknown as Json, digest };
+  const digest = await sha256Hex(receipts.join("\n")); // audit Z: fingerprint of the receipts only; lines with the choices could be guessed from a public digest for small boxes
+  const out: Record<string, Json> = { pointId, n: agg.n, castWeight: agg.castWeight, receipts, counts: agg.perOption as unknown as Json, split: (agg.split ?? null) as unknown as Json, digest };
+  if (agg.split) { const px = box.filter((b) => b.kind === "proxy").length; out.splitN = { proxy: px, official: box.length - px }; } // audit Z: how many ballots each side of a published split holds, so the replay can check the floor per side
+  return out;
 }
 
 export async function openPointPayload(s: EventState, pointId: string, endsMs: number): Promise<Record<string, Json>> {

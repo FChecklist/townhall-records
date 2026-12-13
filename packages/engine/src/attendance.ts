@@ -33,11 +33,11 @@ export function appointProblem(people: PersonLike[], target: PersonLike | null, 
 // ---- the monitor's tick-boxes (one screen, plain words) ----
 export interface CheckItem { id: string; label: string; help: string }
 export const ATTENDANCE_CHECKS: CheckItem[] = [
-  { id: "proof_seen", label: "I have seen the person's proof (ID or a known face)", help: "Look at the proof. Do not photograph it unless the Organizer has asked for ID photos." },
-  { id: "name_matches", label: "The name matches the flat in the list", help: "If it does not match, stop and send the change to the Organizer or a Host." },
-  { id: "flat_matches", label: "This person lives in, or holds the vote for, this flat", help: "For a proxy, tick the proxy box on the next screen." },
+  { id: "proof_seen", label: "I have seen the member in person (ID or a known face)", help: "Look at the ID, or recognise the member. Do not copy or photograph the ID number." },
+  { id: "name_matches", label: "The name matches the flat in the list", help: "If it does not match, do not edit anything. Use the red button to tell the Organizer or Host." },
+  { id: "flat_matches", label: "This person lives in, or holds the vote for, this flat", help: "For a proxy, tick this and give the holder reference when you issue the voter code." },
   { id: "photo_taken", label: "Photo taken (with the place switched on)", help: "Ask the person first. They must agree." },
-  { id: "person_agrees", label: "The person agreed to the photo and to the record", help: "Without a Yes, do not take a photo; use the Organizer's alternative." },
+  { id: "person_agrees", label: "The person agreed to the photo and to the record", help: "Without a Yes, do not take a photo. Ask the Organizer for another way." },
   { id: "person_checked", label: "The person has checked their name, flat and status on their own phone", help: "They then enter the 4-digit number; you enter yours." },
 ];
 export function requiredChecks(opts: { attendance_photo?: boolean; id_check?: boolean }): string[] {
