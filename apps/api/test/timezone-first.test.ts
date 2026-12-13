@@ -35,7 +35,7 @@ async function openStart(h: H, lang = "en") {
       try {
         const hd = new Headers(init.headers || {}); hd.set("cf-connecting-ip", "10.2." + (ipn % 250) + "." + (++ipn % 250));
         if (!hd.get("x-device-id")) hd.set("x-device-id", "tzdevice" + String(counter).padStart(8, "0"));
-        return await handle(new Request("http://x" + p, { method: init.method || "GET", headers: hd, body: init.body }), h.env, h.now);
+        return await handle(new Request("http://localhost" + p, { method: init.method || "GET", headers: hd, body: init.body }), h.env, h.now);
       } finally { inflight--; }
     }
     let file = join(PUB, p.split("?")[0]!); if (existsSync(file) && !extname(file)) file = join(file, "index.html");

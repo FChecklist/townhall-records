@@ -5,7 +5,7 @@ import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { scanPublic } from "../../../packages/engine/src";
-import { H, newEvent } from "./harness";
+import { H, HOSTP, appointVerified, newEvent } from "./harness";
 
 describe("missing secrets: every route that needs them answers 503 (fail closed)", () => {
   for (const name of ["PEPPER", "MASTER_SECRET", "SIGNING_KEY", "INTERNAL_SECRET"] as const) {
@@ -104,7 +104,7 @@ describe("the scheduler secret is compared by value (behaviour)", () => {
   const tick = (h: H, secret?: string) => h.call("POST", "/api/internal/tick", {}, undefined, undefined).then(() => null);
   test("a wrong, empty or missing x-internal-secret gets 404 and the right one 200", async () => {
     const h = await H.make(); const { handle } = await import("../src/handler"); void tick;
-    const call = async (s?: string) => (await handle(new Request("http://x/api/internal/tick", { method: "POST", headers: { "content-type": "application/json", "x-device-id": "scheduler-device-000001", ...(s === undefined ? {} : { "x-internal-secret": s }) }, body: "{}" }), h.env, h.now)).status;
+    const call = async (s?: string) => (await handle(new Request("http://localhost/api/internal/tick", { method: "POST", headers: { "content-type": "application/json", "x-device-id": "scheduler-device-000001", ...(s === undefined ? {} : { "x-internal-secret": s }) }, body: "{}" }), h.env, h.now)).status;
     expect(await call()).toBe(404); expect(await call("")).toBe(404); expect(await call("tic")).toBe(404); expect(await call("tickk")).toBe(404); expect(await call("tick")).toBe(200);
   });
 });
@@ -173,7 +173,7 @@ describe("console: per-client caps, a slow global cap, an alert, and the owner's
   test("break-glass: a client locked out of guessing is freed with the internal secret (wrong or missing secret: 404)", async () => {
     const h = await H.make(); await h.call("POST", "/api/super/request", { email: "owner@platform.example" }, undefined, "10.0.0.1");
     for (let i = 0; i < 6; i++) await superVerify(h, "11111" + i, "8.8.8.8"); expect((await superVerify(h, "111116", "8.8.8.8")).status).toBe(429);
-    const { handle } = await import("../src/handler"); const go = (sec?: string) => handle(new Request("http://x/api/internal/unlock", { method: "POST", headers: { "content-type": "application/json", "x-device-id": "scheduler-device-000001", ...(sec ? { "x-internal-secret": sec } : {}) }, body: JSON.stringify({ kind: "console" }) }), h.env, h.now);
+    const { handle } = await import("../src/handler"); const go = (sec?: string) => handle(new Request("http://localhost/api/internal/unlock", { method: "POST", headers: { "content-type": "application/json", "x-device-id": "scheduler-device-000001", ...(sec ? { "x-internal-secret": sec } : {}) }, body: JSON.stringify({ kind: "console" }) }), h.env, h.now);
     expect((await go()).status).toBe(404); expect((await go("wrong")).status).toBe(404); expect((await go("tick")).status).toBe(200);
     h.now += 11 * 60_000; // the per-address window of 10 minutes has passed; the hourly guess counters were cleared by the unlock
     expect((await superVerify(h, "111117", "8.8.8.8")).status).toBe(401); // counted from zero again
@@ -183,7 +183,7 @@ describe("console: per-client caps, a slow global cap, an alert, and the owner's
     for (let i = 0; i < 10; i++) await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: "66666" + (i % 10) }, undefined, "8.8.8.8");
     expect((await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: "666660" }, undefined, "8.8.8.8")).status).toBe(429);
     const { handle } = await import("../src/handler");
-    const r = await handle(new Request("http://x/api/internal/unlock", { method: "POST", headers: { "content-type": "application/json", "x-device-id": "scheduler-device-000001", "x-internal-secret": "tick" }, body: JSON.stringify({ eventId: e.eid, personId: e.pid }) }), h.env, h.now); expect(r.status).toBe(200);
+    const r = await handle(new Request("http://localhost/api/internal/unlock", { method: "POST", headers: { "content-type": "application/json", "x-device-id": "scheduler-device-000001", "x-internal-secret": "tick" }, body: JSON.stringify({ eventId: e.eid, personId: e.pid }) }), h.env, h.now); expect(r.status).toBe(200);
     expect((await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: "666660" }, undefined, "8.8.8.8")).status).toBe(401); // counted from zero again
   });
 });
@@ -206,10 +206,10 @@ describe("mail quota: the same answer for known and unknown, and nothing written
 
 describe("audit D: a daily cap, a sign-in that one visitor cannot block for the event, MAIL_FROM", () => {
   const linkTokenFor = (h: H, to: string) => { const rows = h.raw.query("SELECT body FROM mail_outbox WHERE to_addr=? ORDER BY id DESC").all(to) as any[]; const m = rows.map((r) => /[&#]t=([0-9a-f]{32})/.exec(r.body)).find(Boolean); if (!m) throw new Error("no link token for " + to); return m[1]!; };
-  test("D1: over 24 hours many clients cannot exceed 60 wrong guesses; typed sign-in stops; only the e-mailed link token works; strangers cannot spend it; one alert", async () => {
+  test("D1: over 24 hours many clients cannot exceed 20 wrong guesses; typed sign-in stops; only the e-mailed link token works; strangers cannot spend it; one alert", async () => {
     const h = await H.make(); const e = await newEvent(h); let wrong = 0, refused = 0; const before = h.count("SELECT COUNT(*) c FROM mail_outbox");
     for (let b = 0; b < 5; b++) { h.now += 61 * 60_000; const rs = await Promise.all(Array.from({ length: 40 }, (_, i) => h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: "77777" + (i % 10) }, undefined, "5." + b + "." + i + ".1"))); for (const r of rs) { if (r.status === 401) wrong++; else if (r.status === 429) refused++; } }
-    expect(wrong).toBeLessThanOrEqual(60); expect(refused).toBeGreaterThanOrEqual(100);
+    expect(wrong).toBeLessThanOrEqual(20); expect(refused).toBeGreaterThanOrEqual(150);
     expect((h.raw.query("SELECT subject FROM mail_outbox ORDER BY id").all() as any[]).slice(before).filter((m) => /trying to sign in/.test(m.subject)).length).toBe(1);
     h.now += 61 * 60_000; await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.org" }, undefined, "6.6.6.6"); const code = h.codeFor("rajat.agarwal@example.org"), tok = linkTokenFor(h, "rajat.agarwal@example.org");
     for (let i = 0; i < 40; i++) expect((await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code, linkToken: "a".repeat(31) + (i % 10) }, undefined, "7.7." + i + ".1")).status).toBe(429); // strangers with made-up tokens (or link:true) get nowhere ...
@@ -220,15 +220,25 @@ describe("audit D: a daily cap, a sign-in that one visitor cannot block for the 
   test("the 24 hours slide: guesses just before and just after midnight are counted together", async () => {
     const h = await H.make(); const e = await newEvent(h); h.now = Date.UTC(2026, 10, 2, 23, 30); let wrong = 0;
     for (let b = 0; b < 2; b++) { const rs = await Promise.all(Array.from({ length: 40 }, (_, i) => h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: "99999" + (i % 10) }, undefined, "8." + b + "." + i + ".1"))); wrong += rs.filter((r) => r.status === 401).length; h.now += 61 * 60_000; }
-    expect(wrong).toBeLessThanOrEqual(60);
+    expect(wrong).toBeLessThanOrEqual(20);
   });
-  test("staff reset: the Organizer frees a locked person of their own event; others cannot", async () => {
-    const h = await H.make(); const e = await newEvent(h); const other = await newEvent(h);
-    for (let i = 0; i < 10; i++) await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: "11111" + (i % 10) }, undefined, "8.8.8.8");
-    expect((await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: "111110" }, undefined, "8.8.8.8")).status).toBe(429);
-    expect((await h.call("POST", `/api/events/${e.eid}/people/${e.pid}/unlock`, {})).status).toBe(401); expect((await h.call("POST", `/api/events/${e.eid}/people/${e.pid}/unlock`, {}, other.org)).status).toBe(403);
-    expect((await h.call("POST", `/api/events/${e.eid}/people/${e.pid}/unlock`, {}, e.org)).status).toBe(200);
-    expect((await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: "111110" }, undefined, "8.8.8.8")).status).toBe(401);
+  test("staff reset: the Organizer frees a locked Host (guess counters only); a Host can never unlock the Organizer; the unlocked person is told", async () => {
+    const h = await H.make(); const e = await newEvent(h); const host = await appointVerified(h, e, HOSTP, "host"); const other = await newEvent(h);
+    for (let i = 0; i < 10; i++) await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: host.pid, code: "11111" + (i % 10) }, undefined, "8.8.8.8");
+    expect((await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: host.pid, code: "111110" }, undefined, "8.8.8.8")).status).toBe(429);
+    expect((await h.call("POST", `/api/events/${e.eid}/people/${host.pid}/unlock`, {})).status).toBe(401); expect((await h.call("POST", `/api/events/${e.eid}/people/${host.pid}/unlock`, {}, other.org)).status).toBe(403);
+    const before = h.count("SELECT COUNT(*) c FROM mail_outbox"); expect((await h.call("POST", `/api/events/${e.eid}/people/${host.pid}/unlock`, {}, e.org)).status).toBe(200);
+    expect(h.count("SELECT COUNT(*) c FROM mail_outbox")).toBe(before + 1);
+    expect((await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: host.pid, code: "111110" }, undefined, "8.8.8.8")).status).toBe(401);
+    expect((await h.call("POST", `/api/events/${e.eid}/people/${e.pid}/unlock`, {}, host.token)).status).toBe(403); // a Host cannot unlock the Organizer
+    expect((await h.call("POST", `/api/events/${e.eid}/people/${e.pid}/unlock`, {}, e.org)).status).toBe(403); // nor can the Organizer unlock themself: the owner's break-glass does that
+  });
+  test("the staff reset does not give back the code-request budget", async () => {
+    const h = await H.make(); const e = await newEvent(h); const host = await appointVerified(h, e, HOSTP, "host"); h.device = "attacker-device-0000001";
+    for (let i = 0; i < 6; i++) await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: host.pid, email: HOSTP.email }, undefined, "15." + i + ".0.1");
+    const used = (h.raw.query("SELECT COUNT(*) c FROM mail_outbox WHERE to_addr=?").get(HOSTP.email) as any).c; await h.call("POST", `/api/events/${e.eid}/people/${host.pid}/unlock`, {}, e.org);
+    for (let i = 0; i < 6; i++) await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: host.pid, email: HOSTP.email }, undefined, "16." + i + ".0.1");
+    const after = (h.raw.query("SELECT COUNT(*) c FROM mail_outbox WHERE to_addr=? AND subject NOT LIKE 'Your sign-in was unlocked' AND subject NOT LIKE 'Sign-in codes%'").get(HOSTP.email) as any).c; expect(after).toBe(used > 4 ? used : used + 0); expect(after).toBeLessThanOrEqual(5);
   });
   test("voter trip: after 60 wrong guesses in 24 hours the organizer is alerted", async () => {
     const h = await H.make(); const e = await newEvent(h); const before = h.count("SELECT COUNT(*) c FROM mail_outbox");
@@ -294,7 +304,7 @@ describe("audit F: mail pools, per-person code mails, Turnstile, TEST_MODE, sing
   test("the scheduler tick prunes old counters and keeps current ones", async () => {
     const h = await H.make(); h.raw.exec("INSERT INTO rate_limits(k,bucket,n) VALUES('old-day',5,1),('old-hour',200000,1),('old-10m',2000000,1),('old-min',20000000,1)");
     const cur = Math.floor(h.now / 3600_000); h.raw.exec(`INSERT INTO rate_limits(k,bucket,n) VALUES('cur-hour',${cur},1)`);
-    const { handle } = await import("../src/handler"); const r = await handle(new Request("http://x/api/internal/tick", { method: "POST", headers: { "content-type": "application/json", "x-device-id": "scheduler-device-000001", "x-internal-secret": "tick" }, body: "{}" }), h.env, h.now); expect(r.status).toBe(200);
+    const { handle } = await import("../src/handler"); const r = await handle(new Request("http://localhost/api/internal/tick", { method: "POST", headers: { "content-type": "application/json", "x-device-id": "scheduler-device-000001", "x-internal-secret": "tick" }, body: "{}" }), h.env, h.now); expect(r.status).toBe(200);
     expect((h.raw.query("SELECT k FROM rate_limits WHERE k LIKE 'old-%'").all() as any[]).length).toBe(0); expect((h.raw.query("SELECT k FROM rate_limits WHERE k='cur-hour'").all() as any[]).length).toBe(1);
   });
 });
@@ -329,5 +339,16 @@ describe("audit G: a code request needs the registered e-mail (a second factor t
   test("TEST_MODE together with a public https origin: the service refuses to run; a local origin is fine", async () => {
     expect((await (await H.make({ PUBLIC_ORIGIN: "https://townhall.example" })).call("GET", "/api/pubkey")).status).toBe(503);
     expect((await (await H.make({ PUBLIC_ORIGIN: "http://localhost:8788" })).call("GET", "/api/pubkey")).status).toBe(200);
+    const h = await H.make(); const { handle } = await import("../src/handler"); // a request that arrives on a public host name
+    expect((await handle(new Request("https://townhall.example/api/pubkey", { headers: { "x-device-id": "device-test-00000001" } }), h.env, h.now)).status).toBe(503);
+    expect((await handle(new Request("https://townhall.example/api/pubkey", { headers: { "x-device-id": "device-test-00000001" } }), { ...h.env, TEST_MODE: undefined }, h.now)).status).toBe(200); // the same host with TEST_MODE off is fine
+  });
+});
+
+describe("audit H: public forms cannot fill the log, and a close voids open handshakes", () => {
+  test("anonymous privacy forms: at most 30 a day per event are filed; the answer stays the same", async () => {
+    const h = await H.make(); const e = await newEvent(h); const answers = new Set<number>();
+    for (let i = 0; i < 40; i++) answers.add((await h.call("POST", `/api/events/${e.eid}/privacy/contact`, { type: "access", name: "Some One", email: "some.one@example.org", note: "please tell me what you hold", turnstile: "test-ok" }, undefined, "17." + i + ".0.1")).status);
+    expect([...answers]).toEqual([201]); expect(h.count("SELECT COUNT(*) c FROM privacy_requests WHERE event_id=?", e.eid)).toBe(30);
   });
 });

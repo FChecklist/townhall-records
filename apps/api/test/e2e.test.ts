@@ -68,7 +68,7 @@ describe("a whole meeting, end to end", () => {
     const cs = (await ok(h.call("GET", `/api/events/${e.eid}/contacts`, undefined, e.org))).body.contacts; expect(cs.find((c: any) => c.pid === holder.id)).toMatchObject({ erased: true }); expect(cs.find((c: any) => c.email === "owner2@example.org")).toBeTruthy();
     // 10 retention: after the keeping period everything private is erased by the scheduler, the public record still verifies
     advance(h, 400 * DAY); const { handle } = await import("../src/handler");
-    const tick = await handle(new Request("http://x/api/internal/tick", { method: "POST", headers: { "x-internal-secret": "tick", "x-device-id": "scheduler-device-000001", "content-type": "application/json" }, body: "{}" }), h.env, h.now); const tb: any = await tick.json();
+    const tick = await handle(new Request("http://localhost/api/internal/tick", { method: "POST", headers: { "x-internal-secret": "tick", "x-device-id": "scheduler-device-000001", "content-type": "application/json" }, body: "{}" }), h.env, h.now); const tb: any = await tick.json();
     expect(tb.erased).toBe(1); expect((await h.call("GET", `/api/events/${e.eid}/contacts`, undefined, e.org)).status).toBe(410);
     const log2 = await getLog(h, e.eid);
     // 0.3.9 (class 2): after erasure the server-side check over the raw chain still says the record is intact; the public log itself shows masked names, so it cannot be re-hashed here.

@@ -335,6 +335,8 @@ async function mailDetailsChanged(c: Ctx, eid: string, society: string, kind: st
 // ------------------------------------------------------------------------------------------------ e-mail passcode login
 /** The epoch of a subject (a person, a flat, the console). The break-glass route raises it, which starts every counter of that subject from zero. */
 const subjEpoch = async (c: Ctx, key: string) => key + "|e" + ((await kvGet(c, "epoch:" + key)) ?? "0");
+/** The GUESS counters also depend on a second epoch that the staff reset raises: a staff reset frees a locked person but never gives back the code-request budget. */
+const guessEpoch = async (c: Ctx, key: string) => (await subjEpoch(c, key)) + "|g" + ((await kvGet(c, "epoch:g:" + key)) ?? "0");
 /**
  * 0.3.9: every passcode check goes through TWO counters of wrong guesses that a new code does not reset.
  * Tier 1: per subject AND client (hashed IP), strict: only the client that keeps guessing is blocked, nobody else.
@@ -348,7 +350,7 @@ async function linkTokenOk(c: Ctx, codeId: string, tok: unknown): Promise<boolea
   return sameSecret(await pepperHash(c.env, "ltok", tok), v.slice(v.indexOf(":") + 1));
 }
 async function guardedVerify(c: Ctx, kind: string, subjectKey: string, a: Parameters<typeof verifyPasscode>[0], o: { t1: number; t2: number; daily: number; alert?: () => Promise<void> }) {
-  const sk = await subjEpoch(c, subjectKey); const taken: AttemptToken[] = []; const giveBack = async () => { for (const t of taken) await refundAttempt(c, t); };
+  const sk = await guessEpoch(c, subjectKey); const taken: AttemptToken[] = []; const giveBack = async () => { for (const t of taken) await refundAttempt(c, t); };
   const take = async (k: string, subj: string, limit: number, win: number, soft: boolean) => { const t = await reserveAttempt(c, k, subj, limit, win, soft); taken.push(t); return t; };
   const alertOnce = async (tripKey: string) => { const first = ((await c.db.prepare("INSERT OR IGNORE INTO kv_state(k,v) VALUES(?,?)").bind(tripKey, String(c.now)).run())?.meta?.changes ?? 0) === 1; if (first && o.alert) await o.alert().catch(() => {}); return (await kvGet(c, tripKey)) ?? String(c.now); }; // atomic: exactly one request raises the alert
   try {
@@ -360,7 +362,7 @@ async function guardedVerify(c: Ctx, kind: string, subjectKey: string, a: Parame
       await alertOnce("tripD:" + dayTok.k + ":" + Math.floor(c.now / 86_400_000));
       const rows0 = (await a.store.forSubject(a.eventId, a.purpose, a.subject)).filter((r) => !r.voidedMs); const last0 = rows0[rows0.length - 1];
       if (!last0 || !(await linkTokenOk(c, last0.id, c.body?.linkToken))) throw err(429, "rate_limited", "Too many tries. Please use the link in your e-mail, or ask for a new one.", { retryAfterSec: 86400 });
-      await refundAttempt(c, dayTok); // a right link token is not counted against the daily cap
+      await refundAttempt(c, dayTok); taken.splice(taken.indexOf(dayTok), 1); // a right link token is not counted against the daily cap (refunded exactly once)
     }
     if (t2.over) {
       const tripMs = await alertOnce("trip:" + t2.k + ":" + t2.bucket);
@@ -430,7 +432,7 @@ route("POST", "/api/auth/verify", async (c) => {
   await rateLimit(c, "auth-ip", c.ip, 20, 600); await rateLimit(c, "auth-event-ip", eid + "|" + c.ip, 60, 600); if (!(await bump(c, "auth-event-all", eid, 300, 600))) console.error("townhall: heavy sign-in traffic on one event"); /* the event-wide figure is only an alert threshold */
   c.eventId = eid;
   { const pre = await Tx.load(c, eid).catch(() => null); const stp = pre ? await pre.st() : null; if (stp?.people.has(pid) && !stp.terms.has("pid:" + pid)) await requireTerms(c); } // checked BEFORE the code is used up
-  const res = await guardedVerify(c, "login", eid + "|" + pid, { store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: eid, purpose: "login", subject: pid, code, nowMs: c.now }, { t1: 10, t2: 100, daily: 60, alert: async () => { const ct = await contactOf(c, eid, pid); await sendMail(c, ct.email, "Someone is trying to sign in", "Someone is trying to sign in to your account by guessing the code. No action is needed unless it was you. To sign in yourself, ask for a new code: only a new code will work now.\n"); } });
+  const res = await guardedVerify(c, "login", eid + "|" + pid, { store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: eid, purpose: "login", subject: pid, code, nowMs: c.now }, { t1: 10, t2: 100, daily: 20, alert: async () => { const ct = await contactOf(c, eid, pid); await sendMail(c, ct.email, "Someone is trying to sign in", "Someone is trying to sign in to your account by guessing the code. No action is needed unless it was you. To sign in yourself, ask for a new code: only a new code will work now.\n"); } });
   if (!res.ok) {
     if (res.lockedNow && !(await published(c, eid))) { const tx = await Tx.load(c, eid).catch(() => null); if (tx) { await tx.add("passcode_locked", { system: true }, { purpose: "login", subjectKind: "person", subject: pid }); await tx.commit(); } }
     throw err(401, "invalid_code", "That code did not work. Check it and try again, or ask for a new one.");
@@ -794,6 +796,8 @@ route("POST", "/api/privacy/request", async (c) => {
 route("POST", "/api/events/:id/privacy/contact", async (c, m) => {
   await rateLimit(c, "privacy-pub", c.ip, 5, 3600); await checkTurnstile(c, c.body.turnstile); c.eventId = m[1]!;
   const detail = { name: str(c.body.name, "name", 2, 80), email: emailOf(c.body.email), note: str(c.body.note, "note", 3, 1000) };
+  // 0.3.9: the public log cannot be filled by anonymous forms: a daily cap per event and one for the whole service; over the cap the answer stays the same and nothing is filed (a late request goes to the grievance e-mail)
+  if (!(await bump(c, "privacy-event", m[1]!, 30, 86400)) || !(await bump(c, "privacy-all", "all", 500, 86400))) return json({ message: "Received. The Organizer will reply to the e-mail you gave." }, 201);
   const id = await fileRequest(c, m[1]!, "public_form", null, String(c.body.type ?? ""), detail); return json({ requestId: id, message: "Received. The Organizer will reply to the e-mail you gave." }, 201);
 });
 route("GET", "/api/events/:id/privacy/requests", async (c, m) => {
@@ -843,7 +847,7 @@ route("POST", "/api/pay/link/:token/verify", async (c, m) => {
 /** Ledger C for the owner: Bearer OWNER_LEDGER_KEY. ?month=YYYY-MM */
 route("GET", "/api/owner/ledger", async (c) => json({ site: c.env.PAY_SITE ?? null, ledger: "C", rows: await ownerLedger(c, c.url.searchParams.get("month")) }));
 /** The person to complain to about personal data (DPDP s.13 / GDPR art. 77): set by the deployer; the name defaults to the owner. */
-route("GET", "/api/privacy/officer", async (c) => json({ grievanceOfficer: c.env.GRIEVANCE_NAME ?? "Rajat Agarwal", email: c.env.GRIEVANCE_EMAIL ?? null, form: "POST /api/events/:id/privacy/contact", answerWithin: "30 days", note: "You may also write through the privacy form of any event." }));
+route("GET", "/api/privacy/officer", async (c) => json({ grievanceOfficer: c.env.GRIEVANCE_NAME ?? "The Grievance Officer (name not set up yet)", configured: !!c.env.GRIEVANCE_NAME, email: c.env.GRIEVANCE_EMAIL ?? null, form: "POST /api/events/:id/privacy/contact", answerWithin: "30 days", note: "You may also write through the privacy form of any event." }));
 function pointInput(b: any, cur?: any) {
   const kindIn = b.kind ?? cur?.kind;
   const kind = ["discussion", "resolution", "election_post"].includes(kindIn) ? (kindIn as string) : (() => { throw err(400, "bad_kind", "kind must be discussion, resolution or election_post."); })();
@@ -1169,6 +1173,7 @@ async function closeAndPublish(c: Ctx, tx: Tx, pid: string | null, end?: { outco
   await tx.commit([
     c.db.prepare("INSERT INTO reports(event_id,rev,file_sha256,sig,head_seq,head_hash,html,published_ms) VALUES(?,1,?,?,?,?,?,?)").bind(tx.eid, seal.fileSha256, seal.sig, seal.headSeq, seal.headHash, html, c.now),
     c.db.prepare("INSERT INTO anchors(event_id,head_seq,head_hash,kind,sig,at_ms) VALUES(?,?,?,'report',?,?)").bind(tx.eid, seal.headSeq, seal.headHash, seal.sig, c.now),
+    c.db.prepare("UPDATE handshakes SET voided_ms=? WHERE event_id=? AND voided_ms IS NULL AND completed_ms IS NULL").bind(c.now, tx.eid), // a handshake still open at the close can never complete
   ]);
   try { // best effort: the Organizer gets the PDF by e-mail straight away; a mail problem never blocks or undoes the publication
     const org = [...st.people.values()].find((p) => p.roles.includes("organizer"));
@@ -1510,7 +1515,7 @@ route("POST", "/api/vote/login", async (c) => {
   c.eventId = eid;
   const ptx = await Tx.load(c, eid); const pst = await ptx.st(); const needTerms = !pst.terms.has("flat:" + flatNo);
   if (needTerms) await requireTerms(c); // before the code is used up
-  const res = await guardedVerify(c, "voter", eid + "|" + flatNo, { store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: eid, purpose: "voter", subject: flatNo, code, nowMs: c.now }, { t1: 10, t2: 100, daily: 60, alert: async () => { const st = await (await Tx.load(c, eid)).st(); const org = [...st.people.values()].find((p) => p.roles.includes("organizer")); if (org) { const ct = await contactOf(c, eid, org.pid); await sendMail(c, ct.email, "Voter sign-in attempts", "Someone is trying to guess a voter code for flat " + flatNo + ". No action is needed unless it was you. Give the voter a new code at the desk.\n"); } } });
+  const res = await guardedVerify(c, "voter", eid + "|" + flatNo, { store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: eid, purpose: "voter", subject: flatNo, code, nowMs: c.now }, { t1: 10, t2: 100, daily: 20, alert: async () => { const st = await (await Tx.load(c, eid)).st(); const org = [...st.people.values()].find((p) => p.roles.includes("organizer")); if (org) { const ct = await contactOf(c, eid, org.pid); await sendMail(c, ct.email, "Voter sign-in attempts", "Someone is trying to guess a voter code for flat " + flatNo + ". No action is needed unless it was you. Give the voter a new code at the desk.\n"); } } });
   if (!res.ok) {
     if (res.lockedNow && !(await published(c, eid))) { const tx = await Tx.load(c, eid).catch(() => null); if (tx) { await tx.add("passcode_locked", { system: true }, { purpose: "voter", subjectKind: "flat", subject: flatNo }); await tx.commit(); } }
     throw err(401, "invalid_code", "That code did not work. Ask the person at the desk for a new one.");
@@ -1595,7 +1600,7 @@ route("POST", "/api/super/request", async (c) => {
 });
 route("POST", "/api/super/verify", async (c) => {
   await rateLimit(c, "super-ver-ip", c.ip, 6, 600);
-  const res = await guardedVerify(c, "super", "platform-super", { store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: "platform", purpose: "super_login", subject: "super", code: typeof c.body.code === "string" ? c.body.code : "", nowMs: c.now }, { t1: 6, t2: 60, daily: 20, alert: async () => { if (c.env.SUPER_EMAIL) await sendMail(c, c.env.SUPER_EMAIL, "Console sign-in attempts", "Someone is trying to guess the console code. No action is needed unless it was you. Ask for a new code to sign in; only a new code will work now.\n", [], "owner"); } });
+  const res = await guardedVerify(c, "super", "platform-super", { store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: "platform", purpose: "super_login", subject: "super", code: typeof c.body.code === "string" ? c.body.code : "", nowMs: c.now }, { t1: 6, t2: 60, daily: 10, alert: async () => { if (c.env.SUPER_EMAIL) await sendMail(c, c.env.SUPER_EMAIL, "Console sign-in attempts", "Someone is trying to guess the console code. No action is needed unless it was you. Ask for a new code to sign in; only a new code will work now.\n", [], "owner"); } });
   if (!res.ok || !c.env.SUPER_EMAIL) throw err(401, "invalid_code", "That code did not work.");
   await sendMail(c, c.env.SUPER_EMAIL, "Console sign-in", `A console sign-in just succeeded (${new Date(c.now).toISOString()}).\n`, [], "owner").catch(() => {});
   return json({ token: await createSession(c, { kind: "super", eventId: null, personId: null, flatNo: null }, 2 * 3600_000) });
@@ -1642,8 +1647,12 @@ route("POST", "/api/internal/unlock", async (c) => {
 });
 /** Staff reset: the Organizer or a Host starts the guess and request counters of a person of THEIR OWN event from zero (audited like every request). If the Organizer is the one locked out, another Host or the owner's break-glass does it. */
 route("POST", "/api/events/:id/people/:pid/unlock", async (c, m) => {
-  const { tx } = await staff(c, m[1]!, "read_contacts"); const st = await tx.st(); if (!st.people.has(m[2]!)) throw err(404, "no_person", "No such person.");
-  const key = tx.eid + "|" + m[2]!; await kvSet(c, "epoch:" + key, String(Number((await kvGet(c, "epoch:" + key)) ?? "0") + 1)); return json({ unlocked: true });
+  const { tx, pid: by } = await staff(c, m[1]!, "read_contacts"); const st = await tx.st(); const target = st.people.get(m[2]!); if (!target) throw err(404, "no_person", "No such person.");
+  // The Organizer is never unlocked by staff (a Host could reset the Organizer for ever): the owner's break-glass does that. Only the GUESS counters are reset, never the code-request budget.
+  if (target.roles.includes("organizer")) throw err(403, "not_allowed", "Only the platform owner can unlock the Organizer.");
+  const key = tx.eid + "|" + m[2]!; await kvSet(c, "epoch:g:" + key, String(Number((await kvGet(c, "epoch:g:" + key)) ?? "0") + 1));
+  try { const ct = await contactOf(c, tx.eid, m[2]!); await sendMail(c, ct.email, "Your sign-in was unlocked", "Your sign-in was unlocked by the event team. If you did not expect this, tell the Organizer.\n"); } catch { /* the access audit still has the reset */ }
+  void by; return json({ unlocked: true });
 });
 route("POST", "/api/internal/anchor", async (c) => {
   if (!c.env.INTERNAL_SECRET || !sameSecret(c.req.headers.get("x-internal-secret"), c.env.INTERNAL_SECRET)) throw err(404, "not_found", "Not found.");
@@ -1658,6 +1667,8 @@ route("POST", "/api/internal/anchor", async (c) => {
 });
 
 // ------------------------------------------------------------------------------------------------ entry point
+/** localhost, 127.0.0.1, ::1 and *.localhost: the only hosts where TEST_MODE may run (it marks events paid on request and keeps login codes in plain text). */
+const isLocalHost = (h: string) => h === "localhost" || h === "127.0.0.1" || h === "[::1]" || h === "::1" || h.endsWith(".localhost");
 export async function handle(req: Request, env: Env, now = Date.now(), ctx?: { waitUntil(p: Promise<unknown>): void }): Promise<Response> {
   const url = new URL(req.url);
   try {
@@ -1666,7 +1677,7 @@ export async function handle(req: Request, env: Env, now = Date.now(), ctx?: { w
     const hit = routes.find((r) => r.method === req.method && r.re.test(url.pathname));
     if (!hit) throw err(404, "not_found", "Not found.");
     // 0.3.9: fail closed. Without PEPPER, MASTER_SECRET, SIGNING_KEY and INTERNAL_SECRET every route that needs them answers 503 (names are logged, never values).
-    if (!/^\/api\/(health|terms|schema|packs)(\/|$)/.test(url.pathname)) { const miss = missingSecrets(env); if (miss.length) { console.error("townhall: missing secrets: " + miss.join(",")); throw err(503, "not_configured", "This service is not available right now. Please try again later."); } if (env.TEST_MODE === "1" && (env.RESEND_API_KEY || /^https:\/\/(?!localhost|127\.|\[::1\])/i.test(env.PUBLIC_ORIGIN ?? ""))) { console.error("townhall: TEST_MODE is on together with a real mail provider: refusing to run"); throw err(503, "not_configured", "This service is not available right now. Please try again later."); } }
+    if (!/^\/api\/(health|terms|schema|packs)(\/|$)/.test(url.pathname)) { const miss = missingSecrets(env); if (miss.length) { console.error("townhall: missing secrets: " + miss.join(",")); throw err(503, "not_configured", "This service is not available right now. Please try again later."); } if (env.TEST_MODE === "1" && (env.RESEND_API_KEY || !isLocalHost(url.hostname) || (!!env.PUBLIC_ORIGIN && !isLocalHost((() => { try { return new URL(env.PUBLIC_ORIGIN!).hostname; } catch { return "bad.invalid"; } })())))) { console.error("townhall: TEST_MODE is on together with a real mail provider: refusing to run"); throw err(503, "not_configured", "This service is not available right now. Please try again later."); } }
     const body = await readBody(req, url.pathname.endsWith("/roll/import") ? 9_000_000 : url.pathname.endsWith("/evidence") ? 400_000 : 65_536);
     const dev = req.headers.get("x-device-id") ?? (url.pathname === "/api/pay/webhook" && req.headers.get("x-razorpay-signature") ? "razorpay-forwarder-0001" : ""); // the webhook is HMAC-signed and has no browser: it needs no device id from the forwarder
     const c: Ctx = { req, env, db: env.DB, now, url, ip: (req.headers.get("cf-connecting-ip") ?? "local").slice(0, 64), body, deviceId: DEVICE_RE.test(dev) ? dev : "", bsid: /^[A-Za-z0-9_-]{8,64}$/.test(req.headers.get("x-browser-session") ?? "") ? req.headers.get("x-browser-session")! : "", bid: /(?:^|;\s*)tw_bid=([0-9a-f]{32})/.exec(req.headers.get("cookie") ?? "")?.[1] ?? "", client: sanitizeClient(req.headers.get("x-client-info")), cf: pickCf(req) };

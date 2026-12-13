@@ -75,7 +75,7 @@ describe("0.3.9 verification: original for the Organizer, masked view for the pu
   test("the public PDF is labelled as the masked public view and carries no sealed digest", async () => {
     const h = await H.make(); const e = await closedWithOfficial(h); const sealed = (h.raw.query("SELECT file_sha256 s FROM reports WHERE event_id=?").get(e.eid) as any).s as string;
     const { handle } = await import("../src/handler");
-    const r = await handle(new Request(`http://x/api/r/${e.eid}/pdf`, { headers: { "cf-connecting-ip": "7.7.7.7" } }), h.env, h.now);
+    const r = await handle(new Request(`http://localhost/api/r/${e.eid}/pdf`, { headers: { "cf-connecting-ip": "7.7.7.7" } }), h.env, h.now);
     expect(r.status).toBe(200); expect(r.headers.get("x-report-sha256")).toBeNull(); expect(r.headers.get("x-townhall-view")).toBe("public-masked"); expect(r.headers.get("content-disposition")).toContain("public-view");
     const txt = new TextDecoder("latin1").decode(new Uint8Array(await r.arrayBuffer()));
     expect(txt).not.toContain(sealed); expect(txt).not.toContain(REAL);

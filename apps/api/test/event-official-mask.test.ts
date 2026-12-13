@@ -65,7 +65,7 @@ describe("a full official name does not appear on the public event page", () => 
         inflight++;
         try {
           const hd = new Headers(init.headers || {}); hd.set("cf-connecting-ip", "10.2.0.1"); hd.set("x-device-id", "officialmask00000001");
-          return await handle(new Request("http://x" + p, { method: init.method || "GET", headers: hd, body: init.body }), w.h.env, w.h.now);
+          return await handle(new Request("http://localhost" + p, { method: init.method || "GET", headers: hd, body: init.body }), w.h.env, w.h.now);
         } finally { inflight--; }
       }
       let f = p.split("?")[0]!; if (/^\/e\//.test(f)) f = "/e/index.html";

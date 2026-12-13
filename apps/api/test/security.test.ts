@@ -468,7 +468,7 @@ describe("platform: payments, mail quota, abuse limits, super console", () => {
   });
 });
 async function fetchAnchor(h: H) {
-  const r = await (await import("../src/handler")).handle(new Request("http://x/api/internal/anchor", { method: "POST", headers: { "x-internal-secret": "tick", "x-device-id": "scheduler-device-000001", "content-type": "application/json" }, body: "{}" }), h.env, h.now);
+  const r = await (await import("../src/handler")).handle(new Request("http://localhost/api/internal/anchor", { method: "POST", headers: { "x-internal-secret": "tick", "x-device-id": "scheduler-device-000001", "content-type": "application/json" }, body: "{}" }), h.env, h.now);
   return { status: r.status, body: await r.json() as any };
 }
 void HOSTP;

@@ -8,8 +8,9 @@ import { maskEmail, maskPhone } from "../../../packages/engine/src";
 import { ApiError, bump, err, sendMail, type Ctx, type Env } from "./core";
 /** Tells the owner (SUPER_EMAIL) that a payment needs attention: ONCE per payment and reason (Razorpay retries do not mail again). A failure to send is written to super_admin_actions, never lost silently. */
 export async function alertOwner(c: Ctx, eventId: string, paymentId: string, reason: string, what: string) {
-  const first = ((await c.db.prepare("INSERT OR IGNORE INTO kv_state(k,v) VALUES(?,?)").bind("alerted:" + paymentId + ":" + reason, String(c.now)).run())?.meta?.changes ?? 0) === 1; if (!first) return;
-  try { if (!c.env.SUPER_EMAIL) throw new Error("no owner address"); await sendMail(c, c.env.SUPER_EMAIL, "A payment needs your attention", what + "\nSee the owner ledger (status held). A held payment was captured by Razorpay but is not accepted: refund it from the Razorpay dashboard, or decide to accept it.\n", [], "owner"); }
+  const key = "alerted:" + paymentId + ":" + reason; if (await c.db.prepare("SELECT 1 x FROM kv_state WHERE k=?").bind(key).first()) return; // already told
+  try { if (!c.env.SUPER_EMAIL) throw new Error("no owner address"); await sendMail(c, c.env.SUPER_EMAIL, "A payment needs your attention", what + "\nSee the owner ledger (status held). A held payment was captured by Razorpay but is not accepted: refund it from the Razorpay dashboard, or decide to accept it.\n", [], "owner");
+    await c.db.prepare("INSERT OR IGNORE INTO kv_state(k,v) VALUES(?,?)").bind(key, String(c.now)).run(); } // marked only AFTER a successful send, so the next delivery or retry tries again
   catch (e) { try { await c.db.prepare("INSERT INTO super_admin_actions(at_ms,actor_hash,action,event_id,reason,log_seq) VALUES(?,?,?,?,?,NULL)").bind(c.now, "system", "alert_mail_failed", eventId, ("payment " + paymentId + ": " + String((e as any)?.code ?? e)).slice(0, 200)).run(); } catch { /* the owner ledger still shows the held payment */ } }
 }
 

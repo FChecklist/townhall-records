@@ -177,7 +177,7 @@ describe("the final report as a PDF for the Returning Officer", () => {
 
 async function fetchPdf(h: H, eid: string) {
   const { handle } = await import("../src/handler");
-  const r = await handle(new Request(`http://x/api/r/${eid}/pdf`, { headers: { "cf-connecting-ip": "7.7.7.7" } }), h.env, h.now);
+  const r = await handle(new Request(`http://localhost/api/r/${eid}/pdf`, { headers: { "cf-connecting-ip": "7.7.7.7" } }), h.env, h.now);
   const bytes = new Uint8Array(await r.arrayBuffer()); return { status: r.status, type: r.headers.get("content-type"), sha: r.headers.get("x-pdf-sha256"), bytes };
 }
 
@@ -186,7 +186,7 @@ describe("the report is published within 120 seconds of the end, and a published
     const h = await H.make(); h.now = T - DAY; const s = sched(T);
     const e = await liveElection(h, { candidates: ["Asha", "Bimal"] }, 3, { schedule: s, scheduledMs: undefined });
     const id = await e.ids(); await e.vote("A-101", { choices: [id.Asha!] });
-    const tick = async (now: number) => { h.now = now; const { handle } = await import("../src/handler"); const r = await handle(new Request("http://x/api/internal/tick", { method: "POST", headers: { "x-internal-secret": "tick", "x-device-id": "scheduler-device-000001", "content-type": "application/json" }, body: "{}" }), h.env, now); return (await r.json()) as any; };
+    const tick = async (now: number) => { h.now = now; const { handle } = await import("../src/handler"); const r = await handle(new Request("http://localhost/api/internal/tick", { method: "POST", headers: { "x-internal-secret": "tick", "x-device-id": "scheduler-device-000001", "content-type": "application/json" }, body: "{}" }), h.env, now); return (await r.json()) as any; };
     expect((await tick(s.end.atMs - 1000)).closed).toBe(0);
     expect(h.count("SELECT COUNT(*) c FROM reports")).toBe(0);
     const out = await tick(s.end.atMs + 30_000); expect(out.closed).toBe(1);
@@ -203,7 +203,7 @@ describe("the report is published within 120 seconds of the end, and a published
     const off = await liveElection(h, { candidates: ["Asha", "Bimal"] }, 3, { schedule: s, setOptions: { auto_publish: false } });
     const on = await liveElection(h, { candidates: ["Asha", "Bimal"] }, 3, { schedule: s });
     const { handle } = await import("../src/handler");
-    const r = await handle(new Request("http://x/api/internal/tick", { method: "POST", headers: { "x-internal-secret": "tick", "x-device-id": "scheduler-device-000001", "content-type": "application/json" }, body: "{}" }), h.env, s.end.atMs + 30_000);
+    const r = await handle(new Request("http://localhost/api/internal/tick", { method: "POST", headers: { "x-internal-secret": "tick", "x-device-id": "scheduler-device-000001", "content-type": "application/json" }, body: "{}" }), h.env, s.end.atMs + 30_000);
     const out = (await r.json()) as any;
     expect(out.events).toEqual([on.eid]); // only the event that left the box ticked
     expect(h.raw.query("SELECT COUNT(*) c FROM reports WHERE event_id=?").get(off.eid)).toEqual({ c: 0 });

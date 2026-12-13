@@ -231,7 +231,7 @@ describe("printed ballot papers with unique QR codes", () => {
     for (const t of ["paper_serials", "paper_marks"]) { expect(() => h.raw.query(`UPDATE ${t} SET event_id=event_id`).run()).toThrow(/append-only/); expect(() => h.raw.query(`DELETE FROM ${t}`).run()).toThrow(/append-only/); }
     expect(() => h.raw.query("INSERT INTO paper_serials VALUES('bp_eeeeeeeeeeee',?,?,1,'official')").run(e.eid, e.pointId)).toThrow(/published/);
     expect((await h.call("GET", `/api/r/${e.eid}`)).text).toContain("Paper ballots: 1 issued, 1 counted");
-    const pdf = new TextDecoder("latin1").decode(new Uint8Array(await (await (await import("../src/handler")).handle(new Request(`http://x/api/r/${e.eid}/pdf`), h.env, h.now)).arrayBuffer())); expect(pdf).toContain("%PDF");
+    const pdf = new TextDecoder("latin1").decode(new Uint8Array(await (await (await import("../src/handler")).handle(new Request(`http://localhost/api/r/${e.eid}/pdf`), h.env, h.now)).arrayBuffer())); expect(pdf).toContain("%PDF");
   });
 });
 
@@ -253,6 +253,7 @@ describe("0.3.9 audit G: handshake links after the event is closed", () => {
     h.device = VOTER_DEV; await ok(h.call("GET", `/api/h/${pending.body.token}`)); // opened before the close, never finished
     const done = await checkIn(h, e, "A-101", VOTER2_DEV);
     h.device = OFFICER_DEV; expect((await h.call("POST", `/api/events/${e.eid}/close`, {}, e.org)).status).toBe(200);
+    expect((h.raw.query("SELECT voided_ms v FROM handshakes WHERE id=?").get(pending.body.handshakeId) as any).v).not.toBeNull(); // the close voided the handshake that was still open
     const n0 = h.count("SELECT COUNT(*) c FROM log_entries WHERE event_id=?", e.eid);
     h.device = VOTER2_DEV; const re = await h.call("GET", `/api/h/${done.hs.token}`); expect(re.status).toBe(200); expect(re.body.resume).toBe(true);
     h.device = VOTER_DEV; const cf = await h.call("POST", `/api/h/${pending.body.token}/confirm`, { code: pending.body.monitorCode }); expect(cf.status).toBe(409); expect(cf.body.error).toBe("event_closed");

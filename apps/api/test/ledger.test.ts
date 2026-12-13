@@ -21,7 +21,7 @@ function central(o: { orderFails?: boolean; verify?: (b: any) => any } = {}): Se
 const live = () => H.make({ PAY_SERVICE_KEY: KEY, PAY_SITE: SITE, RAZORPAY_WEBHOOK_SECRET: HOOK, OWNER_LEDGER_KEY: "owner-ledger-key" });
 const hex = async (secret: string, data: string) => { const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]); return Array.from(new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(data))), (x) => x.toString(16).padStart(2, "0")).join(""); };
 async function hook(h: H, ev: any, o: { evId?: string; secret?: string } = {}) {
-  const raw = JSON.stringify({ created_at: Math.floor(h.now / 1000), ...ev }); /* event time follows the harness clock, never the real one */ const r = await handle(new Request("http://x/api/pay/webhook", { method: "POST", headers: { "content-type": "application/json", "x-razorpay-signature": await hex(o.secret ?? HOOK, raw), "x-razorpay-event-id": o.evId ?? "evt_" + Math.random().toString(16).slice(2), "x-device-id": "central-forwarder-0001" }, body: raw }), h.env, h.now);
+  const raw = JSON.stringify({ created_at: Math.floor(h.now / 1000), ...ev }); /* event time follows the harness clock, never the real one */ const r = await handle(new Request("http://localhost/api/pay/webhook", { method: "POST", headers: { "content-type": "application/json", "x-razorpay-signature": await hex(o.secret ?? HOOK, raw), "x-razorpay-event-id": o.evId ?? "evt_" + Math.random().toString(16).slice(2), "x-device-id": "central-forwarder-0001" }, body: raw }), h.env, h.now);
   return { status: r.status, body: (await r.json().catch(() => ({}))) as any };
 }
 const payEntity = (o: any, over: any = {}) => ({ id: "pay_rzp1", order_id: o.orderId, amount: 49900, currency: "INR", status: "captured", method: "upi", vpa: "buyer@okbank", email: "buyer@example.org", contact: "+919812345678", fee: 1178, tax: 180, international: false, acquirer_data: { rrn: "123456789012" }, notes: { payment_ref: o.paymentId, txn_id: o.txnId }, ...over });
@@ -86,13 +86,13 @@ describe("ledger C for the owner, and the summary sent to ledger B", () => {
   test("owner ledger needs the owner key; shows ledger path, attempts, refunds, fee, tax and net; masked payer only", async () => {
     central(); const h = await live(); const e = await newEvent(h); const p = (await h.call("POST", `/api/events/${e.eid}/pay`, {}, e.org)).body; await hook(h, ev("payment.captured", payEntity(p)));
     expect((await h.call("GET", "/api/owner/ledger")).status).toBe(404); expect((await h.call("GET", "/api/owner/ledger", undefined, "wrong")).status).toBe(404);
-    const call = await handle(new Request("http://x/api/owner/ledger", { headers: { authorization: "Bearer owner-ledger-key", "x-device-id": "owner-device-000001" } }), h.env, h.now); const b: any = await call.json();
+    const call = await handle(new Request("http://localhost/api/owner/ledger", { headers: { authorization: "Bearer owner-ledger-key", "x-device-id": "owner-device-000001" } }), h.env, h.now); const b: any = await call.json();
     expect(b.ledger).toBe("C"); expect(b.rows.length).toBe(1); expect(b.rows[0]).toMatchObject({ ledgerPath: `razorpay / IT Services / ${SITE} / sales / event`, status: "paid", amount_minor: 49900, net_minor: 49900 - 1178 - 180, txn_id: p.txnId });
     expect(JSON.stringify(b)).not.toContain("buyer@example.org"); expect(JSON.stringify(b)).not.toContain("9812345678");
   });
   test("the scheduler sends this month's totals to the central service (site-summary)", async () => {
     const seen = central(); const h = await live(); const e = await newEvent(h); const p = (await h.call("POST", `/api/events/${e.eid}/pay`, {}, e.org)).body; await hook(h, ev("payment.captured", payEntity(p)));
-    const r = await handle(new Request("http://x/api/internal/tick", { method: "POST", headers: { "x-internal-secret": "tick", "x-device-id": "scheduler-device-000001", "content-type": "application/json" }, body: "{}" }), h.env, h.now); const b: any = await r.json();
+    const r = await handle(new Request("http://localhost/api/internal/tick", { method: "POST", headers: { "x-internal-secret": "tick", "x-device-id": "scheduler-device-000001", "content-type": "application/json" }, body: "{}" }), h.env, h.now); const b: any = await r.json();
     expect(b.summariesSent).toBeGreaterThanOrEqual(1); const s = seen.summaries.find((x) => x.revenue_minor === 49900)!; expect(s).toMatchObject({ site: SITE, currency: "INR", paid_count: 1, fee_minor: 1178, tax_minor: 180, refunded_minor: 0 }); expect(s.period_key).toMatch(/^\d{4}-\d{2}$/);
   });
   test("a postponement fee is a payment through the same path (plan reschedule_meeting, half the price)", async () => {
@@ -109,7 +109,8 @@ describe("ledger C for the owner, and the summary sent to ledger B", () => {
 });
 describe("the Grievance Officer", () => {
   test("is Rajat Agarwal, reachable through the privacy form, with the e-mail the deployment sets", async () => {
-    const h = await H.make({ GRIEVANCE_EMAIL: "grievance@example.org" }); const r = await h.call("GET", "/api/privacy/officer"); expect(r.body).toMatchObject({ grievanceOfficer: "Rajat Agarwal", email: "grievance@example.org", answerWithin: "30 days" });
+    const h = await H.make({ GRIEVANCE_NAME: "Rajat Agarwal", GRIEVANCE_EMAIL: "grievance@example.org" }); const r = await h.call("GET", "/api/privacy/officer"); expect(r.body).toMatchObject({ grievanceOfficer: "Rajat Agarwal", configured: true, email: "grievance@example.org", answerWithin: "30 days" });
+    const h2 = await H.make({ GRIEVANCE_EMAIL: "grievance@example.org" }); const r2 = await h2.call("GET", "/api/privacy/officer"); expect(r2.body.configured).toBe(false); expect(r2.body.grievanceOfficer).not.toContain("Rajat"); // no person is named until the deploy sets GRIEVANCE_NAME
     expect((await h.call("GET", "/api/terms")).text).toContain("Grievance Officer for personal data is Rajat Agarwal");
   });
 });
@@ -220,6 +221,19 @@ describe("0.3.9: the owner is mailed once per held checkout, however often Razor
     h.raw.exec(`INSERT INTO reports(event_id,rev,file_sha256,sig,head_seq,head_hash,html,published_ms) VALUES('${e.eid}',1,'x','x',1,'x','<html></html>',1)`);
     const body = { razorpay_order_id: "order_stub1", razorpay_payment_id: "pay_rzp1", razorpay_signature: "abcdefghij" };
     await h.call("POST", `/api/pay/link/${t}/verify`, body); await h.call("POST", `/api/pay/link/${t}/verify`, body);
+    expect((h.raw.query("SELECT subject FROM mail_outbox WHERE subject LIKE 'A payment needs%'").all() as any[]).length).toBe(1);
+  });
+});
+
+describe("0.3.9 audit H: an owner alert that could not be sent is tried again", () => {
+  test("owner pool used up: nothing mailed and a failure row; later the same capture delivered again mails the owner once", async () => {
+    central(); const h = await H.make({ PAY_SERVICE_KEY: KEY, PAY_SITE: SITE, RAZORPAY_WEBHOOK_SECRET: HOOK, OWNER_LEDGER_KEY: "owner-ledger-key", MAIL_DAILY_LIMIT: "20", MAIL_OWNER_RESERVE: "5" }); const e = await newEvent(h); const p = (await h.call("POST", `/api/events/${e.eid}/pay`, {}, e.org)).body;
+    h.raw.exec(`INSERT INTO reports(event_id,rev,file_sha256,sig,head_seq,head_hash,html,published_ms) VALUES('${e.eid}',1,'x','x',1,'x','<html></html>',1)`);
+    const day = new Date(h.now).toISOString().slice(0, 10); h.raw.exec(`INSERT INTO mail_counter(day,provider,n) VALUES('${day}','outbox:owner',5) ON CONFLICT(day,provider) DO UPDATE SET n=5`);
+    await hook(h, ev("payment.captured", payEntity(p)));
+    expect((h.raw.query("SELECT subject FROM mail_outbox WHERE subject LIKE 'A payment needs%'").all() as any[]).length).toBe(0); expect((h.raw.query("SELECT COUNT(*) c FROM super_admin_actions WHERE action='alert_mail_failed'").get() as any).c).toBe(1);
+    h.raw.exec(`UPDATE mail_counter SET n=0 WHERE provider='outbox:owner'`);
+    await hook(h, ev("payment.captured", payEntity(p))); await hook(h, ev("payment.captured", payEntity(p)));
     expect((h.raw.query("SELECT subject FROM mail_outbox WHERE subject LIKE 'A payment needs%'").all() as any[]).length).toBe(1);
   });
 });

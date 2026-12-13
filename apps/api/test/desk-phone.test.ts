@@ -40,7 +40,7 @@ async function open(h: H, path: string, opts: { session?: Record<string, unknown
       try {
         const hd = new Headers(init.headers || {}); hd.set("cf-connecting-ip", "10.1." + (ipn % 250) + "." + (++ipn % 250));
         if (!hd.get("x-device-id")) hd.set("x-device-id", "uidevice" + String(counter).padStart(8, "0"));
-        return await handle(new Request("http://x" + p, { method: init.method || "GET", headers: hd, body: init.body }), h.env, h.now);
+        return await handle(new Request("http://localhost" + p, { method: init.method || "GET", headers: hd, body: init.body }), h.env, h.now);
       } finally { inflight--; }
     }
     let f = p.split("?")[0]!; for (const [re, to] of REWRITES) if (re.test(f)) { f = to; break; }
