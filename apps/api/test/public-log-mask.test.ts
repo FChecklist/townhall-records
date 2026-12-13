@@ -16,16 +16,16 @@ describe("public log: officials masked on output, stored chain unchanged (0.3.9)
   test("official_set names are masked in a copy; the input entries are not changed", () => {
     const input = [entry(RAW), other];
     const out = maskOfficialEntries(input);
-    expect(out[0].entry.payload.name).toBe(maskName(RAW));
-    expect(out[0].entry.payload.name).not.toContain("Kumar");
-    expect(input[0].entry.payload.name).toBe(RAW);
+    expect(out[0]!.entry.payload.name).toBe(maskName(RAW));
+    expect(out[0]!.entry.payload.name).not.toContain("Kumar");
+    expect(input[0]!.entry.payload.name).toBe(RAW);
   });
 
   test("hash and signature are kept as stored (no re-seal)", () => {
     const out = maskOfficialEntries([entry(RAW)]);
-    expect(out[0].hash).toBe("h1");
-    expect(out[0].sig).toBe("s1");
-    expect(out[0].entry.seq).toBe(1);
+    expect(out[0]!.hash).toBe("h1");
+    expect(out[0]!.sig).toBe("s1");
+    expect(out[0]!.entry.seq).toBe(1);
   });
 
   test("other entries are returned as they are", () => {
