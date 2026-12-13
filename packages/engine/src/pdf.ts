@@ -116,7 +116,8 @@ export async function renderReportPdf(data: EmbeddedData, seal: Seal | null, opt
       d.text(`${p.voted.length} of ${m.attendance.present} present flats voted: ${p.voted.join(", ") || "none"}`, { size: 9, indent: 6 });
     }
     const t = p.tally;
-    if (t && !p.countsHidden) {
+    if (t && t.withheld) d.text(`${t.ballots} secret ballot(s) cast. Too few to show a result without showing how people voted, so no counts and no outcome are published for this point.`, { size: 8.5, indent: 6 });
+    if (t && !p.countsHidden && !t.withheld) {
       d.row(["Option ID", "Option", "Ticked (yes)", "Not ticked (no)", "Weight", "Vote %"], [92, 150, 66, 76, 54, 52], { font: "F2", size: 8 });
       for (const o of t.options) d.row([o.option, p.labels[o.option] ?? o.option, String(o.count), String(o.notSelected), String(o.weight), pct(o.percentBp)], [92, 150, 66, 76, 54, 52], { size: 8 });
       if (t.majority) d.text(`Counted on ${t.majority.basis} (${t.majority.base}); needs ${t.majority.num}/${t.majority.den}${t.majority.strict ? " (more than)" : ""}. Result: ${t.outcome.replace(/_/g, " ").toUpperCase()}`, { font: "F2", size: 9, indent: 6 });

@@ -8,7 +8,7 @@ import { defaultBallotDesign, normalizeBallotDesign } from "./ballot";
 import { roleCounts, roleLimitProblem } from "./attendance";
 import { describeAction, OFFICIAL_GROUP_IDS, REASON_IDS, postponeQuote, type Outcome, type PostponePhase } from "./lifecycle";
 import { defaultSchedule, validateSchedule, type Schedule } from "./schedule";
-import { aggregate, computeQuorum, effectiveWeight, tallyAgg, type Aggregate, type Flat, type PointDef, type PointTally, type QuorumResult } from "./tally";
+import { aggregate, computeQuorum, effectiveWeight, secretMin, tallyAgg, type Aggregate, type Flat, type PointDef, type PointTally, type QuorumResult } from "./tally";
 
 export type EventStatus = "setup" | "agenda_published" | "live" | "postponed" | "closed" | "suspended";
 export type Role = "organizer" | "host" | "attendance_officer";
@@ -84,6 +84,7 @@ export function aggregateFor(s: EventState, pr: PointRun): Aggregate {
   const seal = s.seals.get(pr.def.pointId);
   if (pr.def.secret) {
     if (!seal) return { n: 0, castWeight: 0, perOption: Object.fromEntries(pr.def.options.map((o) => [o, { weight: 0, count: 0 }])), split: null };
+    if (seal.n < secretMin(rules)) return { n: seal.n, castWeight: seal.castWeight, perOption: Object.fromEntries(pr.def.options.map((o) => [o, { weight: 0, count: 0 }])), split: null, withheld: true }; // below the minimum: turnout only, whatever the entry says
     return { n: seal.n, castWeight: seal.castWeight, perOption: seal.counts, split: seal.split };
   }
   const led = s.ledger.get(pr.def.pointId) ?? new Map();
@@ -270,6 +271,7 @@ export async function replayLog(entries: SignedEntry[]): Promise<EventState> {
           if (p.castWeight > wsum) bad(seq, "ballot box weight is more than the flats that voted can have");
         } else if (p.castWeight !== wsum) bad(seq, "ballot box weight does not match the flats that voted");
         if ((p.receipts as string[]).length !== p.n) bad(seq, "receipt list length does not match");
+        if (pt.def.secret && p.n < secretMin(rules) && (Object.values((p.counts ?? {}) as Record<string, { weight: number; count: number }>).some((v) => v.weight !== 0 || v.count !== 0) || p.split)) bad(seq, "counts were published for a secret box below the minimum"); // a box this small would show how a flat voted
         s.seals.set(p.pointId, { n: p.n, receipts: p.receipts, counts: p.counts, castWeight: p.castWeight, digest: p.digest, split: p.split ?? null, paper }); break;
       }
       case "result_computed": {

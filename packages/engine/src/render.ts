@@ -49,7 +49,8 @@ function pointHtml(m: ReportModel, p: ReportModel["points"][number]): string {
   if (p.kind !== "discussion" && p.state !== "pending") {
     h += `<p><b>${p.voted.length}</b> of <b>${m.attendance.present}</b> present flats have voted${p.voted.length ? ": " + p.voted.map(esc).join(", ") : ""}</p>`;
     if (p.countsHidden) h += `<p class="note">Totals appear when voting on this secret ballot closes.</p>`;
-    if (t && !p.countsHidden) {
+    if (t && t.withheld) h += `<p class="note" data-testid="withheld">${t.ballots} secret ballot${t.ballots === 1 ? "" : "s"} cast. Too few to show a result without showing how people voted, so no counts and no outcome are published for this point.</p>`;
+    if (t && !p.countsHidden && !t.withheld) {
       h += `<table><tr><th data-i18n="th.option">Option</th><th data-i18n="th.ticked">Ticked = yes</th><th data-i18n="th.notTicked">Not ticked = no</th><th data-i18n="th.weight">Weight</th><th data-i18n="th.votePct">Vote %</th></tr>` + t.options.map((o) => `<tr><td>${L(o.option)} <small class="mono">${esc(o.option)}</small></td><td>${o.count}</td><td>${o.notSelected}</td><td>${o.weight}</td><td>${bp(o.percentBp)}</td></tr>`).join("") + "</table>";
       if (t.ranking) h += `<p><b>Ranking</b> (ties share a rank): ${t.ranking.map((r) => `${r.rank}. ${L(r.option)} (${r.count})${r.tied ? " tie" : ""}`).join(" | ")}</p>`;
       if (t.assignment?.seats) h += `<p><b>By rank (for the Returning Officer to confirm):</b> ${t.assignment.seats.map((x) => `${esc(x.seat)}: ${x.option ? L(x.option) : "-"}${x.tied ? " (tie)" : ""}`).join(" | ")}${t.assignment.needsReturningOfficer ? ` <span class="warn">A tie needs the Returning Officer.</span>` : ""}</p>`;

@@ -19,7 +19,7 @@ export async function sealBoxPayload(s: EventState, pointId: string, box: BoxBal
   const agg = aggregate(pt.def, rows, rules);
   const receipts = box.map((b) => b.receipt).sort();
   const lines = box.map((b) => `${b.receipt}|${[...b.choices].sort().join(",")}|${b.weight}`).sort();
-  const digest = await sha256Hex(lines.join("\n"));
+  const digest = await sha256Hex(agg.withheld ? receipts.join("\n") : lines.join("\n")); // a box below the minimum is fingerprinted by its receipts only: the lines hold the choices, and with a few ballots they could be guessed from the fingerprint
   return { pointId, n: agg.n, castWeight: agg.castWeight, receipts, counts: agg.perOption as unknown as Json, split: (agg.split ?? null) as unknown as Json, digest };
 }
 

@@ -132,3 +132,35 @@ describe("0.3.9 audit F1: signing in after the report is published", () => {
     expect((await h.call("POST", "/api/super/verify", { code: h.codeFor("owner@platform.example") }, undefined, "3.3.3.4")).status).toBe(200);
   });
 });
+
+describe("0.3.9 X-01: a secret point with too few ballots publishes turnout only", () => {
+  const run = async (nVoters: number) => {
+    const h = await H.make({ SECRET_MIN_ROLL: "0" }); const e = await setup(h, { flats: 6, secret: true }); const off = await appointVerified(h, e, OFFP, "attendance_officer");
+    await h.call("POST", `/api/events/${e.eid}/agenda/publish`, {}, e.org); await h.call("POST", `/api/events/${e.eid}/start`, {}, e.org);
+    for (let i = 0; i < 6; i++) await h.call("POST", `/api/events/${e.eid}/attendance`, { flatNo: `A-${101 + i}`, attendeeName: "Owner " + i, mode: "physical", method: "visual" }, off.token);
+    expect((await h.call("POST", `/api/events/${e.eid}/points/${e.pointId}/open`, { minutes: 20 }, e.org)).status).toBe(200);
+    for (let i = 0; i < nVoters; i++) { const flat = `A-${101 + i}`; const c = await h.call("POST", `/api/events/${e.eid}/passcodes/voter`, { flatNo: flat }, off.token); const l = await h.call("POST", "/api/vote/login", { eventId: e.eid, flatNo: flat, code: c.body.code, turnstile: "test-ok" }); expect((await h.call("POST", "/api/vote/cast", { pointId: e.pointId, choices: ["yes"] }, l.body.token)).status).toBe(201); }
+    expect((await h.call("POST", `/api/events/${e.eid}/close`, {}, e.org)).status).toBe(200);
+    return { h, e };
+  };
+  const entry = (log: any[], type: string) => log.find((x) => x.entry.type === type)?.entry.payload;
+  test("one ballot: no per-option count, no weight, no outcome and no choice in the log, the page or the answer; the record still verifies", async () => {
+    (globalThis as { AOA_SECRET_MIN?: number }).AOA_SECRET_MIN = 5;
+    try {
+      const { h, e } = await run(1); const pk = (await h.call("GET", "/api/pubkey")).body.publicKey; const data = (await h.call("GET", `/api/r/${e.eid}/data`)).body;
+      const sealed = entry(data.log, "ballot_box_sealed"), result = entry(data.log, "result_computed");
+      expect(sealed.n).toBe(1); expect(Object.values(sealed.counts as Record<string, { weight: number; count: number }>).every((v) => v.weight === 0 && v.count === 0)).toBe(true); expect(sealed.split).toBeNull();
+      expect(result.tally).toMatchObject({ withheld: true, ballots: 1, options: [], majority: null }); expect(JSON.stringify(result)).not.toContain("carried");
+      const page = (await h.call("GET", `/api/r/${e.eid}`)).text; expect(page).toContain('data-testid="withheld"');
+      const orig = await h.call("GET", `/api/events/${e.eid}/report/original`, undefined, e.org); expect((await verifyReportHtml(orig.text, { publicKey: pk })).ok).toBe(true);
+      expect((await h.call("GET", `/api/r/${e.eid}/check`)).body.ok).toBe(true);
+    } finally { (globalThis as { AOA_SECRET_MIN?: number }).AOA_SECRET_MIN = 0; }
+  });
+  test("five ballots: the counts are published as before", async () => {
+    (globalThis as { AOA_SECRET_MIN?: number }).AOA_SECRET_MIN = 5;
+    try {
+      const { h, e } = await run(5); const data = (await h.call("GET", `/api/r/${e.eid}/data`)).body; const sealed = entry(data.log, "ballot_box_sealed"), result = entry(data.log, "result_computed");
+      expect(sealed.counts.yes).toMatchObject({ count: 5 }); expect(result.tally.withheld).toBeUndefined(); expect(result.tally.outcome).toBe("carried");
+    } finally { (globalThis as { AOA_SECRET_MIN?: number }).AOA_SECRET_MIN = 0; }
+  });
+});

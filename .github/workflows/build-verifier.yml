@@ -1,0 +1,20 @@
+# Builds the browser verifier bundle with the SAME bun version CI uses and offers the two generated files as an artifact.
+# Run by hand (workflow_dispatch) after a change to the engine; commit the two files it produces.
+name: build-verifier
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.4"
+      - run: bun install --frozen-lockfile
+      - run: bun run scripts/build-verifier.ts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verifier
+          path: |
+            packages/engine/src/verifier.generated.ts
+            apps/api/public/assets/verifier.js

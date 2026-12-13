@@ -87,11 +87,15 @@ export interface Assignment {
   selected: string[] | null; tieAtCutoff: boolean; needsReturningOfficer: boolean;
 }
 /** Aggregated ballots: all that is ever published for a secret point (no per-ballot weights, so a unique weight cannot reveal a flat). */
-export interface Aggregate { n: number; castWeight: number; perOption: Record<string, { weight: number; count: number }>; split: { official: Record<string, number>; proxy: Record<string, number> } | null }
+export interface Aggregate { n: number; castWeight: number; perOption: Record<string, { weight: number; count: number }>; split: { official: Record<string, number>; proxy: Record<string, number> } | null; /** a secret box below the minimum: only the turnout is known, never a count, a weight or a choice */ withheld?: boolean }
+/** Fewest ballots a SECRET point needs before any per-option count is published (rule smallCell.threshold, default 5). A test can set globalThis.AOA_SECRET_MIN; production never does. */
+export const secretMin = (rs: RuleSet): number => { const g = (globalThis as { AOA_SECRET_MIN?: unknown }).AOA_SECRET_MIN; return typeof g === "number" ? g : Number(rs.params["smallCell.threshold"] ?? 5); };
 export interface PointTally {
   pointId: string; kind: PointDef["kind"]; ballots: number; castWeight: number; presentWeight: number; totalWeight: number;
   options: OptionTally[]; turnoutBp: number;
   outcome: "carried" | "not_carried" | "tie" | "counted";
+  /** secret point with fewer ballots than the minimum: turnout only, no options, no counts, no outcome */
+  withheld?: boolean;
   majority: { num: number; den: number; strict: boolean; basis: string; base: number } | null;
   leaders: string[] | null;
   ranking: RankRow[] | null; assignment: Assignment | null;
@@ -102,6 +106,7 @@ export function aggregate(p: PointDef, ballots: BallotRow[], rs: RuleSet): Aggre
   const per: Aggregate["perOption"] = {};
   for (const o of p.options) per[o] = { weight: 0, count: 0 };
   let cast = 0;
+  if (p.secret && ballots.length < secretMin(rs)) { for (const b of ballots) cast += b.weight; return { n: ballots.length, castWeight: cast, perOption: per, split: null, withheld: true }; } // too few ballots to hide who voted how: turnout only
   for (const b of ballots) { cast += b.weight; for (const c of b.choices) { const e = (per[c] ??= { weight: 0, count: 0 }); e.weight += b.weight; e.count += 1; } }
   // small-cell rule: official/proxy split only when each side meets the threshold
   const thr = (rs.params["smallCell.threshold"] as number) ?? 5;
@@ -117,6 +122,7 @@ export function aggregate(p: PointDef, ballots: BallotRow[], rs: RuleSet): Aggre
 
 /** Tallies one point from aggregates. Elections never name a winner unless the pack parameter says so. */
 export function tallyAgg(p: PointDef, agg: Aggregate, rs: RuleSet, presentWeight: number, totalWeight: number): PointTally {
+  if (agg.withheld) return { pointId: p.pointId, kind: p.kind, ballots: agg.n, castWeight: agg.castWeight, presentWeight, totalWeight, options: [], turnoutBp: bp(agg.castWeight, presentWeight || totalWeight), outcome: "counted", majority: null, leaders: null, ranking: null, assignment: null, split: null, withheld: true };
   const options = p.options.map((o) => ({ option: o, weight: agg.perOption[o]?.weight ?? 0, count: agg.perOption[o]?.count ?? 0, percentBp: bp(agg.perOption[o]?.weight ?? 0, agg.castWeight), notSelected: agg.n - (agg.perOption[o]?.count ?? 0) }));
   const base = { pointId: p.pointId, kind: p.kind, ballots: agg.n, castWeight: agg.castWeight, presentWeight, totalWeight, options, turnoutBp: bp(agg.castWeight, presentWeight || totalWeight) };
   const split = agg.split;
