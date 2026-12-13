@@ -271,6 +271,8 @@ export async function loadEntries(db: D1, eid: string): Promise<SignedEntry[]> {
 }
 
 /** One atomic write: new log entries (each signed on top of the previous) + the record rows that belong to them, in a single D1 batch. */
+/** audit AG2: flat numbers written to the log (the roll, a check-in ...) are not free text: they are checked by flatStr and are allowed through the phone scan, so a roll with a flat numbered 7000123456 saves. */
+const flatNumbersIn = (p: any): string[] => { const out: string[] = []; if (p && typeof p === "object") { if (typeof p.flatNo === "string") out.push(p.flatNo); if (typeof p.subject === "string" && p.subjectKind === "flat") out.push(p.subject); if (Array.isArray(p.flats)) for (const f of p.flats) if (f && typeof f.flatNo === "string") out.push(f.flatNo); if (Array.isArray(p.refs)) for (const r of p.refs) if (typeof r === "string" && r.startsWith("f:")) out.push(r.slice(2)); } return out.filter((x) => x.length > 0); };
 export class Tx {
   entries: SignedEntry[]; stmts: D1Stmt[] = []; state!: EventState; private dirty = true;
   constructor(public c: Ctx, public eid: string, entries: SignedEntry[]) { this.entries = entries; }
@@ -286,7 +288,7 @@ export class Tx {
   async add(type: string, actor: Actor, payload: Record<string, Json>, rows: (seq: number) => D1Stmt[] = () => []): Promise<SignedEntry> {
     // every entry carries a keyed fingerprint of the IP address and device that caused it (never the values; includes eid+seq so entries cannot be linked to each other publicly)
     if (this.c.deviceId) payload = { ...payload, acc: await hmacHex(this.c.env.PEPPER, ["acc", this.eid, this.nextSeq, this.c.ip, this.c.deviceId].join("|")) };
-    const se = await appendEntry({ eid: this.eid, prev: this.entries.at(-1) ?? null, type, actor, payload, ts: this.c.now, privateKey: this.c.env.SIGNING_KEY, scanAllow: this.allow() });
+    const se = await appendEntry({ eid: this.eid, prev: this.entries.at(-1) ?? null, type, actor, payload, ts: this.c.now, privateKey: this.c.env.SIGNING_KEY, scanAllow: [...this.allow(), ...flatNumbersIn(payload)] });
     this.entries.push(se); this.dirty = true;
     this.stmts.push(insertEntry(this.c.db, se), ...rows(se.entry.seq));
     return se;

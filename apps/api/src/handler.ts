@@ -617,7 +617,7 @@ route("POST", "/api/events/:id/attendance/photo", async (c, m) => {
   const nl = num(Number((c.cf as any)?.latitude)), nn = num(Number((c.cf as any)?.longitude)); const net = nl !== null && nn !== null ? { lat: nl, lon: nn } : null;
   const capturedMs = num(c.body.capturedAtMs); const flags = geoFlags(client, net, capturedMs, c.now);
   const sha = await sha256Hex(bytes as Bytes); const ct = await aesEncrypt((await subjectKey(c, tx.eid, "f:" + flatNo, true))!, raw, tx.eid + "|photo|" + sha);
-  const checks = c.body.checks && typeof c.body.checks === "object" ? Object.fromEntries(Object.entries(c.body.checks).filter(([, v]) => typeof v === "boolean").slice(0, 12)) : null;
+  const checks = c.body.checks && typeof c.body.checks === "object" ? Object.fromEntries(Object.entries(c.body.checks).filter(([k, v]) => typeof v === "boolean" && ATTENDANCE_CHECKS.some((x) => x.id === k)).slice(0, 12)) : null;
   await tx.add("evidence_filed", ENTRY_ACTOR(st, pid), { flatNo, kind: "photo", sha256: sha, size: bytes.length, capturedMs, hasLocation: !!client, flags, by: pid } as any, (seq) => [
     c.db.prepare("INSERT INTO attendance_evidence(event_id,flat_no,kind,mime,sha256,size,ct,captured_ms,server_ms,lat,lon,accuracy_m,geo_error,net_lat,net_lon,flags,consent,checks_json,by_pid,log_seq) VALUES(?,?,'photo',?,?,?,?,?,?,?,?,?,?,?,?,?,1,?,?,?)")
       .bind(tx.eid, flatNo, mime, sha, bytes.length, ct, capturedMs, c.now, client?.lat ?? null, client?.lon ?? null, client?.accuracyM ?? null, optStr(c.body.geoError, "geoError", 80) || null, net?.lat ?? null, net?.lon ?? null, flags.join(","), checks ? JSON.stringify(checks) : null, pid, seq)]);

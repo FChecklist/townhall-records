@@ -36,6 +36,13 @@ Second round (coordinator audit A on c95a3c1, 13 Dec 2026):
 - Not changed: free-text fields of an official (designation, authority, note, group label) are published as typed; the Organizer must not type a name there.
 - Weak static-wiring tests were replaced by behaviour tests.
 
+Thirty-eighth round (coordinator audit AG2, 14 Dec 2026):
+- Owner ruling applied: "with the member present" stays on the attendance line and the note under it only. Each check-in row now reads "ID (type) seen by <officer>" (or the no-ID variant) and no longer repeats a presence claim. The site sample ("Home 204 checked in", "Checked in at the door") is a sample record that makes no verification claim and stays as it is.
+- The compliance line prints both numbers: "N flat(s) marked by M Attendance Monitor(s)", M the distinct Monitors who recorded rows (the same number the attendance line uses).
+- Bare 10-digit runs: flagged only if they start 6 to 9 AND are not named as a flat, plot, membership, receipt, agenda, amount, Rs or No (so Flat 7000123456, Plot 6000012345 block, Amount 8500000000 and unix seconds save; 9876543210, Call 9876543210 now and mobile 9876543210 are still flagged). The roll and other log entries that carry flat numbers now pass those flat numbers (already checked by the flat-number rule) around the free-text phone guard, so a roll with a flat numbered 7000123456 saves instead of failing with "contains personal data".
+- The photo route's check keys also keep only the known box ids (they go to a private table).
+- Owner items, no code change: internal person ids (pid) are on public routes (M1, above); the per-flat vote kind (official or proxy) is public for secret ballots; "Dated. Verified. Impossible to quietly rewrite."
+
 Thirty-seventh round (coordinator audit AG1, 14 Dec 2026):
 - Allow-list challenged entry by entry. Now marked as published (masked) and carrying the notice: the Organizer's own name (start.js), the flat holder's name (roll row), the flat's holder name, and the two e-mail address boxes for the report (the masked recipients are logged). The note for these boxes reads "Names and e-mail addresses are shown in the public record only partly hidden". Still on the list, each with its reason: search and code boxes, links, private requests (privacy form, payer name, resolution note), the proxy holder reference (kept in the private code row, not in the log), flat numbers.
 - Flat numbers (roll, check-in, erase, voter sign-in, paper, handshake and every flat in an address) go through one check: letters, digits, space, dot, slash, hyphen, 24 characters at most (400 bad_flat; 400 no_flat for an address); the desk boxes carry the same pattern. The erase route also wrote an unchecked flat number into the log: fixed. Erase reason: 200 characters, same e-mail and phone check as the other address-line reasons.
@@ -114,7 +121,7 @@ Twenty-sixth round (coordinator audit AA1, 14 Dec 2026):
 - Attendance photos: the body limit for /attendance/photo is now 600,000 characters (a 400 KB photo is about 533,000 in base64); before, anything over about 49 KB got a 413. Test posts a 300 KB JPEG.
 - The check-in lookup note says "Compare the name with the ID shown, or with the member in front of you"; a test checks that the lookup and photo responses never contain "proof". The comment in attendance.ts no longer uses the word.
 - The mail slot is given back in a finally block; the Resend call times out after 10 seconds.
-- Fixtures: no pages.dev host or live-looking key in ledger.test.ts; example.com in signoff tests and the masking comment. The verifier bundle was rebuilt with the CI workflow.
+- Fixtures: no pages.dev test site host or live-looking key in ledger.test.ts (the central payment service URL, a pages.dev address, is still the real default in payments.ts and appears in ledger.test.ts lines 15 and 46); example.com in signoff tests and the masking comment. The verifier bundle was rebuilt with the CI workflow.
 - docs/payments/0013_townhall_site.sql is for the central payment service, not applied by any path of this app (note in DEPLOY-NOTES.md).
 
 Twenty-fifth round (coordinator audit Z1, 14 Dec 2026):

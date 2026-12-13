@@ -252,8 +252,22 @@ describe("the public page / report", () => {
     }
     expect(scanPublic("Plan No. 1000000001").filter((f) => f.kind === "phone")).toEqual([]); expect(scanPublic("Call 9876543210").some((f) => f.kind === "phone")).toBe(true);
     for (const p of ["+91 9876 543210", "(98765) 43210", "98765 432 10", "9876 543210"]) expect(scanPublic("mobile " + p + " ok").some((f) => f.kind === "phone")).toBe(true);
-    // a plain 10-digit amount that starts 6 to 9 (Rs 9000000000) can not be told from a mobile number and IS flagged (accepted false positive); one that starts 0 to 5 is not.
-    expect(scanPublic("Rs 9000000000").some((f) => f.kind === "phone")).toBe(true); expect(scanPublic("Rs 1000000000").filter((f) => f.kind === "phone")).toEqual([]);
+    // a bare 10-digit run is a phone number only if it starts 6 to 9 and is not named as a flat, plot, membership, receipt, agenda, amount, Rs or No.
+    for (const ok of ["Flat 7000123456", "Plot 6000012345 block", "Membership 2026121401", "Receipt 1400004567 issued", "Agenda 3210987654", "Amount 8500000000", "Rs 9000000000", "No. 8123456789", "unix 1765700000"]) { expect(scanPublic(ok).filter((f) => f.kind === "phone")).toEqual([]); await expect(appendEntry({ eid: "x".repeat(32), prev: null, type: "t", actor: { system: true }, payload: { note: ok }, ts: 1, privateKey: k.privateKeyPkcs8 })).resolves.toBeDefined(); }
+    for (const bad of ["9876543210", "Call 9876543210 now", "mobile 9876543210", "Call 9000000000"]) expect(scanPublic(bad).some((f) => f.kind === "phone")).toBe(true);
+  });
+  test("audit AG2: compliance line prints flats and distinct Monitors", async () => {
+    const { complianceChecks } = await import("../src/compliance");
+    const O2 = { ...OFFICER, pid: "p_offr000000000002", name: "Anil Mehta", email: "anil@example.com" };
+    const line = async (s: any) => complianceChecks(await s.state()).checks.find((c) => c.id === "attendance")!.detail;
+    const two = await Scenario.create(); await two.addPoint("pt_1", "1"); await two.pay(); await two.publish();
+    await two.appoint(OFFICER, "attendance_officer", ORG.pid); await two.appoint(O2, "attendance_officer", ORG.pid); await two.start();
+    for (const f of ["A-101", "A-102", "A-103", "A-104"]) await two.attend(f, { pid: OFFICER.pid, role: "attendance_officer" }, true);
+    for (const f of ["A-105", "A-106", "A-107"]) await two.attend(f, { pid: O2.pid, role: "attendance_officer" }, true);
+    expect(await line(two)).toContain("7 flat(s) marked by 2 Attendance Monitor(s).");
+    const one = await Scenario.create(); await one.addPoint("pt_1", "1"); await one.pay(); await one.publish();
+    await one.appoint(OFFICER, "attendance_officer", ORG.pid); await one.start(); await one.attend("A-101", { pid: OFFICER.pid, role: "attendance_officer" }, true);
+    expect(await line(one)).toContain("1 flat(s) marked by 1 Attendance Monitor(s).");
   });
   test("provenance: who appointed whom is a tree rooted at the Organizer", async () => {
     const s = await Scenario.create();
