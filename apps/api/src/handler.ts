@@ -9,6 +9,7 @@ import {
   deriveKey32, effectiveWeight, extractData, fromB64url, issuePasscode, loadAllPacks, maskEmail, maskName, maskPhone, newRuleSet, parseMajority, progressOf, proxyAllowed, randomHex, renderReportHtml,
   sealReport, setOption, validateBallot, validateParam, verifyPasscode, LOGIN_TTL_MS, sha256Hex, type EnginePack, type EventState, type PointDef, type RuleSet, type Json, type Role,
 } from "../../../packages/engine/src";import { agendaPayload, openPointPayload, receiptOf, resultPayload, sealBoxPayload, type BoxBallot } from "../../../packages/engine/src/commands";
+import { maskOfficialEntries, officialNames, maskOfficialNamesInHtml, maskOfficialNamesInModel, PUBLIC_OFFICIAL_NOTICE, sameSecret } from "./public-mask";
 import { centralConfigured, centralOrder, centralVerify, handleRazorpayWebhook, ownerLedger, pushSiteSummary, recordAttempt, hmacHex as payHmac, same as paySame } from "./payments";
 import {
   ApiError, D1PasscodeStore, Tx, actorOf, checkTurnstile, createSession, err, int, json, loadEntries, mailLimit, mailQuotaLeft, mailsToday, newId, optStr, pepperHash, publicKey, rateLimit, readBody, requireSession,
@@ -150,7 +151,8 @@ route("GET", "/api/events/:id", async (c, m) => {
 });
 route("GET", "/api/events/:id/log", async (c, m) => {
   const e = await loadEntries(c.db, m[1]!); if (!e.length) throw err(404, "no_event", "No such event.");
-  return json({ head: { seq: e.length, hash: e.at(-1)!.hash }, entries: e, ...(await publicKey(c.env)) });
+  // 0.3.9 (DEC-P06-001, option A): officials' names are masked on output; the stored chain is unchanged.
+  return json({ head: { seq: e.length, hash: e.at(-1)!.hash }, entries: maskOfficialEntries(e), notice: PUBLIC_OFFICIAL_NOTICE, ...(await publicKey(c.env)) });
 });
 route("GET", "/api/events/:id/template", async (c, m) => {
   const t = cloneTemplate(await (await Tx.load(c, m[1]!)).st(), { cloneIsVerifiedOrganizerOfSource: false });
@@ -171,7 +173,9 @@ async function pageFor(c: Ctx, eid: string): Promise<{ html: string; sealed: boo
   return { html: renderReportHtml(buildReportModel(await tx.st()), tx.entries, pk.publicKey, pk.kid), sealed: false };
 }
 route("GET", "/api/r/:id", async (c, m) => {
-  const { html } = await pageFor(c, m[1]!);
+  const { html: rawHtml } = await pageFor(c, m[1]!);
+  // 0.3.9: every raw official name in the page (including the embedded aoa-data) is replaced by its masked form.
+  const html = maskOfficialNamesInHtml(rawHtml, officialNames((await Tx.load(c, m[1]!)).entries));
   const dl = c.url.searchParams.get("download") === "1";
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "content-disposition": `${dl ? "attachment" : "inline"}; filename="aoa-rwa-${m[1]!.slice(0, 8)}-report.html"`, "x-content-type-options": "nosniff", "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:" } });
 });
@@ -181,7 +185,7 @@ route("GET", "/api/r/:id/head", async (c, m) => {
   const s = await c.db.prepare("SELECT status FROM event_status WHERE event_id=? ORDER BY id DESC LIMIT 1").bind(m[1]!).first<{ status: string }>();
   return json({ seq: last.seq, hash: last.hash, status: s?.status ?? "setup", serverNow: c.now });
 });
-route("GET", "/api/r/:id/data", async (c, m) => { const tx = await Tx.load(c, m[1]!); const pk = await publicKey(c.env); return json({ model: buildReportModel(await tx.st()), log: tx.entries, ...pk }); });
+route("GET", "/api/r/:id/data", async (c, m) => { const tx = await Tx.load(c, m[1]!); const pk = await publicKey(c.env); return json({ model: maskOfficialNamesInModel(buildReportModel(await tx.st())), log: maskOfficialEntries(tx.entries), notice: PUBLIC_OFFICIAL_NOTICE, ...pk }); });
 
 // ------------------------------------------------------------------------------------------------ create event (and clone)
 route("POST", "/api/events", async (c) => {
@@ -1077,7 +1081,7 @@ route("POST", "/api/events/:id/close", async (c, m) => {
 });
 /** The scheduler (every minute) closes live events whose scheduled end has passed and publishes their reports: the report is out within about a minute of the end, well inside 120 seconds. */
 route("POST", "/api/internal/tick", async (c) => {
-  if (!c.env.INTERNAL_SECRET || c.req.headers.get("x-internal-secret") !== c.env.INTERNAL_SECRET) throw err(404, "not_found", "Not found.");
+  if (!c.env.INTERNAL_SECRET || !sameSecret(c.req.headers.get("x-internal-secret"), c.env.INTERNAL_SECRET)) throw err(404, "not_found", "Not found.");
   const live = (await c.db.prepare("SELECT event_id FROM event_status s WHERE id=(SELECT MAX(id) FROM event_status WHERE event_id=s.event_id) AND status='live'").all<{ event_id: string }>()).results;
   const closed: string[] = [];
   for (const r of live) {
@@ -1505,7 +1509,7 @@ route("POST", "/api/super/payments/reconcile", async (c) => {
   return json({ ok: true });
 });
 route("POST", "/api/internal/anchor", async (c) => {
-  if (!c.env.INTERNAL_SECRET || c.req.headers.get("x-internal-secret") !== c.env.INTERNAL_SECRET) throw err(404, "not_found", "Not found.");
+  if (!c.env.INTERNAL_SECRET || !sameSecret(c.req.headers.get("x-internal-secret"), c.env.INTERNAL_SECRET)) throw err(404, "not_found", "Not found.");
   const live = (await c.db.prepare("SELECT event_id FROM event_status s WHERE id=(SELECT MAX(id) FROM event_status WHERE event_id=s.event_id) AND status='live'").all<{ event_id: string }>()).results;
   let n = 0;
   for (const r of live) {

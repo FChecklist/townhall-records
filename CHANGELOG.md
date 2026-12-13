@@ -10,6 +10,17 @@ Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry 
 
 Tests only, no version change: the ledger webhook test stamps events from the harness clock instead of the real date (the site-summary test failed from 1 Dec 2026).
 
+## 0.3.9 - in-app product (apps/api) - release date: 2026-12-13 (not deployed; CI and two audits before any deploy)
+
+Officials' names on the public routes are masked on output (DEC-P06-001; coordinator option A, 13 Dec 2026; supersedes the public-log part of DEC-P06-003).
+
+- GET /api/events/:id/log, GET /api/r/:id (the page, including the embedded aoa-data) and GET /api/r/:id/data (model and log) show masked official names. The stored signed log is not changed and nothing is re-sealed, so past events are masked on output too.
+- Public pages and public JSON carry a notice (apps/api/src/public-mask.ts, PUBLIC_OFFICIAL_NOTICE). Wording needs owner approval: "The names of committee members, officers and observers are masked on this public page. The signed record keeps the original names. A public check of the signed record cannot match a masked name against its hash. The organizer can see the original names when signed in."
+- The authenticated full read is GET /api/events/:id/officials/full (Organizer token).
+- INTERNAL_SECRET is compared in constant time (M7).
+- Not changed in 0.3.9: M1 (internal person ids on public JSON). Not removed because a client may use them; to be listed by the owner.
+- Tests: apps/api/test/public-log-mask.test.ts.
+
 ## 0.3.8 - in-app product (apps/api) - release date: 2026-12-13 (not deployed)
 
 Owner delegation DEC-P06-017 (13 Dec 2026, recommended option). Branch `fix/townhall-app-038-mask-public-2`, on top of `fix/townhall-083-followups` (80bc6e1).

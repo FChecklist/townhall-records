@@ -1,10 +1,15 @@
 {
   "product": "Townhall Records (Meetings and Elections for AOA, RWA and HOA societies)",
-  "version": "0.3.8",
+  "version": "0.3.9",
   "releasedAt": "2026-12-13",
   "releasedAtIST": "2026-12-13 IST (build date; not deployed; deploy date set when deployed)",
   "commit": "unverified until merge",
   "changes": [
+    {
+      "version": "0.3.9",
+      "releasedAt": "2026-12-13",
+      "notes": "Officials masked on the public log, the report page (embedded data included) and the report model (DEC-P06-001 option A; stored chain unchanged; notice on public pages). Constant-time INTERNAL_SECRET compare."
+    },
     {
       "version": "0.3.8",
       "releasedAt": "2026-12-13",
