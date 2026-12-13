@@ -260,10 +260,10 @@ describe("audit AD: every text field that publishes free text is marked so the n
     "scan-code": "paper code, not published", "code-proxy-ref": "holder reference stays in the private code row", "report-emails": "e-mail addresses, private",
     "confirm-input": "4-digit confirmation", "shred-input": "4-digit confirmation", "erase-flat": "flat number", "res-note": "privacy resolution note: the log keeps only the action", "report-to": "e-mail addresses, private",
     "replace-name": "person field (hidden form)", "flat-no": "flat number", "flat-name": "person field (hidden form)", "holder-flat": "flat number", "holder-name": "person field (hidden form)",
-    "pay-link-url": "a link", "public-link": "a link", "add-name": "person field (hidden form)", "off-name": "person field (hidden form)", "point-candidates": "candidate names are agenda text by design (consent rule, SECURITY.md)",
+    "pay-link-url": "a link", "public-link": "a link", "add-name": "person field (hidden form)", "off-name": "person field (hidden form)", 
     "lost-event": "event code", "code": "sign-in code", "owner-code": "sign-in code", "rec-id": "payment id, owner console only", "ledger-month": "month", "payer-name": "person field, private", "pf-event": "event code", "pf-name": "private request", "pf-details": "private request",
     "clone-code": "event code", "org-name": "person field (hidden form)", "verify-code": "event code", "resume-link": "link", "officer-code": "4-digit number", "login-flat": "flat number", "login-code": "sign-in code", "lock-input": "4-digit number", "rc-input": "receipt",
-    "(none)": "no data-test: search or paste boxes on the public home and start pages",
+    "home.js:(none)": "the public home page box for pasting an event link", "start.js:(none)": "the ti() helper definition; every call of it passes its own data-test",
   };
   test("scan every desk, owner, start and event asset for text boxes", async () => {
     const { readdirSync, readFileSync } = await import("node:fs"); const { join } = await import("node:path"); const dir = join(import.meta.dir, "../public/assets");
@@ -276,15 +276,15 @@ describe("audit AD: every text field that publishes free text is marked so the n
         const eol = text.indexOf("\n", start); const end = Math.min(i + 1 < idx.length ? idx[i + 1]! : text.length, eol < 0 ? text.length : eol); const seg = text.slice(start, end);
         const ty = /type:\s*"([^"]+)"/.exec(seg)?.[1] ?? (kinds[i] === "textarea" ? "textarea" : "text"); if (SKIP.has(ty)) return;
         const dt = /"data-test":\s*"([^"]*)"/.exec(seg)?.[1] || "(none)"; seen++;
-        if (seg.includes('"data-publishes"')) { marked++; return; }
-        const key = dt.endsWith("-") ? dt : dt; if (UNPUBLISHED[key]) return; missing.push(`${f}: ${dt}`);
+        const pub = /"data-publishes":\s*"([^"]*)"/.exec(seg)?.[1]; if (pub !== undefined) { if (pub !== "1" && pub !== "candidates") missing.push(`${f}: ${dt} has an unknown notice kind`); marked++; return; }
+        const key = dt === "(none)" ? `${f}:(none)` : dt; if (UNPUBLISHED[key]) return; missing.push(`${f}: ${dt}`);
       });
     }
     expect(missing).toEqual([]); expect(marked).toBeGreaterThanOrEqual(30); expect(seen).toBeGreaterThan(marked);
   });
   test("the page enhancer exists and the notice text is one constant", async () => {
     const { readFileSync } = await import("node:fs"); const { join } = await import("node:path"); const core = readFileSync(join(import.meta.dir, "../public/assets/core.js"), "utf8");
-    expect(core).toContain("[data-publishes]"); expect(core).toContain("FREE_TEXT_NOTE");
+    expect(core).toContain("[data-publishes]"); expect(core).toContain("FREE_TEXT_NOTE"); expect(core).toContain("Candidate names are published in the record; add only people who agreed."); expect(readFileSync(join(import.meta.dir, "../public/assets/desk-ballot.js"), "utf8")).toContain('"data-publishes": "candidates"');
   });
 });
 
@@ -307,5 +307,17 @@ describe("audit AE: reasons from the address line, and officer counts from the r
     await appointVerified(h, e, HOSTP, "attendance_officer");
     const m = (await h.call("GET", `/api/events/${e.eid}`)).body.model; expect(m.attendance.officers).toBe(0); expect(m.attendance.line).toBe("Attendance was not recorded by an Attendance Monitor.");
     expect(JSON.stringify(m)).not.toMatch(/Checked in by|marked by an Attendance Officer/);
+  });
+});
+
+describe("audit AE2: attendance values and the check-in wording they publish", () => {
+  test("a way of checking in or a kind of ID that the app does not know is refused (400), the known ones pass", async () => {
+    const h = await H.make(); const e = await setup(h, { flats: 5 }); const off = await appointVerified(h, e, OFFP, "attendance_officer");
+    await h.call("POST", `/api/events/${e.eid}/agenda/publish`, {}, e.org); await h.call("POST", `/api/events/${e.eid}/start`, {}, e.org);
+    const mark = (flat: string, extra: object) => h.call("POST", `/api/events/${e.eid}/attendance`, { flatNo: flat, attendeeName: "Owner One", mode: "physical", ...extra }, off.token);
+    const b1 = await mark("A-101", { method: "I checked Rajat Agarwal" }); expect(b1.status).toBe(400); expect(b1.body.error).toBe("bad_method");
+    const b2 = await mark("A-101", { method: "visual", docType: "Rajat's card" }); expect(b2.status).toBe(400); expect(b2.body.error).toBe("bad_doctype");
+    expect((await mark("A-101", { method: "id_document", docType: "Aadhaar card" })).status).toBe(201);
+    expect((await mark("A-102", { method: "mutual_code_exchange" })).status).toBe(201);
   });
 });

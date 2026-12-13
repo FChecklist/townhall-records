@@ -1130,12 +1130,13 @@ route("PUT", "/api/events/:id/schedule", async (c, m) => {
   await tx.commit([c.db.prepare("INSERT INTO event_rules(event_id,scope,param,value_json,rev,changed_by,reason,log_seq,at_ms) VALUES(?,?,?,?,?,?,?,?,?)").bind(tx.eid, "event", "schedule", JSON.stringify(schedule), st.scheduleChanges.length + 2, pid, reason, tx.entries.length, c.now)]);
   return json({ ok: true, progress: progressOf(await tx.st()) });
 });
+const CHECKIN_METHODS = ["visual", "id_document", "known_person", "mutual_code_exchange", "officer_check"], CHECKIN_DOCS = ["Aadhaar card", "ID card", "Voter ID", "Driving licence", "Passport", "PAN card", "Other ID"];
 route("POST", "/api/events/:id/attendance", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "mark_attendance"); const st = await tx.st();
   const flatNo = str(c.body.flatNo, "flatNo", 1, 24); const f = st.roll.find((x) => x.flatNo === flatNo);
   if (!f || !f.eligible) throw err(400, "no_flat", "That flat is not on the voting list.");
   const attendee = str(c.body.attendeeName, "attendeeName", 2, 80), mode = c.body.mode === "online" ? "online" : "physical";
-  const method = str(c.body.method ?? "visual", "method", 2, 40), docType = optStr(c.body.docType, "docType", 30) || null, docLast4: string | null = null; // an ID number, even its last digits, is never kept: only the kind of document and who checked it
+  const method = str(c.body.method ?? "visual", "method", 2, 40), docType = optStr(c.body.docType, "docType", 30) || null, docLast4: string | null = null; if (!CHECKIN_METHODS.includes(method)) throw err(400, "bad_method", "That way of checking in is not known."); if (docType && !CHECKIN_DOCS.includes(docType)) throw err(400, "bad_doctype", "That kind of ID is not on the list."); /* audit AE2: both are published as typed, so only the values the app knows are accepted */ // an ID number, even its last digits, is never kept: only the kind of document and who checked it
   const evidenceHash = optStr(c.body.evidenceHash, "evidenceHash", 64) || null; const present = c.body.present !== false;
   const checks = c.body.checks && typeof c.body.checks === "object" ? Object.fromEntries(Object.entries(c.body.checks).filter(([, v]) => typeof v === "boolean").slice(0, 12)) as Record<string, boolean> : null;
   if (present && st.rules?.options.attendance_checklist) {

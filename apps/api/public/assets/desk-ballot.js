@@ -71,7 +71,7 @@ function pointForm(ctx, u, cur, o) {
   const abstain = checks("abstain", [{ value: "abstain", label: t("Allow \"Abstain\""), desc: t("Members may choose Yes, No or Abstain.") }], (cur ? cur.options.includes("abstain") : true) ? ["abstain"] : []);
   const majR = radios("maj", MAJ.map(([v, l, d]) => ({ value: v, label: t(l), desc: t(d) })), cur?.majorityClass && MAJ.some((m) => m[0] === cur.majorityClass) ? cur.majorityClass : "simple");
   // election
-  const cands = h("textarea", { rows: "5", "data-test": "point-candidates", "aria-label": t("Candidates, one per line") }, cur && cur.kind === "election_post" ? cur.options.map((id) => cur.labels[id]).join("\n") : "");
+  const cands = h("textarea", { rows: "5", "data-publishes": "candidates", "data-test": "point-candidates", "aria-label": t("Candidates, one per line") }, cur && cur.kind === "election_post" ? cur.options.map((id) => cur.labels[id]).join("\n") : "");
   const maxIn = h("input", { type: "number", min: "1", max: "50", value: cur?.maxChoices ?? 1, "data-test": "point-max" });
   const minIn = h("input", { type: "number", min: "0", max: "50", value: cur?.minChoices ?? 1, "data-test": "point-min" });
   const fmtR = radios("format", FORMATS.map(([v, l, d]) => ({ value: v, label: t(l), desc: t(d) })), cur?.format || "single_post", () => sync());

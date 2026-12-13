@@ -163,7 +163,7 @@ ${tbl(["Setting", "Choices"], [["Layout", "list / cards / grid"], ["Columns (wid
 
 <h2 id="s12">12. Report, PDF and publishing</h2>
 <ul><li>The final report is one sealed HTML file with an embedded verifier, plus a PDF for signature, in the chosen language. It can be e-mailed.</li>
-<li>It shows: rules used and every change with reasons, the flat list summary, attendance and how it was recorded, quorum, each point's result and the working, the schedule, the team and who appointed whom, the access summary, and the proof of integrity.</li>
+<li>It shows: rules used and every change with reasons, the flat list summary, attendance and how it was recorded, quorum, each point's result and the working, the schedule, the team and who appointed whom, the access summary, and the details that let anyone check the record.</li>
 <li>With automatic publishing on (default), the event closes and the report is published within 120 seconds of the scheduled end.</li>
 <li>Anyone can clone an event's structure (rules, agenda, team roles) into a new event; contacts, codes, images and votes are never copied.</li></ul>
 

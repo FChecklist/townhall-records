@@ -234,6 +234,8 @@ describe("the public page / report", () => {
     for (const t of ["Rajat_Agarwal_Kapoor_Sharma", "Rajat-Agarwal-Kapoor-Sharma attended", "Mr Rajat Agarwal-Kapoor-Sharma attended"]) expect(scanPublic(t, { forbidden: ["Rajat"] }).map((f) => f.kind)).toEqual(["forbidden"]);
     expect(scanPublic("Mr Rajat Agarwal-Kapoor-Sharma attended", { forbidden: ["Rajat Agarwal"] }).map((f) => f.kind)).toEqual(["forbidden"]);
     expect(scanPublic("Call 9876543210 now").map((f) => f.kind)).toEqual(["phone"]);
+    for (const p of ["9876 543210", "+91 9876 543210", "(98765) 43210", "98765 432 10", "98 76 54 32 10"]) expect(scanPublic("mobile " + p + " ok").some((f) => f.kind === "phone")).toBe(true);
+    for (const ok of ["time 1700000000000 stamp", "id p_org0000000000001 here", "date 2026-12-14 10:22", "5 10 15 20 25", "hash " + "a1b2c3d4".repeat(8)]) expect(scanPublic(ok).filter((f) => f.kind === "phone")).toEqual([]);
     expect(scanPublic("Neha Gupta", { forbidden: ["Neha Gupta"] }).map((f) => f.kind)).toEqual(["forbidden"]);
   });
   test("provenance: who appointed whom is a tree rooted at the Organizer", async () => {

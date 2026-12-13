@@ -39,6 +39,7 @@ export interface ScanOptions {
 export interface ScanFinding { kind: "email" | "phone" | "forbidden"; sample: string }
 
 const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g;
+const SPACED_NUMBER = /(?<![\w])\+?[\d(][\d\s().-]{7,}\d(?![\w])/g;
 const PHONE_SHAPES: RegExp[] = [
   /(?<![\w])\+?91[\s-]?\d{5}[\s-]?\d{5}(?![\w])/g, // +91 98765 43210
   /(?<![\w-])\d{5}[\s-]\d{5}(?![\w-])/g, // 98765 43210
@@ -62,6 +63,9 @@ export function scanPublic(text: string, opt: ScanOptions = {}): ScanFinding[] {
   const stripped = t.replace(OPAQUE, (tok) => (/[A-Za-z]/.test(tok) || /^\d{13,}$/.test(tok) ? " " : tok));
   const strippedHex = stripped.replace(HEXID, " "); // short id fragments such as 9761113379ed (digits then hex letters) are ids, not phone numbers
   for (const re of PHONE_SHAPES) for (const m of strippedHex.match(re) ?? []) out.push({ kind: "phone", sample: m });
+  // audit AE2: numbers typed with odd spacing or brackets ("9876 543210", "(98765) 43210", "98 76 54 32 10"). After the strips above, a run of digits joined by spaces, hyphens, dots or brackets is a phone number when it holds exactly 10 digits (or 11 with a leading 0, 12 with 91, 13 with 091), unless it is a date such as 2026-12-14. Runs without a separator were already judged by the patterns above.
+  const seen = new Set(out.filter((f) => f.kind === "phone").map((f) => f.sample.replace(/\D/g, "")));
+  for (const m of strippedHex.matchAll(SPACED_NUMBER)) { const s = m[0]; if (!/[\s().-]/.test(s) || /^\d{4}-\d{2}-\d{2}/.test(s)) continue; const d = s.replace(/\D/g, ""); const ok = d.length === 10 || (d.length === 11 && d[0] === "0") || (d.length === 12 && d.startsWith("91")) || (d.length === 13 && d.startsWith("091")); if (ok && !seen.has(d)) { out.push({ kind: "phone", sample: s }); seen.add(d); } }
   const low = text.toLowerCase();
   for (const f of opt.forbidden ?? []) if (f && low.includes(f.toLowerCase())) out.push({ kind: "forbidden", sample: f });
   return out;
