@@ -82,8 +82,11 @@ export async function handleRazorpayWebhook(c: Ctx, raw: string, markPaid: PaidH
       const status = pay.status === "captured" ? "paid" : pay.status === "authorized" ? "authorized" : pay.status === "failed" ? "failed" : pay.status === "refunded" ? "refunded" : "created";
       // 0.3.9: the amount is compared BEFORE the attempt is filed. A captured payment with the wrong amount is filed as "created" (never "paid") and is not marked paid.
       const amountOk = Number(pay.amount) === ours.amount_minor && String(pay.currency) === ours.currency;
-      await recordAttempt(c, attemptOf(pay, ours, status === "paid" && !amountOk ? "created" : status, at));
-      if (status === "paid") { if (amountOk) { await markPaid(ours.event_id, ours.payment_id, "webhook"); result = "paid"; } else result = "amount mismatch: not marked paid"; }
+      // 0.3.9: "paid" is filed only after the event accepted it; if it cannot (event closed), it is held for review and the delivery is still answered 200 (no endless retries).
+      let settled = false, held = false;
+      if (status === "paid" && amountOk) { try { await markPaid(ours.event_id, ours.payment_id, "webhook"); settled = true; } catch { held = true; } }
+      await recordAttempt(c, { ...attemptOf(pay, ours, status === "paid" && !settled ? "created" : status, at), ...(held ? { errorCode: "held_event_closed" } : {}) });
+      if (status === "paid") result = settled ? "paid" : held ? "held for review: the event no longer accepts payments" : "amount mismatch: not marked paid";
       else result = status;
     }
   } else if (ref && /^refund\.(created|processed|failed)$/.test(name)) {

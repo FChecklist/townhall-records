@@ -92,3 +92,14 @@ describe("0.3.9 verification: original for the Organizer, masked view for the pu
     const d = extractData((await h.call("GET", `/api/r/${e.eid}`)).text)!; expect(JSON.stringify(d)).not.toContain(REAL);
   });
 });
+
+describe("0.3.9: the server check compares the stored chain with the sealed one", () => {
+  test("an edited stored log row makes the check fail", async () => {
+    const h = await H.make(); const e = await closedWithOfficial(h);
+    expect((await h.call("GET", `/api/r/${e.eid}/check`)).body.ok).toBe(true);
+    h.raw.exec("DROP TRIGGER log_entries_no_update");
+    h.raw.exec(`UPDATE log_entries SET entry_json = replace(entry_json, 'Inspector', 'Inspectoz') WHERE event_id='${e.eid}' AND entry_json LIKE '%Inspector%'`);
+    const bad = await h.call("GET", `/api/r/${e.eid}/check`); expect(bad.body.ok).toBe(false); expect(bad.body.chain).toBe(false);
+    expect(JSON.stringify(bad.body)).not.toContain(REAL);
+  });
+});

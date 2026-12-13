@@ -127,3 +127,28 @@ describe("the scheduler secret is compared by value (behaviour)", () => {
     expect(await call()).toBe(404); expect(await call("")).toBe(404); expect(await call("tic")).toBe(404); expect(await call("tickk")).toBe(404); expect(await call("tick")).toBe(200);
   });
 });
+
+describe("0.3.9 audit B: a new code never resets the guess counter; guesses are counted atomically", () => {
+  test("console: wrong guesses across re-issued codes are capped; the right code is then refused too", async () => {
+    const h = await H.make(); await h.call("POST", "/api/super/request", {}); const code = h.codeFor("owner@platform.example");
+    const st: number[] = []; for (let i = 0; i < 6; i++) st.push((await h.call("POST", "/api/super/verify", { code: "11111" + i }, undefined, "3.3.3." + i)).status);
+    expect(st).toEqual([401, 401, 401, 401, 401, 401]);
+    expect((await h.call("POST", "/api/super/verify", { code }, undefined, "3.3.4.1")).status).toBe(429); // the target is locked, even for the right digits
+  });
+  test("a person's login code: re-requesting between guesses does not give a fresh set of tries", async () => {
+    const h = await H.make(); const e = await newEvent(h); let n = 0;
+    for (let i = 0; i < 10; i++) { if (i % 3 === 0) await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid }, undefined, "2.2." + i + ".9"); const r = await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: "22222" + (i % 10) }, undefined, "2.2." + i + ".1"); if (r.status === 401) n++; }
+    expect(n).toBe(10);
+    await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid }, undefined, "2.2.99.9"); const code = h.codeFor("rajat.agarwal@example.org");
+    expect((await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code }, undefined, "2.2.99.1")).status).toBe(429);
+  });
+  test("a right code is refunded, so normal logins are never counted against the cap (a normal login still works many times)", async () => {
+    const h = await H.make(); const e = await newEvent(h);
+    for (let i = 0; i < 12; i++) { h.now += 61 * 60_000; await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid }, undefined, "1.1." + i + ".9"); const code = h.codeFor("rajat.agarwal@example.org"); expect((await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code }, undefined, "1.1." + i + ".1")).status).toBe(200); }
+  });
+  test("parallel guesses: no more than the cap get through, the rest are refused (the counter is atomic)", async () => {
+    const h = await H.make(); const e = await newEvent(h);
+    const rs = await Promise.all(Array.from({ length: 40 }, (_, i) => h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: "33333" + (i % 10) }, undefined, "4.4." + i + ".1")));
+    expect(rs.filter((r) => r.status === 401).length).toBeLessThanOrEqual(10); expect(rs.filter((r) => r.status === 429).length).toBeGreaterThanOrEqual(30);
+  });
+});

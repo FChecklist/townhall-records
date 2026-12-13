@@ -151,3 +151,26 @@ describe("0.3.9: the amount is checked before a payment is marked paid", () => {
     expect([401, 404]).toContain(r.status);
   });
 });
+
+// 0.3.9 (audit B4): a payment captured after the report is published is held for review, never filed as paid, and no checkout is taken on a closed event.
+describe("0.3.9: payments on a closed or published event", () => {
+  const publish = (h: H, eid: string) => h.raw.exec(`INSERT INTO reports(event_id,rev,file_sha256,sig,head_seq,head_hash,html,published_ms) VALUES('${eid}',1,'x','x',1,'x','<html></html>',1)`);
+  test("the webhook: captured after publication is answered 200, held for review, not filed as paid", async () => {
+    central(); const h = await live(); const e = await newEvent(h); const p = (await h.call("POST", `/api/events/${e.eid}/pay`, {}, e.org)).body; publish(h, e.eid);
+    const r = await hook(h, ev("payment.captured", payEntity(p))); expect(r.status).toBe(200); expect(r.body.result).toContain("held for review");
+    expect(h.raw.query("SELECT status, error_code FROM payment_attempt").get()).toEqual({ status: "created", error_code: "held_event_closed" });
+  });
+  test("the checkout reply: answered 200 'held_for_review', not filed as paid", async () => {
+    central(); const h = await live(); const e = await newEvent(h); const link = await h.call("POST", `/api/events/${e.eid}/pay-link`, {}, e.org); const t = link.body.payPath.replace("/pay/", "");
+    publish(h, e.eid);
+    const r = await h.call("POST", `/api/pay/link/${t}/verify`, { razorpay_order_id: "order_stub1", razorpay_payment_id: "pay_rzp1", razorpay_signature: "abcdefghij" });
+    expect(r.status).toBe(200); expect(r.body).toMatchObject({ paid: false, status: "held_for_review" });
+    expect((h.raw.query("SELECT status FROM payment_attempt").get() as any).status).toBe("created");
+  });
+  test("no checkout on a closed event: the link view and the verify both answer 409", async () => {
+    central(); const h = await live(); const e = await newEvent(h); const link = await h.call("POST", `/api/events/${e.eid}/pay-link`, {}, e.org); const t = link.body.payPath.replace("/pay/", "");
+    h.raw.exec(`INSERT INTO event_status(event_id,status,log_seq,at_ms) VALUES('${e.eid}','closed',1,1)`);
+    expect((await h.call("GET", `/api/pay/link/${t}`)).status).toBe(409);
+    expect((await h.call("POST", `/api/pay/link/${t}/verify`, { razorpay_order_id: "order_stub1", razorpay_payment_id: "pay_rzp1", razorpay_signature: "abcdefghij" })).body.error).toBe("event_closed");
+  });
+});
