@@ -1,6 +1,7 @@
 // Owner directives: attendance by exchanging 4-digit codes between two screens; printed ballot papers with unique QR codes, photographed and counted; languages and guides.
 import { describe, expect, test } from "bun:test";
-import { buildReportModel, defaultBallotDesign, detectTicks, receiptOf, replayLog, type PaperLayout, scanPublic } from "../../../packages/engine/src";
+import { buildReportModel, defaultBallotDesign, detectTicks, replayLog, type PaperLayout, scanPublic } from "../../../packages/engine/src";
+import { receiptOf } from "../../../packages/engine/src/commands";
 import { H, OFFP, ORG, PRIVATE, appointVerified, getLog, newEvent, setup, flatsOf, DAY, STAFF_PUBLIC } from "./harness";
 
 const OFFICER_DEV = "device-officer-0000001", VOTER_DEV = "device-voter-00000001", VOTER2_DEV = "device-voter-00000002";
