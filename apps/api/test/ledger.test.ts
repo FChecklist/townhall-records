@@ -227,7 +227,7 @@ describe("0.3.9: the owner is mailed once per held checkout, however often Razor
 
 describe("0.3.9 audit H: an owner alert that could not be sent is tried again", () => {
   test("owner pool used up: nothing mailed and a failure row; later the same capture delivered again mails the owner once", async () => {
-    central(); const h = await H.make({ PAY_SERVICE_KEY: KEY, PAY_SITE: SITE, RAZORPAY_WEBHOOK_SECRET: HOOK, OWNER_LEDGER_KEY: "owner-ledger-key", MAIL_DAILY_LIMIT: "20", MAIL_OWNER_RESERVE: "5" }); const e = await newEvent(h); const p = (await h.call("POST", `/api/events/${e.eid}/pay`, {}, e.org)).body;
+    central(); const h = await H.make({ PAY_SERVICE_KEY: KEY, PAY_SITE: SITE, RAZORPAY_WEBHOOK_SECRET: HOOK, OWNER_LEDGER_KEY: "owner-ledger-key", MAIL_DAILY_LIMIT: "40", MAIL_OWNER_RESERVE: "5" }); const e = await newEvent(h); const p = (await h.call("POST", `/api/events/${e.eid}/pay`, {}, e.org)).body;
     h.raw.exec(`INSERT INTO reports(event_id,rev,file_sha256,sig,head_seq,head_hash,html,published_ms) VALUES('${e.eid}',1,'x','x',1,'x','<html></html>',1)`);
     const day = new Date(h.now).toISOString().slice(0, 10); h.raw.exec(`INSERT INTO mail_counter(day,provider,n) VALUES('${day}','outbox:owner',5) ON CONFLICT(day,provider) DO UPDATE SET n=5`);
     await hook(h, ev("payment.captured", payEntity(p)));

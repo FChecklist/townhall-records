@@ -24,7 +24,7 @@ export interface Env {
   TURNSTILE_SITE_KEY?: string; // DEC-P06-010: the check is on only when both the site key and the secret are set
   RESEND_API_KEY?: string; MAIL_FROM?: string; MAIL_DAILY_LIMIT?: string;
   /** Injected mailers (local file stub, second provider). */
-  MAILER?: Mailer; MAILER2?: Mailer; MAIL_OWNER_RESERVE?: string;
+  MAILER?: Mailer; MAILER2?: Mailer; MAIL_OWNER_RESERVE?: string; MAIL_CREATE_POOL?: string; CREATE_PER_ADDRESS?: string;
   RAZORPAY_WEBHOOK_SECRET?: string; OWNER_LEDGER_KEY?: string; GRIEVANCE_NAME?: string; GRIEVANCE_EMAIL?: string; PAY_SERVICE_KEY?: string; PAY_SERVICE_URL?: string; PAY_SITE?: string; PAY_WEBHOOK_SECRET?: string;
   PUBLIC_ORIGIN?: string;
   /** "1" = also write an audit row for anonymous reads of public pages (off by default: public data, read-heavy). */
@@ -174,9 +174,9 @@ export function markedMailBody(text: string): string {
 /** 0.3.9: true when a real mail provider (or an injected one) is set, or when TEST_MODE is on (the local outbox is for tests only). */
 export const mailConfigured = (env: Env): boolean => !!(env.MAILER || (env.RESEND_API_KEY && (env.MAIL_FROM || env.TEST_MODE === "1")) || env.TEST_MODE === "1"); // 0.3.9: the sender address is required in production (no placeholder sender)
 /** 0.3.9: part of the daily mail quota is reserved for the owner (console codes, payment alerts), so voter or anonymous traffic can never starve it. */
-export const ownerMailReserve = (env: Env) => (mailLimit(env) < 20 ? 0 : Math.min(Math.max(0, parseInt(env.MAIL_OWNER_RESERVE ?? "10", 10) || 0), Math.floor(mailLimit(env) / 4))); // a tiny limit (tests, trials) has no reserved pools
+export const ownerMailReserve = (env: Env) => (mailLimit(env) < 40 ? 0 : Math.min(Math.max(0, parseInt(env.MAIL_OWNER_RESERVE ?? "10", 10) || 0), Math.floor(mailLimit(env) / 4))); // a tiny limit (tests, trials) has no reserved pools
 /** Event creation has its OWN small pool (anyone can start an event with any address, so it must not be able to starve sign-in mail). */
-export const createMailReserve = (env: Env) => (mailLimit(env) < 20 ? 0 : Math.min(Math.max(0, parseInt(env.MAIL_CREATE_POOL ?? "20", 10) || 0), Math.floor(mailLimit(env) / 4)));
+export const createMailReserve = (env: Env) => (mailLimit(env) < 40 ? 0 : Math.min(Math.max(0, parseInt(env.MAIL_CREATE_POOL ?? "20", 10) || 0), Math.floor(mailLimit(env) / 4)));
 export type MailPool = "owner" | "staff" | "create";
 /** The counter row and the daily limit of one pool at one provider. With no reserves (tiny limits) every pool shares the whole limit. */
 export function poolInfo(env: Env, pool: MailPool, provider: string): { key: string; limit: number } {

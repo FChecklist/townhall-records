@@ -239,7 +239,7 @@ describe("audit D: a daily cap, a sign-in that one visitor cannot block for the 
     expect((h.raw.query("SELECT subject FROM mail_outbox ORDER BY id").all() as any[]).slice(before).filter((m) => /Voter sign-in attempts/.test(m.subject)).length).toBe(1);
   });
   test("console: a request that cannot be mailed never voids the live code", async () => {
-    const h = await H.make({ MAIL_DAILY_LIMIT: "20", MAIL_OWNER_RESERVE: "5" }); await h.call("POST", "/api/super/request", { email: "owner@platform.example" }, undefined, "2.2.2.2"); const code = h.codeFor("owner@platform.example");
+    const h = await H.make({ MAIL_DAILY_LIMIT: "40", MAIL_OWNER_RESERVE: "5" }); await h.call("POST", "/api/super/request", { email: "owner@platform.example" }, undefined, "2.2.2.2"); const code = h.codeFor("owner@platform.example");
     h.raw.exec(`INSERT INTO mail_counter(day,provider,n) VALUES('${new Date(h.now).toISOString().slice(0, 10)}','outbox:owner',5) ON CONFLICT(day,provider) DO UPDATE SET n=5`); // the owner pool is used up
     h.now += 11 * 60_000; expect((await h.call("POST", "/api/super/request", { email: "owner@platform.example" }, undefined, "2.2.2.3")).status).toBe(200); // neutral answer ...
     expect((await h.call("POST", "/api/super/verify", { code }, undefined, "2.2.2.4")).status).toBe(200); // ... and the live code still works
@@ -266,8 +266,8 @@ describe("audit D: a daily cap, a sign-in that one visitor cannot block for the 
 describe("audit F: mail pools, per-person code mails, Turnstile, TEST_MODE, single use", () => {
   const mails = (h: H, like: string) => (h.raw.query("SELECT to_addr FROM mail_outbox WHERE subject LIKE ?").all(like) as any[]).length;
   test("F2: when voter and anonymous mail has used up the day, the owner still gets the console code (reserved pool)", async () => {
-    const h = await H.make({ MAIL_DAILY_LIMIT: "20", MAIL_OWNER_RESERVE: "5" }); const e = await newEvent(h);
-    h.raw.exec(`INSERT INTO mail_counter(day,provider,n) VALUES('${new Date(h.now).toISOString().slice(0, 10)}','outbox',15) ON CONFLICT(day,provider) DO UPDATE SET n=15`); // the general pool (20 minus the 5 reserved) is used up
+    const h = await H.make({ MAIL_DAILY_LIMIT: "40", MAIL_OWNER_RESERVE: "5" }); const e = await newEvent(h);
+    h.raw.exec(`INSERT INTO mail_counter(day,provider,n) VALUES('${new Date(h.now).toISOString().slice(0, 10)}','outbox',25) ON CONFLICT(day,provider) DO UPDATE SET n=25`); // the general pool (40 minus 5 owner minus 10 creation) is used up
     expect((await h.call("POST", "/api/auth/lookup", { eventId: e.eid, email: "x@example.org" }, undefined, "3.5.0.1")).status).toBe(503);
     await h.call("POST", "/api/super/request", { email: "owner@platform.example" }, undefined, "3.6.0.1");
     expect(mails(h, "Console code")).toBe(1);
@@ -358,7 +358,7 @@ describe("audit J: event creation has its own pool and caps; TEST_MODE is unreac
     expect((await h.call("POST", "/api/auth/lookup", { eventId: "0".repeat(32), email: "x@example.org" }, undefined, "1.1.1.3")).status).toBe(200); // sign-in mail still has its pool
   });
   test("at most 3 events a day for one organizer address", async () => {
-    const h = await H.make(); const st: number[] = []; for (let i = 0; i < 5; i++) st.push((await create(h, "same@example.org", "2.2.2." + i)).status);
+    const h = await H.make({ CREATE_PER_ADDRESS: "3" }); const st: number[] = []; for (let i = 0; i < 5; i++) st.push((await create(h, "same@example.org", "2.2.2." + i)).status);
     expect(st.slice(0, 3)).toEqual([201, 201, 201]); expect(st.slice(3)).toEqual([429, 429]);
   });
   test("with TEST_MODE on, a request on a public host cannot reach the test payment confirm or anything else", async () => {

@@ -223,7 +223,7 @@ route("POST", "/api/events", async (c) => {
   const eventType = EVENT_TYPES.includes(b.eventType) ? (b.eventType as string) : (() => { throw err(400, "bad_event_type", "Unknown event type."); })();
   const o = b.organizer ?? {};
   const org = { name: str(o.name, "organizer name", 2, 80), email: emailOf(o.email), phone: optStr(o.phone, "phone", 20) };
-  await rateLimit(c, "create-addr", await pepperHash(c.env, "create-addr", org.email), 3, 86400); // at most 3 events a day for one organizer address: nobody can use event creation to mail an address again and again
+  await rateLimit(c, "create-addr", await pepperHash(c.env, "create-addr", org.email), Math.max(1, parseInt(c.env.CREATE_PER_ADDRESS ?? "3", 10) || 3), 86400); // at most 3 events a day for one organizer address: nobody can use event creation to mail an address again and again
 
   // clone source (anyone may clone a public event; the private roll only for its verified Organizer)
   let tpl: ReturnType<typeof cloneTemplate> | null = null; let srcTx: Tx | null = null; let isSrcOrg = false;
