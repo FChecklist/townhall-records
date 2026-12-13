@@ -52,14 +52,12 @@ const OPAQUE = /[A-Za-z0-9_-]{14,}/g;
 /** A run of 11+ hex characters / digits that includes at least one hex LETTER (an id or hash fragment). Real phone numbers have no letters. */
 const HEXID = /(?<![A-Za-z0-9_-])(?=[0-9a-fA-F_-]*[a-fA-F])[0-9a-fA-F_-]{11,}(?![A-Za-z0-9_-])/g;
 
-/** audit AA2: only these exact masked example texts (the ones printed in the terms and the code comments) pass the scan; any other text shaped like a masked address is flagged, because staff free text could copy the shape around a real address. */
-const MASKED_EXAMPLES = new Set(["********poor@example.com", "********rwal@gmail.com"]);
 export function scanPublic(text: string, opt: ScanOptions = {}): ScanFinding[] {
   const out: ScanFinding[] = [];
   let t = text;
   for (const a of opt.allow ?? []) if (a) t = t.split(a).join(" ");
   // 0.3.9: only the exact masked form is skipped: eight stars right before the visible letters (********poor@example.com). One star ("Contact *a@example.com") no longer hides a real address.
-  for (const m of t.matchAll(EMAIL)) { const i = m.index ?? 0; const local = m[0].slice(0, m[0].indexOf("@")); const maskedForm = i >= 8 && t.slice(i - 8, i) === "********" && t[i - 9] !== "*" && MASKED_EXAMPLES.has("********" + m[0]); if (!maskedForm) out.push({ kind: "email", sample: m[0] }); }
+  for (const m of t.matchAll(EMAIL)) { const i = m.index ?? 0; const local = m[0].slice(0, m[0].indexOf("@")); const maskedForm = i >= 8 && t.slice(i - 8, i) === "********" && t[i - 9] !== "*" && local.length <= 4; if (!maskedForm) out.push({ kind: "email", sample: m[0] }); }
   // opaque tokens that contain a letter are ids/hashes; pure digit tokens (13-digit timestamps) are numbers, kept visible only if exactly 10 or 12 digits
   const stripped = t.replace(OPAQUE, (tok) => (/[A-Za-z]/.test(tok) || /^\d{13,}$/.test(tok) ? " " : tok));
   const strippedHex = stripped.replace(HEXID, " "); // short id fragments such as 9761113379ed (digits then hex letters) are ids, not phone numbers

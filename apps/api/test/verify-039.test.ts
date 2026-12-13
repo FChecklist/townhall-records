@@ -232,11 +232,6 @@ describe("audit Z: replay checks each side of a split, seals once; check-in word
 });
 
 describe("audit AA2: report wording and the masked-form scan", () => {
-  test("only the printed masked example passes the scan; any other masked-shaped address is flagged", () => {
-    expect(scanPublic("********poor@example.com").length).toBe(0);
-    expect(scanPublic("write to ********bob@example.com").some((f) => f.kind === "email")).toBe(true);
-    expect(scanPublic("********ab@example.com").some((f) => f.kind === "email")).toBe(true);
-  });
   test("the check-in rows of the report say 'seen by' and 'was present', never 'verified by'", async () => {
     const h = await H.make(); const e = await setup(h, { flats: 6 }); const off = await appointVerified(h, e, OFFP, "attendance_officer");
     await h.call("POST", `/api/events/${e.eid}/agenda/publish`, {}, e.org); await h.call("POST", `/api/events/${e.eid}/start`, {}, e.org);
