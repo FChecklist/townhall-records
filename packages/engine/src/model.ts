@@ -16,7 +16,7 @@ export const NOT_PUBLISHED: Array<{ item: string; why: string }> = [
   { item: "Passcodes", why: "They are secrets. Only a keyed hash exists on the server and it is never shown." },
   { item: "Photos and ID images", why: "Sensitive personal data. If used they are encrypted on the device and never public." },
   { item: "ID document details beyond type and last 4 characters", why: "Full ID numbers (including Aadhaar) are never stored." },
-  { item: "Full e-mail addresses, phone numbers and names", why: "Shown only partly hidden with * to protect privacy." },
+  { item: "Names, e-mail addresses and phone numbers of people", why: "Shown only partly hidden with * to protect privacy. Free text typed by staff (point titles, reasons, designations, rule names) is shown as typed." },
   { item: "IP addresses and device identifiers", why: "They are recorded for every action but kept privately and encrypted. This page shows only a coded fingerprint per entry. Office-bearers see a shortened form; the full details are released only on a lawful request, and each release is recorded here." },
   { item: "How each flat voted in a secret ballot", why: "Secret ballots publish totals and receipt codes only." },
 ];

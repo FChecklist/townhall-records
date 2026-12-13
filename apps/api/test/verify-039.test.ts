@@ -241,3 +241,13 @@ describe("audit AA2: report wording and the masked-form scan", () => {
     expect(page.text).not.toMatch(/verified by|independently verified|tamper-evident/i);
   });
 });
+
+describe("audit AC2: free-text notice and wording", () => {
+  test("every staff screen that takes published free text carries the notice; the public text says free text is shown as typed", async () => {
+    const { readFileSync } = await import("node:fs"); const { join } = await import("node:path");
+    const dir = join(import.meta.dir, "../public/assets");
+    for (const f of ["desk-items.js", "desk-end.js", "desk-team.js", "desk-setup.js"]) expect(readFileSync(join(dir, f), "utf8")).toContain("FREE_TEXT_NOTE");
+    expect(readFileSync(join(dir, "core.js"), "utf8")).toContain("What you type here is published in the record. Please do not put people's full names or personal details in it.");
+    const { NOT_PUBLISHED } = await import("../../../packages/engine/src/model"); expect(JSON.stringify(NOT_PUBLISHED)).toContain("Free text typed by staff");
+  });
+});

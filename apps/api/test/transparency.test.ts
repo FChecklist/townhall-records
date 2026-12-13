@@ -46,7 +46,7 @@ describe("who verified the ID and who marked the attendance, with role, date and
     await ok(h.call("POST", `/api/events/${e.eid}/attendance`, { flatNo: "A-101", attendeeName: "Anil Kumar Sharma", mode: "physical", method: "id_document", docType: "Aadhaar card", docLast4: "ZQXW" }, e.off.token));
     await ok(h.call("POST", `/api/events/${e.eid}/attendance`, { flatNo: "A-102", attendeeName: "Beena Rao", mode: "physical", method: "known_person" }, e.off.token));
     const page = (await h.call("GET", `/api/r/${e.eid}`)).text;
-    expect(page).toContain("Who verified the ID"); expect(page).toContain("Who marked the attendance");
+    expect(page).toContain("ID seen by"); expect(page).toContain("Who marked the attendance");
     expect(page).toContain("ID (Aadhaar card) seen by <b>Sun****** Ver******</b> (Attendance Monitor)"); expect(page).toContain("Marked present by <b>Sun****** Ver******</b> (Attendance Monitor)");
     expect(page).toMatch(/<small>[A-Za-z]+ [^<]*\d{2}:\d{2}[^<]*<\/small>/); // a day, date and time
     expect(page).toContain("Ani****** Kum****** Sha******"); expect(page).not.toContain("Anil Kumar"); expect(page).not.toContain("ZQXW"); // secret letters outside a-f: cannot occur inside a hex hash or a timestamp

@@ -114,3 +114,6 @@ Each control marked P or E in sections 3.1 to 3.6 that the PM listed has a test 
 | T6 | Editing anything after the report is published | Triggers refuse new rows/entries of every event-changing kind, a second report, and every UPDATE/DELETE; the API refuses staff actions on a closed event | P (API, trigger) / E (DB admin) |
 | T7 | Delaying publication to tamper | Report is built and signed in the same write as the closing entry; automatic close at the scheduled end by the scheduler | P |
 | T8 | A forged PDF | The PDF carries the log head and the report file SHA-256 and a link to the verifier; it is a print of the sealed report, so any difference from the sealed HTML is visible to a comparison | E |
+
+### Free text (audit AC2)
+A real name can reach public output through free text (titles, reasons, designations, rule names, void reasons). Mitigation: the notice on every staff screen that takes such text and the public disclosure; no automatic screening beyond e-mail and phone shapes. Residual risk accepted by the owner's delegate; owner to confirm.

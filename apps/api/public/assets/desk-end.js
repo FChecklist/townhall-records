@@ -1,6 +1,6 @@
 // Team Desk tab "End or move": end / stop / postpone / cancel (with the "Are you sure?" and the 4-digit number), the pay link, recreate, erase, privacy requests, e-mail the report.
 // Module contract: export async function render(ctx, el). Works with priv = null (monitor): then it only says the part is for the Organizer or Host.
-import { h, mount, t, get, msg, errorBox, radios, checks, field, stepBar, wwh, busy, confirmBox, toast, loading, fmtMoney, fmtTime, copyText, turnstileToken, shortCode } from "/assets/core.js";
+import { FREE_TEXT_NOTE, h, mount, t, get, msg, errorBox, radios, checks, field, stepBar, wwh, busy, confirmBox, toast, loading, fmtMoney, fmtTime, copyText, turnstileToken, shortCode } from "/assets/core.js";
 
 const SECTIONS = [["end", "End or move this event"], ["link", "Pay link"], ["recreate", "Recreate this event"], ["privacy", "Privacy"], ["report", "E-mail the report"]];
 let SUB = "end", FLASH = null, pollGen = 0; // remembered while the tab is re-drawn after a successful write
@@ -96,7 +96,7 @@ export async function render(ctx, el) {
       } }, t("Next"));
       page(postpone ? t("New date, time and place") : E.choice === "complete" ? t("Anything to add? (optional)") : t("Why? Tick every reason that applies"),
         postpone && q ? msg(q.free ? "ok" : "warn", t("Price of moving it now"), quoteWords(q), null) : null, postpone ? h("p", { class: "muted small" }, t("Times are in the event's time zone: ") + tz) : null, mk,
-        h("h3", null, E.choice === "complete" ? t("Reasons (optional)") : t("Reasons")), rs, field(t("Other details"), other), slot, h("div", { class: "nav" }, h("button", { class: "btn ghost", "data-test": "end-back", onclick: () => { collect(); E.step = 0; s0(); } }, t("Back")), next));
+        h("h3", null, E.choice === "complete" ? t("Reasons (optional)") : t("Reasons")), rs, field(t("Other details"), other, t(FREE_TEXT_NOTE)), slot, h("div", { class: "nav" }, h("button", { class: "btn ghost", "data-test": "end-back", onclick: () => { collect(); E.step = 0; s0(); } }, t("Back")), next));
     }
     function s2() {
       const c = choice(); const slot = h("div"); const labels = E.codes.map((id) => o.reasons.find((x) => x.id === id)?.label || id);
@@ -166,7 +166,7 @@ export async function render(ctx, el) {
     for (const i of [title, venue, when, agree]) i.addEventListener("input", upd); upd();
     mount(body, h("div", { class: "card" }, h("h2", null, t("Recreate this event")), h("p", null, t("Start a new meeting or election from this one. You only give the new title, date and place.")),
       h("div", { class: "grid g2" }, h("div", { class: "msg ok" }, h("div", null, h("span", { class: "ti" }, t("Copied")), t("The society, rules and options, your own rules, the officials, the agenda with candidates and ballot design, the flat list, and (if ticked) the private names and contacts."))), h("div", { class: "msg warn" }, h("div", null, h("span", { class: "ti" }, t("Not copied")), t("Votes, attendance, codes, payments, photos, dates, and the team. Add your helpers again.")))),
-      field(t("New title"), title), field(t("New date and time (event's time zone: ") + tz + ")", when), field(t("New place"), venue),
+      field(t("New title"), title, t(FREE_TEXT_NOTE)), field(t("New date and time (event's time zone: ") + tz + ")", when), field(t("New place"), venue),
       h("label", { class: "choice" }, priv, h("div", null, h("b", null, t("Also copy the private names and contacts")), h("span", { class: "d" }, t("They are kept encrypted in the new event too.")))),
       tm ? h("details", null, h("summary", { style: "cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600" }, t("Read the terms")), h("div", { style: "white-space:pre-wrap;max-height:30vh;overflow:auto;font-size:14px" }, tm.text)) : msg("warn", t("The terms could not be loaded."), t("Reload the page and try again."), null),
       h("label", { class: "choice", style: "display:none" }, agree, h("div", null, h("b", null, t("I agree to the terms")))), go, why, slot));

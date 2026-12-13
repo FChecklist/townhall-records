@@ -1,6 +1,6 @@
 // Desk > Setup: the numbered 8-step wizard for the Organizer / Host.
 // 1 Basics & schedule · 2 Rules · 3 Flat list · 4 Agenda & ballot · 5 Helpers · 6 Pay · 7 Publish the notice · 8 Voting day
-import { h, t, mount, field, radios, checks, stepBar, wwh, errorBox, msg, busy, toast, confirmBox, get, post, deviceId, TownError, fmtTime, fmtMoney, copyText, loading, shortCode } from "/assets/core.js";
+import { FREE_TEXT_NOTE, h, t, mount, field, radios, checks, stepBar, wwh, errorBox, msg, busy, toast, confirmBox, get, post, deviceId, TownError, fmtTime, fmtMoney, copyText, loading, shortCode } from "/assets/core.js";
 import { renderAgenda } from "./desk-ballot.js";
 import { basicsCard, flatListCards } from "./desk-items.js";
 
@@ -173,7 +173,7 @@ async function step2({ ctx, act, next, S }) {
     card(h("h3", null, t("Your society's own extra rules (optional)")),
       custom.length ? h("ul", { "data-test": "custom-list" }, custom.map((r) => h("li", null, b(r.title), ": ", typeof r.value === "boolean" ? (r.value ? t("Yes") : t("No")) : String(r.value), r.note ? " (" + r.note + ")" : "", " ",
         h("button", { class: "btn ghost", style: "min-height:34px", onclick: async () => { if (await confirmBox(t("Withdraw this rule?"), r.title, t("Yes"), t("No"))) await act(cbox, cAdd, () => ctx.call.post("/custom-rules", { title: r.title, kind: "text", value: "-", remove: true }), { ok: t("Rule withdrawn.") }); } }, t("Withdraw"))))) : null,
-      field(t("Name of the rule"), cTitle, t("For example: Maximum speaking minutes")), field(t("Kind"), cKind), field(t("Value"), h("div", null, cVal, cYes)), field(t("Note (optional)"), cNote), cbox, cAdd),
+      field(t("Name of the rule"), cTitle, t("For example: Maximum speaking minutes") + " " + t(FREE_TEXT_NOTE)), field(t("Kind"), cKind), field(t("Value"), h("div", null, cVal, cYes)), field(t("Note (optional)"), cNote), cbox, cAdd),
     hist.length ? card(h("h3", null, t("History of rule changes")), h("div", { class: "tw" }, h("table", { class: "t", "data-test": "rule-history" }, h("thead", null, h("tr", null, [t("When"), t("Rule"), t("Before"), t("After"), t("Reason")].map((x) => h("th", null, x)))),
       h("tbody", null, hist.map((r) => h("tr", null, h("td", null, fmtTime(r.ts)), h("td", null, label(r.param)), h("td", null, String(r.old ?? "-")), h("td", null, String(r.new ?? "-")), h("td", null, r.reason || "")))))), (ctx.model.overrides || []).length ? h("p", { class: "muted small" }, t("Your own bye-law declarations: ") + ctx.model.overrides.map((o) => `${o.key || o.label}`).join(", ")) : null) : null,
     box, h("div", null, save),

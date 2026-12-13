@@ -1,7 +1,7 @@
 // Team Desk screens for four small additions: change the title and place, remove an agenda point, see the flat list, ask for a name correction.
 // One module so the long desk files (desk-setup.js, desk-ballot.js, desk-checkin.js) change by a line each; see docs/ui-api-requests.md for why each one was wanted.
 // Nothing here shows a private value: the flat list and the requests carry flat numbers, vote weights and reasons only, never a name.
-import { h, t, field, radios, errorBox, msg, busy, toast, modal, fmtTime } from "/assets/core.js";
+import { FREE_TEXT_NOTE, h, t, field, radios, errorBox, msg, busy, toast, modal, fmtTime } from "/assets/core.js";
 
 const card = (...kids) => h("div", { class: "card" }, kids);
 // the four reasons the server accepts for a name correction (POST /flats/:flat/change-request): [key, label, help]
@@ -26,8 +26,8 @@ export function basicsCard(ctx, act) {
     await act(box, save, () => ctx.call.put("/basics", { title: ti, venue: ve, ...(reason.value.trim() ? { reason: reason.value.trim() } : {}) }), { ok: t("Title and place saved."), step: 0 });
   } }, t("Save the title and place"));
   return card(h("h3", null, t("Title and main place")),
-    field(t("Title"), title), field(t("Main place"), venue, t("A time below that still uses the old place moves to the new one.")),
-    field(t("Reason (optional)"), reason, t("It is shown on the public record, with the old and the new words.")),
+    field(t("Title"), title, t(FREE_TEXT_NOTE)), field(t("Main place"), venue, t("A time below that still uses the old place moves to the new one.")),
+    field(t("Reason (optional)"), reason, t("It is shown on the public record, with the old and the new words.") + " " + t(FREE_TEXT_NOTE)),
     box, h("div", { style: "margin-top:14px" }, save),
     frozen ? h("div", { class: "why-off", "data-test": "basics-why" }, t("The title and place are fixed once the meeting has started."))
       : h("p", { class: "muted small", "data-test": "basics-mail-note", style: "margin-top:10px" }, m.status === "setup"
@@ -53,7 +53,7 @@ export function removePointDialog(ctx, p) {
       h("p", { "data-test": "point-remove-text" }, `${t("Point")} ${p.number}: ${p.title}. ` + (out_
         ? t("The notice has already gone out, so the point is not deleted. It stays on the record and in the minutes as Withdrawn, with your reason and the time.")
         : t("It leaves the agenda. The record keeps that you removed it, with the time."))),
-      field(out_ ? t("Reason (required, a few words)") : t("Reason (a few words)"), why), out,
+      field(out_ ? t("Reason (required, a few words)") : t("Reason (a few words)"), why, t(FREE_TEXT_NOTE)), out,
       h("div", { class: "row", style: "justify-content:flex-end;margin-top:16px" }, h("button", { class: "btn ghost", "data-test": "point-remove-no", onclick: () => { dlg.close(); done(false); } }, t("No, keep it")), yes)]);
   });
 }

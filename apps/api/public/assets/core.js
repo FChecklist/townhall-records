@@ -179,6 +179,8 @@ export function checks(name, opts, values, onchange) {
   wrap.values = () => [...wrap.querySelectorAll("input:checked")].map((i) => i.value);
   return wrap;
 }
+/** audit AC2: shown wherever staff type free text that is published as typed. */
+export const FREE_TEXT_NOTE = "What you type here is published in the record. Please do not put people's full names or personal details in it.";
 export function field(label, input, hint) { return h("div", null, h("label", { class: "f" }, label), hint ? h("div", { class: "hint" }, hint) : null, input); }
 /** Numbered step bar. steps = [{title, state}] state: done|cur|todo */
 export function stepBar(steps, onpick) {

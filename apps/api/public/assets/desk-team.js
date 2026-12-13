@@ -1,6 +1,6 @@
 // Team Desk module: the team (Hosts, Attendance Monitors) and the optional "Committee, officers and observers" list.
 // Used as the "Team" tab and by Setup step 5 ("Helpers"). Contract: export async function renderTeam(ctx, el).
-import { h, mount, t, get, field, radios, checks, wwh, errorBox, msg, confirmBox, toast, busy, loading } from "/assets/core.js";
+import { FREE_TEXT_NOTE, h, mount, t, get, field, radios, checks, wwh, errorBox, msg, confirmBox, toast, busy, loading } from "/assets/core.js";
 import { absentCard } from "/assets/desk-absent.js";
 
 const ROLE_WORD = { organizer: "Organizer", host: "Host", attendance_officer: "Attendance Monitor" };
@@ -137,7 +137,7 @@ export async function renderTeam(ctx, el) {
         });
       } }, o ? t("Save changes") : t("Add to the list"));
       editor.replaceChildren(h("div", { class: "card tint", "data-test": "off-form" }, h("h4", { style: "margin:0 0 6px" }, o ? t("Change this entry") : t("Add an entry")),
-        field(t("Who is it?"), sel), field(t("Heading (you may change the words)"), head), field(t("Name"), nm), field(t("Designation"), des, t("Example: Retired District Judge.")), field(t("Authority or status"), aut, t("Example: Appointed by the Registrar.")), field(t("Note"), nt),
+        field(t("Who is it?"), sel), field(t("Heading (you may change the words)"), head), field(t("Name"), nm), field(t("Designation"), des, t("Example: Retired District Judge.") + " " + t(FREE_TEXT_NOTE)), field(t("Authority or status"), aut, t("Example: Appointed by the Registrar.") + " " + t(FREE_TEXT_NOTE)), field(t("Note"), nt),
         h("p", { class: "hint" }, t("Use plain text. Do not type e-mail addresses or phone numbers here; this list is public.")),
         h("div", { class: "row", style: "margin-top:12px" }, save, h("button", { class: "btn ghost", "data-test": "off-cancel", onclick: () => editor.replaceChildren() }, t("Cancel"))), eout));
       editor.scrollIntoView({ block: "center", behavior: "smooth" });
