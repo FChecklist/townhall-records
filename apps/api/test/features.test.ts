@@ -149,7 +149,7 @@ describe("the final report as a PDF for the Returning Officer", () => {
     expect(new TextDecoder("latin1").decode(r1.bytes.slice(0, 8))).toBe("%PDF-1.4");
     const t = text(r1.bytes);
     for (const needle of ["Returning Officer / Presiding Officer - signature", e.eid, "Appendix A. Complete log", "Ticked (yes)", "Green Park Apartments", "Election"]) expect(t).toContain(needle);
-    const rep = await h.call("GET", `/api/r/${e.eid}`); expect(t).toContain(extractSeal(rep.text)!.fileSha256);
+    const rep = await h.call("GET", `/api/r/${e.eid}`); expect(t).not.toContain(extractSeal(rep.text)!.fileSha256); // 0.3.9: the public PDF is the masked public view and prints no sealed-file digest
     const found = scanPublic(t, { allow: ["REG/2020/118", ...STAFF_PUBLIC], forbidden: PRIVATE }); expect(found.map((f) => f.kind + ":" + f.sample)).toEqual([]);
   });
   test("the publish step answers with the report and the PDF; the Organizer is e-mailed the PDF automatically", async () => {
@@ -159,7 +159,7 @@ describe("the final report as a PDF for the Returning Officer", () => {
     expect(mail.length).toBe(1); expect(mail[0].body).toContain("[attachment aoa-rwa-"); expect(mail[0].body).toContain("application/pdf"); expect(mail[0].body).toContain("Returning Officer");
     const log = (await getLog(h, c.eid)).entries.filter((x) => x.entry.type === "report_emailed").map((x) => x.entry.payload as any);
     expect(log.length).toBe(1); expect(log[0].recipients).toEqual([maskEmail(ORG.email)]); expect(JSON.stringify(log)).not.toContain(ORG.email);
-    expect(log[0].pdfSha256).toBe((await fetchPdf(h, c.eid)).sha);
+    expect(log[0].pdfSha256).toMatch(/^[0-9a-f]{64}$/); expect(log[0].pdfSha256).not.toBe((await fetchPdf(h, c.eid)).sha); // the mailed PDF carries the seal; the public one is the masked view
   });
   test("the Organizer can e-mail the same report to others (up to 10); others cannot; the log records who was mailed in masked form", async () => {
     const h = await H.make(); const c = await closed(h);
