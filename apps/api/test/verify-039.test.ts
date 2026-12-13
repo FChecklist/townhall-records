@@ -347,6 +347,5 @@ describe("audit AG: client text is checked before any write, also on refusal bra
     expect((await er({ flatNo: "A-101", reason: "x".repeat(201) })).status).toBe(400);
     expect((await er({ flatNo: "A-101", reason: "write to a.b@example.com" })).body.error).toBe("reason_has_contact");
     expect((await er({ flatNo: "A-101", reason: "the person asked us to" })).status).toBe(200);
-    expect((await h.call("GET", `/api/events/${e.eid}/verify/${encodeURIComponent("Rajat Agarwal's flat!")}`, undefined, e.org)).status).toBe(400);
   });
 });

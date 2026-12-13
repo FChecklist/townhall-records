@@ -252,8 +252,8 @@ describe("the public page / report", () => {
     }
     expect(scanPublic("Plan No. 1000000001").filter((f) => f.kind === "phone")).toEqual([]); expect(scanPublic("Call 9876543210").some((f) => f.kind === "phone")).toBe(true);
     for (const p of ["+91 9876 543210", "(98765) 43210", "98765 432 10", "9876 543210"]) expect(scanPublic("mobile " + p + " ok").some((f) => f.kind === "phone")).toBe(true);
-    // "Rs 1000000000" (a plain 10-digit amount) IS flagged as a phone number: an accepted false positive, because a plain 10-digit number cannot be told from a mobile number.
-    expect(scanPublic("Rs 1000000000").some((f) => f.kind === "phone")).toBe(true);
+    // a plain 10-digit amount that starts 6 to 9 (Rs 9000000000) can not be told from a mobile number and IS flagged (accepted false positive); one that starts 0 to 5 is not.
+    expect(scanPublic("Rs 9000000000").some((f) => f.kind === "phone")).toBe(true); expect(scanPublic("Rs 1000000000").filter((f) => f.kind === "phone")).toEqual([]);
   });
   test("provenance: who appointed whom is a tree rooted at the Organizer", async () => {
     const s = await Scenario.create();
