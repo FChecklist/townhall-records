@@ -63,7 +63,7 @@ describe("passcodes through the API", () => {
   test("login requests are rate limited per person, and need Turnstile", async () => {
     const h = await H.make({ TURNSTILE_SITE_KEY: "test-site-key", TURNSTILE_SECRET: "test-secret" }); const e = await newEvent(h);
     expect((await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid })).status).toBe(403); // no Turnstile token
-    let last = 0; for (let i = 0; i < 7; i++) last = (await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, turnstile: "test-ok" })).status;
+    let last = 0; for (let i = 0; i < 7; i++) last = (await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, turnstile: "test-ok" }, undefined, "9.9.9.9")).status; // one client (the limit is per client since 0.3.9)
     expect(last).toBe(429);
   });
 });

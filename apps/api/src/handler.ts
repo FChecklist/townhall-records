@@ -346,8 +346,10 @@ async function guardedVerify(c: Ctx, kind: string, subjectKey: string, a: Parame
   const t1 = await reserveAttempt(c, kind + "1", sk + "|" + c.ip, o.t1);
   const t2 = await reserveAttempt(c, kind + "2", sk, o.t2, 3600, true);
   if (t2.over) {
-    const tripKey = "trip:" + t2.k + ":" + t2.bucket; let tripMs = await kvGet(c, tripKey);
-    if (tripMs === null) { tripMs = String(c.now); await kvSet(c, tripKey, tripMs); if (o.alert) await o.alert().catch(() => {}); }
+    const tripKey = "trip:" + t2.k + ":" + t2.bucket;
+    const first = ((await c.db.prepare("INSERT OR IGNORE INTO kv_state(k,v) VALUES(?,?)").bind(tripKey, String(c.now)).run())?.meta?.changes ?? 0) === 1; // atomic: exactly one request raises the alert
+    const tripMs = (await kvGet(c, tripKey)) ?? String(c.now);
+    if (first && o.alert) await o.alert().catch(() => {});
     const rows = (await a.store.forSubject(a.eventId, a.purpose, a.subject)).filter((r) => !r.voidedMs); const last = rows[rows.length - 1];
     if (!last || last.issuedMs <= Number(tripMs)) { await refundAttempt(c, t1); await refundAttempt(c, t2); throw err(429, "rate_limited", "Too many tries. Please wait a little and try again.", { retryAfterSec: 3600 }); }
   }

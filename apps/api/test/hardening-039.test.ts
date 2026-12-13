@@ -126,9 +126,11 @@ describe("two tiers: one client cannot lock out another (audit C)", () => {
   });
   test("many clients: wrong guesses cannot exceed tier 2 (100 an hour); after it trips the person is alerted by e-mail and a NEW code works, an old one does not", async () => {
     const h = await H.make(); const e = await newEvent(h); const before = h.count("SELECT COUNT(*) c FROM mail_outbox"); let wrong = 0, blocked = 0;
-    const rs = await Promise.all(Array.from({ length: 130 }, (_, i) => h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: "44444" + (i % 10) }, undefined, "5." + (i % 200) + "." + i + ".1")));
-    for (const r of rs) { if (r.status === 401) wrong++; else if (r.status === 429) blocked++; }
-    expect(wrong).toBeLessThanOrEqual(100); expect(blocked).toBeGreaterThanOrEqual(30);
+    for (let b = 0; b < 3; b++) { // 50 guesses per batch, 11 minutes apart (the event-wide limit is 60 per 10 minutes)
+      h.now += 11 * 60_000; const rs = await Promise.all(Array.from({ length: 50 }, (_, i) => h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: "44444" + (i % 10) }, undefined, "5." + b + "." + i + ".1")));
+      for (const r of rs) { if (r.status === 401) wrong++; else if (r.status === 429) blocked++; }
+    }
+    expect(wrong).toBeLessThanOrEqual(100); expect(blocked).toBeGreaterThanOrEqual(40);
     const alerts = (h.raw.query("SELECT subject, body FROM mail_outbox ORDER BY id").all() as any[]).slice(before).filter((m) => /trying to sign in/.test(m.subject));
     expect(alerts.length).toBe(1);
     const old = h.codeFor("rajat.agarwal@example.org"); void old;
@@ -157,7 +159,9 @@ describe("console: per-client caps, a slow global cap, an alert, and the owner's
     const h = await H.make(); await h.call("POST", "/api/super/request", {}, undefined, "10.0.0.1"); const code = h.codeFor("owner@platform.example");
     for (let i = 0; i < 6; i++) expect((await superVerify(h, "11111" + i, "8.8.8.8")).status).toBe(401);
     expect((await superVerify(h, "111116", "8.8.8.8")).status).toBe(429);
-    expect((await superVerify(h, code, "10.0.0.2")).status).toBe(200);
+    expect((await superVerify(h, code, "10.0.0.2")).status).toBe(401); // the attacker used up the 5 tries of THAT code (per-code lock) ...
+    await h.call("POST", "/api/super/request", {}, undefined, "10.0.0.2"); // ... so the owner asks for a new one from their own address, and it works
+    expect((await superVerify(h, h.codeFor("owner@platform.example"), "10.0.0.2")).status).toBe(200);
   });
   test("code requests are capped per client, not for everybody", async () => {
     const h = await H.make(); const st: number[] = []; for (let i = 0; i < 8; i++) st.push((await h.call("POST", "/api/super/request", {}, undefined, "8.8.8.8")).status);
