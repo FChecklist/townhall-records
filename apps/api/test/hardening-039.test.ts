@@ -461,3 +461,25 @@ describe("audit N: malformed paths and a mail failure at event creation", () => 
     expect(r.status).toBe(201); expect(r.body.mailSent).toBe(false); expect(r.body.eventId).toMatch(/^[0-9a-f]{32}$/);
   });
 });
+
+describe("audit M: flat reset, privacy answers, console recovery", () => {
+  test("flat reset: the Organizer of that event resets a flat's guess counters (own event only, 401 without a token, 404 for an unknown flat), nothing is mailed", async () => {
+    const h = await H.make(); const e = await setup(h, { flats: 6 }); const other = await newEvent(h); const mails = h.count("SELECT COUNT(*) c FROM mail_outbox");
+    expect((await h.call("POST", `/api/events/${e.eid}/flats/A-101/unlock`, {})).status).toBe(401); expect((await h.call("POST", `/api/events/${e.eid}/flats/A-101/unlock`, {}, other.org)).status).toBe(403);
+    expect((await h.call("POST", `/api/events/${e.eid}/flats/ZZ-9/unlock`, {}, e.org)).status).toBe(404);
+    expect((await h.call("POST", `/api/events/${e.eid}/flats/A-101/unlock`, {}, e.org)).status).toBe(200); expect((h.raw.query("SELECT v FROM kv_state WHERE k=?").get(`epoch:g:${e.eid}|A-101`) as any).v).toBe("1");
+    expect(h.count("SELECT COUNT(*) c FROM mail_outbox")).toBe(mails); expect((await h.call("POST", `/api/events/${e.eid}/flats/%E0%A4%A/unlock`, {}, e.org)).status).toBe(400); // a malformed escape is a 400
+  });
+  test("the signed-in privacy route names the grievance e-mail when it cannot file", async () => {
+    const h = await H.make({ GRIEVANCE_EMAIL: "grievance@example.org" }); const e = await newEvent(h); let last: any = null;
+    for (let i = 0; i < 31; i++) last = await h.call("POST", "/api/privacy/request", { type: "access", note: "what do you hold" }, e.org, "18." + i + ".0.1");
+    expect(last.status).toBe(429); expect(last.body.grievanceEmail).toBe("grievance@example.org"); expect(last.body.message).toContain("grievance@example.org");
+  });
+  test("console lock-out recovery: after the daily cap the owner's correct code is refused; the break-glass call restores sign-in", async () => {
+    const h = await H.make(); let code = "";
+    for (let r = 0; r < 3; r++) { h.now += 11 * 60_000; await h.call("POST", "/api/super/request", { email: "owner@platform.example" }, undefined, "40." + r + ".0.1"); code = h.codeFor("owner@platform.example"); for (let i = 0; i < 4; i++) await h.call("POST", "/api/super/verify", { code: "66666" + i }, undefined, "41." + r + "." + i + ".1"); }
+    expect((await h.call("POST", "/api/super/verify", { code }, undefined, "42.0.0.1")).status).toBe(429); // 12 counted wrong guesses in 24 hours: typed sign-in is off for the console
+    const { handle } = await import("../src/handler"); const go = await handle(new Request("http://localhost/api/internal/unlock", { method: "POST", headers: { "content-type": "application/json", "x-device-id": "scheduler-device-000001", "x-internal-secret": "tick" }, body: JSON.stringify({ kind: "console" }) }), h.env, h.now); expect(go.status).toBe(200);
+    expect((await h.call("POST", "/api/super/verify", { code }, undefined, "42.0.0.2")).status).toBe(200); // the same live code now works
+  });
+});

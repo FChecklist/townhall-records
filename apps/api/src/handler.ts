@@ -814,8 +814,9 @@ async function fileRequest(c: Ctx, eid: string, channel: string, subjectRef: str
 route("POST", "/api/privacy/request", async (c) => {
   const bearer = /^Bearer ([0-9a-f]{64})$/.exec(c.req.headers.get("authorization") ?? ""); if (!bearer) throw err(401, "not_signed_in", "Please sign in, or use the public form of the event.");
   const row = await c.db.prepare("SELECT kind, event_id, person_id, flat_no FROM sessions WHERE token_hash=? AND expires_ms>?").bind(await pepperHash(c.env, "session", bearer[1]!), c.now).first<any>(); if (!row) throw err(401, "not_signed_in", "Please sign in again.");
-  await rateLimit(c, "privacy", row.event_id, 30, 3600); c.eventId = row.event_id;
-  const ref = row.kind === "staff" ? "p:" + row.person_id : "f:" + row.flat_no; const id = await fileRequest(c, row.event_id, row.kind, ref, String(c.body.type ?? ""), { note: optStr(c.body.note, "note", 1000) ?? "" });
+  const gm2 = c.env.GRIEVANCE_EMAIL ? " Write to the Grievance Officer: " + c.env.GRIEVANCE_EMAIL + "." : " Write to the Grievance Officer (the address is on the privacy page)."; const gx = { grievanceEmail: c.env.GRIEVANCE_EMAIL ?? null };
+  try { await rateLimit(c, "privacy", row.event_id, 30, 3600); } catch (e) { if (e instanceof ApiError && e.status === 429) throw err(429, "rate_limited", "Too many privacy requests were sent for this event just now, so yours was NOT filed." + gm2, gx); throw e; } c.eventId = row.event_id;
+  const ref = row.kind === "staff" ? "p:" + row.person_id : "f:" + row.flat_no; const id = await fileRequest(c, row.event_id, row.kind, ref, String(c.body.type ?? ""), { note: optStr(c.body.note, "note", 1000) ?? "" }).catch((e) => { if (e instanceof ApiError && e.status === 410) throw err(410, "data_erased", "The private details of this event have been erased, so this request cannot be filed here." + gm2, gx); throw e; });
   return json({ requestId: id, message: "Received. The Organizer will answer; the date of your request is on record." }, 201);
 });
 route("POST", "/api/events/:id/privacy/contact", async (c, m) => {
@@ -1237,11 +1238,13 @@ route("POST", "/api/internal/tick", async (c) => {
   const erased: string[] = [];
   const old = (await c.db.prepare("SELECT r.event_id FROM reports r JOIN event_keys k ON k.event_id=r.event_id WHERE k.wrapped_key IS NOT NULL AND r.rev=(SELECT MAX(rev) FROM reports WHERE event_id=r.event_id) AND r.published_ms < ? LIMIT 25").bind(c.now - 30 * 86_400_000).all<{ event_id: string }>()).results;
   for (const r of old) {
-    const tx = await Tx.load(c, r.event_id); const st = await tx.st(); const pub = st.closedInfo?.ts ?? 0; const params = st.rules?.params ?? {};
-    const days = Math.max((params["privacy.retentionDays"] as number | null) ?? 365, (((params["retention.years"] as number | null) ?? 0) * 365));
-    if (!pub || c.now < pub + days * 86_400_000) continue;
-    c.eventId = r.event_id; await tx.add("key_destroyed", { system: true }, { auto: true, reason: `retention period of ${days} days is over` } as any);
-    await tx.commit([c.db.prepare("UPDATE event_keys SET wrapped_key=NULL, destroyed_ms=? WHERE event_id=?").bind(c.now, r.event_id)]); erased.push(r.event_id);
+    try {
+      const tx = await Tx.load(c, r.event_id); const st = await tx.st(); const pub = st.closedInfo?.ts ?? 0; const params = st.rules?.params ?? {};
+      const days = Math.max((params["privacy.retentionDays"] as number | null) ?? 365, (((params["retention.years"] as number | null) ?? 0) * 365));
+      if (!pub || c.now < pub + days * 86_400_000) continue;
+      c.eventId = r.event_id; await tx.add("key_destroyed", { system: true }, { auto: true, reason: `retention period of ${days} days is over` } as any);
+      await tx.commit([c.db.prepare("UPDATE event_keys SET wrapped_key=NULL, destroyed_ms=? WHERE event_id=?").bind(c.now, r.event_id)]); erased.push(r.event_id);
+    } catch (e) { failed.push(r.event_id); await platformAlert(c, "tick_erase_failed", "event " + r.event_id.slice(0, 8) + ": " + String((e as any)?.code ?? (e as any)?.message ?? e).slice(0, 80)); } // one failing event never stops the others or the site summary
   }
   const summaries = await pushSiteSummary(c).catch(() => 0);
   return json({ closed: closed.length, events: closed, failed: failed.length, erased: erased.length, summariesSent: summaries });
@@ -1695,6 +1698,11 @@ route("POST", "/api/events/:id/people/:pid/unlock", async (c, m) => {
   const key = tx.eid + "|" + m[2]!; await kvSet(c, "epoch:g:" + key, String(Number((await kvGet(c, "epoch:g:" + key)) ?? "0") + 1));
   try { if (!(await bump(c, "unlock-mail", tx.eid + "|" + m[2]!, 1, 3600))) throw 0; /* one unlock mail per person per hour */ const ct = await contactOf(c, tx.eid, m[2]!); await sendMail(c, ct.email, "Your sign-in was unlocked", "Your sign-in was unlocked by the event team. If you did not expect this, tell the Organizer.\n", [], "alert"); } catch { /* the access audit still has the reset */ }
   void by; return json({ unlocked: true });
+});
+/** Staff reset for a FLAT's voter code: the Organizer or a Host of that event starts the guess counters of that flat from zero. Nothing is mailed (a flat has no mailbox of its own); the request is in the access audit like every request. */
+route("POST", "/api/events/:id/flats/:flat/unlock", async (c, m) => {
+  const { tx } = await staff(c, m[1]!, "read_contacts"); const st = await tx.st(); const flatNo = decFlat(m[2]!); if (!st.roll.some((x) => x.flatNo === flatNo)) throw err(404, "no_flat", "That flat is not on the list.");
+  const key = tx.eid + "|" + flatNo; await kvSet(c, "epoch:g:" + key, String(Number((await kvGet(c, "epoch:g:" + key)) ?? "0") + 1)); return json({ unlocked: true });
 });
 route("POST", "/api/internal/anchor", async (c) => {
   if (!c.env.INTERNAL_SECRET || !sameSecret(c.req.headers.get("x-internal-secret"), c.env.INTERNAL_SECRET)) throw err(404, "not_found", "Not found.");

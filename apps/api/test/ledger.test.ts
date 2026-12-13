@@ -247,3 +247,12 @@ describe("0.3.9: refunds of other sites are ignored", () => {
     expect(h.raw.query("SELECT rzp_refund_id FROM payment_refund").all()).toEqual([{ rzp_refund_id: "rfnd_own" }]);
   });
 });
+
+describe("0.3.9: a capture that carries our payment id but another order id is not silent", () => {
+  test("answered 'not ours (order differs)', nothing recorded as paid, the owner is told once", async () => {
+    central(); const h = await live(); const e = await newEvent(h); const p = (await h.call("POST", `/api/events/${e.eid}/pay`, {}, e.org)).body;
+    const ent = ev("payment.captured", payEntity(p, { id: "pay_odd1", order_id: "order_someone_else" }));
+    expect((await hook(h, ent)).body.result).toContain("order differs"); await hook(h, ent, { evId: "evt_again" });
+    expect(h.count("SELECT COUNT(*) c FROM payment_attempt")).toBe(0); expect((h.raw.query("SELECT subject FROM mail_outbox WHERE subject LIKE 'A payment needs%'").all() as any[]).length).toBe(1);
+  });
+});

@@ -85,7 +85,14 @@ export async function handleRazorpayWebhook(c: Ctx, raw: string, markPaid: PaidH
   if (pay && name === "payment.captured" && (await c.db.prepare("SELECT 1 x FROM payment_attempt WHERE rzp_payment_id=? AND status IN ('paid','refunded')").bind(String(pay.id ?? "")).first())) { await logHook(c, evId, name, 1, "duplicate (payment already paid)"); return { result: "duplicate" }; } // 0.3.9: also deduplicated by payment id, not only by event id
   if (pay && /^payment\.(authorized|captured|failed)$|^order\.paid$/.test(name)) {
     const ours = await ourPayment(c, pay);
-    if (!ours) result = "not ours";
+    if (!ours) {
+      result = "not ours";
+      const ref0 = String(pay?.notes?.payment_ref ?? "");
+      if (ref0 && (await c.db.prepare("SELECT event_id FROM payments WHERE payment_id=? LIMIT 1").bind(ref0).first<{ event_id: string }>())) { // it carries OUR payment id but another order id: money may have moved that we cannot match
+        const evx = (await c.db.prepare("SELECT event_id FROM payments WHERE payment_id=? LIMIT 1").bind(ref0).first<{ event_id: string }>())!.event_id;
+        await alertOwner(c, evx, String(pay.id ?? ref0), "order_mismatch", `Razorpay payment ${String(pay.id ?? "?")} carries our payment id ${ref0} but a different order id (${String(pay.order_id ?? "none").slice(0, 40)}). It was not recorded.`); result = "not ours (order differs): owner told";
+      }
+    }
     else {
       const status = pay.status === "captured" ? "paid" : pay.status === "authorized" ? "authorized" : pay.status === "failed" ? "failed" : pay.status === "refunded" ? "refunded" : "created";
       // 0.3.9: the amount is compared BEFORE the attempt is filed. A captured payment with the wrong amount is filed as "created" (never "paid") and is not marked paid.
