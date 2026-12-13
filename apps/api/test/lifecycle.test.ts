@@ -41,7 +41,7 @@ describe("a whole event through the API", () => {
     const model = buildReportModel(await replayLog((await getLog(h, e.eid)).entries));
     expect(model.points[0]!.tally!.outcome).toBe("carried");
     expect(model.points[0]!.tally!.options.find((o) => o.option === "yes")!.count).toBe(4);
-    expect(model.attendance.line).toContain("independently verified by 1");
+    expect(model.attendance.line).toContain("recorded by 1");
     // the same page, public, with private details never in it
     expect(scanPublic(rep.text, { allow: ["REG/2020/118", ...STAFF_PUBLIC], forbidden: PRIVATE })).toEqual([]);
     expect(h.count("SELECT COUNT(*) c FROM reports")).toBe(1);

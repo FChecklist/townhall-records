@@ -137,7 +137,7 @@ ${model.problems.length ? `<h2 class="warn">Problems found in the log</h2><div c
 <h2 data-i18n="sec.log">Complete log</h2><details><summary>${log.length} entries</summary><table class="mono"><tr><th>#</th><th>Time</th><th>Type</th><th>Hash</th></tr>${log.map((l) => `<tr><td>${l.entry.seq}</td><td>${esc(dt(l.entry.ts))}</td><td>${esc(l.entry.type)}</td><td>${esc(l.hash.slice(0, 16))}…</td></tr>`).join("")}</table></details>
 <h2 data-i18n="sec.access">Access trail and terms</h2><div class="card"><p>${model.access.termsAccepted} terms acceptance(s) are recorded: every Organizer, Host, Attendance Officer and voter ticked the terms before acting. ${model.access.entriesWithAccessFingerprint} of ${model.access.entries} log entries carry a coded fingerprint of the IP address and device that made the request. The addresses themselves are private (see below).</p></div>
 <h2 data-i18n="sec.notpub">What is not published and why</h2><div class="card"><ul>${NOT_PUBLISHED.map((n) => `<li><b>${esc(n.item)}</b>: ${esc(n.why)}</li>`).join("")}</ul></div>
-<p class="fine">${BRAND} records and checks. It is tamper-evident and independently verifiable; it does not give legal advice.</p>
+<p class="fine">${BRAND} records and checks. The record is kept so that anyone can check it; it does not give legal advice.</p>
 </main>
 <script type="application/json" id="aoa-i18n">${jsonForScript(Object.fromEntries(LANGUAGES.map((l) => [l.code, dictionary(l.code)])))}</script>
 <script type="application/json" id="aoa-data">${jsonForScript(data)}</script>

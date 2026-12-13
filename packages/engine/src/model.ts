@@ -83,8 +83,8 @@ export function buildReportModel(s: EventState): ReportModel {
   const officers = officerCount(s);
   const rows = [...s.attendance.values()].sort((a, b) => (a.flatNo < b.flatNo ? -1 : 1));
   const allInd = rows.length > 0 && rows.every((r) => r.independent);
-  const line = officers > 0 && allInd ? `Attendance was independently verified by ${officers} Attendance Officer${officers > 1 ? "s" : ""}.`
-    : officers > 0 && rows.some((r) => r.independent) ? "Attendance was only partly independently verified." : "Attendance was not independently verified.";
+  const line = officers > 0 && allInd ? `Attendance was recorded by ${officers} Attendance Officer${officers > 1 ? "s" : ""}, with the member present.`
+    : officers > 0 && rows.some((r) => r.independent) ? "Attendance was only partly recorded by Attendance Officers." : "Attendance was not recorded by an Attendance Officer.";
   let quorum: ReportModel["quorum"] = null;
   if (rules && rules.options.quorum_check) { try { const q = computeQuorum(rules, s.roll, presentFlatNos(s)); quorum = { enabled: q.enabled, basis: q.basis, total: q.total, present: q.present, required: q.required, met: q.met }; } catch { quorum = null; } }
   const w = rules ? weightsNow(s, rules) : { present: 0, total: 0 };

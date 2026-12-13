@@ -50,7 +50,7 @@ export const PLAYBOOKS: Record<PlaybookRole, GuideStep[]> = {
       ["Type their name and e-mail and pick the role. They get a 6-digit code by e-mail and must tick the terms.", "नाम और ई-मेल लिखें, भूमिका चुनें। उन्हें ई-मेल पर 6 अंकों का कोड मिलता है और शर्तें माननी होती हैं।"],
       ["Console, step 5 'Helpers'.", "कंसोल, चरण 5 'सहायक'।"],
       ["Any time before voting day. Skip it if you will do everything yourself.", "मतदान के दिन से पहले कभी भी। सब खुद करना हो तो छोड़ दें।"],
-      ["A second person checking people in makes the record more trustworthy: the report says whether attendance was independently verified.", "दूसरा व्यक्ति उपस्थिति ले तो रिकॉर्ड अधिक विश्वसनीय होता है: रिपोर्ट बताती है कि उपस्थिति स्वतंत्र रूप से जाँची गई या नहीं।"],
+      ["A second person checking people in is good practice: the report shows how attendance was recorded.", "दूसरा व्यक्ति उपस्थिति ले तो यह अच्छी प्रथा है: रिपोर्ट दिखाती है कि उपस्थिति कैसे दर्ज की गई।"],
       ["Trusted society members who are not candidates.", "विश्वसनीय सदस्य जो उम्मीदवार नहीं हैं।"],
       ["Host = same rights as you. Attendance Officer = check-in and ballots only. One person can be both.", "होस्ट = आपके बराबर अधिकार। उपस्थिति अधिकारी = केवल उपस्थिति और मतपत्र। एक व्यक्ति दोनों हो सकता है।"]),
     s("pay", "pay", "console.pay", ["Pay for this event", "इस कार्यक्रम का भुगतान करें"],

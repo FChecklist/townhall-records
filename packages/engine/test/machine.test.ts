@@ -36,12 +36,12 @@ describe("roles and e-mail verification (A1, A3)", () => {
     // the Organizer may NOT mark attendance once an officer exists
     expect(canDo(st2, ORG.pid, "mark_attendance")).toMatchObject({ ok: false, code: "not_allowed" });
   });
-  test("ZERO attendance officers: Organizer/Host may mark attendance, and the report says it was not independently verified", async () => {
+  test("ZERO attendance officers: Organizer/Host may mark attendance, and the report says it was not recorded by an Attendance Officer", async () => {
     const s = await Scenario.create(); await s.addPoint("pt_1", "1"); await s.pay(); await s.publish();
     const st = await s.state();
     expect(canDo(st, ORG.pid, "mark_attendance").ok).toBe(true);
     await s.attend("A-101");
-    expect(buildReportModel(await s.state()).attendance.line).toContain("not independently verified");
+    expect(buildReportModel(await s.state()).attendance.line).toContain("not recorded by an Attendance Officer");
   });
   test("an Attendance Officer cannot change rules, pay or open points", async () => {
     const s = await Scenario.create(); await s.appoint(OFFICER, "attendance_officer", ORG.pid);

@@ -204,14 +204,14 @@ describe("the public page / report", () => {
     const fin = buildReportModel(await s.state());
     expect(fin.live).toBe(false); expect(fin.phase).toBe("report"); expect(fin.points[0]!.tally!.ballots).toBe(2); expect(fin.points[0]!.receipts!.length).toBe(2);
   });
-  test("attendance line: zero officers -> 'not independently verified'; with a verified officer marking -> 'independently verified'", async () => {
+  test("attendance line: zero officers -> 'not recorded by an Attendance Officer'; with a verified officer marking -> 'recorded'", async () => {
     const a = await Scenario.fullMeeting();
-    expect(buildReportModel(await a.state()).attendance.line).toBe("Attendance was not independently verified.");
+    expect(buildReportModel(await a.state()).attendance.line).toBe("Attendance was not recorded by an Attendance Officer.");
     const s = await Scenario.create();
     await s.addPoint("pt_1", "1"); await s.pay(); await s.publish();
     await s.appoint(OFFICER, "attendance_officer", ORG.pid);
     await s.start(); await s.attend("A-101", { pid: OFFICER.pid, role: "attendance_officer" }, true);
-    expect(buildReportModel(await s.state()).attendance.line).toBe("Attendance was independently verified by 1 Attendance Officer.");
+    expect(buildReportModel(await s.state()).attendance.line).toBe("Attendance was recorded by 1 Attendance Officer, with the member present.");
   });
   test("provenance: who appointed whom is a tree rooted at the Organizer", async () => {
     const s = await Scenario.create();

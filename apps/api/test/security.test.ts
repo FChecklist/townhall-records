@@ -165,12 +165,12 @@ describe("roles", () => {
     const model = (await h.call("GET", `/api/events/${e.eid}`)).body.model;
     expect(model.people.find((p: any) => p.pid === host.pid).roles.sort()).toEqual(["attendance_officer", "host"]);
   });
-  test("ZERO attendance officers: the Organizer may mark attendance and the page says 'not independently verified'", async () => {
+  test("ZERO attendance officers: the Organizer may mark attendance and the page says 'not recorded by an Attendance Officer'", async () => {
     const h = await H.make(); const e = await setup(h);
     await h.call("POST", `/api/events/${e.eid}/agenda/publish`, {}, e.org);
     const a = await h.call("POST", `/api/events/${e.eid}/attendance`, { flatNo: "A-101", attendeeName: "Owner One", mode: "physical", method: "visual" }, e.org);
     expect(a.status).toBe(200); expect(a.body.independent).toBe(false);
-    expect((await h.call("GET", `/api/r/${e.eid}`)).text).toContain("Attendance was not independently verified.");
+    expect((await h.call("GET", `/api/r/${e.eid}`)).text).toContain("Attendance was not recorded by an Attendance Officer.");
   });
   test("once an Attendance Officer exists the Organizer can no longer mark attendance", async () => {
     const h = await H.make(); const e = await liveEvent(h);
