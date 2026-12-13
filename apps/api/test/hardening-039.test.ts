@@ -236,9 +236,10 @@ describe("audit D: a daily cap, a sign-in that one visitor cannot block for the 
   test("the staff reset does not give back the code-request budget", async () => {
     const h = await H.make(); const e = await newEvent(h); const host = await appointVerified(h, e, HOSTP, "host"); h.device = "attacker-device-0000001";
     for (let i = 0; i < 6; i++) await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: host.pid, email: HOSTP.email }, undefined, "15." + i + ".0.1");
-    const used = (h.raw.query("SELECT COUNT(*) c FROM mail_outbox WHERE to_addr=?").get(HOSTP.email) as any).c; await h.call("POST", `/api/events/${e.eid}/people/${host.pid}/unlock`, {}, e.org);
+    const codes = () => (h.raw.query("SELECT COUNT(*) c FROM mail_outbox WHERE to_addr=? AND subject LIKE 'Your %code'").get(HOSTP.email) as any).c as number;
+    const used = codes(); expect(used).toBeLessThanOrEqual(4); await h.call("POST", `/api/events/${e.eid}/people/${host.pid}/unlock`, {}, e.org);
     for (let i = 0; i < 6; i++) await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: host.pid, email: HOSTP.email }, undefined, "16." + i + ".0.1");
-    const after = (h.raw.query("SELECT COUNT(*) c FROM mail_outbox WHERE to_addr=? AND subject NOT LIKE 'Your sign-in was unlocked' AND subject NOT LIKE 'Sign-in codes%'").get(HOSTP.email) as any).c; expect(after).toBe(used > 4 ? used : used + 0); expect(after).toBeLessThanOrEqual(5);
+    expect(codes()).toBe(used); // the 4-an-hour budget was NOT given back by the unlock
   });
   test("voter trip: after 60 wrong guesses in 24 hours the organizer is alerted", async () => {
     const h = await H.make(); const e = await newEvent(h); const before = h.count("SELECT COUNT(*) c FROM mail_outbox");
