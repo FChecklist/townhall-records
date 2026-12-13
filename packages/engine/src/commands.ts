@@ -19,7 +19,7 @@ export async function sealBoxPayload(s: EventState, pointId: string, box: BoxBal
   const agg = aggregate(pt.def, rows, rules);
   const receipts = box.map((b) => b.receipt).sort();
   const digest = await sha256Hex(receipts.join("\n")); // audit Z: fingerprint of the receipts only; lines with the choices could be guessed from a public digest for small boxes
-  const out: Record<string, Json> = { pointId, n: agg.n, castWeight: agg.castWeight, receipts, counts: agg.perOption as unknown as Json, split: (agg.split ?? null) as unknown as Json, digest };
+  const out: Record<string, Json> = { sealV: 2, pointId, n: agg.n, castWeight: agg.castWeight, receipts, counts: agg.perOption as unknown as Json, split: (agg.split ?? null) as unknown as Json, digest };
   if (agg.split) { const px = box.filter((b) => b.kind === "proxy").length; out.splitN = { proxy: px, official: box.length - px }; } // audit Z: how many ballots each side of a published split holds, so the replay can check the floor per side
   return out;
 }

@@ -36,7 +36,7 @@ describe("masking (Amendment A6 examples)", () => {
   });
   test("masked values pass the scanner; complete ones are caught", () => {
     const masked = [maskEmail("rajat@example.com"), maskPhone("9876543210"), maskName("Rajat Agarwal")].join(" ");
-    expect(scanPublic(masked)).toEqual([]);
+    expect(scanPublic(masked, { allow: [maskEmail("rajat@example.com")] })).toEqual([]); // audit AA2: a masked address passes only when the caller names it, or when it is the printed example
     expect(scanPublic("write to rajat@example.com").some((f) => f.kind === "email")).toBe(true);
     for (const p of ["9876543210", "98765 43210", "98765-43210", "+91 98765 43210", "987-654-3210", "919876543210", "09876543210"]) expect(scanPublic("call " + p).some((f) => f.kind === "phone")).toBe(true);
   });

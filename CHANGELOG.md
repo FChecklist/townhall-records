@@ -36,6 +36,13 @@ Second round (coordinator audit A on c95a3c1, 13 Dec 2026):
 - Not changed: free-text fields of an official (designation, authority, note, group label) are published as typed; the Organizer must not type a name there.
 - Weak static-wiring tests were replaced by behaviour tests.
 
+Twenty-seventh round (coordinator audit AA2, 14 Dec 2026):
+- The check-in rows of the report page and the public view no longer say "verified by" (ID (type) seen by <officer>; "and the member was present"). Test: the rendered report has no "verified by" in them. Reports that were already sealed and published keep their old wording: a sealed file cannot change. (The separate line "Attendance was independently verified by N Attendance Officers" is unchanged and is listed for the owner.)
+- The scanner no longer lets any text of the shape "********xxxx@..." pass; only the exact example texts printed in the terms pass. Test added.
+- New seals carry sealV 2; the replay requires the side counts (splitN) for a published split on such a seal. LIMIT, said plainly: the exemption for records without sealV cannot be tied to a cut-over the verifier can check, because the log has no trusted version field; a server that signs a new record without sealV would not be caught by the replay. The server's own tally still enforces both sides, and sealed records of earlier events stay valid.
+- COMPLIANCE-MAP.md example address is now example.com. Round 22 wording corrected: a sub-floor split is reported as a problem.
+- Known, recorded without code change: voter_ledger has no unique key on (event_id, point_id, flat_no) (one vote per flat rests on canVote plus the log's sequence primary key; a unique index cannot be added by a forward-only migration here); mail reserves switch off when MAIL_DAILY_LIMIT is below 40; Turnstile is skipped when its keys are unset (a deploy gate: keys must be set); the review response returns the 4-digit lock code to the same client by design; the workflows have no permissions block (to be added with the deploy); prototype/index.html has innerHTML sinks and must stay out of the deploy; migration 0009's DROP TRIGGER lets privacy-type entries be added after publication (by design, listed in the freeze rules).
+
 Twenty-sixth round (coordinator audit AA1, 14 Dec 2026):
 - Attendance photos: the body limit for /attendance/photo is now 600,000 characters (a 400 KB photo is about 533,000 in base64); before, anything over about 49 KB got a 413. Test posts a 300 KB JPEG.
 - The check-in lookup note says "Compare the name with the ID shown, or with the member in front of you"; a test checks that the lookup and photo responses never contain "proof". The comment in attendance.ts no longer uses the word.
@@ -61,7 +68,7 @@ Twenty-third round (coordinator audit Y, 14 Dec 2026):
 - Request bodies announced as far too large are refused before reading; migration 0007 comment corrected (PDF not stored); test e-mails use example.com.
 
 Twenty-second round (coordinator audit X, 13 Dec 2026):
-- The replay now applies the same floor to the official/proxy split as the tally (max(5, rule) on EACH side, so a box of fewer than twice that many ballots cannot carry a split): a stored split below it is reported as a problem and ignored, so the result no longer matches. Replay-level test with a tampered sealed entry.
+- The replay now applies the same floor to the official/proxy split as the tally (max(5, rule) on EACH side, so a box of fewer than twice that many ballots cannot carry a split): a stored split below it is reported as a problem (the stored split is still kept in the record, so the result no longer matches). Replay-level test with a tampered sealed entry.
 - Check-in wording on the officer's checklist: "I have seen the member in person (ID or a known face)" and "Look at the ID, or recognise the member ..."; "As the member gives it ..."; the receipt footer no longer says "tamper-evident" ("The record is kept so that anyone can check it."). The Hindi dictionary follows (new Hindi lines need the native read), and two orphan keys with the old sentences are removed.
 - Test and UI example addresses use example.com only (the rule for example addresses).
 

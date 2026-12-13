@@ -229,3 +229,19 @@ describe("audit Z: replay checks each side of a split, seals once; check-in word
     expect(missingChecks({ attendance_photo: true, id_check: true }, {}).map((c) => c.label).join(" ")).not.toMatch(/proof/i);
   });
 });
+
+describe("audit AA2: report wording and the masked-form scan", () => {
+  test("only the printed masked example passes the scan; any other masked-shaped address is flagged", () => {
+    expect(scanPublic("********poor@example.com").length).toBe(0);
+    expect(scanPublic("write to ********bob@example.com").some((f) => f.kind === "email")).toBe(true);
+    expect(scanPublic("********ab@example.com").some((f) => f.kind === "email")).toBe(true);
+  });
+  test("the check-in rows of the report say 'seen by' and 'was present', never 'verified by'", async () => {
+    const h = await H.make(); const e = await setup(h, { flats: 6 }); const off = await appointVerified(h, e, OFFP, "attendance_officer");
+    await h.call("POST", `/api/events/${e.eid}/agenda/publish`, {}, e.org); await h.call("POST", `/api/events/${e.eid}/start`, {}, e.org);
+    for (let i = 0; i < 3; i++) await h.call("POST", `/api/events/${e.eid}/attendance`, { flatNo: `A-${101 + i}`, attendeeName: "Owner " + i, mode: "physical", method: "visual", docType: i === 0 ? "ID card" : undefined }, off.token);
+    expect((await h.call("POST", `/api/events/${e.eid}/close`, {}, e.org)).status).toBeLessThan(300);
+    const page = await h.call("GET", `/api/r/${e.eid}`); expect(page.status).toBe(200); expect(page.text).toContain("seen by"); expect(page.text).toContain("and the member was present");
+    expect(page.text.replace(/Attendance was (only partly )?(not )?independently verified[^<]*/g, "")).not.toMatch(/verified by/i);
+  });
+});

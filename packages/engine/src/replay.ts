@@ -274,6 +274,7 @@ export async function replayLog(entries: SignedEntry[]): Promise<EventState> {
         if (pt.def.secret && p.n < secretMin(rules) && (Object.values((p.counts ?? {}) as Record<string, { weight: number; count: number }>).some((v) => v.weight !== 0 || v.count !== 0) || p.split)) bad(seq, "counts were published for a secret box below the minimum"); // a box this small would show how a flat voted
         if (p.split && p.n < 2 * splitMin(rules)) bad(seq, "a proxy split was published for a box below the minimum"); // would show who among a few ballots was a proxy
         if (p.split && p.splitN) { const sn = p.splitN as { proxy: number; official: number }, fl = splitMin(rules); if (!Number.isInteger(sn.proxy) || !Number.isInteger(sn.official) || sn.proxy < fl || sn.official < fl || sn.proxy + sn.official !== p.n) bad(seq, "a proxy split was published although one side holds fewer ballots than the minimum"); } // records sealed before this field existed carry no side counts and stay valid
+        if (p.split && p.sealV >= 2 && !p.splitN) bad(seq, "a proxy split was published without the ballot counts of each side"); // records sealed by this version carry sealV 2; older records carry neither field and stay valid
         if (s.seals.has(p.pointId)) bad(seq, "this point's ballot box was sealed twice");
         s.seals.set(p.pointId, { n: p.n, receipts: p.receipts, counts: p.counts, castWeight: p.castWeight, digest: p.digest, split: p.split ?? null, paper }); break;
       }
