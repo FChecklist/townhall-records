@@ -424,9 +424,10 @@ describe("audit K: alerts again after 24 hours, floods that cannot touch owner o
   });
   test("a failed alert mail is not marked as sent: the next trip tries again", async () => {
     const h = await H.make({ MAIL_DAILY_LIMIT: "40" }); const e = await newEvent(h); h.raw.exec(`INSERT INTO mail_counter(day,provider,n) VALUES('${new Date(h.now).toISOString().slice(0, 10)}','outbox:alert',99) ON CONFLICT(day,provider) DO UPDATE SET n=99`); // the alert pool is gone
-    await tripDaily(h, e, "24"); expect(alerts(h)).toBe(0);
+    for (let r = 0; r < 6; r++) { h.now += 20 * 60_000; await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: ORGM }, undefined, "24." + r + ".0.1"); for (let i = 0; i < 4; i++) await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: "77777" + i }, undefined, "24." + r + "." + i + ".2"); } // 24 counted-or-refused guesses: the cap of 20 trips, the alert cannot be sent
+    expect(alerts(h)).toBe(0);
     h.raw.exec(`UPDATE mail_counter SET n=0 WHERE provider='outbox:alert'`); h.now += 20 * 60_000;
-    for (let r = 0; r < 2; r++) { await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: ORGM }, undefined, "25.0." + r + ".1"); for (let i = 0; i < 4; i++) await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: "88888" + i }, undefined, "25." + r + "." + i + ".2"); }
+    await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: ORGM }, undefined, "25.0.0.1"); await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: "88888" + 1 }, undefined, "25.0.0.2");
     expect(alerts(h)).toBe(1);
   });
   test("a console flood (matching and non-matching requests from many addresses) still lets the owner get a code and sign in", async () => {
