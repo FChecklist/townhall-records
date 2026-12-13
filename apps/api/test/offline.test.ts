@@ -174,7 +174,7 @@ describe("printed ballot papers with unique QR codes", () => {
     h.device = OFFICER_DEV; await ok(h.call("POST", `/api/events/${e.eid}/points/${e.pointId}/open`, { minutes: 30 }, e.org));
     const p = (await ok(h.call("POST", `/api/events/${e.eid}/points/${e.pointId}/paper`, { flatNo: "A-101" }, e.off.token))).body;
     const send = (token: string, extra: Record<string, unknown> = {}) => h.call("POST", `/api/events/${e.eid}/points/${e.pointId}/paper/scan`, { token, marks: { [id.Asha!]: true, [id.Bimal!]: false, [id.Chitra!]: false }, imageSha256: "b".repeat(64), ...extra }, e.off.token);
-    expect((await send("bp_000000000000.0000000000000000")).body.error).toBe("bad_token"); expect((await send(p.token.slice(0, -1) + (p.token.endsWith("0") ? "1" : "0"))).body.error).toBe("bad_token");
+    expect((await send("bp_000000000000.0000000000000000")).body.error).toBe("bad_token"); expect((await send((() => { const [s1, m1, ...rest] = p.token.split("."); return [s1, m1.slice(0, -1) + (m1.endsWith("0") ? "1" : "0"), ...rest].join("."); })())).body.error).toBe("bad_token");
     expect((await send(p.token, { imageSha256: "" })).body.error).toBe("image_required");
     expect((await send(p.token)).status).toBe(201); expect((await send(p.token)).body.error).toBe("already_handled");
     const other = await liveEvent(h, { mode: "printed", flats: 2 }); h.device = OFFICER_DEV; // a paper of another event is not valid here
