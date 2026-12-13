@@ -317,7 +317,7 @@ describe("audit AE2: attendance values and the check-in wording they publish", (
     const mark = (flat: string, extra: object) => h.call("POST", `/api/events/${e.eid}/attendance`, { flatNo: flat, attendeeName: "Owner One", mode: "physical", ...extra }, off.token);
     const b1 = await mark("A-101", { method: "I checked Rajat Agarwal" }); expect(b1.status).toBe(400); expect(b1.body.error).toBe("bad_method");
     const b2 = await mark("A-101", { method: "visual", docType: "Rajat's card" }); expect(b2.status).toBe(400); expect(b2.body.error).toBe("bad_doctype");
-    expect((await mark("A-101", { method: "id_document", docType: "Aadhaar card" })).status).toBe(201);
-    expect((await mark("A-102", { method: "mutual_code_exchange" })).status).toBe(201);
+    expect((await mark("A-101", { method: "id_document", docType: "Aadhaar card" })).status).toBe(200);
+    expect((await mark("A-102", { method: "mutual_code_exchange" })).status).toBe(200);
   });
 });
