@@ -528,3 +528,11 @@ describe("0.3.9 X-03: one address cannot drain the event-wide sign-in pool", () 
     expect(h.count("SELECT COUNT(*) c FROM mail_outbox WHERE to_addr=? AND subject LIKE 'Your %code'", HOSTP.email)).toBe(before + 1);
   });
 });
+
+describe("audit U: the pools never add up to more than the day's limit", () => {
+  test("for several daily limits, owner + creation + alerts + notices + sign-in is at most the limit, and sign-in keeps at least a quarter", async () => {
+    const { poolInfo } = await import("../src/core");
+    for (const L of [10, 20, 39, 40, 45, 60, 90, 120, 500]) { const env = { MAIL_DAILY_LIMIT: String(L) } as any; const lim = (["owner", "create", "alert", "notice", "staff"] as const).map((p) => poolInfo(env, p, "x").limit); const keys = new Set((["owner", "create", "alert", "notice", "staff"] as const).map((p) => poolInfo(env, p, "x").key));
+      if (keys.size > 1) { expect(lim.reduce((a, b) => a + b, 0)).toBeLessThanOrEqual(L); expect(poolInfo(env, "staff", "x").limit).toBeGreaterThanOrEqual(Math.ceil(L / 4)); } else expect(lim.every((x) => x === L)).toBe(true); }
+  });
+});

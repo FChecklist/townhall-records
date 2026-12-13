@@ -36,6 +36,14 @@ Second round (coordinator audit A on c95a3c1, 13 Dec 2026):
 - Not changed: free-text fields of an official (designation, authority, note, group label) are published as typed; the Organizer must not type a name there.
 - Weak static-wiring tests were replaced by behaviour tests.
 
+Twentieth round (coordinator audit U, 13 Dec 2026):
+- Check-in numbers: the officer's side now also has its own limit (30 numbers per check-in per 10 minutes, 429 after that) on top of the reserved tries (5 wrong per side, reserved in the database before the number is looked at). Test.
+- Pools: owner, creation, alerts and notices plus the sign-in pool never add up to more than MAIL_DAILY_LIMIT: the four reserves are scaled down when they would not fit next to the sign-in pool's floor of a quarter of the day (test for several limits).
+- KNOWN, OWNER-ACCEPTED residual (insider only): the sign-in pool is shared across events, so a person who is already an Organizer or Host with a few registered addresses can use up the sign-in pool for the day (2 an hour and 6 a day per person, 6 an hour per address, 40 a day per event). Also for the owner list: internal person ids appear in the public JSON (model.people[].pid) because the verifier recomputes the model from them; the public masked-names notice wording needs the owner's approval.
+- Paper scanning does not check the flat part of the QR (no flat is known when papers are counted); counting stays safe because each serial can be counted only once (a UNIQUE serial in paper_marks). A comment in the code says so.
+- PDF: one stream may now unpack to 16 MB at most (it was 64 MB); the whole file stays at 128 MB. Test.
+- Wording: "proves" is gone from the check-in sentences in guide.ts (line 147, English and Hindi) and from the comment at the top of handshake.ts. The Hindi needs a native read.
+
 Nineteenth round (coordinator audit T, 13 Dec 2026):
 - The small-ballot floor also covers the official/proxy SPLIT: its threshold is max(5, rule), so an Organizer rule of 0 can no longer show a proxy split for a few ballots (engine test: 5 ballots with one proxy at rule 0 give no split; 10 ballots with 5 proxies do).
 - Wrong check-in numbers (member and officer side) are RESERVED in the database with a conditional update before the number is looked at (a right number gives its try back); parallel guesses cannot all pass on a stale count; the same for the confirmation number of the stop/cancel/postpone request (counted in the database). Test: 12 parallel wrong numbers, at most 5 counted.

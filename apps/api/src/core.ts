@@ -184,12 +184,14 @@ export const noticeMailReserve = (env: Env) => (mailLimit(env) < 40 ? 0 : Math.m
 export type MailPool = "owner" | "staff" | "create" | "alert" | "notice";
 /** The counter row and the daily limit of one pool at one provider. With no reserves (tiny limits) every pool shares the whole limit. */
 export function poolInfo(env: Env, pool: MailPool, provider: string): { key: string; limit: number } {
-  const o = ownerMailReserve(env), cr = createMailReserve(env), al = alertMailReserve(env), nt = noticeMailReserve(env);
+  const L = mailLimit(env); let o = ownerMailReserve(env), cr = createMailReserve(env), al = alertMailReserve(env), nt = noticeMailReserve(env);
+  // the sign-in pool keeps at least a quarter of the day; the four reserves share the rest, scaled down when they would not fit, so the pools never add up to more than the day's limit
+  const room = L - Math.ceil(L / 4), sum = o + cr + al + nt; if (sum > room && sum > 0) { const k = Math.max(0, room) / sum; o = Math.floor(o * k); cr = Math.floor(cr * k); al = Math.floor(al * k); nt = Math.floor(nt * k); }
   if (pool === "notice" && nt > 0) return { key: provider + ":notice", limit: nt };
   if (pool === "alert" && al > 0) return { key: provider + ":alert", limit: al };
   if (pool === "owner" && o > 0) return { key: provider + ":owner", limit: o };
   if (pool === "create" && cr > 0) return { key: provider + ":create", limit: cr };
-  return { key: provider, limit: Math.max(mailLimit(env) - o - cr - al - nt, Math.ceil(mailLimit(env) / 4)) }; // the sign-in pool never falls below a quarter of the day
+  return { key: provider, limit: L - o - cr - al - nt };
 }
 export async function sendMail(c: Ctx, to: string, subject: string, text: string, attachments: Attachment[] = [], pool: MailPool = "staff"): Promise<void> {
   // 0.3.9: in production with no mail provider nothing is stored (the outbox would hold a login code in plain text) and the caller gets a neutral error.

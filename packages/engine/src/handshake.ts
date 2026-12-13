@@ -1,6 +1,6 @@
 // Attendance handshake: the Attendance Officer and the person exchange 4-digit codes that each reads from THEIR OWN screen, face to face.
 // Why it works without SMS: each code is shown only on one screen (the officer's, or the voter's phone after it opens the one-time link), so
-// entering BOTH codes proves two screens and two people are in the same place. When both are confirmed, the flat is marked present and the
+// entering BOTH codes records that two screens were used together, side by side. When both are confirmed, the flat is marked present and the
 // voter's phone + browser are bound to that flat for this event; a later handshake for the same flat ends the earlier binding.
 // 4 digits are weak, so the policy does the work: one live handshake per flat, 10 minutes, 5 wrong tries per side then it is dead,
 // the codes are stored only as keyed hashes, the officer's device must differ from the voter's device.

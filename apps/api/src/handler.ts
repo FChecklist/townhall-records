@@ -1369,6 +1369,7 @@ route("POST", "/api/events/:id/handshakes/:hid/confirm", async (c, m) => {
   const r = await c.db.prepare("SELECT * FROM handshakes WHERE id=? AND event_id=?").bind(m[2]!, tx.eid).first<any>(); if (!r) throw err(404, "no_handshake", "No such handshake.");
   let h = await hsFrom(c, r); if (h.monitorPid !== pid) throw err(403, "not_your_handshake", "Another officer started this one.");
   { const vb = (await c.db.prepare("SELECT browser_hash FROM handshakes WHERE id=?").bind(h.id).first<{ browser_hash: string | null }>())?.browser_hash; if (c.bid && vb && vb === (await pepperHash(c.env, "bid", c.bid))) throw hsError("same_device"); } // the officer cannot confirm from the browser that opened the voter's side
+  await rateLimit(c, "hs-monitor", h.id, 30, 600); // at most 30 numbers per check-in per 10 minutes from the officer's side
   const rsv = await reserveTry(c, h, "monitor");
   const res = await monitorConfirm(rsv.h, c.now, c.env.PEPPER, typeof c.body.code === "string" ? c.body.code : "", await pepperHash(c.env, "dev", c.deviceId));
   if (rsv.reserved && res.ok) await c.db.prepare("UPDATE handshakes SET tries_monitor=tries_monitor-1 WHERE id=? AND tries_monitor>0").bind(h.id).run(); // a right number gives its try back
@@ -1484,6 +1485,7 @@ route("POST", "/api/events/:id/points/:pid/paper/scan", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "issue_voter_code"); await rateLimit(c, "paper-scan", tx.eid, 600, 60);
   const { pt } = await paperPoint(c, tx, m[2]!, true);
   const tk = await parsePaperToken(c.env.PEPPER, tx.eid, m[2]!, c.body.token); if (!tk.ok) throw err(400, "bad_token", "This QR code is not a ballot paper of this vote.");
+  // the flat part of the QR is NOT checked here (no flat is known when papers are counted); counting stays safe because every serial can be counted only once (a UNIQUE serial in paper_marks)
   const sr = await c.db.prepare("SELECT weight, kind FROM paper_serials WHERE serial=? AND point_id=? AND event_id=?").bind(tk.serial, m[2]!, tx.eid).first<{ weight: number; kind: string }>(); if (!sr) throw err(400, "bad_token", "This paper was not issued for this vote.");
   if (await c.db.prepare("SELECT 1 x FROM paper_marks WHERE serial=?").bind(tk.serial).first()) throw err(409, "already_handled", "This paper was already counted or voided.");
   const image = optStr(c.body.imageSha256, "imageSha256", 64); if (!/^[0-9a-f]{64}$/.test(image)) throw err(400, "image_required", "Every paper must be photographed: send the photo's SHA-256.");

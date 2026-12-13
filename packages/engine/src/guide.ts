@@ -144,7 +144,7 @@ export const PLAYBOOKS: Record<PlaybookRole, GuideStep[]> = {
       ["Tell them your flat number. Scan the QR (or open the link) they show you.", "उन्हें अपना फ़्लैट नंबर बताएँ। वे जो क्यूआर/लिंक दिखाएँ उसे स्कैन करें/खोलें।"],
       ["The check-in desk at the meeting.", "बैठक की उपस्थिति मेज़।"],
       ["When you arrive.", "जब आप पहुँचें।"],
-      ["To prove you are really there and to link this meeting to your phone only.", "यह साबित करने के लिए कि आप सचमुच वहाँ हैं और इस बैठक को सिर्फ़ आपके फ़ोन से जोड़ने के लिए।"],
+      ["To check in together, side by side, and to link this meeting to your phone only.", "साथ-साथ चेक-इन करने के लिए और इस बैठक को केवल आपके फ़ोन से जोड़ने के लिए।"],
       ["The Attendance Officer.", "उपस्थिति अधिकारी।"],
       ["Tick the terms box. You can use your own phone or ask the officer for a desk device.", "शर्तों पर निशान लगाएँ। अपना फ़ोन इस्तेमाल करें या अधिकारी से डेस्क उपकरण माँगें।"]),
     s("codes", "pay", "voter.codes", ["Swap the 4-digit codes", "4 अंकों के कोड बदलें"],

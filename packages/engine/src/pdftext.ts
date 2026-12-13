@@ -8,12 +8,12 @@ export interface PdfTable { ok: true; pages: number; rows: Array<Array<{ x: numb
 export type PdfRead = PdfTable | { ok: false; reason: string };
 
 const lat = (b: Uint8Array) => { let s = ""; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192)); return s; };
-/** Unpacks one compressed stream. Every stream draws from ONE budget for the whole file (default 128 MB), and one stream may not pass 64 MB: a small file that unpacks to gigabytes is refused. */
-interface Budget { left: number; over: boolean }
+/** Unpacks one compressed stream. Every stream draws from ONE budget for the whole file (default 128 MB), and one stream may not pass 16 MB: a small file that unpacks to gigabytes is refused. */
+interface Budget { left: number; stream: number; over: boolean }
 async function inflate(b: Uint8Array, budget: Budget): Promise<Uint8Array | null> {
   try {
     const ds = new DecompressionStream("deflate"); const w = ds.writable.getWriter(); void w.write(b as any).catch(() => {}); void w.close().catch(() => {});
-    const rd = ds.readable.getReader(); const parts: Uint8Array[] = []; let total = 0; const cap = Math.min(64 * 1024 * 1024, budget.left);
+    const rd = ds.readable.getReader(); const parts: Uint8Array[] = []; let total = 0; const cap = Math.min(budget.stream, budget.left);
     for (;;) { const { done, value } = await rd.read(); if (done) break; total += value.length; if (total > cap) { void rd.cancel().catch(() => {}); budget.over = true; return null; } parts.push(value); }
     budget.left -= total; const out = new Uint8Array(total); let o = 0; for (const p of parts) { out.set(p, o); o += p.length; } return out;
   } catch { return null; }
@@ -127,12 +127,12 @@ async function pageFragments(content: string, fonts: Map<string, { two: boolean;
   return out;
 }
 
-export async function readPdfTable(file: Uint8Array, opt: { maxUnpacked?: number } = {}): Promise<PdfRead> {
+export async function readPdfTable(file: Uint8Array, opt: { maxUnpacked?: number; maxStream?: number } = {}): Promise<PdfRead> {
   try {
     if (file.length < 20 || lat(file.subarray(0, 8)).indexOf("%PDF-") < 0) return { ok: false, reason: "This file is not a PDF. Save the sheet as PDF and upload that." };
     const head = lat(file);
     if (/\/Encrypt\b/.test(head)) return { ok: false, reason: "This PDF is password protected. Save it again without a password." };
-    const objs = await readObjects(file, { left: opt.maxUnpacked ?? 128 * 1024 * 1024, over: false });
+    const objs = await readObjects(file, { left: opt.maxUnpacked ?? 128 * 1024 * 1024, stream: opt.maxStream ?? 16 * 1024 * 1024, over: false });
     const fontMaps = new Map<number, { two: boolean; map: Map<number, string> }>();
     for (const [num, o] of objs) {
       if (!/\/Type\s*\/Font\b|\/Subtype\s*\/(TrueType|Type0|Type1|Type3)/.test(o.dict)) continue;

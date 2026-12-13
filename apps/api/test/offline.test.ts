@@ -297,3 +297,13 @@ describe("0.3.9 audit T: wrong check-in numbers are reserved in the database", (
     expect(rs.filter((r) => r.body?.error === "wrong_code").length).toBeLessThanOrEqual(5); expect(rs.filter((r) => r.body?.error === "dead").length).toBeGreaterThanOrEqual(7);
   });
 });
+
+describe("0.3.9 audit U: the officer's side has its own limit per check-in", () => {
+  test("30 numbers per check-in per 10 minutes, then 429", async () => {
+    const h = await H.make(); const e = await liveEvent(h, { election: false, flats: 3 });
+    h.device = OFFICER_DEV; const hs = await ok(h.call("POST", `/api/events/${e.eid}/handshakes`, { flatNo: "A-101", attendeeName: "Owner A-101" }, e.off.token));
+    h.device = VOTER_DEV; await ok(h.call("GET", `/api/h/${hs.body.token}`)); h.device = OFFICER_DEV; const wrong = "0000"; let last = 0;
+    for (let i = 0; i < 31; i++) last = (await h.call("POST", `/api/events/${e.eid}/handshakes/${hs.body.handshakeId}/confirm`, { code: wrong }, e.off.token)).status;
+    expect(last).toBe(429);
+  });
+});

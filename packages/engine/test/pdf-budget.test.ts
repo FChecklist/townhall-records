@@ -8,4 +8,5 @@ test("a PDF that unpacks past the total budget is refused with a clear reason; w
   const pdf = await excelLikePdf([sheet(rows as any)]);
   const ok = await readPdfTable(pdf); expect(ok.ok).toBe(true);
   const tiny = await readPdfTable(pdf, { maxUnpacked: 50 }); expect(tiny.ok).toBe(false); if (!tiny.ok) expect(tiny.reason).toContain("too large once it is opened");
+  const stream = await readPdfTable(pdf, { maxStream: 50 }); expect(stream.ok).toBe(false); if (!stream.ok) expect(stream.reason).toContain("too large once it is opened"); // one stream may not pass the per-stream cap (16 MB by default)
 });
