@@ -58,7 +58,7 @@ export async function newEvent(h: H, over: Record<string, unknown> = {}): Promis
   });
   if (r.status !== 201) throw new Error("create failed " + r.text);
   const { eventId, personId } = r.body;
-  const v = await h.call("POST", "/api/auth/verify", { eventId, personId, code: h.codeFor(ORG.email) });
+  const v = await h.call("POST", "/api/auth/verify", { eventId, personId, code: h.codeFor(ORG.email), turnstile: "test-ok" });
   if (v.status !== 200) throw new Error("verify failed " + v.text);
   return { h, eid: eventId, org: v.body.token, pid: personId, ip: "" };
 }
@@ -77,7 +77,7 @@ export async function setup(h: H, o: { flats?: number; secret?: boolean; kind?: 
 export async function appointVerified(h: H, e: EventCtx, p: typeof HOSTP, role: string): Promise<{ token: string; pid: string }> {
   const r = await h.call("POST", `/api/events/${e.eid}/people`, { name: p.name, email: p.email, phone: p.phone, role }, e.org);
   if (r.status !== 201) throw new Error("appoint failed " + r.text);
-  const v = await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: r.body.personId, code: h.codeFor(p.email) });
+  const v = await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: r.body.personId, code: h.codeFor(p.email), turnstile: "test-ok" });
   if (v.status !== 200) throw new Error("verify failed " + v.text);
   return { token: v.body.token, pid: r.body.personId };
 }

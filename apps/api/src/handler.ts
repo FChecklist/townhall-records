@@ -358,14 +358,14 @@ async function platformAlert(c: Ctx, action: string, reason: string) {
 }
 type AlertWhy = "trip" | "burned";
 /** Runs a notification after the answer when the host allows it (waitUntil), otherwise before; a failure is never the caller's problem. */
-const defer = async (c: Ctx, p: Promise<unknown>) => { const q = p.catch((e) => console.error("townhall: notification failed: " + String((e as any)?.code ?? e).slice(0, 80))); if (c.wait) c.wait(q); else await q; };
+const defer = async (c: Ctx, fn: () => Promise<unknown>) => { const run = () => fn().catch((e) => console.error("townhall: notification failed: " + String((e as any)?.code ?? e).slice(0, 80))); if (c.wait) c.wait(new Promise((ok) => setTimeout(ok, 0)).then(run)); else await run(); }; // with a host context the work starts AFTER the answer has been returned
 async function guardedVerify(c: Ctx, kind: string, subjectKey: string, a: Parameters<typeof verifyPasscode>[0], o: { t1: number; t2: number; daily: number; alert?: (why: AlertWhy) => Promise<void> }) {
   // 0.3.9 ROOT RULE: a guess is charged ONLY when it is made against a LIVE code (unused, unexpired, not locked). With no live code a guess cannot succeed, so it costs no budget anywhere and changes no state: a stranger who knows only public ids cannot lock anybody out of anything unless a live code exists, and then only for that code's life (the person asks for a new one, which needs the e-mail address).
   const rows0 = (await a.store.forSubject(a.eventId, a.purpose, a.subject)).filter((r) => !r.voidedMs); const live0 = rows0[rows0.length - 1];
   if (!live0 || live0.usedMs || live0.expiresMs <= c.now || live0.lockedUntilMs > c.now) return verifyPasscode(a);
   const sk = await guessEpoch(c, subjectKey); const taken: AttemptToken[] = []; const giveBack = async () => { for (const t of taken) await refundAttempt(c, t); };
   const take = async (k: string, subj: string, limit: number, win: number, soft: boolean) => { const t = await reserveAttempt(c, k, subj, limit, win, soft); taken.push(t); return t; };
-  const alertOnce = async (tripKey: string, why: AlertWhy) => { const first = ((await c.db.prepare("INSERT OR IGNORE INTO kv_state(k,v) VALUES(?,?)").bind(tripKey, String(c.now)).run())?.meta?.changes ?? 0) === 1; if (first && o.alert && (await bump(c, "alert-event", a.eventId, 10, 86400))) await defer(c, o.alert(why)); /* alerts: one per subject per 24 hours, at most 10 a day per event, from their own mail pool */ return (await kvGet(c, tripKey)) ?? String(c.now); }; // atomic: one alert per subject per 24 hours (one per burned code)
+  const alertOnce = async (tripKey: string, why: AlertWhy) => { const first = ((await c.db.prepare("INSERT OR IGNORE INTO kv_state(k,v) VALUES(?,?)").bind(tripKey, String(c.now)).run())?.meta?.changes ?? 0) === 1; if (first && o.alert && (await bump(c, "alert-event", a.eventId, 10, 86400))) await defer(c, () => o.alert(why)); /* alerts: one per subject per 24 hours, at most 10 a day per event, from their own mail pool */ return (await kvGet(c, tripKey)) ?? String(c.now); }; // atomic: one alert per subject per 24 hours (one per burned code)
   const dayIdx = Math.floor(c.now / 86_400_000);
   try {
     await take(kind + "1", sk + "|" + c.ip, o.t1, 3600, false);
@@ -1616,11 +1616,11 @@ route("POST", "/api/super/request", async (c) => {
   if (!c.env.SUPER_EMAIL) await platformAlert(c, "super_email_missing", "SUPER_EMAIL is not set, so the console cannot send codes (deploy-gate setting)");
   else if (match && !poolOk) await platformAlert(c, "owner_mail_pool_exhausted", "the owner mail pool is used up; a console code could not be sent and the live code was left as it is"); // BEFORE issuing: a live code is never voided unless a new one is really sent
   if (match && poolOk && firstInWindow) {
-    await defer(c, (async () => {
+    await defer(c, async () => {
       const { code, voidedIds, row: sRow } = await issuePasscode({ store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: "platform", purpose: "super_login", subject: "super", nowMs: c.now, ttlMs: LOGIN_TTL_MS, newId: () => newId("pc_") });
       try { await sendMail(c, c.env.SUPER_EMAIL!, "Console code", `Your console code is ${code}. It works once for 15 minutes.\n`, [], "owner"); }
       catch (e) { await restoreCodes(c, voidedIds, sRow.id); await platformAlert(c, "console_code_not_mailed", "the console code could not be mailed (" + String((e as any)?.code ?? e).slice(0, 60) + "); the earlier code was kept"); }
-    })());
+    });
   }
   return json({ sent: true });
 });
