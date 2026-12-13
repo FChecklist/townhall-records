@@ -1,5 +1,6 @@
 // The tests the PM listed: each one tries to cheat and must FAIL to cheat. scripts/mutate.ts breaks the code and shows them failing.
 import { describe, expect, test } from "bun:test";
+import { scanForTest } from "../../../packages/engine/test/scan-helper";
 import { maskEmail, buildReportModel, extractData, replayLog, scanPublic, verifyChain, verifyEmbedded, verifyReportHtml } from "../../../packages/engine/src";
 import { DAY, H, HOSTP, OFFP, ORG, PRIVATE, STAFF_PUBLIC, appointVerified, chainOk, flatsOf, getLog, newEvent, setup } from "./harness";
 
@@ -279,10 +280,10 @@ describe("privacy: nothing personal in public output", () => {
     await h.call("POST", `/api/events/${e.eid}/close`, {}, e.org);
     for (const p of [...pages, `/api/r/${e.eid}?download=1`, `/api/events/${e.eid}/receipts/${e.pointId}`]) {
       const r = await h.call("GET", p);
-      expect(scanPublic(r.text, { allow: ["REG/2020/118", ...STAFF_PUBLIC], forbidden: PRIVATE })).toEqual([]);
+      expect(scanForTest(r.text, { allow: ["REG/2020/118", ...STAFF_PUBLIC], forbidden: PRIVATE })).toEqual([]);
     }
     const publicTables = ["societies", "events", "event_status", "event_options", "event_rules", "flats", "agenda_points", "point_state", "people", "person_labels", "role_assignments", "attendance", "voter_ledger", "ballot_box", "box_seals", "log_entries", "reports", "anchors"];
-    for (const t of publicTables) expect(scanPublic(JSON.stringify(h.raw.query(`SELECT * FROM ${t}`).all()), { allow: ["REG/2020/118", ...STAFF_PUBLIC], forbidden: PRIVATE })).toEqual([]);
+    for (const t of publicTables) expect(scanForTest(JSON.stringify(h.raw.query(`SELECT * FROM ${t}`).all()), { allow: ["REG/2020/118", ...STAFF_PUBLIC], forbidden: PRIVATE })).toEqual([]);
     expect((h.raw.query("SELECT masked_email FROM people LIMIT 1").get() as any).masked_email).toBe(maskEmail(ORG.email));
   });
   test("the private store is encrypted: no plaintext e-mail in private_contacts; contacts readable only by verified staff, and each read is logged", async () => {

@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { scanForTest } from "./scan-helper";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { appendEntry, genesisHash, verifyChain, type SignedEntry } from "../src/log";
@@ -167,7 +168,7 @@ describe("the public page / report", () => {
     const st = await s.state(); const m2 = buildReportModel(st); const k = await testKey();
     const page = renderReportHtml(m2, s.entries, k.publicKeyRaw, k.kid);
     for (const text of [html, page, JSON.stringify(model), JSON.stringify(s.entries), JSON.stringify(m2)]) {
-      expect(scanPublic(text, { allow: ["REG/2020/118"], forbidden: PRIVATE_STRINGS })).toEqual([]);
+      expect(scanForTest(text, { allow: ["REG/2020/118"], forbidden: PRIVATE_STRINGS })).toEqual([]);
     }
     expect(page).toContain("Raj****** Aga******");
   });
@@ -224,11 +225,16 @@ describe("the public page / report", () => {
     const fm = await Scenario.fullMeeting(); const none = buildReportModel(await fm.state()); expect(none.attendance.line).toBe("Attendance was not recorded by an Attendance Monitor."); expect(checkinNote(none.attendance.line)).not.toMatch(/recorded by an officer/);
     const k = await generateSigningKey(); const html = renderReportHtml(none, fm.entries, k.publicKeyRaw, k.kid); expect(html).not.toMatch(/Check-ins are recorded by an officer/); expect(html).toContain("Check-ins rely on the society");
   });
-  test("audit AC: a forbidden name is not found inside a long random token, but is found as a whole word", () => {
-    expect(scanPublic("sig AAAAneHaAAAAAAAAAAAAAAAAAAAA end", { forbidden: ["Neha"] })).toEqual([]);
-    expect(scanPublic("hello Neha Gupta", { forbidden: ["Neha"] }).map((f) => f.kind)).toEqual(["forbidden"]);
-    expect(scanPublic("Nehal is a different word", { forbidden: ["Neha"] })).toEqual([]);
-    expect(scanPublic("Neha_Gupta_Attendance_2026", { forbidden: ["Neha"] }).map((f) => f.kind)).toEqual(["forbidden"]);
+  test("audit AD2: the test-side name scan skips only real opaque tokens and matches whole words; the production scan keeps its plain check", () => {
+    const sig = "AAAAneHa" + "7".repeat(40) + "AAAA";
+    expect(scanForTest("sig " + sig + " end", { forbidden: ["Neha"] })).toEqual([]);
+    expect(scanForTest("hello Neha Gupta", { forbidden: ["Neha"] }).map((f) => f.kind)).toEqual(["forbidden"]);
+    expect(scanForTest("Nehal is a different word", { forbidden: ["Neha"] })).toEqual([]);
+    for (const t of ["Rajat_Agarwal_Kapoor_Sharma", "Rajat-Agarwal-Kapoor-Sharma attended", "Mr Rajat Agarwal-Kapoor-Sharma attended"]) expect(scanForTest(t, { forbidden: ["Rajat"] }).map((f) => f.kind)).toEqual(["forbidden"]);
+    for (const t of ["Rajat_Agarwal_Kapoor_Sharma", "Rajat-Agarwal-Kapoor-Sharma attended", "Mr Rajat Agarwal-Kapoor-Sharma attended"]) expect(scanPublic(t, { forbidden: ["Rajat"] }).map((f) => f.kind)).toEqual(["forbidden"]);
+    expect(scanPublic("Mr Rajat Agarwal-Kapoor-Sharma attended", { forbidden: ["Rajat Agarwal"] }).map((f) => f.kind)).toEqual(["forbidden"]);
+    expect(scanPublic("Call 9876543210 now").map((f) => f.kind)).toEqual(["phone"]);
+    expect(scanPublic("Neha Gupta", { forbidden: ["Neha Gupta"] }).map((f) => f.kind)).toEqual(["forbidden"]);
   });
   test("provenance: who appointed whom is a tree rooted at the Organizer", async () => {
     const s = await Scenario.create();

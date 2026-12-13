@@ -1,0 +1,12 @@
+// Test-side name scan (audit AD2). The production scanPublic keeps its plain substring check for names. In tests the pages and logs also hold long random
+// signatures, in which a short name such as "Neha" can appear by chance, so the TESTS strip only real opaque tokens (40 or more letters and digits with at
+// least one digit and no - or _ in them) and then match whole words. Names joined by - or _ are still found.
+import { scanPublic, type ScanFinding } from "../src/masking";
+const OPAQUE_TOKEN = /[A-Za-z0-9]{40,}/g;
+const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+export function scanForTest(text: string, opt: { allow?: string[]; forbidden?: string[] } = {}): ScanFinding[] {
+  const out = scanPublic(text, { allow: opt.allow });
+  const rest = text.replace(OPAQUE_TOKEN, (tok) => (/\d/.test(tok) ? " " : tok)).toLowerCase();
+  for (const f of opt.forbidden ?? []) { if (!f) continue; if (new RegExp("(?<![a-z0-9])" + esc(f.toLowerCase()) + "(?![a-z0-9])").test(rest)) out.push({ kind: "forbidden", sample: f }); }
+  return out;
+}

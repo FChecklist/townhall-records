@@ -1,5 +1,5 @@
 # Builds the browser verifier bundle with the SAME bun version CI uses and offers the two generated files as an artifact.
-# (touch this file on the branch to rebuild: round 33)
+# (touch this file on the branch to rebuild: round 34)
 # Run by hand (workflow_dispatch) after a change to the engine; commit the two files it produces.
 name: build-verifier
 on:

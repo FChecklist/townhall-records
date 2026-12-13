@@ -87,8 +87,8 @@ export function buildReportModel(s: EventState): ReportModel {
   const rows = [...s.attendance.values()].sort((a, b) => (a.flatNo < b.flatNo ? -1 : 1));
   const allInd = rows.length > 0 && rows.every((r) => r.independent);
   const recorders = new Set(rows.filter((r) => r.independent).map((r) => r.by)).size; // audit AC: the officers who actually recorded, not everyone appointed
-  const line = officers > 0 && allInd ? `${ATT_RECORDED} ${recorders} Attendance Monitor${recorders > 1 ? "s" : ""}, with the member present.`
-    : officers > 0 && rows.some((r) => r.independent) ? "Attendance was only partly recorded by Attendance Monitors." : "Attendance was not recorded by an Attendance Monitor.";
+  const line = allInd ? `${ATT_RECORDED} ${recorders} Attendance Monitor${recorders > 1 ? "s" : ""}, with the member present.`
+    : rows.some((r) => r.independent) ? "Attendance was only partly recorded by Attendance Monitors." : "Attendance was not recorded by an Attendance Monitor.";
   let quorum: ReportModel["quorum"] = null;
   if (rules && rules.options.quorum_check) { try { const q = computeQuorum(rules, s.roll, presentFlatNos(s)); quorum = { enabled: q.enabled, basis: q.basis, total: q.total, present: q.present, required: q.required, met: q.met }; } catch { quorum = null; } }
   const w = rules ? weightsNow(s, rules) : { present: 0, total: 0 };

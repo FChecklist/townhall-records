@@ -3,6 +3,7 @@
 // the public page, public log and public JSON show masked names; the public check runs on the server over the raw chain and says the record is intact.
 // Nothing here makes a test pass by showing a real name publicly.
 import { describe, expect, test } from "bun:test";
+import { scanForTest } from "../../../packages/engine/test/scan-helper";
 import { verifyReportHtml, scanPublic, extractData, replayLog, type SignedEntry } from "../../../packages/engine/src";
 import { maskName } from "../../../packages/engine/src/masking";
 import { H, HOSTP, OFFP, appointVerified, setup } from "./harness";
@@ -57,7 +58,7 @@ describe("0.3.9 verification: original for the Organizer, masked view for the pu
     // the public file is NOT the sealed file: its seal must not verify, and it must not be offered as if it were
     const pk = (await h.call("GET", "/api/pubkey")).body.publicKey;
     expect((await verifyReportHtml(page.text, { publicKey: pk })).seal).toBe(false);
-    expect(scanPublic(page.text, { forbidden: [REAL] })).toEqual([]);
+    expect(scanForTest(page.text, { forbidden: [REAL] })).toEqual([]);
   });
   test("the public check runs on the server over the raw chain: intact, with masked names and no names or sealed digest in the answer", async () => {
     const h = await H.make(); const e = await closedWithOfficial(h);

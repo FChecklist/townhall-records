@@ -1,6 +1,7 @@
 // Owner directive 2026-10-24: everyone except the Organizer, Hosts and Attendance Monitors is shown only in the hidden form; those three publish their full name and e-mail
 // (after agreeing), keep their mobile hidden except the last 4 digits, and every action carries who, role, date and time. An ID number is never kept. Privacy rights work per person.
 import { describe, expect, test } from "bun:test";
+import { scanForTest } from "../../../packages/engine/test/scan-helper";
 import { DAY, H, HOSTP, OFFP, ORG, PRIVATE, STAFF_PUBLIC, appointVerified, getLog, newEvent, setup, flatsOf } from "./harness";
 import { replayLog, scanPublic, verifyChain } from "../../../packages/engine/src";
 
@@ -19,7 +20,7 @@ describe("one universal masking rule", () => {
     for (const p of [ORG, HOSTP, OFFP]) for (const secret of [p.email, p.phone, p.name, ...p.name.split(" ")]) expect(everything).not.toContain(secret);
     expect(page).toContain("Raj****** Aga******"); expect(page).toContain("Neh****** Gup******"); expect(page).toContain("Sun****** Ver******");
     expect(page).toContain("********rwal@example.com");
-    expect(scanPublic(page, { allow: ["REG/2020/118"], forbidden: PRIVATE })).toEqual([]);
+    expect(scanForTest(page, { allow: ["REG/2020/118"], forbidden: PRIVATE })).toEqual([]);
   });
   test("a flat holder is hidden the same way: Mee****** Kri******, ********hnan@example.com, ******5678", async () => {
     const h = await H.make(); const e = await newEvent(h); await ok(h.call("PUT", `/api/events/${e.eid}/roll`, { flats: flatsOf(2) }, e.org));

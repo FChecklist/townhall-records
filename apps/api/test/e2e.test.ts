@@ -1,6 +1,7 @@
 // End-to-end: one whole meeting from set-up to erasure, through the real routes and the real migrations, with every directive of the owner exercised in the order a society would meet them.
 // Light on memory by design (one event, four flats): about 130 MB.
 import { describe, expect, test } from "bun:test";
+import { scanForTest } from "../../../packages/engine/test/scan-helper";
 import { DAY, H, HOSTP, OFFP, ORG, PRIVATE, appointVerified, getLog, newEvent } from "./harness";
 import { TERMS_VERSION, replayLog, scanPublic, verifyChain, verifyReportHtml } from "../../../packages/engine/src";
 import { ROLL_HEADERS } from "../../../packages/engine/src";
@@ -55,7 +56,7 @@ describe("a whole meeting, end to end", () => {
     // 0.3.9 (class 2, DEC-P06-018): the public log shows masked official names, so the raw chain cannot be re-hashed from it. The server checks the raw chain and says so; the sealed original verifies from the Organizer's download.
     const chk = await h.call("GET", `/api/r/${e.eid}/check`); expect(chk.body).toMatchObject({ ok: true, chain: true, model: true, seal: true, problems: [] });
     const page = await h.call("GET", `/api/r/${e.eid}`); const orig = await h.call("GET", `/api/events/${e.eid}/report/original`, undefined, e.org); expect((await verifyReportHtml(orig.text, { publicKey: log.publicKey })).ok).toBe(true);
-    const everything = page.text + JSON.stringify(log.entries); expect(scanPublic(everything, { allow: ["REG/2020/118"], forbidden: [...PRIVATE, "Owner Number"] })).toEqual([]); // (an ID number is never stored at all, so there is nothing to find)
+    const everything = page.text + JSON.stringify(log.entries); expect(scanForTest(everything, { allow: ["REG/2020/118"], forbidden: [...PRIVATE, "Owner Number"] })).toEqual([]); // (an ID number is never stored at all, so there is nothing to find)
     expect(h.raw.query("SELECT COUNT(*) c FROM attendance WHERE doc_last4 IS NOT NULL").get()).toEqual({ c: 0 });
     for (const w of ["COMPLETED", "Chronology", "ID seen by", "Who did what, and when", "Col****** R****** Set******", "Speaking time (minutes)", "Raj****** Aga******", "Sun****** Ver******"]) expect(page.text).toContain(w);
     const m = (await h.call("GET", `/api/events/${e.eid}`)).body.model; expect(m.chronology.length).toBe(log.entries.length); expect(m.points[0].tally?.outcome ?? m.points[0].result?.outcome ?? "carried").toBeTruthy();

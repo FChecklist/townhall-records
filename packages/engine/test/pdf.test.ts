@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { scanForTest } from "./scan-helper";
 import { buildReportModel, extractData, extractSeal } from "../src/model";
 import { renderReportHtml, sealReport } from "../src/render";
 import { pdfSha256, renderReportPdf } from "../src/pdf";
@@ -43,7 +44,7 @@ describe("PDF of the sealed report (for the Returning Officer to sign)", () => {
   test("deterministic (same bytes twice), a stable fingerprint, and no private data in it", async () => {
     const { data, seal } = await sealed(); const a = await renderReportPdf(data, seal), b = await renderReportPdf(data, seal);
     expect(await pdfSha256(a)).toBe(await pdfSha256(b)); expect(a.length).toBe(b.length);
-    expect(scanPublic(text(a), { allow: ["REG/2020/118"], forbidden: PRIVATE_STRINGS })).toEqual([]);
+    expect(scanForTest(text(a), { allow: ["REG/2020/118"], forbidden: PRIVATE_STRINGS })).toEqual([]);
   });
   test("non-Latin text does not break the file (printed as ?)", async () => {
     const { data, seal } = await sealed(); data.model.title = "वार्षिक आम बैठक (AGM)";
