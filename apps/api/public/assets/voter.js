@@ -62,6 +62,7 @@ function resumeBox() {
 // ---------------------------------------------------------------- A. check-in link /h/<token>
 async function handshake(token) {
   show(["Voter", "Check in", "Wait a moment", "Opening your check-in"], loading());
+  try { await get("/api/health"); } catch { /* the cookie is set by any answer */ } // the browser cookie must exist before the link is opened
   let d; try { d = await get("/api/h/" + token); } catch (e) { return hsProblem(e, () => handshake(token)); }
   if (d.resume) { S.tok = d.token; S.flat = d.flatNo; if (d.eventId) S.eid = d.eventId; save(); return ballot(); } // same link, same phone: back to the exact point
   if (d.eventId) S.eid = d.eventId;

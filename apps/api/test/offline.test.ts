@@ -281,5 +281,10 @@ describe("0.3.9 audit Q: printed papers are voided only for their own flat; one 
     const hs: any = await start.json();
     const same = await call("GET", `/api/h/${hs.token}`, "device-other-browser-001", "a".repeat(32)); expect(same.status).toBe(403); expect(((await same.json()) as any).error).toBe("same_device"); // the officer's own cookie jar, even with another device number
     const other = await call("GET", `/api/h/${hs.token}`, "device-voter-00000009", "b".repeat(32)); expect(other.status).toBe(200);
+    // no browser cookie at all: refused, on the link, the confirm and the status
+    const bare = (method: string, path: string, body?: unknown) => handle(new Request("http://localhost" + path, { method, headers: { "content-type": "application/json", "x-device-id": "device-voter-00000009" }, body: body === undefined ? undefined : JSON.stringify(body) }), h.env, h.now);
+    for (const [m2, p2, b2] of [["GET", `/api/h/${hs.token}`], ["POST", `/api/h/${hs.token}/confirm`, { code: "1234" }], ["GET", `/api/h/${hs.token}/status`]] as const) { const r = await bare(m2, p2, b2); expect(r.status).toBe(400); expect(((await r.json()) as any).error).toBe("cookie_required"); }
+    // the officer's own browser is never handed the voter's session
+    const st = await call("GET", `/api/h/${hs.token}/status`, "device-voter-00000009", "a".repeat(32)); expect(st.status).toBe(403); expect(((await st.json()) as any).error).toBe("same_device");
   });
 });

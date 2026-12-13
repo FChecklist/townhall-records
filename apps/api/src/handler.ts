@@ -1168,7 +1168,7 @@ const minutesOf = (v: unknown, d = 30) => (v === undefined ? d : int(v, "minutes
 route("POST", "/api/events/:id/points/:pid/open", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "open_point", { pointId: m[2]!, adjourned: c.body.adjourned === true }); const st = await tx.st();
   // 0.3.9 small-cell rule for counts: a secret ballot over fewer eligible flats than the threshold (default 5) would show how individual flats voted, so such a point cannot be opened
-  { const sp = st.points.get(m[2]!); const thr = Number(c.env.SECRET_MIN_ROLL ?? st.rules?.params["smallCell.threshold"] ?? 5); if (sp?.def.secret && st.roll.filter((f) => f.eligible).length < thr) throw err(409, "box_too_small", `A secret ballot needs at least ${thr} eligible flats, or how a flat voted could be traced.`); }
+  { const sp = st.points.get(m[2]!); const thr0 = Number(c.env.SECRET_MIN_ROLL ?? st.rules?.params["smallCell.threshold"] ?? 5), thr = Number.isFinite(thr0) && thr0 >= 0 ? thr0 : 5; /* a bad setting falls back to 5, never to "no rule" */ if (sp?.def.secret && st.roll.filter((f) => f.eligible).length < thr) throw err(409, "box_too_small", `A secret ballot needs at least ${thr} eligible flats, or how a flat voted could be traced.`); }
   const endsMs = c.now + minutesOf(c.body.minutes) * 60_000;
   await tx.add("point_opened", ENTRY_ACTOR(st, pid), await openPointPayload(st, m[2]!, endsMs), (seq) => [c.db.prepare("INSERT INTO point_state(point_id,event_id,state,ends_ms,log_seq,at_ms) VALUES(?,?,'open',?,?,?)").bind(m[2]!, tx.eid, endsMs, seq, c.now)]);
   await tx.commit(); return json({ ok: true, endsMs });
@@ -1367,6 +1367,7 @@ route("POST", "/api/events/:id/handshakes/:hid/confirm", async (c, m) => {
 });
 route("GET", "/api/h/:token", async (c, m) => {
   let h = await hsByToken(c, m[1]!); if (!c.deviceId) throw err(400, "device_required", "A device identifier is required.");
+  if (!c.bid) throw err(400, "cookie_required", "Please allow cookies for this page, then open the link again."); // the browser cookie is what tells the officer's browser from the voter's
   const devH = await pepperHash(c.env, "dev", c.deviceId); const bidNow = c.bid || (c.newBid = randomHex(16)); const bidH = await pepperHash(c.env, "bid", bidNow);
   const row = await c.db.prepare("SELECT browser_hash FROM handshakes WHERE id=?").bind(h.id).first<{ browser_hash: string | null }>();
   const byDevice = !!h.deviceHash && h.deviceHash === devH, byCookie = !!c.bid && !!row?.browser_hash && row.browser_hash === bidH;
@@ -1394,6 +1395,7 @@ route("GET", "/api/h/:token", async (c, m) => {
 });
 route("POST", "/api/h/:token/confirm", async (c, m) => {
   const h0 = await hsByToken(c, m[1]!); await rateLimit(c, "hs-voter", h0.id, 30, 600);
+  if (!c.bid) throw err(400, "cookie_required", "Please allow cookies for this page, then open the link again.");
   if (await eventClosed(c, h0.eventId)) throw closedAttendance(); // after close nothing about attendance can be recorded
   const tx = await Tx.load(c, h0.eventId); const st = await tx.st(); const needTerms = !st.terms.has("flat:" + h0.flatNo); if (needTerms) await requireTerms(c);
   const res = await voterConfirm(h0, c.now, c.env.PEPPER, typeof c.body.code === "string" ? c.body.code : "", await pepperHash(c.env, "dev", c.deviceId));
@@ -1405,6 +1407,8 @@ route("POST", "/api/h/:token/confirm", async (c, m) => {
 route("GET", "/api/h/:token/status", async (c, m) => {
   const r = await c.db.prepare("SELECT * FROM handshakes WHERE link_hash=?").bind(await pepperHash(c.env, "hs-link", m[1]!)).first<any>(); if (!r) throw err(404, "no_handshake", "This link is not valid.");
   c.eventId = r.event_id; const h = await hsFrom(c, r);
+  if (!c.bid) throw err(400, "cookie_required", "Please allow cookies for this page, then open the link again.");
+  if ((await kvGet(c, "hsmon:" + h.id)) === (await pepperHash(c.env, "bid", c.bid))) throw hsError("same_device"); // the officer's own browser is never given the voter's session
   if (!h.deviceHash || h.deviceHash !== (await pepperHash(c.env, "dev", c.deviceId))) throw err(403, "wrong_device", "This link was opened on another phone.");
   if (h.completedMs && r.voter_token && ((await c.db.prepare("UPDATE handshakes SET voter_token=NULL WHERE id=? AND voter_token IS NOT NULL").bind(h.id).run())?.meta?.changes ?? 0) === 1) { return json({ state: "complete", token: await hsOpen(c, h.id, r.voter_token), flatNo: h.flatNo, kind: h.kind }); } // handed over once
   const state = h.voidedMs ? "replaced" : h.completedMs ? "complete" : h.expiresMs <= c.now ? "expired" : h.triesVoter >= HANDSHAKE_MAX_TRIES || h.triesMonitor >= HANDSHAKE_MAX_TRIES ? "dead" : h.voterConfirmedMs ? "waiting_for_officer" : "waiting_for_you";
@@ -1755,6 +1759,7 @@ export async function handle(req: Request, env: Env, now = Date.now(), ctx?: { w
     const dev = req.headers.get("x-device-id") ?? (url.pathname === "/api/pay/webhook" && req.headers.get("x-razorpay-signature") ? "razorpay-forwarder-0001" : ""); // the webhook is HMAC-signed and has no browser: it needs no device id from the forwarder
     const c: Ctx = { req, env, db: env.DB, now, url, ip: (req.headers.get("cf-connecting-ip") ?? "local").slice(0, 64), body, deviceId: DEVICE_RE.test(dev) ? dev : "", bsid: /^[A-Za-z0-9_-]{8,64}$/.test(req.headers.get("x-browser-session") ?? "") ? req.headers.get("x-browser-session")! : "", bid: /(?:^|;\s*)tw_bid=([0-9a-f]{32})/.exec(req.headers.get("cookie") ?? "")?.[1] ?? "", client: sanitizeClient(req.headers.get("x-client-info")), cf: pickCf(req) };
     if (ctx) c.wait = (p) => ctx.waitUntil(p);
+    if (!c.bid && url.pathname.startsWith("/api/")) c.newBid = randomHex(16); // every browser gets its (server-issued) browser cookie with its first answer
     if (req.method !== "GET") await rateLimit(c, "any-ip", c.ip, 600, 60); else await rateLimit(c, "read-ip", c.ip, 240, 60);
     c.eventId = /\/api\/(?:events|r|vote)\/([0-9a-f]{32})/.exec(url.pathname)?.[1] ?? (typeof body.eventId === "string" && /^[0-9a-f]{32}$/.test(body.eventId) ? body.eventId : undefined);
     const bearer = /^Bearer ([0-9a-f]{64})$/.exec(req.headers.get("authorization") ?? "");

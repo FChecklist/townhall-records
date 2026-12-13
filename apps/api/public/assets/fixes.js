@@ -58,6 +58,7 @@ export const FIXES = {
   lock_required: "Press Review, then type the 4-digit number shown, then send.",
   lock_too_many: "Press Review again to start over.",
   bad_unlock: "Say what to unlock: the console, a person or a flat.",
+  cookie_required: "Allow cookies for this page in your browser, then open the link again.",
   paper_not_for_flat: "Check the flat number and the paper. Each paper can only be voided for the flat it was given to.",
   box_too_small: "Use an open vote for this point, or add the missing flats to the list first.",
   mail_provider_failed: "E-mail is not working right now. Nothing was sent. Try again later.",

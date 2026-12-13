@@ -18,6 +18,8 @@ globalThis.fetch = (async (input: any, init?: any) => {
 export const T0 = Date.UTC(2026, 10, 1, 9, 0, 0);
 export const DAY = 86_400_000;
 
+/** A stable 32-hex browser id per device string (so two phones are two browsers in the tests). */
+export function bidOf(s: string): string { let out = ""; for (let k = 0; k < 4; k++) { let h = 2166136261 ^ (k * 16777619); for (const ch of s) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0; out += h.toString(16).padStart(8, "0"); } return out; }
 export class H {
   raw!: ReturnType<typeof makeD1>["raw"]; env!: Env; now = T0; ip = 1;
   static async make(over: Partial<Env> = {}): Promise<H> {
@@ -30,7 +32,7 @@ export class H {
   /** The terms box is ticked automatically on the three calls that need it, unless the test sets acceptTerms itself. */
   async call(method: string, path: string, body?: unknown, token?: string, ip = "9.9.9." + (this.ip++ % 250)): Promise<{ status: number; body: any; text: string; headers: Headers }> {
     if (body && typeof body === "object" && !("acceptTerms" in (body as any)) && method === "POST" && (path === "/api/events" || path === "/api/auth/verify" || path === "/api/vote/login" || (path.startsWith("/api/h/") && path.endsWith("/confirm")))) body = { ...(body as any), acceptTerms: true, termsVersion: TERMS_VERSION };
-    const r = await handle(new Request("http://localhost" + path, { method, headers: { "content-type": "application/json", "cf-connecting-ip": ip, "user-agent": "TestBrowser/1.0 (test)", ...(this.device ? { "x-device-id": this.device } : {}), ...(token ? { authorization: "Bearer " + token } : {}) }, body: method === "GET" || body === undefined ? undefined : JSON.stringify(body) }), this.env, this.now);
+    const r = await handle(new Request("http://localhost" + path, { method, headers: { "content-type": "application/json", "cf-connecting-ip": ip, "user-agent": "TestBrowser/1.0 (test)", ...(this.device ? { "x-device-id": this.device } : {}), cookie: "tw_bid=" + bidOf(this.device ?? ""), ...(token ? { authorization: "Bearer " + token } : {}) }, body: method === "GET" || body === undefined ? undefined : JSON.stringify(body) }), this.env, this.now);
     const text = await r.text(); let b: any = null; try { b = JSON.parse(text); } catch { /* html */ }
     return { status: r.status, body: b, text, headers: r.headers };
   }
