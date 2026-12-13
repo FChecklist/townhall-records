@@ -518,3 +518,13 @@ describe("audit P: small boxes, owner pool, sign-in pool, logout", () => {
     expect(last.status).toBe(429); expect(last.body.grievanceEmail).toBe("grievance@example.org");
   });
 });
+
+describe("0.3.9 X-03: one address cannot drain the event-wide sign-in pool", () => {
+  test("100 requests for one known address (many IPs, an unknown device) leave the pool usable for another person", async () => {
+    const h = await H.make(); const e = await newEvent(h); const host = await appointVerified(h, e, HOSTP, "host"); h.device = "attacker-device-0000001";
+    for (let i = 0; i < 100; i++) await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.org" }, undefined, "60." + (i % 250) + "." + i + ".1");
+    const before = h.count("SELECT COUNT(*) c FROM mail_outbox WHERE to_addr=? AND subject LIKE 'Your %code'", HOSTP.email);
+    await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: host.pid, email: HOSTP.email }, undefined, "61.0.0.1");
+    expect(h.count("SELECT COUNT(*) c FROM mail_outbox WHERE to_addr=? AND subject LIKE 'Your %code'", HOSTP.email)).toBe(before + 1);
+  });
+});

@@ -83,8 +83,8 @@ function hsTerms() {
 }
 function hsShow() {
   const d = S.hs.d;
-  show(["Voter, flat " + d.flatNo, "Read your number to the officer", "Say the 4 digits aloud, then press the button", "Two people, two phones, one place: this proves you are really there", true],
-    h("p", { class: "eyebrow" }, t("Step 1 of 2")), h("h2", null, t("Read this number to the officer")), codeBlock(d.voterCode, { "data-test": "my-code", "aria-label": t("Your number") }),
+  show(["Voter, flat " + d.flatNo, "Read your number to the officer", "Say the 4 digits aloud, then press the button", "Attendance is confirmed together: the officer and the member check in side by side.", true],
+    h("p", { class: "eyebrow" }, t("Step 1 of 2")), h("h2", null, t("Read this number to the officer")), h("p", { class: "muted center small", "data-test": "checkin-help" }, t("For each check-in, we ask the officer and the member to be present together. The app keeps a record of every check-in so that the society can look back at it.")), codeBlock(d.voterCode, { "data-test": "my-code", "aria-label": t("Your number") }),
     h("p", { class: "muted center", style: "margin-top:10px" }, [d.society, d.title].filter(Boolean).join(" · ") + " · " + t("Flat") + " " + d.flatNo),
     big(t("I have told the officer"), hsType, { "data-test": "told-officer" }),
     d.smsLink ? h("p", { class: "center small", style: "margin-top:14px" }, t("Optional extra check: "), h("a", { href: d.smsLink, "data-test": "sms-link" }, t("send a short text message to the officer"))) : null);

@@ -104,6 +104,7 @@ export async function renderReportPdf(data: EmbeddedData, seal: Seal | null, opt
   for (const p of m.people) d.row([p.pid, p.maskedName, p.roles.join(" + ").replace(/_/g, " "), p.label ?? "", p.verified ? "e-mail verified" : "not verified"], [112, 100, 120, 70, 88], { font: "F1", size: 8 });
   d.h("4. Attendance and quorum");
   d.text(m.attendance.line, { font: "F2" });
+  d.text("Check-ins are recorded by an officer with the member present. They rely on the society's own good practice, and the full record is kept for review.", { size: 8.5 });
   d.text(`${m.attendance.present} of ${m.attendance.total} flats present.${m.quorum ? ` Quorum: ${m.quorum.present} present, ${m.quorum.required} needed (${m.quorum.basis}): ${m.quorum.met ? "met" : "NOT met"}.` : " The quorum check was off."}`);
   d.h("5. Agenda and results");
   for (const p of m.points) {

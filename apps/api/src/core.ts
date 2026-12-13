@@ -122,7 +122,7 @@ export async function reserveSliding(c: Ctx, kind: string, subject: string, limi
 }
 export async function refundAttempt(c: Ctx, t: AttemptToken): Promise<void> { await c.db.prepare("UPDATE rate_limits SET n=n-1 WHERE k=? AND bucket=? AND n>0").bind(t.k, t.bucket).run(); }
 
-// ---- turnstile (fails closed) ----
+// ---- turnstile: fails closed when its keys are set; with no keys it is SKIPPED (DEC-P06-010, a documented deploy-gate risk) ----
 export async function checkTurnstile(c: Ctx, token: unknown): Promise<void> {
   const t = typeof token === "string" ? token : "";
   // DEC-P06-010 (keeps the live rule of voter-list, FChecklist/voter-list 2614edc, src/auth.ts):

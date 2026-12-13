@@ -411,12 +411,13 @@ async function issueLogin(c: Ctx, eid: string, pid: string, to: string, society:
   if (!(await mailQuotaLeft(c, pool))) throw err(503, "mail_quota_reached", "We cannot send e-mail right now (daily limit reached). Please try again tomorrow."); // before any write, the same for every address
   // 0.3.9: at most 2 code mails per person per hour and 6 a day from a device that has not signed in before (30 an hour from one that has), and 6 an hour from one address. Someone who knows a registered address can still use up these few mails; that is why sign-in codes have their own bounded pool and the person is told once an hour.
   const trusted = !!c.deviceId && (await kvGet(c, "trusted:" + (await pepperHash(c.env, "trusted", eid + "|" + pid + "|" + c.deviceId)))) !== null;
-  if (!(await bump(c, "login-mail-event", eid, 40, 86400))) return; // no single event can use more than 40 sign-in code mails a day of the pool that all events share
-  if (!trusted && !(await bump(c, "login-mail-ip", c.ip, 6, 3600))) return; // one address cannot ask for code mails for many people
+  // order matters: the person's own limit and the address limit are charged FIRST, the event-wide pool only for a request that passed them, so one address can use at most its own 2 an hour and 6 a day of the pool
   if (!(await bump(c, "reissue-person", await subjEpoch(c, eid + "|" + pid), trusted ? 30 : 2)) || (!trusted && !(await bump(c, "reissue-person-day", await subjEpoch(c, eid + "|" + pid), 6, 86400)))) {
     if (await bump(c, "reissue-alert", eid + "|" + pid, 1)) await sendMail(c, to, `Sign-in codes for ${BRAND}`, "Many sign-in codes were asked for your account in the last hour, so no more will be e-mailed for now. If it was not you, no action is needed. If you need to sign in, ask the organizer for a reset, or sign in again from the device you used before.\n", [], "alert").catch(() => {});
     return;
   }
+  if (!trusted && !(await bump(c, "login-mail-ip", c.ip, 6, 3600))) return; // one address cannot ask for code mails for many people
+  if (!(await bump(c, "login-mail-event", eid, 40, 86400))) return; // no single event can use more than 40 sign-in code mails a day of the pool that all events share
   const tx = await Tx.load(c, eid); const pub = await published(c, eid);
   const { code, voidedIds, row: codeRow } = await issuePasscode({ store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: eid, purpose: "login", subject: pid, nowMs: c.now, ttlMs: LOGIN_TTL_MS, newId: () => newId("pc_"), issuedBy: null });
   if (!pub) { await tx.add("passcode_issued", { system: true }, { purpose: "login", subjectKind: "person", subject: pid, voided: voidedIds.length }); await tx.commit(); }
@@ -1168,7 +1169,7 @@ const minutesOf = (v: unknown, d = 30) => (v === undefined ? d : int(v, "minutes
 route("POST", "/api/events/:id/points/:pid/open", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "open_point", { pointId: m[2]!, adjourned: c.body.adjourned === true }); const st = await tx.st();
   // 0.3.9 small-cell rule for counts: a secret ballot over fewer eligible flats than the threshold (default 5) would show how individual flats voted, so such a point cannot be opened
-  { const sp = st.points.get(m[2]!); const thr0 = Number(c.env.SECRET_MIN_ROLL ?? st.rules?.params["smallCell.threshold"] ?? 5), thr = Number.isFinite(thr0) && thr0 >= 0 ? thr0 : 5; /* a bad setting falls back to 5, never to "no rule" */ if (sp?.def.secret && st.roll.filter((f) => f.eligible).length < thr) throw err(409, "box_too_small", `A secret ballot needs at least ${thr} eligible flats, or how a flat voted could be traced.`); }
+  { const sp = st.points.get(m[2]!); const rr = Number(st.rules?.params["smallCell.threshold"] ?? 5), envN = c.env.SECRET_MIN_ROLL === undefined ? NaN : Number(c.env.SECRET_MIN_ROLL), base = Math.max(5, Number.isFinite(rr) ? rr : 5), thr = Number.isFinite(envN) && envN >= 0 ? (c.env.TEST_MODE === "1" ? envN : Math.max(base, envN)) : base; /* the floor is 5: the Organizer's rule and the deploy setting can only raise it; only TEST_MODE (tests) may lower it; a bad setting is ignored */ if (sp?.def.secret && st.roll.filter((f) => f.eligible).length < thr) throw err(409, "box_too_small", `A secret ballot needs at least ${thr} eligible flats, or how a flat voted could be traced.`); }
   const endsMs = c.now + minutesOf(c.body.minutes) * 60_000;
   await tx.add("point_opened", ENTRY_ACTOR(st, pid), await openPointPayload(st, m[2]!, endsMs), (seq) => [c.db.prepare("INSERT INTO point_state(point_id,event_id,state,ends_ms,log_seq,at_ms) VALUES(?,?,'open',?,?,?)").bind(m[2]!, tx.eid, endsMs, seq, c.now)]);
   await tx.commit(); return json({ ok: true, endsMs });
@@ -1399,7 +1400,7 @@ route("POST", "/api/h/:token/confirm", async (c, m) => {
   if (await eventClosed(c, h0.eventId)) throw closedAttendance(); // after close nothing about attendance can be recorded
   const tx = await Tx.load(c, h0.eventId); const st = await tx.st(); const needTerms = !st.terms.has("flat:" + h0.flatNo); if (needTerms) await requireTerms(c);
   const res = await voterConfirm(h0, c.now, c.env.PEPPER, typeof c.body.code === "string" ? c.body.code : "", await pepperHash(c.env, "dev", c.deviceId));
-  await hsSave(c, res.h, h0); if (!res.ok) { if (res.reason === "wrong_code" && res.h.triesVoter >= HANDSHAKE_MAX_TRIES) { await tx.add("passcode_locked", { system: true }, { purpose: "handshake", subjectKind: "flat", subject: h0.flatNo }); await tx.commit(); } throw hsError(res.reason); }
+  await hsSave(c, res.h, h0); if (!res.ok) { if (res.reason === "wrong_code" && ((await c.db.prepare("SELECT tries_voter t FROM handshakes WHERE id=?").bind(h0.id).first<{ t: number }>())?.t ?? 0) >= HANDSHAKE_MAX_TRIES) { await tx.add("passcode_locked", { system: true }, { purpose: "handshake", subjectKind: "flat", subject: h0.flatNo }); await tx.commit(); } throw hsError(res.reason); }
   if (needTerms) { await tx.add("terms_accepted", { flat: h0.flatNo }, await termsEntry("flat", h0.flatNo)); await tx.commit(); }
   if (res.complete) { await hsComplete(c, res.h, res.h.monitorPid); return json({ ok: true, complete: true }); }
   return json({ ok: true, complete: false, waitingFor: "officer" });

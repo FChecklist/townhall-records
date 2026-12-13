@@ -204,7 +204,7 @@ function screenPhone() {
   const s = C.s;
   if (!s.method) {
     return [stepTitle(photoStepNo(), t("The person's own phone")),
-      h("div", { class: "card" }, h("p", null, t("The person must look at their own name, flat and status on their own phone. Two screens, two people, one number each: this proves they are really here.")),
+      h("div", { class: "card" }, h("p", null, t("The person must look at their own name, flat and status on their own phone.")), h("p", { class: "small", "data-test": "checkin-line" }, t("Attendance is confirmed together: the officer and the member check in side by side.")), h("p", { class: "small muted", "data-test": "checkin-help" }, t("For each check-in, we ask the officer and the member to be present together. The app keeps a record of every check-in so that the society can look back at it.")),
         h("button", { class: "btn big", style: "width:100%;margin-bottom:12px", "data-test": "method-exchange", onclick: () => { s.method = "exchange"; draw(); startHandshake(); } }, t("Exchange two 4-digit numbers (recommended)")),
         h("button", { class: "btn ghost", style: "width:100%", "data-test": "method-direct", onclick: () => { s.method = "direct"; draw(); } }, t("Check in without the phone exchange")),
         h("p", { class: "small muted", style: "margin-top:10px" }, t("Without the exchange the record says the phone check was not done together."))),
