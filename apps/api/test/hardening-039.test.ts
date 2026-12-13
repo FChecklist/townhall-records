@@ -232,10 +232,9 @@ describe("audit D: a daily cap, a sign-in that one visitor cannot block for the 
 describe("audit F: mail pools, per-person code mails, Turnstile, TEST_MODE, single use", () => {
   const mails = (h: H, like: string) => (h.raw.query("SELECT to_addr FROM mail_outbox WHERE subject LIKE ?").all(like) as any[]).length;
   test("F2: when voter and anonymous mail has used up the day, the owner still gets the console code (reserved pool)", async () => {
-    const h = await H.make({ MAIL_DAILY_LIMIT: "12" }); const e = await newEvent(h);
-    for (let i = 0; i < 6; i++) await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid }, undefined, "3.3." + i + ".1");
-    h.now += 3600_000 * 2; for (let i = 0; i < 6; i++) await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid }, undefined, "3.4." + i + ".1");
-    expect((await h.call("POST", "/api/auth/lookup", { eventId: e.eid, email: "x@example.org" }, undefined, "3.5.0.1")).status).toBe(503); // the general pool is used up
+    const h = await H.make({ MAIL_DAILY_LIMIT: "20", MAIL_OWNER_RESERVE: "5" }); const e = await newEvent(h);
+    h.raw.exec(`INSERT INTO mail_counter(day,provider,n) VALUES('${new Date(h.now).toISOString().slice(0, 10)}','outbox',15) ON CONFLICT(day,provider) DO UPDATE SET n=15`); // the general pool (20 minus the 5 reserved) is used up
+    expect((await h.call("POST", "/api/auth/lookup", { eventId: e.eid, email: "x@example.org" }, undefined, "3.5.0.1")).status).toBe(503);
     await h.call("POST", "/api/super/request", {}, undefined, "3.6.0.1");
     expect(mails(h, "Console code")).toBe(1);
   });
