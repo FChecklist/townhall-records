@@ -67,10 +67,8 @@ describe("attendance by exchanging two 4-digit codes (no SMS cost)", () => {
   test("THE OFFICER CANNOT FAKE PRESENCE ALONE: using the officer's own device as the 'voter' is refused", async () => {
     const h = await H.make(); const e = await liveEvent(h); h.device = OFFICER_DEV;
     const hs = await ok(h.call("POST", `/api/events/${e.eid}/handshakes`, { flatNo: "A-102", attendeeName: "Owner Two" }, e.off.token));
-    const page = await ok(h.call("GET", `/api/h/${hs.body.token}`)); // opened on the officer's own device
-    await ok(h.call("POST", `/api/h/${hs.body.token}/confirm`, { code: hs.body.monitorCode }));
-    const m = await h.call("POST", `/api/events/${e.eid}/handshakes/${hs.body.handshakeId}/confirm`, { code: page.body.voterCode }, e.off.token);
-    expect(m.status).toBe(403); expect(m.body.error).toBe("same_device"); expect((await e.model()).attendance.present).toBe(0);
+    const page = await h.call("GET", `/api/h/${hs.body.token}`); // opened on the officer's own device and browser: refused at once (0.3.9 also by the server-issued browser cookie)
+    expect(page.status).toBe(403); expect(page.body.error).toBe("same_device"); expect((await e.model()).attendance.present).toBe(0);
   });
   test("5 wrong codes kill the handshake (even the right code then fails); a wrong code on the other side is counted separately; expiry and replacement work", async () => {
     const h = await H.make(); const e = await liveEvent(h); h.device = OFFICER_DEV;

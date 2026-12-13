@@ -38,7 +38,7 @@ describe("same link, same person, same point", () => {
   test("a completed link reopened on the same phone gives a fresh session and the journey; the older session ends", async () => {
     const h = await H.make(); const e = await liveEvent(h); const c = await checkIn(h, e, "A-101");
     h.device = VOTER_DEV; const r = await ok(h.call("GET", `/api/h/${c.hs.token}`));
-    expect(r.body.resume).toBe(true); expect(r.body.flatNo).toBe("A-101"); expect(r.body.recognisedBy).toBe("device");
+    expect(r.body.resume).toBe(true); expect(r.body.flatNo).toBe("A-101"); expect(r.body.recognisedBy).toBe("device_and_browser"); // the test phone also keeps its browser cookie
     expect(r.body.journey.present).toBe(true); expect(r.body.journey.step).toBe("waiting_for_vote");
     expect((await h.call("GET", "/api/vote/resume", undefined, c.token)).status).toBe(401); // the earlier session is over
     const me = await ok(h.call("GET", "/api/vote/resume", undefined, r.body.token)); expect(me.body.journey.step).toBe("waiting_for_vote"); expect(me.body.lastSeen).toBeTruthy();
