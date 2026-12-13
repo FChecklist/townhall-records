@@ -75,7 +75,7 @@ export { hmacHex, same };
 export type PaidHook = (eventId: string, paymentId: string, via: string) => Promise<void>;
 /** A delivery forwarded by the central service. Returns the answer text. Never throws for a delivery it understood (Razorpay would retry for ever); throws 401 for a bad signature. */
 export async function handleRazorpayWebhook(c: Ctx, raw: string, markPaid: PaidHook): Promise<{ result: string }> {
-  const secret = c.env.RAZORPAY_WEBHOOK_SECRET; const sig = c.req.headers.get("x-razorpay-signature") ?? ""; const evId = c.req.headers.get("x-razorpay-event-id");
+  const secret = c.env.RAZORPAY_WEBHOOK_SECRET; const sig = c.req.headers.get("x-razorpay-signature") ?? ""; const evRaw = c.req.headers.get("x-razorpay-event-id"); const evId = evRaw && /^[A-Za-z0-9_-]{1,64}$/.test(evRaw) ? evRaw : null; /* audit AI: a header that is not a plain id is not stored */
   if (!secret) throw err(404, "not_found", "Not found.");
   if (!sig || !same(await hmacHex(secret, raw), sig)) { if (await bump(c, "badhook-log", c.ip, 20, 600)) await logHook(c, evId ? "bad:" + evId : null, null, 0, "bad signature"); throw err(401, "bad_signature", "Bad signature."); }
   if (evId && (await c.db.prepare("SELECT 1 x FROM webhook_log WHERE rzp_event_id=?").bind(evId).first())) return { result: "duplicate" };

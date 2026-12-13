@@ -36,6 +36,12 @@ Second round (coordinator audit A on c95a3c1, 13 Dec 2026):
 - Not changed: free-text fields of an official (designation, authority, note, group label) are published as typed; the Organizer must not type a name there.
 - Weak static-wiring tests were replaced by behaviour tests.
 
+Forty-second round (coordinator audit AI2, 14 Dec 2026):
+- Audit log: the stored route keeps only the words that appear in the route table; any other path segment is stored as :x (known id shapes stay :id, :pid, :pt) and the whole route is cut at 120 characters, so a phone number or e-mail address typed into a path never reaches the plain route column. The payment webhook's event-id header is stored only if it is a plain id of at most 64 letters, digits, - or _. User agent, language, referer and device text are capped and stored encrypted (already so).
+- Grouped Indian mobile numbers ("+91 98 12 12 34 56", "98 12 12 34 56", "98-12-12-34-56", "98.12.12.34.56", "98/12/12/34/56", "98 01 01 99 10", "98 12 12 3456") are flagged and refused as flats: the date cut is gone, the mobile test runs on the raw digit run. Dates and times still save because they start with 0 to 5 as a digit run ("14-12-2026 10:30", "14.12.26 10.30", "Resolution 12-2026-0045", "Flat 1201-1202-12"). Limit, said plainly: a date written with a one-digit day 6 to 9 and exactly the right number of digits after it could be read as a number; none of the tested shapes is.
+- Stop, cancel, complete and postpone reasons: 200 characters and the same e-mail and phone refusal.
+- Owner rulings noted: the site pages (including "with the member present") are the separate site track and stay as they are.
+
 Forty-first round (coordinator audit AI1, 14 Dec 2026):
 - App pages follow the report: the public attendance table says "ID", "Recorded by", with "ID (type) seen by <officer>" in the row; the staff check-in table says "Recorded by" (Hindi key added: native read). Searched apps/api/public/assets, packages/engine/src, docs and scripts for "Marked by", "Marked present" and "marked present": what is left is the rule that a flat must be marked present before it can vote, which is a precondition, not a claim about check-in.
 - Registration number: an e-mail- or phone-shaped one is refused (400 text_has_contact, named field) and is no longer added to the scan allow list unless it passes; MH/1234/2020 saves. The only other values on an allow list are flat numbers, which pass the flat rule first. Owner note: a registration number of exactly ten digits starting 6 to 9 is refused.

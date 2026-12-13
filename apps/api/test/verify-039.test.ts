@@ -376,3 +376,15 @@ describe("audit AI: registration number, whole-token allow list, field-named ref
     const o = await h.call("POST", `/api/events/${e.eid}/officials`, { group: "other", groupLabel: "Chair", name: "Anil Mehta", designation: "write to a.b@example.com" }, e.org); expect(o.status).toBe(400); expect(o.body.message).toContain("designation");
   });
 });
+
+describe("audit AI2: the audit log stores no client text from the path", () => {
+  test("a path segment that is not a known route word is stored as :x", async () => {
+    const h = await H.make(); const e = await setup(h, { flats: 5 });
+    await h.call("POST", `/api/events/${e.eid}/people/9876543210/remove`, { role: "host" }, e.org);
+    await h.call("GET", `/api/events/${e.eid}/people/raman.kapoor@example.com/x`, undefined, e.org);
+    const rows = (await h.call("GET", `/api/events/${e.eid}/audit`, undefined, e.org)).body.rows as any[];
+    expect(rows.some((r) => String(r.route).includes("9876543210") || String(r.route).includes("@example.com"))).toBe(false);
+    expect(rows.some((r) => String(r.route).includes("/people/:x/remove"))).toBe(true);
+    expect(rows.every((r) => String(r.route).length <= 120)).toBe(true);
+  });
+});

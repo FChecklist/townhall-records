@@ -27,7 +27,9 @@ const ENTRY_ACTOR = (st: EventState, pid: string) => actorOf(pid, st.people.get(
 
 type Handler = (c: Ctx, m: RegExpMatchArray) => Promise<Response>;
 const routes: Array<{ method: string; re: RegExp; h: Handler }> = [];
-const route = (method: string, path: string, h: Handler) => routes.push({ method, re: new RegExp("^" + path.replace(/:(\w+)/g, "([^/]+)") + "/?$"), h });
+/** audit AI: the words that appear in the route table. The audit log stores the path of every request, so any other segment (client text) is stored as :x. */
+const KNOWN_WORDS = new Set<string>();
+const route = (method: string, path: string, h: Handler) => { for (const w of path.split("/")) if (w && !w.startsWith(":")) KNOWN_WORDS.add(w); routes.push({ method, re: new RegExp("^" + path.replace(/:(\w+)/g, "([^/]+)") + "/?$"), h })); };
 
 // ------------------------------------------------------------------------------------------------ private store
 async function wrapKey(env: Env) { return deriveKey32(env.MASTER_SECRET, "wrap"); }
@@ -90,7 +92,7 @@ function secureHeaders(res: Response): void {
   set("permissions-policy", "geolocation=(self), camera=(self), microphone=(), payment=(self), usb=(), interest-cohort=()"); set("cross-origin-opener-policy", "same-origin"); set("cross-origin-resource-policy", "same-origin");
   set("content-security-policy", html ? "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" : "default-src 'none'; frame-ancestors 'none'");
 }
-const routeName = (path: string) => path.replace(/\b[0-9a-f]{32,}\b/g, ":id").replace(/\bp_[0-9a-f]{16}\b/g, ":pid").replace(/\bpt_[0-9a-f]{16}\b/g, ":pt");
+const routeName = (path: string) => path.split("/").map((w) => (!w ? w : KNOWN_WORDS.has(w) ? w : /^[0-9a-f]{32,}$/.test(w) ? ":id" : /^p_[0-9a-f]{16}$/.test(w) ? ":pid" : /^pt_[0-9a-f]{16}$/.test(w) ? ":pt" : ":x")).join("/").slice(0, 120);
 /** Writes one audit row. Choices, receipts and passcodes are never part of it. Throws if the row cannot be written (the caller then refuses the request). */
 async function writeAudit(c: Ctx, phase: "request" | "result", status: number | null): Promise<number> {
   const eid = c.eventId ?? "platform"; const { key, scope } = await auditKey(c, eid); const h = c.req.headers;
@@ -639,7 +641,7 @@ const kvGet = async (c: Ctx, k: string) => (await c.db.prepare("SELECT v FROM kv
 const kvSet = (c: Ctx, k: string, v: string) => c.db.prepare("INSERT INTO kv_state(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").bind(k, v).run();
 const cleanReasons = (b: any) => {
   const codes = Array.isArray(b.reasonCodes) ? [...new Set((b.reasonCodes as unknown[]).filter((x): x is string => typeof x === "string"))] : [];
-  if (codes.some((x) => !REASON_IDS.has(x))) throw err(400, "bad_reason", "One of the reasons ticked is not known."); const reason = optStr(b.reason, "reason", 400) ?? "";
+  if (codes.some((x) => !REASON_IDS.has(x))) throw err(400, "bad_reason", "One of the reasons ticked is not known."); const reason = optStr(b.reason, "reason", 200) ?? ""; if (reason && scanPublic(reason).length) throw err(400, "reason_has_contact", "A reason in the public record cannot hold an e-mail address or a phone number.");
   return { codes, reason };
 };
 route("GET", "/api/events/:id/end-options", async (c, m) => {

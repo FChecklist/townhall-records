@@ -40,8 +40,7 @@ export interface ScanFinding { kind: "email" | "phone" | "forbidden"; sample: st
 
 const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g;
 const SPACED_NUMBER = /(?<![\w])\+?[\d(][\d\s()./-]{7,}\d(?![\w])/g;
-/** Dates (14-12-2026, 14.12.2026, 14 12 2026, 14/12/2026, 2026-12-14) and times (10:30) are cut out before the spaced-number pass, so a date with an hour is not read as a phone number. Day 1-31, month 1-12 keep a number such as 98 76 54 32 10 from being taken for a date. */
-const DATE_TIME = /(?<![\d])(?:(?:0?[1-9]|[12]\d|3[01])[ .\/-](?:0?[1-9]|1[0-2])[ .\/-](?:\d{4}|\d{2}(?!\d))|\d{4}[.\/-](?:0?[1-9]|1[0-2])[.\/-](?:0?[1-9]|[12]\d|3[01])|\d{1,2}:\d{2}(?::\d{2})?|(?:[01]?\d|2[0-3])\.[0-5]\d)(?![\d])/g;
+// audit AI: the mobile-number test is run on the raw digit run first. There is no date cut any more: a date such as 14-12-2026 10:30 starts with 1 or 2 (or 0), so it is never a 6-to-9 mobile number, and a grouped number such as 98 12 12 34 56 is no longer mistaken for a date.
 const PHONE_SHAPES: RegExp[] = [
   /(?<![\w])\+?91[\s-]?\d{5}[\s-]?\d{5}(?![\w])/g, // +91 98765 43210
   /(?<![\w-])\d{5}[\s-]\d{5}(?![\w-])/g, // 98765 43210
@@ -68,7 +67,7 @@ export function scanPublic(text: string, opt: ScanOptions = {}): ScanFinding[] {
   for (const re of PHONE_SHAPES) for (const m of strippedHex.match(re) ?? []) out.push({ kind: "phone", sample: m });
   // audit AE2: numbers typed with odd spacing or brackets ("9876 543210", "(98765) 43210", "98 76 54 32 10"). After the strips above, a run of digits joined by spaces, hyphens, dots or brackets is a phone number when it holds exactly 10 digits (or 11 with a leading 0, 12 with 91, 13 with 091), unless it is a date such as 2026-12-14. Runs without a separator were already judged by the patterns above.
   const seen = new Set(out.filter((f) => f.kind === "phone").map((f) => f.sample.replace(/\D/g, "")));
-  for (const m of strippedHex.replace(DATE_TIME, " ").matchAll(SPACED_NUMBER)) { const s = m[0]; if (!/[\s()./-]/.test(s)) continue; const d = s.replace(/\D/g, ""); const core = d.length === 10 ? d : d.length === 11 && d[0] === "0" ? d.slice(1) : d.length === 12 && d.startsWith("91") ? d.slice(2) : d.length === 13 && d.startsWith("091") ? d.slice(3) : ""; const ok = /^[6-9]\d{9}$/.test(core); /* an Indian mobile number starts with 6, 7, 8 or 9: 12-2026-0045 or flat 1201-1202-12 are not phone numbers */ if (ok && !seen.has(d)) { out.push({ kind: "phone", sample: s }); seen.add(d); } }
+  for (const m of strippedHex.matchAll(SPACED_NUMBER)) { const s = m[0]; if (!/[\s()./-]/.test(s)) continue; const d = s.replace(/\D/g, ""); const core = d.length === 10 ? d : d.length === 11 && d[0] === "0" ? d.slice(1) : d.length === 12 && d.startsWith("91") ? d.slice(2) : d.length === 13 && d.startsWith("091") ? d.slice(3) : ""; const ok = /^[6-9]\d{9}$/.test(core); /* an Indian mobile number starts with 6, 7, 8 or 9: 12-2026-0045 or flat 1201-1202-12 are not phone numbers */ if (ok && !seen.has(d)) { out.push({ kind: "phone", sample: s }); seen.add(d); } }
   const low = text.toLowerCase();
   for (const f of opt.forbidden ?? []) if (f && low.includes(f.toLowerCase())) out.push({ kind: "forbidden", sample: f });
   return out;
