@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { appendEntry, genesisHash, verifyChain, type SignedEntry } from "../src/log";
 import { generateSigningKey } from "../src/crypto";
-import { buildReportModel, extractData, extractSeal, verifyReportHtml, verifyEmbedded, stripSeal, fileDigest } from "../src/model";
+import { buildReportModel, checkinNote, extractData, extractSeal, verifyReportHtml, verifyEmbedded, stripSeal, fileDigest } from "../src/model";
 import { renderReportHtml, sealReport } from "../src/render";
 import { replayLog } from "../src/replay";
 import { scanPublic } from "../src/masking";
@@ -204,14 +204,30 @@ describe("the public page / report", () => {
     const fin = buildReportModel(await s.state());
     expect(fin.live).toBe(false); expect(fin.phase).toBe("report"); expect(fin.points[0]!.tally!.ballots).toBe(2); expect(fin.points[0]!.receipts!.length).toBe(2);
   });
-  test("attendance line: zero officers -> 'not recorded by an Attendance Officer'; with a verified officer marking -> 'recorded'", async () => {
+  test("attendance line: zero officers -> 'not recorded by an Attendance Monitor'; with a verified officer marking -> 'recorded'", async () => {
     const a = await Scenario.fullMeeting();
-    expect(buildReportModel(await a.state()).attendance.line).toBe("Attendance was not recorded by an Attendance Officer.");
+    expect(buildReportModel(await a.state()).attendance.line).toBe("Attendance was not recorded by an Attendance Monitor.");
     const s = await Scenario.create();
     await s.addPoint("pt_1", "1"); await s.pay(); await s.publish();
     await s.appoint(OFFICER, "attendance_officer", ORG.pid);
     await s.start(); await s.attend("A-101", { pid: OFFICER.pid, role: "attendance_officer" }, true);
-    expect(buildReportModel(await s.state()).attendance.line).toBe("Attendance was recorded by 1 Attendance Officer, with the member present.");
+    expect(buildReportModel(await s.state()).attendance.line).toBe("Attendance was recorded by 1 Attendance Monitor, with the member present.");
+  });
+  test("audit AC: the count is the Monitors who recorded, not everyone appointed; the note under the line never contradicts it", async () => {
+    const O2 = { ...OFFICER, pid: "p_offr000000000002", name: "Anil Mehta", email: "anil@example.com" }, O3 = { ...OFFICER, pid: "p_offr000000000003", name: "Rita Shah", email: "rita@example.com" };
+    const s = await Scenario.create(); await s.addPoint("pt_1", "1"); await s.pay(); await s.publish();
+    for (const o of [OFFICER, O2, O3]) await s.appoint(o, "attendance_officer", ORG.pid);
+    await s.start(); await s.attend("A-101", { pid: OFFICER.pid, role: "attendance_officer" }, true); await s.attend("A-102", { pid: OFFICER.pid, role: "attendance_officer" }, true);
+    const m = buildReportModel(await s.state()); expect(m.attendance.line).toBe("Attendance was recorded by 1 Attendance Monitor, with the member present."); expect(checkinNote(m.attendance.line)).toContain("recorded by an officer with the member present");
+    await s.attend("A-103", s.org, false); // one flat marked by the Organizer: only partly recorded
+    const part = buildReportModel(await s.state()); expect(part.attendance.line).toBe("Attendance was only partly recorded by Attendance Monitors."); expect(checkinNote(part.attendance.line)).not.toMatch(/recorded by an officer/);
+    const fm = await Scenario.fullMeeting(); const none = buildReportModel(await fm.state()); expect(none.attendance.line).toBe("Attendance was not recorded by an Attendance Monitor."); expect(checkinNote(none.attendance.line)).not.toMatch(/recorded by an officer/);
+    const k = await generateSigningKey(); const html = renderReportHtml(none, fm.entries, k.publicKeyRaw, k.kid); expect(html).not.toMatch(/Check-ins are recorded by an officer/); expect(html).toContain("Check-ins rely on the society");
+  });
+  test("audit AC: a forbidden name is not found inside a long random token, but is found as a whole word", () => {
+    expect(scanPublic("sig AAAAneHaAAAAAAAAAAAAAAAAAAAA end", { forbidden: ["Neha"] })).toEqual([]);
+    expect(scanPublic("hello Neha Gupta", { forbidden: ["Neha"] }).map((f) => f.kind)).toEqual(["forbidden"]);
+    expect(scanPublic("Nehal is a different word", { forbidden: ["Neha"] })).toEqual([]);
   });
   test("provenance: who appointed whom is a tree rooted at the Organizer", async () => {
     const s = await Scenario.create();

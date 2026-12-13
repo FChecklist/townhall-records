@@ -62,7 +62,8 @@ export function scanPublic(text: string, opt: ScanOptions = {}): ScanFinding[] {
   const stripped = t.replace(OPAQUE, (tok) => (/[A-Za-z]/.test(tok) || /^\d{13,}$/.test(tok) ? " " : tok));
   const strippedHex = stripped.replace(HEXID, " "); // short id fragments such as 9761113379ed (digits then hex letters) are ids, not phone numbers
   for (const re of PHONE_SHAPES) for (const m of strippedHex.match(re) ?? []) out.push({ kind: "phone", sample: m });
-  const low = text.toLowerCase();
-  for (const f of opt.forbidden ?? []) if (f && low.includes(f.toLowerCase())) out.push({ kind: "forbidden", sample: f });
+  // audit AC: forbidden names are matched as whole words in the text with opaque tokens (signatures, hashes) removed, so a random string cannot contain a name by chance
+  const low = stripped.toLowerCase();
+  for (const f of opt.forbidden ?? []) { if (!f) continue; const n = f.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); if (new RegExp("(?<![a-z0-9])" + n + "(?![a-z0-9])").test(low)) out.push({ kind: "forbidden", sample: f }); }
   return out;
 }

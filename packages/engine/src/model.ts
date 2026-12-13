@@ -75,6 +75,8 @@ export function stageOf(s: EventState): Stage {
   return s.attendance.size > 0 ? "quorum" : "attendance";
 }
 /** ONE RULE FOR EVERYONE on the public page, the PDF, the log and every public answer: the hidden form (Raj****** Aga******). Full values exist only on the signed-in working screen of the person doing the verification. */
+/** The note under the attendance line (owner-approved wording). The first sentence is only true when the line says check-ins were recorded by a Monitor, so the other variants leave it out. */
+export const checkinNote = (line: string): string => (line.startsWith("Attendance was recorded by") ? "Check-ins are recorded by an officer with the member present. " : "Check-ins ") + (line.startsWith("Attendance was recorded by") ? "They rely" : "rely") + " on the society's own good practice, and the full record is kept for review.";
 export const nameOf = (s: EventState, pid: string) => s.people.get(pid)?.maskedName ?? "";
 export const roleOf = (s: EventState, pid: string) => (s.people.get(pid)?.roles ?? []).map((r) => (r === "attendance_officer" ? "Attendance Monitor" : r === "host" ? "Host" : "Organizer")).join(" + ");
 export function buildReportModel(s: EventState): ReportModel {
@@ -83,8 +85,9 @@ export function buildReportModel(s: EventState): ReportModel {
   const officers = officerCount(s);
   const rows = [...s.attendance.values()].sort((a, b) => (a.flatNo < b.flatNo ? -1 : 1));
   const allInd = rows.length > 0 && rows.every((r) => r.independent);
-  const line = officers > 0 && allInd ? `Attendance was recorded by ${officers} Attendance Officer${officers > 1 ? "s" : ""}, with the member present.`
-    : officers > 0 && rows.some((r) => r.independent) ? "Attendance was only partly recorded by Attendance Officers." : "Attendance was not recorded by an Attendance Officer.";
+  const recorders = new Set(rows.filter((r) => r.independent).map((r) => r.by)).size; // audit AC: the officers who actually recorded, not everyone appointed
+  const line = officers > 0 && allInd ? `Attendance was recorded by ${recorders} Attendance Monitor${recorders > 1 ? "s" : ""}, with the member present.`
+    : officers > 0 && rows.some((r) => r.independent) ? "Attendance was only partly recorded by Attendance Monitors." : "Attendance was not recorded by an Attendance Monitor.";
   let quorum: ReportModel["quorum"] = null;
   if (rules && rules.options.quorum_check) { try { const q = computeQuorum(rules, s.roll, presentFlatNos(s)); quorum = { enabled: q.enabled, basis: q.basis, total: q.total, present: q.present, required: q.required, met: q.met }; } catch { quorum = null; } }
   const w = rules ? weightsNow(s, rules) : { present: 0, total: 0 };
