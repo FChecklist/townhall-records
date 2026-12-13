@@ -9,7 +9,9 @@ export type PdfRead = PdfTable | { ok: false; reason: string };
 
 const lat = (b: Uint8Array) => { let s = ""; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192)); return s; };
 async function inflate(b: Uint8Array): Promise<Uint8Array | null> {
-  try { const ds = new DecompressionStream("deflate"); const w = ds.writable.getWriter(); void w.write(b as any).catch(() => {}); void w.close().catch(() => {}); return new Uint8Array(await new Response(ds.readable).arrayBuffer()); } catch { return null; }
+  try { const ds = new DecompressionStream("deflate"); const w = ds.writable.getWriter(); void w.write(b as any).catch(() => {}); void w.close().catch(() => {}); const rd = ds.readable.getReader(); const parts: Uint8Array[] = []; let total = 0; const CAP = 64 * 1024 * 1024; // a compressed PDF stream may not grow beyond 64 MB (a "zip bomb" is refused)
+    for (;;) { const { done, value } = await rd.read(); if (done) break; total += value.length; if (total > CAP) { void rd.cancel().catch(() => {}); return null; } parts.push(value); }
+    const out = new Uint8Array(total); let o = 0; for (const p of parts) { out.set(p, o); o += p.length; } return out; } catch { return null; }
 }
 interface Obj { dict: string; stream: Uint8Array | null }
 

@@ -256,3 +256,18 @@ describe("0.3.9: a capture that carries our payment id but another order id is n
     expect(h.count("SELECT COUNT(*) c FROM payment_attempt")).toBe(0); expect((h.raw.query("SELECT subject FROM mail_outbox WHERE subject LIKE 'A payment needs%'").all() as any[]).length).toBe(1);
   });
 });
+
+describe("0.3.9 audit Q: refunds never go back; a second checkout for a paid payment is held", () => {
+  test("a refund that is processed stays processed when an older 'created' event arrives later", async () => {
+    central(); const h = await live(); const e = await newEvent(h); const p = (await h.call("POST", `/api/events/${e.eid}/pay`, {}, e.org)).body; await hook(h, ev("payment.captured", payEntity(p)));
+    await hook(h, ev("refund.processed", { id: "rfnd_x", payment_id: "pay_rzp1", amount: 100, currency: "INR", status: "processed" }, "refund")); await hook(h, ev("refund.created", { id: "rfnd_x", payment_id: "pay_rzp1", amount: 100, currency: "INR", status: "created" }, "refund"));
+    expect((h.raw.query("SELECT status FROM payment_refund WHERE rzp_refund_id='rfnd_x'").get() as any).status).toBe("processed");
+  });
+  test("a second checkout reply for a payment that is already paid is held and the owner is told", async () => {
+    central(); const h = await live(); const e = await newEvent(h); const link = await h.call("POST", `/api/events/${e.eid}/pay-link`, {}, e.org); const t = link.body.payPath.replace("/pay/", "");
+    const body = (id: string) => ({ razorpay_order_id: "order_stub1", razorpay_payment_id: id, razorpay_signature: "abcdefghij" });
+    expect((await h.call("POST", `/api/pay/link/${t}/verify`, body("pay_rzp1"))).body.paid).toBe(true);
+    const second = await h.call("POST", `/api/pay/link/${t}/verify`, body("pay_rzp2")); expect(second.body).toMatchObject({ paid: false, status: "held_for_review" });
+    expect((h.raw.query("SELECT error_code FROM payment_attempt WHERE rzp_payment_id='pay_rzp2'").get() as any).error_code).toBe("held_second_payment");
+  });
+});

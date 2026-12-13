@@ -112,7 +112,7 @@ export async function handleRazorpayWebhook(c: Ctx, raw: string, markPaid: PaidH
     const ours = await c.db.prepare("SELECT payment_id, event_id, currency FROM payment_attempt WHERE rzp_payment_id=?").bind(String(ref.payment_id ?? "")).first<any>();
     if (!ours) { await logHook(c, evId, name, 1, "refund not ours: ignored"); return { result: "refund not ours: ignored" }; } // 0.3.9: only a refund of a payment of THIS site is stored or summed (ledger B must not see other sites' refunds)
     await c.db.prepare(`INSERT INTO payment_refund(rzp_refund_id,rzp_payment_id,payment_id,event_id,amount_minor,currency,status,created_ms,processed_ms,updated_ms) VALUES(?,?,?,?,?,?,?,?,?,?)
-      ON CONFLICT(rzp_refund_id) DO UPDATE SET status=excluded.status, processed_ms=COALESCE(excluded.processed_ms,payment_refund.processed_ms), updated_ms=excluded.updated_ms`)
+      ON CONFLICT(rzp_refund_id) DO UPDATE SET status=CASE WHEN payment_refund.status='processed' THEN payment_refund.status ELSE excluded.status END, processed_ms=COALESCE(excluded.processed_ms,payment_refund.processed_ms), updated_ms=excluded.updated_ms`)
       .bind(String(ref.id), String(ref.payment_id ?? ""), ours?.payment_id ?? null, ours?.event_id ?? null, Number(ref.amount ?? 0), ours?.currency ?? String(ref.currency ?? ""), String(ref.status ?? name.split(".")[1]), at, name === "refund.processed" ? at : null, c.now).run();
     result = "refund " + name.split(".")[1];
   }

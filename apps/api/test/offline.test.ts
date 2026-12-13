@@ -262,3 +262,24 @@ describe("0.3.9 audit G: handshake links after the event is closed", () => {
     expect(h.count("SELECT COUNT(*) c FROM log_entries WHERE event_id=?", e.eid)).toBe(n0);
   });
 });
+
+describe("0.3.9 audit Q: printed papers are voided only for their own flat; one browser cannot be both sides of a handshake", () => {
+  test("F3: a paper given to flat A cannot be voided as flat B's (409), so flat B cannot be reissued by mistake or by a trick; voiding it as A works", async () => {
+    const h = await H.make(); const e = await liveEvent(h, { mode: "printed", flats: 3 });
+    for (let i = 0; i < 3; i++) await checkIn(h, e, `A-${101 + i}`, VOTER_DEV + i);
+    h.device = OFFICER_DEV; await ok(h.call("POST", `/api/events/${e.eid}/points/${e.pointId}/open`, { minutes: 30 }, e.org));
+    const a = (await ok(h.call("POST", `/api/events/${e.eid}/points/${e.pointId}/paper`, { flatNo: "A-101" }, e.off.token))).body; await ok(h.call("POST", `/api/events/${e.eid}/points/${e.pointId}/paper`, { flatNo: "A-102" }, e.off.token));
+    const url = `/api/events/${e.eid}/points/${e.pointId}/paper/void`;
+    const bad = await h.call("POST", url, { token: a.token, flatNo: "A-102" }, e.off.token); expect(bad.status).toBe(409); expect(bad.body.error).toBe("paper_not_for_flat");
+    expect((await h.call("POST", `/api/events/${e.eid}/points/${e.pointId}/paper`, { flatNo: "A-102" }, e.off.token)).status).toBe(409); // A-102 still cannot get a second paper
+    expect((await h.call("POST", url, { token: a.token, flatNo: "A-101" }, e.off.token)).status).toBe(200);
+  });
+  test("F1: the browser that started the handshake (a cookie the server issued) cannot open the voter's side; another browser can", async () => {
+    const h = await H.make(); const e = await liveEvent(h, { election: false, flats: 3 }); const { handle } = await import("../src/handler");
+    const call = (method: string, path: string, device: string, cookie: string, body?: unknown, token?: string) => handle(new Request("http://localhost" + path, { method, headers: { "content-type": "application/json", "x-device-id": device, cookie: "tw_bid=" + cookie, ...(token ? { authorization: "Bearer " + token } : {}) }, body: body === undefined ? undefined : JSON.stringify(body) }), h.env, h.now);
+    const start = await call("POST", `/api/events/${e.eid}/handshakes`, "device-officer-0000001", "a".repeat(32), { flatNo: "A-101", attendeeName: "Owner A-101" }, e.off.token); expect(start.status).toBe(200 + (start.status === 201 ? 1 : 0));
+    const hs: any = await start.json();
+    const same = await call("GET", `/api/h/${hs.token}`, "device-other-browser-001", "a".repeat(32)); expect(same.status).toBe(403); expect(((await same.json()) as any).error).toBe("same_device"); // the officer's own cookie jar, even with another device number
+    const other = await call("GET", `/api/h/${hs.token}`, "device-voter-00000009", "b".repeat(32)); expect(other.status).toBe(200);
+  });
+});

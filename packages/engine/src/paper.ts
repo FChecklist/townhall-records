@@ -12,8 +12,15 @@ export const newSerial = () => "bp_" + randomHex(6);
 const SERIAL_RE = /^bp_[0-9a-f]{12}$/;
 
 /** QR text: serial + "." + 16 hex of HMAC(pepper, event|point|serial). */
-export async function paperToken(pepper: string, eventId: string, pointId: string, serial: string): Promise<string> {
-  return `${serial}.${(await hmacHex(pepper, ["aoa-rwa/paper/v1", eventId, pointId, serial].join("|"))).slice(0, 16)}`;
+export async function paperToken(pepper: string, eventId: string, pointId: string, serial: string, flatNo?: string): Promise<string> {
+  const base = `${serial}.${(await hmacHex(pepper, ["aoa-rwa/paper/v1", eventId, pointId, serial].join("|"))).slice(0, 16)}`;
+  // 0.3.9: the flat the paper was GIVEN to is bound into the QR as a keyed code (only the server can check it); it is on the paper only and is stored nowhere, so the serial is still not stored with the flat
+  return flatNo === undefined ? base : `${base}.${(await hmacHex(pepper, ["aoa-rwa/paper-flat/v1", eventId, pointId, serial, flatNo].join("|"))).slice(0, 12)}`;
+}
+/** True when the paper's QR was printed for this flat. */
+export async function paperFlatOk(pepper: string, eventId: string, pointId: string, token: string, flatNo: string): Promise<boolean> {
+  const part = token.trim().split(".")[2]; const serial = token.trim().split(".")[0]; if (!part || !serial) return false;
+  return timingSafeEqual((await paperToken(pepper, eventId, pointId, serial, flatNo)).split(".")[2]!, part);
 }
 export async function parsePaperToken(pepper: string, eventId: string, pointId: string, token: unknown): Promise<{ ok: true; serial: string } | { ok: false }> {
   if (typeof token !== "string") return { ok: false };

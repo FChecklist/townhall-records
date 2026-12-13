@@ -11,6 +11,7 @@ import {
 } from "../../../packages/engine/src";import { agendaPayload, openPointPayload, receiptOf, resultPayload, sealBoxPayload, type BoxBallot } from "../../../packages/engine/src/commands";
 import { verifyChain } from "../../../packages/engine/src";
 import { maskOfficialEntries, officialNames, maskOfficialNamesInHtml, maskOfficialNamesInModel, PUBLIC_OFFICIAL_NOTICE, PUBLIC_VIEW_NOTICE, sameSecret } from "./public-mask";
+import { paperFlatOk } from "../../../packages/engine/src/paper";
 import { alertOwner, centralConfigured, centralOrder, centralVerify, handleRazorpayWebhook, ownerLedger, pushSiteSummary, recordAttempt, hmacHex as payHmac, same as paySame } from "./payments";
 import {
   ApiError, D1PasscodeStore, Tx, missingSecrets, mailConfigured, reserveAttempt, reserveSliding, refundAttempt, bump, type AttemptToken, actorOf, checkTurnstile, createSession, err, int, json, loadEntries, mailLimit, mailQuotaLeft, mailsToday, newId, optStr, pepperHash, publicKey, rateLimit, readBody, requireSession,
@@ -410,6 +411,7 @@ async function issueLogin(c: Ctx, eid: string, pid: string, to: string, society:
   if (!(await mailQuotaLeft(c, pool))) throw err(503, "mail_quota_reached", "We cannot send e-mail right now (daily limit reached). Please try again tomorrow."); // before any write, the same for every address
   // 0.3.9: at most 2 code mails per person per hour and 6 a day from a device that has not signed in before (30 an hour from one that has), and 6 an hour from one address. Someone who knows a registered address can still use up these few mails; that is why sign-in codes have their own bounded pool and the person is told once an hour.
   const trusted = !!c.deviceId && (await kvGet(c, "trusted:" + (await pepperHash(c.env, "trusted", eid + "|" + pid + "|" + c.deviceId)))) !== null;
+  if (!(await bump(c, "login-mail-event", eid, 40, 86400))) return; // no single event can use more than 40 sign-in code mails a day of the pool that all events share
   if (!trusted && !(await bump(c, "login-mail-ip", c.ip, 6, 3600))) return; // one address cannot ask for code mails for many people
   if (!(await bump(c, "reissue-person", await subjEpoch(c, eid + "|" + pid), trusted ? 30 : 2)) || (!trusted && !(await bump(c, "reissue-person-day", await subjEpoch(c, eid + "|" + pid), 6, 86400)))) {
     if (await bump(c, "reissue-alert", eid + "|" + pid, 1)) await sendMail(c, to, `Sign-in codes for ${BRAND}`, "Many sign-in codes were asked for your account in the last hour, so no more will be e-mailed for now. If it was not you, no action is needed. If you need to sign in, ask the organizer for a reset, or sign in again from the device you used before.\n", [], "alert").catch(() => {});
@@ -529,7 +531,7 @@ async function setRoll(c: Ctx, tx: Tx, st: EventState, pid: string, clean: Array
   const rev = st.rollRev + 1;
   await tx.add("roll_set", ENTRY_ACTOR(st, pid), { rev, flats: clean, source: meta.source, reason: meta.reason, op: meta.op ?? "replace", pdfSha256: meta.pdfSha256 ?? null, diff: { added: meta.diff.added.length, removed: meta.diff.removed.length, changed: meta.diff.changed, addedFlats: meta.diff.added, removedFlats: meta.diff.removed } } as any,
     (seq) => [...clean.map((f) => c.db.prepare("INSERT INTO flats(event_id,flat_no,weight,eligible,rev) VALUES(?,?,?,?,?)").bind(tx.eid, f.flatNo, f.weight, f.eligible ? 1 : 0, rev)),
-      ...(pdf ? [c.db.prepare("INSERT INTO roll_documents(event_id,rev,file_name,size,sha256,pdf,by_pid,at_ms,log_seq) VALUES(?,?,?,?,?,?,?,?,?)").bind(tx.eid, rev, pdf.name, pdf.bytes.length, pdf.sha, pdf.bytes, pid, c.now, seq)] : [])]);
+      ...(pdf ? [c.db.prepare("INSERT INTO roll_documents(event_id,rev,file_name,size,sha256,pdf,by_pid,at_ms,log_seq) VALUES(?,?,?,?,?,?,?,?,?)").bind(tx.eid, rev, pdf.name, pdf.bytes.length, pdf.sha, new Uint8Array(0) /* the PDF holds names: only its size and fingerprint are kept (the fingerprint is in the public log); the file itself is not stored, so there is nothing to erase */, pid, c.now, seq)] : [])]);
   await tx.commit();
   const have = new Set((await c.db.prepare("SELECT DISTINCT flat_no f FROM people WHERE event_id=? AND flat_no IS NOT NULL").bind(tx.eid).all<{ f: string }>()).results.map((r) => r.f)); let named = 0;
   const todo = names.filter((f) => f.name.length >= 2 && !have.has(f.flatNo)); const key = todo.length ? await eventKey(c, tx.eid) : null;
@@ -869,7 +871,10 @@ route("POST", "/api/pay/link/:token/verify", async (c, m) => {
   // 0.3.9: the amount Razorpay holds must equal the amount of this payment BEFORE anything is written as paid. A reply with no amount is not enough: the signed webhook settles it instead.
   const paidAmount = typeof d.amount_minor === "number" ? d.amount_minor : null; const amountOk = !!d.paid && paidAmount === p.pay.amountMinor && (d.currency === undefined || String(d.currency) === p.pay.currency);
   // 0.3.9: "paid" is filed only AFTER the event accepted the payment. If it cannot (for example the report is already published) the attempt is filed as held for review, and Razorpay is not asked to retry.
-  let settled = false, held = false, heldCode = "held_mark_failed"; if (amountOk) { try { await markPaid(c, p.eventId, p.paymentId, "central-verify"); settled = true; } catch (e5) { if (e5 instanceof ApiError && e5.code === "busy") throw e5; held = true; heldCode = e5 instanceof ApiError && e5.code === "event_closed" ? "held_event_closed" : "held_mark_failed"; } }
+  let settled = false, held = false, heldCode = "held_mark_failed";
+  const dupPaid = !!d.paid && !!(await c.db.prepare("SELECT 1 x FROM payment_attempt WHERE payment_id=? AND status='paid' AND rzp_payment_id<>?").bind(p.paymentId, pid2).first()); // a second checkout for a payment that is already paid
+  if (dupPaid) { held = true; heldCode = "held_second_payment"; }
+  if (amountOk && !dupPaid) { try { await markPaid(c, p.eventId, p.paymentId, "central-verify"); settled = true; } catch (e5) { if (e5 instanceof ApiError && e5.code === "busy") throw e5; held = true; heldCode = e5 instanceof ApiError && e5.code === "event_closed" ? "held_event_closed" : "held_mark_failed"; } }
   await recordAttempt(c, { rzpPaymentId: pid2, rzpOrderId: oid, paymentId: p.paymentId, eventId: p.eventId, txnId: d.txn_id ?? row.txn_id, errorCode: held ? heldCode : d.paid && !amountOk ? "held_amount_mismatch" : null, status: d.paid ? (settled ? "paid" : "created") : d.status === "failed" ? "failed" : d.status === "authorized" ? "authorized" : "created", amountMinor: paidAmount ?? p.pay.amountMinor, currency: d.currency ? String(d.currency) : p.pay.currency, method: d.method ?? null, feeMinor: typeof d.fee_minor === "number" ? d.fee_minor : null, taxMinor: typeof d.tax_minor === "number" ? d.tax_minor : null, email: d.payer_email ?? null, atMs: c.now });
   if (!settled && (held || (d.paid && !amountOk))) await alertOwner(c, p.eventId, p.paymentId, held ? heldCode : "amount_mismatch", held ? `Payment ${p.paymentId} was captured (${heldCode}) and is held.` : `Payment ${p.paymentId} was captured with the wrong amount and is not marked paid.`);
   return json({ paid: settled, status: held ? "held_for_review" : d.paid && !amountOk ? "amount_not_confirmed" : d.status ?? null, txnId: d.txn_id ?? row.txn_id });
@@ -1290,8 +1295,8 @@ const hsFrom = async (c: Ctx, r: any): Promise<Handshake> => ({
   deviceHash: r.device_hash, uaHash: r.ua_hash, ipHash: r.ip_hash, voterConfirmedMs: r.voter_confirmed_ms, monitorConfirmedMs: r.monitor_confirmed_ms, triesVoter: r.tries_voter, triesMonitor: r.tries_monitor,
   createdMs: r.created_ms, expiresMs: r.expires_ms, voidedMs: r.voided_ms, completedMs: r.completed_ms, kind: r.kind, attendeeName: (await hsOpen(c, r.id, r.attendee_name)) ?? "", mobileMasked: r.mobile_masked, mobileFp: r.mobile_fp, smsConfirmedMs: r.sms_confirmed_ms,
 });
-const hsSave = (c: Ctx, h: Handshake) => c.db.prepare("UPDATE handshakes SET device_hash=?, ua_hash=?, ip_hash=?, voter_confirmed_ms=?, monitor_confirmed_ms=?, tries_voter=?, tries_monitor=?, voided_ms=?, completed_ms=?, sms_confirmed_ms=? WHERE id=?")
-  .bind(h.deviceHash, h.uaHash, h.ipHash, h.voterConfirmedMs, h.monitorConfirmedMs, h.triesVoter, h.triesMonitor, h.voidedMs, h.completedMs, h.smsConfirmedMs, h.id).run();
+const hsSave = (c: Ctx, h: Handshake, prev?: Handshake) => c.db.prepare("UPDATE handshakes SET device_hash=?, ua_hash=?, ip_hash=?, voter_confirmed_ms=?, monitor_confirmed_ms=?, tries_voter=tries_voter+?, tries_monitor=tries_monitor+?, voided_ms=?, completed_ms=?, sms_confirmed_ms=? WHERE id=?")
+  .bind(h.deviceHash, h.uaHash, h.ipHash, h.voterConfirmedMs, h.monitorConfirmedMs, prev ? h.triesVoter - prev.triesVoter : 0, prev ? h.triesMonitor - prev.triesMonitor : 0, h.voidedMs, h.completedMs, h.smsConfirmedMs, h.id).run(); // wrong guesses are ADDED in the database (parallel guesses cannot overwrite each other)
 /** The two codes are derived from the handshake id with the server secret (so the officer's screen can show its code again after a reload) and only their hashes are compared. */
 async function hsCodes(c: Ctx, id: string): Promise<{ monitor: string; voter: string }> {
   const hex = await hmacHex(c.env.PEPPER, "aoa-rwa/hs-codes/" + id); const out: string[] = [];
@@ -1334,6 +1339,7 @@ route("POST", "/api/events/:id/handshakes", async (c, m) => {
   let mobileMasked: string | null = null, mobileFp: string | null = null;
   if (c.body.mobile) { const mob = str(c.body.mobile, "mobile", 8, 20); mobileMasked = maskPhone(mob); mobileFp = await pepperHash(c.env, "mobile:" + tx.eid, mob.replace(/\D/g, "").slice(-10)); }
   const id = newId("hs_", 8), token = randomHex(24), mkHash = await pepperHash(c.env, "hs-link", token);
+  { const bidMon = c.bid || (c.newBid = randomHex(16)); await kvSet(c, "hsmon:" + id, await pepperHash(c.env, "bid", bidMon)); } // the officer's browser (a cookie the SERVER issued, not a number the page made up) is remembered: that browser can never be the voter's side
   const codes = await hsCodes(c, id);
   const monitorHash = await codeHash(c.env.PEPPER, { id, eventId: tx.eid, flatNo, side: "monitor", code: codes.monitor }), voterHash = await codeHash(c.env.PEPPER, { id, eventId: tx.eid, flatNo, side: "voter", code: codes.voter });
   await c.db.batch([
@@ -1353,8 +1359,9 @@ route("POST", "/api/events/:id/handshakes/:hid/confirm", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "mark_attendance");
   const r = await c.db.prepare("SELECT * FROM handshakes WHERE id=? AND event_id=?").bind(m[2]!, tx.eid).first<any>(); if (!r) throw err(404, "no_handshake", "No such handshake.");
   let h = await hsFrom(c, r); if (h.monitorPid !== pid) throw err(403, "not_your_handshake", "Another officer started this one.");
+  { const vb = (await c.db.prepare("SELECT browser_hash FROM handshakes WHERE id=?").bind(h.id).first<{ browser_hash: string | null }>())?.browser_hash; if (c.bid && vb && vb === (await pepperHash(c.env, "bid", c.bid))) throw hsError("same_device"); } // the officer cannot confirm from the browser that opened the voter's side
   const res = await monitorConfirm(h, c.now, c.env.PEPPER, typeof c.body.code === "string" ? c.body.code : "", await pepperHash(c.env, "dev", c.deviceId));
-  await hsSave(c, res.h); if (!res.ok) throw hsError(res.reason);
+  await hsSave(c, res.h, h); if (!res.ok) throw hsError(res.reason);
   if (res.complete) { await hsComplete(c, res.h, pid); return json({ ok: true, complete: true, flatNo: h.flatNo }); }
   return json({ ok: true, complete: false, waitingFor: "voter" });
 });
@@ -1363,6 +1370,7 @@ route("GET", "/api/h/:token", async (c, m) => {
   const devH = await pepperHash(c.env, "dev", c.deviceId); const bidNow = c.bid || (c.newBid = randomHex(16)); const bidH = await pepperHash(c.env, "bid", bidNow);
   const row = await c.db.prepare("SELECT browser_hash FROM handshakes WHERE id=?").bind(h.id).first<{ browser_hash: string | null }>();
   const byDevice = !!h.deviceHash && h.deviceHash === devH, byCookie = !!c.bid && !!row?.browser_hash && row.browser_hash === bidH;
+  if (!h.completedMs && c.bid && (await kvGet(c, "hsmon:" + h.id)) === bidH) throw hsError("same_device"); // the officer's own browser cannot open the voter's side
   if (h.completedMs) { // the same link opened again after check-in: recognise the person and put them back where they left
     if (!byDevice && !byCookie) throw err(403, "not_recognised", "This link was used on another phone. Ask the Attendance Officer to link this phone.");
     const tx = await Tx.load(c, h.eventId); const st = await tx.st(); const token = randomHex(32);
@@ -1377,7 +1385,7 @@ route("GET", "/api/h/:token", async (c, m) => {
   if (h.deviceHash && !byDevice && byCookie) h = { ...h, deviceHash: devH }; // same browser, device id was cleared: keep the person, adopt the new device id
   const res = openLink(h, c.now, devH, (await pepperHash(c.env, "ua", c.req.headers.get("user-agent") ?? "")).slice(0, 24), (await pepperHash(c.env, "ip", c.ip)).slice(0, 24));
   if (!res.ok) throw hsError(res.reason);
-  h = res.h; await hsSave(c, h); if (!row?.browser_hash) await c.db.prepare("UPDATE handshakes SET browser_hash=? WHERE id=?").bind(bidH, h.id).run();
+  h = res.h; await hsSave(c, h, res.h); if (!row?.browser_hash) await c.db.prepare("UPDATE handshakes SET browser_hash=? WHERE id=?").bind(bidH, h.id).run();
   const tx = await Tx.load(c, h.eventId); const st = await tx.st(); const codes = await hsCodes(c, h.id);
   let smsLink: string | null = null; // optional number check: the voter sends an SMS from their own phone to the OFFICER's phone (no cost to the platform)
   if (h.mobileFp) { try { const ph = (await contactOf(c, h.eventId, h.monitorPid)).phone.replace(/[^\d+]/g, ""); if (ph) smsLink = `sms:${ph}?body=${encodeURIComponent("AOA " + h.id.slice(3, 9))}`; } catch { /* no officer phone known */ } }
@@ -1389,7 +1397,7 @@ route("POST", "/api/h/:token/confirm", async (c, m) => {
   if (await eventClosed(c, h0.eventId)) throw closedAttendance(); // after close nothing about attendance can be recorded
   const tx = await Tx.load(c, h0.eventId); const st = await tx.st(); const needTerms = !st.terms.has("flat:" + h0.flatNo); if (needTerms) await requireTerms(c);
   const res = await voterConfirm(h0, c.now, c.env.PEPPER, typeof c.body.code === "string" ? c.body.code : "", await pepperHash(c.env, "dev", c.deviceId));
-  await hsSave(c, res.h); if (!res.ok) { if (res.reason === "wrong_code" && res.h.triesVoter >= HANDSHAKE_MAX_TRIES) { await tx.add("passcode_locked", { system: true }, { purpose: "handshake", subjectKind: "flat", subject: h0.flatNo }); await tx.commit(); } throw hsError(res.reason); }
+  await hsSave(c, res.h, h0); if (!res.ok) { if (res.reason === "wrong_code" && res.h.triesVoter >= HANDSHAKE_MAX_TRIES) { await tx.add("passcode_locked", { system: true }, { purpose: "handshake", subjectKind: "flat", subject: h0.flatNo }); await tx.commit(); } throw hsError(res.reason); }
   if (needTerms) { await tx.add("terms_accepted", { flat: h0.flatNo }, await termsEntry("flat", h0.flatNo)); await tx.commit(); }
   if (res.complete) { await hsComplete(c, res.h, res.h.monitorPid); return json({ ok: true, complete: true }); }
   return json({ ok: true, complete: false, waitingFor: "officer" });
@@ -1431,7 +1439,7 @@ route("POST", "/api/events/:id/points/:pid/paper", async (c, m) => {
   const kind = c.body.kind === "proxy" ? "proxy" : "official"; if (kind === "proxy" && !proxyAllowed(rules, 0).ok) throw err(403, "proxy_off", "Proxy voting is switched off for this event.");
   const had = st.ledger.get(m[2]!)?.has(flatNo); const allowance = parseInt((await c.db.prepare("SELECT v FROM kv_state WHERE k=?").bind(reissueKey(tx.eid, m[2]!, flatNo)).first<{ v: string }>())?.v ?? "0", 10);
   if (had && allowance < 1) throw err(409, "already_voted", "This flat has already received a ballot for this point.");
-  const serial = newSerial(), token = await paperToken(c.env.PEPPER, tx.eid, m[2]!, serial);
+  const serial = newSerial(), token = await paperToken(c.env.PEPPER, tx.eid, m[2]!, serial, flatNo);
   const stmts: D1Stmt[] = [c.db.prepare("INSERT INTO paper_serials(serial,event_id,point_id,weight,kind) VALUES(?,?,?,?,?)").bind(serial, tx.eid, m[2]!, weight, kind)];
   if (!had) await tx.add("paper_issued", ENTRY_ACTOR(st, pid), { pointId: m[2]!, flatNo, kind }, (seq) => [c.db.prepare("INSERT INTO voter_ledger(event_id,point_id,flat_no,kind,open_choice_json,voted_ms,log_seq,channel) VALUES(?,?,?,?,NULL,?,?,'paper')").bind(tx.eid, m[2]!, flatNo, kind, c.now, seq)]);
   else { await tx.add("paper_reissued", ENTRY_ACTOR(st, pid), { pointId: m[2]!, flatNo }); stmts.push(c.db.prepare("UPDATE kv_state SET v=CAST(v AS INTEGER)-1 WHERE k=?").bind(reissueKey(tx.eid, m[2]!, flatNo))); }
@@ -1448,6 +1456,7 @@ route("POST", "/api/events/:id/points/:pid/paper/void", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "issue_voter_code"); const { st } = await paperPoint(c, tx, m[2]!, true);
   const tk = await parsePaperToken(c.env.PEPPER, tx.eid, m[2]!, c.body.token); if (!tk.ok) throw err(400, "bad_token", "This QR code is not a ballot paper of this vote.");
   const flatNo = str(c.body.flatNo, "flatNo", 1, 24); if (!st.ledger.get(m[2]!)?.has(flatNo)) throw err(409, "no_paper_for_flat", "That flat was not given a paper ballot.");
+  if (!(await paperFlatOk(c.env.PEPPER, tx.eid, m[2]!, String(c.body.token), flatNo))) throw err(409, "paper_not_for_flat", "This paper was not given to that flat."); // a paper can only be voided for the flat it was printed for
   if (await c.db.prepare("SELECT 1 x FROM paper_marks WHERE serial=?").bind(tk.serial).first()) throw err(409, "already_handled", "This paper was already counted or voided.");
   await tx.add("paper_voided", ENTRY_ACTOR(st, pid), { pointId: m[2]!, flatNo, serialDigest: await sha256Hex(tk.serial) });
   await tx.commit([c.db.prepare("INSERT INTO paper_marks(event_id,point_id,serial,kind,reason,image_sha256,by_pid,at_ms) VALUES(?,?,?,'voided',?,NULL,?,?)").bind(tx.eid, m[2]!, tk.serial, optStr(c.body.reason, "reason", 200) || "spoiled", pid, c.now),

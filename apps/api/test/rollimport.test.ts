@@ -20,6 +20,7 @@ describe("flat list from a PDF", () => {
     const log = await getLog(h, e.eid); const rs = log.entries.filter((x) => x.entry.type === "roll_set").at(-1)!.entry.payload as any;
     expect(rs.source).toBe("pdf"); expect(rs.pdfSha256).toBe(p.body.fileSha256); expect(rs.flats.length).toBe(3); expect(log.entries.filter((x) => x.entry.type === "holder_added").length).toBeGreaterThanOrEqual(3);
     expect(h.count("SELECT COUNT(*) c FROM roll_documents WHERE event_id=? AND sha256=?", e.eid, p.body.fileSha256)).toBe(1);
+    expect(h.raw.query("SELECT size, LENGTH(pdf) l FROM roll_documents WHERE event_id=?").get(e.eid)).toMatchObject({ l: 0 }); // the PDF holds names: only its size and fingerprint are kept, the file is not stored
     expect(JSON.stringify(log.entries)).not.toContain("Asha Rao"); expect(JSON.stringify(log.entries)).not.toContain("asha@example.org");
     expect(() => h.raw.query("DELETE FROM roll_documents").run()).toThrow(/append-only/); expect(() => h.raw.query("UPDATE roll_documents SET size=1").run()).toThrow(/append-only/);
     expect(h.count("SELECT COUNT(*) c FROM access_audit WHERE event_id=? AND route LIKE '%roll/import%' AND phase='result'", e.eid)).toBeGreaterThanOrEqual(3);
