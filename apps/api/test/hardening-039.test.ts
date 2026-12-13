@@ -486,10 +486,14 @@ describe("audit M: flat reset, privacy answers, console recovery", () => {
 
 describe("audit P: small boxes, owner pool, sign-in pool, logout", () => {
   test("X-01: a secret point cannot be opened over fewer eligible flats than the threshold (default 5); an open vote or a bigger roll can", async () => {
-    const small = await H.make({ SECRET_MIN_ROLL: "5" }); const a = await setup(small, { flats: 3, secret: true }); await small.call("POST", `/api/events/${a.eid}/agenda/publish`, {}, a.org); await small.call("POST", `/api/events/${a.eid}/start`, {}, a.org);
-    const r = await small.call("POST", `/api/events/${a.eid}/points/${a.pointId}/open`, { minutes: 20 }, a.org); expect(r.status).toBe(409); expect(r.body.error).toBe("box_too_small");
-    const big = await H.make({ SECRET_MIN_ROLL: "5" }); const b = await setup(big, { flats: 5, secret: true }); await big.call("POST", `/api/events/${b.eid}/agenda/publish`, {}, b.org); await big.call("POST", `/api/events/${b.eid}/start`, {}, b.org);
-    expect((await big.call("POST", `/api/events/${b.eid}/points/${b.pointId}/open`, { minutes: 20 }, b.org)).status).toBe(200);
+    const attempt = async (flats: number) => {
+      const h = await H.make({ SECRET_MIN_ROLL: "5" }); const e = await setup(h, { flats, secret: true }); const off = await appointVerified(h, e, OFFP, "attendance_officer");
+      await h.call("POST", `/api/events/${e.eid}/agenda/publish`, {}, e.org); await h.call("POST", `/api/events/${e.eid}/start`, {}, e.org);
+      for (let i = 0; i < flats; i++) await h.call("POST", `/api/events/${e.eid}/attendance`, { flatNo: `A-${101 + i}`, attendeeName: "Owner " + i, mode: "physical", method: "visual" }, off.token);
+      return h.call("POST", `/api/events/${e.eid}/points/${e.pointId}/open`, { minutes: 20 }, e.org);
+    };
+    const r = await attempt(3); expect(r.status).toBe(409); expect(r.body.error).toBe("box_too_small");
+    expect((await attempt(5)).status).toBe(200);
   });
   test("X-02: someone who knows the owner's address gets at most 4 console code mails a day; a device that has signed in to the console is not limited by that", async () => {
     const h = await H.make(); for (let i = 0; i < 7; i++) { h.now += 11 * 60_000; await h.call("POST", "/api/super/request", { email: "owner@platform.example" }, undefined, "50." + i + ".0.1"); }
