@@ -36,6 +36,12 @@ Second round (coordinator audit A on c95a3c1, 13 Dec 2026):
 - Not changed: free-text fields of an official (designation, authority, note, group label) are published as typed; the Organizer must not type a name there.
 - Weak static-wiring tests were replaced by behaviour tests.
 
+Thirty-fifth round (coordinator audit AF1, 14 Dec 2026):
+- The spaced-number check no longer reads a date with an hour as a phone number: dates (14-12-2026, 14.12.2026, 14 12 2026, 14/12/2026, 2026-12-14) and times (10:30) are cut out first (day 1-31 and month 1-12, so 98 76 54 32 10 is not taken for a date). Slashes now count as separators (98765/43210, 98765 / 43210). Tests: all six date and time strings are not flagged and a payload holding them can be appended to the signed log; "Rs 10,00,00,000" is not flagged. "Rs 1000000000" (an unformatted 10-digit amount) is still flagged: accepted false positive, noted in the test.
+- The compliance line now reads "N flat(s) marked by Attendance Monitors".
+- The owner's grievance address was written in full in two docs; both now show the masked form (********ffice@gmail.com).
+- OWNER ITEMS, no code change: "Impossible to quietly rewrite." (site/index.html, make-site.ts) is an absolute claim outside check-in; "tamper-evident" in release.json and version.json.
+
 Thirty-fourth round (coordinator audit AE2, 14 Dec 2026):
 - Candidate names: the candidates box shows "Candidate names are published in the record; add only people who agreed." (CANDIDATE_NOTE in core.js, data-publishes="candidates"). It is no longer on the test's allow-list; the test requires every published box to carry a notice kind, and the "(none)" wildcard is replaced by two named entries (the home page paste box and the ti() helper). HINDI for CANDIDATE_NOTE: owner list.
 - Phone numbers: after the existing strips, numbers typed with spaces, hyphens, dots or brackets are flagged when they hold exactly 10 digits (11 with a leading 0, 12 with 91, 13 with 091), except dates like 2026-12-14. What the old patterns flag is unchanged. Tests: the five strings, the 10-digit control, and controls that must not be flagged (13-digit timestamp, p_org0000000000001, a date, a hash). Digit strings glued to letters stay a known gap.

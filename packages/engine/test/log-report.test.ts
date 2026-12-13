@@ -238,6 +238,17 @@ describe("the public page / report", () => {
     for (const ok of ["time 1700000000000 stamp", "id p_org0000000000001 here", "date 2026-12-14 10:22", "5 10 15 20 25", "hash " + "a1b2c3d4".repeat(8)]) expect(scanPublic(ok).filter((f) => f.kind === "phone")).toEqual([]);
     expect(scanPublic("Neha Gupta", { forbidden: ["Neha Gupta"] }).map((f) => f.kind)).toEqual(["forbidden"]);
   });
+  test("audit AF: dates and times are not phone numbers (and a payload with them can be saved); slash-separated numbers are; amounts", async () => {
+    const k = await generateSigningKey();
+    for (const t of ["Postponed to 14-12-2026 10:30 am", "14.12.2026 10:30", "14 12 2026 10:30", "14/12/2026 10:30", "2026-12-14", "Meeting at 10:30 on 14 December 2026"]) {
+      expect(scanPublic(t).filter((f) => f.kind === "phone")).toEqual([]);
+      await expect(appendEntry({ eid: "x".repeat(32), prev: null, type: "t", actor: { system: true }, payload: { reason: t }, ts: 1, privateKey: k.privateKeyPkcs8 })).resolves.toBeDefined();
+    }
+    for (const p of ["98765/43210", "98765 / 43210", "98765 43210", "98 76 54 32 10"]) expect(scanPublic("mobile " + p + " ok").some((f) => f.kind === "phone")).toBe(true);
+    expect(scanPublic("Rs 10,00,00,000").filter((f) => f.kind === "phone")).toEqual([]);
+    // "Rs 1000000000" (a plain 10-digit amount) IS flagged as a phone number: an accepted false positive, because a plain 10-digit number cannot be told from a mobile number.
+    expect(scanPublic("Rs 1000000000").some((f) => f.kind === "phone")).toBe(true);
+  });
   test("provenance: who appointed whom is a tree rooted at the Organizer", async () => {
     const s = await Scenario.create();
     await s.appoint(HOST, "host", ORG.pid); await s.appoint(OFFICER, "attendance_officer", HOST.pid);
