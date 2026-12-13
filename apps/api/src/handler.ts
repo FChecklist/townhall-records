@@ -405,6 +405,13 @@ const eventClosed = async (c: Ctx, eid: string) => { if (await published(c, eid)
 const closedAttendance = () => err(409, "event_closed", "This event is closed, so attendance can no longer be marked.");
 /** A code mail that could not be sent must not leave the person without a working code: the earlier codes come back and the new one is dropped. */
 async function restoreCodes(c: Ctx, voidedIds: string[], newId: string) { try { for (const id of voidedIds) await c.db.prepare("UPDATE passcodes SET voided_ms=NULL WHERE id=?").bind(id).run(); await c.db.prepare("UPDATE passcodes SET voided_ms=? WHERE id=?").bind(c.now, newId).run(); } catch { /* best effort */ } }
+/** One wrong guess is RESERVED in the database before the code is looked at (a conditional update that only succeeds while fewer than 5 are used), so parallel guesses cannot all pass on a stale count; a right code gives it back. When no try can be reserved the fresh row decides (dead, done, voided, expired). */
+async function reserveTry(c: Ctx, h: Handshake, side: "voter" | "monitor"): Promise<{ h: Handshake; reserved: boolean }> {
+  const col = side === "voter" ? "tries_voter" : "tries_monitor";
+  const r = await c.db.prepare(`UPDATE handshakes SET ${col}=${col}+1 WHERE id=? AND completed_ms IS NULL AND voided_ms IS NULL AND ${col} < ?`).bind(h.id, HANDSHAKE_MAX_TRIES).run();
+  if ((r?.meta?.changes ?? 0) === 1) return { h: side === "voter" ? { ...h, triesVoter: 0 } : { ...h, triesMonitor: 0 }, reserved: true };
+  const row = await c.db.prepare("SELECT * FROM handshakes WHERE id=?").bind(h.id).first<any>(); return { h: row ? await hsFrom(c, row) : h, reserved: false };
+}
 const mailDown = () => err(503, "mail_unavailable", "We cannot send e-mail right now. Please try again later.");
 async function issueLogin(c: Ctx, eid: string, pid: string, to: string, society: string, pool: "staff" | "create" = "staff"): Promise<void> {
   if (!mailConfigured(c.env)) throw mailDown(); // 0.3.9: checked BEFORE any passcode or log entry is written
@@ -676,7 +683,8 @@ route("POST", "/api/events/:id/confirm", async (c, m) => {
   const id = str(c.body.intentId, "intentId", 4, 40); const raw = await kvGet(c, "intent:" + id); if (!raw) throw err(404, "no_intent", "That request has expired. Start again.");
   const it = JSON.parse(raw) as Intent; if (it.eid !== tx.eid || it.pid !== pid) throw err(403, "not_yours", "That request was made by someone else.");
   if (it.done) throw err(409, "already_done", "That was already done."); if (c.now > it.exp) throw err(410, "expired", "That request has expired. Start again.");
-  if (it.tries >= 5) throw err(429, "too_many_tries", "Too many wrong numbers. Start again.");
+  await c.db.prepare("INSERT INTO kv_state(k,v) VALUES(?,'1') ON CONFLICT(k) DO UPDATE SET v=CAST(v AS INTEGER)+1").bind("itries:" + id).run(); const tn = Number((await kvGet(c, "itries:" + id)) ?? "0"); // counted in the database, so parallel guesses cannot all read the same count
+  if (it.tries >= 5 || tn > 5) throw err(429, "too_many_tries", "Too many wrong numbers. Start again.");
   const code = str(c.body.code, "code", 4, 4);
   if ((await pepperHash(c.env, "intent", id + ":" + code)) !== it.codeHash) { it.tries++; await kvSet(c, "intent:" + id, JSON.stringify(it)); throw err(400, "wrong_code", `That number is not right. ${5 - it.tries} tries left.`); }
   const st = await tx.st(); const need = it.action === "postpone" ? "postpone" : it.action === "complete" ? "close_event" : "end_event"; const d = canDo(st, pid, need); if (!d.ok) throw err(403, d.code, d.message);
@@ -1361,8 +1369,10 @@ route("POST", "/api/events/:id/handshakes/:hid/confirm", async (c, m) => {
   const r = await c.db.prepare("SELECT * FROM handshakes WHERE id=? AND event_id=?").bind(m[2]!, tx.eid).first<any>(); if (!r) throw err(404, "no_handshake", "No such handshake.");
   let h = await hsFrom(c, r); if (h.monitorPid !== pid) throw err(403, "not_your_handshake", "Another officer started this one.");
   { const vb = (await c.db.prepare("SELECT browser_hash FROM handshakes WHERE id=?").bind(h.id).first<{ browser_hash: string | null }>())?.browser_hash; if (c.bid && vb && vb === (await pepperHash(c.env, "bid", c.bid))) throw hsError("same_device"); } // the officer cannot confirm from the browser that opened the voter's side
-  const res = await monitorConfirm(h, c.now, c.env.PEPPER, typeof c.body.code === "string" ? c.body.code : "", await pepperHash(c.env, "dev", c.deviceId));
-  await hsSave(c, res.h, h); if (!res.ok) throw hsError(res.reason);
+  const rsv = await reserveTry(c, h, "monitor");
+  const res = await monitorConfirm(rsv.h, c.now, c.env.PEPPER, typeof c.body.code === "string" ? c.body.code : "", await pepperHash(c.env, "dev", c.deviceId));
+  if (rsv.reserved && res.ok) await c.db.prepare("UPDATE handshakes SET tries_monitor=tries_monitor-1 WHERE id=? AND tries_monitor>0").bind(h.id).run(); // a right number gives its try back
+  await hsSave(c, res.h, res.h); if (!res.ok) throw hsError(res.reason);
   if (res.complete) { await hsComplete(c, res.h, pid); return json({ ok: true, complete: true, flatNo: h.flatNo }); }
   return json({ ok: true, complete: false, waitingFor: "voter" });
 });
@@ -1399,8 +1409,10 @@ route("POST", "/api/h/:token/confirm", async (c, m) => {
   if (!c.bid) throw err(400, "cookie_required", "Please allow cookies for this page, then open the link again.");
   if (await eventClosed(c, h0.eventId)) throw closedAttendance(); // after close nothing about attendance can be recorded
   const tx = await Tx.load(c, h0.eventId); const st = await tx.st(); const needTerms = !st.terms.has("flat:" + h0.flatNo); if (needTerms) await requireTerms(c);
-  const res = await voterConfirm(h0, c.now, c.env.PEPPER, typeof c.body.code === "string" ? c.body.code : "", await pepperHash(c.env, "dev", c.deviceId));
-  await hsSave(c, res.h, h0); if (!res.ok) { if (res.reason === "wrong_code" && ((await c.db.prepare("SELECT tries_voter t FROM handshakes WHERE id=?").bind(h0.id).first<{ t: number }>())?.t ?? 0) >= HANDSHAKE_MAX_TRIES) { await tx.add("passcode_locked", { system: true }, { purpose: "handshake", subjectKind: "flat", subject: h0.flatNo }); await tx.commit(); } throw hsError(res.reason); }
+  const rsv = await reserveTry(c, h0, "voter");
+  const res = await voterConfirm(rsv.h, c.now, c.env.PEPPER, typeof c.body.code === "string" ? c.body.code : "", await pepperHash(c.env, "dev", c.deviceId));
+  if (rsv.reserved && res.ok) await c.db.prepare("UPDATE handshakes SET tries_voter=tries_voter-1 WHERE id=? AND tries_voter>0").bind(h0.id).run();
+  await hsSave(c, res.h, res.h); if (!res.ok) { if (res.reason === "wrong_code" && ((await c.db.prepare("SELECT tries_voter t FROM handshakes WHERE id=?").bind(h0.id).first<{ t: number }>())?.t ?? 0) >= HANDSHAKE_MAX_TRIES) { await tx.add("passcode_locked", { system: true }, { purpose: "handshake", subjectKind: "flat", subject: h0.flatNo }); await tx.commit(); } throw hsError(res.reason); }
   if (needTerms) { await tx.add("terms_accepted", { flat: h0.flatNo }, await termsEntry("flat", h0.flatNo)); await tx.commit(); }
   if (res.complete) { await hsComplete(c, res.h, res.h.monitorPid); return json({ ok: true, complete: true }); }
   return json({ ok: true, complete: false, waitingFor: "officer" });

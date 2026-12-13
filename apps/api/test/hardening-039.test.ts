@@ -57,9 +57,9 @@ describe("the privacy scanner no longer skips an e-mail just because a star come
     expect(scanPublic("Contact *a@b.com").map((f) => f.kind)).toEqual(["email"]);
     expect(scanPublic("x **a@b.com").map((f) => f.kind)).toEqual(["email"]);
     expect(scanPublic("x *******a@b.com").map((f) => f.kind)).toEqual(["email"]); // seven stars is not the masked form
-    expect(scanPublic("mail ********rwal@gmail.com ok")).toEqual([]);
+    expect(scanPublic("mail ********poor@example.com ok")).toEqual([]);
     expect(scanPublic("********rajat.agarwal@example.org").map((f) => f.kind)).toEqual(["email"]); // a long visible part is not the masked form
-    expect(scanPublic("*********rwal@gmail.com").map((f) => f.kind)).toEqual(["email"]); // nine stars is not the masked form
+    expect(scanPublic("*********poor@example.com").map((f) => f.kind)).toEqual(["email"]); // nine stars is not the masked form
     expect(scanPublic("********a@b.co.in")).toEqual([]);
   });
 });

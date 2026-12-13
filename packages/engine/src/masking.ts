@@ -4,7 +4,7 @@ const stars = (n: number) => "*".repeat(Math.max(1, n));
 /** The owner's rules for what anyone but the Organizer/Hosts may see. The number of stars never depends on the real length, so the length leaks nothing. */
 const STARS = "*".repeat(6);
 
-/** raajat.agarwal@gmail.com -> ********rwal@gmail.com (the last 4 letters of the part before @, then the whole domain). Short names show fewer letters. */
+/** raman.kapoor@example.com -> ********poor@example.com (the last 4 letters of the part before @, then the whole domain). Short names show fewer letters. */
 export function maskEmail(email: string): string {
   const e = email.trim();
   const at = e.lastIndexOf("@");
@@ -56,7 +56,7 @@ export function scanPublic(text: string, opt: ScanOptions = {}): ScanFinding[] {
   const out: ScanFinding[] = [];
   let t = text;
   for (const a of opt.allow ?? []) if (a) t = t.split(a).join(" ");
-  // 0.3.9: only the exact masked form is skipped: eight stars right before the visible letters (********rwal@gmail.com). One star ("Contact *a@b.com") no longer hides a real address.
+  // 0.3.9: only the exact masked form is skipped: eight stars right before the visible letters (********poor@example.com). One star ("Contact *a@b.com") no longer hides a real address.
   for (const m of t.matchAll(EMAIL)) { const i = m.index ?? 0; const local = m[0].slice(0, m[0].indexOf("@")); const maskedForm = i >= 8 && t.slice(i - 8, i) === "********" && t[i - 9] !== "*" && local.length <= 4; if (!maskedForm) out.push({ kind: "email", sample: m[0] }); }
   // opaque tokens that contain a letter are ids/hashes; pure digit tokens (13-digit timestamps) are numbers, kept visible only if exactly 10 or 12 digits
   const stripped = t.replace(OPAQUE, (tok) => (/[A-Za-z]/.test(tok) || /^\d{13,}$/.test(tok) ? " " : tok));

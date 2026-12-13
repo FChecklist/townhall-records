@@ -149,6 +149,12 @@ describe("majority, weightage, vote %", () => {
     const many = [...Array.from({ length: 6 }, () => ({ choices: ["yes"], weight: 1, kind: "official" as const })), ...Array.from({ length: 5 }, () => ({ choices: ["no"], weight: 1, kind: "proxy" as const }))];
     expect(tallyPoint(resolution(), many, rs, 11, 12).split).not.toBeNull();
   });
+  test("the small-cell floor is law: an Organizer rule of 0 does not show the split of 5 ballots with one proxy", () => {
+    const zero = setParam(rs, "smallCell.threshold", 0); const five = [...Array.from({ length: 4 }, () => ({ choices: ["yes"], weight: 1, kind: "official" as const })), { choices: ["no"], weight: 1, kind: "proxy" as const }];
+    expect(tallyPoint(resolution(), five, zero, 5, 10).split).toBeNull();
+    const ten = [...Array.from({ length: 5 }, () => ({ choices: ["yes"], weight: 1, kind: "official" as const })), ...Array.from({ length: 5 }, () => ({ choices: ["no"], weight: 1, kind: "proxy" as const }))];
+    expect(tallyPoint(resolution(), ten, zero, 10, 10).split).not.toBeNull();
+  });
 });
 
 describe("ballots, proxy, anonymity", () => {

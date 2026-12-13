@@ -109,7 +109,7 @@ export function aggregate(p: PointDef, ballots: BallotRow[], rs: RuleSet): Aggre
   if (p.secret && ballots.length < secretMin(rs)) { for (const b of ballots) cast += b.weight; return { n: ballots.length, castWeight: cast, perOption: per, split: null, withheld: true }; } // too few ballots to hide who voted how: turnout only
   for (const b of ballots) { cast += b.weight; for (const c of b.choices) { const e = (per[c] ??= { weight: 0, count: 0 }); e.weight += b.weight; e.count += 1; } }
   // small-cell rule: official/proxy split only when each side meets the threshold
-  const thr = (rs.params["smallCell.threshold"] as number) ?? 5;
+  const thr = Math.max(5, Number.isFinite(Number(rs.params["smallCell.threshold"] ?? 5)) ? Number(rs.params["smallCell.threshold"] ?? 5) : 5); // the floor is law here too: an Organizer rule of 0 may not show who among a few ballots was a proxy
   let split: Aggregate["split"] = null;
   const proxies = ballots.filter((b) => b.kind === "proxy");
   if (proxies.length && proxies.length >= thr && ballots.length - proxies.length >= thr) {

@@ -286,3 +286,14 @@ describe("0.3.9 audit Q: printed papers are voided only for their own flat; one 
     const st = await call("GET", `/api/h/${hs.token}/status`, "device-voter-00000009", "a".repeat(32)); expect(st.status).toBe(403); expect(((await st.json()) as any).error).toBe("same_device");
   });
 });
+
+describe("0.3.9 audit T: wrong check-in numbers are reserved in the database", () => {
+  test("12 parallel wrong numbers from the voter's phone: at most 5 are counted, the rest find the check-in dead", async () => {
+    const h = await H.make(); const e = await liveEvent(h, { election: false, flats: 3 });
+    h.device = OFFICER_DEV; const hs = await ok(h.call("POST", `/api/events/${e.eid}/handshakes`, { flatNo: "A-101", attendeeName: "Owner A-101" }, e.off.token));
+    h.device = VOTER_DEV; await ok(h.call("GET", `/api/h/${hs.body.token}`)); const wrong = hs.body.monitorCode === "0000" ? "1111" : "0000";
+    const rs = await Promise.all(Array.from({ length: 12 }, () => h.call("POST", `/api/h/${hs.body.token}/confirm`, { code: wrong })));
+    expect((h.raw.query("SELECT tries_voter t FROM handshakes WHERE id=?").get(hs.body.handshakeId) as any).t).toBeLessThanOrEqual(5);
+    expect(rs.filter((r) => r.body?.error === "wrong_code").length).toBeLessThanOrEqual(5); expect(rs.filter((r) => r.body?.error === "dead").length).toBeGreaterThanOrEqual(7);
+  });
+});

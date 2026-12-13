@@ -1305,7 +1305,6 @@
 "The order is different for each voter.": "हर मतदाता के लिए क्रम अलग होता है।",
 "The person agreed to the photo. Hold the phone steady, with their face in view. Switch the phone's location on: the place is saved with the photo.": "व्यक्ति फोटो के लिए राज़ी हैं। फ़ोन स्थिर पकड़ें, उनका चेहरा दिखना चाहिए। फ़ोन की लोकेशन चालू करें: जगह फोटो के साथ सेव होती है।",
 "The person has the link open. Read your number to them. Then type the number on their phone below.": "व्यक्ति के पास लिंक खुला है। अपना नंबर उन्हें पढ़कर सुनाएँ। फिर उनके फ़ोन पर दिख रहा नंबर नीचे लिखें।",
-"The person must look at their own name, flat and status on their own phone. Two screens, two people, one number each: this proves they are really here.": "व्यक्ति अपने फ़ोन पर अपना नाम, फ्लैट और स्थिति खुद देखें। दो स्क्रीन, दो लोग, हर एक का एक नंबर: इससे साबित होता है कि वे सच में यहाँ हैं।",
 "The person scans this with their phone camera, or you send them the link:": "व्यक्ति इसे अपने फ़ोन के कैमरे से स्कैन करें, या आप उन्हें यह लिंक भेजें:",
 "The person typed your number. Now type the number shown on their phone.": "व्यक्ति ने आपका नंबर लिख दिया है। अब उनके फ़ोन पर दिख रहा नंबर लिखें।",
 "The person who paid, or anyone keeping the society's records": "जिसने भुगतान किया, या सोसाइटी का रिकॉर्ड रखने वाला कोई भी व्यक्ति",
@@ -1858,5 +1857,8 @@
 "waiting for payment": "भुगतान का इंतज़ार",
 "weight": "भार",
 "within": "के भीतर",
-"your country": "आपका देश"
+"your country": "आपका देश",
+"Attendance is confirmed together: the officer and the member check in side by side.": "उपस्थिति साथ मिलकर दर्ज होती है: अधिकारी और सदस्य साथ-साथ चेक-इन करते हैं।",
+"For each check-in, we ask the officer and the member to be present together. The app keeps a record of every check-in so that the society can look back at it.": "हर चेक-इन के लिए हम अधिकारी और सदस्य से साथ उपस्थित रहने को कहते हैं। ऐप हर चेक-इन का रिकॉर्ड रखता है ताकि सोसाइटी बाद में उसे देख सके।",
+"The person must look at their own name, flat and status on their own phone.": "व्यक्ति अपने फ़ोन पर अपना नाम, फ़्लैट और स्थिति देखे।"
 }
