@@ -160,7 +160,7 @@ describe("console: per-client caps, a slow global cap, an alert, and the owner's
     for (let i = 0; i < 6; i++) expect((await superVerify(h, "11111" + i, "8.8.8.8")).status).toBe(401);
     expect((await superVerify(h, "111116", "8.8.8.8")).status).toBe(429);
     expect((await superVerify(h, code, "10.0.0.2")).status).toBe(401); // the attacker used up the 5 tries of THAT code (per-code lock) ...
-    await h.call("POST", "/api/super/request", {}, undefined, "10.0.0.2"); // ... so the owner asks for a new one from their own address, and it works
+    h.now += 11 * 60_000; await h.call("POST", "/api/super/request", {}, undefined, "10.0.0.2"); // ... so the owner asks for a new one (one code mail per 10 minutes) from their own address, and it works
     expect((await superVerify(h, h.codeFor("owner@platform.example"), "10.0.0.2")).status).toBe(200);
   });
   test("code requests are capped per client, not for everybody", async () => {
@@ -199,7 +199,7 @@ describe("mail quota: the same answer for known and unknown, and nothing written
     expect(k.body).toEqual(u.body); expect(cnt()).toEqual(before);
   });
   test("requests for people who do not exist use no quota", async () => {
-    const h = await H.make({ MAIL_DAILY_LIMIT: "5" }); const e = await newEvent(h);
+    const h = await H.make({ MAIL_DAILY_LIMIT: "20" }); const e = await newEvent(h);
     for (let i = 0; i < 4; i++) await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: "p_nobody0000000" + i }, undefined, "3.3.3." + i);
     expect((await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid }, undefined, "3.3.9.9")).status).toBe(200);
   });
@@ -226,5 +226,45 @@ describe("audit D: a daily cap, a sign-in that one visitor cannot block for the 
     expect(mailConfigured({ RESEND_API_KEY: "k" } as any)).toBe(false); expect(mailConfigured({ RESEND_API_KEY: "k", MAIL_FROM: "Townhall <hello@example.org>" } as any)).toBe(true);
     const h = await H.make({ TEST_MODE: undefined, RESEND_API_KEY: "k" }); const r = await h.call("POST", "/api/auth/request", { eventId: "0".repeat(32), personId: "p_nobody00000000" });
     expect(r.status).toBe(503); expect(r.body.error).toBe("mail_unavailable");
+  });
+});
+
+describe("audit F: mail pools, per-person code mails, Turnstile, TEST_MODE, single use", () => {
+  const mails = (h: H, like: string) => (h.raw.query("SELECT to_addr FROM mail_outbox WHERE subject LIKE ?").all(like) as any[]).length;
+  test("F2: when voter and anonymous mail has used up the day, the owner still gets the console code (reserved pool)", async () => {
+    const h = await H.make({ MAIL_DAILY_LIMIT: "12" }); const e = await newEvent(h);
+    for (let i = 0; i < 6; i++) await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid }, undefined, "3.3." + i + ".1");
+    h.now += 3600_000 * 2; for (let i = 0; i < 6; i++) await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid }, undefined, "3.4." + i + ".1");
+    expect((await h.call("POST", "/api/auth/lookup", { eventId: e.eid, email: "x@example.org" }, undefined, "3.5.0.1")).status).toBe(503); // the general pool is used up
+    await h.call("POST", "/api/super/request", {}, undefined, "3.6.0.1");
+    expect(mails(h, "Console code")).toBe(1);
+  });
+  test("F2: the owner is mailed at most one console code per 10 minutes, whoever asks", async () => {
+    const h = await H.make(); for (let i = 0; i < 4; i++) expect((await h.call("POST", "/api/super/request", {}, undefined, "4.4.4." + i)).status).toBe(200);
+    expect(mails(h, "Console code")).toBe(1); h.now += 11 * 60_000; await h.call("POST", "/api/super/request", {}, undefined, "4.4.5.1"); expect(mails(h, "Console code")).toBe(2);
+  });
+  test("F3: no more than 4 code mails per person per hour from outside; the person is told once; their own device is still served", async () => {
+    const h = await H.make(); const e = await newEvent(h); const n0 = mails(h, "Your %code");
+    h.device = "attacker-device-0000001"; for (let i = 0; i < 9; i++) await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid }, undefined, "5.5." + i + ".1");
+    expect(mails(h, "Your %code") - n0).toBeLessThanOrEqual(3); expect(mails(h, "Sign-in codes for%")).toBe(1);
+    h.device = "device-test-00000001"; const before = mails(h, "Your %code"); await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid }, undefined, "5.6.0.1");
+    expect(mails(h, "Your %code")).toBe(before + 1); // the device that signed in before is served
+  });
+  test("F3: with Turnstile keys set, the console request needs the check", async () => {
+    const h = await H.make({ TURNSTILE_SITE_KEY: "test-site-key", TURNSTILE_SECRET: "test-secret" }); expect((await h.call("POST", "/api/super/request", {})).status).toBe(403);
+  });
+  test("TEST_MODE together with a real mail provider: the service refuses to run", async () => {
+    const h = await H.make({ RESEND_API_KEY: "k", MAIL_FROM: "Townhall <a@example.org>" }); const r = await h.call("GET", "/api/pubkey"); expect(r.status).toBe(503); expect(r.body.error).toBe("not_configured");
+  });
+  test("a code can be used once even when correct guesses arrive in parallel", async () => {
+    const h = await H.make(); const e = await newEvent(h); await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid }, undefined, "6.1.1.1"); const code = h.codeFor("rajat.agarwal@example.org");
+    const rs = await Promise.all([0, 1, 2, 3, 4].map((i) => h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code }, undefined, "6.2." + i + ".1")));
+    expect(rs.filter((r) => r.status === 200).length).toBe(1);
+  });
+  test("the scheduler tick prunes old counters and keeps current ones", async () => {
+    const h = await H.make(); h.raw.exec("INSERT INTO rate_limits(k,bucket,n) VALUES('old-day',5,1),('old-hour',200000,1),('old-10m',2000000,1),('old-min',20000000,1)");
+    const cur = Math.floor(h.now / 3600_000); h.raw.exec(`INSERT INTO rate_limits(k,bucket,n) VALUES('cur-hour',${cur},1)`);
+    const { handle } = await import("../src/handler"); const r = await handle(new Request("http://x/api/internal/tick", { method: "POST", headers: { "content-type": "application/json", "x-device-id": "scheduler-device-000001", "x-internal-secret": "tick" }, body: "{}" }), h.env, h.now); expect(r.status).toBe(200);
+    expect((h.raw.query("SELECT k FROM rate_limits WHERE k LIKE 'old-%'").all() as any[]).length).toBe(0); expect((h.raw.query("SELECT k FROM rate_limits WHERE k='cur-hour'").all() as any[]).length).toBe(1);
   });
 });

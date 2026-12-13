@@ -20,6 +20,8 @@ export interface PasscodeStore {
   uniqueTaken(eventId: string, purpose: Purpose, uniqHash: string, nowMs: number): Promise<boolean>;
   insert(row: PasscodeRow): Promise<void>;
   save(row: PasscodeRow): Promise<void>;
+  /** Optional: mark the row used only if nobody has yet (atomic). Returns false when another request won. */
+  claim?(row: PasscodeRow): Promise<boolean>;
 }
 
 /** Exactly 6 numeric digits, rejection sampled (no modulo bias). */
@@ -87,7 +89,7 @@ export async function verifyPasscode(a: VerifyArgs): Promise<VerifyResult> {
     return { ok: false, reason: "invalid", lockedNow };
   }
   row.usedMs = a.nowMs; // single use
-  await a.store.save(row);
+  if (a.store.claim) { if (!(await a.store.claim(row))) return { ok: false, reason: "used" }; } else await a.store.save(row);
   return { ok: true, row };
 }
 

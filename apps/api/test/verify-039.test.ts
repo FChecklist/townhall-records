@@ -5,13 +5,14 @@
 import { describe, expect, test } from "bun:test";
 import { verifyReportHtml, scanPublic, extractData } from "../../../packages/engine/src";
 import { maskName } from "../../../packages/engine/src/masking";
-import { H, OFFP, appointVerified, setup } from "./harness";
+import { H, HOSTP, OFFP, appointVerified, setup } from "./harness";
 
 const REAL = "Anand Kumar Verma";
-async function closedWithOfficial(h: H) {
+async function closedWithOfficial(h: H, withHost = false) {
   const e = await setup(h, { flats: 10 });
   const o = await h.call("POST", `/api/events/${e.eid}/officials`, { group: "government_officer", name: REAL, designation: "Inspector", authority: "Order 114/2026" }, e.org);
   expect(o.status).toBeLessThan(300);
+  let hostPid = ""; if (withHost) { const r = await h.call("POST", `/api/events/${e.eid}/people`, { name: HOSTP.name, email: HOSTP.email, phone: HOSTP.phone, role: "host" }, e.org); expect(r.status).toBe(201); hostPid = r.body.personId; } // appointed, never signed in
   const off = await appointVerified(h, e, OFFP, "attendance_officer");
   expect((await h.call("POST", `/api/events/${e.eid}/agenda/publish`, {}, e.org)).status).toBe(200);
   expect((await h.call("POST", `/api/events/${e.eid}/start`, {}, e.org)).status).toBe(200);
@@ -23,7 +24,7 @@ async function closedWithOfficial(h: H) {
     expect((await h.call("POST", "/api/vote/cast", { pointId: e.pointId, choices: ["yes"] }, l.body.token)).status).toBe(201);
   }
   expect((await h.call("POST", `/api/events/${e.eid}/close`, {}, e.org)).status).toBe(200);
-  return e;
+  return Object.assign(e, { hostPid });
 }
 
 describe("0.3.9 verification: original for the Organizer, masked view for the public, server-side check for everyone", () => {
@@ -101,5 +102,33 @@ describe("0.3.9: the server check compares the stored chain with the sealed one"
     h.raw.exec(`UPDATE log_entries SET entry_json = replace(entry_json, 'Inspector', 'Inspectoz') WHERE event_id='${e.eid}' AND entry_json LIKE '%Inspector%'`);
     const bad = await h.call("GET", `/api/r/${e.eid}/check`); expect(bad.body.ok).toBe(false); expect(bad.body.chain).toBe(false);
     expect(JSON.stringify(bad.body)).not.toContain(REAL);
+  });
+});
+
+describe("0.3.9 audit F1: signing in after the report is published", () => {
+  const entries = (h: H, eid: string) => h.count("SELECT COUNT(*) c FROM log_entries WHERE event_id=?", eid);
+  test("staff request a code and sign in (no 500), nothing is added to the chain, known and unknown get the same answer", async () => {
+    const h = await H.make(); const e = await closedWithOfficial(h); const n0 = entries(h, e.eid);
+    const k = await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid }, undefined, "1.2.3.4"), u = await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: "p_nobody00000000" }, undefined, "1.2.3.5");
+    expect(k.status).toBe(200); expect(u.status).toBe(200); expect(k.body).toEqual(u.body);
+    const v = await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: h.codeFor("rajat.agarwal@example.org") }, undefined, "1.2.3.6"); expect(v.status).toBe(200);
+    expect(entries(h, e.eid)).toBe(n0);
+    expect((await h.call("GET", `/api/events/${e.eid}/report/original`, undefined, v.body.token)).status).toBe(200); // the original download is reachable again after a fresh sign-in
+  });
+  test("a person appointed but never signed in before publication can sign in afterwards (terms and e-mail verification are not appended)", async () => {
+    const h = await H.make(); const e = await closedWithOfficial(h, true); const n0 = entries(h, e.eid);
+    await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.hostPid }, undefined, "1.2.3.4");
+    const v = await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.hostPid, code: h.codeFor(HOSTP.email) }, undefined, "1.2.3.5"); expect(v.status).toBe(200);
+    expect(entries(h, e.eid)).toBe(n0);
+  });
+  test("wrong codes after publication lock a code without a 500 (staff and voter)", async () => {
+    const h = await H.make(); const e = await closedWithOfficial(h); const st: number[] = [];
+    for (let i = 0; i < 6; i++) st.push((await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: "12345" + i }, undefined, "2.2.2." + i)).status);
+    for (let i = 0; i < 6; i++) st.push((await h.call("POST", "/api/vote/login", { eventId: e.eid, flatNo: "A-101", code: "12345" + i, turnstile: "test-ok" }, undefined, "2.3.2." + i)).status);
+    expect(st.every((x) => x === 401)).toBe(true);
+  });
+  test("the console still signs in (it is not tied to an event)", async () => {
+    const h = await H.make(); await closedWithOfficial(h); await h.call("POST", "/api/super/request", {}, undefined, "3.3.3.3");
+    expect((await h.call("POST", "/api/super/verify", { code: h.codeFor("owner@platform.example") }, undefined, "3.3.3.4")).status).toBe(200);
   });
 });

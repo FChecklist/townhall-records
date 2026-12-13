@@ -2,4 +2,4 @@
 import { handle } from "../../src/handler";
 import type { Env } from "../../src/core";
 
-export const onRequest = (ctx: { request: Request; env: Env }) => handle(ctx.request, ctx.env, Date.now());
+export const onRequest = (ctx: { request: Request; env: Env; waitUntil(p: Promise<unknown>): void }) => handle(ctx.request, ctx.env, Date.now(), ctx);

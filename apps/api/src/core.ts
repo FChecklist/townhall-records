@@ -24,7 +24,7 @@ export interface Env {
   TURNSTILE_SITE_KEY?: string; // DEC-P06-010: the check is on only when both the site key and the secret are set
   RESEND_API_KEY?: string; MAIL_FROM?: string; MAIL_DAILY_LIMIT?: string;
   /** Injected mailers (local file stub, second provider). */
-  MAILER?: Mailer; MAILER2?: Mailer;
+  MAILER?: Mailer; MAILER2?: Mailer; MAIL_OWNER_RESERVE?: string;
   RAZORPAY_WEBHOOK_SECRET?: string; OWNER_LEDGER_KEY?: string; GRIEVANCE_NAME?: string; GRIEVANCE_EMAIL?: string; PAY_SERVICE_KEY?: string; PAY_SERVICE_URL?: string; PAY_SITE?: string; PAY_WEBHOOK_SECRET?: string;
   PUBLIC_ORIGIN?: string;
   /** "1" = also write an audit row for anonymous reads of public pages (off by default: public data, read-heavy). */
@@ -39,7 +39,7 @@ export const err = (status: number, code: string, message: string, extra?: Recor
 export const json = (o: unknown, status = 200, headers: Record<string, string> = {}) =>
   new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers } });
 
-export interface Ctx { req: Request; env: Env; db: D1; now: number; url: URL; ip: string; body: any; deviceId: string; bsid: string; bid: string; client: Record<string, string | number | boolean>; cf: Record<string, string | number> | null; newBid?: string; auditId?: number; eventId?: string; actor?: { kind: string; ref: string | null }; lastSeq?: number }
+export interface Ctx { wait?: (p: Promise<unknown>) => void; req: Request; env: Env; db: D1; now: number; url: URL; ip: string; body: any; deviceId: string; bsid: string; bid: string; client: Record<string, string | number | boolean>; cf: Record<string, string | number> | null; newBid?: string; auditId?: number; eventId?: string; actor?: { kind: string; ref: string | null }; lastSeq?: number }
 
 export async function readBody(req: Request, max = 65_536): Promise<any> {
   if (req.method === "GET" || req.method === "HEAD") return {};
@@ -164,7 +164,9 @@ export function markedMailBody(text: string): string {
 /** Sends one mail through the first provider with quota left. Over quota everywhere -> 503 mail_quota_reached (shown in the super console). */
 /** 0.3.9: true when a real mail provider (or an injected one) is set, or when TEST_MODE is on (the local outbox is for tests only). */
 export const mailConfigured = (env: Env): boolean => !!(env.MAILER || (env.RESEND_API_KEY && (env.MAIL_FROM || env.TEST_MODE === "1")) || env.TEST_MODE === "1"); // 0.3.9: the sender address is required in production (no placeholder sender)
-export async function sendMail(c: Ctx, to: string, subject: string, text: string, attachments: Attachment[] = []): Promise<void> {
+/** 0.3.9: part of the daily mail quota is reserved for the owner (console codes, payment alerts), so voter or anonymous traffic can never starve it. */
+export const ownerMailReserve = (env: Env) => Math.min(Math.max(0, parseInt(env.MAIL_OWNER_RESERVE ?? "10", 10) || 0), Math.max(0, mailLimit(env) - 1));
+export async function sendMail(c: Ctx, to: string, subject: string, text: string, attachments: Attachment[] = [], pool: "owner" | "staff" = "staff"): Promise<void> {
   // 0.3.9: in production with no mail provider nothing is stored (the outbox would hold a login code in plain text) and the caller gets a neutral error.
   if (!mailConfigured(c.env)) throw err(503, "mail_unavailable", "We cannot send e-mail right now. Please try again later.");
   // Why: the mark is added here, once, so no caller can forget it. Mail is plain text, so the mark is plain text too.
@@ -174,12 +176,13 @@ export async function sendMail(c: Ctx, to: string, subject: string, text: string
   else if (c.env.RESEND_API_KEY) providers.push(new ResendMailer(c.env.RESEND_API_KEY, c.env.MAIL_FROM ?? "Townhall <noreply@example.invalid>"));
   else providers.push(new OutboxMailer(c.db, c.now));
   if (c.env.MAILER2) providers.push(c.env.MAILER2);
-  const day = dayOf(c.now), limit = mailLimit(c.env);
+  const day = dayOf(c.now), reserve = ownerMailReserve(c.env), limit = pool === "owner" ? reserve : mailLimit(c.env) - reserve;
   for (const p of providers) {
-    const row = await c.db.prepare("SELECT n FROM mail_counter WHERE day=? AND provider=?").bind(day, p.name).first<{ n: number }>();
+    const key = pool === "owner" ? p.name + ":owner" : p.name;
+    const row = await c.db.prepare("SELECT n FROM mail_counter WHERE day=? AND provider=?").bind(day, key).first<{ n: number }>();
     if ((row?.n ?? 0) >= limit) continue;
     if (await p.send(to, subject, body, attachments)) {
-      await c.db.prepare("INSERT INTO mail_counter(day,provider,n) VALUES(?,?,1) ON CONFLICT(day,provider) DO UPDATE SET n=n+1").bind(day, p.name).run();
+      await c.db.prepare("INSERT INTO mail_counter(day,provider,n) VALUES(?,?,1) ON CONFLICT(day,provider) DO UPDATE SET n=n+1").bind(day, key).run();
       return;
     }
   }
@@ -187,7 +190,7 @@ export async function sendMail(c: Ctx, to: string, subject: string, text: string
 }
 export async function mailQuotaLeft(c: Ctx): Promise<boolean> {
   if (!mailConfigured(c.env)) return false;
-  const day = dayOf(c.now), limit = mailLimit(c.env);
+  const day = dayOf(c.now), limit = mailLimit(c.env) - ownerMailReserve(c.env);
   const rows = await mailsToday(c);
   const used = (p: string) => rows.find((r) => r.provider === p)?.n ?? 0;
   const names = [c.env.MAILER?.name ?? (c.env.RESEND_API_KEY ? "resend" : "outbox"), ...(c.env.MAILER2 ? [c.env.MAILER2.name] : [])];
@@ -201,6 +204,8 @@ export class D1PasscodeStore implements PasscodeStore {
   async forSubject(e: string, p: Purpose, s: string) { return (await this.db.prepare("SELECT * FROM passcodes WHERE event_id=? AND purpose=? AND subject=? ORDER BY issued_ms, rowid").bind(e, p, s).all()).results.map(toRow); }
   async uniqueTaken(e: string, p: Purpose, u: string, now: number) { return !!(await this.db.prepare("SELECT 1 x FROM passcodes WHERE event_id=? AND purpose=? AND uniq_hash=? AND used_ms IS NULL AND voided_ms IS NULL AND expires_ms>?").bind(e, p, u, now).first()); }
   async insert(r: PasscodeRow) { await this.db.prepare("INSERT INTO passcodes(id,event_id,purpose,subject,hash,uniq_hash,issued_ms,expires_ms,tries,locked_until_ms,used_ms,voided_ms,issued_by) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)").bind(r.id, r.eventId, r.purpose, r.subject, r.hash, r.uniqHash, r.issuedMs, r.expiresMs, r.tries, r.lockedUntilMs, r.usedMs, r.voidedMs, r.issuedBy).run(); }
+  /** Single use, atomically: only one of several parallel correct guesses can claim the row. */
+  async claim(r: PasscodeRow) { return ((await this.db.prepare("UPDATE passcodes SET used_ms=? WHERE id=? AND used_ms IS NULL").bind(r.usedMs, r.id).run())?.meta?.changes ?? 0) === 1; }
   async save(r: PasscodeRow) { await this.db.prepare("UPDATE passcodes SET tries=?, locked_until_ms=?, used_ms=?, voided_ms=? WHERE id=?").bind(r.tries, r.lockedUntilMs, r.usedMs, r.voidedMs, r.id).run(); }
 }
 export { MemoryPasscodeStore };

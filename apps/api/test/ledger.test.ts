@@ -197,3 +197,18 @@ describe("0.3.9: held payments in the owner ledger, cancelled events", () => {
     expect((h.raw.query("SELECT subject FROM mail_outbox WHERE subject LIKE 'A payment needs%'").all() as any[]).length).toBe(1);
   });
 });
+
+describe("0.3.9 audit F: second capture and wrong amount are held", () => {
+  test("a second payment on an already paid payment is held, not marked again, and the owner is mailed", async () => {
+    central(); const h = await live(); const e = await newEvent(h); const p = (await h.call("POST", `/api/events/${e.eid}/pay`, {}, e.org)).body;
+    expect((await hook(h, ev("payment.captured", payEntity(p)))).body.result).toBe("paid");
+    const r2 = await hook(h, ev("payment.captured", payEntity(p, { id: "pay_rzp2" }))); expect(r2.body.result).toContain("held for review");
+    expect(h.raw.query("SELECT status, error_code FROM payment_attempt WHERE rzp_payment_id='pay_rzp2'").get()).toEqual({ status: "created", error_code: "held_second_payment" });
+    expect((h.raw.query("SELECT subject FROM mail_outbox WHERE subject LIKE 'A payment needs%'").all() as any[]).length).toBe(1);
+  });
+  test("a wrong-amount capture shows as held in the owner ledger", async () => {
+    central(); const h = await live(); const e = await newEvent(h); const p = (await h.call("POST", `/api/events/${e.eid}/pay`, {}, e.org)).body;
+    await hook(h, ev("payment.captured", payEntity(p, { id: "pay_short3", amount: 100 })));
+    expect((await h.call("GET", "/api/owner/ledger", undefined, "owner-ledger-key")).body.rows[0]).toMatchObject({ status: "held", held_reason: "held_amount_mismatch" });
+  });
+});

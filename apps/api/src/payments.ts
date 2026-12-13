@@ -7,7 +7,7 @@
 import { maskEmail, maskPhone } from "../../../packages/engine/src";
 import { ApiError, bump, err, sendMail, type Ctx, type Env } from "./core";
 /** Tells the owner (SUPER_EMAIL) that a payment needs attention. Best effort; never blocks a delivery. */
-async function alertOwner(c: Ctx, what: string) { try { if (c.env.SUPER_EMAIL) await sendMail(c, c.env.SUPER_EMAIL, "A payment needs your attention", what + "\nSee the owner ledger (status held or amount mismatch). A held payment was captured by Razorpay but the event no longer accepts it: refund it from the Razorpay dashboard, or decide to accept it.\n"); } catch { /* the owner ledger still shows it */ } }
+async function alertOwner(c: Ctx, what: string) { try { if (c.env.SUPER_EMAIL) await sendMail(c, c.env.SUPER_EMAIL, "A payment needs your attention", what + "\nSee the owner ledger (status held). A held payment was captured by Razorpay but is not accepted: refund it from the Razorpay dashboard, or decide to accept it.\n", [], "owner"); } catch { /* the owner ledger still shows it */ } }
 
 /** Every payment of this product goes through the owner's central service, IT SERVICES BY RAJAT AGARWAL, unless a deployment points elsewhere. It needs this product's site key and its registered host name (PAY_SITE). */
 export const CENTRAL_DEFAULT = "https://itservices-rajat-agarwal.pages.dev";
@@ -87,10 +87,13 @@ export async function handleRazorpayWebhook(c: Ctx, raw: string, markPaid: PaidH
       const amountOk = Number(pay.amount) === ours.amount_minor && String(pay.currency) === ours.currency;
       // 0.3.9: "paid" is filed only after the event accepted it; if it cannot (event closed), it is held for review and the delivery is still answered 200 (no endless retries).
       let settled = false, held = false, heldCode = "held_mark_failed";
-      if (status === "paid" && amountOk) { try { await markPaid(ours.event_id, ours.payment_id, "webhook"); settled = true; } catch (e6) { held = true; heldCode = e6 instanceof ApiError && e6.code === "event_closed" ? "held_event_closed" : "held_mark_failed"; } }
-      await recordAttempt(c, { ...attemptOf(pay, ours, status === "paid" && !settled ? "created" : status, at), ...(held ? { errorCode: heldCode } : {}) });
+      // a second capture for a payment that is already paid (two checkouts): not marked again, held and the owner is told
+      const dup = status === "paid" && amountOk && !!(await c.db.prepare("SELECT 1 x FROM payment_attempt WHERE payment_id=? AND status='paid' AND rzp_payment_id<>?").bind(ours.payment_id, String(pay.id ?? "")).first());
+      if (dup) { held = true; heldCode = "held_second_payment"; }
+      if (status === "paid" && amountOk && !dup) { try { await markPaid(ours.event_id, ours.payment_id, "webhook"); settled = true; } catch (e6) { held = true; heldCode = e6 instanceof ApiError && e6.code === "event_closed" ? "held_event_closed" : "held_mark_failed"; } }
+      await recordAttempt(c, { ...attemptOf(pay, ours, status === "paid" && !settled ? "created" : status, at), ...(held ? { errorCode: heldCode } : status === "paid" && !amountOk ? { errorCode: "held_amount_mismatch" } : {}) });
       if (status === "paid" && !settled) await alertOwner(c, held ? `Payment ${ours.payment_id} was captured (${heldCode}) and is held.` : `Payment ${ours.payment_id} was captured with the wrong amount (${pay.amount} ${pay.currency}) and is not marked paid.`);
-      if (status === "paid") result = settled ? "paid" : held ? "held for review: the event no longer accepts payments" : "amount mismatch: not marked paid";
+      if (status === "paid") result = settled ? "paid" : held ? "held for review (" + heldCode + ")" : "amount mismatch: not marked paid";
       else result = status;
     }
   } else if (ref && /^refund\.(created|processed|failed)$/.test(name)) {

@@ -1,4 +1,4 @@
-import { h, frame, app, mount, t, get, post, store, field, errorBox, msg, busy, loading, fmtTime, fmtMoney, confirmBox, toast, api } from "/assets/core.js";
+import { turnstileToken, h, frame, app, mount, t, get, post, store, field, errorBox, msg, busy, loading, fmtTime, fmtMoney, confirmBox, toast, api } from "/assets/core.js";
 await frame({ nav: false });
 const TOK = "super";
 const tok = () => store.get(TOK);
@@ -7,7 +7,7 @@ const FUTURE = ["setup", "agenda_published"];
 // ---------------------------------------------------------------- sign-in by e-mail code
 function signIn(note) {
   const box = h("div"); const code = h("input", { type: "text", inputmode: "numeric", autocomplete: "one-time-code", maxlength: 6, id: "o-code", "aria-label": t("6-digit code"), "data-test": "owner-code" });
-  const ask = h("button", { class: "btn", "data-test": "owner-request", onclick: () => busy(ask, async () => { try { await post("/api/super/request", {}); mount(box, msg("ok", t("If this console is set up, a code was e-mailed to the owner."), t("It works once, for 15 minutes."))); code.focus(); } catch (e) { mount(box, errorBox(e)); } }) }, t("E-mail me a code"));
+  const ask = h("button", { class: "btn", "data-test": "owner-request", onclick: () => busy(ask, async () => { try { await post("/api/super/request", { turnstile: await turnstileToken() }); mount(box, msg("ok", t("If this console is set up, a code was e-mailed to the owner."), t("It works once, for 15 minutes."))); code.focus(); } catch (e) { mount(box, errorBox(e)); } }) }, t("E-mail me a code"));
   const go = h("button", { class: "btn gold", "data-test": "owner-verify", onclick: () => busy(go, async () => {
     if (!/^\d{6}$/.test(code.value.trim())) { mount(box, msg("warn", t("Type the 6 digits from the e-mail."))); return; }
     try { const r = await post("/api/super/verify", { code: code.value.trim() }); store.set(TOK, r.token); await home(); } catch (e) { mount(box, errorBox(e)); }
