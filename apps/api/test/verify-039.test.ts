@@ -259,7 +259,7 @@ describe("audit AD: every text field that publishes free text is marked so the n
     "flat-search": "search box", "rec-search": "search box", "voter-number": "4-digit exchange number",
     "scan-code": "paper code, not published", "code-proxy-ref": "holder reference stays in the private code row", "report-emails": "e-mail addresses, private",
     "confirm-input": "4-digit confirmation", "shred-input": "4-digit confirmation", "erase-flat": "flat number", "res-note": "privacy resolution note: the log keeps only the action", 
-    "flat-no": "published in the roll: restricted to letters, digits, space, dot, slash and hyphen by the API (flatStr) and by a pattern in the box", "holder-flat": "same flat-number restriction as flat-no", "holder-name": "person field (hidden form)",
+ "holder-name": "person field (hidden form)",
     "pay-link-url": "a link", "public-link": "a link", 
     "lost-event": "event code", "code": "sign-in code", "owner-code": "sign-in code", "rec-id": "payment id, owner console only", "ledger-month": "month", "payer-name": "person field, private", "pf-event": "event code", "pf-name": "private request", "pf-details": "private request",
     "clone-code": "event code", "verify-code": "event code", "resume-link": "link", "officer-code": "4-digit number", "login-flat": "flat number", "login-code": "sign-in code", "lock-input": "4-digit number", "rc-input": "receipt",
@@ -347,5 +347,18 @@ describe("audit AG: client text is checked before any write, also on refusal bra
     expect((await er({ flatNo: "A-101", reason: "x".repeat(201) })).status).toBe(400);
     expect((await er({ flatNo: "A-101", reason: "write to a.b@example.com" })).body.error).toBe("reason_has_contact");
     expect((await er({ flatNo: "A-101", reason: "the person asked us to" })).status).toBe(200);
+  });
+});
+
+describe("audit AH: roll reasons, path ids and flat numbers", () => {
+  test("a roll reason with a phone number is refused; flats 10 and 101 save; a mobile-shaped flat is refused; an unknown person id gets a 404 and logs nothing", async () => {
+    const h = await H.make(); const e = await setup(h, { flats: 5 }); const entries = async () => (await h.call("GET", `/api/events/${e.eid}/log`)).body.entries as any[];
+    const url = `/api/events/${e.eid}/roll/flat`;
+    const bad = await h.call("POST", url, { op: "add", flatNo: "B-1", reason: "Call 9876543210 for changes" }, e.org); expect(bad.status).toBe(400); expect(bad.body.error).toBe("reason_has_contact");
+    const mob = await h.call("POST", url, { op: "add", flatNo: "7000123456", reason: "new flat handed over" }, e.org); expect(mob.status).toBe(400); expect(mob.body.error).toBe("bad_flat");
+    expect((await h.call("PUT", `/api/events/${e.eid}/roll`, { flats: [{ flatNo: "10", weight: 1, eligible: true }, { flatNo: "101", weight: 1, eligible: true }, { flatNo: "1201", weight: 1, eligible: true }], reason: "list of flats" }, e.org)).status).toBe(200);
+    const before = (await entries()).length;
+    const ex = await h.call("GET", `/api/events/${e.eid}/privacy/export/${encodeURIComponent("Rajat Agarwal")}?reason=${encodeURIComponent("subject access request")}`, undefined, e.org); expect(ex.status).toBe(404);
+    expect((await entries()).length).toBe(before);
   });
 });

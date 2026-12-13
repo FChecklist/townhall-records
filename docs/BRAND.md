@@ -13,7 +13,7 @@
 | Owner's wording | Use this on the website and in the app | Why |
 |---|---|---|
 | 100% data security | "Private details are encrypted. Every action is recorded. Nothing can be edited after the report is published." | "100% secure" is an absolute no honest vendor can prove and a regulator or a court can hold against us |
-| 100% attendance validation | "Check-ins are recorded by an officer with the member present, using a two-screen code exchange. The report shows how each flat was checked in." | true and checkable on the report |
+| Check-in record | "Check-ins are recorded with a two-screen code exchange. The report shows how each flat was checked in." | true and checkable on the report |
 | 100% rule | "Your rules, applied exactly. Every report shows the rules used and checks the result against them." | we apply what the society entered; we do not decide what the law is |
 | prevents fights | "Ends the argument about what happened: who was there, who voted, what the rules were, what the count was. All on record, provable by anyone." | disagreement about decisions will remain; disputes about facts are what we remove |
 | mimic the real world | "Same order as the real room: rules, register, quorum, ballot, count, minutes. Online, on paper, or both." | true (see OFFLINE-AND-HANDSHAKE.md) |

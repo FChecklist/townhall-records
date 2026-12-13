@@ -269,6 +269,13 @@ describe("the public page / report", () => {
     await one.appoint(OFFICER, "attendance_officer", ORG.pid); await one.start(); await one.attend("A-101", { pid: OFFICER.pid, role: "attendance_officer" }, true);
     expect(await line(one)).toContain("1 flat(s) marked by 1 Attendance Monitor(s).");
   });
+  test("audit AH: an allowed value matches only as a whole value, so short flat numbers cannot eat digits of a phone number", () => {
+    const allow = ["101", "1201", "10", "1"];
+    expect(scanPublic("Call 9876543210 for changes", { allow }).some((f) => f.kind === "phone")).toBe(true);
+    expect(scanPublic("write 98765 43210 now", { allow }).some((f) => f.kind === "phone")).toBe(true);
+    expect(scanPublic("flats 10 and 101 changed", { allow }).filter((f) => f.kind === "phone")).toEqual([]);
+    expect(scanPublic("Reg 1234567890", { allow: ["1234567890"] })).toEqual([]);
+  });
   test("provenance: who appointed whom is a tree rooted at the Organizer", async () => {
     const s = await Scenario.create();
     await s.appoint(HOST, "host", ORG.pid); await s.appoint(OFFICER, "attendance_officer", HOST.pid);

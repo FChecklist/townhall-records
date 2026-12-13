@@ -36,6 +36,13 @@ Second round (coordinator audit A on c95a3c1, 13 Dec 2026):
 - Not changed: free-text fields of an official (designation, authority, note, group label) are published as typed; the Organizer must not type a name there.
 - Weak static-wiring tests were replaced by behaviour tests.
 
+Thirty-ninth round (coordinator audit AH1, 14 Dec 2026):
+- Allow-list bypass closed: the scanner removes an allowed value (a registration number, a flat number) only as a WHOLE value, not inside a longer run, so "Call 9876543210 for changes" is flagged even when flats "10", "101" and "1" are allowed. Tests added (and a legitimate roll with flats 10, 101 and 1201 saves).
+- Reasons that are published (roll change and replacement, rules, extend, schedule, role swap) now go through the same 200-character cap and e-mail and phone refusal as the address-line reasons; the roll upload reason is scanned too.
+- The privacy export refuses an unknown person id (404, nothing logged); the extend route answers 404 for an unknown point. I re-checked every route that puts a path segment into a log entry: points, people, officials, requests and flats are all checked against the event first.
+- A flat number can no longer look like a mobile number (a bare 10 digits starting 6 to 9: 400 bad_flat, "A flat number cannot look like a mobile number"); a flat numbered 7000123456 is therefore refused by design (earlier note in round 38 superseded). Removed and added flats in a roll change are allowed through the phone guard like the rest of the roll, and a new person's flat in the team route uses the same flat-number rule.
+- Check-in rows end "Recorded by <officer>" (column and cell), so no row says "present"; the voter's screen says "Voting has not started yet." (no "You are checked in") and "Your check-in has not been recorded yet." The flat-no and holder-flat boxes carry the publish notice and are off the allow-list. BRAND.md: the "100% attendance validation" heading is gone and the sentence with "member present" is no longer under a use-everywhere heading.
+
 Thirty-eighth round (coordinator audit AG2, 14 Dec 2026):
 - Owner ruling applied: "with the member present" stays on the attendance line and the note under it only. Each check-in row now reads "ID (type) seen by <officer>" (or the no-ID variant) and no longer repeats a presence claim. The site sample ("Home 204 checked in", "Checked in at the door") is a sample record that makes no verification claim and stays as it is.
 - The compliance line prints both numbers: "N flat(s) marked by M Attendance Monitor(s)", M the distinct Monitors who recorded rows (the same number the attendance line uses).

@@ -18,9 +18,9 @@ export function journeyFor(s: EventState, flatNo: string, nowMs: number): Journe
   const open = votable.find((p) => p.state === "open");
   const openPoint = open ? { pointId: open.def.pointId, number: open.def.number, title: open.def.title, kind: open.def.kind, secret: open.def.secret, endsMs: open.endsMs } : null;
   let step: JourneyStep, message: string;
-  if (!present) { step = "checkin_pending"; message = "You are not marked present yet. Go to the check-in desk."; }
+  if (!present) { step = "checkin_pending"; message = "Your check-in has not been recorded yet. Go to the check-in desk."; }
   else if (s.status === "closed") { step = "finished"; message = "The event is over. The final report is published."; }
-  else if (s.status !== "live") { step = "not_started"; message = "You are checked in. Voting has not started yet."; }
+  else if (s.status !== "live") { step = "not_started"; message = "Voting has not started yet."; }
   else if (open && !s.ledger.get(open.def.pointId)?.has(flatNo)) { step = "ballot"; message = `Voting is open on point ${open.def.number}: ${open.def.title}. Your ballot is waiting.`; }
   else if (open) { step = "voted_waiting"; message = `You have voted on point ${open.def.number}. Wait for the next point.`; }
   else if (pending.length) { step = "waiting_for_vote"; message = "No point is open right now. You will be able to vote on the next one."; }

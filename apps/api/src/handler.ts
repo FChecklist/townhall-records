@@ -400,8 +400,8 @@ async function guardedVerify(c: Ctx, kind: string, subjectKey: string, a: Parame
 /** A flat number from the path: a malformed %-escape is a 400, never a 500. */
 /** audit AG: a flat number is written into the public log and the roll, so it is limited to letters, digits, space, dot, slash and hyphen (24 characters at most), wherever it comes from. */
 const FLAT_RE = /^[\p{L}\p{N}][\p{L}\p{N} .\/-]{0,23}$/u;
-const flatStr = (v: unknown, name: string): string => { const f = str(v, name, 1, 24); if (!FLAT_RE.test(f)) throw err(400, "bad_flat", "A flat number can hold letters, digits, space, dot, slash and hyphen only."); return f; };
-const decFlat = (s: string) => { let f: string; try { f = decodeURIComponent(s); } catch { throw err(400, "no_flat", "That flat is not on the list."); } if (!FLAT_RE.test(f)) throw err(400, "no_flat", "That flat is not on the list."); return f; };
+const flatStr = (v: unknown, name: string): string => { const f = str(v, name, 1, 24); if (!FLAT_RE.test(f)) throw err(400, "bad_flat", "A flat number can hold letters, digits, space, dot, slash and hyphen only."); if (/^[6-9]\d{9}$/.test(f)) throw err(400, "bad_flat", "A flat number cannot look like a mobile number."); return f; };
+const decFlat = (s: string) => { let f: string; try { f = decodeURIComponent(s); } catch { throw err(400, "no_flat", "That flat is not on the list."); } if (!FLAT_RE.test(f) || /^[6-9]\d{9}$/.test(f)) throw err(400, "no_flat", "That flat is not on the list."); return f; };
 const published = async (c: Ctx, eid: string) => !!(await c.db.prepare("SELECT 1 x FROM reports WHERE event_id=?").bind(eid).first());
 /** True when no attendance or sign-in bookkeeping may be written any more: the report is published, or the event is closed, cancelled or suspended. */
 const eventClosed = async (c: Ctx, eid: string) => { if (await published(c, eid)) return true; const es = await c.db.prepare("SELECT status FROM event_status WHERE event_id=? ORDER BY id DESC LIMIT 1").bind(eid).first<{ status: string }>(); return !!es && ["closed", "cancelled", "suspended"].includes(es.status); };
@@ -509,7 +509,7 @@ route("PUT", "/api/events/:id/options", async (c, m) => {
 });
 route("PUT", "/api/events/:id/rules", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "change_rules"); const st = await tx.st();
-  const scope = typeof c.body.scope === "string" ? c.body.scope : "event"; const reason = str(c.body.reason, "reason", 3, 300);
+  const scope = typeof c.body.scope === "string" ? c.body.scope : "event"; const reason = publicReason(c.body.reason, 3);
   const changes = c.body.changes; if (!changes || typeof changes !== "object" || !Object.keys(changes).length) throw err(400, "bad_changes", "changes is required.");
   // audit AG: scope and every key and value are checked BEFORE anything is written, also on the refusal branch (a refused attempt is logged with these names)
   if (scope !== "event" && !st.points.has(scope)) throw err(400, "bad_scope", "That part of the event is not known.");
@@ -575,7 +575,7 @@ route("POST", "/api/events/:id/roll/import", async (c, m) => {
   if (c.body.confirm === undefined) return json({ applied: false, ...preview, next: res.ok ? "Check the table. If it is right, send the same PDF again with confirm set to the confirmCode." : "Fix the sheet and upload the PDF again. Nothing was saved." });
   if (!res.ok) throw err(422, "sheet_has_problems", "The sheet still has problems. Nothing was saved. Fix them and upload again.");
   if (String(c.body.confirm) !== sha.slice(0, 8)) throw err(409, "confirm_mismatch", "The confirm code does not match this file. Upload the file again and check the table.");
-  const reason = optStr(c.body.reason, "reason", 300) ?? ""; if (st.roll.length && reason.length < 5) throw err(400, "reason_required", "This replaces the list you already have. Please write why (at least 5 letters).");
+  const reason = optStr(c.body.reason, "reason", 200) ?? ""; if (reason && scanPublic(reason).length) throw err(400, "reason_has_contact", "A reason in the public record cannot hold an e-mail address or a phone number."); if (st.roll.length && reason.length < 5) throw err(400, "reason_required", "This replaces the list you already have. Please write why (at least 5 letters).");
   const r = await setRoll(c, tx, st, pid, clean, { source: "pdf", reason: reason || "first upload", pdfSha256: sha, diff }, res.flats, { name: str(c.body.fileName ?? "flat-list.pdf", "fileName", 1, 120), bytes, sha });
   return json({ applied: true, rev: r.rev, flats: clean.length, namesAdded: r.named, pdfSha256: sha });
 });
@@ -583,7 +583,7 @@ route("POST", "/api/events/:id/roll/import", async (c, m) => {
 route("POST", "/api/events/:id/roll/flat", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "edit_setup"); const st = await tx.st(); decide(canChangeRoll(st));
   const op = String(c.body.op ?? ""); if (!["add", "change", "remove"].includes(op)) throw err(400, "bad_op", "op must be add, change or remove.");
-  const flatNo = flatStr(c.body.flatNo, "flat number"); const reason = str(c.body.reason, "reason", 5, 300);
+  const flatNo = flatStr(c.body.flatNo, "flat number"); const reason = publicReason(c.body.reason);
   const cur = st.roll.find((f) => f.flatNo === flatNo); const next = st.roll.map((f) => ({ flatNo: f.flatNo, weight: f.weight, eligible: f.eligible }));
   if (op === "add") { if (cur) throw err(409, "dup_flat", `Flat ${flatNo} is already on the list.`); next.push({ flatNo, weight: c.body.weight === undefined ? 1 : int(c.body.weight, "weight", 1, 1_000_000_000), eligible: c.body.eligible !== false }); }
   else if (!cur) throw err(404, "no_flat", `Flat ${flatNo} is not on the list.`);
@@ -819,9 +819,9 @@ route("GET", "/api/me/data", async (c) => {
   await tx.add("subject_access", ENTRY_ACTOR(st, s.personId!), { by: s.personId!, self: true } as any); await tx.commit(); return json(await subjectExport(c, tx, st, s.personId!));
 });
 /** audit AE: a reason taken from the address line goes into the public log, so it is capped at 200 characters and refused if it holds an e-mail address or a phone number. */
-const publicReason = (v: unknown): string => { const r = str(v, "reason", 5, 200); if (scanPublic(r).length) throw err(400, "reason_has_contact", "A reason in the public record cannot hold an e-mail address or a phone number."); return r; };
+const publicReason = (v: unknown, min = 5, max = 200): string => { const r = str(v, "reason", min, max); if (scanPublic(r).length) throw err(400, "reason_has_contact", "A reason in the public record cannot hold an e-mail address or a phone number."); return r; };
 route("GET", "/api/events/:id/privacy/export/:pid", async (c, m) => {
-  const { tx, pid } = await staff(c, m[1]!, "read_contacts"); const st = await tx.st(); const reason = publicReason(c.url.searchParams.get("reason"));
+  const { tx, pid } = await staff(c, m[1]!, "read_contacts"); const st = await tx.st(); const reason = publicReason(c.url.searchParams.get("reason")); if (!st.people.has(m[2]!)) throw err(404, "no_person", "No such person.");
   await tx.add("subject_access", ENTRY_ACTOR(st, pid), { by: pid, subject: m[2]!, reason } as any); await tx.commit(); return json(await subjectExport(c, tx, st, m[2]!));
 });
 /** A signed-in person (staff or voter) files a request about their own data; or anyone files one through the public form with an e-mail the Organizer can reply to. */
@@ -986,7 +986,7 @@ route("POST", "/api/events/:id/people", async (c, m) => {
     if (role !== "attendance_officer") throw err(400, "bad_replace", "Only an Attendance Monitor can be replaced this way.");
     const old = st.people.get(replaces); if (!old || !old.roles.includes("attendance_officer")) throw err(404, "no_role", "That person is not an Attendance Monitor.");
     if (replaces === c.body.personId) throw err(400, "bad_replace", "Choose a different person as the replacement.");
-    swapReason = str(c.body.reason, "reason", 3, 160);
+    swapReason = publicReason(c.body.reason, 3, 160);
   }
   { const people = [...st.people.values()].map((p) => (p.pid === replaces ? { ...p, roles: p.roles.filter((r) => r !== "attendance_officer") } : p)); const known = typeof c.body.personId === "string" ? people.find((p) => p.pid === c.body.personId) ?? null : null; const why = appointProblem(people, known, role); if (why) throw err(409, "role_limit", why + " Remove someone first, or give the role to a person who already has another role."); }
   const stmts: D1Stmt[] = []; let target = typeof c.body.personId === "string" ? c.body.personId : "";
@@ -994,7 +994,7 @@ route("POST", "/api/events/:id/people", async (c, m) => {
   if (target) { if (!st.people.has(target)) throw err(404, "no_person", "No such person."); to = (await contactOf(c, tx.eid, target)).email; }
   else {
     const p = { name: str(c.body.name, "name", 2, 80), email: emailOf(c.body.email), phone: optStr(c.body.phone, "phone", 20) };
-    target = newId("p_", 8); to = p.email; stmts.push(...(await personStmts(c, tx.eid, target, p, optStr(c.body.flatNo, "flatNo", 24) || null, await eventKey(c, tx.eid))));
+    target = newId("p_", 8); to = p.email; stmts.push(...(await personStmts(c, tx.eid, target, p, (c.body.flatNo ? flatStr(c.body.flatNo, "flatNo") : null), await eventKey(c, tx.eid))));
     if (replaces) await tx.add("role_removed", ENTRY_ACTOR(st, pid), { pid: replaces, role: "attendance_officer", removedBy: pid, reason: "Replaced: " + swapReason }, (seq) => [roleStmt(c, tx.eid, replaces, "attendance_officer", "remove", pid, seq)]);
     const tt = target;
     await tx.add("role_appointed", ENTRY_ACTOR(st, pid), { pid: tt, role, appointedBy: pid, maskedName: maskName(p.name), maskedEmail: maskEmail(p.email) }, (seq) => [roleStmt(c, tx.eid, tt, role, "appoint", pid, seq)]);
@@ -1131,7 +1131,7 @@ route("PUT", "/api/events/:id/schedule", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "edit_setup"); const st = await tx.st();
   if (st.status === "live" || st.status === "closed") throw err(403, "frozen", "The schedule can no longer be changed once the event has started.");
   const schedule = c.body.schedule as Schedule; const why = validateSchedule(schedule); if (why) throw err(400, "bad_schedule", why);
-  const reason = str(c.body.reason, "reason", 3, 300);
+  const reason = publicReason(c.body.reason, 3);
   await tx.add("schedule_set", ENTRY_ACTOR(st, pid), { schedule: schedule as any, reason, old: st.created!.schedule as any });
   await tx.commit([c.db.prepare("INSERT INTO event_rules(event_id,scope,param,value_json,rev,changed_by,reason,log_seq,at_ms) VALUES(?,?,?,?,?,?,?,?,?)").bind(tx.eid, "event", "schedule", JSON.stringify(schedule), st.scheduleChanges.length + 2, pid, reason, tx.entries.length, c.now)]);
   return json({ ok: true, progress: progressOf(await tx.st()) });
@@ -1194,7 +1194,7 @@ route("POST", "/api/events/:id/points/:pid/open", async (c, m) => {
 });
 route("POST", "/api/events/:id/points/:pid/extend", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "extend_point", { pointId: m[2]!, nowMs: c.now }); const st = await tx.st();
-  const reason = str(c.body.reason, "reason", 3, 300); const pt = st.points.get(m[2]!)!;
+  const reason = publicReason(c.body.reason, 3); const pt = st.points.get(m[2]!); if (!pt) throw err(404, "unknown_point", "No such agenda point.");
   const endsMs = (pt.endsMs ?? c.now) + (((st.rules!.params["window.extensionMinutes"] as number) ?? 30) * 60_000);
   await tx.add("point_extended", ENTRY_ACTOR(st, pid), { pointId: m[2]!, endsMs, reason }, (seq) => [c.db.prepare("INSERT INTO point_state(point_id,event_id,state,ends_ms,log_seq,at_ms) VALUES(?,?,'open',?,?,?)").bind(m[2]!, tx.eid, endsMs, seq, c.now)]);
   await tx.commit(); return json({ ok: true, endsMs });
@@ -1707,7 +1707,7 @@ route("GET", "/api/super/overview", async (c) => {
   return json({ events, payments, mail: { today: mail, dailyLimit: limit, quotaReached: !(await mailQuotaLeft(c)) }, storage, anchors, health: { ok: true, testMode: c.env.TEST_MODE === "1" } });
 });
 route("POST", "/api/super/events/:id/suspend", async (c, m) => {
-  const s = await requireSession(c, "super"); void s; const tx = await Tx.load(c, m[1]!); const st = await tx.st(); const reason = str(c.body.reason, "reason", 5, 300);
+  const s = await requireSession(c, "super"); void s; const tx = await Tx.load(c, m[1]!); const st = await tx.st(); const reason = publicReason(c.body.reason);
   if (st.status !== "setup" && st.status !== "agenda_published") throw err(409, "not_future", "Only an event that has not started can be suspended.");
   const who = await superHash(c);
   await tx.add("platform_action", { system: true }, { action: "suspend", reason }, (seq) => [c.db.prepare("INSERT INTO super_admin_actions(at_ms,actor_hash,action,event_id,reason,log_seq) VALUES(?,?,?,?,?,?)").bind(c.now, who, "suspend", tx.eid, reason, seq)]);
