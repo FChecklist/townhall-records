@@ -80,8 +80,10 @@ export async function handleRazorpayWebhook(c: Ctx, raw: string, markPaid: PaidH
     if (!ours) result = "not ours";
     else {
       const status = pay.status === "captured" ? "paid" : pay.status === "authorized" ? "authorized" : pay.status === "failed" ? "failed" : pay.status === "refunded" ? "refunded" : "created";
-      await recordAttempt(c, attemptOf(pay, ours, status, at));
-      if (status === "paid") { if (Number(pay.amount) === ours.amount_minor && String(pay.currency) === ours.currency) { await markPaid(ours.event_id, ours.payment_id, "webhook"); result = "paid"; } else result = "amount mismatch: not marked paid"; }
+      // 0.3.9: the amount is compared BEFORE the attempt is filed. A captured payment with the wrong amount is filed as "created" (never "paid") and is not marked paid.
+      const amountOk = Number(pay.amount) === ours.amount_minor && String(pay.currency) === ours.currency;
+      await recordAttempt(c, attemptOf(pay, ours, status === "paid" && !amountOk ? "created" : status, at));
+      if (status === "paid") { if (amountOk) { await markPaid(ours.event_id, ours.payment_id, "webhook"); result = "paid"; } else result = "amount mismatch: not marked paid"; }
       else result = status;
     }
   } else if (ref && /^refund\.(created|processed|failed)$/.test(name)) {

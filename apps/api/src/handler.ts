@@ -7,12 +7,12 @@ import {
   defaultSchedule, validateSchedule, type Schedule, TERMS_VERSION, TERMS_TEXT, termsSha256, priceFor, isCountry, formatPrice, renderReportPdf, pdfSha256, extractSeal, normalizeBallotDesign, defaultBallotDesign, ballotInstruction, type Actor,
   CUSTOM_WORLD_PACK, OPTIONS, PARAMS, RuleError, aesDecrypt, aesEncrypt, applyRecommended, b64url, buildReportModel, canAmendPoint, canChangeRoll, canChangeRule, canDo, canVote, cloneTemplate,
   deriveKey32, effectiveWeight, extractData, fromB64url, issuePasscode, loadAllPacks, maskEmail, maskName, maskPhone, newRuleSet, parseMajority, progressOf, proxyAllowed, randomHex, renderReportHtml,
-  sealReport, setOption, validateBallot, validateParam, verifyPasscode, LOGIN_TTL_MS, sha256Hex, type EnginePack, type EventState, type PointDef, type RuleSet, type Json, type Role,
+  sealReport, setOption, validateBallot, verifyReportHtml, verifyEmbedded, validateParam, verifyPasscode, LOGIN_TTL_MS, sha256Hex, type EnginePack, type EventState, type PointDef, type RuleSet, type Json, type Role,
 } from "../../../packages/engine/src";import { agendaPayload, openPointPayload, receiptOf, resultPayload, sealBoxPayload, type BoxBallot } from "../../../packages/engine/src/commands";
-import { maskOfficialEntries, officialNames, maskOfficialNamesInHtml, maskOfficialNamesInModel, PUBLIC_OFFICIAL_NOTICE, sameSecret } from "./public-mask";
+import { maskOfficialEntries, officialNames, maskOfficialNamesInHtml, maskOfficialNamesInModel, PUBLIC_OFFICIAL_NOTICE, PUBLIC_VIEW_NOTICE, sameSecret } from "./public-mask";
 import { centralConfigured, centralOrder, centralVerify, handleRazorpayWebhook, ownerLedger, pushSiteSummary, recordAttempt, hmacHex as payHmac, same as paySame } from "./payments";
 import {
-  ApiError, D1PasscodeStore, Tx, actorOf, checkTurnstile, createSession, err, int, json, loadEntries, mailLimit, mailQuotaLeft, mailsToday, newId, optStr, pepperHash, publicKey, rateLimit, readBody, requireSession,
+  ApiError, D1PasscodeStore, Tx, missingSecrets, actorOf, checkTurnstile, createSession, err, int, json, loadEntries, mailLimit, mailQuotaLeft, mailsToday, newId, optStr, pepperHash, publicKey, rateLimit, readBody, requireSession,
   sendMail, str, email as emailOf, type Ctx, type D1Stmt, type Env,
 } from "./core";
 
@@ -177,13 +177,32 @@ route("GET", "/api/r/:id", async (c, m) => {
   // 0.3.9: every raw official name in the page (including the embedded aoa-data) is replaced by its masked form.
   const html = maskOfficialNamesInHtml(rawHtml, officialNames((await Tx.load(c, m[1]!)).entries));
   const dl = c.url.searchParams.get("download") === "1";
-  return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "content-disposition": `${dl ? "attachment" : "inline"}; filename="aoa-rwa-${m[1]!.slice(0, 8)}-report.html"`, "x-content-type-options": "nosniff", "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:" } });
+  return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "content-disposition": `${dl ? "attachment" : "inline"}; filename="aoa-rwa-${m[1]!.slice(0, 8)}-public-view.html"`, "x-townhall-view": "public-masked", "x-content-type-options": "nosniff", "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:" } });
 });
 route("GET", "/api/r/:id/head", async (c, m) => {
   const last = await c.db.prepare("SELECT seq, hash FROM log_entries WHERE event_id=? ORDER BY seq DESC LIMIT 1").bind(m[1]!).first<{ seq: number; hash: string }>();
   if (!last) throw err(404, "no_event", "No such event.");
   const s = await c.db.prepare("SELECT status FROM event_status WHERE event_id=? ORDER BY id DESC LIMIT 1").bind(m[1]!).first<{ status: string }>();
   return json({ seq: last.seq, hash: last.hash, status: s?.status ?? "setup", serverNow: c.now });
+});
+/** 0.3.9 (coordinator, 13 Dec 2026): the public check runs on the SERVER over the raw stored chain and the sealed file. Only the result and masked text leave; names, raw log and sealed digest stay inside. */
+route("GET", "/api/r/:id/check", async (c, m) => {
+  const eid = m[1]!; const tx = await Tx.load(c, eid); const pk = await publicKey(c.env); const names = officialNames(tx.entries);
+  const scrub = (s: string) => names.reduce((acc, n) => acc.split(n).join(maskName(n)), s);
+  const rep = await c.db.prepare("SELECT html FROM reports WHERE event_id=? ORDER BY rev DESC LIMIT 1").bind(eid).first<{ html: string }>();
+  const model = buildReportModel(await tx.st());
+  let ok: boolean, problems: string[], seal: boolean | null = null, chain: boolean, replayOk: boolean, keyMatches: boolean | null = null;
+  if (rep) { const v = await verifyReportHtml(rep.html, { publicKey: pk.publicKey }); ok = v.ok; problems = v.problems; seal = v.seal; chain = v.chain; replayOk = v.model; keyMatches = v.keyMatches; }
+  else { const v = await verifyEmbedded({ model, log: tx.entries, publicKey: pk.publicKey, kid: pk.kid }); ok = v.ok; problems = v.problems; chain = !v.problems.some((p) => /log chain/.test(p)); replayOk = !v.problems.some((p) => /replay|displayed figures/.test(p)); }
+  const ts = tx.entries.map((e) => e.entry.ts);
+  return json({ ok, problems: problems.map(scrub), seal, chain, model: replayOk, keyMatches, live: !rep, entries: tx.entries.length, firstTs: ts[0] ?? null, lastTs: ts.at(-1) ?? null, kid: pk.kid, head: { seq: tx.entries.length, hash: tx.entries.at(-1)!.hash }, officialsMasked: names.length > 0, notice: PUBLIC_OFFICIAL_NOTICE, viewNotice: PUBLIC_VIEW_NOTICE });
+});
+/** 0.3.9: the SEALED file, byte for byte as published, for the signed-in Organizer (or anyone who may edit the setup). This is the file whose seal verifies. */
+route("GET", "/api/events/:id/report/original", async (c, m) => {
+  const { tx } = await staff(c, m[1]!, "read_contacts"); // Organizer or Host; still allowed after the event is closed
+  const rep = await c.db.prepare("SELECT html FROM reports WHERE event_id=? ORDER BY rev DESC LIMIT 1").bind(tx.eid).first<{ html: string }>();
+  if (!rep) throw err(409, "not_published", "The report is published when the event closes.");
+  return new Response(rep.html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "content-disposition": `attachment; filename="aoa-rwa-${tx.eid.slice(0, 8)}-report.html"`, "x-townhall-view": "sealed-original", "x-content-type-options": "nosniff", "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:" } });
 });
 route("GET", "/api/r/:id/data", async (c, m) => { const tx = await Tx.load(c, m[1]!); const pk = await publicKey(c.env); return json({ model: maskOfficialNamesInModel(buildReportModel(await tx.st())), log: maskOfficialEntries(tx.entries), notice: PUBLIC_OFFICIAL_NOTICE, ...pk }); });
 
@@ -580,7 +599,7 @@ async function createPayment(c: Ctx, tx: Tx, st: EventState, pid: string, purpos
 const payTokenFor = async (c: Ctx, paymentId: string) => paymentId + "." + (await pepperHash(c.env, "paylink", paymentId)).slice(0, 20);
 const payPathFor = async (c: Ctx, paymentId: string) => "/pay/" + (await payTokenFor(c, paymentId));
 async function payByToken(c: Ctx, token: string) {
-  const [paymentId, mac] = token.split("."); if (!paymentId || !mac || mac !== (await pepperHash(c.env, "paylink", paymentId)).slice(0, 20)) throw err(404, "no_link", "This payment link is not valid.");
+  const [paymentId, mac] = token.split("."); if (!paymentId || !mac || !paySame(mac, (await pepperHash(c.env, "paylink", paymentId)).slice(0, 20))) throw err(404, "no_link", "This payment link is not valid.");
   const row = await c.db.prepare("SELECT event_id, order_id FROM payments WHERE payment_id=? AND state='created'").bind(paymentId).first<{ event_id: string; order_id: string | null }>(); if (!row) throw err(404, "no_link", "This payment link is not valid.");
   const tx = await Tx.load(c, row.event_id); const st = await tx.st(); const pay = st.payments.find((p) => p.paymentId === paymentId && p.state === "created"); if (!pay) throw err(404, "no_link", "This payment link is not valid.");
   return { paymentId, eventId: row.event_id, orderId: row.order_id, st, pay, paid: st.payments.some((p) => p.paymentId === paymentId && p.state === "paid") };
@@ -736,9 +755,11 @@ route("POST", "/api/pay/link/:token/verify", async (c, m) => {
   const row = await c.db.prepare("SELECT order_id, txn_id FROM payments WHERE payment_id=? AND state='created'").bind(p.paymentId).first<{ order_id: string | null; txn_id: string | null }>();
   if (!row?.order_id || row.order_id !== oid) throw err(409, "wrong_order", "That payment belongs to a different order.");
   c.eventId = p.eventId; const d = await centralVerify(c, { orderId: oid, paymentId: pid2, signature: sig });
-  await recordAttempt(c, { rzpPaymentId: pid2, rzpOrderId: oid, paymentId: p.paymentId, eventId: p.eventId, txnId: d.txn_id ?? row.txn_id, status: d.paid ? "paid" : d.status === "failed" ? "failed" : d.status === "authorized" ? "authorized" : "created", amountMinor: p.pay.amountMinor, currency: p.pay.currency, method: d.method ?? null, feeMinor: typeof d.fee_minor === "number" ? d.fee_minor : null, taxMinor: typeof d.tax_minor === "number" ? d.tax_minor : null, email: d.payer_email ?? null, atMs: c.now });
-  if (d.paid) await markPaid(c, p.eventId, p.paymentId, "central-verify");
-  return json({ paid: !!d.paid, status: d.status ?? null, txnId: d.txn_id ?? row.txn_id });
+  // 0.3.9: the amount Razorpay holds must equal the amount of this payment BEFORE anything is written as paid. A reply with no amount is not enough: the signed webhook settles it instead.
+  const paidAmount = typeof d.amount_minor === "number" ? d.amount_minor : null; const amountOk = !!d.paid && paidAmount === p.pay.amountMinor && (d.currency === undefined || String(d.currency) === p.pay.currency);
+  await recordAttempt(c, { rzpPaymentId: pid2, rzpOrderId: oid, paymentId: p.paymentId, eventId: p.eventId, txnId: d.txn_id ?? row.txn_id, status: d.paid ? (amountOk ? "paid" : "created") : d.status === "failed" ? "failed" : d.status === "authorized" ? "authorized" : "created", amountMinor: paidAmount ?? p.pay.amountMinor, currency: d.currency ? String(d.currency) : p.pay.currency, method: d.method ?? null, feeMinor: typeof d.fee_minor === "number" ? d.fee_minor : null, taxMinor: typeof d.tax_minor === "number" ? d.tax_minor : null, email: d.payer_email ?? null, atMs: c.now });
+  if (amountOk) await markPaid(c, p.eventId, p.paymentId, "central-verify");
+  return json({ paid: amountOk, status: d.paid && !amountOk ? "amount_not_confirmed" : d.status ?? null, txnId: d.txn_id ?? row.txn_id });
 });
 /** Ledger C for the owner: Bearer OWNER_LEDGER_KEY. ?month=YYYY-MM */
 route("GET", "/api/owner/ledger", async (c) => json({ site: c.env.PAY_SITE ?? null, ledger: "C", rows: await ownerLedger(c, c.url.searchParams.get("month")) }));
@@ -950,7 +971,7 @@ route("POST", "/api/pay/webhook", async (c) => {
   const raw = JSON.stringify(c.body);
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   const mac = Array.from(new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(raw))), (x) => x.toString(16).padStart(2, "0")).join("");
-  if (mac !== sig) throw err(401, "bad_signature", "Bad signature.");
+  if (!paySame(mac, sig)) throw err(401, "bad_signature", "Bad signature."); // constant time (0.3.9)
   if (c.body.state === "paid") await markPaid(c, String(c.body.eventId), String(c.body.paymentId), "webhook");
   return json({ ok: true });
 });
@@ -1128,10 +1149,14 @@ route("POST", "/api/events/:id/report/email", async (c, m) => {
 });
 
 // ------------------------------------------------------------------------------------------------ attendance handshake (two screens, two 4-digit codes)
-const hsFrom = (r: any): Handshake => ({
+// 0.3.9: the attendee name and the hand-over token of a handshake are stored encrypted ("enc1:" + AES under a key derived from MASTER_SECRET), not in plain text. Older plain rows are still read as they are.
+const hsKey = (c: Ctx) => deriveKey32(c.env.MASTER_SECRET, "handshake");
+const hsSeal = async (c: Ctx, id: string, v: string) => "enc1:" + (await aesEncrypt(await hsKey(c), v, "hs:" + id));
+const hsOpen = async (c: Ctx, id: string, v: string | null) => (typeof v === "string" && v.startsWith("enc1:") ? aesDecrypt(await hsKey(c), v.slice(5), "hs:" + id) : v);
+const hsFrom = async (c: Ctx, r: any): Promise<Handshake> => ({
   id: r.id, eventId: r.event_id, flatNo: r.flat_no, monitorPid: r.monitor_pid, monitorHash: r.monitor_hash, voterHash: r.voter_hash, linkHash: r.link_hash,
   deviceHash: r.device_hash, uaHash: r.ua_hash, ipHash: r.ip_hash, voterConfirmedMs: r.voter_confirmed_ms, monitorConfirmedMs: r.monitor_confirmed_ms, triesVoter: r.tries_voter, triesMonitor: r.tries_monitor,
-  createdMs: r.created_ms, expiresMs: r.expires_ms, voidedMs: r.voided_ms, completedMs: r.completed_ms, kind: r.kind, attendeeName: r.attendee_name, mobileMasked: r.mobile_masked, mobileFp: r.mobile_fp, smsConfirmedMs: r.sms_confirmed_ms,
+  createdMs: r.created_ms, expiresMs: r.expires_ms, voidedMs: r.voided_ms, completedMs: r.completed_ms, kind: r.kind, attendeeName: (await hsOpen(c, r.id, r.attendee_name)) ?? "", mobileMasked: r.mobile_masked, mobileFp: r.mobile_fp, smsConfirmedMs: r.sms_confirmed_ms,
 });
 const hsSave = (c: Ctx, h: Handshake) => c.db.prepare("UPDATE handshakes SET device_hash=?, ua_hash=?, ip_hash=?, voter_confirmed_ms=?, monitor_confirmed_ms=?, tries_voter=?, tries_monitor=?, voided_ms=?, completed_ms=?, sms_confirmed_ms=? WHERE id=?")
   .bind(h.deviceHash, h.uaHash, h.ipHash, h.voterConfirmedMs, h.monitorConfirmedMs, h.triesVoter, h.triesMonitor, h.voidedMs, h.completedMs, h.smsConfirmedMs, h.id).run();
@@ -1146,7 +1171,7 @@ const hsError = (reason: string): ApiError => err(reason === "wrong_code" ? 401 
   reason, ({ expired: "This handshake has expired. Ask the officer to start a new one.", voided: "This handshake was replaced by a newer one.", dead: "Too many wrong codes. Ask the officer to start a new handshake.", wrong_code: "That code is not right. Check the other person's screen.", wrong_device: "This link was opened on another phone.", same_device: "The officer's device and the voter's device must be different.", done: "This handshake is already complete.", not_opened: "The voter has not opened the link yet." } as Record<string, string>)[reason] ?? "Not possible.");
 async function hsByToken(c: Ctx, token: string): Promise<Handshake> {
   const r = await c.db.prepare("SELECT * FROM handshakes WHERE link_hash=?").bind(await pepperHash(c.env, "hs-link", token)).first<any>();
-  if (!r) throw err(404, "no_handshake", "This link is not valid."); c.eventId = r.event_id; return hsFrom(r);
+  if (!r) throw err(404, "no_handshake", "This link is not valid."); c.eventId = r.event_id; return hsFrom(c, r);
 }
 /** Marks the flat present (method: mutual code exchange), binds the voter's device, ends any earlier binding for the flat, hands the voter session over once. */
 async function hsComplete(c: Ctx, h: Handshake, monitorPid: string): Promise<void> {
@@ -1163,7 +1188,7 @@ async function hsComplete(c: Ctx, h: Handshake, monitorPid: string): Promise<voi
   await tx.commit([
     c.db.prepare("UPDATE sessions SET expires_ms=? WHERE kind='voter' AND event_id=? AND flat_no=? AND expires_ms>?").bind(c.now, h.eventId, h.flatNo, c.now), // the earlier session of this voter ends
     c.db.prepare("INSERT INTO sessions(token_hash,event_id,person_id,flat_no,kind,voter_kind,device_hash,ua_hash,created_ms,expires_ms) VALUES(?,?,NULL,?,'voter',?,?,?,?,?)").bind(await pepperHash(c.env, "session", token), h.eventId, h.flatNo, h.kind, h.deviceHash, h.uaHash, c.now, c.now + VOTER_TTL),
-    c.db.prepare("UPDATE handshakes SET completed_ms=?, voter_token=? WHERE id=?").bind(c.now, token, h.id),
+    c.db.prepare("UPDATE handshakes SET completed_ms=?, voter_token=? WHERE id=?").bind(c.now, await hsSeal(c, h.id, token), h.id),
     c.db.prepare("UPDATE sessions SET browser_hash=(SELECT browser_hash FROM handshakes WHERE id=?) WHERE token_hash=?").bind(h.id, await pepperHash(c.env, "session", token)),
   ]);
 }
@@ -1180,7 +1205,7 @@ route("POST", "/api/events/:id/handshakes", async (c, m) => {
   const monitorHash = await codeHash(c.env.PEPPER, { id, eventId: tx.eid, flatNo, side: "monitor", code: codes.monitor }), voterHash = await codeHash(c.env.PEPPER, { id, eventId: tx.eid, flatNo, side: "voter", code: codes.voter });
   await c.db.batch([
     c.db.prepare("UPDATE handshakes SET voided_ms=? WHERE event_id=? AND flat_no=? AND voided_ms IS NULL AND completed_ms IS NULL").bind(c.now, tx.eid, flatNo), // one live handshake per flat
-    c.db.prepare("INSERT INTO handshakes(id,event_id,flat_no,monitor_pid,monitor_hash,voter_hash,link_hash,created_ms,expires_ms,kind,attendee_name,mobile_masked,mobile_fp) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)").bind(id, tx.eid, flatNo, pid, monitorHash, voterHash, mkHash, c.now, c.now + HANDSHAKE_TTL_MS, kind, attendeeName, mobileMasked, mobileFp),
+    c.db.prepare("INSERT INTO handshakes(id,event_id,flat_no,monitor_pid,monitor_hash,voter_hash,link_hash,created_ms,expires_ms,kind,attendee_name,mobile_masked,mobile_fp) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)").bind(id, tx.eid, flatNo, pid, monitorHash, voterHash, mkHash, c.now, c.now + HANDSHAKE_TTL_MS, kind, await hsSeal(c, id, attendeeName), mobileMasked, mobileFp),
   ]);
   await tx.add("handshake_started", ENTRY_ACTOR(st, pid), { handshakeId: id, flatNo, by: pid }); await tx.commit();
   return json({ handshakeId: id, monitorCode: codes.monitor, token, linkPath: `/h/${token}`, expiresMs: c.now + HANDSHAKE_TTL_MS, smsHint: mobileFp ? "Ask the person to send an SMS from their own phone to yours; then use sms-confirm with the sender number you see." : null,
@@ -1188,13 +1213,13 @@ route("POST", "/api/events/:id/handshakes", async (c, m) => {
 });
 route("GET", "/api/events/:id/handshakes/:hid", async (c, m) => {
   const { tx } = await staff(c, m[1]!, "mark_attendance"); const r = await c.db.prepare("SELECT * FROM handshakes WHERE id=? AND event_id=?").bind(m[2]!, tx.eid).first<any>(); if (!r) throw err(404, "no_handshake", "No such handshake.");
-  const h = hsFrom(r), codes = await hsCodes(c, h.id);
+  const h = await hsFrom(c, r), codes = await hsCodes(c, h.id);
   return json({ handshakeId: h.id, flatNo: h.flatNo, monitorCode: h.completedMs || h.voidedMs ? null : codes.monitor, voterOpened: !!h.deviceHash, voterConfirmed: !!h.voterConfirmedMs, monitorConfirmed: !!h.monitorConfirmedMs, complete: !!h.completedMs, expired: h.expiresMs <= c.now, voided: !!h.voidedMs, mobileMasked: h.mobileMasked, smsConfirmed: !!h.smsConfirmedMs });
 });
 route("POST", "/api/events/:id/handshakes/:hid/confirm", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "mark_attendance");
   const r = await c.db.prepare("SELECT * FROM handshakes WHERE id=? AND event_id=?").bind(m[2]!, tx.eid).first<any>(); if (!r) throw err(404, "no_handshake", "No such handshake.");
-  let h = hsFrom(r); if (h.monitorPid !== pid) throw err(403, "not_your_handshake", "Another officer started this one.");
+  let h = await hsFrom(c, r); if (h.monitorPid !== pid) throw err(403, "not_your_handshake", "Another officer started this one.");
   const res = await monitorConfirm(h, c.now, c.env.PEPPER, typeof c.body.code === "string" ? c.body.code : "", await pepperHash(c.env, "dev", c.deviceId));
   await hsSave(c, res.h); if (!res.ok) throw hsError(res.reason);
   if (res.complete) { await hsComplete(c, res.h, pid); return json({ ok: true, complete: true, flatNo: h.flatNo }); }
@@ -1237,16 +1262,16 @@ route("POST", "/api/h/:token/confirm", async (c, m) => {
 });
 route("GET", "/api/h/:token/status", async (c, m) => {
   const r = await c.db.prepare("SELECT * FROM handshakes WHERE link_hash=?").bind(await pepperHash(c.env, "hs-link", m[1]!)).first<any>(); if (!r) throw err(404, "no_handshake", "This link is not valid.");
-  c.eventId = r.event_id; const h = hsFrom(r);
+  c.eventId = r.event_id; const h = await hsFrom(c, r);
   if (!h.deviceHash || h.deviceHash !== (await pepperHash(c.env, "dev", c.deviceId))) throw err(403, "wrong_device", "This link was opened on another phone.");
-  if (h.completedMs && r.voter_token) { await c.db.prepare("UPDATE handshakes SET voter_token=NULL WHERE id=?").bind(h.id).run(); return json({ state: "complete", token: r.voter_token, flatNo: h.flatNo, kind: h.kind }); } // handed over once
+  if (h.completedMs && r.voter_token) { await c.db.prepare("UPDATE handshakes SET voter_token=NULL WHERE id=?").bind(h.id).run(); return json({ state: "complete", token: await hsOpen(c, h.id, r.voter_token), flatNo: h.flatNo, kind: h.kind }); } // handed over once
   const state = h.voidedMs ? "replaced" : h.completedMs ? "complete" : h.expiresMs <= c.now ? "expired" : h.triesVoter >= HANDSHAKE_MAX_TRIES || h.triesMonitor >= HANDSHAKE_MAX_TRIES ? "dead" : h.voterConfirmedMs ? "waiting_for_officer" : "waiting_for_you";
   return json({ state, flatNo: h.flatNo });
 });
 route("POST", "/api/events/:id/handshakes/:hid/sms-confirm", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "mark_attendance"); const st = await tx.st();
   const r = await c.db.prepare("SELECT * FROM handshakes WHERE id=? AND event_id=?").bind(m[2]!, tx.eid).first<any>(); if (!r) throw err(404, "no_handshake", "No such handshake.");
-  const h = hsFrom(r); if (!h.mobileFp) throw err(409, "no_mobile", "No mobile number was entered when this handshake started.");
+  const h = await hsFrom(c, r); if (!h.mobileFp) throw err(409, "no_mobile", "No mobile number was entered when this handshake started.");
   const typed = str(c.body.senderNumber, "senderNumber", 8, 20);
   if ((await pepperHash(c.env, "mobile:" + tx.eid, typed.replace(/\D/g, "").slice(-10))) !== h.mobileFp) throw err(409, "number_differs", "The number on the SMS is not the number entered for this person.");
   await tx.add("mobile_confirmed", ENTRY_ACTOR(st, pid), { handshakeId: h.id, flatNo: h.flatNo, maskedMobile: h.mobileMasked ?? "", method: "sms_from_voter_phone" });
@@ -1468,12 +1493,13 @@ route("POST", "/api/vote/cast", async (c) => {
 // ------------------------------------------------------------------------------------------------ super console (read-only plus logged support actions)
 const superHash = (c: Ctx) => pepperHash(c.env, "super", c.env.SUPER_EMAIL ?? "").then((h) => h.slice(0, 16));
 route("POST", "/api/super/request", async (c) => {
-  await rateLimit(c, "super-ip", c.ip, 6, 600);
-  if (c.env.SUPER_EMAIL) { const { code } = await issuePasscode({ store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: "platform", purpose: "super_login", subject: "super", nowMs: c.now, ttlMs: LOGIN_TTL_MS, newId: () => newId("pc_") }); await sendMail(c, c.env.SUPER_EMAIL, "Console code", `Your console code is ${code}. It works once for 15 minutes.\n`).catch(() => {}); }
+  // 0.3.9: one limit per IP for asking, one for trying, and a lock per TARGET (the platform sign-in itself): however many addresses an attacker uses, asking for a new code (which voids the old one and resets its tries) is limited as a whole.
+  await rateLimit(c, "super-req-ip", c.ip, 6, 600); await rateLimit(c, "super-req-target", "platform-super", 3, 600);
+  if (c.env.SUPER_EMAIL) { const { code } = await issuePasscode({ store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: "platform", purpose: "super_login", subject: "super", nowMs: c.now, ttlMs: LOGIN_TTL_MS, newId: () => newId("pc_") }); await sendMail(c, c.env.SUPER_EMAIL, "Console code", `Your console code is ${code}. It works once for 15 minutes.\n`).catch((e) => { if (e instanceof ApiError && e.code === "mail_unavailable") throw e; }); }
   return json({ sent: true });
 });
 route("POST", "/api/super/verify", async (c) => {
-  await rateLimit(c, "super-ip", c.ip, 6, 600);
+  await rateLimit(c, "super-ver-ip", c.ip, 6, 600); await rateLimit(c, "super-ver-target", "platform-super", 12, 600);
   const res = await verifyPasscode({ store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: "platform", purpose: "super_login", subject: "super", code: typeof c.body.code === "string" ? c.body.code : "", nowMs: c.now });
   if (!res.ok || !c.env.SUPER_EMAIL) throw err(401, "invalid_code", "That code did not work.");
   await sendMail(c, c.env.SUPER_EMAIL, "Console sign-in", `A console sign-in just succeeded (${new Date(c.now).toISOString()}).\n`).catch(() => {});
@@ -1503,9 +1529,13 @@ route("GET", "/api/super/events/:id/audit", async (c, m) => {
 });
 route("POST", "/api/super/payments/reconcile", async (c) => {
   await requireSession(c, "super"); const pid = str(c.body.paymentId, "paymentId", 3, 40), note = str(c.body.note, "note", 3, 300);
-  const p = await c.db.prepare("SELECT event_id, amount_minor, currency FROM payments WHERE payment_id=? ORDER BY id DESC LIMIT 1").bind(pid).first<any>(); if (!p) throw err(404, "no_payment", "No such payment.");
-  await c.db.batch([c.db.prepare("INSERT INTO payments(payment_id,event_id,state,mode,order_id,amount_minor,currency,ref,log_seq,at_ms) VALUES(?,?,'reconciled','test',NULL,?,?,?,NULL,?)").bind(pid, p.event_id, p.amount_minor, p.currency, note, c.now),
-    c.db.prepare("INSERT INTO super_admin_actions(at_ms,actor_hash,action,event_id,reason,log_seq) VALUES(?,?,?,?,?,NULL)").bind(c.now, await superHash(c), "reconcile", p.event_id, note)]);
+  const p = await c.db.prepare("SELECT event_id, amount_minor, currency, mode FROM payments WHERE payment_id=? ORDER BY id DESC LIMIT 1").bind(pid).first<any>(); if (!p) throw err(404, "no_payment", "No such payment.");
+  // 0.3.9: the reconcile is written to the event's log (a platform_action is accepted even after the report is published) and keeps the payment's own mode instead of "test".
+  const tx = await Tx.load(c, p.event_id); const who = await superHash(c);
+  await tx.add("platform_action", { system: true }, { action: "reconcile", reason: note }, (seq) => [
+    c.db.prepare("INSERT INTO payments(payment_id,event_id,state,mode,order_id,amount_minor,currency,ref,log_seq,at_ms) VALUES(?,?,'reconciled',?,NULL,?,?,?,?,?)").bind(pid, p.event_id, p.mode === "live" ? "live" : "test", p.amount_minor, p.currency, note, seq, c.now),
+    c.db.prepare("INSERT INTO super_admin_actions(at_ms,actor_hash,action,event_id,reason,log_seq) VALUES(?,?,?,?,?,?)").bind(c.now, who, "reconcile", p.event_id, note, seq)]);
+  await tx.commit();
   return json({ ok: true });
 });
 route("POST", "/api/internal/anchor", async (c) => {
@@ -1528,6 +1558,8 @@ export async function handle(req: Request, env: Env, now = Date.now()): Promise<
     if (req.method === "OPTIONS") return new Response(null, { status: 204 });
     const hit = routes.find((r) => r.method === req.method && r.re.test(url.pathname));
     if (!hit) throw err(404, "not_found", "Not found.");
+    // 0.3.9: fail closed. Without PEPPER, MASTER_SECRET, SIGNING_KEY and INTERNAL_SECRET every route that needs them answers 503 (names are logged, never values).
+    if (!/^\/api\/(health|terms|schema|packs)(\/|$)/.test(url.pathname)) { const miss = missingSecrets(env); if (miss.length) { console.error("townhall: missing secrets: " + miss.join(",")); throw err(503, "not_configured", "This service is not available right now. Please try again later."); } }
     const body = await readBody(req, url.pathname.endsWith("/roll/import") ? 9_000_000 : url.pathname.endsWith("/evidence") ? 400_000 : 65_536);
     const dev = req.headers.get("x-device-id") ?? "";
     const c: Ctx = { req, env, db: env.DB, now, url, ip: (req.headers.get("cf-connecting-ip") ?? "local").slice(0, 64), body, deviceId: DEVICE_RE.test(dev) ? dev : "", bsid: /^[A-Za-z0-9_-]{8,64}$/.test(req.headers.get("x-browser-session") ?? "") ? req.headers.get("x-browser-session")! : "", bid: /(?:^|;\s*)tw_bid=([0-9a-f]{32})/.exec(req.headers.get("cookie") ?? "")?.[1] ?? "", client: sanitizeClient(req.headers.get("x-client-info")), cf: pickCf(req) };

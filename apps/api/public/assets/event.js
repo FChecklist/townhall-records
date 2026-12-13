@@ -189,7 +189,7 @@ function sealedPanel(m) {
       h("p", null, t("The record of this event is closed and signed. You can keep a copy and check it later, even if this website is gone.")),
       h("div", { class: "row" },
         h("a", { class: "btn", href: "/api/r/" + EID + "/pdf", "data-test": "dl-pdf" }, t("Download PDF")),
-        h("a", { class: "btn ghost", href: "/api/r/" + EID + "?download=1", "data-test": "dl-report" }, t("Download the sealed report")),
+        h("a", { class: "btn ghost", href: "/api/r/" + EID + "?download=1", "data-test": "dl-report" }, t("Download the public view (names masked)")),
         h("a", { class: "btn ghost", href: "/api/r/" + EID, "data-test": "open-report" }, t("Open the full official report")),
         h("a", { class: "btn gold", href: "/verify/?e=" + EID, "data-test": "verify-btn" }, t("Verify"))),
       sealed ? h("p", { class: "small muted mono", "data-test": "sealed-facts" }, sealed.entries + " " + t("entries in the record") + " · " + t("signing key") + " " + sealed.kid + (m.head ? " · " + t("last entry") + " " + m.head.hash.slice(0, 16) + "…" : "")) : null));

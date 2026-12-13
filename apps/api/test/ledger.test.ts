@@ -13,7 +13,7 @@ function central(o: { orderFails?: boolean; verify?: (b: any) => any } = {}): Se
   globalThis.fetch = (async (url: any, init: any) => {
     const u = String(url); const body = init?.body ? JSON.parse(init.body) : {}; seen.headers.push(new Headers(init?.headers).get("x-site-key"));
     if (u === "https://itservices-rajat-agarwal.pages.dev/api/pay/order") { seen.orders.push(body); if (o.orderFails) return new Response(JSON.stringify({ error: "x" }), { status: 502 }); n++; return new Response(JSON.stringify({ ok: true, txn_id: "TWN-" + body.payment_ref, keyId: "rzp_live_stub", orderId: "order_stub" + n, amount_minor: body.amount_minor, currency: body.currency })); }
-    if (u.endsWith("/api/pay/verify")) { seen.verifies.push(body); { const v = o.verify ? o.verify(body) : { ok: true, paid: true, status: "captured", fee_minor: 1178, tax_minor: 180, method: "upi", payer_email: "buyer@example.org", txn_id: "TWN-x" }; return new Response(JSON.stringify(v), { status: v.error ? 409 : 200 }); } }
+    if (u.endsWith("/api/pay/verify")) { seen.verifies.push(body); { const v = o.verify ? o.verify(body) : { ok: true, paid: true, status: "captured", fee_minor: 1178, tax_minor: 180, method: "upi", payer_email: "buyer@example.org", txn_id: "TWN-x", amount_minor: (seen.orders[Number(String(body.razorpay_order_id).replace("order_stub", "")) - 1] ?? {}).amount_minor, currency: (seen.orders[Number(String(body.razorpay_order_id).replace("order_stub", "")) - 1] ?? {}).currency }; return new Response(JSON.stringify(v), { status: v.error ? 409 : 200 }); } }
     if (u.endsWith("/api/pay/site-summary")) { seen.summaries.push(body); return new Response(JSON.stringify({ ok: true })); }
     return realFetch(url, init);
   }) as any; return seen;
@@ -111,5 +111,43 @@ describe("the Grievance Officer", () => {
   test("is Rajat Agarwal, reachable through the privacy form, with the e-mail the deployment sets", async () => {
     const h = await H.make({ GRIEVANCE_EMAIL: "grievance@example.org" }); const r = await h.call("GET", "/api/privacy/officer"); expect(r.body).toMatchObject({ grievanceOfficer: "Rajat Agarwal", email: "grievance@example.org", answerWithin: "30 days" });
     expect((await h.call("GET", "/api/terms")).text).toContain("Grievance Officer for personal data is Rajat Agarwal");
+  });
+});
+
+// 0.3.9 (audit A and B, payments order): the amount is compared BEFORE anything is written as paid.
+describe("0.3.9: the amount is checked before a payment is marked paid", () => {
+  async function linkOf(over: { verify?: (b: any) => any }) {
+    const seen = central(over); const h = await live(); const e = await newEvent(h);
+    const link = await h.call("POST", `/api/events/${e.eid}/pay-link`, {}, e.org); const t = link.body.payPath.replace("/pay/", "");
+    const paid = async () => (await h.call("GET", `/api/events/${e.eid}`)).body.model.payments.some((p: any) => p.state === "paid");
+    return { seen, h, e, t, paid };
+  }
+  const body = { razorpay_order_id: "order_stub1", razorpay_payment_id: "pay_rzp1", razorpay_signature: "abcdefghij" };
+  test("the checkout reply with the wrong amount is not paid, and the attempt is not filed as paid", async () => {
+    const { h, t, paid } = await linkOf({ verify: () => ({ ok: true, paid: true, status: "captured", amount_minor: 100, currency: "INR", txn_id: "TWN-x" }) });
+    const r = await h.call("POST", `/api/pay/link/${t}/verify`, body); expect(r.body.paid).toBe(false); expect(r.body.status).toBe("amount_not_confirmed");
+    expect(await paid()).toBe(false);
+    expect(h.raw.query("SELECT status, amount_minor FROM payment_attempt").get()).toEqual({ status: "created", amount_minor: 100 });
+  });
+  test("a reply with no amount at all is not enough either: the signed webhook settles it", async () => {
+    const { h, t, paid } = await linkOf({ verify: () => ({ ok: true, paid: true, status: "captured", txn_id: "TWN-x" }) });
+    expect((await h.call("POST", `/api/pay/link/${t}/verify`, body)).body.paid).toBe(false); expect(await paid()).toBe(false);
+    expect((h.raw.query("SELECT status FROM payment_attempt").get() as any).status).toBe("created");
+  });
+  test("the right amount is paid (as before)", async () => {
+    const { h, t, paid } = await linkOf({});
+    expect((await h.call("POST", `/api/pay/link/${t}/verify`, body)).body.paid).toBe(true); expect(await paid()).toBe(true);
+    expect((h.raw.query("SELECT status FROM payment_attempt").get() as any).status).toBe("paid");
+  });
+  test("a captured webhook with the wrong amount is filed as not paid (the ledger never shows paid before the amount matches)", async () => {
+    central(); const h = await live(); const e = await newEvent(h); const p = (await h.call("POST", `/api/events/${e.eid}/pay`, {}, e.org)).body;
+    const mm = await hook(h, ev("payment.captured", payEntity(p, { id: "pay_short", amount: 100 }))); expect(mm.body.result).toContain("amount mismatch");
+    expect((h.raw.query("SELECT status FROM payment_attempt WHERE rzp_payment_id='pay_short'").get() as any).status).not.toBe("paid");
+  });
+  test("a wrong pay-link MAC and a wrong webhook signature are refused (constant-time compare)", async () => {
+    const { h } = await linkOf({});
+    expect((await h.call("GET", "/api/pay/link/pay_deadbeef.0123456789abcdef0123")).status).toBe(404);
+    const r = await h.call("POST", "/api/pay/webhook", { state: "paid", eventId: "x", paymentId: "y" });
+    expect([401, 404]).toContain(r.status);
   });
 });

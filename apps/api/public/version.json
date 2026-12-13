@@ -8,7 +8,7 @@
     {
       "version": "0.3.9",
       "releasedAt": "2026-12-13",
-      "notes": "Officials masked on the public log, the report page (embedded data included) and the report model (DEC-P06-001 option A; stored chain unchanged; notice on public pages). Constant-time INTERNAL_SECRET compare."
+      "notes": "Officials masked on the public log, the report page (embedded data included) and the report model (DEC-P06-001 option A; stored chain unchanged; notice on public pages). Sealed report and stored chain untouched: the Organizer downloads the original, the public verify page checks on the server and says the record is intact with masked names. Fail closed without PEPPER, MASTER_SECRET, SIGNING_KEY or INTERNAL_SECRET; no plaintext mail outbox in production; scanner bypass fixed; amount checked before paid; per-target lock on the super console; reconcile written to the log; constant-time compares; encrypted handshake fields; migration 0011 (indexes, not applied)."
     },
     {
       "version": "0.3.8",

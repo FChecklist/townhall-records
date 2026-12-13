@@ -241,12 +241,16 @@ describe("append-only database and tamper evidence", () => {
   test("TAMPER with the downloaded report -> flagged; the untouched download verifies; the live page verifies too", async () => {
     const { h, e } = await busyDb();
     const pk = (await h.call("GET", "/api/pubkey")).body.publicKey;
-    const dl = await h.call("GET", `/api/r/${e.eid}?download=1`);
+    // 0.3.9 (class 1 for the file, class 2 for the live page): the untouched ORIGINAL (Organizer download) verifies; the public download is the masked view; the live page is checked on the server.
+    const dl = await h.call("GET", `/api/events/${e.eid}/report/original`, undefined, e.org);
+    expect(dl.status).toBe(200);
     expect((await verifyReportHtml(dl.text, { publicKey: pk })).ok).toBe(true);
+    expect((await h.call("GET", `/api/r/${e.eid}/check`)).body).toMatchObject({ ok: true, seal: true, chain: true });
+    expect((await h.call("GET", `/api/r/${e.eid}?download=1`)).headers.get("x-townhall-view")).toBe("public-masked");
     expect((await verifyReportHtml(dl.text.replace("Approve the accounts", "Approve the account5"), { publicKey: pk })).ok).toBe(false);
     expect((await verifyReportHtml(dl.text.replace("FINAL REPORT", "FINAL REPORT (edited)"), { publicKey: pk })).ok).toBe(false);
-    const fresh = await setup(h); const live = await h.call("GET", `/api/r/${fresh.eid}`);
-    expect((await verifyEmbedded(extractData(live.text)!)).ok).toBe(true);
+    const fresh = await setup(h);
+    expect((await h.call("GET", `/api/r/${fresh.eid}/check`)).body).toMatchObject({ ok: true, live: true });
   });
   test("a closed event's report is stored once and served byte-identical on every read", async () => {
     const { h, e } = await busyDb();

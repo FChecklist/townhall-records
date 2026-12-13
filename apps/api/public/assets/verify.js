@@ -37,6 +37,7 @@ async function checkText(text, name) {
   const V = globalThis.aoaVerify;
   const trimmed = text.trimStart();
   let data = null, verdict, sealChecked = false, fileSha = null;
+  if (!trimmed.startsWith("{") && text.includes('data-testid="official-mask-notice"')) return { ok: false, publicView: true, problems: [], facts: [], name };
   if (trimmed.startsWith("{")) {
     let j; try { j = JSON.parse(text); } catch { return bad([t("The file looks like data but it cannot be read.")], name); }
     data = j.model && j.log ? j : j.data && j.data.model ? j.data : null;
@@ -72,13 +73,20 @@ async function finish(verdict, data, ctx) {
 async function checkCode(code) {
   const id = (/[0-9a-f]{32}/.exec(code.replace(/-/g, "").toLowerCase()) || [])[0];
   if (!id) throw Object.assign(new Error("x"), { code: "not_found", message: t("That does not look like an event code. It has 32 letters and digits, or paste the page link.") });
-  await loadVerifier();
-  const data = await get("/api/r/" + id + "/data");
-  let html = null;
-  try { const r = await fetch("/api/r/" + id); if (r.ok) { const txt = await r.text(); if (txt.includes('id="aoa-seal"')) html = txt; } } catch { /* data check still possible */ }
-  if (html && !(data.model && data.model.live)) { const out = await checkText(html, id); if (out.ok || out.problems.length) return out; }
-  const verdict = await globalThis.aoaVerify.verifyEmbedded(data, undefined);
-  return finish(verdict, data, { name: id, sealChecked: false, fileSha: null, fromHtml: false });
+  // 0.3.9: the server checks the record over the original chain and the sealed file (names never leave it); the page shows the result and masked names only.
+  const r = await get("/api/r/" + id + "/check");
+  const facts = [
+    [t("Entries in the record"), String(r.entries)],
+    [t("First entry"), fmtUtc(r.firstTs)],
+    [t("Last entry"), fmtUtc(r.lastTs)],
+    [t("Signing key id"), h("span", { class: "mono" }, r.kid || "-")],
+    [t("Last entry fingerprint"), h("span", { class: "mono small", style: "word-break:break-all" }, r.head ? r.head.hash : "-")],
+    [t("Every entry linked to the one before and every signature valid"), r.chain ? t("Yes") : t("No")],
+    [t("Results and figures recomputed from the record, and equal to those shown"), r.model ? t("Yes") : t("No")],
+    r.live ? [t("The file's own seal"), t("Not checked: the event is still running, so there is no sealed file yet")] : [t("The file's own seal (nothing changed since publication)"), r.seal ? t("Valid") : t("Not valid")],
+    r.keyMatches === null || r.keyMatches === undefined ? null : [t("Signing key is the one this site publishes"), r.keyMatches ? t("Yes") : t("No (it may be an older key; ask the Grievance Officer if unsure)")],
+  ].filter(Boolean);
+  return { ok: r.ok, problems: (r.problems || []).map(plain), raw: r.problems || [], facts, name: id, model: { live: r.live }, masked: !!r.officialsMasked, notice: r.notice, viewNotice: r.viewNotice };
 }
 
 // ---------------------------------------------------------------- screen
@@ -90,9 +98,15 @@ const drop = h("div", { class: "card tint center", "data-test": "verify-drop", s
 function showWorking(label) { mount(out, h("div", { class: "card center" }, h("span", { class: "spin" }), " ", label || t("Checking… this can take a few seconds for a long record."))); }
 function showResult(r) {
   const nodes = [];
+  if (r.publicView) {
+    // 0.3.9: a saved copy of the public page has masked names, so its seal cannot match. That is not tampering; say so and point to the two right ways to check. Wording for owner approval.
+    nodes.push(msg("info", t("This file is the public view of the report."), t("Names are shown masked in it, so it is not the sealed file and cannot be checked against the seal. Type the event code below to check the record, or choose the original file the organizer holds."), null));
+    mount(out, nodes); return;
+  }
   if (r.ok) {
     nodes.push(h("div", { class: "msg ok", role: "status", "data-test": "verdict-ok" }, h("div", null, h("span", { class: "ti", style: "font-size:24px" }, t("The record is intact")), h("span", null, t("Nothing in this record has been changed since it was signed. Here is what was checked.")))));
     nodes.push(h("div", { class: "card" }, h("h3", null, t("What was checked")), h("dl", { class: "kv", "data-test": "verify-facts" }, r.facts.flatMap(([a, b]) => [h("dt", null, a), h("dd", null, b)]))));
+    if (r.masked) nodes.push(msg("info", t("Names are shown masked."), t("The names of committee members, officers and observers are masked on this public page. The signed record keeps the original names. To check the sealed file itself, use the original file the organizer holds."), null));
     if (r.model && r.model.live) nodes.push(msg("info", t("This event is still running."), t("The record was intact at this moment. More entries will be added until it is closed and sealed. Check again after it ends."), null));
   } else {
     nodes.push(h("div", { class: "msg bad", role: "alert", "data-test": "verdict-bad" }, h("div", null, h("span", { class: "ti", style: "font-size:24px" }, t("Something does not match")), h("span", null, t("This file or record is not exactly what was signed. Do not rely on it.")),

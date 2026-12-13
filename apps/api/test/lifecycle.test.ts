@@ -31,8 +31,12 @@ describe("a whole event through the API", () => {
     const rep = await h.call("GET", `/api/r/${e.eid}`);
     expect(rep.text).toContain("FINAL REPORT");
     const k = await h.call("GET", "/api/pubkey");
-    const v = await verifyReportHtml(rep.text, { publicKey: k.body.publicKey });
+    // 0.3.9 (class 1 and 2, DEC-P06-018): the sealed file is verified from the Organizer's ORIGINAL; the public page is the masked view, so only the server-side result is checked for it.
+    const orig = await h.call("GET", `/api/events/${e.eid}/report/original`, undefined, e.org);
+    expect(orig.status).toBe(200);
+    const v = await verifyReportHtml(orig.text, { publicKey: k.body.publicKey });
     expect(v).toMatchObject({ ok: true, seal: true, chain: true, model: true });
+    expect((await h.call("GET", `/api/r/${e.eid}/check`)).body).toMatchObject({ ok: true, seal: true, chain: true, model: true });
     expect((await chainOk(h, e.eid)).ok).toBe(true);
     const model = buildReportModel(await replayLog((await getLog(h, e.eid)).entries));
     expect(model.points[0]!.tally!.outcome).toBe("carried");

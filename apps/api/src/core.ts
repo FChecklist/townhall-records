@@ -69,11 +69,19 @@ export const newId = (prefix: string, bytes = 8) => prefix + randomHex(bytes);
 // ---- keys ----
 let pubCache = new Map<string, string>();
 export async function publicKey(env: Env): Promise<{ publicKey: string; kid: string }> {
+  if (typeof env.SIGNING_KEY !== "string" || !env.SIGNING_KEY) throw err(503, "not_configured", "This service is not available right now. Please try again later.");
   let pk = pubCache.get(env.SIGNING_KEY);
   if (!pk) { pk = await publicKeyFromPrivate(env.SIGNING_KEY); pubCache.set(env.SIGNING_KEY, pk); }
   return { publicKey: pk, kid: (await sha256Hex(pk)).slice(0, 16) };
 }
-export const pepperHash = (env: Env, label: string, value: string) => sha256Hex(`${env.PEPPER}|${label}|${value}`);
+export const pepperHash = (env: Env, label: string, value: string) => {
+  // 0.3.9: a missing pepper must never become the text "undefined" (fail closed).
+  if (typeof env.PEPPER !== "string" || !env.PEPPER) throw err(503, "not_configured", "This service is not available right now. Please try again later.");
+  return sha256Hex(`${env.PEPPER}|${label}|${value}`);
+};
+/** 0.3.9: the four secrets every route needs. A missing one is a set-up fault: the API answers 503 rather than working with a weak or empty secret. Names only, never values. */
+export const REQUIRED_SECRETS = ["PEPPER", "MASTER_SECRET", "SIGNING_KEY", "INTERNAL_SECRET"] as const;
+export const missingSecrets = (env: Env): string[] => REQUIRED_SECRETS.filter((k) => typeof (env as unknown as Record<string, unknown>)[k] !== "string" || !(env as unknown as Record<string, string>)[k]);
 
 // ---- rate limits (fixed windows, keys are salted hashes) ----
 export async function rateLimit(c: Ctx, kind: string, value: string, limit: number, windowSec: number): Promise<void> {
@@ -133,7 +141,11 @@ export function markedMailBody(text: string): string {
 }
 
 /** Sends one mail through the first provider with quota left. Over quota everywhere -> 503 mail_quota_reached (shown in the super console). */
+/** 0.3.9: true when a real mail provider (or an injected one) is set, or when TEST_MODE is on (the local outbox is for tests only). */
+export const mailConfigured = (env: Env): boolean => !!(env.MAILER || env.RESEND_API_KEY || env.TEST_MODE === "1");
 export async function sendMail(c: Ctx, to: string, subject: string, text: string, attachments: Attachment[] = []): Promise<void> {
+  // 0.3.9: in production with no mail provider nothing is stored (the outbox would hold a login code in plain text) and the caller gets a neutral error.
+  if (!mailConfigured(c.env)) throw err(503, "mail_unavailable", "We cannot send e-mail right now. Please try again later.");
   // Why: the mark is added here, once, so no caller can forget it. Mail is plain text, so the mark is plain text too.
   const body = markedMailBody(text);
   const providers: Mailer[] = [];
@@ -153,6 +165,7 @@ export async function sendMail(c: Ctx, to: string, subject: string, text: string
   throw err(503, "mail_quota_reached", "We cannot send e-mail right now (daily limit reached). Please try again tomorrow.");
 }
 export async function mailQuotaLeft(c: Ctx): Promise<boolean> {
+  if (!mailConfigured(c.env)) return false;
   const day = dayOf(c.now), limit = mailLimit(c.env);
   const rows = await mailsToday(c);
   const used = (p: string) => rows.find((r) => r.provider === p)?.n ?? 0;

@@ -12,6 +12,10 @@ const esc = (x: string) => x.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 export const PUBLIC_OFFICIAL_NOTICE =
   "The names of committee members, officers and observers are masked on this public page. The signed record keeps the original names. A public check of the signed record cannot match a masked name against its hash. The organizer can see the original names when signed in.";
 
+/** Said on the public report page only. Owner approval needed for the wording. */
+export const PUBLIC_VIEW_NOTICE =
+  "This is the public view of the report, with names masked. It is not the sealed file, so its fingerprint is not the signed one. The record is checked on the server over the original; to check the sealed file itself, use the original file the organizer holds.";
+
 /** Copies of the entries with the name of every official_set entry masked. Hashes and signatures are left as they were. */
 export function maskOfficialEntries(entries: SignedEntry[]): SignedEntry[] {
   return entries.map((se) => {
@@ -38,7 +42,7 @@ export function maskOfficialNamesInHtml(html: string, names: string[]): string {
     const m = maskName(n);
     for (const form of new Set([n, esc(n)])) out = out.split(form).join(m);
   }
-  return out.replace(/<body([^>]*)>/, (whole) => `${whole}<p class="fine" data-testid="official-mask-notice">${esc(PUBLIC_OFFICIAL_NOTICE)}</p>`);
+  return out.replace(/<body([^>]*)>/, (whole) => `${whole}<p class="fine" data-testid="official-mask-notice">${esc(PUBLIC_OFFICIAL_NOTICE)}</p><p class="fine" data-testid="public-view-notice">${esc(PUBLIC_VIEW_NOTICE)}</p>`);
 }
 
 /** Returns a copy of a report model with officials' names masked (model.officials[].name). */

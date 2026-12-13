@@ -44,6 +44,8 @@ describe("attendance by exchanging two 4-digit codes (no SMS cost)", () => {
     const noTerms = await h.call("POST", `/api/h/${hs.body.token}/confirm`, { code: hs.body.monitorCode, acceptTerms: false }); expect(noTerms.body.error).toBe("terms_required");
     const v = await ok(h.call("POST", `/api/h/${hs.body.token}/confirm`, { code: hs.body.monitorCode })); expect(v.body).toMatchObject({ complete: false, waitingFor: "officer" });
     h.device = OFFICER_DEV; const m = await ok(h.call("POST", `/api/events/${e.eid}/handshakes/${hs.body.handshakeId}/confirm`, { code: page.body.voterCode }, e.off.token)); expect(m.body).toMatchObject({ complete: true });
+    // 0.3.9: the attendee name and the hand-over token are stored encrypted, never in plain text
+    { const row = h.raw.query("SELECT attendee_name, voter_token FROM handshakes").get() as any; expect(row.attendee_name.startsWith("enc1:")).toBe(true); expect(row.attendee_name).not.toContain("Owner"); expect(row.voter_token.startsWith("enc1:")).toBe(true); expect(row.voter_token).not.toMatch(/^[0-9a-f]{64}$/); }
     const model = await e.model(); expect(model.attendance.present).toBe(1); expect(model.attendance.rows[0]).toMatchObject({ flatNo: "A-101", method: "mutual_code_exchange", independent: true });
     h.device = VOTER_DEV; const st1 = await ok(h.call("GET", `/api/h/${hs.body.token}/status`)); expect(st1.body.state).toBe("complete"); expect(st1.body.token).toMatch(/^[0-9a-f]{64}$/);
     const st2 = await ok(h.call("GET", `/api/h/${hs.body.token}/status`)); expect(st2.body.token).toBeUndefined(); // handed over once

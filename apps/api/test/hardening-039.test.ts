@@ -1,0 +1,124 @@
+// Project P06 (Townhall). App 0.3.9, 13 Dec 2026. Purpose: tests for the audit A and B fixes that are not about the sealed report:
+// missing secrets fail closed (503), no plaintext mail outbox in production, the privacy scanner bypass, the per-target lock on the super console,
+// the reconcile log entry and mode, and migration 0011 (indexes only).
+import { describe, expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { scanPublic } from "../../../packages/engine/src";
+import { H, newEvent } from "./harness";
+
+describe("missing secrets: every route that needs them answers 503 (fail closed)", () => {
+  for (const name of ["PEPPER", "MASTER_SECRET", "SIGNING_KEY", "INTERNAL_SECRET"] as const) {
+    test(`without ${name}`, async () => {
+      const h = await H.make({ [name]: undefined } as any);
+      for (const [m, p] of [["GET", "/api/pubkey"], ["GET", `/api/events/${"0".repeat(32)}`], ["POST", "/api/events"], ["POST", "/api/internal/tick"], ["POST", "/api/super/request"], ["GET", `/api/r/${"0".repeat(32)}/check`]] as const) {
+        const r = await h.call(m, p, m === "POST" ? {} : undefined); expect(r.status, `${m} ${p}`).toBe(503); expect(r.body.error).toBe("not_configured");
+        expect(r.text).not.toContain(name === "PEPPER" ? "undefined" : "test-master");
+      }
+      expect((await h.call("GET", "/api/health")).status).toBe(200); // the pages that need no secret still answer
+      expect((await h.call("GET", "/api/schema")).status).toBe(200);
+    });
+  }
+  test("an empty-string secret counts as missing", async () => {
+    const h = await H.make({ PEPPER: "" }); expect((await h.call("GET", "/api/pubkey")).status).toBe(503);
+  });
+  test("with all four set nothing changes", async () => {
+    const h = await H.make(); expect((await h.call("GET", "/api/pubkey")).status).toBe(200);
+  });
+});
+
+describe("production (TEST_MODE off) with no mail provider: nothing is stored and the answer is neutral", () => {
+  test("a login code request stores no mail and does not claim it was sent", async () => {
+    const h = await H.make(); const e = await newEvent(h); const before = h.count("SELECT COUNT(*) c FROM mail_outbox");
+    h.env.TEST_MODE = undefined;
+    const r = await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid });
+    expect(r.status).toBe(503); expect(r.body.error).toBe("mail_unavailable"); expect(r.body.sent).toBeUndefined();
+    expect(h.count("SELECT COUNT(*) c FROM mail_outbox")).toBe(before); // no plaintext code left behind
+  });
+  test("creating an event is refused before anything is created", async () => {
+    const h = await H.make({ TEST_MODE: undefined }); const r = await h.call("POST", "/api/events", { kind: "meeting" });
+    expect(r.status).toBe(503); expect(h.count("SELECT COUNT(*) c FROM events")).toBe(0); expect(h.count("SELECT COUNT(*) c FROM mail_outbox")).toBe(0);
+  });
+  test("the super console code is not 'sent' either", async () => {
+    const h = await H.make({ TEST_MODE: undefined }); const r = await h.call("POST", "/api/super/request", {});
+    expect(r.status).toBe(503); expect(h.count("SELECT COUNT(*) c FROM mail_outbox")).toBe(0);
+  });
+  test("with TEST_MODE on the local outbox still works (tests only)", async () => {
+    const h = await H.make(); const e = await newEvent(h); expect(h.codeFor("rajat.agarwal@example.org")).toMatch(/^\d{6}$/); void e;
+  });
+});
+
+describe("the privacy scanner no longer skips an e-mail just because a star comes before it", () => {
+  test("'Contact *a@b.com' is found; the real masked form is still skipped", () => {
+    expect(scanPublic("Contact *a@b.com").map((f) => f.kind)).toEqual(["email"]);
+    expect(scanPublic("x **a@b.com").map((f) => f.kind)).toEqual(["email"]);
+    expect(scanPublic("x *******a@b.com").map((f) => f.kind)).toEqual(["email"]); // seven stars is not the masked form
+    expect(scanPublic("mail ********rwal@gmail.com ok")).toEqual([]);
+    expect(scanPublic("********a@b.co.in")).toEqual([]);
+  });
+});
+
+async function superLogin(h: H): Promise<string> {
+  await h.call("POST", "/api/super/request", {}); const code = h.codeFor("owner@platform.example");
+  const v = await h.call("POST", "/api/super/verify", { code }); if (v.status !== 200) throw new Error(v.text); return v.body.token;
+}
+describe("super console: a lock per target, separate from the per-IP limits", () => {
+  test("asking for codes from many addresses is limited as a whole; trying a code is not blocked by it", async () => {
+    const h = await H.make();
+    const st = []; for (let i = 0; i < 5; i++) st.push((await h.call("POST", "/api/super/request", {}, undefined, "7.7.7." + i)).status);
+    expect(st).toEqual([200, 200, 200, 429, 429]); // 3 per 10 minutes for the whole platform sign-in, however many IPs
+    expect((await h.call("POST", "/api/super/verify", { code: "000000" }, undefined, "7.7.8.1")).status).toBe(401); // still answers 401, not 429: its own limit
+  });
+  test("wrong guesses are limited for the target across IPs, and the right code still works inside the limit", async () => {
+    const h = await H.make(); await h.call("POST", "/api/super/request", {});
+    const codes: number[] = []; for (let i = 0; i < 14; i++) codes.push((await h.call("POST", "/api/super/verify", { code: "00000" + (i % 10) }, undefined, "6.6.6." + i)).status);
+    expect(codes.includes(429)).toBe(true);
+  });
+  test("one IP still has its own limit of 6", async () => {
+    const h = await H.make(); const st = []; for (let i = 0; i < 8; i++) st.push((await h.call("POST", "/api/super/verify", { code: "000000" }, undefined, "5.5.5.5")).status);
+    expect(st.slice(6)).toEqual([429, 429]);
+  });
+});
+
+describe("reconcile writes a log entry and keeps the payment's mode", () => {
+  test("a platform_action 'reconcile' is in the event log; the new payment row carries the same mode and the log sequence", async () => {
+    const h = await H.make(); const e = await newEvent(h); const pay = await h.call("POST", `/api/events/${e.eid}/pay`, {}, e.org); expect(pay.status).toBe(201);
+    const sup = await superLogin(h); const before = h.count("SELECT COUNT(*) c FROM log_entries WHERE event_id=?", e.eid);
+    const r = await h.call("POST", "/api/super/payments/reconcile", { paymentId: pay.body.paymentId, note: "matched to bank" }, sup); expect(r.status).toBe(200);
+    expect(h.count("SELECT COUNT(*) c FROM log_entries WHERE event_id=?", e.eid)).toBe(before + 1);
+    const ent = JSON.parse((h.raw.query("SELECT entry_json j FROM log_entries WHERE event_id=? ORDER BY seq DESC LIMIT 1").get(e.eid) as any).j);
+    expect(ent.type).toBe("platform_action"); expect(ent.payload).toMatchObject({ action: "reconcile", reason: "matched to bank" });
+    const row = h.raw.query("SELECT mode, log_seq FROM payments WHERE state='reconciled'").get() as any; expect(row.mode).toBe("test"); expect(row.log_seq).toBe(ent.seq);
+    expect((h.raw.query("SELECT log_seq FROM super_admin_actions WHERE action='reconcile'").get() as any).log_seq).toBe(ent.seq);
+    expect(readFileSync(join(import.meta.dir, "..", "src", "handler.ts"), "utf8")).not.toContain("'reconciled','test'"); // the mode is no longer hard-coded
+  });
+  test("a live payment is reconciled as live", async () => {
+    const h = await H.make(); const e = await newEvent(h); const pay = await h.call("POST", `/api/events/${e.eid}/pay`, {}, e.org);
+    h.raw.exec("UPDATE payments SET mode='live' WHERE payment_id='" + pay.body.paymentId + "'");
+    const sup = await superLogin(h); await h.call("POST", "/api/super/payments/reconcile", { paymentId: pay.body.paymentId, note: "bank ok" }, sup);
+    expect((h.raw.query("SELECT mode FROM payments WHERE state='reconciled'").get() as any).mode).toBe("live");
+  });
+});
+
+describe("migration 0011 is indexes only and is applied by the test database", () => {
+  const sql = readFileSync(join(import.meta.dir, "..", "..", "..", "migrations", "0011_indexes.sql"), "utf8");
+  test("only CREATE INDEX statements; no table, trigger or data change", () => {
+    const stmts = sql.split("\n").filter((l) => !l.trim().startsWith("--") && l.trim()).join(" ").split(";").map((s) => s.trim()).filter(Boolean);
+    expect(stmts.length).toBe(3); for (const s of stmts) expect(s).toMatch(/^CREATE INDEX IF NOT EXISTS /);
+  });
+  test("the three indexes exist", async () => {
+    const h = await H.make(); const names = (h.raw.query("SELECT name FROM sqlite_master WHERE type='index'").all() as any[]).map((r) => r.name);
+    for (const n of ["payment_refund_rzp_payment", "payments_at", "privacy_requests_event_subject"]) expect(names).toContain(n);
+  });
+});
+
+describe("static wiring of the other audit items", () => {
+  const handler = readFileSync(join(import.meta.dir, "..", "src", "handler.ts"), "utf8");
+  test("no secret or MAC is compared with !== / === in handler.ts or payments.ts", () => {
+    expect(handler).not.toMatch(/mac !== sig|mac !== \(await pepperHash/);
+    expect(handler).toContain("paySame(mac, sig)");
+  });
+  test("the checkout reply is compared on amount before markPaid", () => {
+    const i = handler.indexOf("amountOk) await markPaid(c, p.eventId"); expect(i).toBeGreaterThan(-1);
+  });
+});

@@ -51,8 +51,10 @@ describe("a whole meeting, end to end", () => {
     const i = await ok(h.call("POST", `/api/events/${e.eid}/intent`, { action: "complete" }, e.org)); const done = await ok(h.call("POST", `/api/events/${e.eid}/confirm`, { intentId: i.body.intentId, code: i.body.confirmCode }, e.org));
     expect(done.body.outcome).toBe("completed");
     // 8 verification by anyone: chain, replay, sealed file, public output
-    const log = await getLog(h, e.eid); expect((await verifyChain(log.entries, log.publicKey)).ok).toBe(true); const st = await replayLog(log.entries); expect(st.problems).toEqual([]);
-    const page = await h.call("GET", `/api/r/${e.eid}`); expect((await verifyReportHtml(page.text, { publicKey: log.publicKey })).ok).toBe(true);
+    const log = await getLog(h, e.eid);
+    // 0.3.9 (class 2, DEC-P06-018): the public log shows masked official names, so the raw chain cannot be re-hashed from it. The server checks the raw chain and says so; the sealed original verifies from the Organizer's download.
+    const chk = await h.call("GET", `/api/r/${e.eid}/check`); expect(chk.body).toMatchObject({ ok: true, chain: true, model: true, seal: true, problems: [] });
+    const page = await h.call("GET", `/api/r/${e.eid}`); const orig = await h.call("GET", `/api/events/${e.eid}/report/original`, undefined, e.org); expect((await verifyReportHtml(orig.text, { publicKey: log.publicKey })).ok).toBe(true);
     const everything = page.text + JSON.stringify(log.entries); expect(scanPublic(everything, { allow: ["REG/2020/118"], forbidden: [...PRIVATE, "Owner Number"] })).toEqual([]); // (an ID number is never stored at all, so there is nothing to find)
     expect(h.raw.query("SELECT COUNT(*) c FROM attendance WHERE doc_last4 IS NOT NULL").get()).toEqual({ c: 0 });
     for (const w of ["COMPLETED", "Chronology", "Who verified the ID", "Who did what, and when", "Col****** R****** Set******", "Speaking time (minutes)", "Raj****** Aga******", "Sun****** Ver******"]) expect(page.text).toContain(w);
