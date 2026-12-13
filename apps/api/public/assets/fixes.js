@@ -58,6 +58,7 @@ export const FIXES = {
   lock_required: "Press Review, then type the 4-digit number shown, then send.",
   lock_too_many: "Press Review again to start over.",
   bad_unlock: "Say what to unlock: the console, a person or a flat.",
+  mail_provider_failed: "E-mail is not working right now. Nothing was sent. Try again later.",
   mail_unavailable: "E-mail is not working right now. Nothing was sent. Try again later.",
   not_configured: "This service is not ready right now. Nothing was changed. Try again later.",
   mail_quota_reached: "Try again later today, or use the one-tap link if you already have it.",

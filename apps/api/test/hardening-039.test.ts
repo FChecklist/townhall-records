@@ -339,10 +339,11 @@ describe("audit G: a code request needs the registered e-mail (a second factor t
 });
 
 describe("audit H: public forms cannot fill the log, and a close voids open handshakes", () => {
-  test("anonymous privacy forms: at most 30 a day per event are filed; the answer stays the same", async () => {
-    const h = await H.make(); const e = await newEvent(h); const answers = new Set<number>();
-    for (let i = 0; i < 40; i++) answers.add((await h.call("POST", `/api/events/${e.eid}/privacy/contact`, { type: "access", name: "Some One", email: "some.one@example.org", note: "please tell me what you hold", turnstile: "test-ok" }, undefined, "17." + i + ".0.1")).status);
-    expect([...answers]).toEqual([201]); expect(h.count("SELECT COUNT(*) c FROM privacy_requests WHERE event_id=?", e.eid)).toBe(30);
+  test("anonymous privacy forms: at most 30 a day per event are filed; the 31st is refused honestly (429) with the grievance e-mail, never 'received'", async () => {
+    const h = await H.make({ GRIEVANCE_EMAIL: "grievance@example.org" }); const e = await newEvent(h); const st: number[] = []; let last: any = null;
+    for (let i = 0; i < 40; i++) { last = await h.call("POST", `/api/events/${e.eid}/privacy/contact`, { type: "access", name: "Some One", email: "some.one@example.org", note: "please tell me what you hold", turnstile: "test-ok" }, undefined, "17." + i + ".0.1"); st.push(last.status); }
+    expect(st.filter((x) => x === 201).length).toBe(30); expect(st.slice(30).every((x) => x === 429)).toBe(true); expect(last.body.grievanceEmail).toBe("grievance@example.org"); expect(last.body.message).toContain("grievance@example.org"); expect(last.body.message).not.toContain("Received");
+    expect(h.count("SELECT COUNT(*) c FROM privacy_requests WHERE event_id=?", e.eid)).toBe(30);
   });
 });
 
@@ -364,5 +365,49 @@ describe("audit J: event creation has its own pool and caps; TEST_MODE is unreac
   test("with TEST_MODE on, a request on a public host cannot reach the test payment confirm or anything else", async () => {
     const h = await H.make(); const { handle } = await import("../src/handler");
     for (const p of ["/api/pay/test-confirm", "/api/events", "/api/auth/request"]) expect((await handle(new Request("https://townhall.example" + p, { method: "POST", headers: { "content-type": "application/json", "x-device-id": "device-test-00000001" }, body: "{}" }), h.env, h.now)).status).toBe(503);
+  });
+});
+
+describe("audit I and L: work shape of the console request, alert pool, Turnstile on verify, hosts", () => {
+  test("console request: the mail is NOT sent on the request path (it is deferred), and a non-match does the same steps and sends nothing", async () => {
+    const sent: string[] = []; const h = await H.make({ MAILER: { name: "stub", send: async (_to: string, _s: string, body: string) => { sent.push(body); return true; } } }); const { handle } = await import("../src/handler");
+    const pending: Promise<unknown>[] = []; const ctx = { waitUntil: (p: Promise<unknown>) => { pending.push(p); } };
+    const call = (email: string, ip: string) => handle(new Request("http://localhost/api/super/request", { method: "POST", headers: { "content-type": "application/json", "x-device-id": "device-test-00000001", "cf-connecting-ip": ip }, body: JSON.stringify({ email, turnstile: "test-ok" }) }), h.env, h.now, ctx);
+    const r1 = await call("owner@platform.example", "3.3.3.1"); expect(r1.status).toBe(200); expect(await r1.json()).toEqual({ sent: true }); expect(sent.length).toBe(0); expect(pending.length).toBe(1); // the answer is out before any mail call
+    await Promise.all(pending); expect(sent.length).toBe(1);
+    const before = pending.length; const r2 = await call("someone@example.org", "3.3.3.2"); expect(await r2.json()).toEqual({ sent: true }); expect(pending.length).toBe(before); expect(sent.length).toBe(1); // a non-match: same answer, nothing deferred, nothing sent
+  });
+  test("console request with no SUPER_EMAIL set: neutral answer and a platform alert row (deploy-gate setting)", async () => {
+    const h = await H.make({ SUPER_EMAIL: undefined }); expect((await h.call("POST", "/api/super/request", { email: "x@example.org" }, undefined, "4.4.4.4")).body).toEqual({ sent: true });
+    expect(h.count("SELECT COUNT(*) c FROM super_admin_actions WHERE action='super_email_missing'")).toBe(1);
+  });
+  test("owner pool used up: neutral answer, the live code stays, and a platform alert row is written", async () => {
+    const h = await H.make({ MAIL_DAILY_LIMIT: "40", MAIL_OWNER_RESERVE: "5" }); await h.call("POST", "/api/super/request", { email: "owner@platform.example" }, undefined, "2.2.2.2");
+    h.raw.exec(`INSERT INTO mail_counter(day,provider,n) VALUES('${new Date(h.now).toISOString().slice(0, 10)}','outbox:owner',5) ON CONFLICT(day,provider) DO UPDATE SET n=5`); h.now += 11 * 60_000;
+    expect((await h.call("POST", "/api/super/request", { email: "owner@platform.example" }, undefined, "2.2.2.3")).body).toEqual({ sent: true }); expect(h.count("SELECT COUNT(*) c FROM super_admin_actions WHERE action='owner_mail_pool_exhausted'")).toBe(1);
+  });
+  test("security alerts have their own pool: with the sign-in pool used up a burned code still alerts the person", async () => {
+    const h = await H.make({ MAIL_DAILY_LIMIT: "40" }); const e = await newEvent(h); const code = await liveCode(h, e, "1.2.3.4"); void code; const before = h.count("SELECT COUNT(*) c FROM mail_outbox");
+    h.raw.exec(`INSERT INTO mail_counter(day,provider,n) VALUES('${new Date(h.now).toISOString().slice(0, 10)}','outbox',99) ON CONFLICT(day,provider) DO UPDATE SET n=99`); // the general pool is gone
+    for (let i = 0; i < 8; i++) await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: "44444" + (i % 10) }, undefined, "8.8." + i + ".8");
+    expect((h.raw.query("SELECT subject FROM mail_outbox ORDER BY id").all() as any[]).slice(before).filter((m) => /sign-in code was locked/.test(m.subject)).length).toBe(1);
+  });
+  test("staff unlock mails the person at most once an hour", async () => {
+    const h = await H.make(); const e = await newEvent(h); const host = await appointVerified(h, e, HOSTP, "host"); const n0 = h.count("SELECT COUNT(*) c FROM mail_outbox WHERE subject='Your sign-in was unlocked'");
+    for (let i = 0; i < 4; i++) expect((await h.call("POST", `/api/events/${e.eid}/people/${host.pid}/unlock`, {}, e.org)).status).toBe(200);
+    expect(h.count("SELECT COUNT(*) c FROM mail_outbox WHERE subject='Your sign-in was unlocked'") - n0).toBe(1);
+  });
+  test("with Turnstile keys set, /api/auth/verify and /api/super/verify need the check too", async () => {
+    const h = await H.make({ TURNSTILE_SITE_KEY: "test-site-key", TURNSTILE_SECRET: "test-secret" });
+    expect((await h.call("POST", "/api/auth/verify", { eventId: "0".repeat(32), personId: "p_nobody00000000", code: "123456" })).status).toBe(403); expect((await h.call("POST", "/api/super/verify", { code: "123456" })).status).toBe(403);
+  });
+  test("TEST_MODE is refused on an http example.com host with no PUBLIC_ORIGIN, on localhost.example, and test-confirm with it; fine on localhost and *.localhost", async () => {
+    const h = await H.make(); const { handle } = await import("../src/handler"); const go = (host: string, path: string) => handle(new Request("http://" + host + path, { method: path.includes("test-confirm") ? "POST" : "GET", headers: { "x-device-id": "device-test-00000001", "content-type": "application/json" }, body: path.includes("test-confirm") ? "{}" : undefined }), h.env, h.now).then((r) => r.status);
+    expect(await go("example.com", "/api/pubkey")).toBe(503); expect(await go("localhost.example", "/api/pubkey")).toBe(503); expect(await go("example.com", "/api/pay/test-confirm")).toBe(503); expect(await go("localhost.example", "/api/pay/test-confirm")).toBe(503);
+    expect(await go("localhost", "/api/pubkey")).toBe(200); expect(await go("app.localhost", "/api/pubkey")).toBe(200); expect(await go("127.0.0.1", "/api/pubkey")).toBe(200);
+  });
+  test("a provider that refuses a mail is reported as mail_provider_failed, not as a quota problem", async () => {
+    const { sendMail } = await import("../src/core"); const h = await H.make();
+    await expect(sendMail({ env: { ...h.env, MAILER: { name: "m", send: async () => false } }, db: h.env.DB, now: h.now } as any, "a@example.org", "s", "t")).rejects.toMatchObject({ code: "mail_provider_failed" });
   });
 });

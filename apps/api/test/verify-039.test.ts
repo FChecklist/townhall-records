@@ -78,7 +78,7 @@ describe("0.3.9 verification: original for the Organizer, masked view for the pu
     const r = await handle(new Request(`http://localhost/api/r/${e.eid}/pdf`, { headers: { "cf-connecting-ip": "7.7.7.7" } }), h.env, h.now);
     expect(r.status).toBe(200); expect(r.headers.get("x-report-sha256")).toBeNull(); expect(r.headers.get("x-townhall-view")).toBe("public-masked"); expect(r.headers.get("content-disposition")).toContain("public-view");
     const txt = new TextDecoder("latin1").decode(new Uint8Array(await r.arrayBuffer()));
-    expect(txt).not.toContain(sealed); expect(txt).not.toContain(REAL);
+    expect(txt).not.toContain(sealed); expect(txt).not.toContain(REAL); expect(txt).toContain("public view"); expect(txt).toContain("not the sealed file"); // the label is printed
   });
   test("a live event is checked on the server too (no sealed file yet)", async () => {
     const h = await H.make(); const e = await setup(h, { flats: 10 });

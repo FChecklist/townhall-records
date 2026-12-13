@@ -117,7 +117,7 @@ function viewCode(e, p, notice, fresh) {
 async function signIn(eid, pid, code, accepted, retryView, out) {
   const show = (el) => { if (out) out.replaceChildren(el); };
   try {
-    let body = { eventId: eid, personId: pid, code, ...(oneTap && oneTap.t ? { linkToken: oneTap.t } : {}) }; // the token of the e-mailed link: the only thing that still works when typed sign-in is switched off after many wrong guesses
+    let body = { eventId: eid, personId: pid, code, turnstile: await turnstileToken(), ...(oneTap && oneTap.t ? { linkToken: oneTap.t } : {}) }; // the token of the e-mailed link: the only thing that still works when typed sign-in is switched off after many wrong guesses
     if (accepted) { const tm = await getTerms(); body = { ...body, acceptTerms: true, termsVersion: tm.version }; }
     const r = await post("/api/auth/verify", body);
     oneTap = null; SES = { eid, pid, token: r.token, roles: r.roles || [] }; store.set("desk", SES); store.del("desk_pending");

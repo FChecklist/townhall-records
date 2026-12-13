@@ -11,7 +11,7 @@ function signIn(note) {
   const ask = h("button", { class: "btn", "data-test": "owner-request", onclick: () => busy(ask, async () => { try { await post("/api/super/request", { email: em.value.trim(), turnstile: await turnstileToken() }); mount(box, msg("ok", t("If this console is set up, a code was e-mailed to the owner."), t("It works once, for 15 minutes."))); code.focus(); } catch (e) { mount(box, errorBox(e)); } }) }, t("E-mail me a code"));
   const go = h("button", { class: "btn gold", "data-test": "owner-verify", onclick: () => busy(go, async () => {
     if (!/^\d{6}$/.test(code.value.trim())) { mount(box, msg("warn", t("Type the 6 digits from the e-mail."))); return; }
-    try { const r = await post("/api/super/verify", { code: code.value.trim() }); store.set(TOK, r.token); await home(); } catch (e) { mount(box, errorBox(e)); }
+    try { const r = await post("/api/super/verify", { code: code.value.trim(), turnstile: await turnstileToken() }); store.set(TOK, r.token); await home(); } catch (e) { mount(box, errorBox(e)); }
   }) }, t("Sign in"));
   mount(app(), h("div", { class: "card", style: "max-width:520px;margin:30px auto" }, h("h1", null, t("Owner console")), note,
     h("p", { class: "muted" }, t("For the service owner only. We e-mail a 6-digit code to the owner's address.")),
