@@ -337,7 +337,7 @@ function closeCard(ctx, m) {
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 function publishedCard(ctx, m) {
   const eid = ctx.eid, url = location.origin + "/e/" + eid;
-  const box = h("textarea", { rows: 3, placeholder: t("One e-mail address per line (up to 10)"), "data-test": "report-emails", "aria-label": t("E-mail addresses") });
+  const box = h("textarea", { rows: 3, placeholder: t("One e-mail address per line (up to 10)"), "data-publishes": "person", "data-test": "report-emails", "aria-label": t("E-mail addresses") });
   const slot = h("div");
   const btn = h("button", { class: "btn", "data-test": "report-email", onclick: async () => {
     slot.replaceChildren();

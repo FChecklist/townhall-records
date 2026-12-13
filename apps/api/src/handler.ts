@@ -398,7 +398,10 @@ async function guardedVerify(c: Ctx, kind: string, subjectKey: string, a: Parame
 }
 /** True once the report is published: from then on the chain accepts only a few entry types (migrations 0004 and 0009), so sign-in bookkeeping is not appended (the request audit already records every sign-in). */
 /** A flat number from the path: a malformed %-escape is a 400, never a 500. */
-const decFlat = (s: string) => { try { return decodeURIComponent(s); } catch { throw err(400, "no_flat", "That flat is not on the list."); } };
+/** audit AG: a flat number is written into the public log and the roll, so it is limited to letters, digits, space, dot, slash and hyphen (24 characters at most), wherever it comes from. */
+const FLAT_RE = /^[\p{L}\p{N}][\p{L}\p{N} .\/-]{0,23}$/u;
+const flatStr = (v: unknown, name: string): string => { const f = str(v, name, 1, 24); if (!FLAT_RE.test(f)) throw err(400, "bad_flat", "A flat number can hold letters, digits, space, dot, slash and hyphen only."); return f; };
+const decFlat = (s: string) => { let f: string; try { f = decodeURIComponent(s); } catch { throw err(400, "no_flat", "That flat is not on the list."); } if (!FLAT_RE.test(f)) throw err(400, "no_flat", "That flat is not on the list."); return f; };
 const published = async (c: Ctx, eid: string) => !!(await c.db.prepare("SELECT 1 x FROM reports WHERE event_id=?").bind(eid).first());
 /** True when no attendance or sign-in bookkeeping may be written any more: the report is published, or the event is closed, cancelled or suspended. */
 const eventClosed = async (c: Ctx, eid: string) => { if (await published(c, eid)) return true; const es = await c.db.prepare("SELECT status FROM event_status WHERE event_id=? ORDER BY id DESC LIMIT 1").bind(eid).first<{ status: string }>(); return !!es && ["closed", "cancelled", "suspended"].includes(es.status); };
@@ -508,6 +511,9 @@ route("PUT", "/api/events/:id/rules", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "change_rules"); const st = await tx.st();
   const scope = typeof c.body.scope === "string" ? c.body.scope : "event"; const reason = str(c.body.reason, "reason", 3, 300);
   const changes = c.body.changes; if (!changes || typeof changes !== "object" || !Object.keys(changes).length) throw err(400, "bad_changes", "changes is required.");
+  // audit AG: scope and every key and value are checked BEFORE anything is written, also on the refusal branch (a refused attempt is logged with these names)
+  if (scope !== "event" && !st.points.has(scope)) throw err(400, "bad_scope", "That part of the event is not known.");
+  try { for (const [k, v] of Object.entries(changes)) validateParam(k, v as Json); } catch (e) { if (e instanceof RuleError) throw err(400, e.code, e.message); throw e; }
   const d = canChangeRule(st, scope);
   if (!d.ok) { // O1: refused AND recorded, so the attempt is visible on the report
     for (const k of Object.keys(changes)) await tx.add("rule_change_rejected", ENTRY_ACTOR(st, pid), { scope, param: k, reason: d.code });
@@ -525,7 +531,7 @@ route("PUT", "/api/events/:id/roll", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "edit_setup"); const st = await tx.st(); decide(canChangeRoll(st));
   const flats = c.body.flats; if (!Array.isArray(flats) || flats.length < 1 || flats.length > 3000) throw err(400, "bad_flats", "Give 1 to 3000 flats.");
   const seen = new Set<string>(); const clean = flats.map((f: any) => {
-    const flatNo = str(f.flatNo, "flat number", 1, 24); if (seen.has(flatNo)) throw err(400, "dup_flat", `Flat ${flatNo} is listed twice.`); seen.add(flatNo);
+    const flatNo = flatStr(f.flatNo, "flat number"); if (seen.has(flatNo)) throw err(400, "dup_flat", `Flat ${flatNo} is listed twice.`); seen.add(flatNo);
     return { flatNo, weight: f.weight === undefined ? 1 : int(f.weight, "weight", 1, 1_000_000_000), eligible: f.eligible !== false };
   });
   const rev = st.rollRev + 1;
@@ -577,7 +583,7 @@ route("POST", "/api/events/:id/roll/import", async (c, m) => {
 route("POST", "/api/events/:id/roll/flat", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "edit_setup"); const st = await tx.st(); decide(canChangeRoll(st));
   const op = String(c.body.op ?? ""); if (!["add", "change", "remove"].includes(op)) throw err(400, "bad_op", "op must be add, change or remove.");
-  const flatNo = str(c.body.flatNo, "flat number", 1, 24); const reason = str(c.body.reason, "reason", 5, 300);
+  const flatNo = flatStr(c.body.flatNo, "flat number"); const reason = str(c.body.reason, "reason", 5, 300);
   const cur = st.roll.find((f) => f.flatNo === flatNo); const next = st.roll.map((f) => ({ flatNo: f.flatNo, weight: f.weight, eligible: f.eligible }));
   if (op === "add") { if (cur) throw err(409, "dup_flat", `Flat ${flatNo} is already on the list.`); next.push({ flatNo, weight: c.body.weight === undefined ? 1 : int(c.body.weight, "weight", 1, 1_000_000_000), eligible: c.body.eligible !== false }); }
   else if (!cur) throw err(404, "no_flat", `Flat ${flatNo} is not on the list.`);
@@ -598,7 +604,7 @@ const PHOTO_MAX = 400_000;
 route("POST", "/api/events/:id/attendance/photo", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "mark_attendance"); const st = await tx.st();
   if (!st.rules?.options.attendance_photo) throw err(403, "evidence_off", "Photos are switched off for this event. Ask the Organizer to tick \"Photo of the attendee\".");
-  const flatNo = str(c.body.flatNo, "flatNo", 1, 24); if (!st.roll.some((f) => f.flatNo === flatNo)) throw err(400, "no_flat", "That flat is not on the voting list.");
+  const flatNo = flatStr(c.body.flatNo, "flatNo"); if (!st.roll.some((f) => f.flatNo === flatNo)) throw err(400, "no_flat", "That flat is not on the voting list.");
   if (c.body.consent !== true) throw err(400, "consent_needed", "Ask the person first. Tick \"The person agreed to the photo\" before taking it.");
   const raw = typeof c.body.photoBase64 === "string" ? c.body.photoBase64.replace(/^data:[^,]*,/, "").replace(/\s+/g, "") : ""; if (!raw) throw err(400, "no_photo", "Please take the photo.");
   let bytes: Uint8Array; try { bytes = Uint8Array.from(atob(raw), (ch) => ch.charCodeAt(0)); } catch { throw err(400, "bad_photo", "The photo could not be read. Please take it again."); }
@@ -755,8 +761,8 @@ route("POST", "/api/events/:id/options/override", async (c, m) => {
 route("POST", "/api/events/:id/custom-rules", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "edit_setup"); const st = await tx.st(); const title = str(c.body.title, "title", 2, 80);
   if (st.status === "live" || [...st.points.values()].some((x) => x.state !== "pending")) throw err(403, "frozen", "This cannot change once the event has started.");
-  const remove = c.body.remove === true; const kind = String(c.body.kind ?? "text");
-  if (!remove) { if (!["text", "number", "yes_no"].includes(kind)) throw err(400, "bad_kind", "kind must be text, number or yes_no."); if (st.customRules.size >= 60 && !st.customRules.has(title)) throw err(400, "too_many", "That is enough extra rules (60)."); }
+  const remove = c.body.remove === true; const kind = String(c.body.kind ?? "text"); if (!["text", "number", "yes_no"].includes(kind)) throw err(400, "bad_kind", "kind must be text, number or yes_no.");
+  if (!remove) { if (st.customRules.size >= 60 && !st.customRules.has(title)) throw err(400, "too_many", "That is enough extra rules (60)."); }
   const value = remove ? null : kind === "number" ? (Number.isFinite(Number(c.body.value)) && c.body.value !== "" && c.body.value !== null ? Number(c.body.value) : (() => { throw err(400, "bad_value", "Give a number."); })()) : kind === "yes_no" ? (typeof c.body.value === "boolean" ? c.body.value : (() => { throw err(400, "bad_value", "Give yes or no."); })()) : str(c.body.value, "value", 1, 1000);
   await tx.add("custom_rule_set", ENTRY_ACTOR(st, pid), { title, kind, value, note: optStr(c.body.note, "note", 300) ?? "" } as any); await tx.commit();
   return json({ ok: true, count: (await tx.st()).customRules.size });
@@ -857,9 +863,9 @@ route("POST", "/api/events/:id/privacy/requests/:rid/resolve", async (c, m) => {
 });
 /** Erase ONE person (their contact) and/or ONE flat's attendee data (photos and the name written at check-in). Organizer only; also after the event is over. The public record is unchanged. */
 route("POST", "/api/events/:id/privacy/erase", async (c, m) => {
-  const { tx, pid } = await staff(c, m[1]!, "erase_data"); const st = await tx.st(); const reason = str(c.body.reason, "reason", 5, 300); const refs: string[] = [];
+  const { tx, pid } = await staff(c, m[1]!, "erase_data"); const st = await tx.st(); const reason = publicReason(c.body.reason); const refs: string[] = [];
   if (typeof c.body.personId === "string") { if (!(await c.db.prepare("SELECT 1 x FROM people WHERE id=? AND event_id=?").bind(c.body.personId, tx.eid).first())) throw err(404, "no_person", "No such person."); refs.push("p:" + c.body.personId); }
-  if (typeof c.body.flatNo === "string") refs.push("f:" + c.body.flatNo); if (!refs.length) throw err(400, "nothing", "Say personId and/or flatNo.");
+  if (typeof c.body.flatNo === "string") refs.push("f:" + flatStr(c.body.flatNo, "flatNo")); if (!refs.length) throw err(400, "nothing", "Say personId and/or flatNo.");
   for (const ref of refs) await c.db.prepare("INSERT INTO subject_keys(event_id,ref,wrapped_key,created_ms,destroyed_ms) VALUES(?,?,NULL,?,?) ON CONFLICT(event_id,ref) DO UPDATE SET wrapped_key=NULL, destroyed_ms=excluded.destroyed_ms").bind(tx.eid, ref, c.now, c.now).run();
   await tx.add("person_erased", ENTRY_ACTOR(st, pid), { refs, reason } as any); await tx.commit(); return json({ ok: true, erased: refs, note: "These details can no longer be read by anyone. The public record is unchanged." });
 });
@@ -1043,7 +1049,7 @@ route("POST", "/api/events/:id/people/:pid/label", async (c, m) => {
 });
 route("POST", "/api/events/:id/holders", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "edit_setup"); const st = await tx.st();
-  const flatNo = str(c.body.flatNo, "flatNo", 1, 24); if (!st.roll.some((f) => f.flatNo === flatNo)) throw err(400, "no_flat", "That flat is not on the list.");
+  const flatNo = flatStr(c.body.flatNo, "flatNo"); if (!st.roll.some((f) => f.flatNo === flatNo)) throw err(400, "no_flat", "That flat is not on the list.");
   const p = { name: str(c.body.name, "name", 2, 80), email: c.body.email ? emailOf(c.body.email) : "", phone: optStr(c.body.phone, "phone", 20) };
   const hid = newId("p_", 8); const stmts = await personStmts(c, tx.eid, hid, p, flatNo, await eventKey(c, tx.eid));
   await tx.add("holder_added", ENTRY_ACTOR(st, pid), { pid: hid, flatNo, maskedName: maskName(p.name) }); await tx.commit(stmts);
@@ -1133,7 +1139,7 @@ route("PUT", "/api/events/:id/schedule", async (c, m) => {
 const CHECKIN_METHODS = ["visual", "id_document", "known_person", "mutual_code_exchange", "officer_check"], CHECKIN_DOCS = ["Aadhaar card", "ID card", "Voter ID", "Driving licence", "Passport", "PAN card", "Other ID"];
 route("POST", "/api/events/:id/attendance", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "mark_attendance"); const st = await tx.st();
-  const flatNo = str(c.body.flatNo, "flatNo", 1, 24); const f = st.roll.find((x) => x.flatNo === flatNo);
+  const flatNo = flatStr(c.body.flatNo, "flatNo"); const f = st.roll.find((x) => x.flatNo === flatNo);
   if (!f || !f.eligible) throw err(400, "no_flat", "That flat is not on the voting list.");
   const attendee = str(c.body.attendeeName, "attendeeName", 2, 80), mode = c.body.mode === "online" ? "online" : "physical";
   const method = str(c.body.method ?? "visual", "method", 2, 40), docType = optStr(c.body.docType, "docType", 30) || null, docLast4: string | null = null; if (!CHECKIN_METHODS.includes(method)) throw err(400, "bad_method", "That way of checking in is not known."); if (docType && !CHECKIN_DOCS.includes(docType)) throw err(400, "bad_doctype", "That kind of ID is not on the list."); /* audit AE2: both are published as typed, so only the values the app knows are accepted */ // an ID number, even its last digits, is never kept: only the kind of document and who checked it
@@ -1156,12 +1162,12 @@ route("POST", "/api/events/:id/evidence", async (c, m) => {
   const { tx } = await staff(c, m[1]!, "mark_attendance"); const st = await tx.st();
   if (!st.rules?.options.attendance_photo && !st.rules?.options.id_check) throw err(403, "evidence_off", "Photos and ID images are switched off for this event.");
   const ct = str(c.body.ct, "ct", 16, 300_000), kind = ["photo", "id"].includes(c.body.kind) ? (c.body.kind as string) : (() => { throw err(400, "bad_kind", "kind must be photo or id."); })();
-  await c.db.prepare("INSERT INTO private_evidence(event_id,flat_no,kind,ct,evidence_hash,created_ms) VALUES(?,?,?,?,?,?)").bind(tx.eid, str(c.body.flatNo, "flatNo", 1, 24), kind, ct, str(c.body.evidenceHash, "evidenceHash", 16, 64), c.now).run();
+  await c.db.prepare("INSERT INTO private_evidence(event_id,flat_no,kind,ct,evidence_hash,created_ms) VALUES(?,?,?,?,?,?)").bind(tx.eid, flatStr(c.body.flatNo, "flatNo"), kind, ct, str(c.body.evidenceHash, "evidenceHash", 16, 64), c.now).run();
   return json({ ok: true }, 201);
 });
 route("POST", "/api/events/:id/passcodes/voter", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "issue_voter_code"); const st = await tx.st();
-  const flatNo = str(c.body.flatNo, "flatNo", 1, 24);
+  const flatNo = flatStr(c.body.flatNo, "flatNo");
   if (!st.attendance.has(flatNo)) throw err(409, "not_present", "Mark this flat present before giving out a code.");
   const kind = c.body.kind === "proxy" ? "proxy" : "official";
   if (kind === "proxy") {
@@ -1345,7 +1351,7 @@ async function hsComplete(c: Ctx, h: Handshake, monitorPid: string): Promise<voi
 }
 route("POST", "/api/events/:id/handshakes", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "mark_attendance"); const st = await tx.st();
-  const flatNo = str(c.body.flatNo, "flatNo", 1, 24), f = st.roll.find((x) => x.flatNo === flatNo);
+  const flatNo = flatStr(c.body.flatNo, "flatNo"), f = st.roll.find((x) => x.flatNo === flatNo);
   if (!f || !f.eligible) throw err(400, "no_flat", "That flat is not on the voting list.");
   const attendeeName = str(c.body.attendeeName, "attendeeName", 2, 80), kind = c.body.kind === "proxy" ? "proxy" : "official";
   if (kind === "proxy") { const pa = proxyAllowed(st.rules!, 0); if (!pa.ok) throw err(403, pa.reason!, "Proxy voting is switched off for this event."); }
@@ -1456,7 +1462,7 @@ async function paperPoint(c: Ctx, tx: Tx, pointId: string, forScan = false) {
 const reissueKey = (eid: string, pointId: string, flat: string) => `reissue:${eid}:${pointId}:${flat}`;
 route("POST", "/api/events/:id/points/:pid/paper", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "issue_voter_code"); const { st, pt, rules } = await paperPoint(c, tx, m[2]!);
-  const flatNo = str(c.body.flatNo, "flatNo", 1, 24); if (!st.attendance.has(flatNo)) throw err(409, "not_present", "Mark this flat present before giving out a paper ballot.");
+  const flatNo = flatStr(c.body.flatNo, "flatNo"); if (!st.attendance.has(flatNo)) throw err(409, "not_present", "Mark this flat present before giving out a paper ballot.");
   const flat = st.roll.find((f) => f.flatNo === flatNo)!; const weight = effectiveWeight(flat, !!rules.options.weightage);
   const kind = c.body.kind === "proxy" ? "proxy" : "official"; if (kind === "proxy" && !proxyAllowed(rules, 0).ok) throw err(403, "proxy_off", "Proxy voting is switched off for this event.");
   const had = st.ledger.get(m[2]!)?.has(flatNo); const allowance = parseInt((await c.db.prepare("SELECT v FROM kv_state WHERE k=?").bind(reissueKey(tx.eid, m[2]!, flatNo)).first<{ v: string }>())?.v ?? "0", 10);
@@ -1477,7 +1483,7 @@ route("GET", "/api/events/:id/points/:pid/paper/preview", async (c, m) => {
 route("POST", "/api/events/:id/points/:pid/paper/void", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "issue_voter_code"); const { st } = await paperPoint(c, tx, m[2]!, true);
   const tk = await parsePaperToken(c.env.PEPPER, tx.eid, m[2]!, c.body.token); if (!tk.ok) throw err(400, "bad_token", "This QR code is not a ballot paper of this vote.");
-  const flatNo = str(c.body.flatNo, "flatNo", 1, 24); if (!st.ledger.get(m[2]!)?.has(flatNo)) throw err(409, "no_paper_for_flat", "That flat was not given a paper ballot.");
+  const flatNo = flatStr(c.body.flatNo, "flatNo"); if (!st.ledger.get(m[2]!)?.has(flatNo)) throw err(409, "no_paper_for_flat", "That flat was not given a paper ballot.");
   if (!(await paperFlatOk(c.env.PEPPER, tx.eid, m[2]!, String(c.body.token), flatNo))) throw err(409, "paper_not_for_flat", "This paper was not given to that flat."); // a paper can only be voided for the flat it was printed for
   if (await c.db.prepare("SELECT 1 x FROM paper_marks WHERE serial=?").bind(tk.serial).first()) throw err(409, "already_handled", "This paper was already counted or voided.");
   await tx.add("paper_voided", ENTRY_ACTOR(st, pid), { pointId: m[2]!, flatNo });
@@ -1580,7 +1586,7 @@ route("GET", "/api/super/events/:id/flats/:flat/dossier", async (c, m) => {
 
 // ------------------------------------------------------------------------------------------------ voter
 route("POST", "/api/vote/login", async (c) => {
-  const eid = str(c.body.eventId, "eventId", 10, 64), flatNo = str(c.body.flatNo, "flatNo", 1, 24), code = typeof c.body.code === "string" ? c.body.code : "";
+  const eid = str(c.body.eventId, "eventId", 10, 64), flatNo = flatStr(c.body.flatNo, "flatNo"), code = typeof c.body.code === "string" ? c.body.code : "";
   // a hall full of voters shares one Wi-Fi address, so the per-address limit is generous; guessing is stopped by the per-passcode lock (5 tries) and the per-address+flat limit
   await rateLimit(c, "vote-ip", c.ip, 400, 600); await rateLimit(c, "vote-ipflat", c.ip + "|" + flatNo, 20, 600); if (!(await bump(c, "vote-event-all", eid, 3000, 600))) console.error("townhall: heavy voter sign-in traffic on one event"); // alert threshold only; the per-address limits above are the refusal
   await checkTurnstile(c, c.body.turnstile);

@@ -201,7 +201,7 @@ function stepWhen() {
 
 function stepYou() {
   const o = S.org;
-  const name = ti({ value: o.name, maxlength: 80, autocomplete: "name", "data-test": "org-name", "aria-label": t("Your name"), oninput: (e) => { o.name = e.target.value; } });
+  const name = ti({ value: o.name, maxlength: 80, autocomplete: "name", "data-publishes": "person", "data-test": "org-name", "aria-label": t("Your name"), oninput: (e) => { o.name = e.target.value; } });
   const email = h("input", { type: "email", value: o.email, maxlength: 120, autocomplete: "email", "data-test": "org-email", "aria-label": t("Your e-mail"), oninput: (e) => { o.email = e.target.value; } });
   const phone = h("input", { type: "tel", value: o.phone, maxlength: 20, autocomplete: "tel", "data-test": "org-phone", "aria-label": t("Your mobile number"), oninput: (e) => { o.phone = e.target.value; } });
   const agree = h("input", { type: "checkbox", checked: S.agree, "data-test": "agree", onchange: (e) => { S.agree = e.target.checked; } });

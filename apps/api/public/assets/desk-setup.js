@@ -217,10 +217,10 @@ function step3({ ctx, act, next, S, redraw }) {
 
   // manual add / change / remove
   const op = radios("op", [{ value: "add", label: t("Add a flat") }, { value: "change", label: t("Change a flat's weight or vote") }, { value: "remove", label: t("Remove a flat") }], "add", () => syncM());
-  const fno = h("input", { type: "text", maxlength: "24", "data-test": "flat-no", "aria-label": t("Flat number") });
+  const fno = h("input", { type: "text", maxlength: "24", pattern: "[A-Za-z0-9][A-Za-z0-9 ./-]*", "data-test": "flat-no", "aria-label": t("Flat number") });
   const wt = h("input", { type: "number", min: "1", value: "1", "data-test": "flat-weight", "aria-label": t("Vote weight") });
   const elig = checks("elig", [{ value: "y", label: t("This flat can vote") }], ["y"]);
-  const nm = h("input", { type: "text", maxlength: "80", "data-test": "flat-name", "aria-label": t("Name of the holder") });
+  const nm = h("input", { type: "text", maxlength: "80", "data-publishes": "person", "data-test": "flat-name", "aria-label": t("Name of the holder") });
   const rs = h("input", { type: "text", maxlength: "300", "data-publishes": "1", "data-test": "flat-reason", "aria-label": t("Reason") });
   const wrapW = field(t("Vote weight"), wt, t("1 means one flat, one vote.")), wrapE = elig, wrapN = field(t("Name of the holder (optional, kept private)"), nm);
   function syncM() { const o = op.value(); wrapW.classList.toggle("hidden", o === "remove"); wrapE.classList.toggle("hidden", o === "remove"); wrapN.classList.toggle("hidden", o !== "add"); }
@@ -236,8 +236,8 @@ function step3({ ctx, act, next, S, redraw }) {
     h("p", { class: "muted small" }, t("Every change needs a reason. The list before and after is public (without names).")), field(t("What do you want to do?"), op), field(t("Flat number"), fno), wrapW, wrapE, wrapN, field(t("Reason"), rs), mbox, mgo)));
 
   // holder contacts
-  const hf = h("input", { type: "text", maxlength: "24", "data-test": "holder-flat", "aria-label": t("Flat number") });
-  const hn = h("input", { type: "text", maxlength: "80", "data-test": "holder-name", "aria-label": t("Name") });
+  const hf = h("input", { type: "text", maxlength: "24", pattern: "[A-Za-z0-9][A-Za-z0-9 ./-]*", "data-test": "holder-flat", "aria-label": t("Flat number") });
+  const hn = h("input", { type: "text", maxlength: "80", "data-publishes": "person", "data-test": "holder-name", "aria-label": t("Name") });
   const he = h("input", { type: "email", maxlength: "120", "data-test": "holder-email", "aria-label": t("E-mail") });
   const hp = h("input", { type: "tel", maxlength: "20", "data-test": "holder-phone", "aria-label": t("Mobile number") });
   const hgo = h("button", { class: "btn", "data-test": "holder-go", onclick: async () => {

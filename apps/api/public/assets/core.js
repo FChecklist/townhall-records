@@ -186,7 +186,7 @@ if (typeof MutationObserver !== "undefined" && typeof document !== "undefined") 
   const addNotes = () => { for (const el of document.querySelectorAll("[data-publishes]")) { if (el.dataset.noted) continue; el.dataset.noted = "1"; const note = t(el.dataset.publishes === "candidates" ? CANDIDATE_NOTE : el.dataset.publishes === "person" ? PERSON_NOTE : FREE_TEXT_NOTE); const wrap = el.parentElement; if (wrap && wrap.textContent.includes(note)) continue; const p = document.createElement("p"); p.className = "fine free-note"; p.textContent = note; el.insertAdjacentElement("afterend", p); } };
   new MutationObserver(addNotes).observe(document.documentElement, { childList: true, subtree: true });
 }
-export const PERSON_NOTE = "Names are shown in the public record only partly hidden, for example Raj****** Aga******.";
+export const PERSON_NOTE = "Names and e-mail addresses are shown in the public record only partly hidden, for example Raj****** Aga******.";
 export const CANDIDATE_NOTE = "Candidate names are published in the record; add only people who agreed.";
 export function field(label, input, hint) { return h("div", null, h("label", { class: "f" }, label), hint ? h("div", { class: "hint" }, hint) : null, input); }
 /** Numbered step bar. steps = [{title, state}] state: done|cur|todo */

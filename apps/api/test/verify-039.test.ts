@@ -258,11 +258,11 @@ describe("audit AD: every text field that publishes free text is marked so the n
   const UNPUBLISHED: Record<string, string> = {
     "flat-search": "search box", "rec-search": "search box", "voter-number": "4-digit exchange number",
     "scan-code": "paper code, not published", "code-proxy-ref": "holder reference stays in the private code row", "report-emails": "e-mail addresses, private",
-    "confirm-input": "4-digit confirmation", "shred-input": "4-digit confirmation", "erase-flat": "flat number", "res-note": "privacy resolution note: the log keeps only the action", "report-to": "e-mail addresses, private",
-    "flat-no": "flat number", "flat-name": "person field (hidden form)", "holder-flat": "flat number", "holder-name": "person field (hidden form)",
+    "confirm-input": "4-digit confirmation", "shred-input": "4-digit confirmation", "erase-flat": "flat number", "res-note": "privacy resolution note: the log keeps only the action", 
+    "flat-no": "published in the roll: restricted to letters, digits, space, dot, slash and hyphen by the API (flatStr) and by a pattern in the box", "holder-flat": "same flat-number restriction as flat-no", "holder-name": "person field (hidden form)",
     "pay-link-url": "a link", "public-link": "a link", 
     "lost-event": "event code", "code": "sign-in code", "owner-code": "sign-in code", "rec-id": "payment id, owner console only", "ledger-month": "month", "payer-name": "person field, private", "pf-event": "event code", "pf-name": "private request", "pf-details": "private request",
-    "clone-code": "event code", "org-name": "person field (hidden form)", "verify-code": "event code", "resume-link": "link", "officer-code": "4-digit number", "login-flat": "flat number", "login-code": "sign-in code", "lock-input": "4-digit number", "rc-input": "receipt",
+    "clone-code": "event code", "verify-code": "event code", "resume-link": "link", "officer-code": "4-digit number", "login-flat": "flat number", "login-code": "sign-in code", "lock-input": "4-digit number", "rc-input": "receipt",
     "home.js:(none)": "the public home page box for pasting an event link", "start.js:(none)": "the ti() helper definition; every call of it passes its own data-test",
   };
   test("scan every desk, owner, start and event asset for text boxes", async () => {
@@ -331,5 +331,22 @@ describe("audit AE2: attendance values and the check-in wording they publish", (
     const b2 = await mark("A-101", { method: "visual", docType: "Rajat's card" }); expect(b2.status).toBe(400); expect(b2.body.error).toBe("bad_doctype");
     expect((await mark("A-101", { method: "id_document", docType: "Aadhaar card" })).status).toBe(200);
     expect((await mark("A-102", { method: "mutual_code_exchange" })).status).toBe(200);
+  });
+});
+
+describe("audit AG: client text is checked before any write, also on refusal branches", () => {
+  test("rules route: unknown scope or rule name is a 400 and logs nothing; custom-rule kind is checked on both paths; flat numbers and the erase reason are limited", async () => {
+    const h = await H.make(); const e = await setup(h, { flats: 5 }); const entries = async () => (await h.call("GET", `/api/events/${e.eid}/log`)).body.entries as any[];
+    const before = (await entries()).length;
+    const r1 = await h.call("PUT", `/api/events/${e.eid}/rules`, { scope: "event", reason: "test reason", changes: { "Rajat Agarwal rule": 1 } }, e.org); expect(r1.status).toBe(400); expect(r1.body.error).toBe("unknown_param");
+    const r2 = await h.call("PUT", `/api/events/${e.eid}/rules`, { scope: "Rajat Agarwal", reason: "test reason", changes: { "quorum.percent": 10 } }, e.org); expect(r2.status).toBe(400); expect(r2.body.error).toBe("bad_scope");
+    expect((await entries()).length).toBe(before); expect((await entries()).some((x: any) => x.entry.type === "rule_change_rejected")).toBe(false);
+    for (const remove of [false, true]) { const k = await h.call("POST", `/api/events/${e.eid}/custom-rules`, { title: "Some rule", kind: "Rajat Agarwal", value: "x", remove }, e.org); expect(k.status).toBe(400); expect(k.body.error).toBe("bad_kind"); }
+    const er = (body: object) => h.call("POST", `/api/events/${e.eid}/privacy/erase`, body, e.org);
+    expect((await er({ flatNo: "Rajat Agarwal's flat!", reason: "asked to erase" })).body.error).toBe("bad_flat");
+    expect((await er({ flatNo: "A-101", reason: "x".repeat(201) })).status).toBe(400);
+    expect((await er({ flatNo: "A-101", reason: "write to a.b@example.com" })).body.error).toBe("reason_has_contact");
+    expect((await er({ flatNo: "A-101", reason: "the person asked us to" })).status).toBe(200);
+    expect((await h.call("GET", `/api/events/${e.eid}/verify/${encodeURIComponent("Rajat Agarwal's flat!")}`, undefined, e.org)).status).toBe(400);
   });
 });

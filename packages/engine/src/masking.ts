@@ -48,7 +48,7 @@ const PHONE_SHAPES: RegExp[] = [
   /(?<![\w-])\d{3}[\s-]\d{3}[\s-]\d{4}(?![\w-])/g, // 987-654-3210
   /(?<!\d)91\d{10}(?!\d)/g, // 919876543210
   /(?<!\d)0\d{10}(?!\d)/g, // 09876543210 (trunk prefix)
-  /(?<!\d)\d{10}(?!\d)/g, // 9876543210
+  /(?<!\d)[6-9]\d{9}(?!\d)/g, // 9876543210 (an Indian mobile number starts with 6 to 9; a plain number such as Plan No. 1000000001 is not flagged)
 ];
 /** Hashes, signatures and ids are long opaque tokens; they can contain runs of digits by chance, so they are not phone numbers. */
 const OPAQUE = /[A-Za-z0-9_-]{14,}/g;

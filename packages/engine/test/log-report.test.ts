@@ -250,6 +250,7 @@ describe("the public page / report", () => {
       expect(scanPublic(t).filter((f) => f.kind === "phone")).toEqual([]);
       await expect(appendEntry({ eid: "x".repeat(32), prev: null, type: "t", actor: { system: true }, payload: { reason: t }, ts: 1, privateKey: k.privateKeyPkcs8 })).resolves.toBeDefined();
     }
+    expect(scanPublic("Plan No. 1000000001").filter((f) => f.kind === "phone")).toEqual([]); expect(scanPublic("Call 9876543210").some((f) => f.kind === "phone")).toBe(true);
     for (const p of ["+91 9876 543210", "(98765) 43210", "98765 432 10", "9876 543210"]) expect(scanPublic("mobile " + p + " ok").some((f) => f.kind === "phone")).toBe(true);
     // "Rs 1000000000" (a plain 10-digit amount) IS flagged as a phone number: an accepted false positive, because a plain 10-digit number cannot be told from a mobile number.
     expect(scanPublic("Rs 1000000000").some((f) => f.kind === "phone")).toBe(true);

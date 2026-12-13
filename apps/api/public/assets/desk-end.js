@@ -229,7 +229,7 @@ export async function render(ctx, el) {
 
   // ------------------------------------------------------------ 5. e-mail the report
   function secReport() {
-    const to = h("textarea", { rows: 3, "data-test": "report-to", placeholder: t("One or more e-mail addresses, separated by commas (up to 10)"), "aria-label": t("E-mail addresses") }), slot = h("div");
+    const to = h("textarea", { rows: 3, "data-publishes": "person", "data-test": "report-to", placeholder: t("One or more e-mail addresses, separated by commas (up to 10)"), "aria-label": t("E-mail addresses") }), slot = h("div");
     const go = h("button", { class: "btn big", "data-test": "report-go", onclick: () => busy(go, async () => {
       const list = to.value.split(/[,\s;]+/).map((x) => x.trim()).filter(Boolean);
       if (!list.length || list.length > 10 || list.some((x) => !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x))) { mount(slot, msg("bad", t("Check the e-mail addresses."), t("Give 1 to 10 addresses, separated by commas."), null)); return; }
