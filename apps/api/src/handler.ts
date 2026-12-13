@@ -320,8 +320,9 @@ async function mailDetailsChanged(c: Ctx, eid: string, society: string, kind: st
     const seen = new Set<string>(); const to: string[] = [];
     for (const r of rows) {
       let ct: Contact | null = null; try { ct = await contactOf(c, eid, r.id); } catch { continue; } // erased or unreadable: skip
-      const em = (ct.email ?? "").trim().toLowerCase(); if (!em || seen.has(em)) continue; seen.add(em); to.push(ct.email.trim()); if (to.length >= NOTICE_MAX) break;
+      const em = (ct.email ?? "").trim().toLowerCase(); if (!em || seen.has(em)) continue; seen.add(em); if (to.length < NOTICE_MAX) to.push(ct.email.trim());
     }
+    if (seen.size > to.length) (out as any).omitted = seen.size - to.length; // the batch stops at 500: the Organizer is told how many were not mailed
     if (!to.length) return;
     const what = kind === "election" ? "election" : "meeting"; const origin = (c.env.PUBLIC_ORIGIN ?? c.url.origin).replace(/\/+$/, "");
     const lines = [`Dear member, a small but important note about the ${what} of ${society}.`, "", `The Organizer has changed its details. Please keep the new ones:`, ""];
@@ -407,9 +408,10 @@ const mailDown = () => err(503, "mail_unavailable", "We cannot send e-mail right
 async function issueLogin(c: Ctx, eid: string, pid: string, to: string, society: string, pool: "staff" | "create" = "staff"): Promise<void> {
   if (!mailConfigured(c.env)) throw mailDown(); // 0.3.9: checked BEFORE any passcode or log entry is written
   if (!(await mailQuotaLeft(c, pool))) throw err(503, "mail_quota_reached", "We cannot send e-mail right now (daily limit reached). Please try again tomorrow."); // before any write, the same for every address
-  // 0.3.9: at most 4 code mails per person per hour (30 when the request comes from a device that has signed in before): the person's inbox and the daily mail quota cannot be drained from outside. When the budget is used up the person is told once an hour.
+  // 0.3.9: at most 2 code mails per person per hour and 6 a day from a device that has not signed in before (30 an hour from one that has), and 6 an hour from one address. Someone who knows a registered address can still use up these few mails; that is why sign-in codes have their own bounded pool and the person is told once an hour.
   const trusted = !!c.deviceId && (await kvGet(c, "trusted:" + (await pepperHash(c.env, "trusted", eid + "|" + pid + "|" + c.deviceId)))) !== null;
-  if (!(await bump(c, "reissue-person", await subjEpoch(c, eid + "|" + pid), trusted ? 30 : 4))) {
+  if (!trusted && !(await bump(c, "login-mail-ip", c.ip, 6, 3600))) return; // one address cannot ask for code mails for many people
+  if (!(await bump(c, "reissue-person", await subjEpoch(c, eid + "|" + pid), trusted ? 30 : 2)) || (!trusted && !(await bump(c, "reissue-person-day", await subjEpoch(c, eid + "|" + pid), 6, 86400)))) {
     if (await bump(c, "reissue-alert", eid + "|" + pid, 1)) await sendMail(c, to, `Sign-in codes for ${BRAND}`, "Many sign-in codes were asked for your account in the last hour, so no more will be e-mailed for now. If it was not you, no action is needed. If you need to sign in, ask the organizer for a reset, or sign in again from the device you used before.\n", [], "alert").catch(() => {});
     return;
   }
@@ -820,7 +822,8 @@ route("POST", "/api/privacy/request", async (c) => {
   return json({ requestId: id, message: "Received. The Organizer will answer; the date of your request is on record." }, 201);
 });
 route("POST", "/api/events/:id/privacy/contact", async (c, m) => {
-  await rateLimit(c, "privacy-pub", c.ip, 5, 3600); await checkTurnstile(c, c.body.turnstile); c.eventId = m[1]!;
+  try { await rateLimit(c, "privacy-pub", c.ip, 5, 3600); } catch (e) { if (e instanceof ApiError && e.status === 429) throw err(429, "rate_limited", "Too many privacy requests from this address just now, so yours was NOT filed." + (c.env.GRIEVANCE_EMAIL ? " Write to the Grievance Officer: " + c.env.GRIEVANCE_EMAIL + "." : " Write to the Grievance Officer (the address is on the privacy page)."), { grievanceEmail: c.env.GRIEVANCE_EMAIL ?? null }); throw e; }
+  await checkTurnstile(c, c.body.turnstile); c.eventId = m[1]!;
   const detail = { name: str(c.body.name, "name", 2, 80), email: emailOf(c.body.email), note: str(c.body.note, "note", 3, 1000) };
   // 0.3.9: the public log cannot be filled by anonymous forms: a daily cap per event and one for the whole service; over the cap the answer stays the same and nothing is filed (a late request goes to the grievance e-mail)
   const gm = c.env.GRIEVANCE_EMAIL ? " Write to the Grievance Officer: " + c.env.GRIEVANCE_EMAIL + "." : " Write to the Grievance Officer (the address is on the privacy page).";
@@ -932,7 +935,7 @@ route("PUT", "/api/events/:id/basics", async (c, m) => {
   await tx.commit();
   const changed = title !== was.title || venue !== was.venue; // members hear of it only once the notice has gone out (before that nobody has been told anything)
   const mail = changed && st.status !== "setup" ? await mailDetailsChanged(c, tx.eid, st.created!.society.name, st.created!.kind, was, { title, venue }, why) : { mailed: 0, mailFailed: 0 };
-  return json({ ok: true, title, venue, ...mail });
+  return json({ ok: true, title, venue, ...mail, ...((mail as any).coalesced ? { note: "Members were already told about a change in the last hour. They will see this change on the event page; no second mail was sent." } : {}) });
 });
 route("POST", "/api/events/:id/points/:pid/remove", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "edit_setup"); const st = await tx.st(); decide(canAmendPoint(st, m[2]!));
@@ -1159,6 +1162,8 @@ route("POST", "/api/events/:id/passcodes/voter", async (c, m) => {
 const minutesOf = (v: unknown, d = 30) => (v === undefined ? d : int(v, "minutes", 1, 720));
 route("POST", "/api/events/:id/points/:pid/open", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "open_point", { pointId: m[2]!, adjourned: c.body.adjourned === true }); const st = await tx.st();
+  // 0.3.9 small-cell rule for counts: a secret ballot over fewer eligible flats than the threshold (default 5) would show how individual flats voted, so such a point cannot be opened
+  { const sp = st.points.get(m[2]!); const thr = Number(st.rules?.params["smallCell.threshold"] ?? 5); if (sp?.def.secret && st.roll.filter((f) => f.eligible).length < thr) throw err(409, "box_too_small", `A secret ballot needs at least ${thr} eligible flats, or how a flat voted could be traced.`); }
   const endsMs = c.now + minutesOf(c.body.minutes) * 60_000;
   await tx.add("point_opened", ENTRY_ACTOR(st, pid), await openPointPayload(st, m[2]!, endsMs), (seq) => [c.db.prepare("INSERT INTO point_state(point_id,event_id,state,ends_ms,log_seq,at_ms) VALUES(?,?,'open',?,?,?)").bind(m[2]!, tx.eid, endsMs, seq, c.now)]);
   await tx.commit(); return json({ ok: true, endsMs });
@@ -1631,7 +1636,10 @@ route("POST", "/api/super/request", async (c) => {
   const gh = await pepperHash(c.env, "super-email", given), wh = await pepperHash(c.env, "super-email", (c.env.SUPER_EMAIL ?? "").normalize("NFC").trim().toLowerCase());
   const match = !!c.env.SUPER_EMAIL && given.length > 3 && sameSecret(gh, wh);
   const poolOk = !c.env.SUPER_EMAIL || (await mailQuotaLeft(c, "owner"));
-  const firstInWindow = await bump(c, match ? "super-mail" : "super-mail-dummy", await subjEpoch(c, "platform-super"), 1, 600); // at most one code mail per 10 minutes whoever asks
+  const ownerDev = !!c.deviceId && (await kvGet(c, "trusted-super:" + (await pepperHash(c.env, "trusted-super", c.deviceId)))) !== null; // a device that has signed in to the console before
+  const cool = await bump(c, match ? "super-mail" : "super-mail-dummy", await subjEpoch(c, "platform-super"), 1, 600); // at most one code mail per 10 minutes whoever asks
+  const dayOk = ownerDev || (await bump(c, match ? "super-mail-day" : "super-mail-day-dummy", "platform-super", 4, 86400)); // a caller that is not a known owner device gets at most 4 code mails a day, so someone who learns the owner's address cannot use up the owner pool
+  const firstInWindow = cool && dayOk;
   if (!c.env.SUPER_EMAIL) await platformAlert(c, "super_email_missing", "SUPER_EMAIL is not set, so the console cannot send codes (deploy-gate setting)");
   else if (match && !poolOk) await platformAlert(c, "owner_mail_pool_exhausted", "the owner mail pool is used up; a console code could not be sent and the live code was left as it is"); // BEFORE issuing: a live code is never voided unless a new one is really sent
   if (match && poolOk && firstInWindow) {
@@ -1648,6 +1656,7 @@ route("POST", "/api/super/verify", async (c) => {
   const res = await guardedVerify(c, "super", "platform-super", { store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: "platform", purpose: "super_login", subject: "super", code: typeof c.body.code === "string" ? c.body.code : "", nowMs: c.now }, { t1: 6, t2: 60, daily: 10, alert: async () => { if (c.env.SUPER_EMAIL) await sendMail(c, c.env.SUPER_EMAIL, "Console sign-in attempts", "Someone is trying to guess the console code. No action is needed unless it was you. Ask for a new code to sign in; only a new code will work now.\n", [], "owner"); } });
   if (!res.ok || !c.env.SUPER_EMAIL) throw err(401, "invalid_code", "That code did not work.");
   await sendMail(c, c.env.SUPER_EMAIL, "Console sign-in", `A console sign-in just succeeded (${new Date(c.now).toISOString()}).\n`, [], "owner").catch(() => {});
+  if (c.deviceId) await kvSet(c, "trusted-super:" + (await pepperHash(c.env, "trusted-super", c.deviceId)), "1");
   return json({ token: await createSession(c, { kind: "super", eventId: null, personId: null, flatNo: null }, 2 * 3600_000) });
 });
 route("GET", "/api/super/overview", async (c) => {
@@ -1700,6 +1709,11 @@ route("POST", "/api/events/:id/people/:pid/unlock", async (c, m) => {
   void by; return json({ unlocked: true });
 });
 /** Staff reset for a FLAT's voter code: the Organizer or a Host of that event starts the guess counters of that flat from zero. Nothing is mailed (a flat has no mailbox of its own); the request is in the access audit like every request. */
+/** Sign-out: the session of the bearer token ends now (staff, voter or console). */
+route("POST", "/api/auth/logout", async (c) => {
+  const bearer = /^Bearer ([0-9a-f]{64})$/.exec(c.req.headers.get("authorization") ?? ""); if (!bearer) throw err(401, "not_signed_in", "You are not signed in.");
+  await c.db.prepare("UPDATE sessions SET expires_ms=? WHERE token_hash=? AND expires_ms>?").bind(c.now, await pepperHash(c.env, "session", bearer[1]!), c.now).run(); return json({ ok: true });
+});
 route("POST", "/api/events/:id/flats/:flat/unlock", async (c, m) => {
   const { tx } = await staff(c, m[1]!, "read_contacts"); const st = await tx.st(); const flatNo = decFlat(m[2]!); if (!st.roll.some((x) => x.flatNo === flatNo)) throw err(404, "no_flat", "That flat is not on the list.");
   const key = tx.eid + "|" + flatNo; await kvSet(c, "epoch:g:" + key, String(Number((await kvGet(c, "epoch:g:" + key)) ?? "0") + 1)); return json({ unlocked: true });

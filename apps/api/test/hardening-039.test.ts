@@ -483,3 +483,32 @@ describe("audit M: flat reset, privacy answers, console recovery", () => {
     expect((await h.call("POST", "/api/super/verify", { code }, undefined, "42.0.0.2")).status).toBe(200); // the same live code now works
   });
 });
+
+describe("audit P: small boxes, owner pool, sign-in pool, logout", () => {
+  test("X-01: a secret point cannot be opened over fewer eligible flats than the threshold (default 5); an open vote or a bigger roll can", async () => {
+    const small = await H.make(); const a = await setup(small, { flats: 3, secret: true }); await small.call("POST", `/api/events/${a.eid}/agenda/publish`, {}, a.org); await small.call("POST", `/api/events/${a.eid}/start`, {}, a.org);
+    const r = await small.call("POST", `/api/events/${a.eid}/points/${a.pointId}/open`, { minutes: 20 }, a.org); expect(r.status).toBe(409); expect(r.body.error).toBe("box_too_small");
+    const big = await H.make(); const b = await setup(big, { flats: 5, secret: true }); await big.call("POST", `/api/events/${b.eid}/agenda/publish`, {}, b.org); await big.call("POST", `/api/events/${b.eid}/start`, {}, b.org);
+    expect((await big.call("POST", `/api/events/${b.eid}/points/${b.pointId}/open`, { minutes: 20 }, b.org)).status).toBe(200);
+  });
+  test("X-02: someone who knows the owner's address gets at most 4 console code mails a day; a device that has signed in to the console is not limited by that", async () => {
+    const h = await H.make(); for (let i = 0; i < 7; i++) { h.now += 11 * 60_000; await h.call("POST", "/api/super/request", { email: "owner@platform.example" }, undefined, "50." + i + ".0.1"); }
+    expect(h.count("SELECT COUNT(*) c FROM mail_outbox WHERE subject='Console code'")).toBe(4);
+    h.now += 30 * 60_000; expect((await h.call("POST", "/api/super/verify", { code: h.codeFor("owner@platform.example") }, undefined, "51.0.0.1")).status).toBe(200); // this device is now the owner's
+    h.now += 11 * 60_000; await h.call("POST", "/api/super/request", { email: "owner@platform.example" }, undefined, "51.0.0.2"); expect(h.count("SELECT COUNT(*) c FROM mail_outbox WHERE subject='Console code'")).toBe(5);
+  });
+  test("X-03: a looped request for one known address costs at most one extra code mail an hour from an unknown device and at most 6 from one address", async () => {
+    const h = await H.make(); const e = await newEvent(h); h.device = "attacker-device-0000001"; const n0 = h.count("SELECT COUNT(*) c FROM mail_outbox WHERE subject LIKE 'Your %code'");
+    for (let i = 0; i < 12; i++) await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.org" }, undefined, "52." + i + ".0.1");
+    expect(h.count("SELECT COUNT(*) c FROM mail_outbox WHERE subject LIKE 'Your %code'") - n0).toBeLessThanOrEqual(1);
+  });
+  test("X-14: logout ends the session at once", async () => {
+    const h = await H.make(); const e = await newEvent(h); expect((await h.call("GET", `/api/events/${e.eid}/privacy/requests`, undefined, e.org)).status).toBe(200);
+    expect((await h.call("POST", "/api/auth/logout", {}, e.org)).status).toBe(200); expect((await h.call("GET", `/api/events/${e.eid}/privacy/requests`, undefined, e.org)).status).toBe(401); expect((await h.call("POST", "/api/auth/logout", {})).status).toBe(401);
+  });
+  test("X-09: the anonymous privacy form names the grievance e-mail when this address has sent too many", async () => {
+    const h = await H.make({ GRIEVANCE_EMAIL: "grievance@example.org" }); const e = await newEvent(h); let last: any = null;
+    for (let i = 0; i < 6; i++) last = await h.call("POST", `/api/events/${e.eid}/privacy/contact`, { type: "access", name: "Some One", email: "some.one@example.org", note: "what do you hold", turnstile: "test-ok" }, undefined, "53.0.0.1");
+    expect(last.status).toBe(429); expect(last.body.grievanceEmail).toBe("grievance@example.org");
+  });
+});

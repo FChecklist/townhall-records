@@ -81,7 +81,7 @@ describe("0.3.9: member notices have their own pool and go out once an hour", ()
   test("a second edit inside the hour sends no second notice; an edit an hour later does", async () => {
     const { h, e } = await world(); await ok(h.call("POST", `/api/events/${e.eid}/agenda/publish`, {}, e.org));
     const a = await ok(basics(h, e.eid, { venue: "Garden lawn" }, e.org)); expect(a.body.mailed).toBe(3);
-    const b = await ok(basics(h, e.eid, { venue: "Terrace" }, e.org)); expect(b.body.coalesced).toBe(true); expect(sent(h).length).toBe(3);
+    const b = await ok(basics(h, e.eid, { venue: "Terrace" }, e.org)); expect(b.body.coalesced).toBe(true); expect(b.body.note).toContain("no second mail"); expect(sent(h).length).toBe(3);
     h.now += 2 * 3600_000; const c2 = await ok(basics(h, e.eid, { venue: "Hall B" }, e.org)); expect(c2.body.mailed).toBe(3); expect(sent(h).length).toBe(6);
   });
   test("in production the mails go out after the answer (queued) and each member is mailed once", async () => {
