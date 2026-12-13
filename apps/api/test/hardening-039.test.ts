@@ -495,6 +495,17 @@ describe("audit P: small boxes, owner pool, sign-in pool, logout", () => {
     const r = await attempt(3); expect(r.status).toBe(409); expect(r.body.error).toBe("box_too_small");
     expect((await attempt(5)).status).toBe(200);
   });
+  test("audit Y: a secret point is refused when eligible flats carry different weights (per-option weight totals would reveal each flat's choice); equal weights are fine", async () => {
+    const attempt = async (weights: number[]) => {
+      const h = await H.make({ SECRET_MIN_ROLL: "5" }); const e = await setup(h, { flats: weights.length, secret: true }); const off = await appointVerified(h, e, OFFP, "attendance_officer");
+      expect((await h.call("PUT", `/api/events/${e.eid}/roll`, { flats: weights.map((w, i) => ({ flatNo: `A-${101 + i}`, weight: w, eligible: true })) }, e.org)).status).toBe(200);
+      await h.call("POST", `/api/events/${e.eid}/agenda/publish`, {}, e.org); await h.call("POST", `/api/events/${e.eid}/start`, {}, e.org);
+      for (let i = 0; i < weights.length; i++) await h.call("POST", `/api/events/${e.eid}/attendance`, { flatNo: `A-${101 + i}`, attendeeName: "Owner " + i, mode: "physical", method: "visual" }, off.token);
+      return h.call("POST", `/api/events/${e.eid}/points/${e.pointId}/open`, { minutes: 20 }, e.org);
+    };
+    const r = await attempt([1, 2, 1, 3, 1, 1]); expect(r.status).toBe(409); expect(r.body.error).toBe("secret_weighted");
+    expect((await attempt([2, 2, 2, 2, 2, 2])).status).toBe(200);
+  });
   test("X-02: someone who knows the owner's address gets at most 4 console code mails a day; a device that has signed in to the console is not limited by that", async () => {
     const h = await H.make(); for (let i = 0; i < 7; i++) { h.now += 11 * 60_000; await h.call("POST", "/api/super/request", { email: "owner@platform.example" }, undefined, "50." + i + ".0.1"); }
     expect(h.count("SELECT COUNT(*) c FROM mail_outbox WHERE subject='Console code'")).toBe(4);

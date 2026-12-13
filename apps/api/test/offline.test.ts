@@ -1,6 +1,6 @@
 // Owner directives: attendance by exchanging 4-digit codes between two screens; printed ballot papers with unique QR codes, photographed and counted; languages and guides.
 import { describe, expect, test } from "bun:test";
-import { buildReportModel, defaultBallotDesign, detectTicks, replayLog, type PaperLayout, scanPublic } from "../../../packages/engine/src";
+import { buildReportModel, defaultBallotDesign, detectTicks, receiptOf, replayLog, type PaperLayout, scanPublic } from "../../../packages/engine/src";
 import { H, OFFP, ORG, PRIVATE, appointVerified, getLog, newEvent, setup, flatsOf, DAY, STAFF_PUBLIC } from "./harness";
 
 const OFFICER_DEV = "device-officer-0000001", VOTER_DEV = "device-voter-00000001", VOTER2_DEV = "device-voter-00000002";
@@ -152,6 +152,9 @@ describe("printed ballot papers with unique QR codes", () => {
     const state = await replayLog((await getLog(h, e.eid)).entries); expect(state.problems).toEqual([]);
     await ok(h.call("POST", `/api/events/${e.eid}/close`, {}, e.org)); expect((await h.call("GET", `/api/r/${e.eid}`)).text).toContain("Paper ballots: 6 issued, 6 counted, 0 invalid, 0 voided, 0 not returned");
     const list = (await h.call("GET", `/api/events/${e.eid}/receipts/${e.pointId}`)).body.receipts; expect(list.length).toBe(6);
+    // audit Y: a paper receipt must not be computable from the printed serial (48 bits) and the choice
+    const stored = new Set((h.raw.query("SELECT receipt_hash FROM ballot_box").all() as any[]).map((r) => r.receipt_hash)); expect(stored.size).toBe(6);
+    for (let i = 0; i < 6; i++) expect(stored.has(await receiptOf(e.pointId, [id[picks[i]!]!], papers[i].serial))).toBe(false);
   });
   test("SECRECY: the serial is not stored with the flat; the serial table has no time and no order; the log never names the serial; counting order does not follow issue order", async () => {
     const h = await H.make(); const e = await liveEvent(h, { mode: "printed", flats: 4 }); const id = await e.ids();

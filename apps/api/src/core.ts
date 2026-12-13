@@ -43,6 +43,7 @@ export interface Ctx { wait?: (p: Promise<unknown>) => void; req: Request; env: 
 
 export async function readBody(req: Request, max = 65_536): Promise<any> {
   if (req.method === "GET" || req.method === "HEAD") return {};
+  const cl = Number(req.headers.get("content-length") ?? NaN); if (Number.isFinite(cl) && cl > max * 4) throw err(413, "too_large", "That request is too big."); /* refuse an announced huge body before reading it */
   const t = await req.text();
   if (t.length > max) throw err(413, "too_large", "That request is too big.");
   if (!t) return {};

@@ -1,4 +1,4 @@
--- AOA-RWA D1 schema 0007: the signed-off PDF of the flat list, kept exactly as uploaded, with its hash written into the public log.
+-- AOA-RWA D1 schema 0007: the signed-off PDF of the flat list. NOTE (0.3.9): the app no longer stores the PDF (the pdf column is written as a zero-byte blob; only the hash, size and name are kept), because it holds names. The column stays so this migration is unchanged.
 -- Append-only (nothing is edited or deleted); frozen once the report is published. The PDF holds names, so it is PRIVATE (never in the public report).
 CREATE TABLE roll_documents (
   id INTEGER PRIMARY KEY AUTOINCREMENT, event_id TEXT NOT NULL, rev INTEGER NOT NULL, file_name TEXT NOT NULL, size INTEGER NOT NULL, sha256 TEXT NOT NULL,

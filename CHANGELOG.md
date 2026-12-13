@@ -36,6 +36,11 @@ Second round (coordinator audit A on c95a3c1, 13 Dec 2026):
 - Not changed: free-text fields of an official (designation, authority, note, group label) are published as typed; the Organizer must not type a name there.
 - Weak static-wiring tests were replaced by behaviour tests.
 
+Twenty-third round (coordinator audit Y, 14 Dec 2026):
+- Weighted secret ballots are refused at point open (409 `secret_weighted`) when eligible flats have different weights (per-option weight totals could reveal each flat's choice); equal weights or an open vote work. Docs: SECURITY.md item 5, THREAT-MODEL.md section 3.7.
+- Paper receipts now use a private 256-bit nonce derived from the server secret (not the printed serial), so a receipt cannot be searched offline from the paper; the serial stays on the paper and unique in paper_marks.
+- Request bodies announced as far too large are refused before reading; migration 0007 comment corrected (PDF not stored); test e-mails use example.com.
+
 Twenty-second round (coordinator audit X, 13 Dec 2026):
 - The replay now applies the same floor to the official/proxy split as the tally (max(5, rule) on EACH side, so a box of fewer than twice that many ballots cannot carry a split): a stored split below it is reported as a problem and ignored, so the result no longer matches. Replay-level test with a tampered sealed entry.
 - Check-in wording on the officer's checklist: "I have seen the member in person (ID or a known face)" and "Look at the ID, or recognise the member ..."; "As the member gives it ..."; the receipt footer no longer says "tamper-evident" ("The record is kept so that anyone can check it."). The Hindi dictionary follows (new Hindi lines need the native read), and two orphan keys with the old sentences are removed.

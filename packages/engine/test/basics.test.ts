@@ -21,7 +21,7 @@ describe("canonical JSON", () => {
 describe("masking (Amendment A6 examples)", () => {
   test("e-mail, phone, name match the owner's examples", () => {
     expect(maskEmail("raman.kapoor@example.com")).toBe("********poor@example.com");
-    expect(maskEmail("rajat@gmail.com")).toBe("********at@gmail.com");
+    expect(maskEmail("rajat@example.com")).toBe("********at@example.com");
     expect(maskPhone("9876543210")).toBe("******3210");
     expect(maskName("Rajat Agarwal")).toBe("Raj****** Aga******");
     expect(maskName("Rajat Kumar Agarwal")).toBe("Raj****** Kum****** Aga******");
@@ -35,9 +35,9 @@ describe("masking (Amendment A6 examples)", () => {
     expect(maskName("  ")).toBe("*");
   });
   test("masked values pass the scanner; complete ones are caught", () => {
-    const masked = [maskEmail("rajat@gmail.com"), maskPhone("9876543210"), maskName("Rajat Agarwal")].join(" ");
+    const masked = [maskEmail("rajat@example.com"), maskPhone("9876543210"), maskName("Rajat Agarwal")].join(" ");
     expect(scanPublic(masked)).toEqual([]);
-    expect(scanPublic("write to rajat@gmail.com").some((f) => f.kind === "email")).toBe(true);
+    expect(scanPublic("write to rajat@example.com").some((f) => f.kind === "email")).toBe(true);
     for (const p of ["9876543210", "98765 43210", "98765-43210", "+91 98765 43210", "987-654-3210", "919876543210", "09876543210"]) expect(scanPublic("call " + p).some((f) => f.kind === "phone")).toBe(true);
   });
   test("hashes, ids and 13-digit timestamps are not mistaken for phone numbers", () => {

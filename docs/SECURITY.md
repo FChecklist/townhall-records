@@ -21,7 +21,7 @@ Full attacker-by-attacker table: `docs/design/THREAT-MODEL.md`. Every control ma
 2. A DB administrator can drop a trigger and rewrite rows; the chain and signatures then fail, but only someone who holds an anchor (the report, the Organizer's copy, the planned public GitHub anchor repo) can detect a rewritten *tail*. Publishing anchors off-platform is a deployment task (not done).
 3. The signing key is the single trust root. Its rotation procedure and secure storage are deployment decisions (owner).
 4. The in-page "Verify" runs code from the same file; a forger could alter both. The page tells the reader to compare the file hash with the anchored one or use the published verifier.
-5. Weighted secret ballots: a flat with a unique weight is identifiable from the box. The roll endpoint returns `anonymityWarning`; default advice is one flat one vote for elections.
+5. Weighted secret ballots are refused: a secret point cannot be opened when eligible flats carry different weights (409 `secret_weighted`), because per-option weight totals plus the voter list would reveal each flat's choice. Use an open vote, or give every flat the same weight.
 6. Candidate names in an election are agenda text and therefore public. Organizers must have candidates' consent (owner/lawyer decision, see DECISIONS).
 7. E-mail inbox takeover = identity takeover for staff. Passkeys for staff are not built.
 8. Not done yet: WebAuthn for the super console, CSP/headers for the UI pages (the report route already sends a strict CSP), a penetration test, abuse monitoring dashboards, the officer-held-device flow for voters without a phone (UI task).

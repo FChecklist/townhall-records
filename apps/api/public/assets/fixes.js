@@ -60,6 +60,7 @@ export const FIXES = {
   bad_unlock: "Say what to unlock: the console, a person or a flat.",
   cookie_required: "Allow cookies for this page in your browser, then open the link again.",
   paper_not_for_flat: "Check the flat number and the paper. Each paper can only be voided for the flat it was given to.",
+  secret_weighted: "Use an open vote for this point, or give every flat the same voting weight first.",
   box_too_small: "Use an open vote for this point, or add the missing flats to the list first.",
   mail_provider_failed: "E-mail is not working right now. Nothing was sent. Try again later.",
   mail_unavailable: "E-mail is not working right now. Nothing was sent. Try again later.",

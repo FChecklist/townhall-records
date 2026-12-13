@@ -93,7 +93,7 @@ Legend: **P** = prevented, **E** = exposed (cannot be stopped, but cannot be hid
 | S5 | Hidden identity of super admin | Configured only by server secret; hidden route; rate limited; login alert mail | P |
 
 ### 3.7 Known residual limits (not hidden)
-* **Weighted secret ballot.** A ballot row carries the flat's weight. Roll weights are public, so a flat with a unique weight can be identified. The engine reports the smallest anonymity set (`anonymitySets`) and the wizard must warn; recommended default for elections is one flat one vote.
+* **Weighted secret ballot.** Refused at the point open (409 `secret_weighted`) when the weightage option is on and eligible flats carry more than one distinct weight: per-option weight totals, the voter list and the public roll weights would otherwise allow a subset-sum reading of each flat's choice. A secret point needs equal weights; otherwise use an open vote.
 * **Small groups.** Official/proxy split below 5 votes can reveal choices: suppressed in the report (PRODUCT notes 2.6).
 * **Open-vote meetings** (checkbox) publish flat-by-flat votes by design.
 * **Organizer controls the room.** Software cannot prove that an Attendance Officer checked a face. It records who claimed to, how, and when.
