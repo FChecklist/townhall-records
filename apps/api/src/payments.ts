@@ -72,7 +72,7 @@ export type PaidHook = (eventId: string, paymentId: string, via: string) => Prom
 export async function handleRazorpayWebhook(c: Ctx, raw: string, markPaid: PaidHook): Promise<{ result: string }> {
   const secret = c.env.RAZORPAY_WEBHOOK_SECRET; const sig = c.req.headers.get("x-razorpay-signature") ?? ""; const evId = c.req.headers.get("x-razorpay-event-id");
   if (!secret) throw err(404, "not_found", "Not found.");
-  if (!sig || !same(await hmacHex(secret, raw), sig)) { if (await bump(c, "badhook-log", c.ip, 20, 600)) await logHook(c, evId ? "bad:" + evId : null, null, 0, "bad signature"); // forged deliveries cannot fill the log throw err(401, "bad_signature", "Bad signature."); }
+  if (!sig || !same(await hmacHex(secret, raw), sig)) { if (await bump(c, "badhook-log", c.ip, 20, 600)) await logHook(c, evId ? "bad:" + evId : null, null, 0, "bad signature"); throw err(401, "bad_signature", "Bad signature."); }
   if (evId && (await c.db.prepare("SELECT 1 x FROM webhook_log WHERE rzp_event_id=?").bind(evId).first())) return { result: "duplicate" };
   let ev: any; try { ev = JSON.parse(raw); } catch { await logHook(c, evId, null, 1, "not json"); return { result: "ignored" }; }
   const name = String(ev?.event ?? ""); const pay = ev?.payload?.payment?.entity; const ref = ev?.payload?.refund?.entity; const at = (ev?.created_at ? Number(ev.created_at) * 1000 : c.now);
