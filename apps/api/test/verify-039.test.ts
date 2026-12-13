@@ -109,7 +109,7 @@ describe("0.3.9 audit F1: signing in after the report is published", () => {
   const entries = (h: H, eid: string) => h.count("SELECT COUNT(*) c FROM log_entries WHERE event_id=?", eid);
   test("staff request a code and sign in (no 500), nothing is added to the chain, known and unknown get the same answer", async () => {
     const h = await H.make(); const e = await closedWithOfficial(h); const n0 = entries(h, e.eid);
-    const k = await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid }, undefined, "1.2.3.4"), u = await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: "p_nobody00000000" }, undefined, "1.2.3.5");
+    const k = await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.org" }, undefined, "1.2.3.4"), u = await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: "p_nobody00000000" }, undefined, "1.2.3.5");
     expect(k.status).toBe(200); expect(u.status).toBe(200); expect(k.body).toEqual(u.body);
     const v = await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: h.codeFor("rajat.agarwal@example.org") }, undefined, "1.2.3.6"); expect(v.status).toBe(200);
     expect(entries(h, e.eid)).toBe(n0);
@@ -117,7 +117,7 @@ describe("0.3.9 audit F1: signing in after the report is published", () => {
   });
   test("a person appointed but never signed in before publication can sign in afterwards (terms and e-mail verification are not appended)", async () => {
     const h = await H.make(); const e = await closedWithOfficial(h, true); const n0 = entries(h, e.eid);
-    await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.hostPid }, undefined, "1.2.3.4");
+    await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.hostPid, email: HOSTP.email }, undefined, "1.2.3.4");
     const v = await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.hostPid, code: h.codeFor(HOSTP.email) }, undefined, "1.2.3.5"); expect(v.status).toBe(200);
     expect(entries(h, e.eid)).toBe(n0);
   });
@@ -128,7 +128,7 @@ describe("0.3.9 audit F1: signing in after the report is published", () => {
     expect(st.every((x) => x === 401)).toBe(true);
   });
   test("the console still signs in (it is not tied to an event)", async () => {
-    const h = await H.make(); await closedWithOfficial(h); await h.call("POST", "/api/super/request", {}, undefined, "3.3.3.3");
+    const h = await H.make(); await closedWithOfficial(h); await h.call("POST", "/api/super/request", { email: "owner@platform.example" }, undefined, "3.3.3.3");
     expect((await h.call("POST", "/api/super/verify", { code: h.codeFor("owner@platform.example") }, undefined, "3.3.3.4")).status).toBe(200);
   });
 });

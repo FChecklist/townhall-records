@@ -97,11 +97,11 @@ export async function rateLimit(c: Ctx, kind: string, value: string, limit: numb
 // An attempt is RESERVED first with one atomic upsert (parallel guesses each take their own slot; none can read a stale count) and given back only when the code was right.
 export interface AttemptToken { k: string; bucket: number; over?: boolean }
 export async function reserveAttempt(c: Ctx, kind: string, subject: string, limit: number, windowSec = 3600, soft = false): Promise<AttemptToken> {
-  const k = (await pepperHash(c.env, "fail:" + kind, subject)).slice(0, 32); const bucket = Math.floor(c.now / (windowSec * 1000));
+  // a TRUE sliding window: the window is cut into 6 parts and the last 6 parts are summed, so nothing can pass twice the limit at a boundary
+  const k = (await pepperHash(c.env, "fail:" + kind, subject)).slice(0, 32); const step = Math.max(60, Math.floor(windowSec / 6)); const bucket = Math.floor(c.now / (step * 1000));
   await c.db.prepare("INSERT INTO rate_limits(k,bucket,n) VALUES(?,?,1) ON CONFLICT(k,bucket) DO UPDATE SET n=n+1").bind(k, bucket).run();
-  const cur = await c.db.prepare("SELECT n FROM rate_limits WHERE k=? AND bucket=?").bind(k, bucket).first<{ n: number }>();
-  const prev = await c.db.prepare("SELECT n FROM rate_limits WHERE k=? AND bucket=?").bind(k, bucket - 1).first<{ n: number }>();
-  const over = (cur?.n ?? 0) + (prev?.n ?? 0) > limit;
+  const sum = await c.db.prepare("SELECT COALESCE(SUM(n),0) s FROM rate_limits WHERE k=? AND bucket>=? AND bucket<=?").bind(k, bucket - 5, bucket).first<{ s: number }>();
+  const over = (sum?.s ?? 0) > limit;
   if (over && !soft) throw err(429, "rate_limited", "Too many tries. Please wait a little and try again.", { retryAfterSec: windowSec });
   return { k, bucket, over };
 }

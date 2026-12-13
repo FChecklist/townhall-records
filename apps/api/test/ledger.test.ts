@@ -167,11 +167,12 @@ describe("0.3.9: payments on a closed or published event", () => {
     expect(r.status).toBe(200); expect(r.body).toMatchObject({ paid: false, status: "held_for_review" });
     expect((h.raw.query("SELECT status FROM payment_attempt").get() as any).status).toBe("created");
   });
-  test("no checkout on a closed event: the link view and the verify both answer 409", async () => {
+  test("no NEW checkout on a closed event (the link view answers 409); the reply of one that already happened is held", async () => {
     central(); const h = await live(); const e = await newEvent(h); const link = await h.call("POST", `/api/events/${e.eid}/pay-link`, {}, e.org); const t = link.body.payPath.replace("/pay/", "");
     h.raw.exec(`INSERT INTO event_status(event_id,status,log_seq,at_ms) VALUES('${e.eid}','closed',1,1)`);
     expect((await h.call("GET", `/api/pay/link/${t}`)).status).toBe(409);
-    expect((await h.call("POST", `/api/pay/link/${t}/verify`, { razorpay_order_id: "order_stub1", razorpay_payment_id: "pay_rzp1", razorpay_signature: "abcdefghij" })).body.error).toBe("event_closed");
+    const rv = await h.call("POST", `/api/pay/link/${t}/verify`, { razorpay_order_id: "order_stub1", razorpay_payment_id: "pay_rzp1", razorpay_signature: "abcdefghij" }); expect(rv.status).toBe(200); expect(rv.body).toMatchObject({ paid: false, status: "held_for_review" }); // a checkout that already happened is recorded as held, not answered with a 409
+    expect((h.raw.query("SELECT error_code FROM payment_attempt").get() as any).error_code).toBe("held_event_closed");
   });
 });
 

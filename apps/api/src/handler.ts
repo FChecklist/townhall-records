@@ -372,6 +372,11 @@ async function guardedVerify(c: Ctx, kind: string, subjectKey: string, a: Parame
 }
 /** True once the report is published: from then on the chain accepts only a few entry types (migrations 0004 and 0009), so sign-in bookkeeping is not appended (the request audit already records every sign-in). */
 const published = async (c: Ctx, eid: string) => !!(await c.db.prepare("SELECT 1 x FROM reports WHERE event_id=?").bind(eid).first());
+/** True when no attendance or sign-in bookkeeping may be written any more: the report is published, or the event is closed, cancelled or suspended. */
+const eventClosed = async (c: Ctx, eid: string) => { if (await published(c, eid)) return true; const es = await c.db.prepare("SELECT status FROM event_status WHERE event_id=? ORDER BY id DESC LIMIT 1").bind(eid).first<{ status: string }>(); return !!es && ["closed", "cancelled", "suspended"].includes(es.status); };
+const closedAttendance = () => err(409, "event_closed", "This event is closed, so attendance can no longer be marked.");
+/** A code mail that could not be sent must not leave the person without a working code: the earlier codes come back and the new one is dropped. */
+async function restoreCodes(c: Ctx, voidedIds: string[], newId: string) { try { for (const id of voidedIds) await c.db.prepare("UPDATE passcodes SET voided_ms=NULL WHERE id=?").bind(id).run(); await c.db.prepare("UPDATE passcodes SET voided_ms=? WHERE id=?").bind(c.now, newId).run(); } catch { /* best effort */ } }
 const mailDown = () => err(503, "mail_unavailable", "We cannot send e-mail right now. Please try again later.");
 async function issueLogin(c: Ctx, eid: string, pid: string, to: string, society: string): Promise<void> {
   if (!mailConfigured(c.env)) throw mailDown(); // 0.3.9: checked BEFORE any passcode or log entry is written
@@ -387,7 +392,7 @@ async function issueLogin(c: Ctx, eid: string, pid: string, to: string, society:
   if (!pub) { await tx.add("passcode_issued", { system: true }, { purpose: "login", subjectKind: "person", subject: pid, voided: voidedIds.length }); await tx.commit(); }
   const linkTok = randomHex(16); await kvSet(c, "ltok:" + codeRow.id, c.now + ":" + (await pepperHash(c.env, "ltok", linkTok))); // the link token is bound to THIS code and lives only in this e-mail
   const origin = (c.env.PUBLIC_ORIGIN ?? c.url.origin).replace(/\/+$/, "");
-  await sendMail(c, to, `Your ${BRAND} code`, `Your 6-digit code for ${society} is ${code}.\nIt works once and expires in 15 minutes. Never share it.\n\nOr tap this one-tap link on the phone or laptop where you want to work:\n${origin}/desk/#e=${eid}&p=${pid}&c=${code}&t=${linkTok}\n`);
+  try { await sendMail(c, to, `Your ${BRAND} code`, `Your 6-digit code for ${society} is ${code}.\nIt works once and expires in 15 minutes. Never share it.\n\nOr tap this one-tap link on the phone or laptop where you want to work:\n${origin}/desk/#e=${eid}&p=${pid}&c=${code}&t=${linkTok}\n`); } catch (e) { await restoreCodes(c, voidedIds, codeRow.id); throw e; }
 }
 route("POST", "/api/auth/request", async (c) => {
   const { eventId, personId } = c.body; const eid = str(eventId, "eventId", 10, 64), pid = str(personId, "personId", 3, 40);
@@ -396,7 +401,10 @@ route("POST", "/api/auth/request", async (c) => {
   if (!mailConfigured(c.env)) throw mailDown(); // same answer for every address: no account-existence oracle, nothing stored
   if (!(await mailQuotaLeft(c))) throw err(503, "mail_quota_reached", "We cannot send e-mail right now (daily limit reached). Please try again tomorrow."); // same answer, known or not, before anything is written
   const job = async () => { // in production this runs after the answer is sent, so a known and an unknown person are answered at the same speed
-    const known = await c.db.prepare("SELECT 1 x FROM people WHERE id=? AND event_id=?").bind(pid, eid).first();
+    // 0.3.9: a code is mailed ONLY when the person id AND the registered e-mail address match (the address is not public). The same work is done for every request, a mismatch costs no mail and no quota.
+    const em = typeof c.body.email === "string" ? c.body.email.trim().toLowerCase() : ""; const idx = await pepperHash(c.env, "email:" + eid, em);
+    const reg = await c.db.prepare("SELECT email_idx FROM private_contacts WHERE person_id=? AND event_id=?").bind(pid, eid).first<{ email_idx: string }>();
+    const known = em.length > 3 && !!reg && sameSecret(idx, reg.email_idx);
     if (known) { const ct = await contactOf(c, eid, pid); const tx = await Tx.load(c, eid); await issueLogin(c, eid, pid, ct.email, (await tx.st()).created?.society.name ?? "your society"); }
   };
   if (c.wait) c.wait(job().catch((e) => console.error("townhall: sign-in mail failed: " + String((e as any)?.code ?? e).slice(0, 80)))); else await job();
@@ -666,10 +674,10 @@ async function createPayment(c: Ctx, tx: Tx, st: EventState, pid: string, purpos
 }
 const payTokenFor = async (c: Ctx, paymentId: string) => paymentId + "." + (await pepperHash(c.env, "paylink", paymentId)).slice(0, 20);
 const payPathFor = async (c: Ctx, paymentId: string) => "/pay/" + (await payTokenFor(c, paymentId));
-async function payByToken(c: Ctx, token: string) {
+async function payByToken(c: Ctx, token: string, allowClosed = false) {
   const [paymentId, mac] = token.split("."); if (!paymentId || !mac || !paySame(mac, (await pepperHash(c.env, "paylink", paymentId)).slice(0, 20))) throw err(404, "no_link", "This payment link is not valid.");
   const row = await c.db.prepare("SELECT event_id, order_id FROM payments WHERE payment_id=? AND state='created'").bind(paymentId).first<{ event_id: string; order_id: string | null }>(); if (!row) throw err(404, "no_link", "This payment link is not valid.");
-  { const es = await c.db.prepare("SELECT status FROM event_status WHERE event_id=? ORDER BY id DESC LIMIT 1").bind(row.event_id).first<{ status: string }>(); if (es && ["closed", "cancelled", "suspended"].includes(es.status)) throw err(409, "event_closed", "This event is closed, so this payment can no longer be taken."); } // 0.3.9: no checkout on a closed event
+  { const es = await c.db.prepare("SELECT status FROM event_status WHERE event_id=? ORDER BY id DESC LIMIT 1").bind(row.event_id).first<{ status: string }>(); if (!allowClosed && es && ["closed", "cancelled", "suspended"].includes(es.status)) throw err(409, "event_closed", "This event is closed, so this payment can no longer be taken."); } // 0.3.9: no NEW checkout on a closed event; the reply of a checkout that already happened is still recorded (held)
   const tx = await Tx.load(c, row.event_id); const st = await tx.st(); const pay = st.payments.find((p) => p.paymentId === paymentId && p.state === "created"); if (!pay) throw err(404, "no_link", "This payment link is not valid.");
   return { paymentId, eventId: row.event_id, orderId: row.order_id, st, pay, paid: st.payments.some((p) => p.paymentId === paymentId && p.state === "paid") };
 }
@@ -819,7 +827,7 @@ route("GET", "/api/events/:id/verify/:flat", async (c, m) => {
 });
 /** The buyer's checkout came back: the central service checks the signature and asks Razorpay what really happened; the attempt is filed in ledger C and, if paid, the payment is marked paid. Anyone holding the link may call it. */
 route("POST", "/api/pay/link/:token/verify", async (c, m) => {
-  const p = await payByToken(c, m[1]!); await rateLimit(c, "payverify", p.paymentId, 30, 600);
+  const p = await payByToken(c, m[1]!, true); await rateLimit(c, "payverify", p.paymentId, 30, 600);
   const oid = str(c.body.razorpay_order_id, "order", 6, 60), pid2 = str(c.body.razorpay_payment_id, "payment", 6, 60), sig = str(c.body.razorpay_signature, "signature", 10, 200);
   const row = await c.db.prepare("SELECT order_id, txn_id FROM payments WHERE payment_id=? AND state='created'").bind(p.paymentId).first<{ order_id: string | null; txn_id: string | null }>();
   if (!row?.order_id || row.order_id !== oid) throw err(409, "wrong_order", "That payment belongs to a different order.");
@@ -829,7 +837,7 @@ route("POST", "/api/pay/link/:token/verify", async (c, m) => {
   // 0.3.9: "paid" is filed only AFTER the event accepted the payment. If it cannot (for example the report is already published) the attempt is filed as held for review, and Razorpay is not asked to retry.
   let settled = false, held = false, heldCode = "held_mark_failed"; if (amountOk) { try { await markPaid(c, p.eventId, p.paymentId, "central-verify"); settled = true; } catch (e5) { held = true; heldCode = e5 instanceof ApiError && e5.code === "event_closed" ? "held_event_closed" : "held_mark_failed"; } }
   await recordAttempt(c, { rzpPaymentId: pid2, rzpOrderId: oid, paymentId: p.paymentId, eventId: p.eventId, txnId: d.txn_id ?? row.txn_id, errorCode: held ? heldCode : d.paid && !amountOk ? "held_amount_mismatch" : null, status: d.paid ? (settled ? "paid" : "created") : d.status === "failed" ? "failed" : d.status === "authorized" ? "authorized" : "created", amountMinor: paidAmount ?? p.pay.amountMinor, currency: d.currency ? String(d.currency) : p.pay.currency, method: d.method ?? null, feeMinor: typeof d.fee_minor === "number" ? d.fee_minor : null, taxMinor: typeof d.tax_minor === "number" ? d.tax_minor : null, email: d.payer_email ?? null, atMs: c.now });
-  if (!settled && (held || (d.paid && !amountOk))) await alertOwner(c, p.eventId, p.paymentId, held ? `Payment ${p.paymentId} was captured (${heldCode}) and is held.` : `Payment ${p.paymentId} was captured with the wrong amount and is not marked paid.`);
+  if (!settled && (held || (d.paid && !amountOk))) await alertOwner(c, p.eventId, p.paymentId, held ? heldCode : "amount_mismatch", held ? `Payment ${p.paymentId} was captured (${heldCode}) and is held.` : `Payment ${p.paymentId} was captured with the wrong amount and is not marked paid.`);
   return json({ paid: settled, status: held ? "held_for_review" : d.paid && !amountOk ? "amount_not_confirmed" : d.status ?? null, txnId: d.txn_id ?? row.txn_id });
 });
 /** Ledger C for the owner: Bearer OWNER_LEDGER_KEY. ?month=YYYY-MM */
@@ -1178,7 +1186,7 @@ route("POST", "/api/internal/tick", async (c) => {
   if (!c.env.INTERNAL_SECRET || !sameSecret(c.req.headers.get("x-internal-secret"), c.env.INTERNAL_SECRET)) throw err(404, "not_found", "Not found.");
   const live = (await c.db.prepare("SELECT event_id FROM event_status s WHERE id=(SELECT MAX(id) FROM event_status WHERE event_id=s.event_id) AND status='live'").all<{ event_id: string }>()).results;
   { // prune counters that can no longer matter (windows: 60 s, 10 min, 1 h, 1 day; the bucket size tells them apart)
-    for (const [lo, hi, win] of [[0, 100_000, 86_400], [100_000, 1_200_000, 3_600], [1_200_000, 10_000_000, 600], [10_000_000, 1e12, 60]] as const) await c.db.prepare("DELETE FROM rate_limits WHERE bucket>=? AND bucket<? AND bucket < ?").bind(lo, hi, Math.floor(c.now / (win * 1000)) - (win === 3_600 ? 26 : 2)).run(); // hourly buckets also carry the sliding 24 hours
+    for (const [lo, hi, win] of [[0, 100_000, 86_400], [100_000, 1_200_000, 3_600], [1_200_000, 10_000_000, 600], [10_000_000, 1e12, 60]] as const) await c.db.prepare("DELETE FROM rate_limits WHERE bucket>=? AND bucket<? AND bucket < ?").bind(lo, hi, Math.floor(c.now / (win * 1000)) - (win === 3_600 ? 26 : win === 600 ? 8 : 2)).run(); // hourly buckets also carry the sliding 24 hours
     await c.db.prepare("DELETE FROM kv_state WHERE (k LIKE 'trip:%' OR k LIKE 'tripD:%' OR k LIKE 'alerted:%') AND CAST(v AS INTEGER) < ?").bind(c.now - 2 * 86_400_000).run();
     await c.db.prepare("DELETE FROM kv_state WHERE k LIKE 'ltok:%' AND CAST(substr(v,1,instr(v,':')-1) AS INTEGER) < ?").bind(c.now - 2 * 86_400_000).run();
   }
@@ -1254,6 +1262,7 @@ async function hsByToken(c: Ctx, token: string): Promise<Handshake> {
 }
 /** Marks the flat present (method: mutual code exchange), binds the voter's device, ends any earlier binding for the flat, hands the voter session over once. */
 async function hsComplete(c: Ctx, h: Handshake, monitorPid: string): Promise<void> {
+  if (await eventClosed(c, h.eventId)) throw closedAttendance();
   const tx = await Tx.load(c, h.eventId); const st = await tx.st(); const actor = ENTRY_ACTOR(st, monitorPid);
   const independent = !!st.people.get(monitorPid)?.roles.includes("attendance_officer");
   const key = (await subjectKey(c, h.eventId, "f:" + h.flatNo, true))!; const ct = await aesEncrypt(key, JSON.stringify({ attendee: h.attendeeName }), h.eventId + "|att|" + h.flatNo);
@@ -1312,7 +1321,7 @@ route("GET", "/api/h/:token", async (c, m) => {
   if (h.completedMs) { // the same link opened again after check-in: recognise the person and put them back where they left
     if (!byDevice && !byCookie) throw err(403, "not_recognised", "This link was used on another phone. Ask the Attendance Officer to link this phone.");
     const tx = await Tx.load(c, h.eventId); const st = await tx.st(); const token = randomHex(32);
-    await tx.add("session_resumed", { flat: h.flatNo }, { flatNo: h.flatNo, handshakeId: h.id, via: byDevice && byCookie ? "device_and_browser" : byDevice ? "device" : "browser_cookie", deviceChanged: !byDevice });
+    if (!(await published(c, h.eventId))) await tx.add("session_resumed", { flat: h.flatNo }, { flatNo: h.flatNo, handshakeId: h.id, via: byDevice && byCookie ? "device_and_browser" : byDevice ? "device" : "browser_cookie", deviceChanged: !byDevice });
     await tx.commit([
       c.db.prepare("UPDATE sessions SET expires_ms=? WHERE kind='voter' AND event_id=? AND flat_no=? AND expires_ms>?").bind(c.now, h.eventId, h.flatNo, c.now), // the earlier session ends: one live session per voter
       c.db.prepare("INSERT INTO sessions(token_hash,event_id,person_id,flat_no,kind,voter_kind,device_hash,ua_hash,browser_hash,created_ms,expires_ms) VALUES(?,?,NULL,?,'voter',?,?,?,?,?,?)").bind(await pepperHash(c.env, "session", token), h.eventId, h.flatNo, h.kind, devH, (await pepperHash(c.env, "ua", c.req.headers.get("user-agent") ?? "")).slice(0, 24), row?.browser_hash ?? bidH, c.now, c.now + VOTER_TTL),
@@ -1332,6 +1341,7 @@ route("GET", "/api/h/:token", async (c, m) => {
 });
 route("POST", "/api/h/:token/confirm", async (c, m) => {
   const h0 = await hsByToken(c, m[1]!); await rateLimit(c, "hs-voter", h0.id, 30, 600);
+  if (await eventClosed(c, h0.eventId)) throw closedAttendance(); // after close nothing about attendance can be recorded
   const tx = await Tx.load(c, h0.eventId); const st = await tx.st(); const needTerms = !st.terms.has("flat:" + h0.flatNo); if (needTerms) await requireTerms(c);
   const res = await voterConfirm(h0, c.now, c.env.PEPPER, typeof c.body.code === "string" ? c.body.code : "", await pepperHash(c.env, "dev", c.deviceId));
   await hsSave(c, res.h); if (!res.ok) { if (res.reason === "wrong_code" && res.h.triesVoter >= HANDSHAKE_MAX_TRIES) { await tx.add("passcode_locked", { system: true }, { purpose: "handshake", subjectKind: "flat", subject: h0.flatNo }); await tx.commit(); } throw hsError(res.reason); }
@@ -1576,9 +1586,11 @@ route("POST", "/api/super/request", async (c) => {
   await rateLimit(c, "super-req-ip", c.ip, 6, 600); await rateLimit(c, "super-req-ip-h", c.ip, 12, 3600); if (!(await bump(c, "super-req-all-h", await subjEpoch(c, "platform-super"), 60, 3600))) console.error("townhall: many console code requests"); // over everybody this is only an alert threshold; per-client caps refuse, and the owner has the break-glass route
   await checkTurnstile(c, c.body.turnstile); // with the keys set this never fails open; without them it is a deploy-gate item (CHANGELOG)
   if (c.env.SUPER_EMAIL && !mailConfigured(c.env)) throw mailDown();
+  // 0.3.9: the owner's e-mail address is the second factor: nothing is issued or mailed unless it is typed (compared in constant time); every other request gets the same neutral answer
+  { const given = typeof c.body.email === "string" ? c.body.email.trim().toLowerCase() : ""; const gh = await pepperHash(c.env, "super-email", given), wh = await pepperHash(c.env, "super-email", (c.env.SUPER_EMAIL ?? "").toLowerCase()); if (!c.env.SUPER_EMAIL || !given || !sameSecret(gh, wh)) return json({ sent: true }); }
   if (c.env.SUPER_EMAIL && !(await mailQuotaLeft(c, "owner"))) { console.error("townhall PLATFORM ALERT: the owner mail pool is used up; the live console code was left as it is"); return json({ sent: true }); } // BEFORE issuing: a live code is never voided unless a new one is really sent
   if (c.env.SUPER_EMAIL && !(await bump(c, "super-mail", await subjEpoch(c, "platform-super"), 1, 600))) return json({ sent: true }); // at most one code mail per 10 minutes whoever asks; the later asks are accepted silently
-  if (c.env.SUPER_EMAIL) { const { code } = await issuePasscode({ store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: "platform", purpose: "super_login", subject: "super", nowMs: c.now, ttlMs: LOGIN_TTL_MS, newId: () => newId("pc_") }); await sendMail(c, c.env.SUPER_EMAIL, "Console code", `Your console code is ${code}. It works once for 15 minutes.\n`, [], "owner").catch((e) => { if (e instanceof ApiError && e.code === "mail_unavailable") throw e; console.error("townhall PLATFORM ALERT: the console code could not be mailed (" + String((e as any)?.code ?? e).slice(0, 60) + ")"); }); }
+  if (c.env.SUPER_EMAIL) { const { code, voidedIds, row: sRow } = await issuePasscode({ store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: "platform", purpose: "super_login", subject: "super", nowMs: c.now, ttlMs: LOGIN_TTL_MS, newId: () => newId("pc_") }); await sendMail(c, c.env.SUPER_EMAIL, "Console code", `Your console code is ${code}. It works once for 15 minutes.\n`, [], "owner").catch(async (e) => { await restoreCodes(c, voidedIds, sRow.id); if (e instanceof ApiError && e.code === "mail_unavailable") throw e; console.error("townhall PLATFORM ALERT: the console code could not be mailed (" + String((e as any)?.code ?? e).slice(0, 60) + "); the earlier code was kept"); }); }
   return json({ sent: true });
 });
 route("POST", "/api/super/verify", async (c) => {
@@ -1654,7 +1666,7 @@ export async function handle(req: Request, env: Env, now = Date.now(), ctx?: { w
     const hit = routes.find((r) => r.method === req.method && r.re.test(url.pathname));
     if (!hit) throw err(404, "not_found", "Not found.");
     // 0.3.9: fail closed. Without PEPPER, MASTER_SECRET, SIGNING_KEY and INTERNAL_SECRET every route that needs them answers 503 (names are logged, never values).
-    if (!/^\/api\/(health|terms|schema|packs)(\/|$)/.test(url.pathname)) { const miss = missingSecrets(env); if (miss.length) { console.error("townhall: missing secrets: " + miss.join(",")); throw err(503, "not_configured", "This service is not available right now. Please try again later."); } if (env.TEST_MODE === "1" && env.RESEND_API_KEY) { console.error("townhall: TEST_MODE is on together with a real mail provider: refusing to run"); throw err(503, "not_configured", "This service is not available right now. Please try again later."); } }
+    if (!/^\/api\/(health|terms|schema|packs)(\/|$)/.test(url.pathname)) { const miss = missingSecrets(env); if (miss.length) { console.error("townhall: missing secrets: " + miss.join(",")); throw err(503, "not_configured", "This service is not available right now. Please try again later."); } if (env.TEST_MODE === "1" && (env.RESEND_API_KEY || /^https:\/\/(?!localhost|127\.|\[::1\])/i.test(env.PUBLIC_ORIGIN ?? ""))) { console.error("townhall: TEST_MODE is on together with a real mail provider: refusing to run"); throw err(503, "not_configured", "This service is not available right now. Please try again later."); } }
     const body = await readBody(req, url.pathname.endsWith("/roll/import") ? 9_000_000 : url.pathname.endsWith("/evidence") ? 400_000 : 65_536);
     const dev = req.headers.get("x-device-id") ?? (url.pathname === "/api/pay/webhook" && req.headers.get("x-razorpay-signature") ? "razorpay-forwarder-0001" : ""); // the webhook is HMAC-signed and has no browser: it needs no device id from the forwarder
     const c: Ctx = { req, env, db: env.DB, now, url, ip: (req.headers.get("cf-connecting-ip") ?? "local").slice(0, 64), body, deviceId: DEVICE_RE.test(dev) ? dev : "", bsid: /^[A-Za-z0-9_-]{8,64}$/.test(req.headers.get("x-browser-session") ?? "") ? req.headers.get("x-browser-session")! : "", bid: /(?:^|;\s*)tw_bid=([0-9a-f]{32})/.exec(req.headers.get("cookie") ?? "")?.[1] ?? "", client: sanitizeClient(req.headers.get("x-client-info")), cf: pickCf(req) };

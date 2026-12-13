@@ -93,11 +93,13 @@ function viewCode(e, p, notice, fresh) {
     busy(ev.currentTarget, () => signIn(e, p, code.value, false, () => viewCode(e, p), out));
   } }, t("Sign in"));
   let wait = 0;
+  const mail = h("input", { type: "email", autocomplete: "email", "aria-label": t("Your e-mail address"), "data-test": "resend-email", placeholder: t("Your e-mail address"), style: "max-width:260px" }); // 0.3.9: a new code is mailed only to the address the person was registered with
   const again = h("button", { class: "btn ghost", "data-test": "resend", onclick: (ev) => {
     out.replaceChildren();
     busy(ev.currentTarget, async () => {
       try {
-        await post("/api/auth/request", { eventId: e, personId: p, turnstile: await turnstileToken() });
+        if (!/.@./.test(mail.value)) { out.replaceChildren(note("bad", t("Type your e-mail address first."), t("It is the address the code is sent to."))); return; }
+        await post("/api/auth/request", { eventId: e, personId: p, email: mail.value.trim(), turnstile: await turnstileToken() });
         out.replaceChildren(note("ok", t("A new code is on its way."), t("Use the newest e-mail. The old code no longer works."), null));
       } catch (er) { out.replaceChildren(errorBox(er)); }
     });
@@ -106,7 +108,7 @@ function viewCode(e, p, notice, fresh) {
     notice ? note("warn", notice, null, null) : null,
     h("div", { class: "card center" }, h("div", { class: "eyebrow" }, t("Event ") + shortCode(e)), h("h2", null, t("Your 6-digit code")),
       fresh ? h("p", { class: "muted small" }, t("No code yet? Press \"Send me a new code\" first.")) : null,
-      code, h("div", { style: "margin-top:14px" }, go), out, h("div", { class: "row", style: "justify-content:center;margin-top:16px" }, again),
+      code, h("div", { style: "margin-top:14px" }, go), out, h("div", { class: "row", style: "justify-content:center;margin-top:16px" }, mail, again),
       h("p", { class: "muted small", style: "margin-top:16px" }, h("a", { href: "#", "data-test": "lost", onclick: (ev) => { ev.preventDefault(); store.del("desk_pending"); viewLanding(); } }, t("Lost the e-mail? Get a new link.")))));
   code.focus();
 }

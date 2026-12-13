@@ -7,7 +7,7 @@ const mailBody = (h: H, to: string) => (h.raw.query("SELECT body FROM mail_outbo
 describe("sign-in mail and lookup", () => {
   test("the code mail carries a one-tap link that holds event, person and the same code", async () => {
     const h = await H.make(); const e = await newEvent(h);
-    const r = await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, turnstile: "test-ok" }); expect(r.status).toBe(200);
+    const r = await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.org", turnstile: "test-ok" }); expect(r.status).toBe(200);
     const body = mailBody(h, ORG.email); const code = h.codeFor(ORG.email);
     expect(body).toContain(`/desk/#e=${e.eid}&p=${e.pid}&c=${code}`);
     const v = await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code }); expect(v.status).toBe(200); expect(v.body.token).toMatch(/^[0-9a-f]{64}$/);

@@ -40,7 +40,7 @@ describe("passcodes through the API", () => {
     const h = await H.make(); const e = await liveEvent(h);
     const c = await h.call("POST", `/api/events/${e.eid}/passcodes/voter`, { flatNo: "A-103" }, e.off.token);
     const asStaff = await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: c.body.code }); expect(asStaff.status).toBe(401);
-    await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, turnstile: "test-ok" });
+    await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.org", turnstile: "test-ok" });
     const loginCode = h.codeFor(ORG.email);
     const asVoter = await h.call("POST", "/api/vote/login", { eventId: e.eid, flatNo: "A-103", code: loginCode, turnstile: "test-ok" }); expect(asVoter.status).toBe(401);
   });
@@ -62,8 +62,8 @@ describe("passcodes through the API", () => {
   });
   test("login requests are rate limited per person, and need Turnstile", async () => {
     const h = await H.make({ TURNSTILE_SITE_KEY: "test-site-key", TURNSTILE_SECRET: "test-secret" }); const e = await newEvent(h);
-    expect((await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid })).status).toBe(403); // no Turnstile token
-    let last = 0; for (let i = 0; i < 7; i++) last = (await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, turnstile: "test-ok" }, undefined, "9.9.9.9")).status; // one client (the limit is per client since 0.3.9)
+    expect((await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.org" })).status).toBe(403); // no Turnstile token
+    let last = 0; for (let i = 0; i < 7; i++) last = (await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "rajat.agarwal@example.org", turnstile: "test-ok" }, undefined, "9.9.9.9")).status; // one client (the limit is per client since 0.3.9)
     expect(last).toBe(429);
   });
 });
@@ -266,7 +266,7 @@ describe("append-only database and tamper evidence", () => {
 });
 
 async function superLogin(h: H): Promise<string> {
-  await h.call("POST", "/api/super/request", {}); const code = h.codeFor("owner@platform.example");
+  await h.call("POST", "/api/super/request", { email: "owner@platform.example" }); const code = h.codeFor("owner@platform.example");
   const v = await h.call("POST", "/api/super/verify", { code }); if (v.status !== 200) throw new Error(v.text); return v.body.token;
 }
 
@@ -441,9 +441,9 @@ describe("platform: payments, mail quota, abuse limits, super console", () => {
     expect(h.count("SELECT COUNT(*) c FROM super_admin_actions")).toBe(1);
   });
   test("a wrong console code is refused and the console exists for the configured address only", async () => {
-    const h = await H.make(); await h.call("POST", "/api/super/request", {});
+    const h = await H.make(); await h.call("POST", "/api/super/request", { email: "owner@platform.example" });
     expect((await h.call("POST", "/api/super/verify", { code: "123456" })).status).toBe(401);
-    const h2 = await H.make({ SUPER_EMAIL: undefined }); await h2.call("POST", "/api/super/request", {}); expect((await h2.call("POST", "/api/super/verify", { code: "123456" })).status).toBe(401);
+    const h2 = await H.make({ SUPER_EMAIL: undefined }); await h2.call("POST", "/api/super/request", { email: "owner@platform.example" }); expect((await h2.call("POST", "/api/super/verify", { code: "123456" })).status).toBe(401);
   });
   test("the daily anchor adds a signed head to live events and needs the internal secret", async () => {
     const h = await H.make(); const e = await liveEvent(h);

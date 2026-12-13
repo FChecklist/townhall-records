@@ -245,3 +245,19 @@ describe("languages and step-by-step guides", () => {
   });
 });
 void ORG; void PRIVATE; void defaultBallotDesign; void buildReportModel; void DAY;
+
+describe("0.3.9 audit G: handshake links after the event is closed", () => {
+  test("a completed link reopened after close resumes without a 500 and without appending to the chain; confirming or starting one after close is a clear 409", async () => {
+    const h = await H.make(); const e = await liveEvent(h, { election: false });
+    h.device = OFFICER_DEV; const pending = await ok(h.call("POST", `/api/events/${e.eid}/handshakes`, { flatNo: "A-102", attendeeName: "Owner A-102" }, e.off.token));
+    h.device = VOTER_DEV; await ok(h.call("GET", `/api/h/${pending.body.token}`)); // opened before the close, never finished
+    const done = await checkIn(h, e, "A-101", VOTER2_DEV);
+    h.device = OFFICER_DEV; expect((await h.call("POST", `/api/events/${e.eid}/close`, {}, e.org)).status).toBe(200);
+    const n0 = h.count("SELECT COUNT(*) c FROM log_entries WHERE event_id=?", e.eid);
+    h.device = VOTER2_DEV; const re = await h.call("GET", `/api/h/${done.hs.token}`); expect(re.status).toBe(200); expect(re.body.resume).toBe(true);
+    h.device = VOTER_DEV; const cf = await h.call("POST", `/api/h/${pending.body.token}/confirm`, { code: pending.body.monitorCode }); expect(cf.status).toBe(409); expect(cf.body.error).toBe("event_closed");
+    h.device = OFFICER_DEV; const again = await h.call("POST", `/api/events/${e.eid}/handshakes/${pending.body.handshakeId}/confirm`, { code: "1234" }, e.off.token); expect(again.status).toBeGreaterThanOrEqual(400); expect(again.status).toBeLessThan(500);
+    const fresh = await h.call("POST", `/api/events/${e.eid}/handshakes`, { flatNo: "A-103", attendeeName: "Owner A-103" }, e.off.token); expect(fresh.status).toBeGreaterThanOrEqual(400); expect(fresh.status).toBeLessThan(500);
+    expect(h.count("SELECT COUNT(*) c FROM log_entries WHERE event_id=?", e.eid)).toBe(n0);
+  });
+});
