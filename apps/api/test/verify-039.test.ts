@@ -251,3 +251,38 @@ describe("audit AC2: free-text notice and wording", () => {
     const { NOT_PUBLISHED } = await import("../../../packages/engine/src/model"); expect(JSON.stringify(NOT_PUBLISHED)).toContain("Free text typed by staff");
   });
 });
+
+describe("audit AD: every text field that publishes free text is marked so the notice appears", () => {
+  // Fields that are NOT published as typed, each with the reason. Anything else that is a text box in a desk or owner asset must carry data-publishes.
+  const UNPUBLISHED: Record<string, string> = {
+    "flat-search": "search box", "rec-search": "search box", "attendee-name": "person field: stored and shown only in hidden form", "voter-number": "4-digit exchange number",
+    "scan-code": "paper code, not published", "code-proxy-ref": "holder reference stays in the private code row", "report-emails": "e-mail addresses, private",
+    "confirm-input": "4-digit confirmation", "shred-input": "4-digit confirmation", "erase-flat": "flat number", "res-note": "privacy resolution note: the log keeps only the action", "report-to": "e-mail addresses, private",
+    "replace-name": "person field (hidden form)", "flat-no": "flat number", "flat-name": "person field (hidden form)", "holder-flat": "flat number", "holder-name": "person field (hidden form)",
+    "pay-link-url": "a link", "public-link": "a link", "add-name": "person field (hidden form)", "off-name": "person field (hidden form)", "point-candidates": "candidate names are agenda text by design (consent rule, SECURITY.md)",
+    "lost-event": "event code", "code": "sign-in code", "owner-code": "sign-in code", "rec-id": "payment id, owner console only", "ledger-month": "month", "payer-name": "person field, private", "pf-event": "event code", "pf-name": "private request", "pf-details": "private request",
+    "clone-code": "event code", "org-name": "person field (hidden form)", "verify-code": "event code", "resume-link": "link", "officer-code": "4-digit number", "login-flat": "flat number", "login-code": "sign-in code", "lock-input": "4-digit number", "rc-input": "receipt",
+    "(none)": "no data-test: search or paste boxes on the public home and start pages",
+  };
+  test("scan every desk, owner, start and event asset for text boxes", async () => {
+    const { readdirSync, readFileSync } = await import("node:fs"); const { join } = await import("node:path"); const dir = join(import.meta.dir, "../public/assets");
+    const SKIP = new Set(["checkbox", "radio", "file", "hidden", "color", "range", "number", "email", "tel", "password", "search", "datetime-local", "date"]);
+    const missing: string[] = []; let seen = 0, marked = 0;
+    for (const f of readdirSync(dir).filter((x) => x.endsWith(".js"))) {
+      const text = readFileSync(join(dir, f), "utf8"); const re = /h\("(input|textarea)",\s*\{|\bti\(\{/g; const idx: number[] = []; let m: RegExpExecArray | null; const kinds: string[] = [];
+      while ((m = re.exec(text))) { idx.push(m.index); kinds.push(m[1] ?? "input"); }
+      idx.forEach((start, i) => {
+        const eol = text.indexOf("\n", start); const end = Math.min(i + 1 < idx.length ? idx[i + 1]! : text.length, eol < 0 ? text.length : eol); const seg = text.slice(start, end);
+        const ty = /type:\s*"([^"]+)"/.exec(seg)?.[1] ?? (kinds[i] === "textarea" ? "textarea" : "text"); if (SKIP.has(ty)) return;
+        const dt = /"data-test":\s*"([^"]*)"/.exec(seg)?.[1] || "(none)"; seen++;
+        if (seg.includes('"data-publishes"')) { marked++; return; }
+        const key = dt.endsWith("-") ? dt : dt; if (UNPUBLISHED[key]) return; missing.push(`${f}: ${dt}`);
+      });
+    }
+    expect(missing).toEqual([]); expect(marked).toBeGreaterThanOrEqual(30); expect(seen).toBeGreaterThan(marked);
+  });
+  test("the page enhancer exists and the notice text is one constant", async () => {
+    const { readFileSync } = await import("node:fs"); const { join } = await import("node:path"); const core = readFileSync(join(import.meta.dir, "../public/assets/core.js"), "utf8");
+    expect(core).toContain("[data-publishes]"); expect(core).toContain("FREE_TEXT_NOTE");
+  });
+});

@@ -76,7 +76,7 @@ Evidence: tests live in `apps/api/test/*.test.ts` and `packages/engine/test/*.te
 - [~] **NOT READ** (official sites blocked or not reached): see `docs/research/extra/*.COVERAGE.md` for the exact list. Every value needs a lawyer before reliance.
 
 ## 9. Attendance (the heart of credibility)
-- [x] the person shows proof; the Monitor sees the name in full on the WORKING screen, compares, ticks the boxes (proof seen, name matches, flat matches, person agreed, photo taken, person checked); it is hidden again the moment attendance is marked (`transparency`)
+- [x] the member is seen in person (ID or a known face); the Monitor sees the name in full on the WORKING screen, compares, ticks the boxes (proof seen, name matches, flat matches, person agreed, photo taken, person checked); it is hidden again the moment attendance is marked (`transparency`)
 - [x] 4-digit exchange: the person checks name, flat and status on their own phone; each side types the other's 4-digit number; 5 tries; 10 minutes; the two devices must differ (`offline`)
 - [x] an ID number, even its last digits, is never kept; the page says "ID (type) verified by <hidden name> (role), <date time>" and "Marked present by <hidden name> (role), <date time>" (`transparency`)
 - [x] optional photo with date, time, phone location and network location side by side; consent required; encrypted per flat; flags for missing/impossible/far/time-off place (`team`)

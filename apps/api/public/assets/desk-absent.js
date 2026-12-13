@@ -36,7 +36,7 @@ export function takeoverBanner(ctx) {
 export function absentCard(ctx, done, fail) {
   const m = ctx.model, mons = monitorsOf(m); if (!mons.length) return null;
   const tk = m.checkinTakeover, can = attendanceOpen(m);
-  const reason = h("input", { type: "text", maxlength: 160, placeholder: t("For example: the Monitor is ill and cannot come"), "data-test": "absent-reason", "aria-label": t("Why the Attendance Monitor cannot do the check-in") });
+  const reason = h("input", { type: "text", maxlength: 160, placeholder: t("For example: the Monitor is ill and cannot come"), "data-publishes": "1", "data-test": "absent-reason", "aria-label": t("Why the Attendance Monitor cannot do the check-in") });
   const out = h("div", { "data-test": "absent-result" });
   const need = () => { out.replaceChildren(); reason.classList.remove("err"); if (reason.value.trim().length < 3) { reason.classList.add("err"); out.replaceChildren(msg("bad", t("Please say why, in a few words."), t("The reason is written in the record."), null)); reason.focus(); return false; } return true; };
 

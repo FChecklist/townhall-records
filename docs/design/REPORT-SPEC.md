@@ -15,7 +15,7 @@ One public, non-editable, single self-contained HTML file per event publication.
      4 Rules and every rule's change history
      5 Notice check (required days, given days, met yes/no)
      6 Attendance by flat number (method used, mode); attendance verification line:
-         "Attendance was independently verified by N Attendance Officer(s)" OR "Attendance was not independently verified"
+         "Attendance was recorded by N Attendance Monitor(s), with the member present" OR "only partly recorded by Attendance Monitors" OR "not recorded by an Attendance Monitor"
      7 Quorum calculation
      8 Agenda and per-point results: weights, individual vote % (basis points shown as %), majority class, passed/not passed as computed; elections: counts only, no winner declared unless the pack says so
      9 Who voted (flat numbers) / open votes by flat where that option is on; receipt list per secret point

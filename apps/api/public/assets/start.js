@@ -64,7 +64,7 @@ const ti = (attrs) => h("input", { type: "text", autocomplete: "off", ...attrs }
 function stepKind() {
   const kindR = radios("kind", [{ value: "meeting", label: t("A meeting"), desc: t("Members discuss and vote on resolutions (yes / no / abstain).") }, { value: "election", label: t("An election"), desc: t("Members choose office-bearers or committee members.") }], S.kind, (v) => { S.kind = v; });
   const typeR = radios("etype", TYPES.map((k) => ({ value: k, label: t((TYPE_LABEL[k] || [k])[0]), desc: TYPE_LABEL[k] ? t(TYPE_LABEL[k][1]) : "" })), S.eventType, (v) => { if (!S.title || S.title === TYPE_TITLE[S.eventType]) { S.title = TYPE_TITLE[v] || ""; title.value = S.title; } S.eventType = v; });
-  const title = ti({ value: S.title, maxlength: 120, "data-test": "title", "aria-label": t("Title"), oninput: (e) => { S.title = e.target.value; } });
+  const title = ti({ value: S.title, maxlength: 120, "data-publishes": "1", "data-test": "title", "aria-label": t("Title"), oninput: (e) => { S.title = e.target.value; } });
   const code = ti({ value: S.cloneCode, placeholder: t("Paste the old event code or link"), "data-test": "clone-code", "aria-label": t("Old event code"), oninput: (e) => { S.cloneCode = e.target.value; } });
   const cloneOut = h("div", { "data-test": "clone-result" });
   const showClone = () => {
@@ -101,9 +101,9 @@ function stepKind() {
 
 function stepSociety() {
   const v = S.society;
-  const name = ti({ value: v.name, maxlength: 120, "data-test": "society-name", "aria-label": t("Society name"), oninput: (e) => { v.name = e.target.value; } });
-  const addr = h("textarea", { rows: 2, maxlength: 240, "data-test": "society-address", "aria-label": t("Address"), oninput: (e) => { v.address = e.target.value; } }, v.address);
-  const reg = ti({ value: v.registrationNo, maxlength: 60, "data-test": "society-reg", "aria-label": t("Registration number"), oninput: (e) => { v.registrationNo = e.target.value; } });
+  const name = ti({ value: v.name, maxlength: 120, "data-publishes": "1", "data-test": "society-name", "aria-label": t("Society name"), oninput: (e) => { v.name = e.target.value; } });
+  const addr = h("textarea", { rows: 2, maxlength: 240, "data-publishes": "1", "data-test": "society-address", "aria-label": t("Address"), oninput: (e) => { v.address = e.target.value; } }, v.address);
+  const reg = ti({ value: v.registrationNo, maxlength: 60, "data-publishes": "1", "data-test": "society-reg", "aria-label": t("Registration number"), oninput: (e) => { v.registrationNo = e.target.value; } });
   const kindR = radios("skind", KINDS.map(([val, lab, d]) => ({ value: val, label: lab, desc: t(d) })), v.kind, (x) => { v.kind = x; });
   const country = h("select", { "data-test": "country", "aria-label": t("Country"), onchange: (e) => { S.country = e.target.value; } }, COUNTRIES.map(([c, n]) => h("option", { value: c, selected: c === S.country }, n)));
   const node = h("div", null, h("h2", null, t("About your society")),
@@ -172,7 +172,7 @@ function stepRules() {
 
 const MILES = [["start", "The meeting starts", "When people begin to gather."], ["votingStart", "Voting opens", "When the first question can be voted on."], ["votingEnd", "Voting closes", "The last moment to vote."], ["end", "The meeting ends", "When you close the meeting."]];
 function stepWhen() {
-  const venue = ti({ value: S.venue, maxlength: 200, placeholder: t("Example: Clubhouse, Green Park Apartments"), "data-test": "venue", "aria-label": t("Venue"), oninput: (e) => { S.venue = e.target.value; } });
+  const venue = ti({ value: S.venue, maxlength: 200, placeholder: t("Example: Clubhouse, Green Park Apartments"), "data-publishes": "1", "data-test": "venue", "aria-label": t("Venue"), oninput: (e) => { S.venue = e.target.value; } });
   // The time zone comes BEFORE the four times (owner order, 2 Dec 2026). Changing it never touches the typed times: they stay as wall-clock text in S.times and are only turned into real moments in check().
   const zoneNote = () => (S.tz === browserTz ? t("The times below are in this time zone. This is the zone your device uses.") : t("The times below are in this time zone."));
   const zoneHint = h("span", { "data-test": "timezone-note" }, zoneNote());

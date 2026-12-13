@@ -60,8 +60,8 @@ function pointForm(ctx, u, cur, o) {
   const frozen = cur && cur.state !== "pending";
   const box = h("div");
   const kindR = radios("kind", Object.entries(KIND).map(([v, l]) => ({ value: v, label: t(l), disabled: !!cur && v !== cur.kind })), cur?.kind || "resolution", () => sync());
-  const title = h("input", { type: "text", value: cur?.title || "", maxlength: "200", "data-test": "point-title", "aria-label": t("Title of the point") });
-  const body = h("textarea", { rows: "3", maxlength: "4000", "data-test": "point-body", "aria-label": t("Details") }, cur?.body || "");
+  const title = h("input", { type: "text", value: cur?.title || "", maxlength: "200", "data-publishes": "1", "data-test": "point-title", "aria-label": t("Title of the point") });
+  const body = h("textarea", { rows: "3", maxlength: "4000", "data-publishes": "1", "data-test": "point-body", "aria-label": t("Details") }, cur?.body || "");
   const secretDefault = cur ? (cur.secret ? "secret" : "open") : (o.forceSecret || ctx.priv?.rules?.options?.secret_ballot ? "secret" : "open");
   const secretR = radios("secret", [
     { value: "secret", label: t("Secret ballot"), desc: t("Nobody can see how a flat voted. Only the totals are published. Printed ballots need this.") },
@@ -75,7 +75,7 @@ function pointForm(ctx, u, cur, o) {
   const maxIn = h("input", { type: "number", min: "1", max: "50", value: cur?.maxChoices ?? 1, "data-test": "point-max" });
   const minIn = h("input", { type: "number", min: "0", max: "50", value: cur?.minChoices ?? 1, "data-test": "point-min" });
   const fmtR = radios("format", FORMATS.map(([v, l, d]) => ({ value: v, label: t(l), desc: t(d) })), cur?.format || "single_post", () => sync());
-  const seats = h("textarea", { rows: "3", "data-test": "point-seats", "aria-label": t("Post names, one per line") }, (cur?.seats || []).join("\n"));
+  const seats = h("textarea", { rows: "3", "data-publishes": "1", "data-test": "point-seats", "aria-label": t("Post names, one per line") }, (cur?.seats || []).join("\n"));
   const topN = h("input", { type: "number", min: "1", max: "50", value: cur?.topN ?? 3, "data-test": "point-topn" });
   const secRes = h("div", null, field(t("How many votes are needed to pass?"), majR), abstain);
   const secEl = h("div", null,
@@ -126,8 +126,8 @@ function designer(ctx, u, cur, o) {
   const colsR = radios("columns", [{ value: "1", label: t("1 column") }, { value: "2", label: t("2 columns (wide screens only)") }], String(d.columns || 1), () => live());
   const orderR = radios("order", [{ value: "listed", label: t("As typed"), desc: t("Every voter sees the same order.") }, { value: "shuffled", label: t("Shuffled for each voter"), desc: t("Fair to candidates at the bottom of a list.") }], d.order || "listed", () => live());
   const accent = h("input", { type: "color", value: d.accent || "#1c2b3a", "data-test": "design-accent", "aria-label": t("Accent colour"), style: "width:80px;padding:2px", oninput: () => live() });
-  const dTitle = h("input", { type: "text", value: d.title || "", maxlength: "200", placeholder: cur.title, "data-test": "design-title", "aria-label": t("Heading on the ballot"), oninput: () => live() });
-  const dInstr = h("input", { type: "text", value: d.instruction || "", maxlength: "200", "data-test": "design-instruction", "aria-label": t("Extra line for voters"), oninput: () => live() });
+  const dTitle = h("input", { type: "text", value: d.title || "", maxlength: "200", placeholder: cur.title, "data-publishes": "1", "data-test": "design-title", "aria-label": t("Heading on the ballot"), oninput: () => live() });
+  const dInstr = h("input", { type: "text", value: d.instruction || "", maxlength: "200", "data-publishes": "1", "data-test": "design-instruction", "aria-label": t("Extra line for voters"), oninput: () => live() });
   const nums = checks("nums", [{ value: "n", label: t("Number the options 1, 2, 3 ...") }], d.showNumbers === false ? [] : ["n"], () => live());
   const sizeR = radios("size", [{ value: "large", label: t("Large tick boxes (easier on a phone)") }, { value: "normal", label: t("Normal tick boxes") }], d.size || "large", () => live());
   const phone = h("div", { "data-test": "phone-preview", style: "width:min(100%,340px);border:6px solid var(--deep);border-radius:26px;padding:14px;background:#fff;margin:0 auto" });

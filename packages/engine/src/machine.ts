@@ -14,7 +14,7 @@ const yes: Allowed = { ok: true };
 
 export const anyOfficer = (s: EventState) => currentRoles(s).some((p) => p.roles.includes("attendance_officer"));
 
-/** Who may do what. Organizer and Host have the same rights. An Attendance Officer does attendance and voter codes; if NO officer exists the Organizer/Host do them (the report then says attendance was not independently verified). */
+/** Who may do what. Organizer and Host have the same rights. An Attendance Officer does attendance and voter codes; if NO officer exists the Organizer/Host do them (the report then says attendance was not recorded by an Attendance Monitor). */
 export function canDo(s: EventState, pid: string | null, action: Action, ctx: { pointId?: string; adjourned?: boolean; nowMs?: number } = {}): Decision {
   const p = pid ? s.people.get(pid) : undefined;
   if (!p) return no("unknown_person", "You are not part of this event.");

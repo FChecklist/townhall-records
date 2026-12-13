@@ -16,9 +16,9 @@ const REASON_WORD = Object.fromEntries(REASONS.map(([key, label]) => [key, label
 /** Setup step 1: change the title and the main place until the meeting starts (PUT /basics). `act` is the setup wizard's save helper. */
 export function basicsCard(ctx, act) {
   const m = ctx.model, box = h("div"), frozen = m.status === "live" || m.status === "closed";
-  const title = h("input", { type: "text", value: m.title || "", maxlength: "160", disabled: frozen, "data-test": "basics-title", "aria-label": t("Title of the meeting") });
-  const venue = h("input", { type: "text", value: m.venue || "", maxlength: "200", disabled: frozen, "data-test": "basics-venue", "aria-label": t("Main place") });
-  const reason = h("input", { type: "text", maxlength: "200", disabled: frozen, placeholder: t("For example: the hall has changed"), "data-test": "basics-reason", "aria-label": t("Reason for the change") });
+  const title = h("input", { type: "text", value: m.title || "", maxlength: "160", disabled: frozen, "data-publishes": "1", "data-test": "basics-title", "aria-label": t("Title of the meeting") });
+  const venue = h("input", { type: "text", value: m.venue || "", maxlength: "200", disabled: frozen, "data-publishes": "1", "data-test": "basics-venue", "aria-label": t("Main place") });
+  const reason = h("input", { type: "text", maxlength: "200", disabled: frozen, placeholder: t("For example: the hall has changed"), "data-publishes": "1", "data-test": "basics-reason", "aria-label": t("Reason for the change") });
   const save = h("button", { class: "btn", "data-test": "basics-save", disabled: frozen, onclick: async () => {
     const ti = title.value.trim(), ve = venue.value.trim();
     if (ti.length < 3 || ve.length < 2) { box.replaceChildren(msg("bad", t("The title needs at least 3 letters and the place at least 2."), null, t("Fix the boxes and press the button again."))); return; }
@@ -40,7 +40,7 @@ export function basicsCard(ctx, act) {
 export function removePointDialog(ctx, p) {
   const out_ = ctx.model.status !== "setup"; // the notice has gone out
   return new Promise((done) => {
-    const why = h("input", { type: "text", maxlength: "200", placeholder: out_ ? t("For example: the committee dropped this item") : t("For example: this item is already dealt with"), "data-test": "point-remove-reason", "aria-label": out_ ? t("Reason for withdrawing this point") : t("Reason for removing this point") });
+    const why = h("input", { type: "text", maxlength: "200", placeholder: out_ ? t("For example: the committee dropped this item") : t("For example: this item is already dealt with"), "data-publishes": "1", "data-test": "point-remove-reason", "aria-label": out_ ? t("Reason for withdrawing this point") : t("Reason for removing this point") });
     const out = h("div");
     let dlg = null;
     const yes = h("button", { class: "btn", "data-test": "point-remove-yes", onclick: async () => {

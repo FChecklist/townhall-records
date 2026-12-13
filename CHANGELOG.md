@@ -36,6 +36,13 @@ Second round (coordinator audit A on c95a3c1, 13 Dec 2026):
 - Not changed: free-text fields of an official (designation, authority, note, group label) are published as typed; the Organizer must not type a name there.
 - Weak static-wiring tests were replaced by behaviour tests.
 
+Thirty-first round (coordinator audit AD1, 14 Dec 2026):
+- "ID checked" in the chronology is now "ID seen" (lifecycle.ts), so the page no longer contradicts the check-in table. A repo-wide search (engine, apps, scripts, docs) for "ID checked", "ID verified", "verified the ID", "Who verified", "shows proof" and "independently verified" was done: fixed in scripts/make-rules-doc.ts (generated rules document), docs/design/REPORT-SPEC.md, docs/MASTER-CHECKLIST.md, the machine.ts comment and the mutation E31 in scripts/mutations.json (its find text pointed at the old line). Left on purpose: docs/evidence/MUTATIONS-*.md (dated evidence of past runs), the site pages under site/ (separate site track 0.8.3; "second proof" in make-site.ts is about paper ballots), and sealed reports.
+- Free text, systematically: every text box in the assets whose text is published (about 35) now carries data-publishes, and a small observer in core.js shows the notice under any such box that does not already show it, including boxes inside dialogs. A test scans all assets and fails for any text box that is neither marked nor on an explicit allow-list with a reason (search boxes, codes, person fields, links, private requests, candidate names).
+- The forbidden-name scan matches whole words in the text itself (no stripping of long tokens): "Neha_Gupta_Attendance_2026" is now found, a name inside a random signature is still not.
+- checkinNote decides from one shared constant for the line's variant, not from a separate string.
+- Owner items unchanged: Hindi for the notice; the unrelated Hindi lines still need a native read.
+
 Thirtieth round (coordinator audit AC2, 14 Dec 2026):
 - Free text: every staff screen that takes text which is published as typed (agenda and point titles, reasons to withdraw, close, postpone or cancel, officials' designation and authority, custom-rule names, the new title when postponing) now shows "What you type here is published in the record. Please do not put people's full names or personal details in it." The public "what is hidden" text says person fields are partly hidden and that free text is shown as typed. Documented in SECURITY.md and THREAT-MODEL.md. Not done (not cheap): masking names in free text. HINDI for the notice is not drafted: owner list (native read).
 - The 600,000-character photo body limit now needs a well-formed Bearer token (at least 16 characters); anything else gets the 64 KB limit.

@@ -70,7 +70,7 @@ function eventsTable(evs, out) {
 }
 
 function suspendForm(e, out) {
-  const reason = h("textarea", { rows: 2, maxlength: 300, "aria-label": t("Reason"), "data-test": "suspend-reason" }); const box = h("div");
+  const reason = h("textarea", { rows: 2, maxlength: 300, "aria-label": t("Reason"), "data-publishes": "1", "data-test": "suspend-reason" }); const box = h("div");
   const go = h("button", { class: "btn", "data-test": "suspend-go", onclick: () => busy(go, async () => {
     if (reason.value.trim().length < 5) { mount(box, msg("warn", t("Type a reason of a few words."))); return; }
     if (!(await confirmBox(t("Suspend this event?"), t("It cannot start while suspended. The reason is written on the event's public record."), t("Suspend"), t("Cancel")))) return;
@@ -83,7 +83,7 @@ function suspendForm(e, out) {
 }
 
 function auditForm(e, out) {
-  const reason = h("input", { type: "text", maxlength: 300, "aria-label": t("Reason"), "data-test": "audit-reason" }); const res = h("div", { "data-test": "audit-result" });
+  const reason = h("input", { type: "text", maxlength: 300, "aria-label": t("Reason"), "data-publishes": "1", "data-test": "audit-reason" }); const res = h("div", { "data-test": "audit-result" });
   const go = h("button", { class: "btn", "data-test": "audit-go", onclick: () => busy(go, async () => {
     const r = reason.value.trim(); if (r.length < 5) { mount(res, msg("warn", t("Type a reason of a few words."))); return; }
     try {
@@ -110,7 +110,7 @@ function paymentsTable(list) {
 }
 
 function reconcileCard() {
-  const pid = h("input", { type: "text", maxlength: 40, "data-test": "rec-id" }), note = h("input", { type: "text", maxlength: 300, "data-test": "rec-note" }); const box = h("div");
+  const pid = h("input", { type: "text", maxlength: 40, "data-test": "rec-id" }), note = h("input", { type: "text", maxlength: 300, "data-publishes": "1", "data-test": "rec-note" }); const box = h("div");
   const go = h("button", { class: "btn", "data-test": "rec-go", onclick: () => busy(go, async () => {
     if (pid.value.trim().length < 3 || note.value.trim().length < 3) { mount(box, msg("warn", t("Fill both boxes."))); return; }
     try { await post("/api/super/payments/reconcile", { paymentId: pid.value.trim(), note: note.value.trim() }, tok()); mount(box, msg("ok", t("Marked as reconciled."))); pid.value = ""; note.value = ""; } catch (e) { mount(box, errorBox(e)); }

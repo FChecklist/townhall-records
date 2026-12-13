@@ -62,10 +62,10 @@ function step1({ ctx, act, next }) { // eslint-disable-line
   const tz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { return ""; } })();
   const rows = MILESTONES.map(([k, label]) => {
     const dt = h("input", { type: "datetime-local", value: sc[k]?.atMs ? toLocal(sc[k].atMs) : "", "data-test": "sched-" + k, "aria-label": t(label) });
-    const pl = h("input", { type: "text", value: sc[k]?.place || "", maxlength: "120", "data-test": "place-" + k, "aria-label": t(label) + " - " + t("place") });
+    const pl = h("input", { type: "text", value: sc[k]?.place || "", maxlength: "120", "data-publishes": "1", "data-test": "place-" + k, "aria-label": t(label) + " - " + t("place") });
     return { k, label, dt, pl };
   });
-  const reason = h("input", { type: "text", maxlength: "300", placeholder: t("For example: the hall is booked for Sunday"), "data-test": "sched-reason", "aria-label": t("Reason for the change") });
+  const reason = h("input", { type: "text", maxlength: "300", placeholder: t("For example: the hall is booked for Sunday"), "data-publishes": "1", "data-test": "sched-reason", "aria-label": t("Reason for the change") });
   const changed = () => rows.some((r) => fromLocal(r.dt.value) !== Math.floor((sc[r.k]?.atMs || 0) / 60000) * 60000 || r.pl.value.trim() !== (sc[r.k]?.place || ""));
   const save = h("button", { class: "btn gold big", "data-test": "step1-save", onclick: async () => {
     if (!changed()) return next();
@@ -109,7 +109,7 @@ async function step2({ ctx, act, next, S }) {
       d.help || needs ? h("div", { class: "hint" }, needs ? t("The law pack for your place does not fix this. Type the number from your society's bye-laws. ") + (d.help ? t(d.help) : "") : t(d.help)) : null, ctl);
   };
   const main = defs.filter((d) => d.required || rules.params?.[d.id] != null), more = defs.filter((d) => !main.includes(d));
-  const reason = h("input", { type: "text", maxlength: "300", placeholder: t("For example: bye-law 12 says 35 percent"), "data-test": "rules-reason", "aria-label": t("Reason for changing the rules") });
+  const reason = h("input", { type: "text", maxlength: "300", placeholder: t("For example: bye-law 12 says 35 percent"), "data-publishes": "1", "data-test": "rules-reason", "aria-label": t("Reason for changing the rules") });
 
   // ---- options (tick boxes). Locked by law: ticked or empty, grey, with the law's reason.
   const free = odefs.filter((o) => !locked[o.key]);
@@ -119,7 +119,7 @@ async function step2({ ctx, act, next, S }) {
   const decideR = decide.map((o) => ({ o, r: radios("d_" + o.key, [{ value: "y", label: t("Yes") }, { value: "n", label: t("No") }], undefined) }));
   const lockedRows = Object.entries(locked).map(([key, l]) => {
     const od = odefs.find((o) => o.key === key); const form = h("div", { class: "hidden card tint" });
-    const decl = h("textarea", { rows: "3", maxlength: "500", "data-test": "override-decl-" + key, "aria-label": t("Declaration") });
+    const decl = h("textarea", { rows: "3", maxlength: "500", "data-publishes": "1", "data-test": "override-decl-" + key, "aria-label": t("Declaration") });
     const valR = radios("ov_" + key, [{ value: "y", label: t("Ticked (yes)") }, { value: "n", label: t("Not ticked (no)") }], l.value ? "n" : "y");
     const obox = h("div");
     const send = h("button", { class: "btn", "data-test": "override-send-" + key, onclick: async () => {
@@ -133,11 +133,11 @@ async function step2({ ctx, act, next, S }) {
 
   // ---- own rules
   const custom = ctx.model.customRules || [];
-  const cTitle = h("input", { type: "text", maxlength: "80", "data-test": "custom-title", "aria-label": t("Name of the rule") });
+  const cTitle = h("input", { type: "text", maxlength: "80", "data-publishes": "1", "data-test": "custom-title", "aria-label": t("Name of the rule") });
   const cKind = radios("ckind", [{ value: "text", label: t("Words") }, { value: "number", label: t("A number") }, { value: "yes_no", label: t("Yes or no") }], "text", () => syncC());
-  const cVal = h("input", { type: "text", "data-test": "custom-value", "aria-label": t("Value") });
+  const cVal = h("input", { type: "text", "data-publishes": "1", "data-test": "custom-value", "aria-label": t("Value") });
   const cYes = radios("cyes", [{ value: "y", label: t("Yes") }, { value: "n", label: t("No") }], "y");
-  const cNote = h("input", { type: "text", maxlength: "200", "data-test": "custom-note", "aria-label": t("Note") });
+  const cNote = h("input", { type: "text", maxlength: "200", "data-publishes": "1", "data-test": "custom-note", "aria-label": t("Note") });
   const cbox = h("div");
   function syncC() { const k = cKind.value(); cVal.classList.toggle("hidden", k === "yes_no"); cYes.classList.toggle("hidden", k !== "yes_no"); cVal.type = k === "number" ? "number" : "text"; }
   const cAdd = h("button", { class: "btn", "data-test": "custom-add", onclick: async () => {
@@ -221,7 +221,7 @@ function step3({ ctx, act, next, S, redraw }) {
   const wt = h("input", { type: "number", min: "1", value: "1", "data-test": "flat-weight", "aria-label": t("Vote weight") });
   const elig = checks("elig", [{ value: "y", label: t("This flat can vote") }], ["y"]);
   const nm = h("input", { type: "text", maxlength: "80", "data-test": "flat-name", "aria-label": t("Name of the holder") });
-  const rs = h("input", { type: "text", maxlength: "300", "data-test": "flat-reason", "aria-label": t("Reason") });
+  const rs = h("input", { type: "text", maxlength: "300", "data-publishes": "1", "data-test": "flat-reason", "aria-label": t("Reason") });
   const wrapW = field(t("Vote weight"), wt, t("1 means one flat, one vote.")), wrapE = elig, wrapN = field(t("Name of the holder (optional, kept private)"), nm);
   function syncM() { const o = op.value(); wrapW.classList.toggle("hidden", o === "remove"); wrapE.classList.toggle("hidden", o === "remove"); wrapN.classList.toggle("hidden", o !== "add"); }
   const mgo = h("button", { class: "btn", "data-test": "flat-go", onclick: async () => {
@@ -255,7 +255,7 @@ function previewCard(ctx, S, act, redraw, ubox) {
   const { pv, b64, name } = S.imp; const box = h("div");
   const list = (arr, max = 30) => arr.slice(0, max).join(", ") + (arr.length > max ? ` ... ${t("and")} ${arr.length - max} ${t("more")}` : "");
   const weights = pv.rows.filter((r) => r.eligible).map((r) => r.weight); const unique = pv.ok && ctx.priv.rules?.options?.weightage && weights.some((w) => weights.filter((x) => x === w).length === 1) && weights.length > 2;
-  const reason = h("input", { type: "text", maxlength: "300", placeholder: t("For example: two flats changed hands"), "data-test": "roll-reason", "aria-label": t("Reason for replacing the list") });
+  const reason = h("input", { type: "text", maxlength: "300", placeholder: t("For example: two flats changed hands"), "data-publishes": "1", "data-test": "roll-reason", "aria-label": t("Reason for replacing the list") });
   const again = h("button", { class: "btn ghost", "data-test": "roll-again", onclick: () => { S.imp = null; redraw(); } }, t("Choose a different file"));
   const confirm = h("button", { class: "btn gold big", "data-test": "roll-confirm", disabled: !pv.ok, onclick: async () => {
     if (pv.replacesExisting && reason.value.trim().length < 5) { box.replaceChildren(msg("bad", t("This replaces the list you already have."), null, t("Type why, at least 5 letters, in the Reason box."))); reason.classList.add("err"); reason.focus(); return; }

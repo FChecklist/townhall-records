@@ -89,7 +89,7 @@ export function describeAction(type: string, p: any): string {
       case "point_opened": return "Opened a point for voting";
       case "point_closed": return "Closed a point";
       case "point_extended": return "Extended the voting time";
-      case "attendance_marked": return `Marked flat ${n(p.flatNo)} ${p.present === false ? "NOT present" : "present"}${p.docType ? ", ID checked (" + n(p.docType) + ")" : ""}`;
+      case "attendance_marked": return `Marked flat ${n(p.flatNo)} ${p.present === false ? "NOT present" : "present"}${p.docType ? ", ID seen (" + n(p.docType) + ")" : ""}`;
       case "evidence_filed": return `Took the attendance photo of flat ${n(p.flatNo)}`;
       case "payment_state": return `Payment ${n(p.state)}`;
       case "event_postponed": return `Postponed the event (${p.phase === "before_start" ? "before" : "after"} the start time, fee ${p.feeMinor || 0})`;

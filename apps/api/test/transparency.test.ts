@@ -53,7 +53,7 @@ describe("who verified the ID and who marked the attendance, with role, date and
     expect(h.raw.query("SELECT doc_last4, doc_type FROM attendance WHERE flat_no='A-101'").get()).toEqual({ doc_last4: null, doc_type: "Aadhaar card" });
     expect(page).toContain("Who did what, and when"); const m = (await h.call("GET", `/api/events/${e.eid}`)).body.model;
     const mine = m.accountability.filter((a: any) => a.who === "Sun****** Ver******"); expect(mine.length).toBeGreaterThanOrEqual(2);
-    expect(mine.some((a: any) => /Marked flat A-101 present, ID checked \(Aadhaar card\)/.test(a.what))).toBe(true); expect(mine.every((a: any) => a.role === "Attendance Monitor" && a.ts > 0)).toBe(true);
+    expect(mine.some((a: any) => /Marked flat A-101 present, ID seen \(Aadhaar card\)/.test(a.what))).toBe(true); expect(mine.every((a: any) => a.role === "Attendance Monitor" && a.ts > 0)).toBe(true);
     expect(m.accountability.some((a: any) => a.who === "Raj****** Aga******" && a.role === "Organizer" && /Started the event/.test(a.what))).toBe(true);
   });
 });

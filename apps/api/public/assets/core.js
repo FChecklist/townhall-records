@@ -181,6 +181,11 @@ export function checks(name, opts, values, onchange) {
 }
 /** audit AC2: shown wherever staff type free text that is published as typed. */
 export const FREE_TEXT_NOTE = "What you type here is published in the record. Please do not put people's full names or personal details in it.";
+/** audit AD: any element marked data-publishes (a field whose text goes into the public record) gets the notice under it, unless its wrapper already shows it. */
+if (typeof MutationObserver !== "undefined" && typeof document !== "undefined") {
+  const addNotes = () => { for (const el of document.querySelectorAll("[data-publishes]")) { if (el.dataset.noted) continue; el.dataset.noted = "1"; const wrap = el.parentElement; if (wrap && wrap.textContent.includes(t(FREE_TEXT_NOTE))) continue; const p = document.createElement("p"); p.className = "fine free-note"; p.textContent = t(FREE_TEXT_NOTE); el.insertAdjacentElement("afterend", p); } };
+  new MutationObserver(addNotes).observe(document.documentElement, { childList: true, subtree: true });
+}
 export function field(label, input, hint) { return h("div", null, h("label", { class: "f" }, label), hint ? h("div", { class: "hint" }, hint) : null, input); }
 /** Numbered step bar. steps = [{title, state}] state: done|cur|todo */
 export function stepBar(steps, onpick) {

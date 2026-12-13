@@ -71,11 +71,11 @@ export async function render(ctx, el) {
     function s1() {
       const postpone = E.choice === "postpone"; const kind = m.kind || "meeting"; const slot = h("div");
       const rs = checks("end-reasons", o.reasons.map((x) => ({ value: x.id, label: t(x.label) })), E.codes, (v) => { E.codes = v; }); rs.setAttribute("data-test", "end-reasons");
-      const other = h("textarea", { rows: 3, maxlength: 400, "data-test": "end-reason-text", "aria-label": t("Other details"), placeholder: t("Write a short reason in plain words. No phone numbers or e-mail addresses."), value: E.other, oninput: () => { E.other = other.value; } });
+      const other = h("textarea", { rows: 3, maxlength: 400, "data-publishes": "1", "data-test": "end-reason-text", "aria-label": t("Other details"), placeholder: t("Write a short reason in plain words. No phone numbers or e-mail addresses."), value: E.other, oninput: () => { E.other = other.value; } });
       const inputs = {}, places = {};
       const mk = postpone ? MILES.map((k) => {
         const i = h("input", { type: "datetime-local", "data-test": "new-" + k, value: E.sched[k] || "", "aria-label": t(milestoneLabel(kind, k)) });
-        const pl = h("input", { type: "text", "data-test": "new-place-" + k, value: E.places[k] ?? m.schedule?.[k]?.place ?? "", "aria-label": t(milestoneLabel(kind, k)) + " - " + t("place"), maxlength: 200 });
+        const pl = h("input", { type: "text", "data-publishes": "1", "data-test": "new-place-" + k, value: E.places[k] ?? m.schedule?.[k]?.place ?? "", "aria-label": t(milestoneLabel(kind, k)) + " - " + t("place"), maxlength: 200 });
         inputs[k] = i; places[k] = pl;
         if (k === "start") i.addEventListener("change", () => { for (const [j, hrs] of [["votingStart", 0], ["votingEnd", 2], ["end", 3]]) if (!inputs[j].value) inputs[j].value = addHours(i.value, hrs); });
         return h("div", { class: "card tint" }, h("b", null, t(milestoneLabel(kind, k))), h("div", { class: "grid g2" }, field(t("Date and time"), i), field(t("Place"), pl)));
@@ -152,7 +152,7 @@ export async function render(ctx, el) {
 
   // ------------------------------------------------------------ 3. recreate
   async function secRecreate() {
-    const title = h("input", { type: "text", "data-test": "rc-title", value: m.title || "", maxlength: 200 }), venue = h("input", { type: "text", "data-test": "rc-place", value: m.venue || "", maxlength: 200 }), when = h("input", { type: "datetime-local", "data-test": "rc-when" });
+    const title = h("input", { type: "text", "data-publishes": "1", "data-test": "rc-title", value: m.title || "", maxlength: 200 }), venue = h("input", { type: "text", "data-publishes": "1", "data-test": "rc-place", value: m.venue || "", maxlength: 200 }), when = h("input", { type: "datetime-local", "data-test": "rc-when" });
     const priv = h("input", { type: "checkbox", checked: true, "data-test": "rc-private" }), agree = h("input", { type: "checkbox", "data-test": "rc-agree", checked: true }); const slot = h("div"), why = h("div", { class: "why-off" }); // Hidden by owner order (10 Dec 2026): pre-ticked and hidden. Do not unhide until the owner approves.
     let tm = null; try { tm = await get("/api/terms"); } catch { /* shown below */ }
     const go = h("button", { class: "btn big", "data-test": "rc-go", onclick: () => busy(go, async () => {
@@ -179,7 +179,7 @@ export async function render(ctx, el) {
     // erase one person or flat
     const kindR = radios("erase-kind", [{ value: "person", label: t("A team member") }, { value: "flat", label: t("A flat (name and photos taken at check-in)") }], "person", () => sw());
     const people = (m.people || []); const pick = h("select", { "data-test": "erase-person", "aria-label": t("Person") }, people.map((p) => h("option", { value: p.pid }, p.maskedName + " (" + (p.roles || []).join(", ") + ")")));
-    const flat = h("input", { type: "text", "data-test": "erase-flat", placeholder: t("for example A-101"), maxlength: 24 }); const reason = h("textarea", { rows: 2, maxlength: 300, "data-test": "erase-reason", placeholder: t("Why? For example: the person asked us to erase their details.") });
+    const flat = h("input", { type: "text", "data-test": "erase-flat", placeholder: t("for example A-101"), maxlength: 24 }); const reason = h("textarea", { rows: 2, maxlength: 300, "data-publishes": "1", "data-test": "erase-reason", placeholder: t("Why? For example: the person asked us to erase their details.") });
     const pw = field(t("Which person"), pick), fw = field(t("Flat number"), flat); const slot = h("div");
     const sw = () => { const k = kindR.value(); pw.classList.toggle("hidden", k !== "person"); fw.classList.toggle("hidden", k !== "flat"); }; sw();
     const go = h("button", { class: "btn wine", "data-test": "erase-go", onclick: () => busy(go, async () => {

@@ -174,7 +174,7 @@ function pointCard(ctx, m, p) {
     if (papersOf(p.pointId).length) parts.push(paperSummary(p));
     if (!p.secret && !p.countsHidden && p.tally) parts.push(h("p", { class: "small" }, p.tally.options.map((o) => `${(p.labels && p.labels[o.option]) || o.option}: ${o.count}`).join("  ·  ")));
     else parts.push(h("p", { class: "small muted" }, t("The counts stay hidden until voting closes.")));
-    const reason = h("input", { type: "text", maxlength: 200, placeholder: t("Why extend? (shown in the public record)"), "data-test": "extend-reason-" + p.pointId, "aria-label": t("Reason for extending") });
+    const reason = h("input", { type: "text", maxlength: 200, placeholder: t("Why extend? (shown in the public record)"), "data-publishes": "1", "data-test": "extend-reason-" + p.pointId, "aria-label": t("Reason for extending") });
     const ext = h("button", { class: "btn ghost", "data-test": "extend-" + p.pointId, onclick: async () => {
       if (reason.value.trim().length < 3) { reason.classList.add("err"); slot.replaceChildren(msg("bad", t("Type a short reason first."), t("It is shown on the public record."), null)); return; }
       await act(ext, slot, ctx, () => ctx.call.post(`/points/${p.pointId}/extend`, { reason: reason.value.trim() }), t("Voting was extended."));

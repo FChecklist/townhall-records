@@ -228,6 +228,7 @@ describe("the public page / report", () => {
     expect(scanPublic("sig AAAAneHaAAAAAAAAAAAAAAAAAAAA end", { forbidden: ["Neha"] })).toEqual([]);
     expect(scanPublic("hello Neha Gupta", { forbidden: ["Neha"] }).map((f) => f.kind)).toEqual(["forbidden"]);
     expect(scanPublic("Nehal is a different word", { forbidden: ["Neha"] })).toEqual([]);
+    expect(scanPublic("Neha_Gupta_Attendance_2026", { forbidden: ["Neha"] }).map((f) => f.kind)).toEqual(["forbidden"]);
   });
   test("provenance: who appointed whom is a tree rooted at the Organizer", async () => {
     const s = await Scenario.create();

@@ -272,10 +272,10 @@
  {
   "id": "E31",
   "scope": "engine",
-  "claim": "report shows 'not independently verified' with zero officers",
+  "claim": "report shows 'not recorded by an Attendance Monitor' with zero officers",
   "file": "packages/engine/src/model.ts",
-  "find": ": \"Attendance was not independently verified.\";",
-  "replace": ": \"Attendance was independently verified.\";",
+  "find": ": \"Attendance was not recorded by an Attendance Monitor.\";",
+  "replace": ": \"Attendance was recorded by an Attendance Monitor.\";",
   "test": "packages/engine/test/machine.test.ts"
  },
  {
