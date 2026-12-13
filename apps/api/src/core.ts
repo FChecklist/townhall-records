@@ -174,8 +174,18 @@ export function markedMailBody(text: string): string {
 /** 0.3.9: true when a real mail provider (or an injected one) is set, or when TEST_MODE is on (the local outbox is for tests only). */
 export const mailConfigured = (env: Env): boolean => !!(env.MAILER || (env.RESEND_API_KEY && (env.MAIL_FROM || env.TEST_MODE === "1")) || env.TEST_MODE === "1"); // 0.3.9: the sender address is required in production (no placeholder sender)
 /** 0.3.9: part of the daily mail quota is reserved for the owner (console codes, payment alerts), so voter or anonymous traffic can never starve it. */
-export const ownerMailReserve = (env: Env) => (mailLimit(env) < 20 ? 0 : Math.min(Math.max(0, parseInt(env.MAIL_OWNER_RESERVE ?? "10", 10) || 0), Math.floor(mailLimit(env) / 4))); // a tiny limit (tests, trials) has no reserved pool
-export async function sendMail(c: Ctx, to: string, subject: string, text: string, attachments: Attachment[] = [], pool: "owner" | "staff" = "staff"): Promise<void> {
+export const ownerMailReserve = (env: Env) => (mailLimit(env) < 20 ? 0 : Math.min(Math.max(0, parseInt(env.MAIL_OWNER_RESERVE ?? "10", 10) || 0), Math.floor(mailLimit(env) / 4))); // a tiny limit (tests, trials) has no reserved pools
+/** Event creation has its OWN small pool (anyone can start an event with any address, so it must not be able to starve sign-in mail). */
+export const createMailReserve = (env: Env) => (mailLimit(env) < 20 ? 0 : Math.min(Math.max(0, parseInt(env.MAIL_CREATE_POOL ?? "20", 10) || 0), Math.floor(mailLimit(env) / 4)));
+export type MailPool = "owner" | "staff" | "create";
+/** The counter row and the daily limit of one pool at one provider. With no reserves (tiny limits) every pool shares the whole limit. */
+export function poolInfo(env: Env, pool: MailPool, provider: string): { key: string; limit: number } {
+  const o = ownerMailReserve(env), cr = createMailReserve(env);
+  if (pool === "owner" && o > 0) return { key: provider + ":owner", limit: o };
+  if (pool === "create" && cr > 0) return { key: provider + ":create", limit: cr };
+  return { key: provider, limit: mailLimit(env) - o - cr };
+}
+export async function sendMail(c: Ctx, to: string, subject: string, text: string, attachments: Attachment[] = [], pool: MailPool = "staff"): Promise<void> {
   // 0.3.9: in production with no mail provider nothing is stored (the outbox would hold a login code in plain text) and the caller gets a neutral error.
   if (!mailConfigured(c.env)) throw err(503, "mail_unavailable", "We cannot send e-mail right now. Please try again later.");
   // Why: the mark is added here, once, so no caller can forget it. Mail is plain text, so the mark is plain text too.
@@ -185,9 +195,9 @@ export async function sendMail(c: Ctx, to: string, subject: string, text: string
   else if (c.env.RESEND_API_KEY) providers.push(new ResendMailer(c.env.RESEND_API_KEY, c.env.MAIL_FROM ?? "Townhall <noreply@example.invalid>"));
   else providers.push(new OutboxMailer(c.db, c.now));
   if (c.env.MAILER2) providers.push(c.env.MAILER2);
-  const day = dayOf(c.now), reserve = ownerMailReserve(c.env), limit = pool === "owner" ? reserve : mailLimit(c.env) - reserve;
+  const day = dayOf(c.now);
   for (const p of providers) {
-    const key = pool === "owner" ? p.name + ":owner" : p.name;
+    const { key, limit } = poolInfo(c.env, pool, p.name);
     const row = await c.db.prepare("SELECT n FROM mail_counter WHERE day=? AND provider=?").bind(day, key).first<{ n: number }>();
     if ((row?.n ?? 0) >= limit) continue;
     if (await p.send(to, subject, body, attachments)) {
@@ -197,13 +207,13 @@ export async function sendMail(c: Ctx, to: string, subject: string, text: string
   }
   throw err(503, "mail_quota_reached", "We cannot send e-mail right now (daily limit reached). Please try again tomorrow.");
 }
-export async function mailQuotaLeft(c: Ctx, pool: "owner" | "staff" = "staff"): Promise<boolean> {
+export async function mailQuotaLeft(c: Ctx, pool: MailPool = "staff"): Promise<boolean> {
   if (!mailConfigured(c.env)) return false;
-  const day = dayOf(c.now), limit = pool === "owner" ? ownerMailReserve(c.env) : mailLimit(c.env) - ownerMailReserve(c.env);
+  const day = dayOf(c.now);
   const rows = await mailsToday(c);
   const used = (p: string) => rows.find((r) => r.provider === p)?.n ?? 0;
-  const names = [c.env.MAILER?.name ?? (c.env.RESEND_API_KEY ? "resend" : "outbox"), ...(c.env.MAILER2 ? [c.env.MAILER2.name] : [])].map((n) => (pool === "owner" ? n + ":owner" : n));
-  void day; return names.some((n) => used(n) < limit);
+  const names = [c.env.MAILER?.name ?? (c.env.RESEND_API_KEY ? "resend" : "outbox"), ...(c.env.MAILER2 ? [c.env.MAILER2.name] : [])].map((n) => ({ n, ...poolInfo(c.env, pool, n) }));
+  void day; return names.some((x) => used(x.key) < x.limit);
 }
 
 // ---- passcode store on D1 ----

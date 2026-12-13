@@ -216,13 +216,14 @@ route("GET", "/api/r/:id/data", async (c, m) => { const tx = await Tx.load(c, m[
 // ------------------------------------------------------------------------------------------------ create event (and clone)
 route("POST", "/api/events", async (c) => {
   const b = c.body;
-  await rateLimit(c, "create-ip", c.ip, 5, 3600);
+  await rateLimit(c, "create-ip", c.ip, 5, 3600); await rateLimit(c, "create-ip-d", c.ip, 10, 86400);
   await checkTurnstile(c, b.turnstile);
-  if (!(await mailQuotaLeft(c))) throw err(503, "mail_quota_reached", "We cannot send e-mail right now (daily limit reached). Please try again tomorrow.");
+  if (!(await mailQuotaLeft(c, "create"))) throw err(503, "mail_quota_reached", "We cannot send e-mail right now (daily limit reached). Please try again tomorrow.");
   const kind = b.kind === "election" ? "election" : b.kind === "meeting" ? "meeting" : (() => { throw err(400, "bad_kind", "kind must be meeting or election."); })();
   const eventType = EVENT_TYPES.includes(b.eventType) ? (b.eventType as string) : (() => { throw err(400, "bad_event_type", "Unknown event type."); })();
   const o = b.organizer ?? {};
   const org = { name: str(o.name, "organizer name", 2, 80), email: emailOf(o.email), phone: optStr(o.phone, "phone", 20) };
+  await rateLimit(c, "create-addr", await pepperHash(c.env, "create-addr", org.email), 3, 86400); // at most 3 events a day for one organizer address: nobody can use event creation to mail an address again and again
 
   // clone source (anyone may clone a public event; the private roll only for its verified Organizer)
   let tpl: ReturnType<typeof cloneTemplate> | null = null; let srcTx: Tx | null = null; let isSrcOrg = false;
@@ -292,7 +293,7 @@ route("POST", "/api/events", async (c) => {
   }
   await tx.commit(stmts);
   // issue the e-mail passcode (organizer must verify before anything else, including payment)
-  await issueLogin(c, eid, pid, org.email, society.name);
+  await issueLogin(c, eid, pid, org.email, society.name, "create");
   return json({ eventId: eid, personId: pid, next: "Enter the 6-digit code we e-mailed you." }, 201);
 });
 async function eventKey2(c: Ctx, eid: string, stmts: D1Stmt[]): Promise<Bytes> {
@@ -349,40 +350,45 @@ async function linkTokenOk(c: Ctx, codeId: string, tok: unknown): Promise<boolea
   const v = await kvGet(c, "ltok:" + codeId); if (!v) return false;
   return sameSecret(await pepperHash(c.env, "ltok", tok), v.slice(v.indexOf(":") + 1));
 }
-async function guardedVerify(c: Ctx, kind: string, subjectKey: string, a: Parameters<typeof verifyPasscode>[0], o: { t1: number; t2: number; daily: number; alert?: () => Promise<void> }) {
+type AlertWhy = "trip" | "burned";
+/** Runs a notification after the answer when the host allows it (waitUntil), otherwise before; a failure is never the caller's problem. */
+const defer = async (c: Ctx, p: Promise<unknown>) => { const q = p.catch((e) => console.error("townhall: notification failed: " + String((e as any)?.code ?? e).slice(0, 80))); if (c.wait) c.wait(q); else await q; };
+async function guardedVerify(c: Ctx, kind: string, subjectKey: string, a: Parameters<typeof verifyPasscode>[0], o: { t1: number; t2: number; daily: number; alert?: (why: AlertWhy) => Promise<void> }) {
+  // 0.3.9 ROOT RULE: a guess is charged ONLY when it is made against a LIVE code (unused, unexpired, not locked). With no live code a guess cannot succeed, so it costs no budget anywhere and changes no state: a stranger who knows only public ids cannot lock anybody out of anything unless a live code exists, and then only for that code's life (the person asks for a new one, which needs the e-mail address).
+  const rows0 = (await a.store.forSubject(a.eventId, a.purpose, a.subject)).filter((r) => !r.voidedMs); const live0 = rows0[rows0.length - 1];
+  if (!live0 || live0.usedMs || live0.expiresMs <= c.now || live0.lockedUntilMs > c.now) return verifyPasscode(a);
   const sk = await guessEpoch(c, subjectKey); const taken: AttemptToken[] = []; const giveBack = async () => { for (const t of taken) await refundAttempt(c, t); };
   const take = async (k: string, subj: string, limit: number, win: number, soft: boolean) => { const t = await reserveAttempt(c, k, subj, limit, win, soft); taken.push(t); return t; };
-  const alertOnce = async (tripKey: string) => { const first = ((await c.db.prepare("INSERT OR IGNORE INTO kv_state(k,v) VALUES(?,?)").bind(tripKey, String(c.now)).run())?.meta?.changes ?? 0) === 1; if (first && o.alert) await o.alert().catch(() => {}); return (await kvGet(c, tripKey)) ?? String(c.now); }; // atomic: exactly one request raises the alert
+  const alertOnce = async (tripKey: string, why: AlertWhy) => { const first = ((await c.db.prepare("INSERT OR IGNORE INTO kv_state(k,v) VALUES(?,?)").bind(tripKey, String(c.now)).run())?.meta?.changes ?? 0) === 1; if (first && o.alert) await defer(c, o.alert(why)); return (await kvGet(c, tripKey)) ?? String(c.now); }; // atomic: one alert per subject per 24 hours (one per burned code)
+  const dayIdx = Math.floor(c.now / 86_400_000);
   try {
     await take(kind + "1", sk + "|" + c.ip, o.t1, 3600, false);
     const t2 = await take(kind + "2", sk, o.t2, 3600, true);
     const dayTok = await reserveSliding(c, kind + "D", sk, o.daily, 24, true); taken.push(dayTok);
     if (dayTok.over) {
-      // Daily cap tripped (a slow attacker): typed-code sign-in is OFF while it lasts (a sliding 24 hours). The ONLY way in is the e-mailed link: it carries a token that exists only in that e-mail and is bound to the code that was issued with it. A right token costs nothing from any shared budget, and a stranger cannot spend anybody's link. A staff reset or the owner's break-glass also frees the subject.
-      await alertOnce("tripD:" + dayTok.k + ":" + Math.floor(c.now / 86_400_000));
-      const rows0 = (await a.store.forSubject(a.eventId, a.purpose, a.subject)).filter((r) => !r.voidedMs); const last0 = rows0[rows0.length - 1];
-      if (!last0 || !(await linkTokenOk(c, last0.id, c.body?.linkToken))) throw err(429, "rate_limited", "Too many tries. Please use the link in your e-mail, or ask for a new one.", { retryAfterSec: 86400 });
+      // Daily cap tripped: typed-code sign-in is OFF while it lasts (a sliding 24 hours). The ONLY way in is the e-mailed link: its token exists only in that e-mail and is bound to the code issued with it. A right token costs nothing from any shared budget. A staff reset or the owner's break-glass also frees the subject.
+      await alertOnce("tripD:" + dayTok.k + ":" + dayIdx, "trip");
+      if (!(await linkTokenOk(c, live0.id, c.body?.linkToken))) throw err(429, "rate_limited", "Too many tries. Please use the link in your e-mail, or ask for a new one.", { retryAfterSec: 86400 });
       await refundAttempt(c, dayTok); taken.splice(taken.indexOf(dayTok), 1); // a right link token is not counted against the daily cap (refunded exactly once)
     }
     if (t2.over) {
-      const tripMs = await alertOnce("trip:" + t2.k + ":" + t2.bucket);
-      const rows = (await a.store.forSubject(a.eventId, a.purpose, a.subject)).filter((r) => !r.voidedMs); const last = rows[rows.length - 1];
-      if (!last || last.issuedMs <= Number(tripMs)) throw err(429, "rate_limited", "Too many tries. Please wait a little and try again.", { retryAfterSec: 3600 });
+      const tripMs = await alertOnce("trip:" + t2.k + ":" + dayIdx, "trip");
+      if (live0.issuedMs <= Number(tripMs)) throw err(429, "rate_limited", "Too many tries. Please wait a little and try again.", { retryAfterSec: 3600 });
     }
   } catch (e) { await giveBack(); throw e; } // a refused request is not counted as a guess
-  const res = await verifyPasscode(a); if (res.ok) await giveBack(); return res;
+  const res = await verifyPasscode(a); if (res.ok) await giveBack();
+  else if (res.lockedNow) await alertOnce("burn:" + live0.id, "burned"); // the code was burned by wrong guesses: the person is told ONCE
+  return res;
 }
-/** True once the report is published: from then on the chain accepts only a few entry types (migrations 0004 and 0009), so sign-in bookkeeping is not appended (the request audit already records every sign-in). */
-const published = async (c: Ctx, eid: string) => !!(await c.db.prepare("SELECT 1 x FROM reports WHERE event_id=?").bind(eid).first());
 /** True when no attendance or sign-in bookkeeping may be written any more: the report is published, or the event is closed, cancelled or suspended. */
 const eventClosed = async (c: Ctx, eid: string) => { if (await published(c, eid)) return true; const es = await c.db.prepare("SELECT status FROM event_status WHERE event_id=? ORDER BY id DESC LIMIT 1").bind(eid).first<{ status: string }>(); return !!es && ["closed", "cancelled", "suspended"].includes(es.status); };
 const closedAttendance = () => err(409, "event_closed", "This event is closed, so attendance can no longer be marked.");
 /** A code mail that could not be sent must not leave the person without a working code: the earlier codes come back and the new one is dropped. */
 async function restoreCodes(c: Ctx, voidedIds: string[], newId: string) { try { for (const id of voidedIds) await c.db.prepare("UPDATE passcodes SET voided_ms=NULL WHERE id=?").bind(id).run(); await c.db.prepare("UPDATE passcodes SET voided_ms=? WHERE id=?").bind(c.now, newId).run(); } catch { /* best effort */ } }
 const mailDown = () => err(503, "mail_unavailable", "We cannot send e-mail right now. Please try again later.");
-async function issueLogin(c: Ctx, eid: string, pid: string, to: string, society: string): Promise<void> {
+async function issueLogin(c: Ctx, eid: string, pid: string, to: string, society: string, pool: "staff" | "create" = "staff"): Promise<void> {
   if (!mailConfigured(c.env)) throw mailDown(); // 0.3.9: checked BEFORE any passcode or log entry is written
-  if (!(await mailQuotaLeft(c))) throw err(503, "mail_quota_reached", "We cannot send e-mail right now (daily limit reached). Please try again tomorrow."); // before any write, the same for every address
+  if (!(await mailQuotaLeft(c, pool))) throw err(503, "mail_quota_reached", "We cannot send e-mail right now (daily limit reached). Please try again tomorrow."); // before any write, the same for every address
   // 0.3.9: at most 4 code mails per person per hour (30 when the request comes from a device that has signed in before): the person's inbox and the daily mail quota cannot be drained from outside. When the budget is used up the person is told once an hour.
   const trusted = !!c.deviceId && (await kvGet(c, "trusted:" + (await pepperHash(c.env, "trusted", eid + "|" + pid + "|" + c.deviceId)))) !== null;
   if (!(await bump(c, "reissue-person", await subjEpoch(c, eid + "|" + pid), trusted ? 30 : 4))) {
@@ -394,7 +400,7 @@ async function issueLogin(c: Ctx, eid: string, pid: string, to: string, society:
   if (!pub) { await tx.add("passcode_issued", { system: true }, { purpose: "login", subjectKind: "person", subject: pid, voided: voidedIds.length }); await tx.commit(); }
   const linkTok = randomHex(16); await kvSet(c, "ltok:" + codeRow.id, c.now + ":" + (await pepperHash(c.env, "ltok", linkTok))); // the link token is bound to THIS code and lives only in this e-mail
   const origin = (c.env.PUBLIC_ORIGIN ?? c.url.origin).replace(/\/+$/, "");
-  try { await sendMail(c, to, `Your ${BRAND} code`, `Your 6-digit code for ${society} is ${code}.\nIt works once and expires in 15 minutes. Never share it.\n\nOr tap this one-tap link on the phone or laptop where you want to work:\n${origin}/desk/#e=${eid}&p=${pid}&c=${code}&t=${linkTok}\n`); } catch (e) { await restoreCodes(c, voidedIds, codeRow.id); throw e; }
+  try { await sendMail(c, to, `Your ${BRAND} code`, `Your 6-digit code for ${society} is ${code}.\nIt works once and expires in 15 minutes. Never share it.\n\nOr tap this one-tap link on the phone or laptop where you want to work:\n${origin}/desk/#e=${eid}&p=${pid}&c=${code}&t=${linkTok}\n`, [], pool); } catch (e) { await restoreCodes(c, voidedIds, codeRow.id); throw e; }
 }
 route("POST", "/api/auth/request", async (c) => {
   const { eventId, personId } = c.body; const eid = str(eventId, "eventId", 10, 64), pid = str(personId, "personId", 3, 40);
@@ -432,7 +438,7 @@ route("POST", "/api/auth/verify", async (c) => {
   await rateLimit(c, "auth-ip", c.ip, 20, 600); await rateLimit(c, "auth-event-ip", eid + "|" + c.ip, 60, 600); if (!(await bump(c, "auth-event-all", eid, 300, 600))) console.error("townhall: heavy sign-in traffic on one event"); /* the event-wide figure is only an alert threshold */
   c.eventId = eid;
   { const pre = await Tx.load(c, eid).catch(() => null); const stp = pre ? await pre.st() : null; if (stp?.people.has(pid) && !stp.terms.has("pid:" + pid)) await requireTerms(c); } // checked BEFORE the code is used up
-  const res = await guardedVerify(c, "login", eid + "|" + pid, { store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: eid, purpose: "login", subject: pid, code, nowMs: c.now }, { t1: 10, t2: 100, daily: 20, alert: async () => { const ct = await contactOf(c, eid, pid); await sendMail(c, ct.email, "Someone is trying to sign in", "Someone is trying to sign in to your account by guessing the code. No action is needed unless it was you. To sign in yourself, ask for a new code: only a new code will work now.\n"); } });
+  const res = await guardedVerify(c, "login", eid + "|" + pid, { store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: eid, purpose: "login", subject: pid, code, nowMs: c.now }, { t1: 10, t2: 100, daily: 20, alert: async (why) => { if (why === "burned") { const c0 = await contactOf(c, eid, pid); await sendMail(c, c0.email, "Your sign-in code was locked", "Wrong codes were tried against your sign-in code, so it was locked. No action is needed unless it was you. Ask for a new code: you will be asked for your e-mail address.\n"); return; } const ct = await contactOf(c, eid, pid); await sendMail(c, ct.email, "Someone is trying to sign in", "Someone is trying to sign in to your account by guessing the code. No action is needed unless it was you. To sign in yourself, ask for a new code: only a new code will work now.\n"); } });
   if (!res.ok) {
     if (res.lockedNow && !(await published(c, eid))) { const tx = await Tx.load(c, eid).catch(() => null); if (tx) { await tx.add("passcode_locked", { system: true }, { purpose: "login", subjectKind: "person", subject: pid }); await tx.commit(); } }
     throw err(401, "invalid_code", "That code did not work. Check it and try again, or ask for a new one.");
@@ -662,8 +668,8 @@ route("POST", "/api/events/:id/confirm", async (c, m) => {
     it.done = true; await kvSet(c, "intent:" + id, JSON.stringify(it)); await applyPostpone(c, tx.eid, it, it.paymentId ?? null, false);
     return json({ ok: true, outcome: "postponed", newStart: it.newSchedule!.start.atMs, feeMinor: q.feeMinor });
   }
-  it.done = true; await kvSet(c, "intent:" + id, JSON.stringify(it));
   const r = await closeAndPublish(c, tx, pid, { outcome: it.action === "complete" ? "completed" : it.action === "stop" ? "stopped" : "cancelled", reasonCodes: it.reasonCodes, reason: it.reason });
+  it.done = true; await kvSet(c, "intent:" + id, JSON.stringify(it)); // marked done only AFTER the close worked: a failed close does not use up the request
   return json({ ok: true, outcome: it.action === "complete" ? "completed" : it.action === "stop" ? "stopped" : "cancelled", report: `/api/r/${tx.eid}`, pdf: `/api/r/${tx.eid}/pdf`, fileSha256: r.fileSha256, headSeq: r.headSeq });
 });
 
