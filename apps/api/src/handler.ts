@@ -377,7 +377,7 @@ async function issueLogin(c: Ctx, eid: string, pid: string, to: string, society:
 }
 route("POST", "/api/auth/request", async (c) => {
   const { eventId, personId } = c.body; const eid = str(eventId, "eventId", 10, 64), pid = str(personId, "personId", 3, 40);
-  await rateLimit(c, "auth-ip", c.ip, 20, 600); await rateLimit(c, "auth-person-ip", eid + pid + "|" + c.ip, 5, 600); await rateLimit(c, "auth-person-ip-h", eid + pid + "|" + c.ip, 8, 3600); await rateLimit(c, "auth-event-ip", eid + "|" + c.ip, 60, 600); if (!(await bump(c, "auth-event-all", eid, 300, 600))) console.error("townhall: heavy sign-in traffic on one event"); // the event-wide figure is only an alert threshold // per client: one visitor cannot use up the requests of another
+  await rateLimit(c, "auth-ip", c.ip, 20, 600); await rateLimit(c, "auth-person-ip", eid + pid + "|" + c.ip, 5, 600); await rateLimit(c, "auth-person-ip-h", eid + pid + "|" + c.ip, 8, 3600); await rateLimit(c, "auth-event-ip", eid + "|" + c.ip, 60, 600); if (!(await bump(c, "auth-event-all", eid, 300, 600))) console.error("townhall: heavy sign-in traffic on one event"); /* the event-wide figure is only an alert threshold */ // per client: one visitor cannot use up the requests of another
   await checkTurnstile(c, c.body.turnstile);
   if (!mailConfigured(c.env)) throw mailDown(); // same answer for every address: no account-existence oracle, nothing stored
   if (!(await mailQuotaLeft(c))) throw err(503, "mail_quota_reached", "We cannot send e-mail right now (daily limit reached). Please try again tomorrow."); // same answer, known or not, before anything is written
@@ -388,7 +388,7 @@ route("POST", "/api/auth/request", async (c) => {
 /** Lost link? The event code plus the e-mail the person was added with. Same answer whether or not it matches (no account oracle). */
 route("POST", "/api/auth/lookup", async (c) => {
   const eid = str(c.body.eventId, "eventId", 10, 64); const em = emailOf(c.body.email);
-  await rateLimit(c, "auth-ip", c.ip, 20, 600); await rateLimit(c, "auth-event-ip", eid + "|" + c.ip, 60, 600); if (!(await bump(c, "auth-event-all", eid, 300, 600))) console.error("townhall: heavy sign-in traffic on one event"); // the event-wide figure is only an alert threshold await rateLimit(c, "auth-lookup", (await pepperHash(c.env, "lk", eid + em)) + "|" + c.ip, 5, 600); await rateLimit(c, "auth-lookup-h", (await pepperHash(c.env, "lk", eid + em)) + "|" + c.ip, 8, 3600);
+  await rateLimit(c, "auth-ip", c.ip, 20, 600); await rateLimit(c, "auth-event-ip", eid + "|" + c.ip, 60, 600); if (!(await bump(c, "auth-event-all", eid, 300, 600))) console.error("townhall: heavy sign-in traffic on one event"); /* the event-wide figure is only an alert threshold */ await rateLimit(c, "auth-lookup", (await pepperHash(c.env, "lk", eid + em)) + "|" + c.ip, 5, 600); await rateLimit(c, "auth-lookup-h", (await pepperHash(c.env, "lk", eid + em)) + "|" + c.ip, 8, 3600);
   await checkTurnstile(c, c.body.turnstile);
   if (!mailConfigured(c.env)) throw mailDown();
   if (!(await mailQuotaLeft(c))) throw err(503, "mail_quota_reached", "We cannot send e-mail right now (daily limit reached). Please try again tomorrow.");
@@ -399,7 +399,7 @@ route("POST", "/api/auth/lookup", async (c) => {
 });
 route("POST", "/api/auth/verify", async (c) => {
   const eid = str(c.body.eventId, "eventId", 10, 64), pid = str(c.body.personId, "personId", 3, 40), code = typeof c.body.code === "string" ? c.body.code : "";
-  await rateLimit(c, "auth-ip", c.ip, 20, 600); await rateLimit(c, "auth-event-ip", eid + "|" + c.ip, 60, 600); if (!(await bump(c, "auth-event-all", eid, 300, 600))) console.error("townhall: heavy sign-in traffic on one event"); // the event-wide figure is only an alert threshold
+  await rateLimit(c, "auth-ip", c.ip, 20, 600); await rateLimit(c, "auth-event-ip", eid + "|" + c.ip, 60, 600); if (!(await bump(c, "auth-event-all", eid, 300, 600))) console.error("townhall: heavy sign-in traffic on one event"); /* the event-wide figure is only an alert threshold */
   c.eventId = eid;
   { const pre = await Tx.load(c, eid).catch(() => null); const stp = pre ? await pre.st() : null; if (stp?.people.has(pid) && !stp.terms.has("pid:" + pid)) await requireTerms(c); } // checked BEFORE the code is used up
   const res = await guardedVerify(c, "login", eid + "|" + pid, { store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: eid, purpose: "login", subject: pid, code, nowMs: c.now }, { t1: 10, t2: 100, daily: 150, alert: async () => { const ct = await contactOf(c, eid, pid); await sendMail(c, ct.email, "Someone is trying to sign in", "Someone is trying to sign in to your account by guessing the code. No action is needed unless it was you. To sign in yourself, ask for a new code: only a new code will work now.\n"); } });

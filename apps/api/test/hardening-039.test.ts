@@ -176,6 +176,7 @@ describe("console: per-client caps, a slow global cap, an alert, and the owner's
     for (let i = 0; i < 6; i++) await superVerify(h, "11111" + i, "8.8.8.8"); expect((await superVerify(h, "111116", "8.8.8.8")).status).toBe(429);
     const { handle } = await import("../src/handler"); const go = (sec?: string) => handle(new Request("http://x/api/internal/unlock", { method: "POST", headers: { "content-type": "application/json", "x-device-id": "scheduler-device-000001", ...(sec ? { "x-internal-secret": sec } : {}) }, body: JSON.stringify({ kind: "console" }) }), h.env, h.now);
     expect((await go()).status).toBe(404); expect((await go("wrong")).status).toBe(404); expect((await go("tick")).status).toBe(200);
+    h.now += 11 * 60_000; // the per-address window of 10 minutes has passed; the hourly guess counters were cleared by the unlock
     expect((await superVerify(h, "111117", "8.8.8.8")).status).toBe(401); // counted from zero again
   });
   test("break-glass for a person clears their counters (also a locked client)", async () => {
