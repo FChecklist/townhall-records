@@ -53,7 +53,7 @@ describe("meeting details changed: mail to the members", () => {
   });
   test("over the daily mail limit the change is still saved; the mails that could not go are counted", async () => {
     const { h, e } = await world(); await ok(h.call("POST", `/api/events/${e.eid}/agenda/publish`, {}, e.org));
-    const used = (h.raw.query("SELECT COALESCE(SUM(n),0) n FROM mail_counter").get() as any).n as number; h.env.MAIL_DAILY_LIMIT = String(used + 2);
+    const used = (h.raw.query("SELECT COALESCE(SUM(n),0) n FROM mail_counter WHERE provider='outbox'").get() as any).n as number; h.env.MAIL_OWNER_RESERVE = "0"; h.env.MAIL_CREATE_POOL = "0"; h.env.MAIL_DAILY_LIMIT = String(used + 2); // the mails of the general pool only (creation and owner mail have their own pools)
     const r = await ok(basics(h, e.eid, { venue: "Hall C" }, e.org)); expect(r.body.mailed).toBe(2); expect(r.body.mailFailed).toBe(1);
     expect(sent(h).length).toBe(2); expect((await model(h, e.eid)).venue).toBe("Hall C");
   });
