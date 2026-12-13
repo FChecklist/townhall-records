@@ -36,6 +36,11 @@ Second round (coordinator audit A on c95a3c1, 13 Dec 2026):
 - Not changed: free-text fields of an official (designation, authority, note, group label) are published as typed; the Organizer must not type a name there.
 - Weak static-wiring tests were replaced by behaviour tests.
 
+Twenty-first round (final head request, 13 Dec 2026):
+- BEFORE LAUNCH, native read needed for the Hindi lines added in rounds 18 to 20 (they were written by the builder, not by a native speaker): the three approved check-in lines in apps/api/public/assets/ui-hi.json ("Attendance is confirmed together ...", "For each check-in, we ask ...", "The person must look at their own name, flat and status on their own phone."), the guide sentences in packages/engine/src/guide.ts for the check-in (line 95 "We check in together, side by side ..." and line 147 "To check in together, side by side ...").
+- The per-check-in limit on the officer's side (30 numbers per 10 minutes) stays as a cheap extra on top of the reserved tries; it can be removed without changing the rest.
+- Left as it is, on purpose: guide.ts line 171 "It proves your ballot was counted ..." is the voter receipt, not the check-in.
+
 Twentieth round (coordinator audit U, 13 Dec 2026):
 - Check-in numbers: the officer's side now also has its own limit (30 numbers per check-in per 10 minutes, 429 after that) on top of the reserved tries (5 wrong per side, reserved in the database before the number is looked at). Test.
 - Pools: owner, creation, alerts and notices plus the sign-in pool never add up to more than MAIL_DAILY_LIMIT: the four reserves are scaled down when they would not fit next to the sign-in pool's floor of a quarter of the day (test for several limits).
