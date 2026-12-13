@@ -365,7 +365,7 @@ async function guardedVerify(c: Ctx, kind: string, subjectKey: string, a: Parame
   if (!live0 || live0.usedMs || live0.expiresMs <= c.now || live0.lockedUntilMs > c.now) return verifyPasscode(a);
   const sk = await guessEpoch(c, subjectKey); const taken: AttemptToken[] = []; const giveBack = async () => { for (const t of taken) await refundAttempt(c, t); };
   const take = async (k: string, subj: string, limit: number, win: number, soft: boolean) => { const t = await reserveAttempt(c, k, subj, limit, win, soft); taken.push(t); return t; };
-  const alertOnce = async (tripKey: string, why: AlertWhy) => { const first = ((await c.db.prepare("INSERT OR IGNORE INTO kv_state(k,v) VALUES(?,?)").bind(tripKey, String(c.now)).run())?.meta?.changes ?? 0) === 1; if (first && o.alert && (await bump(c, "alert-event", a.eventId, 10, 86400))) await defer(c, () => o.alert!(why)); /* alerts: one per subject per 24 hours, at most 10 a day per event, from their own mail pool */ return (await kvGet(c, tripKey)) ?? String(c.now); }; // atomic: one alert per subject per 24 hours (one per burned code)
+  const alertOnce = async (tripKey: string, why: AlertWhy) => { const first = ((await c.db.prepare("INSERT OR IGNORE INTO kv_state(k,v) VALUES(?,?)").bind(tripKey, String(c.now)).run())?.meta?.changes ?? 0) === 1; if (first && o.alert && (await bump(c, "alert-event", a.eventId, 10, 86400))) await defer(c, async () => { try { await o.alert!(why); } catch (e) { await c.db.prepare("DELETE FROM kv_state WHERE k=?").bind(tripKey).run(); throw e; } }); /* claimed atomically (one alert per subject per 24 hours); the claim is given back when the mail failed, so the next trip tries again */ return (await kvGet(c, tripKey)) ?? String(c.now); };
   const dayIdx = Math.floor(c.now / 86_400_000);
   try {
     await take(kind + "1", sk + "|" + c.ip, o.t1, 3600, false);
@@ -855,7 +855,7 @@ route("POST", "/api/pay/link/:token/verify", async (c, m) => {
   // 0.3.9: the amount Razorpay holds must equal the amount of this payment BEFORE anything is written as paid. A reply with no amount is not enough: the signed webhook settles it instead.
   const paidAmount = typeof d.amount_minor === "number" ? d.amount_minor : null; const amountOk = !!d.paid && paidAmount === p.pay.amountMinor && (d.currency === undefined || String(d.currency) === p.pay.currency);
   // 0.3.9: "paid" is filed only AFTER the event accepted the payment. If it cannot (for example the report is already published) the attempt is filed as held for review, and Razorpay is not asked to retry.
-  let settled = false, held = false, heldCode = "held_mark_failed"; if (amountOk) { try { await markPaid(c, p.eventId, p.paymentId, "central-verify"); settled = true; } catch (e5) { held = true; heldCode = e5 instanceof ApiError && e5.code === "event_closed" ? "held_event_closed" : "held_mark_failed"; } }
+  let settled = false, held = false, heldCode = "held_mark_failed"; if (amountOk) { try { await markPaid(c, p.eventId, p.paymentId, "central-verify"); settled = true; } catch (e5) { if (e5 instanceof ApiError && e5.code === "busy") throw e5; held = true; heldCode = e5 instanceof ApiError && e5.code === "event_closed" ? "held_event_closed" : "held_mark_failed"; } }
   await recordAttempt(c, { rzpPaymentId: pid2, rzpOrderId: oid, paymentId: p.paymentId, eventId: p.eventId, txnId: d.txn_id ?? row.txn_id, errorCode: held ? heldCode : d.paid && !amountOk ? "held_amount_mismatch" : null, status: d.paid ? (settled ? "paid" : "created") : d.status === "failed" ? "failed" : d.status === "authorized" ? "authorized" : "created", amountMinor: paidAmount ?? p.pay.amountMinor, currency: d.currency ? String(d.currency) : p.pay.currency, method: d.method ?? null, feeMinor: typeof d.fee_minor === "number" ? d.fee_minor : null, taxMinor: typeof d.tax_minor === "number" ? d.tax_minor : null, email: d.payer_email ?? null, atMs: c.now });
   if (!settled && (held || (d.paid && !amountOk))) await alertOwner(c, p.eventId, p.paymentId, held ? heldCode : "amount_mismatch", held ? `Payment ${p.paymentId} was captured (${heldCode}) and is held.` : `Payment ${p.paymentId} was captured with the wrong amount and is not marked paid.`);
   return json({ paid: settled, status: held ? "held_for_review" : d.paid && !amountOk ? "amount_not_confirmed" : d.status ?? null, txnId: d.txn_id ?? row.txn_id });
@@ -1048,15 +1048,19 @@ route("POST", "/api/events/:id/pay", async (c, m) => {
 async function markPaid(c: Ctx, eid: string, paymentId: string, via: string): Promise<void> {
   const tx = await Tx.load(c, eid); const st = await tx.st();
   const created = st.payments.find((p) => p.paymentId === paymentId && p.state === "created"); if (!created) throw err(404, "no_payment", "No such payment.");
-  if (st.payments.some((p) => p.paymentId === paymentId && p.state === "paid")) return; // idempotent
+  if (st.payments.some((p) => p.paymentId === paymentId && p.state === "paid")) { if (created.purpose === "reschedule") await applyPendingPostpone(c, eid, paymentId); return; } // idempotent; a postponement that did not apply the first time is tried again on every redelivery
   { const es = await c.db.prepare("SELECT status FROM event_status WHERE event_id=? ORDER BY id DESC LIMIT 1").bind(eid).first<{ status: string }>(); // 0.3.9: no payment is accepted on a closed, cancelled or suspended event, or after the report is published (webhook and checkout reply alike)
     if ((es && ["closed", "cancelled", "suspended"].includes(es.status)) || (await c.db.prepare("SELECT 1 x FROM reports WHERE event_id=?").bind(eid).first())) throw err(409, "event_closed", "This event no longer accepts payments."); }
   await tx.add("payment_state", { system: true }, { paymentId, state: "paid", amountMinor: created.amountMinor, currency: created.currency, mode: created.mode, purpose: created.purpose }, (seq) => [c.db.prepare("INSERT INTO payments(payment_id,event_id,state,mode,order_id,amount_minor,currency,ref,log_seq,at_ms) VALUES(?,?,'paid',?,NULL,?,?,?,?,?)").bind(paymentId, eid, created.mode, created.amountMinor, created.currency, via, seq, c.now)]);
   await tx.commit();
-  if (created.purpose === "reschedule") { // the postponement the payment was waiting for takes effect now
-    const iid = await kvGet(c, "intentpay:" + paymentId); const raw = iid ? await kvGet(c, "intent:" + iid) : null;
-    if (iid && raw) { const it = JSON.parse(raw) as Intent; if (!it.done) { it.done = true; await kvSet(c, "intent:" + iid, JSON.stringify(it)); await applyPostpone(c, eid, it, paymentId, true); } }
-  }
+  if (created.purpose === "reschedule") await applyPendingPostpone(c, eid, paymentId); // the postponement the payment was waiting for takes effect now
+}
+/** The postponement waiting for a paid reschedule fee. Marked done only AFTER it applied; if it cannot (the event closed in between) the owner is told and the paid fee is not undone; a busy conflict is rethrown so the delivery is retried. */
+async function applyPendingPostpone(c: Ctx, eid: string, paymentId: string): Promise<void> {
+  const iid = await kvGet(c, "intentpay:" + paymentId); const raw = iid ? await kvGet(c, "intent:" + iid) : null;
+  if (!iid || !raw) return; const it = JSON.parse(raw) as Intent; if (it.done) return;
+  try { await applyPostpone(c, eid, it, paymentId, true); it.done = true; await kvSet(c, "intent:" + iid, JSON.stringify(it)); }
+  catch (e) { if (e instanceof ApiError && e.code === "busy") throw e; await platformAlert(c, "postpone_not_applied", "payment " + paymentId + ": " + String((e as any)?.code ?? e).slice(0, 80)); }
 }
 route("POST", "/api/pay/test-confirm", async (c) => {
   if (c.env.TEST_MODE !== "1") throw err(404, "not_found", "Not found.");
@@ -1211,11 +1215,13 @@ route("POST", "/api/internal/tick", async (c) => {
     await c.db.prepare("DELETE FROM kv_state WHERE (k LIKE 'trip:%' OR k LIKE 'tripD:%' OR k LIKE 'alerted:%') AND CAST(v AS INTEGER) < ?").bind(c.now - 2 * 86_400_000).run();
     await c.db.prepare("DELETE FROM kv_state WHERE k LIKE 'ltok:%' AND CAST(substr(v,1,instr(v,':')-1) AS INTEGER) < ?").bind(c.now - 2 * 86_400_000).run();
   }
-  const closed: string[] = [];
+  const closed: string[] = []; const failed: string[] = [];
   for (const r of live) {
-    const tx = await Tx.load(c, r.event_id); const st = await tx.st();
-    if (st.status !== "live" || st.rules?.options.auto_publish === false || c.now < st.created!.schedule.end.atMs) continue;
-    c.eventId = r.event_id; await closeAndPublish(c, tx, null); closed.push(r.event_id);
+    try {
+      const tx = await Tx.load(c, r.event_id); const st = await tx.st();
+      if (st.status !== "live" || st.rules?.options.auto_publish === false || c.now < st.created!.schedule.end.atMs) continue;
+      c.eventId = r.event_id; await closeAndPublish(c, tx, null); closed.push(r.event_id);
+    } catch (e) { failed.push(r.event_id); await platformAlert(c, "tick_close_failed", "event " + r.event_id.slice(0, 8) + ": " + String((e as any)?.code ?? (e as any)?.message ?? e).slice(0, 80)); } // one failing event never stops the others
   }
   // retention: once the keeping period after publication is over, the private details are erased for ever (the event key is destroyed); the public record is unchanged
   const erased: string[] = [];
@@ -1228,13 +1234,13 @@ route("POST", "/api/internal/tick", async (c) => {
     await tx.commit([c.db.prepare("UPDATE event_keys SET wrapped_key=NULL, destroyed_ms=? WHERE event_id=?").bind(c.now, r.event_id)]); erased.push(r.event_id);
   }
   const summaries = await pushSiteSummary(c).catch(() => 0);
-  return json({ closed: closed.length, events: closed, erased: erased.length, summariesSent: summaries });
+  return json({ closed: closed.length, events: closed, failed: failed.length, erased: erased.length, summariesSent: summaries });
 });
 async function reportBytes(c: Ctx, eid: string, publicView = false): Promise<{ html: string; pdf: Uint8Array; pdfSha256: string; fileSha256: string }> {
   const rep = await c.db.prepare("SELECT html FROM reports WHERE event_id=? ORDER BY rev DESC LIMIT 1").bind(eid).first<{ html: string }>();
   if (!rep) throw err(409, "not_published", "The report is published when the event closes.");
   const data = extractData(rep.html)!, seal = extractSeal(rep.html);
-  const pdf = await renderReportPdf(data, publicView ? null : seal, { publicView, reportUrl: `${(c.env.PUBLIC_ORIGIN ?? c.url.origin).replace(/\/+$/, "")}/api/r/${eid}` });
+  const pdf = await renderReportPdf(publicView ? { ...data, model: maskOfficialNamesInModel(data.model), log: maskOfficialEntries(data.log) } : data, publicView ? null : seal, { publicView, reportUrl: `${(c.env.PUBLIC_ORIGIN ?? c.url.origin).replace(/\/+$/, "")}/api/r/${eid}` });
   return { html: rep.html, pdf, pdfSha256: await pdfSha256(pdf), fileSha256: seal?.fileSha256 ?? "" };
 }
 route("GET", "/api/r/:id/pdf", async (c, m) => {

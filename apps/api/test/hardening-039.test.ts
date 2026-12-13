@@ -411,3 +411,42 @@ describe("audit I and L: work shape of the console request, alert pool, Turnstil
     await expect(sendMail({ env: { ...h.env, MAILER: { name: "m", send: async () => false } }, db: h.env.DB, now: h.now } as any, "a@example.org", "s", "t")).rejects.toMatchObject({ code: "mail_provider_failed" });
   });
 });
+
+describe("audit K: alerts again after 24 hours, floods that cannot touch owner or staff codes, a failing event does not stop the tick", () => {
+  const ORGM = "rajat.agarwal@example.org";
+  const tripDaily = async (h: H, e: { eid: string; pid: string }, tag: string) => { for (let r = 0; r < 8; r++) { h.now += 20 * 60_000; await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: ORGM }, undefined, tag + "." + r + ".0.1"); for (let i = 0; i < 4; i++) await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: "77777" + i }, undefined, tag + "." + r + "." + i + ".2"); } };
+  const alerts = (h: H) => (h.raw.query("SELECT subject FROM mail_outbox").all() as any[]).filter((m) => /trying to sign in/.test(m.subject)).length;
+  test("the daily trip alert fires once per 24 hours: once for the first trip, not again inside the day, and again after a day", async () => {
+    const h = await H.make(); const e = await newEvent(h);
+    await tripDaily(h, e, "21"); expect(alerts(h)).toBe(1);
+    await tripDaily(h, e, "22"); expect(alerts(h)).toBe(1); // still inside the same 24 hours
+    h.now += 26 * 3600_000; await tripDaily(h, e, "23"); expect(alerts(h)).toBe(2); // a new day, a new alert
+  });
+  test("a failed alert mail is not marked as sent: the next trip tries again", async () => {
+    const h = await H.make({ MAIL_DAILY_LIMIT: "40" }); const e = await newEvent(h); h.raw.exec(`INSERT INTO mail_counter(day,provider,n) VALUES('${new Date(h.now).toISOString().slice(0, 10)}','outbox:alert',99) ON CONFLICT(day,provider) DO UPDATE SET n=99`); // the alert pool is gone
+    await tripDaily(h, e, "24"); expect(alerts(h)).toBe(0);
+    h.raw.exec(`UPDATE mail_counter SET n=0 WHERE provider='outbox:alert'`); h.now += 20 * 60_000;
+    for (let r = 0; r < 2; r++) { await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: ORGM }, undefined, "25.0." + r + ".1"); for (let i = 0; i < 4; i++) await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: "88888" + i }, undefined, "25." + r + "." + i + ".2"); }
+    expect(alerts(h)).toBe(1);
+  });
+  test("a console flood (matching and non-matching requests from many addresses) still lets the owner get a code and sign in", async () => {
+    const h = await H.make(); for (let i = 0; i < 150; i++) await h.call("POST", "/api/super/request", { email: i % 2 ? "owner@platform.example" : "other@example.org" }, undefined, "31." + (i % 250) + "." + i + ".1");
+    expect(h.count("SELECT COUNT(*) c FROM mail_outbox WHERE subject='Console code'")).toBe(1);
+    h.now += 11 * 60_000; await h.call("POST", "/api/super/request", { email: "owner@platform.example" }, undefined, "32.0.0.1"); expect(h.count("SELECT COUNT(*) c FROM mail_outbox WHERE subject='Console code'")).toBe(2);
+    expect((await h.call("POST", "/api/super/verify", { code: h.codeFor("owner@platform.example") }, undefined, "32.0.0.2")).status).toBe(200);
+  });
+  test("an event-creation flood cannot touch staff codes", async () => {
+    const h = await H.make({ MAIL_DAILY_LIMIT: "40" }); const e = await newEvent(h); let created = 0, refused = 0;
+    for (let i = 0; i < 20; i++) { const r = await h.call("POST", "/api/events", { kind: "meeting", eventType: "agm", title: "AGM", venue: "Hall", scheduledMs: h.now + 9 * 86_400_000, packId: "in-up-aoa", society: { name: "Sky", address: "Addr 1", registrationNo: "R1", kind: "AOA" }, organizer: { name: "Org " + i, email: "flood" + i + "@example.org", phone: "9876543210" }, turnstile: "test-ok" }, undefined, "33." + i + ".0.1"); if (r.status === 201) created++; else if (r.status === 503) refused++; }
+    expect(refused).toBeGreaterThan(0); expect(created).toBeLessThanOrEqual(10);
+    const code = await liveCode(h, e, "34.0.0.1"); expect(code).toMatch(/^\d{6}$/); // the staff pool was not touched
+  });
+  test("one failing live event does not stop the scheduler from closing the others", async () => {
+    const h = await H.make(); const a = await setup(h, { flats: 6 }), b = await setup(h, { flats: 6 });
+    for (const x of [a, b]) { await h.call("POST", `/api/events/${x.eid}/agenda/publish`, {}, x.org); await h.call("POST", `/api/events/${x.eid}/start`, {}, x.org); }
+    h.now += 11 * 86_400_000; h.raw.exec(`INSERT INTO reports(event_id,rev,file_sha256,sig,head_seq,head_hash,html,published_ms) VALUES('${a.eid}',1,'x','x',1,'x','<html></html>',1)`); // the first event cannot be closed
+    const { handle } = await import("../src/handler"); const r = await handle(new Request("http://localhost/api/internal/tick", { method: "POST", headers: { "content-type": "application/json", "x-device-id": "scheduler-device-000001", "x-internal-secret": "tick" }, body: "{}" }), h.env, h.now);
+    expect(r.status).toBe(200); const body: any = await r.json(); expect(body.failed).toBeGreaterThanOrEqual(1); expect(body.events).toContain(b.eid);
+    expect(h.count("SELECT COUNT(*) c FROM super_admin_actions WHERE action='tick_close_failed'")).toBe(1);
+  });
+});
