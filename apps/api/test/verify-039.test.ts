@@ -128,8 +128,8 @@ describe("0.3.9 audit F1: signing in after the report is published", () => {
     expect(st.every((x) => x === 401)).toBe(true);
   });
   test("the console still signs in (it is not tied to an event)", async () => {
-    const h = await H.make(); await closedWithOfficial(h); await h.call("POST", "/api/super/request", { email: "owner@platform.example" }, undefined, "3.3.3.3");
-    expect((await h.call("POST", "/api/super/verify", { code: h.codeFor("owner@platform.example") }, undefined, "3.3.3.4")).status).toBe(200);
+    const h = await H.make(); await closedWithOfficial(h); await h.call("POST", "/api/super/request", { email: "owner@example.com" }, undefined, "3.3.3.3");
+    expect((await h.call("POST", "/api/super/verify", { code: h.codeFor("owner@example.com") }, undefined, "3.3.3.4")).status).toBe(200);
   });
 });
 

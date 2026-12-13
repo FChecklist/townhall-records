@@ -56,7 +56,7 @@ describe("signed hash chain", () => {
   });
   test("a payload carrying a full e-mail or phone number cannot even be written", async () => {
     const k = await testKey();
-    await expect(appendEntry({ eid: "x".repeat(32), prev: null, type: "t", actor: { system: true }, payload: { who: "rajat@gmail.com" }, ts: 1, privateKey: k.privateKeyPkcs8 })).rejects.toThrow(/not masked/);
+    await expect(appendEntry({ eid: "x".repeat(32), prev: null, type: "t", actor: { system: true }, payload: { who: "rajat@example.com" }, ts: 1, privateKey: k.privateKeyPkcs8 })).rejects.toThrow(/not masked/);
     await expect(appendEntry({ eid: "x".repeat(32), prev: null, type: "t", actor: { system: true }, payload: { who: "9876543210" }, ts: 1, privateKey: k.privateKeyPkcs8 })).rejects.toThrow(/not masked/);
   });
 });

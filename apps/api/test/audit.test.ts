@@ -122,7 +122,7 @@ describe("every action: IP address + device ID, audited before it is processed",
     expect(org.status).toBe(200); const row = org.body.rows.find((r: any) => r.route.endsWith("/close") && r.status === 200);
     expect(row.ip).toBe("203.0.*.*"); expect(row.device).toBe("device..."); expect(JSON.stringify(org.body)).not.toContain(DEVICE); expect(JSON.stringify(org.body)).not.toContain("203.0.113.77");
     expect((await h.call("GET", `/api/events/${e.eid}/audit`, undefined, e.off.token)).status).toBe(403); // an officer cannot
-    await h.call("POST", "/api/super/request", { email: "owner@platform.example" }); const sup = (await h.call("POST", "/api/super/verify", { code: h.codeFor("owner@platform.example") })).body.token;
+    await h.call("POST", "/api/super/request", { email: "owner@example.com" }); const sup = (await h.call("POST", "/api/super/verify", { code: h.codeFor("owner@example.com") })).body.token;
     expect((await h.call("GET", `/api/super/events/${e.eid}/audit`, undefined, sup)).status).toBe(400); // no reason given
     const full = await h.call("GET", `/api/super/events/${e.eid}/audit?reason=${encodeURIComponent("court order 123")}`, undefined, sup);
     const frow = full.body.rows.find((r: any) => r.route.endsWith("/close") && r.status === 200);
@@ -133,7 +133,7 @@ describe("every action: IP address + device ID, audited before it is processed",
     const h = await H.make(); const e = await live(h, true);
     const v = await voter(h, e, "A-101"); const l = await v.login(); const cast = await h.call("POST", "/api/vote/cast", { pointId: e.pointId, choices: ["no"] }, l.body.token, "198.51.100.9");
     expect(cast.status).toBe(201);
-    await h.call("POST", "/api/super/request", { email: "owner@platform.example" }); const sup = (await h.call("POST", "/api/super/verify", { code: h.codeFor("owner@platform.example") })).body.token;
+    await h.call("POST", "/api/super/request", { email: "owner@example.com" }); const sup = (await h.call("POST", "/api/super/verify", { code: h.codeFor("owner@example.com") })).body.token;
     const all = JSON.stringify((await h.call("GET", `/api/super/events/${e.eid}/audit?reason=${encodeURIComponent("test review")}`, undefined, sup)).body);
     expect(all).not.toContain(cast.body.receipt); expect(all).not.toContain(cast.body.nonce); expect(all).not.toMatch(/choices|"no"/);
     expect(all).toContain("198.51.100.9"); // WHO voted from where is traced ...
@@ -155,7 +155,7 @@ describe("every action: IP address + device ID, audited before it is processed",
     const h = await H.make(); const e = await live(h);
     await h.call("POST", `/api/events/${e.eid}/close`, {}, e.org);
     await h.call("POST", `/api/events/${e.eid}/crypto-shred`, {}, e.org);
-    await h.call("POST", "/api/super/request", { email: "owner@platform.example" }); const sup = (await h.call("POST", "/api/super/verify", { code: h.codeFor("owner@platform.example") })).body.token;
+    await h.call("POST", "/api/super/request", { email: "owner@example.com" }); const sup = (await h.call("POST", "/api/super/verify", { code: h.codeFor("owner@example.com") })).body.token;
     const rows = (await h.call("GET", `/api/super/events/${e.eid}/audit?reason=${encodeURIComponent("after erasure")}`, undefined, sup)).body.rows;
     expect(rows.filter((r: any) => r.erased).length).toBeGreaterThan(5); expect(rows.every((r: any) => r.ipFingerprint)).toBe(true);
   });

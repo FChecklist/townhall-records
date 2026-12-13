@@ -44,7 +44,7 @@ describe("production (TEST_MODE off) with no mail provider: nothing is stored an
     expect(r.status).toBe(503); expect(h.count("SELECT COUNT(*) c FROM events")).toBe(0); expect(h.count("SELECT COUNT(*) c FROM mail_outbox")).toBe(0);
   });
   test("the super console code is not 'sent' either", async () => {
-    const h = await H.make({ TEST_MODE: undefined }); const r = await h.call("POST", "/api/super/request", { email: "owner@platform.example" });
+    const h = await H.make({ TEST_MODE: undefined }); const r = await h.call("POST", "/api/super/request", { email: "owner@example.com" });
     expect(r.status).toBe(503); expect(h.count("SELECT COUNT(*) c FROM mail_outbox")).toBe(0);
   });
   test("with TEST_MODE on the local outbox still works (tests only)", async () => {
@@ -53,19 +53,19 @@ describe("production (TEST_MODE off) with no mail provider: nothing is stored an
 });
 
 describe("the privacy scanner no longer skips an e-mail just because a star comes before it", () => {
-  test("'Contact *a@b.com' is found; the real masked form is still skipped", () => {
-    expect(scanPublic("Contact *a@b.com").map((f) => f.kind)).toEqual(["email"]);
-    expect(scanPublic("x **a@b.com").map((f) => f.kind)).toEqual(["email"]);
-    expect(scanPublic("x *******a@b.com").map((f) => f.kind)).toEqual(["email"]); // seven stars is not the masked form
+  test("'Contact *a@example.com' is found; the real masked form is still skipped", () => {
+    expect(scanPublic("Contact *a@example.com").map((f) => f.kind)).toEqual(["email"]);
+    expect(scanPublic("x **a@example.com").map((f) => f.kind)).toEqual(["email"]);
+    expect(scanPublic("x *******a@example.com").map((f) => f.kind)).toEqual(["email"]); // seven stars is not the masked form
     expect(scanPublic("mail ********poor@example.com ok")).toEqual([]);
     expect(scanPublic("********rajat.agarwal@example.com").map((f) => f.kind)).toEqual(["email"]); // a long visible part is not the masked form
     expect(scanPublic("*********poor@example.com").map((f) => f.kind)).toEqual(["email"]); // nine stars is not the masked form
-    expect(scanPublic("********a@b.co.in")).toEqual([]);
+    expect(scanPublic("********a@example.com")).toEqual([]);
   });
 });
 
 async function superLogin(h: H): Promise<string> {
-  await h.call("POST", "/api/super/request", { email: "owner@platform.example" }); const code = h.codeFor("owner@platform.example");
+  await h.call("POST", "/api/super/request", { email: "owner@example.com" }); const code = h.codeFor("owner@example.com");
   const v = await h.call("POST", "/api/super/verify", { code }); if (v.status !== 200) throw new Error(v.text); return v.body.token;
 }
 describe("reconcile writes a log entry and keeps the payment's mode", () => {
@@ -152,23 +152,23 @@ describe("a guess costs budget only against a LIVE code (audit J root fix)", () 
 describe("console: per-client caps, an alert, and the owner's break-glass", () => {
   const superVerify = (h: H, code: string, ip: string) => h.call("POST", "/api/super/verify", { code }, undefined, ip);
   test("a stranger can burn the live code but cannot lock the owner out: the owner asks again with the address and signs in", async () => {
-    const h = await H.make(); await h.call("POST", "/api/super/request", { email: "owner@platform.example" }, undefined, "10.0.0.1"); const code = h.codeFor("owner@platform.example");
+    const h = await H.make(); await h.call("POST", "/api/super/request", { email: "owner@example.com" }, undefined, "10.0.0.1"); const code = h.codeFor("owner@example.com");
     for (let i = 0; i < 6; i++) await superVerify(h, "11111" + i, "8.8.8.8");
     expect((await superVerify(h, code, "10.0.0.2")).status).toBe(401); // that code is burned
-    h.now += 11 * 60_000; await h.call("POST", "/api/super/request", { email: "owner@platform.example" }, undefined, "10.0.0.2");
-    expect((await superVerify(h, h.codeFor("owner@platform.example"), "10.0.0.2")).status).toBe(200);
+    h.now += 11 * 60_000; await h.call("POST", "/api/super/request", { email: "owner@example.com" }, undefined, "10.0.0.2");
+    expect((await superVerify(h, h.codeFor("owner@example.com"), "10.0.0.2")).status).toBe(200);
   });
   test("100 wrong guesses with no live console code change nothing: a later request and sign-in works", async () => {
     const h = await H.make(); for (let i = 0; i < 100; i++) await superVerify(h, "66666" + (i % 10), "12." + (i % 250) + "." + i + ".1");
-    await h.call("POST", "/api/super/request", { email: "owner@platform.example" }, undefined, "10.0.0.9"); expect((await superVerify(h, h.codeFor("owner@platform.example"), "10.0.0.10")).status).toBe(200);
+    await h.call("POST", "/api/super/request", { email: "owner@example.com" }, undefined, "10.0.0.9"); expect((await superVerify(h, h.codeFor("owner@example.com"), "10.0.0.10")).status).toBe(200);
   });
   test("code requests are capped per client, not for everybody", async () => {
-    const h = await H.make(); const st: number[] = []; for (let i = 0; i < 8; i++) st.push((await h.call("POST", "/api/super/request", { email: "owner@platform.example" }, undefined, "8.8.8.8")).status);
-    expect(st.slice(6)).toEqual([429, 429]); expect((await h.call("POST", "/api/super/request", { email: "owner@platform.example" }, undefined, "8.8.4.4")).status).toBe(200);
+    const h = await H.make(); const st: number[] = []; for (let i = 0; i < 8; i++) st.push((await h.call("POST", "/api/super/request", { email: "owner@example.com" }, undefined, "8.8.8.8")).status);
+    expect(st.slice(6)).toEqual([429, 429]); expect((await h.call("POST", "/api/super/request", { email: "owner@example.com" }, undefined, "8.8.4.4")).status).toBe(200);
   });
   test("many clients cannot lock the console: 70 requests from different addresses, a new client is still served", async () => {
-    const h = await H.make(); for (let i = 0; i < 70; i++) await h.call("POST", "/api/super/request", { email: "owner@platform.example" }, undefined, IP(20 + (i % 200), i));
-    expect((await h.call("POST", "/api/super/request", { email: "owner@platform.example" }, undefined, "1.1.1.1")).status).toBe(200);
+    const h = await H.make(); for (let i = 0; i < 70; i++) await h.call("POST", "/api/super/request", { email: "owner@example.com" }, undefined, IP(20 + (i % 200), i));
+    expect((await h.call("POST", "/api/super/request", { email: "owner@example.com" }, undefined, "1.1.1.1")).status).toBe(200);
   });
   test("break-glass: only with the internal secret (wrong or missing: 404); it starts the console's counters from zero", async () => {
     const h = await H.make(); const { handle } = await import("../src/handler"); const go = (sec?: string, body: unknown = { kind: "console" }) => handle(new Request("http://localhost/api/internal/unlock", { method: "POST", headers: { "content-type": "application/json", "x-device-id": "scheduler-device-000001", ...(sec ? { "x-internal-secret": sec } : {}) }, body: JSON.stringify(body) }), h.env, h.now);
@@ -239,9 +239,9 @@ describe("audit D: a daily cap, a sign-in that one visitor cannot block for the 
     expect((h.raw.query("SELECT subject FROM mail_outbox ORDER BY id").all() as any[]).slice(before).filter((m) => /Voter sign-in attempts/.test(m.subject)).length).toBe(1);
   });
   test("console: a request that cannot be mailed never voids the live code", async () => {
-    const h = await H.make({ MAIL_DAILY_LIMIT: "40", MAIL_OWNER_RESERVE: "5" }); await h.call("POST", "/api/super/request", { email: "owner@platform.example" }, undefined, "2.2.2.2"); const code = h.codeFor("owner@platform.example");
+    const h = await H.make({ MAIL_DAILY_LIMIT: "40", MAIL_OWNER_RESERVE: "5" }); await h.call("POST", "/api/super/request", { email: "owner@example.com" }, undefined, "2.2.2.2"); const code = h.codeFor("owner@example.com");
     h.raw.exec(`INSERT INTO mail_counter(day,provider,n) VALUES('${new Date(h.now).toISOString().slice(0, 10)}','outbox:owner',5) ON CONFLICT(day,provider) DO UPDATE SET n=5`); // the owner pool is used up
-    h.now += 11 * 60_000; expect((await h.call("POST", "/api/super/request", { email: "owner@platform.example" }, undefined, "2.2.2.3")).status).toBe(200); // neutral answer ...
+    h.now += 11 * 60_000; expect((await h.call("POST", "/api/super/request", { email: "owner@example.com" }, undefined, "2.2.2.3")).status).toBe(200); // neutral answer ...
     expect((await h.call("POST", "/api/super/verify", { code }, undefined, "2.2.2.4")).status).toBe(200); // ... and the live code still works
   });
   test("an anonymous flood for one known person costs at most a handful of mails and one alert", async () => {
@@ -269,12 +269,12 @@ describe("audit F: mail pools, per-person code mails, Turnstile, TEST_MODE, sing
     const h = await H.make({ MAIL_DAILY_LIMIT: "40", MAIL_OWNER_RESERVE: "5" }); const e = await newEvent(h);
     h.raw.exec(`INSERT INTO mail_counter(day,provider,n) VALUES('${new Date(h.now).toISOString().slice(0, 10)}','outbox',25) ON CONFLICT(day,provider) DO UPDATE SET n=25`); // the general pool (40 minus 5 owner minus 10 creation) is used up
     expect((await h.call("POST", "/api/auth/lookup", { eventId: e.eid, email: "x@example.com" }, undefined, "3.5.0.1")).status).toBe(503);
-    await h.call("POST", "/api/super/request", { email: "owner@platform.example" }, undefined, "3.6.0.1");
+    await h.call("POST", "/api/super/request", { email: "owner@example.com" }, undefined, "3.6.0.1");
     expect(mails(h, "Console code")).toBe(1);
   });
   test("F2: the owner is mailed at most one console code per 10 minutes, whoever asks", async () => {
-    const h = await H.make(); for (let i = 0; i < 4; i++) expect((await h.call("POST", "/api/super/request", { email: "owner@platform.example" }, undefined, "4.4.4." + i)).status).toBe(200);
-    expect(mails(h, "Console code")).toBe(1); h.now += 11 * 60_000; await h.call("POST", "/api/super/request", { email: "owner@platform.example" }, undefined, "4.4.5.1"); expect(mails(h, "Console code")).toBe(2);
+    const h = await H.make(); for (let i = 0; i < 4; i++) expect((await h.call("POST", "/api/super/request", { email: "owner@example.com" }, undefined, "4.4.4." + i)).status).toBe(200);
+    expect(mails(h, "Console code")).toBe(1); h.now += 11 * 60_000; await h.call("POST", "/api/super/request", { email: "owner@example.com" }, undefined, "4.4.5.1"); expect(mails(h, "Console code")).toBe(2);
   });
   test("F3: no more than 4 code mails per person per hour from outside; the person is told once; their own device is still served", async () => {
     const h = await H.make(); const e = await newEvent(h); const n0 = mails(h, "Your %code");
@@ -284,7 +284,7 @@ describe("audit F: mail pools, per-person code mails, Turnstile, TEST_MODE, sing
     expect(mails(h, "Your %code")).toBe(before + 1); // the device that signed in before is served
   });
   test("F3: with Turnstile keys set, the console request needs the check", async () => {
-    const h = await H.make({ TURNSTILE_SITE_KEY: "test-site-key", TURNSTILE_SECRET: "test-secret" }); expect((await h.call("POST", "/api/super/request", { email: "owner@platform.example" })).status).toBe(403);
+    const h = await H.make({ TURNSTILE_SITE_KEY: "test-site-key", TURNSTILE_SECRET: "test-secret" }); expect((await h.call("POST", "/api/super/request", { email: "owner@example.com" })).status).toBe(403);
   });
   test("TEST_MODE together with a real mail provider: the service refuses to run", async () => {
     const h = await H.make({ RESEND_API_KEY: "k", MAIL_FROM: "Townhall <a@example.com>" }); const r = await h.call("GET", "/api/pubkey"); expect(r.status).toBe(503); expect(r.body.error).toBe("not_configured");
@@ -321,12 +321,12 @@ describe("audit G: a code request needs the registered e-mail (a second factor t
     const h = await H.make(); const before = snap(h);
     for (const body of [{}, { email: "someone@example.com" }, { email: 5 }]) expect((await h.call("POST", "/api/super/request", body, undefined, "2.2.2." + Math.floor(Math.random() * 200))).body).toEqual({ sent: true });
     expect(snap(h)).toBe(before);
-    await h.call("POST", "/api/super/request", { email: "OWNER@platform.example" }, undefined, "2.2.3.1"); expect(h.codeFor("owner@platform.example")).toMatch(/^\d{6}$/);
+    await h.call("POST", "/api/super/request", { email: "OWNER@example.com" }, undefined, "2.2.3.1"); expect(h.codeFor("owner@example.com")).toMatch(/^\d{6}$/);
   });
   test("a provider refusal keeps the earlier console code working", async () => {
     let fail = false; const sent: string[] = []; const h = await H.make({ MAILER: { name: "stub", send: async (_to: string, _s: string, body: string) => { if (fail) return false; sent.push(body); return true; } } });
-    await h.call("POST", "/api/super/request", { email: "owner@platform.example" }, undefined, "3.3.3.1"); const code = /\b(\d{6})\b/.exec(sent[0]!)![1]!;
-    fail = true; h.now += 11 * 60_000; await h.call("POST", "/api/super/request", { email: "owner@platform.example" }, undefined, "3.3.3.2");
+    await h.call("POST", "/api/super/request", { email: "owner@example.com" }, undefined, "3.3.3.1"); const code = /\b(\d{6})\b/.exec(sent[0]!)![1]!;
+    fail = true; h.now += 11 * 60_000; await h.call("POST", "/api/super/request", { email: "owner@example.com" }, undefined, "3.3.3.2");
     expect((await h.call("POST", "/api/super/verify", { code }, undefined, "3.3.3.3")).status).toBe(200);
   });
   test("TEST_MODE together with a public https origin: the service refuses to run; a local origin is fine", async () => {
@@ -373,7 +373,7 @@ describe("audit I and L: work shape of the console request, alert pool, Turnstil
     const sent: string[] = []; const h = await H.make({ MAILER: { name: "stub", send: async (_to: string, _s: string, body: string) => { sent.push(body); return true; } } }); const { handle } = await import("../src/handler");
     const pending: Promise<unknown>[] = []; const ctx = { waitUntil: (p: Promise<unknown>) => { pending.push(p); } };
     const call = (email: string, ip: string) => handle(new Request("http://localhost/api/super/request", { method: "POST", headers: { "content-type": "application/json", "x-device-id": "device-test-00000001", "cf-connecting-ip": ip }, body: JSON.stringify({ email, turnstile: "test-ok" }) }), h.env, h.now, ctx);
-    const r1 = await call("owner@platform.example", "3.3.3.1"); expect(r1.status).toBe(200); expect(await r1.json()).toEqual({ sent: true }); expect(sent.length).toBe(0); expect(pending.length).toBe(1); // the answer is out before any mail call
+    const r1 = await call("owner@example.com", "3.3.3.1"); expect(r1.status).toBe(200); expect(await r1.json()).toEqual({ sent: true }); expect(sent.length).toBe(0); expect(pending.length).toBe(1); // the answer is out before any mail call
     await Promise.all(pending); expect(sent.length).toBe(1);
     const before = pending.length; const r2 = await call("someone@example.com", "3.3.3.2"); expect(await r2.json()).toEqual({ sent: true }); expect(pending.length).toBe(before); expect(sent.length).toBe(1); // a non-match: same answer, nothing deferred, nothing sent
   });
@@ -382,9 +382,9 @@ describe("audit I and L: work shape of the console request, alert pool, Turnstil
     expect(h.count("SELECT COUNT(*) c FROM super_admin_actions WHERE action='super_email_missing'")).toBe(1);
   });
   test("owner pool used up: neutral answer, the live code stays, and a platform alert row is written", async () => {
-    const h = await H.make({ MAIL_DAILY_LIMIT: "40", MAIL_OWNER_RESERVE: "5" }); await h.call("POST", "/api/super/request", { email: "owner@platform.example" }, undefined, "2.2.2.2");
+    const h = await H.make({ MAIL_DAILY_LIMIT: "40", MAIL_OWNER_RESERVE: "5" }); await h.call("POST", "/api/super/request", { email: "owner@example.com" }, undefined, "2.2.2.2");
     h.raw.exec(`INSERT INTO mail_counter(day,provider,n) VALUES('${new Date(h.now).toISOString().slice(0, 10)}','outbox:owner',5) ON CONFLICT(day,provider) DO UPDATE SET n=5`); h.now += 11 * 60_000;
-    expect((await h.call("POST", "/api/super/request", { email: "owner@platform.example" }, undefined, "2.2.2.3")).body).toEqual({ sent: true }); expect(h.count("SELECT COUNT(*) c FROM super_admin_actions WHERE action='owner_mail_pool_exhausted'")).toBe(1);
+    expect((await h.call("POST", "/api/super/request", { email: "owner@example.com" }, undefined, "2.2.2.3")).body).toEqual({ sent: true }); expect(h.count("SELECT COUNT(*) c FROM super_admin_actions WHERE action='owner_mail_pool_exhausted'")).toBe(1);
   });
   test("security alerts have their own pool: with the sign-in pool used up a burned code still alerts the person", async () => {
     const h = await H.make({ MAIL_DAILY_LIMIT: "40" }); const e = await newEvent(h); const code = await liveCode(h, e, "1.2.3.4"); void code; const before = h.count("SELECT COUNT(*) c FROM mail_outbox");
@@ -431,10 +431,10 @@ describe("audit K: alerts again after 24 hours, floods that cannot touch owner o
     expect(alerts(h)).toBe(1);
   });
   test("a console flood (matching and non-matching requests from many addresses) still lets the owner get a code and sign in", async () => {
-    const h = await H.make(); for (let i = 0; i < 150; i++) await h.call("POST", "/api/super/request", { email: i % 2 ? "owner@platform.example" : "other@example.com" }, undefined, "31." + (i % 250) + "." + i + ".1");
+    const h = await H.make(); for (let i = 0; i < 150; i++) await h.call("POST", "/api/super/request", { email: i % 2 ? "owner@example.com" : "other@example.com" }, undefined, "31." + (i % 250) + "." + i + ".1");
     expect(h.count("SELECT COUNT(*) c FROM mail_outbox WHERE subject='Console code'")).toBe(1);
-    h.now += 11 * 60_000; await h.call("POST", "/api/super/request", { email: "owner@platform.example" }, undefined, "32.0.0.1"); expect(h.count("SELECT COUNT(*) c FROM mail_outbox WHERE subject='Console code'")).toBe(2);
-    expect((await h.call("POST", "/api/super/verify", { code: h.codeFor("owner@platform.example") }, undefined, "32.0.0.2")).status).toBe(200);
+    h.now += 11 * 60_000; await h.call("POST", "/api/super/request", { email: "owner@example.com" }, undefined, "32.0.0.1"); expect(h.count("SELECT COUNT(*) c FROM mail_outbox WHERE subject='Console code'")).toBe(2);
+    expect((await h.call("POST", "/api/super/verify", { code: h.codeFor("owner@example.com") }, undefined, "32.0.0.2")).status).toBe(200);
   });
   test("an event-creation flood cannot touch staff codes", async () => {
     const h = await H.make({ MAIL_DAILY_LIMIT: "40" }); const e = await newEvent(h); let created = 0, refused = 0;
@@ -477,7 +477,7 @@ describe("audit M: flat reset, privacy answers, console recovery", () => {
   });
   test("console lock-out recovery: after the daily cap the owner's correct code is refused; the break-glass call restores sign-in", async () => {
     const h = await H.make(); let code = "";
-    for (let r = 0; r < 3; r++) { h.now += 11 * 60_000; await h.call("POST", "/api/super/request", { email: "owner@platform.example" }, undefined, "40." + r + ".0.1"); code = h.codeFor("owner@platform.example"); for (let i = 0; i < 4; i++) await h.call("POST", "/api/super/verify", { code: "66666" + i }, undefined, "41." + r + "." + i + ".1"); }
+    for (let r = 0; r < 3; r++) { h.now += 11 * 60_000; await h.call("POST", "/api/super/request", { email: "owner@example.com" }, undefined, "40." + r + ".0.1"); code = h.codeFor("owner@example.com"); for (let i = 0; i < 4; i++) await h.call("POST", "/api/super/verify", { code: "66666" + i }, undefined, "41." + r + "." + i + ".1"); }
     expect((await h.call("POST", "/api/super/verify", { code }, undefined, "42.0.0.1")).status).toBe(429); // 12 counted wrong guesses in 24 hours: typed sign-in is off for the console
     const { handle } = await import("../src/handler"); const go = await handle(new Request("http://localhost/api/internal/unlock", { method: "POST", headers: { "content-type": "application/json", "x-device-id": "scheduler-device-000001", "x-internal-secret": "tick" }, body: JSON.stringify({ kind: "console" }) }), h.env, h.now); expect(go.status).toBe(200);
     expect((await h.call("POST", "/api/super/verify", { code }, undefined, "42.0.0.2")).status).toBe(200); // the same live code now works
@@ -507,11 +507,11 @@ describe("audit P: small boxes, owner pool, sign-in pool, logout", () => {
     expect((await attempt([2, 2, 2, 2, 2, 2])).status).toBe(200);
   });
   test("X-02: someone who knows the owner's address gets at most 4 console code mails a day; a device that has signed in to the console is not limited by that", async () => {
-    const h = await H.make(); for (let i = 0; i < 7; i++) { h.now += 11 * 60_000; await h.call("POST", "/api/super/request", { email: "owner@platform.example" }, undefined, "50." + i + ".0.1"); }
+    const h = await H.make(); for (let i = 0; i < 7; i++) { h.now += 11 * 60_000; await h.call("POST", "/api/super/request", { email: "owner@example.com" }, undefined, "50." + i + ".0.1"); }
     expect(h.count("SELECT COUNT(*) c FROM mail_outbox WHERE subject='Console code'")).toBe(4);
-    h.now += 25 * 3600_000; await h.call("POST", "/api/super/request", { email: "owner@platform.example" }, undefined, "51.0.0.1"); expect(h.count("SELECT COUNT(*) c FROM mail_outbox WHERE subject='Console code'")).toBe(5);
-    expect((await h.call("POST", "/api/super/verify", { code: h.codeFor("owner@platform.example") }, undefined, "51.0.0.2")).status).toBe(200); // this device is now the owner's
-    for (let i = 0; i < 4; i++) { h.now += 11 * 60_000; await h.call("POST", "/api/super/request", { email: "owner@platform.example" }, undefined, "51.1." + i + ".1"); }
+    h.now += 25 * 3600_000; await h.call("POST", "/api/super/request", { email: "owner@example.com" }, undefined, "51.0.0.1"); expect(h.count("SELECT COUNT(*) c FROM mail_outbox WHERE subject='Console code'")).toBe(5);
+    expect((await h.call("POST", "/api/super/verify", { code: h.codeFor("owner@example.com") }, undefined, "51.0.0.2")).status).toBe(200); // this device is now the owner's
+    for (let i = 0; i < 4; i++) { h.now += 11 * 60_000; await h.call("POST", "/api/super/request", { email: "owner@example.com" }, undefined, "51.1." + i + ".1"); }
     expect(h.count("SELECT COUNT(*) c FROM mail_outbox WHERE subject='Console code'")).toBe(9); // five that day: the 4-a-day limit does not apply to the owner's device
   });
   test("X-03: a looped request for one known address costs at most one extra code mail an hour from an unknown device and at most 6 from one address", async () => {

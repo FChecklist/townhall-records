@@ -2,6 +2,7 @@
 import { describe, expect, test } from "bun:test";
 import { buildReportModel, defaultBallotDesign, detectTicks, replayLog, type PaperLayout, scanPublic } from "../../../packages/engine/src";
 import { receiptOf } from "../../../packages/engine/src/commands";
+import { sha256Hex } from "../../../packages/engine/src/crypto";
 import { H, OFFP, ORG, PRIVATE, appointVerified, getLog, newEvent, setup, flatsOf, DAY, STAFF_PUBLIC } from "./harness";
 
 const OFFICER_DEV = "device-officer-0000001", VOTER_DEV = "device-voter-00000001", VOTER2_DEV = "device-voter-00000002";
@@ -202,6 +203,9 @@ describe("printed ballot papers with unique QR codes", () => {
     const m = await e.model(); expect(m.points[0].paper).toMatchObject({ serials: 4, counted: 1, invalid: 1, voided: 1, uncounted: 1 }); // A-102's paper never came back
     expect(m.points[0].tally.ballots).toBe(1); expect((await replayLog((await getLog(h, e.eid)).entries)).problems).toEqual([]);
     const types = (await getLog(h, e.eid)).entries.map((x) => x.entry.type); expect(types).toContain("paper_voided"); expect(types).toContain("paper_reissued");
+    // audit Z1: the public log never carries a hash of the serial next to the flat
+    const vEntry = (await getLog(h, e.eid)).entries.find((x) => x.entry.type === "paper_voided")!; expect(Object.keys(vEntry.entry.payload as object).sort()).toEqual(["flatNo", "pointId"]);
+    expect(JSON.stringify((await getLog(h, e.eid)).entries)).not.toContain(await sha256Hex(spoiled.serial));
   });
   test("BALLOT MODE is the Organizer's choice: online only refuses paper; printed only refuses the online cast; 'either' lets both channels count into ONE box; a flat uses only one channel", async () => {
     const h = await H.make(); const online = await liveEvent(h, { mode: "online", flats: 2 }); await checkIn(h, online, "A-101"); h.device = OFFICER_DEV; await ok(h.call("POST", `/api/events/${online.eid}/points/${online.pointId}/open`, { minutes: 30 }, online.org));

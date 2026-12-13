@@ -266,7 +266,7 @@ describe("append-only database and tamper evidence", () => {
 });
 
 async function superLogin(h: H): Promise<string> {
-  await h.call("POST", "/api/super/request", { email: "owner@platform.example" }); const code = h.codeFor("owner@platform.example");
+  await h.call("POST", "/api/super/request", { email: "owner@example.com" }); const code = h.codeFor("owner@example.com");
   const v = await h.call("POST", "/api/super/verify", { code }); if (v.status !== 200) throw new Error(v.text); return v.body.token;
 }
 
@@ -360,7 +360,7 @@ describe("clone from an old event", () => {
   test("anyone can use a closed event as a template; contacts, passcodes, images, votes and attendance are NEVER copied; both logs record the link", async () => {
     const h = await H.make(); const e = await liveEvent(h); const v = await e.voter("A-101"); await h.call("POST", "/api/vote/cast", { pointId: e.pointId, choices: ["yes"] }, v.token);
     await h.call("POST", `/api/events/${e.eid}/close`, {}, e.org);
-    const stranger = { name: "Pooja Singh", email: "pooja.singh@example.net", phone: "9000011111" };
+    const stranger = { name: "Pooja Singh", email: "pooja.singh@example.com", phone: "9000011111" };
     const r = await h.call("POST", "/api/events", { kind: "meeting", eventType: "sgm", title: "Special Meeting", venue: "Hall B", scheduledMs: h.now + 9 * DAY, cloneFrom: e.eid, organizer: stranger, turnstile: "test-ok" });
     expect(r.status).toBe(201);
     const nid = r.body.eventId;
@@ -380,8 +380,8 @@ describe("clone from an old event", () => {
   });
   test("the private contact roll is only offered to the verified Organizer of the source", async () => {
     const h = await H.make(); const e = await setup(h);
-    await h.call("POST", `/api/events/${e.eid}/holders`, { flatNo: "A-101", name: "Flat Holder", email: "holder@example.net", phone: "9111122222" }, e.org);
-    const body = (token?: string) => h.call("POST", "/api/events", { kind: "meeting", eventType: "agm", title: "Next AGM", venue: "Hall", scheduledMs: h.now + 9 * DAY, cloneFrom: e.eid, privateRoll: true, organizer: { name: "New Person", email: "new.person@example.net" }, turnstile: "test-ok" }, token);
+    await h.call("POST", `/api/events/${e.eid}/holders`, { flatNo: "A-101", name: "Flat Holder", email: "holder@example.com", phone: "9111122222" }, e.org);
+    const body = (token?: string) => h.call("POST", "/api/events", { kind: "meeting", eventType: "agm", title: "Next AGM", venue: "Hall", scheduledMs: h.now + 9 * DAY, cloneFrom: e.eid, privateRoll: true, organizer: { name: "New Person", email: "new.person@example.com" }, turnstile: "test-ok" }, token);
     const anon = await body(); expect(h.count("SELECT COUNT(*) c FROM people WHERE event_id=? AND flat_no IS NOT NULL", anon.body.eventId)).toBe(0);
     const owner = await body(e.org); expect(h.count("SELECT COUNT(*) c FROM people WHERE event_id=? AND flat_no IS NOT NULL", owner.body.eventId)).toBe(1);
   });
@@ -441,9 +441,9 @@ describe("platform: payments, mail quota, abuse limits, super console", () => {
     expect(h.count("SELECT COUNT(*) c FROM super_admin_actions")).toBe(1);
   });
   test("a wrong console code is refused and the console exists for the configured address only", async () => {
-    const h = await H.make(); await h.call("POST", "/api/super/request", { email: "owner@platform.example" });
+    const h = await H.make(); await h.call("POST", "/api/super/request", { email: "owner@example.com" });
     expect((await h.call("POST", "/api/super/verify", { code: "123456" })).status).toBe(401);
-    const h2 = await H.make({ SUPER_EMAIL: undefined }); await h2.call("POST", "/api/super/request", { email: "owner@platform.example" }); expect((await h2.call("POST", "/api/super/verify", { code: "123456" })).status).toBe(401);
+    const h2 = await H.make({ SUPER_EMAIL: undefined }); await h2.call("POST", "/api/super/request", { email: "owner@example.com" }); expect((await h2.call("POST", "/api/super/verify", { code: "123456" })).status).toBe(401);
   });
   test("the daily anchor adds a signed head to live events and needs the internal secret", async () => {
     const h = await H.make(); const e = await liveEvent(h);

@@ -1476,7 +1476,7 @@ route("POST", "/api/events/:id/points/:pid/paper/void", async (c, m) => {
   const flatNo = str(c.body.flatNo, "flatNo", 1, 24); if (!st.ledger.get(m[2]!)?.has(flatNo)) throw err(409, "no_paper_for_flat", "That flat was not given a paper ballot.");
   if (!(await paperFlatOk(c.env.PEPPER, tx.eid, m[2]!, String(c.body.token), flatNo))) throw err(409, "paper_not_for_flat", "This paper was not given to that flat."); // a paper can only be voided for the flat it was printed for
   if (await c.db.prepare("SELECT 1 x FROM paper_marks WHERE serial=?").bind(tk.serial).first()) throw err(409, "already_handled", "This paper was already counted or voided.");
-  await tx.add("paper_voided", ENTRY_ACTOR(st, pid), { pointId: m[2]!, flatNo, serialDigest: await sha256Hex(tk.serial) });
+  await tx.add("paper_voided", ENTRY_ACTOR(st, pid), { pointId: m[2]!, flatNo });
   await tx.commit([c.db.prepare("INSERT INTO paper_marks(event_id,point_id,serial,kind,reason,image_sha256,by_pid,at_ms) VALUES(?,?,?,'voided',?,NULL,?,?)").bind(tx.eid, m[2]!, tk.serial, optStr(c.body.reason, "reason", 200) || "spoiled", pid, c.now),
     c.db.prepare("INSERT INTO kv_state(k,v) VALUES(?,'1') ON CONFLICT(k) DO UPDATE SET v=CAST(v AS INTEGER)+1").bind(reissueKey(tx.eid, m[2]!, flatNo))]);
   return json({ ok: true, note: "Another paper may now be given to this flat." });

@@ -12,8 +12,8 @@ const T0 = Date.UTC(2026, 0, 1, 10, 0, 0);
 const MIN = 60_000;
 const ISS = "signin.example.org";
 const SOC = "green-park";
-const ANN = "ann@example.org";
-const BOB = "bob@example.org";
+const ANN = "ann@example.com";
+const BOB = "bob@example.com";
 const ADDR = "198.51.100.7";
 
 class Outbox implements MailSender {
@@ -141,16 +141,16 @@ describe("codes", () => {
     const w = await world();
     const isKnown = async (e: string) => e === ANN;
     const a = await requestCode({ store: w.store, mail: w.mail, email: ANN, address: ADDR, now: T0, isKnown });
-    const b = await requestCode({ store: w.store, mail: w.mail, email: "stranger@example.org", address: ADDR, now: T0, isKnown });
+    const b = await requestCode({ store: w.store, mail: w.mail, email: "stranger@example.com", address: ADDR, now: T0, isKnown });
     expect(b).toEqual(a);
     expect(w.mail.sent.map((m) => m.to)).toEqual([ANN]);
     // the stored state looks the same, and a guess at the unknown one gets the same refusal as a wrong code
-    expect(Object.keys(w.store.challenges.get("stranger@example.org")!)).toEqual(Object.keys(w.store.challenges.get(ANN)!));
-    const x = await verifyCode({ store: w.store, email: "stranger@example.org", code: "111111", address: ADDR, now: T0 + 1 });
+    expect(Object.keys(w.store.challenges.get("stranger@example.com")!)).toEqual(Object.keys(w.store.challenges.get(ANN)!));
+    const x = await verifyCode({ store: w.store, email: "stranger@example.com", code: "111111", address: ADDR, now: T0 + 1 });
     const y = await verifyCode({ store: w.store, email: ANN, code: w.mail.lastCode(ANN) === "111111" ? "222222" : "111111", address: ADDR, now: T0 + 1 });
     expect(x).toEqual(y);
     // never asked for: same refusal again
-    expect(await verifyCode({ store: w.store, email: "nobody@example.org", code: "111111", address: ADDR, now: T0 + 1 })).toEqual(x);
+    expect(await verifyCode({ store: w.store, email: "nobody@example.com", code: "111111", address: ADDR, now: T0 + 1 })).toEqual(x);
   });
 
   test("a failing mail sender does not change the answer", async () => {
@@ -178,18 +178,18 @@ describe("rate limits", () => {
     const w = await world();
     let slowed = 0;
     for (let i = 0; i < 12; i++) {
-      const r = await requestCode({ store: w.store, mail: w.mail, email: `p${i}@example.org`, address: ADDR, now: T0 });
+      const r = await requestCode({ store: w.store, mail: w.mail, email: `p${i}@example.com`, address: ADDR, now: T0 });
       if (!r.ok && r.reason === "slow_down") slowed++;
     }
     expect(slowed).toBe(2);
-    expect((await requestCode({ store: w.store, mail: w.mail, email: "q@example.org", address: "203.0.113.5", now: T0 })).ok).toBe(true);
+    expect((await requestCode({ store: w.store, mail: w.mail, email: "q@example.com", address: "203.0.113.5", now: T0 })).ok).toBe(true);
   });
 
   test("slow-down text is the same for known and unknown e-mail IDs", async () => {
     const w = await world();
     const isKnown = async (e: string) => e === ANN;
     const out: unknown[] = [];
-    for (const e of [ANN, "stranger@example.org"]) {
+    for (const e of [ANN, "stranger@example.com"]) {
       let last: unknown;
       for (let i = 0; i < 4; i++) last = await requestCode({ store: w.store, mail: w.mail, email: e, address: `10.1.${out.length}.${i}`, now: T0, isKnown });
       out.push(last);
@@ -205,7 +205,7 @@ describe("rate limits", () => {
     for (let i = 0; i < 6; i++) rs.push(await verifyCode({ store: w.store, email: ANN, code: "000000", address: `10.2.0.${i}`, now: T0 + i, config: cfg }));
     expect(rs.filter((r) => !r.ok && r.reason === "slow_down")).toHaveLength(2);
     const byAddr = [];
-    for (let i = 0; i < 5; i++) byAddr.push(await verifyCode({ store: w.store, email: `z${i}@example.org`, code: "000000", address: "10.3.0.1", now: T0, config: { checkPerAddress: 3 } }));
+    for (let i = 0; i < 5; i++) byAddr.push(await verifyCode({ store: w.store, email: `z${i}@example.com`, code: "000000", address: "10.3.0.1", now: T0, config: { checkPerAddress: 3 } }));
     expect(byAddr.filter((r) => !r.ok && r.reason === "slow_down")).toHaveLength(2);
   });
 });
@@ -278,7 +278,7 @@ describe("token", () => {
 
   test("a person with no role in the society gets no token", async () => {
     const w = await world();
-    const r = await w.login("nobody@example.org");
+    const r = await w.login("nobody@example.com");
     expect(r).toMatchObject({ ok: false, reason: "no_role" });
   });
 
@@ -449,11 +449,11 @@ describe("roles", () => {
   test("up to 10 hosts; the 11th is refused; also in a parallel burst", async () => {
     const store = new MemoryStore();
     await bootstrapOrganizer({ store, society: SOC, person: ANN });
-    for (let i = 0; i < MAX_HOSTS; i++) expect((await grantRole({ store, society: SOC, actor: ANN, person: `h${i}@example.org`, role: "host" })).ok).toBe(true);
-    expect(await grantRole({ store, society: SOC, actor: ANN, person: "h10@example.org", role: "host" })).toEqual({ ok: false, reason: "host_limit" });
+    for (let i = 0; i < MAX_HOSTS; i++) expect((await grantRole({ store, society: SOC, actor: ANN, person: `h${i}@example.com`, role: "host" })).ok).toBe(true);
+    expect(await grantRole({ store, society: SOC, actor: ANN, person: "h10@example.com", role: "host" })).toEqual({ ok: false, reason: "host_limit" });
     const s2 = new MemoryStore({ delay: jitter });
     await bootstrapOrganizer({ store: s2, society: SOC, person: ANN });
-    const rs = await Promise.all(Array.from({ length: 25 }, (_, i) => grantRole({ store: s2, society: SOC, actor: ANN, person: `p${i}@example.org`, role: "host" })));
+    const rs = await Promise.all(Array.from({ length: 25 }, (_, i) => grantRole({ store: s2, society: SOC, actor: ANN, person: `p${i}@example.com`, role: "host" })));
     expect(rs.filter((r) => r.ok)).toHaveLength(MAX_HOSTS);
   });
 
@@ -461,13 +461,13 @@ describe("roles", () => {
     const store = new MemoryStore();
     await bootstrapOrganizer({ store, society: SOC, person: ANN });
     await grantRole({ store, society: SOC, actor: ANN, person: BOB, role: "host" });
-    expect(await grantRole({ store, society: SOC, actor: BOB, person: "c@example.org", role: "voter" })).toEqual({ ok: false, reason: "not_allowed" });
+    expect(await grantRole({ store, society: SOC, actor: BOB, person: "c@example.com", role: "voter" })).toEqual({ ok: false, reason: "not_allowed" });
     expect(await removeRole({ store, society: SOC, actor: BOB, person: ANN, role: "organizer" })).toEqual({ ok: false, reason: "not_allowed" });
     expect(await removeRole({ store, society: SOC, actor: ANN, person: ANN, role: "organizer" })).toEqual({ ok: false, reason: "organizer_stays" });
     expect(await grantRole({ store, society: SOC, actor: ANN, person: BOB, role: "host" })).toEqual({ ok: false, reason: "already" });
     expect(await grantRole({ store, society: SOC, actor: ANN, person: BOB, role: "chair" as Role })).toEqual({ ok: false, reason: "bad_input" });
-    for (const role of ["voter", "official", "signer"] as Role[]) expect((await grantRole({ store, society: SOC, actor: ANN, person: "v@example.org", role })).ok).toBe(true);
-    expect(await store.getRoles(SOC, "v@example.org")).toHaveLength(3);
+    for (const role of ["voter", "official", "signer"] as Role[]) expect((await grantRole({ store, society: SOC, actor: ANN, person: "v@example.com", role })).ok).toBe(true);
+    expect(await store.getRoles(SOC, "v@example.com")).toHaveLength(3);
   });
 
   test("a removed role stops working at once, with the same token", async () => {

@@ -163,15 +163,15 @@ describe("the final report as a PDF for the Returning Officer", () => {
   });
   test("the Organizer can e-mail the same report to others (up to 10); others cannot; the log records who was mailed in masked form", async () => {
     const h = await H.make(); const c = await closed(h);
-    const ok = await h.call("POST", `/api/events/${c.eid}/report/email`, { to: ["returning.officer@example.net", "chair@example.net", "chair@example.net"] }, c.org); expect(ok.status).toBe(200); expect(ok.body.sent).toBe(2);
-    expect(h.count("SELECT COUNT(*) c FROM mail_outbox WHERE to_addr IN ('returning.officer@example.net','chair@example.net')")).toBe(2);
-    expect((await h.call("POST", `/api/events/${c.eid}/report/email`, { to: Array.from({ length: 11 }, (_, i) => `u${i}@example.net`) }, c.org)).body.error).toBe("bad_recipients");
-    expect((await h.call("POST", `/api/events/${c.eid}/report/email`, { to: ["x@example.net"] }, c.off.token)).status).toBe(403);
-    expect((await h.call("POST", `/api/events/${c.eid}/report/email`, { to: ["x@example.net"] })).status).toBe(401);
+    const ok = await h.call("POST", `/api/events/${c.eid}/report/email`, { to: ["returning.officer@example.com", "chair@example.com", "chair@example.com"] }, c.org); expect(ok.status).toBe(200); expect(ok.body.sent).toBe(2);
+    expect(h.count("SELECT COUNT(*) c FROM mail_outbox WHERE to_addr IN ('returning.officer@example.com','chair@example.com')")).toBe(2);
+    expect((await h.call("POST", `/api/events/${c.eid}/report/email`, { to: Array.from({ length: 11 }, (_, i) => `u${i}@example.com`) }, c.org)).body.error).toBe("bad_recipients");
+    expect((await h.call("POST", `/api/events/${c.eid}/report/email`, { to: ["x@example.com"] }, c.off.token)).status).toBe(403);
+    expect((await h.call("POST", `/api/events/${c.eid}/report/email`, { to: ["x@example.com"] })).status).toBe(401);
     const last = (await getLog(h, c.eid)).entries.filter((x) => x.entry.type === "report_emailed").at(-1)!.entry.payload as any;
     expect(last.recipients.every((x: string) => x.includes("*"))).toBe(true);
     const e2 = await liveElection(h, { candidates: ["A One", "B Two"] }, 2);
-    expect((await h.call("POST", `/api/events/${e2.eid}/report/email`, { to: ["x@example.net"] }, e2.org)).body.error).toBe("not_published");
+    expect((await h.call("POST", `/api/events/${e2.eid}/report/email`, { to: ["x@example.com"] }, e2.org)).body.error).toBe("not_published");
   });
 });
 

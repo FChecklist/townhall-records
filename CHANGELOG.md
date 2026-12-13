@@ -36,6 +36,12 @@ Second round (coordinator audit A on c95a3c1, 13 Dec 2026):
 - Not changed: free-text fields of an official (designation, authority, note, group label) are published as typed; the Organizer must not type a name there.
 - Weak static-wiring tests were replaced by behaviour tests.
 
+Twenty-fifth round (coordinator audit Z1, 14 Dec 2026):
+- The paper_voided log entry no longer carries a hash of the paper's serial (it was searchable offline and would tie a voided serial to its flat); it holds only the point and the flat. Replay and the verifier never used it. Test added.
+- Mail pool slots are taken before sending with one conditional statement and given back if the provider refuses, so concurrent requests cannot go over a pool.
+- Test and fixture e-mails now use example.com only; the sender fallback is noreply@example.com (only reachable in tests); the sign-in example text says name@example.com.
+- Known, not changed: the voter-confirm and monitor-confirm paths reserve a try before the device check (N2); the privacy.js and ui-hi.json line that says "misuse" (N3, owner wording).
+
 Twenty-fourth round (coordinator audit Z, 14 Dec 2026):
 - Check-in tick-boxes in the engine (attendance.ts) now use the desk wording ("I have seen the member in person (ID or a known face)" and the desk help texts), so the 400 `tick_all_boxes` message no longer says "proof". Test: no label or help text contains "proof".
 - A sealed box now records how many ballots sit on each side of a published official/proxy split (`splitN`); the replay and the browser verifier reject a split when either side is below the floor max(5, rule) or the two sides do not add up to the box. Records sealed before this field existed carry no `splitN` and stay valid. A second seal for the same point is now a replay problem. The verifier bundle was rebuilt.

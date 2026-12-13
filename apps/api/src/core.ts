@@ -201,19 +201,20 @@ export async function sendMail(c: Ctx, to: string, subject: string, text: string
   const body = markedMailBody(text);
   const providers: Mailer[] = [];
   if (c.env.MAILER) providers.push(c.env.MAILER);
-  else if (c.env.RESEND_API_KEY) providers.push(new ResendMailer(c.env.RESEND_API_KEY, c.env.MAIL_FROM ?? "Townhall <noreply@example.invalid>"));
+  else if (c.env.RESEND_API_KEY) providers.push(new ResendMailer(c.env.RESEND_API_KEY, c.env.MAIL_FROM ?? "Townhall <noreply@example.com>"));
   else providers.push(new OutboxMailer(c.db, c.now));
   if (c.env.MAILER2) providers.push(c.env.MAILER2);
   const day = dayOf(c.now);
   let attempted = false; for (const p of providers) {
     const { key, limit } = poolInfo(c.env, pool, p.name);
-    const row = await c.db.prepare("SELECT n FROM mail_counter WHERE day=? AND provider=?").bind(day, key).first<{ n: number }>();
-    if ((row?.n ?? 0) >= limit) continue;
+    if (limit <= 0) continue;
+    // audit Z1 (N1): the slot is taken BEFORE sending with one conditional statement, so concurrent requests can never go over the pool; it is given back if the provider refuses
+    const got = await c.db.prepare("INSERT INTO mail_counter(day,provider,n) VALUES(?,?,1) ON CONFLICT(day,provider) DO UPDATE SET n=n+1 WHERE n<?").bind(day, key, limit).run();
+    if ((got?.meta?.changes ?? 0) !== 1) continue;
     attempted = true;
-    if (await p.send(to, subject, body, attachments)) {
-      await c.db.prepare("INSERT INTO mail_counter(day,provider,n) VALUES(?,?,1) ON CONFLICT(day,provider) DO UPDATE SET n=n+1").bind(day, key).run();
-      return;
-    }
+    let sent = false; try { sent = await p.send(to, subject, body, attachments); } catch { sent = false; }
+    if (sent) return;
+    await c.db.prepare("UPDATE mail_counter SET n=n-1 WHERE day=? AND provider=? AND n>0").bind(day, key).run();
   }
   if (attempted) throw err(503, "mail_provider_failed", "We cannot send e-mail right now. Please try again later."); // a provider refused the mail: not a quota problem
   throw err(503, "mail_quota_reached", "We cannot send e-mail right now (daily limit reached). Please try again tomorrow.");
