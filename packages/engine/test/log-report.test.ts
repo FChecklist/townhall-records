@@ -274,6 +274,9 @@ describe("the public page / report", () => {
     // there is no allow list: nothing is exempt from the scan, with or without a registration number in the payload
     for (const t of ["98765,43210", "Call 98765,43210", "98765|43210", "98765:43210", "98765;43210", "98765, 43210", "call 9876543210", "98 76 54 32 10", "98765/43210", "+91 9876 543210"]) expect(scanPublic(t).some((f) => f.kind === "phone")).toBe(true);
     for (const t of [{ reg: "MH/1234/2020", note: "call 98765,43210" }, { reg: "98765", note: "98765,43210" }, { reg: "43210", note: "Call 98765,43210" }]) await expect(appendEntry({ eid: "x".repeat(32), prev: null, type: "t", actor: { system: true }, payload: t, ts: 1, privateKey: (await generateSigningKey()).privateKeyPkcs8 })).rejects.toThrow(/not masked/);
+    for (const t of ["98765, 43210", "98765 | 43210", "98765 : 43210", "98765 + 43210", "Flat 1201 call 98765432101201", "call 9876543210120", "call 1009876543210", "call 9\u0303876543210"]) expect(scanPublic(t).some((f) => f.kind === "phone")).toBe(true);
+    for (const ok of ["time 1734172800000 stamp", "id p_org0000000000001", "hash " + "a1b2c3d4".repeat(8), "ts 20261214103000"]) expect(scanPublic(ok).filter((f) => f.kind === "phone")).toEqual([]);
+    expect(scanPublic("write raman at example dot com").some((f) => f.kind === "email")).toBe(true);
     for (const m of ["write raman(@)gmail.com", "write raman\uFF20gmail.com", "write raman{at}gmail{dot}com", "write raman_at_gmail_com", "write raman-at-gmail-dot-com", "write raman_at_gmail_in"]) expect(scanPublic(m).some((f) => f.kind === "email")).toBe(true);
     for (const ok of ["the cat_at_home", "stay-at-home order", "tea at 5pm", "plan_at_10"]) expect(scanPublic(ok).filter((f) => f.kind === "email")).toEqual([]);
     for (const t of ["flats 1 and 2 and 10 and 101", "Reg 1234567890", "MH/1234/2020"]) expect(scanPublic(t).filter((f) => f.kind === "phone")).toEqual([]);
