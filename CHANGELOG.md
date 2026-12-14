@@ -10,6 +10,18 @@ Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry 
 
 Tests only, no version change: the ledger webhook test stamps events from the harness clock instead of the real date (the site-summary test failed from 1 Dec 2026).
 
+## 0.3.10 - in-app product (apps/api) - release date: 2026-12-14 (PATCH on 0.3.9; not deployed; CI and audit before any deploy)
+
+Change TOWNHALL-20261214-FIX. Owner approved "Townhall fixes". Branch townhall-fixes-2026-12-14, from head dedec3444471a33ed6b840754ce2480056b068d2.
+
+- Wording (DEC-P06-001, output masking): privacy.js no longer says the hiding is done "before anything is written to the public record". Official names are stored in full in the signed log and are masked when shown. The erase answers no longer say the public record holds "masked names".
+- Erase text: the erase and shred answers, privacy.js and the erase confirm boxes use ONE short generic statement (no itemised list). Proposed wording, for the owner to approve or change: "Erasing destroys the key to the private details held for this event (or person, or flat), so the app can no longer read them. Some records are kept by design and are not removed by an erasure, such as the signed public record, payment records and security logs. Ask the Grievance Officer for the exact list." docs/KNOWN_ISSUES.md corrected: officials' original names, designation, authority and note are in the signed log; the earlier line "flat numbers next to the masked names" was not accurate for officials. New open item there: the public report HTML page still shows designation, authority and note as typed.
+- Public JSON: GET /api/events/:id/log and GET /api/r/:id/data (model and log, and the "Listed ..." chronology line) show stars for an official's designation, authority and note, as they already did for the name (apps/api/src/public-mask.ts). An empty field stays empty. The stored chain and the staff full read are unchanged.
+- Staff reset: POST /api/events/:id/people/:pid/unlock and POST /api/events/:id/flats/:flat/unlock accept at most 3 resets per person or flat in any sliding 24 hours; the 4th answers 429 too_many_resets. Reason: a reset starts the 24-hour guess budget again, so unlimited resets were unlimited guesses. The access audit still has the request and the 429 result. The owner's break-glass route (/api/internal/unlock) is not capped. The old test that expected four resets to return 200 now expects 200, 200, 200, 429.
+- Comments and docs only: masking.ts header says best-effort backstop; DEPLOY-NOTES item 8 lists migrations 0001 to 0011; handler.ts clone-source comment says Organizer or Host; docs/SECURITY.md says Turnstile is SKIPPED while TURNSTILE_SECRET and TURNSTILE_SITE_KEY are unset (owner action A1 open). Turnstile behaviour is NOT changed.
+- Not changed (owner decided): the hidden pre-ticked consent box, retention forever, flat weights in the public log, Hindi, English default. Terms clause 5 still says "the masked names ... remain" (packages/engine/src/terms.ts); it needs the owner's wording and a TERMS_VERSION bump, so it is left for a separate decision. Hindi keys for the old privacy sentences are left as they were (they fall back to English).
+- Tests: apps/api/test/townhall-fixes-0310.test.ts (new); updated final-fixes-089, retention-switch-089, verify-039 and hardening-039 for the new wording and the reset cap.
+
 ## 0.3.9 - in-app product (apps/api) - release date: 2026-12-13 (not deployed; CI and two audits before any deploy)
 
 Officials' names on the public routes are masked on output (DEC-P06-001; coordinator option A, 13 Dec 2026; supersedes the public-log part of DEC-P06-003).

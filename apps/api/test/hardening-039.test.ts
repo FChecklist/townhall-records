@@ -390,7 +390,9 @@ describe("audit I and L: work shape of the console request, alert pool, Turnstil
   });
   test("staff unlock mails the person at most once an hour", async () => {
     const h = await H.make(); const e = await newEvent(h); const host = await appointVerified(h, e, HOSTP, "host"); const n0 = h.count("SELECT COUNT(*) c FROM mail_outbox WHERE subject='Your sign-in was unlocked'");
-    for (let i = 0; i < 4; i++) expect((await h.call("POST", `/api/events/${e.eid}/people/${host.pid}/unlock`, {}, e.org)).status).toBe(200);
+    // 14 Dec 2026: staff resets are capped at 3 per person per 24 hours (a reset gives back the guess budget), so the 4th is refused with 429; the mail is still sent once only.
+    const sts: number[] = []; for (let i = 0; i < 4; i++) sts.push((await h.call("POST", `/api/events/${e.eid}/people/${host.pid}/unlock`, {}, e.org)).status);
+    expect(sts).toEqual([200, 200, 200, 429]);
     expect(h.count("SELECT COUNT(*) c FROM mail_outbox WHERE subject='Your sign-in was unlocked'") - n0).toBe(1);
   });
   test("with Turnstile keys set, /api/auth/verify and /api/super/verify need the check too", async () => {

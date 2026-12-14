@@ -233,7 +233,7 @@ route("POST", "/api/events", async (c) => {
   const org = { name: str(o.name, "organizer name", 2, 80), email: emailOf(o.email), phone: optStr(o.phone, "phone", 20) };
   await rateLimit(c, "create-addr", await pepperHash(c.env, "create-addr", org.email), Math.max(1, parseInt(c.env.CREATE_PER_ADDRESS ?? "3", 10) || 3), 86400); // at most 3 events a day for one organizer address: nobody can use event creation to mail an address again and again
 
-  // clone source (anyone may clone a public event; the private roll only for its verified Organizer)
+  // clone source (anyone may clone a public event; the private roll only for its verified Organizer or Host: isSrcOrg below also admits the "host" role)
   let tpl: ReturnType<typeof cloneTemplate> | null = null; let srcTx: Tx | null = null; let isSrcOrg = false;
   if (b.cloneFrom) {
     srcTx = await Tx.load(c, String(b.cloneFrom)); const sst = await srcTx.st();
@@ -1088,11 +1088,12 @@ route("GET", "/api/events/:id/contacts", async (c, m) => {
 route("GET", "/api/events/:id/audit", async (c, m) => {
   const { tx } = await staff(c, m[1]!, "read_contacts"); return json({ note: "IP addresses are shortened here and the device code is shortened. The full values are released only on a lawful request.", rows: await readAudit(c, tx.eid, false) });
 });
-/** One short, generic statement of what an erasure does and does not remove (owner decision, 14 Dec 2026). The exact technical list is only in the CHANGELOG owner items and docs/KNOWN_ISSUES.md. */
-const ERASE_REST = "It does not remove: the signed public record (which contains flat numbers, masked names and, for an erasure, the reason typed), masked names, emails and phone numbers shown in the people list, payment records (also held by IT Services and Razorpay), audit and security records that carry one-way lookup codes, sign-in sessions, or mail already sent. Where a person's reason is typed it becomes part of the public record.";
-const ERASE_EVENT = "Erasing destroys the key to the private details held for this event (contacts, check-in names and photos, private evidence). " + ERASE_REST;
-const ERASE_PERSON = "Erasing destroys the key to the private details held for this person (contact details). " + ERASE_REST;
-const ERASE_FLAT = "Erasing destroys the key to the private details held for this flat (check-in names and photos, private evidence). " + ERASE_REST;
+/** One short, generic statement of what an erasure does and does not remove (owner decision: one generic statement, not an itemised list). The exact technical list is only in docs/KNOWN_ISSUES.md.
+ *  Plain English: the key is destroyed so the app cannot read the private details; some records stay by design. Official names are stored in the signed log and are only masked when shown (DEC-P06-001), so this text must not say the public record holds "masked names". */
+const ERASE_REST = "Some records are kept by design and are not removed by an erasure, such as the signed public record, payment records and security logs. Ask the Grievance Officer for the exact list.";
+const ERASE_EVENT = "Erasing destroys the key to the private details held for this event, so the app can no longer read them. " + ERASE_REST;
+const ERASE_PERSON = "Erasing destroys the key to the private details held for this person, so the app can no longer read them. " + ERASE_REST;
+const ERASE_FLAT = "Erasing destroys the key to the private details held for this flat, so the app can no longer read them. " + ERASE_REST;
 route("POST", "/api/events/:id/crypto-shred", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "erase_data"); const st = await tx.st(); // organizer only, also after the event closed
   await tx.add("key_destroyed", ENTRY_ACTOR(st, pid), { by: pid });
@@ -1757,11 +1758,19 @@ route("POST", "/api/internal/unlock", async (c) => {
   if (!key) throw err(400, "bad_unlock", "Say what to unlock: the console, a person or a flat.");
   await kvSet(c, "epoch:" + key, String(Number((await kvGet(c, "epoch:" + key)) ?? "0") + 1)); return json({ unlocked: true });
 });
+/** Why this exists: a staff reset starts the guess counters (and so the 24-hour guess budget) from zero. Without a cap, one account could reset again and again and so guess without limit.
+ *  So each subject (a person or a flat) can be reset by staff at most 3 times in any sliding 24 hours. A refused reset changes nothing and gives the refused try back, so the window does not grow longer. The owner's break-glass route (/api/internal/unlock) is not capped.
+ *  The request is still in the access audit like every request, refused ones included (the 429 is the result row). */
+async function capStaffResets(c: Ctx, subject: string): Promise<void> {
+  const t = await reserveSliding(c, "staff-unlock", subject, 3, 24, true);
+  if (t.over) { await refundAttempt(c, t); throw err(429, "too_many_resets", "This has already been unlocked 3 times in the last 24 hours. Wait, or ask the platform owner to unlock it.", { retryAfterSec: 3600 }); }
+}
 /** Staff reset: the Organizer or a Host starts the guess and request counters of a person of THEIR OWN event from zero (audited like every request). If the Organizer is the one locked out, another Host or the owner's break-glass does it. */
 route("POST", "/api/events/:id/people/:pid/unlock", async (c, m) => {
   const { tx, pid: by } = await staff(c, m[1]!, "read_contacts"); const st = await tx.st(); const target = st.people.get(m[2]!); if (!target) throw err(404, "no_person", "No such person.");
   // The Organizer is never unlocked by staff (a Host could reset the Organizer for ever): the owner's break-glass does that. Only the GUESS counters are reset, never the code-request budget.
   if (target.roles.includes("organizer")) throw err(403, "not_allowed", "Only the platform owner can unlock the Organizer.");
+  await capStaffResets(c, tx.eid + "|" + m[2]!); // at most 3 resets per person per 24 hours
   const key = tx.eid + "|" + m[2]!; await kvSet(c, "epoch:g:" + key, String(Number((await kvGet(c, "epoch:g:" + key)) ?? "0") + 1));
   try { if (!(await bump(c, "unlock-mail", tx.eid + "|" + m[2]!, 1, 3600))) throw 0; /* one unlock mail per person per hour */ const ct = await contactOf(c, tx.eid, m[2]!); await sendMail(c, ct.email, "Your sign-in was unlocked", "Your sign-in was unlocked by the event team. If you did not expect this, tell the Organizer.\n", [], "alert"); } catch { /* the access audit still has the reset */ }
   void by; return json({ unlocked: true });
@@ -1774,6 +1783,7 @@ route("POST", "/api/auth/logout", async (c) => {
 });
 route("POST", "/api/events/:id/flats/:flat/unlock", async (c, m) => {
   const { tx } = await staff(c, m[1]!, "read_contacts"); const st = await tx.st(); const flatNo = decFlat(m[2]!); if (!st.roll.some((x) => x.flatNo === flatNo)) throw err(404, "no_flat", "That flat is not on the list.");
+  await capStaffResets(c, tx.eid + "|" + flatNo); // at most 3 resets per flat per 24 hours
   const key = tx.eid + "|" + flatNo; await kvSet(c, "epoch:g:" + key, String(Number((await kvGet(c, "epoch:g:" + key)) ?? "0") + 1)); return json({ unlocked: true });
 });
 route("POST", "/api/internal/anchor", async (c) => {

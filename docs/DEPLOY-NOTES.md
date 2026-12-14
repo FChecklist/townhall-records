@@ -8,7 +8,7 @@
 6. Rollback: the log is append-only; roll back code, never data. Re-measure CPU time per request on the real runtime (free plan limit) before opening to customers.
 
 7. **Scheduler**: call `POST /api/internal/tick` (header `x-internal-secret`, and an `x-device-id`) at least once a MINUTE from the owner-only scheduler: it closes live events at their scheduled end and publishes the report (the 120-second promise depends on it). Call `POST /api/internal/anchor` once a day.
-8. Migrations in order: 0001 records, 0002 operational, 0003 access audit, 0004 freeze after publication, 0005 handshake + paper.
+8. Migrations in order: 0001 records, 0002 operational, 0003 access audit, 0004 freeze after publication, 0005 handshake + paper, 0006 resume + evidence, 0007 roll documents, 0008 attendance evidence, 0009 subject keys + privacy requests, 0010 ledger C (payment attempts), 0011 indexes (indexes only).
 9. Before any customer: complete the gates in `docs/CONFIDENCE.md` section 6.
 
 ---

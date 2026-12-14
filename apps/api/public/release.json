@@ -1,9 +1,20 @@
 {
-  "version": "0.3.9",
-  "date": "2026-12-13",
+  "version": "0.3.10",
+  "date": "2026-12-14",
   "name": "Townhall",
-  "stage": "not deployed (unreleased app code; see CHANGELOG 0.3.9)",
+  "stage": "not deployed (unreleased app code; see CHANGELOG 0.3.10)",
   "notes": [
+    {
+      "version": "0.3.10",
+      "date": "2026-12-14",
+      "title": "Clearer privacy wording; tighter staff unlock",
+      "items": [
+        "The privacy page now says official names are kept in the signed record and are hidden when shown.",
+        "Erasing shows one short statement of what is and is not removed.",
+        "Designation, authority and note of an official are hidden on the public log and report data.",
+        "A staff unlock can be used at most 3 times per person or flat in 24 hours."
+      ]
+    },
     {
       "version": "0.3.9",
       "date": "2026-12-13",

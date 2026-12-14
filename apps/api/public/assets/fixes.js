@@ -137,6 +137,7 @@ export const FIXES = {
   proxy_off: "Proxy voting is switched off for this event.",
   quorum_not_met: "Wait until more flats are marked present, or adjourn the meeting if your rules allow.",
   rate_limited: "Wait a few minutes and try again. This protects everyone's votes.",
+  too_many_resets: "This sign-in was already unlocked 3 times today. Wait a day, or ask the platform owner to unlock it.",
   reason_needed: "Tick at least one reason, or write one.",
   reason_required: "Write a short reason (at least 5 letters). It is shown on the public record.",
   rules_unset: "Open Step 2 and set the rules named in the message.",

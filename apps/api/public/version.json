@@ -1,10 +1,15 @@
 {
   "product": "Townhall Records (Meetings and Elections for AOA, RWA and HOA societies)",
-  "version": "0.3.9",
-  "releasedAt": "2026-12-13",
+  "version": "0.3.10",
+  "releasedAt": "2026-12-14",
   "releasedAtIST": "2026-12-13 IST (build date; not deployed; deploy date set when deployed)",
   "commit": "unverified until merge",
   "changes": [
+    {
+      "version": "0.3.10",
+      "releasedAt": "2026-12-14",
+      "notes": "Townhall fixes (PATCH): the privacy and erase wording is now true (official names are stored in the signed log and masked when shown); one short generic erase statement; designation, authority and note of an official masked on the public log and report data; staff resets capped at 3 per person or flat per 24 hours. Not deployed."
+    },
     {
       "version": "0.3.9",
       "releasedAt": "2026-12-13",

@@ -16,7 +16,7 @@ test("no visible text promises a retention period, an automatic erasure or untra
   }
   expect(TERMS_TEXT).not.toMatch(/365 days|retention period|erased automatically after|cannot be traced back to you|can no longer be traced/);
 });
-const STATEMENT = ["Erasing destroys the key to the private details held for", "It does not remove: the signed public record", "payment records (also held by IT Services and Razorpay)", "audit and security records that carry one-way lookup codes", "sign-in sessions, or mail already sent", "becomes part of the public record"];
+const STATEMENT = ["Erasing destroys the key to the private details held for", "Some records are kept by design and are not removed by an erasure", "payment records and security logs", "Ask the Grievance Officer for the exact list"];
 test("the short generic erase statement is in the privacy page, the confirms and the answers; the old claims are gone", () => {
   for (const f of ["apps/api/public/assets/privacy.js", "apps/api/public/assets/desk-end.js", "apps/api/src/handler.ts"]) { const t = src(f); for (const part of STATEMENT) expect(t).toContain(part); }
   const end = src("apps/api/public/assets/desk-end.js"); expect(end).toContain("The reason you type is published in the public record");
