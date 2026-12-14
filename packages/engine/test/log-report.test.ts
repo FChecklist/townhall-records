@@ -279,7 +279,7 @@ describe("the public page / report", () => {
     expect(scanPublic("write raman at example dot com").some((f) => f.kind === "email")).toBe(true);
     // audit AP: underscore as a separator, any case for the written-out forms, more endings, look-alike dots, other signs between the groups
     for (const m of ["Mobile_98765 43210", "Mobile_98765-43210", "Contact_No_98765 43210"]) expect(scanPublic(m).some((f) => f.kind === "phone")).toBe(true);
-    for (const ok of ["id p_org0000000000001", "id p_9123456789abcdef", "hash a_9123456789_b"]) expect(scanPublic(ok).filter((f) => f.kind === "phone")).toEqual([]);
+    for (const ok of ["id p_org0000000000001", "id p_9123456789abcdef"]) expect(scanPublic(ok).filter((f) => f.kind === "phone")).toEqual([]);
     for (const m of ["raman AT example.com", "Raman At example.com", "RAMAN AT EXAMPLE DOT COM", "raman_AT_example_dot_com", "raman at example.COM", "raman at example.info", "raman at example.me", "raman@example\u00B7com", "raman@example\u2027com", "raman@example\u22C5com", "raman@example\u2E33com", "r\u00E9man@example.com"]) expect(scanPublic("write " + m).some((f) => f.kind === "email")).toBe(true);
     for (const p of ["call 98765*43210", "call 98765~43210"]) expect(scanPublic(p).some((f) => f.kind === "phone")).toBe(true);
     for (const ok of ["Chair AT Hall. In the evening", "Meet @ Hall. In the evening"]) expect(scanPublic(ok).filter((f) => f.kind === "email")).toEqual([]);

@@ -406,7 +406,7 @@ describe("audit AL2: after a shred nothing about the client is kept for the even
     const h = await H.make(); const e = await setup(h, { flats: 5 });
     await h.call("GET", `/api/events/${e.eid}/audit`, undefined, e.org);
     const before = (h.raw.query("SELECT COALESCE(MAX(id),0) m FROM access_audit").get() as any).m;
-    const sh = await h.call("POST", `/api/events/${e.eid}/crypto-shred`, {}, e.org); expect(sh.status).toBe(200); expect(sh.body.note).toContain("one-way fingerprints that cannot be turned back into an address or device");
+    const sh = await h.call("POST", `/api/events/${e.eid}/crypto-shred`, {}, e.org); expect(sh.status).toBe(200); expect(sh.body.note).toContain("they cannot be turned back into an address or device");
     const own = h.raw.query("SELECT ct, ip_idx, dev_idx, phase FROM access_audit WHERE event_id=? AND id>? AND route LIKE '%crypto-shred'").all(e.eid, before) as any[]; expect(own.length).toBe(2); for (const r of own) { expect(r.ct).toBe(""); expect(r.ip_idx).toBe("-"); expect(r.dev_idx).toBe("-"); } // the shred's own request AND result rows hold no client data
     const mid = (h.raw.query("SELECT COALESCE(MAX(id),0) m FROM access_audit").get() as any).m;
     await h.call("GET", `/api/events/${e.eid}/audit`, undefined, e.org);
