@@ -97,8 +97,8 @@ export function scanPublic(text: string, opt: ScanOptions = {}): ScanFinding[] {
   if (mailText !== t) for (const m of mailText.matchAll(/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z]{2,})+/g)) if (!t.includes(m[0])) out.push({ kind: "email", sample: m[0] });
   // a number joined to a word by an underscore ("Mobile_9876543210") is still a number
   for (const m of t.matchAll(/(?<=_)[6-9]\d{9}(?![A-Za-z0-9])|(?<![A-Za-z0-9])[6-9]\d{9}(?=_)/g)) out.push({ kind: "phone", sample: m[0] });
-  // the text and each forbidden name are folded the same way (NFKC, zero-width, look-alike signs) before they are compared, so an invisible character cannot hide a name
-  const low = folded.toLowerCase(); const lowRaw = text.toLowerCase();
-  for (const f of opt.forbidden ?? []) if (f && foldText(f).trim() !== "" && (low.includes(foldText(f).toLowerCase()) || lowRaw.includes(f.toLowerCase()))) out.push({ kind: "forbidden", sample: f });
+  // the text and each forbidden name get the same light fold (NFKC and invisible characters removed): full-width letters and zero-width characters cannot hide a name. Accents are NOT stripped: an accent-free copy of a name such as "Nehá" would be "neha" and would match inside random base64 or hex (scan-canary.test.ts)
+  const lightFold = (x: string) => x.normalize("NFKC").replace(/[\p{Cf}\u200B-\u200F\u2060\uFEFF\u00AD\u3164\u115F\u1160]/gu, "").toLowerCase(); const low = lightFold(text); const lowRaw = text.toLowerCase();
+  for (const f of opt.forbidden ?? []) { const lf = f ? lightFold(f).trim() : ""; if (lf !== "" && (low.includes(lf) || lowRaw.includes(f.toLowerCase()))) out.push({ kind: "forbidden", sample: f }); }
   return out;
 }
