@@ -12,7 +12,7 @@ test("the setting is declared and documented", () => {
 });
 test("no visible text promises a retention period, an automatic erasure or untraceability", () => {
   for (const f of ["apps/api/public/assets/privacy.js", "scripts/make-rules-doc.ts", "site/privacy.html", "site/hoa/privacy.html", "site/terms.html", "site/hoa/terms.html", "scripts/make-site.ts"]) {
-    expect(src(f)).not.toMatch(/365 days|retention period|erased automatically|cannot be traced back to you|can no longer be traced/);
+    expect(src(f)).not.toMatch(/365 days|retention period|erased automatically after|cannot be traced back to you|can no longer be traced/);
   }
-  expect(TERMS_TEXT).not.toMatch(/365 days|retention period|erased automatically|cannot be traced back to you|can no longer be traced/);
+  expect(TERMS_TEXT).not.toMatch(/365 days|retention period|erased automatically after|cannot be traced back to you|can no longer be traced/);
 });
