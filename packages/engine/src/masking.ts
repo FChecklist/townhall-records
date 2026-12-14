@@ -60,7 +60,7 @@ const isNd = (cp: number) => cp >= 0 && /^\p{Nd}$/u.test(String.fromCodePoint(cp
 export function foldText(s: string): string {
   // audit AM: compatibility forms first (full-width and mathematical letters, superscript and circled digits become plain ones), then the invisible characters and fillers go,
   // then marks, then the look-alike dots, dashes and brackets become the plain sign. A backslash between a name and a domain is an @; between digits it is a slash.
-  return s.normalize("NFKC").replace(/[\p{Cf}\u200B-\u200F\u2060\uFEFF\u00AD\u3164\u115F\u1160]/gu, "").normalize("NFD").replace(/\p{M}/gu, "")
+  return s.normalize("NFKC").replace(/[\p{Cf}\u200B-\u200F\u2060\uFEFF\u00AD\u3164\u115F\u1160]/gu, "").normalize("NFD").replace(/\p{M}/gu, "").replace(/\p{Nd}/gu, (ch) => { const cp = ch.codePointAt(0)!; let n = 0; while (isNd(cp - 1 - n)) n++; return String(n % 10); })
     .replace(/[\u3002\uFF0E\uFF61\uFE52]/g, ".").replace(/\[\.\]|\(\.\)|\{\.\}/g, ".").replace(/\uFF20/g, "@")
     .replace(/[\p{Pd}\u2212\uFE63\uFF0D\u2011\u00B7\u2022\u2219\u30FB]/gu, "-")
     .replace(/([A-Za-z0-9._%+-]+)\\([A-Za-z0-9-]+\.(?:com|in|org|net|co|edu|gov|io)\b)/g, "$1@$2")
