@@ -1,10 +1,15 @@
 {
   "product": "Townhall Records (Meetings and Elections for AOA, RWA and HOA societies)",
-  "version": "0.3.10",
-  "releasedAt": "2026-12-14",
+  "version": "0.3.11",
+  "releasedAt": "2026-12-15",
   "releasedAtIST": "2026-12-13 IST (build date; not deployed; deploy date set when deployed)",
   "commit": "unverified until merge",
   "changes": [
+    {
+      "version": "0.3.11",
+      "releasedAt": "2026-12-15",
+      "notes": "Audit fixes on 0.3.10 (PATCH): official designation, authority and note hidden on every public path including the public report page and GET /api/events/:id; the same e-mail cannot be added again as a new person within 24 hours (fresh guess budget); erase wording scoped to what each key covers; docs corrected. Not deployed."
+    },
     {
       "version": "0.3.10",
       "releasedAt": "2026-12-14",

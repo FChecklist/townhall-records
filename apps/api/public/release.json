@@ -1,9 +1,19 @@
 {
-  "version": "0.3.10",
-  "date": "2026-12-14",
+  "version": "0.3.11",
+  "date": "2026-12-15",
   "name": "Townhall",
-  "stage": "not deployed (unreleased app code; see CHANGELOG 0.3.10)",
+  "stage": "not deployed (unreleased app code; see CHANGELOG 0.3.11)",
   "notes": [
+    {
+      "version": "0.3.11",
+      "date": "2026-12-15",
+      "title": "Titles and notes hidden on the public report page too",
+      "items": [
+        "An official's designation, authority and note are hidden on the public report page, the public data and the public PDF.",
+        "A person erase now says it removes contact details only; check-in names and photos stay until the flat is erased.",
+        "The same email address cannot be added again as a new person within 24 hours."
+      ]
+    },
     {
       "version": "0.3.10",
       "date": "2026-12-14",

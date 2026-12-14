@@ -10,6 +10,21 @@ Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry 
 
 Tests only, no version change: the ledger webhook test stamps events from the harness clock instead of the real date (the site-summary test failed from 1 Dec 2026).
 
+## 0.3.11 - in-app product (apps/api) - release date: 2026-12-15 (PATCH on 0.3.10; not deployed; same branch and PR as 0.3.10)
+
+Change TOWNHALL-20261214-FIX2. Fixes from audits A and B on PR 32 head 4bfbb512.
+
+- M1 / B-M2: the public report page (GET /api/r/:id and its download) hides designation, authority and note: the officials table row, the "Listed ..." chronology and accountability lines, and the embedded aoa-data block (parsed, masked with the same functions as the JSON paths, written back). The sealed original (GET /api/events/:id/report/original) and the stored chain are untouched and still verify (tested); the public page was already not the sealed file (its seal does not verify, by design). Empty fields stay empty.
+- B-M1: anonymous GET /api/events/:id masked none of the three fields; it does now (tested on that route). Swept the other public paths: /log, /r/:id/data, /r/:id page, the public PDF (masks the model and log), the public template (officials only for the verified Organizer). The staff routes keep the originals.
+- m4: the "Listed ..." line hides only a TYPED designation; when none was typed it shows the group as before, never "(******)". m1: short free text is hidden whole, so a name of under four characters in a note or designation cannot show.
+- M2: the same e-mail cannot be added as a NEW person within 24 hours of being added to the event (409 contact_recent), because a new person id would carry a fresh guess budget and a fresh reset cap. Give the role to the existing person instead (same id, same budget). Keyed on private_contacts.email_idx; no data model change.
+- B-M3: erase wording is scoped to the key each erase destroys. OWNER TO APPROVE, exact words: person: "Erasing destroys the key to the contact details held for this person (email and phone), so the app can no longer read them. Their check-in name and photo stay readable until their flat or the whole event is erased." flat: "Erasing destroys the key to the check-in names and photos held for this flat, so the app can no longer read them." event: "Erasing destroys the key to the private details held for this event, so the app can no longer read them." Each answer then adds: "Some records are kept by design and are not removed by an erasure, such as the signed public record, payment records and security logs. Ask the Grievance Officer for the exact list." The privacy page says: "... Erasing one person removes only their contact details; their check-in name and photo stay readable until their flat or the whole event is erased."
+- B-M4: docs/KNOWN_ISSUES.md corrected: access_audit.actor_ref holds the raw person id or flat number in plain text, not a one-way code. Data model unchanged.
+- m2/m3: the 429 for a staff reset says 24 hours, retryAfterSec is 86400, a flat says "voter code", and fixes.js says "3 times in 24 hours".
+- m3 (audit A) test flake: verify-039 scanned the public page with the real PII scanner, and a shortened log hash or a random embedded value that was 13+ decimal digits in a row was read as a phone number at random. The scanner is NOT changed. The test now scans the page without the embedded data block and without the shortened hash cells and head hash (random hex by construction).
+- m5: a test asserts the removed itemised erase phrases stay absent from handler.ts, privacy.js and desk-end.js.
+- Not changed: Turnstile, Terms clause 5, Hindi, the owner-decided items.
+
 ## 0.3.10 - in-app product (apps/api) - release date: 2026-12-14 (PATCH on 0.3.9; not deployed; CI and audit before any deploy)
 
 Change TOWNHALL-20261214-FIX. Owner approved "Townhall fixes". Branch townhall-fixes-2026-12-14, from head dedec3444471a33ed6b840754ce2480056b068d2.

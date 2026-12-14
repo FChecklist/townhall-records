@@ -8,7 +8,9 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { H, HOSTP, appointVerified, newEvent, setup } from "./harness";
+import { H, HOSTP, OFFP, appointVerified, newEvent, setup } from "./harness";
+import { advance } from "./states";
+import { verifyReportHtml } from "../../../packages/engine/src";
 import { build } from "./states";
 import { MASKED_FREE_TEXT } from "../src/public-mask";
 import { maskName } from "../../../packages/engine/src/masking";
@@ -36,11 +38,12 @@ describe("1 and 2: wording, and the one short generic erase statement", () => {
     const p = await h.call("POST", `/api/events/${e.eid}/privacy/erase`, { personId: a.body.personId, reason: "She asked, DPDP s.12" }, e.org); expect(p.status).toBe(200);
     const f = await h.call("POST", `/api/events/${e.eid}/privacy/erase`, { flatNo: "A-101", reason: "Flat asked, DPDP s.12" }, e.org); expect(f.status).toBe(200);
     const s = await h.call("POST", `/api/events/${e.eid}/crypto-shred`, {}, e.org); expect(s.status).toBe(200);
+    const SCOPE = { person: "Erasing destroys the key to the contact details held for this person (email and phone), so the app can no longer read them. Their check-in name and photo stay readable until their flat or the whole event is erased.", flat: "Erasing destroys the key to the check-in names and photos held for this flat, so the app can no longer read them.", event: "Erasing destroys the key to the private details held for this event, so the app can no longer read them." };
     for (const [r, what] of [[p, "person"], [f, "flat"], [s, "event"]] as const) {
-      expect(r.body.note).toContain(`Erasing destroys the key to the private details held for this ${what}, so the app can no longer read them.`);
+      expect(r.body.note).toContain(SCOPE[what]); // B-M3: each answer says only what its own key covers
       expect(r.body.note).toContain("Ask the Grievance Officer for the exact list.");
       expect(r.body.note).not.toContain("masked names"); expect(r.body.note).not.toContain("It does not remove:");
-      expect(r.body.note.length).toBeLessThan(420); // short
+      expect(r.body.note.length).toBeLessThan(480); // short
     }
   });
   test("docs/KNOWN_ISSUES.md says officials' original names are stored in the signed log and masked only when shown", () => {
@@ -119,5 +122,92 @@ describe("4: staff resets are capped, so they cannot be used to bypass the daily
     expect(st).toEqual([200, 200, 200, 429, 429]);
     // another flat has its own allowance
     expect((await h.call("POST", `/api/events/${e.eid}/flats/A-102/unlock`, {}, e.org)).status).toBe(200);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------- FIX2 (0.3.11)
+const DES = "Zebra Secretary Alpha", AUTH = "Signs the Quokka cheques", NOTE = "ask Pradeep Nair";
+/** A closed event (public page exists) with one official carrying the three free-text fields and one with none. */
+async function closedWithFreeText(h: H) {
+  const e = await setup(h, { flats: 10 });
+  for (const o of [{ name: "Lakshmi Iyer", designation: DES, authority: AUTH, note: NOTE }, { name: "Om Rao", designation: "", authority: "", note: "" }, { name: "Ruth Jo Lee", designation: "Om", authority: "", note: "see Om or Al" }])
+    expect((await h.call("POST", `/api/events/${e.eid}/officials`, { group: "committee", groupLabel: "Meeting Conduct Committee", ...o }, e.org)).status).toBeLessThan(300);
+  const off = await appointVerified(h, e, OFFP, "attendance_officer");
+  expect((await h.call("POST", `/api/events/${e.eid}/agenda/publish`, {}, e.org)).status).toBe(200);
+  expect((await h.call("POST", `/api/events/${e.eid}/start`, {}, e.org)).status).toBe(200);
+  for (let i = 0; i < 3; i++) await h.call("POST", `/api/events/${e.eid}/attendance`, { flatNo: `A-${101 + i}`, attendeeName: "Owner A-" + (101 + i), mode: "physical", method: "visual" }, off.token);
+  expect((await h.call("POST", `/api/events/${e.eid}/points/${e.pointId}/open`, { minutes: 20 }, e.org)).status).toBe(200);
+  for (let i = 0; i < 3; i++) {
+    const flat = `A-${101 + i}`; const c = await h.call("POST", `/api/events/${e.eid}/passcodes/voter`, { flatNo: flat }, off.token);
+    const l = await h.call("POST", "/api/vote/login", { eventId: e.eid, flatNo: flat, code: c.body.code, turnstile: "test-ok" });
+    expect((await h.call("POST", "/api/vote/cast", { pointId: e.pointId, choices: ["yes"] }, l.body.token)).status).toBe(201);
+  }
+  expect((await h.call("POST", `/api/events/${e.eid}/close`, {}, e.org)).status).toBe(200);
+  return e;
+}
+
+describe("FIX2 M1 and B-M1: the other public paths hide the three fields too", () => {
+  test("anonymous GET /api/events/:id: no designation, authority or note, and the 'Listed' line shows stars only where one was typed", async () => {
+    const h = await H.make(); const e = await setup(h, { flats: 3 });
+    for (const o of [{ name: "Lakshmi Iyer", designation: DES, authority: AUTH, note: NOTE }, { name: "Om Rao", designation: "", authority: "", note: "" }])
+      expect((await h.call("POST", `/api/events/${e.eid}/officials`, { group: "committee", groupLabel: "Meeting Conduct Committee", ...o }, e.org)).status).toBeLessThan(300);
+    const r = await h.call("GET", `/api/events/${e.eid}`); expect(r.status).toBe(200);
+    for (const raw of [DES, AUTH, NOTE, "Pradeep Nair"]) expect(r.text).not.toContain(raw);
+    const lines = (r.body.model.chronology as any[]).map((c) => c.what as string);
+    expect(lines).toContain(`Listed ${maskName("Lakshmi Iyer")} (${MASKED_FREE_TEXT})`);
+    expect(lines.filter((x) => x.startsWith("Listed " + maskName("Om Rao")))).toEqual([`Listed ${maskName("Om Rao")} (committee)`]); // m4: nothing typed, so no "(******)"
+    const o = r.body.model.officials.find((x: any) => x.name === maskName("Om Rao")); expect([o.designation, o.authority, o.note]).toEqual(["", "", ""]);
+  });
+  test("public report page: table row, chronology and the embedded data hide the fields; the sealed original keeps them and still verifies", async () => {
+    const h = await H.make(); const e = await closedWithFreeText(h); const pk = (await h.call("GET", "/api/pubkey")).body.publicKey;
+    const page = await h.call("GET", `/api/r/${e.eid}`); expect(page.status).toBe(200);
+    for (const raw of [DES, AUTH, NOTE, "Pradeep Nair"]) expect(page.text).not.toContain(raw); // whole page, embedded aoa-data included
+    expect(page.text).toContain(`<td>${maskName("Lakshmi Iyer")}</td><td>${MASKED_FREE_TEXT}</td><td>${MASKED_FREE_TEXT}<br><small>${MASKED_FREE_TEXT}</small></td>`);
+    expect(page.text).toContain(`<td>${maskName("Om Rao")}</td><td></td><td></td>`); // empty stays empty
+    expect(page.text).not.toContain(`Listed ${maskName("Om Rao")} (${MASKED_FREE_TEXT})`);
+    const data = JSON.parse(page.text.split('id="aoa-data">')[1]!.split("</script>")[0]!);
+    expect(data.log.filter((x: any) => x.entry.type === "official_set").every((x: any) => [x.entry.payload.designation, x.entry.payload.authority, x.entry.payload.note].every((v: string) => v === "" || v === MASKED_FREE_TEXT))).toBe(true);
+    // the public page is still not the sealed file (as before), and the sealed original is untouched and verifies
+    expect((await verifyReportHtml(page.text, { publicKey: pk })).seal).toBe(false);
+    const orig = await h.call("GET", `/api/events/${e.eid}/report/original`, undefined, e.org);
+    for (const raw of [DES, AUTH, NOTE]) expect(orig.text).toContain(raw);
+    expect(await verifyReportHtml(orig.text, { publicKey: pk })).toMatchObject({ ok: true, seal: true, chain: true, model: true });
+  });
+  test("m1: short free text (under four characters) is hidden too, on the JSON, the log and the page", async () => {
+    const h = await H.make(); const e = await closedWithFreeText(h);
+    const log = await h.call("GET", `/api/events/${e.eid}/log`); const lee = (log.body.entries as any[]).map((x) => x.entry).find((x) => x.type === "official_set" && x.payload.name === maskName("Ruth Jo Lee")).payload;
+    expect([lee.designation, lee.note]).toEqual([MASKED_FREE_TEXT, MASKED_FREE_TEXT]);
+    const page = await h.call("GET", `/api/r/${e.eid}`); expect(page.text).not.toContain("see Om or Al"); expect(page.text).not.toContain(">Om<");
+    expect((await h.call("GET", `/api/r/${e.eid}/data`)).text).not.toContain("see Om or Al");
+  });
+});
+
+describe("FIX2 M2: removing and re-adding the same contact does not give a fresh budget", () => {
+  test("same e-mail as a new person within 24 hours is refused; the existing person can be given the role; after 24 hours it is allowed", async () => {
+    const h = await H.make(); const e = await newEvent(h); const host = await appointVerified(h, e, HOSTP, "host");
+    expect((await h.call("POST", `/api/events/${e.eid}/people/${host.pid}/remove`, { role: "host", reason: "left" }, e.org)).status).toBeLessThan(300);
+    const again = await h.call("POST", `/api/events/${e.eid}/people`, { name: HOSTP.name, email: HOSTP.email, phone: HOSTP.phone, role: "host" }, e.org);
+    expect(again.status).toBe(409); expect(again.body.error).toBe("contact_recent");
+    expect((await h.call("POST", `/api/events/${e.eid}/people`, { personId: host.pid, role: "host" }, e.org)).status).toBe(201); // same person id, so the same budget
+    expect((await h.call("POST", `/api/events/${e.eid}/people/${host.pid}/remove`, { role: "host", reason: "left again" }, e.org)).status).toBeLessThan(300);
+    advance(h, 25 * 3600_000);
+    expect((await h.call("POST", `/api/events/${e.eid}/people`, { name: HOSTP.name, email: HOSTP.email, phone: HOSTP.phone, role: "host" }, e.org)).status).toBe(201);
+  });
+});
+
+describe("FIX2 minors: cap answer agrees with the 24-hour window; removed erase phrases stay absent", () => {
+  test("the 429 says 24 hours, retryAfterSec is 86400, and a flat says voter code", async () => {
+    const h = await H.make(); const e = await setup(h, { flats: 3 }); const u = `/api/events/${e.eid}/flats/A-101/unlock`;
+    for (let i = 0; i < 3; i++) await h.call("POST", u, {}, e.org);
+    const r = await h.call("POST", u, {}, e.org); expect(r.status).toBe(429);
+    expect(r.text).toContain("24 hours"); expect(r.text).toContain("86400"); expect(r.text).not.toContain("3600"); expect(r.text).toContain("voter code");
+    expect(src("apps/api/public/assets/fixes.js")).toContain("3 times in 24 hours"); expect(src("apps/api/public/assets/fixes.js")).not.toContain("3 times today");
+  });
+  test("the old itemised erase phrases stay out of every visible source", () => {
+    for (const f of ["apps/api/src/handler.ts", "apps/api/public/assets/privacy.js", "apps/api/public/assets/desk-end.js"]) {
+      const t = src(f);
+      for (const gone of ["It does not remove:", "which contains flat numbers", "masked names, emails and phone numbers shown in the people list", "carry one-way lookup codes", "also held by IT Services and Razorpay", "or mail already sent", "before anything is written to the public record"]) expect(t, f + ": " + gone).not.toContain(gone);
+    }
+    const k = src("docs/KNOWN_ISSUES.md"); expect(k).toContain("holds the raw person id or flat number in plain text"); expect(k).not.toContain("Audit and security records with one-way lookup codes");
   });
 });

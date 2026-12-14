@@ -58,7 +58,10 @@ describe("0.3.9 verification: original for the Organizer, masked view for the pu
     // the public file is NOT the sealed file: its seal must not verify, and it must not be offered as if it were
     const pk = (await h.call("GET", "/api/pubkey")).body.publicKey;
     expect((await verifyReportHtml(page.text, { publicKey: pk })).seal).toBe(false);
-    expect(scanForTest(page.text, { forbidden: [REAL] })).toEqual([]);
+    // The scan is the real PII scanner, unchanged. Its INPUT drops only what is random hex by construction: the embedded data block and the shortened hash cells / head hash of the log table.
+    // Before, a hash that happened to be 13+ decimal digits in a row (a few percent of runs, different every run) was read as a phone number and failed the test at random.
+    const visibleNoHashes = page.text.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<td>[0-9a-f]{16}…<\/td>/g, "<td></td>").replace(/head [0-9a-f]{64}/g, "head ");
+    expect(scanForTest(visibleNoHashes, { forbidden: [REAL] })).toEqual([]);
   });
   test("the public check runs on the server over the raw chain: intact, with masked names and no names or sealed digest in the answer", async () => {
     const h = await H.make(); const e = await closedWithOfficial(h);

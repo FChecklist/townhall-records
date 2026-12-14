@@ -62,15 +62,49 @@ export function maskOfficialNamesInHtml(html: string, names: string[]): string {
 }
 
 /** Hides the designation in a "Listed <masked name> (<designation>)" line (lifecycle.ts writes it that way). Non-greedy: the first " (" ends the (already masked) name, so everything after it is hidden even if the designation has brackets itself. */
-const maskListedLine = (what: string): string => (what.startsWith("Listed ") ? what.replace(/^(Listed .*?) \(.*\)$/s, `$1 (${MASKED_FREE_TEXT})`) : what);
-const maskWhat = (rows: unknown): unknown => (Array.isArray(rows) ? rows.map((r) => (r && typeof r.what === "string" ? { ...r, what: maskListedLine(r.what) } : r)) : rows);
+// m4: lifecycle.ts shows the group when no designation was typed; that is not private, so only a TYPED designation (known from the model's officials) is hidden, and an empty one never becomes "(******)".
+const maskListedLine = (what: string, typed: string[]): string => { const d = typed.find((t) => what.startsWith("Listed ") && what.endsWith(` (${t})`)); return d ? what.slice(0, what.length - d.length - 1) + `${MASKED_FREE_TEXT})` : what; };
+const maskWhat = (rows: unknown, typed: string[]): unknown => (Array.isArray(rows) ? rows.map((r) => (r && typeof r.what === "string" ? { ...r, what: maskListedLine(r.what, typed) } : r)) : rows);
+
+/** The embedded-data escaping of render.ts (jsonForScript), so the re-written block reads exactly like the original kind of block. */
+const jsonForScriptTag = (o: unknown) => JSON.stringify(o).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
+
+/**
+ * Hides the typed designation, authority and note of every official in the PUBLIC report page (change TOWNHALL-20261214-FIX2).
+ * Three places: (1) the officials table row, (2) the "Listed <name> (<designation>)" lines of the chronology and accountability tables,
+ * (3) the embedded aoa-data block (parsed, masked with the same functions as the JSON paths, written back). Empty fields stay empty.
+ * This is the PUBLIC view only: it already is not the sealed file (its seal does not verify, by design, see PUBLIC_VIEW_NOTICE), and the sealed original the Organizer downloads is untouched.
+ */
+export function maskOfficialFreeTextInHtml(html: string, entries: SignedEntry[]): string {
+  let out = html;
+  for (const se of entries) {
+    const p = se.entry?.payload as Record<string, unknown> | undefined;
+    if (se.entry?.type !== "official_set" || !p || typeof p.name !== "string") continue;
+    const m = esc(maskName(p.name)); const des = typeof p.designation === "string" ? p.designation : "", auth = typeof p.authority === "string" ? p.authority : "", note = typeof p.note === "string" ? p.note : "";
+    const star = (v: string) => (v.trim() ? MASKED_FREE_TEXT : "");
+    const row = (d: string, a: string, n: string) => `<td>${m}</td><td>${esc(d)}</td><td>${esc(a)}${n ? "<br><small>" + esc(n) + "</small>" : ""}</td>`;
+    if (des || auth || note) out = out.split(row(des, auth, note)).join(row(star(des), star(auth), star(note)));
+    if (des.trim()) out = out.split(`Listed ${m} (${esc(des)})`).join(`Listed ${m} (${MASKED_FREE_TEXT})`);
+  }
+  const OPEN = '<script type="application/json" id="aoa-data">'; const a = out.indexOf(OPEN);
+  if (a >= 0) {
+    const b = out.indexOf("</script>", a + OPEN.length);
+    try {
+      const d = JSON.parse(out.slice(a + OPEN.length, b)) as { model?: unknown; log?: SignedEntry[] };
+      const masked = { ...d, ...(d.model ? { model: maskOfficialNamesInModel(d.model) } : {}), ...(Array.isArray(d.log) ? { log: maskOfficialEntries(d.log) } : {}) };
+      out = out.slice(0, a + OPEN.length) + jsonForScriptTag(masked) + out.slice(b);
+    } catch { /* an unreadable block is left for the name replacement and the scan below it to deal with */ }
+  }
+  return out;
+}
 
 /** Returns a copy of a report model with officials' names, designations, authority and notes masked (model.officials[]), and the designation in the "Listed ..." lines of the chronology and of the accountability list too. */
 export function maskOfficialNamesInModel<T>(model: T): T {
   const m = model as unknown as { officials?: Array<{ name?: unknown }>; chronology?: unknown; accountability?: unknown };
   if (!m || !Array.isArray(m.officials)) return model;
-  const officials = m.officials.map((o) => (typeof o.name === "string" ? { ...o, name: maskName(o.name), designation: maskFreeText((o as any).designation), authority: maskFreeText((o as any).authority), note: maskFreeText((o as any).note) } : o));
-  return { ...(model as object), officials, ...(m.chronology ? { chronology: maskWhat(m.chronology) } : {}), ...(m.accountability ? { accountability: maskWhat(m.accountability) } : {}) } as unknown as T;
+  const typed = m.officials.map((o) => (o as any).designation).filter((d): d is string => typeof d === "string" && d.trim().length > 0).sort((x, y) => y.length - x.length);
+  const officials = m.officials.map((o) => (typeof o.name === "string" ? { ...o, name: o.name.includes("******") ? o.name : maskName(o.name) /* the report model already holds the masked name; masking it again would change short names such as "O****** R******" */, designation: maskFreeText((o as any).designation), authority: maskFreeText((o as any).authority), note: maskFreeText((o as any).note) } : o));
+  return { ...(model as object), officials, ...(m.chronology ? { chronology: maskWhat(m.chronology, typed) } : {}), ...(m.accountability ? { accountability: maskWhat(m.accountability, typed) } : {}) } as unknown as T;
 }
 
 /** Constant-time comparison of a request header with a secret (no early exit on the first differing byte). */

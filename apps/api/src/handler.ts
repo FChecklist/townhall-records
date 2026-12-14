@@ -10,7 +10,7 @@ import {
   sealReport, setOption, validateBallot, canonical, verifyReportHtml, verifyEmbedded, validateParam, verifyPasscode, LOGIN_TTL_MS, sha256Hex, type EnginePack, type EventState, type PointDef, type RuleSet, type Json, type Role,
 } from "../../../packages/engine/src";import { agendaPayload, openPointPayload, receiptOf, resultPayload, sealBoxPayload, type BoxBallot } from "../../../packages/engine/src/commands";
 import { verifyChain } from "../../../packages/engine/src";
-import { maskOfficialEntries, officialNames, maskOfficialNamesInHtml, maskOfficialNamesInModel, PUBLIC_OFFICIAL_NOTICE, PUBLIC_VIEW_NOTICE, sameSecret } from "./public-mask";
+import { maskOfficialEntries, officialNames, maskOfficialNamesInHtml, maskOfficialFreeTextInHtml, maskOfficialNamesInModel, PUBLIC_OFFICIAL_NOTICE, PUBLIC_VIEW_NOTICE, sameSecret } from "./public-mask";
 import { paperFlatOk } from "../../../packages/engine/src/paper";
 import { alertOwner, centralConfigured, centralOrder, centralVerify, handleRazorpayWebhook, ownerLedger, pushSiteSummary, recordAttempt, hmacHex as payHmac, same as paySame } from "./payments";
 import {
@@ -156,7 +156,8 @@ route("GET", "/api/packs/:id", async (c, m) => json(needPack(m[1])));
 
 route("GET", "/api/events/:id", async (c, m) => {
   const st = await (await Tx.load(c, m[1]!)).st();
-  return json({ model: buildReportModel(st), progress: progressOf(st) });
+  // FIX2: this anonymous route masked nothing in the officials fields before; the name is already masked by the model, the designation, authority, note and the "Listed ..." lines are masked here.
+  return json({ model: maskOfficialNamesInModel(buildReportModel(st)), progress: progressOf(st) });
 });
 route("GET", "/api/events/:id/log", async (c, m) => {
   const e = await loadEntries(c.db, m[1]!); if (!e.length) throw err(404, "no_event", "No such event.");
@@ -184,7 +185,7 @@ async function pageFor(c: Ctx, eid: string): Promise<{ html: string; sealed: boo
 route("GET", "/api/r/:id", async (c, m) => {
   const { html: rawHtml } = await pageFor(c, m[1]!);
   // 0.3.9: every raw official name in the page (including the embedded aoa-data) is replaced by its masked form.
-  const html = maskOfficialNamesInHtml(rawHtml, officialNames((await Tx.load(c, m[1]!)).entries));
+  const entries0 = (await Tx.load(c, m[1]!)).entries; const html = maskOfficialNamesInHtml(maskOfficialFreeTextInHtml(rawHtml, entries0), officialNames(entries0)); // free text first (its anchors use the masked name the page already shows)
   const dl = c.url.searchParams.get("download") === "1";
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "content-disposition": `${dl ? "attachment" : "inline"}; filename="aoa-rwa-${m[1]!.slice(0, 8)}-public-view.html"`, "x-townhall-view": "public-masked", "x-content-type-options": "nosniff", "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:" } });
 });
@@ -1016,6 +1017,10 @@ route("POST", "/api/events/:id/people", async (c, m) => {
   if (target) { if (!st.people.has(target)) throw err(404, "no_person", "No such person."); to = (await contactOf(c, tx.eid, target)).email; }
   else {
     const p = { name: str(c.body.name, "name", 2, 80), email: emailOf(c.body.email), phone: optStr(c.body.phone, "phone", 20) };
+    // Why: the sign-in guess budget and the staff-reset cap belong to a person id. Removing a role and adding the same e-mail again would mint a NEW id and so a fresh budget.
+    // So the same contact (the keyed hash that private_contacts.email_idx already holds) cannot be added as a new person within 24 hours of being added; give the role to the existing person instead.
+    { const idx = await pepperHash(c.env, "email:" + tx.eid, p.email); const recent = await c.db.prepare("SELECT 1 x FROM private_contacts WHERE event_id=? AND email_idx=? AND created_ms>?").bind(tx.eid, idx, c.now - 24 * 3600_000).first();
+      if (recent) throw err(409, "contact_recent", "That email address was added to this event in the last 24 hours. Give the role to the person already added, or try again later."); }
     target = newId("p_", 8); to = p.email; stmts.push(...(await personStmts(c, tx.eid, target, p, (c.body.flatNo ? flatStr(c.body.flatNo, "flatNo") : null), await eventKey(c, tx.eid))));
     if (replaces) await tx.add("role_removed", ENTRY_ACTOR(st, pid), { pid: replaces, role: "attendance_officer", removedBy: pid, reason: "Replaced: " + swapReason }, (seq) => [roleStmt(c, tx.eid, replaces, "attendance_officer", "remove", pid, seq)]);
     const tt = target;
@@ -1092,8 +1097,8 @@ route("GET", "/api/events/:id/audit", async (c, m) => {
  *  Plain English: the key is destroyed so the app cannot read the private details; some records stay by design. Official names are stored in the signed log and are only masked when shown (DEC-P06-001), so this text must not say the public record holds "masked names". */
 const ERASE_REST = "Some records are kept by design and are not removed by an erasure, such as the signed public record, payment records and security logs. Ask the Grievance Officer for the exact list.";
 const ERASE_EVENT = "Erasing destroys the key to the private details held for this event, so the app can no longer read them. " + ERASE_REST;
-const ERASE_PERSON = "Erasing destroys the key to the private details held for this person, so the app can no longer read them. " + ERASE_REST;
-const ERASE_FLAT = "Erasing destroys the key to the private details held for this flat, so the app can no longer read them. " + ERASE_REST;
+const ERASE_PERSON = "Erasing destroys the key to the contact details held for this person (email and phone), so the app can no longer read them. Their check-in name and photo stay readable until their flat or the whole event is erased. " + ERASE_REST; // scoped: a person erase destroys only the p:<pid> key
+const ERASE_FLAT = "Erasing destroys the key to the check-in names and photos held for this flat, so the app can no longer read them. " + ERASE_REST; // scoped: a flat erase destroys only the f:<flat> key
 route("POST", "/api/events/:id/crypto-shred", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "erase_data"); const st = await tx.st(); // organizer only, also after the event closed
   await tx.add("key_destroyed", ENTRY_ACTOR(st, pid), { by: pid });
@@ -1761,16 +1766,16 @@ route("POST", "/api/internal/unlock", async (c) => {
 /** Why this exists: a staff reset starts the guess counters (and so the 24-hour guess budget) from zero. Without a cap, one account could reset again and again and so guess without limit.
  *  So each subject (a person or a flat) can be reset by staff at most 3 times in any sliding 24 hours. A refused reset changes nothing and gives the refused try back, so the window does not grow longer. The owner's break-glass route (/api/internal/unlock) is not capped.
  *  The request is still in the access audit like every request, refused ones included (the 429 is the result row). */
-async function capStaffResets(c: Ctx, subject: string): Promise<void> {
+async function capStaffResets(c: Ctx, subject: string, what: "sign-in" | "voter code"): Promise<void> {
   const t = await reserveSliding(c, "staff-unlock", subject, 3, 24, true);
-  if (t.over) { await refundAttempt(c, t); throw err(429, "too_many_resets", "This has already been unlocked 3 times in the last 24 hours. Wait, or ask the platform owner to unlock it.", { retryAfterSec: 3600 }); }
+  if (t.over) { await refundAttempt(c, t); throw err(429, "too_many_resets", `This ${what} was already unlocked 3 times in the last 24 hours. Wait a day, or ask the platform owner to unlock it.`, { retryAfterSec: 86400 }); }
 }
 /** Staff reset: the Organizer or a Host starts the guess and request counters of a person of THEIR OWN event from zero (audited like every request). If the Organizer is the one locked out, another Host or the owner's break-glass does it. */
 route("POST", "/api/events/:id/people/:pid/unlock", async (c, m) => {
   const { tx, pid: by } = await staff(c, m[1]!, "read_contacts"); const st = await tx.st(); const target = st.people.get(m[2]!); if (!target) throw err(404, "no_person", "No such person.");
   // The Organizer is never unlocked by staff (a Host could reset the Organizer for ever): the owner's break-glass does that. Only the GUESS counters are reset, never the code-request budget.
   if (target.roles.includes("organizer")) throw err(403, "not_allowed", "Only the platform owner can unlock the Organizer.");
-  await capStaffResets(c, tx.eid + "|" + m[2]!); // at most 3 resets per person per 24 hours
+  await capStaffResets(c, tx.eid + "|" + m[2]!, "sign-in"); // at most 3 resets per person per 24 hours
   const key = tx.eid + "|" + m[2]!; await kvSet(c, "epoch:g:" + key, String(Number((await kvGet(c, "epoch:g:" + key)) ?? "0") + 1));
   try { if (!(await bump(c, "unlock-mail", tx.eid + "|" + m[2]!, 1, 3600))) throw 0; /* one unlock mail per person per hour */ const ct = await contactOf(c, tx.eid, m[2]!); await sendMail(c, ct.email, "Your sign-in was unlocked", "Your sign-in was unlocked by the event team. If you did not expect this, tell the Organizer.\n", [], "alert"); } catch { /* the access audit still has the reset */ }
   void by; return json({ unlocked: true });
@@ -1783,7 +1788,7 @@ route("POST", "/api/auth/logout", async (c) => {
 });
 route("POST", "/api/events/:id/flats/:flat/unlock", async (c, m) => {
   const { tx } = await staff(c, m[1]!, "read_contacts"); const st = await tx.st(); const flatNo = decFlat(m[2]!); if (!st.roll.some((x) => x.flatNo === flatNo)) throw err(404, "no_flat", "That flat is not on the list.");
-  await capStaffResets(c, tx.eid + "|" + flatNo); // at most 3 resets per flat per 24 hours
+  await capStaffResets(c, tx.eid + "|" + flatNo, "voter code"); // at most 3 resets per flat per 24 hours
   const key = tx.eid + "|" + flatNo; await kvSet(c, "epoch:g:" + key, String(Number((await kvGet(c, "epoch:g:" + key)) ?? "0") + 1)); return json({ unlocked: true });
 });
 route("POST", "/api/internal/anchor", async (c) => {
