@@ -6,4 +6,4 @@ packages/engine/src/masking.ts (scanPublic) and the log gate in packages/engine/
 
 ## Reports sealed before 0.3.9 fail verification (owner item)
 
-Reports sealed before 0.3.9 (test or staging) will fail the verifier because the chronology wording changed ("e-mail" became "email" in lifecycle.ts, for example email_verified and report_emailed): the verifier compares the whole replayed model by exact string. None exist in production (0.3.9 is not deployed). A report sealed and verified with the new code passes: apps/api/test/lifecycle.test.ts (seal, then verifyReportHtml gives ok, seal, chain and model true).
+Any report sealed by a build before this head (0.3.9 test or staging builds, and older ones) will fail the verifier because the chronology wording changed ("e-mail" became "email" in lifecycle.ts, for example email_verified and report_emailed): the verifier compares the whole replayed model by exact string. None exist in production (0.3.9 is not deployed). A report sealed and verified with the new code passes: apps/api/test/lifecycle.test.ts (seal, then verifyReportHtml gives ok, seal, chain and model true).

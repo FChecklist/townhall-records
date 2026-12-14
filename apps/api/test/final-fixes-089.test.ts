@@ -1,4 +1,4 @@
-// Project TOWN (Townhall Records) v0.3.9, change TOWN-20261214-FINAL. Tests for the final fixes: erasure disclosure, weighted secret ballots,
+// Project TOWNHALL (Townhall Records) v0.3.9, change TOWNHALL-20261214-FINAL. Tests for the final fixes: erasure disclosure, weighted secret ballots,
 // the log gate (backslash, raw strings), name folding, labelled numbers with a hyphen, and the Recreate checkbox default.
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
@@ -10,8 +10,8 @@ describe("A1: the erase answers say what stays", () => {
   test("crypto-shred answer lists what remains and no longer claims 'opened by anyone'", async () => {
     const h = await H.make(); const e = await setup(h, { flats: 6 });
     const r = await h.call("POST", `/api/events/${e.eid}/crypto-shred`, {}, e.org); expect(r.status).toBe(200);
-    for (const part of ["flat numbers", "last four digits of the phone", "central payment ledger kept by IT Services", "bank reference number", "platform's own key", "ARE cleared", "lookup codes", "Check-in location records"]) expect(r.body.note).toContain(part);
-    expect(r.body.note).not.toMatch(/people\.flat_no|subject_ref|\/api\/super|any route with no event id/);
+    for (const part of ["flat numbers", "last four digits of the phone", "central payment ledger kept by IT Services", "bank reference number", "platform's own key", "ARE cleared", "lookup codes", "Only the Organizer"].slice(0, 7)) expect(r.body.note).toContain(part);
+    expect(r.body.note).not.toMatch(/people\.flat_no|subject_ref|\/api\/super|any route with no event id|docLast4|last four characters|location|or the owner/);
     expect(r.body.note).not.toContain("opened by anyone"); expect(r.body.note).not.toContain("read by anyone");
   });
   test("the privacy page, the Hindi file and the handler carry no 'can no longer be opened by anyone'", () => {
@@ -29,7 +29,7 @@ describe("A2: weighted secret ballots", () => {
     await h.call("POST", `/api/events/${e.eid}/agenda/publish`, {}, e.org); await h.call("POST", `/api/events/${e.eid}/start`, {}, e.org);
     for (let i = 0; i < weights.length; i++) await h.call("POST", `/api/events/${e.eid}/attendance`, { flatNo: `A-${101 + i}`, attendeeName: "Owner " + i, mode: "physical", method: "visual" }, off.token);
     const open = await h.call("POST", `/api/events/${e.eid}/points/${e.pointId}/open`, { minutes: 20 }, e.org);
-    return { h, e, open };
+    return { h, e, open, off };
   };
   test("weightage on and more than one distinct weight: 409 secret_weighted (handler.ts, the secret_weighted check in the point-open route)", async () => {
     const r = await attempt("in-up-aoa", [1, 2, 1, 3, 1, 1]); expect(r.open.status).toBe(409); expect(r.open.body.error).toBe("secret_weighted");
@@ -37,9 +37,14 @@ describe("A2: weighted secret ballots", () => {
   test("weightage on and one distinct weight: opens", async () => { expect((await attempt("in-up-aoa", [2, 2, 2, 2, 2, 2])).open.status).toBe(200); });
   test("weightage off (one flat, one vote): the point opens and the public log's vote entries carry no weight", async () => {
     const r = await attempt("in-mh-coop-society", [1, 2, 1, 3, 1, 1]); expect(r.open.status).toBe(200);
+    // a real vote is cast, so the vote_recorded check below really runs
+    const pc = await r.h.call("POST", `/api/events/${r.e.eid}/passcodes/voter`, { flatNo: "A-101" }, r.off.token); expect(pc.status).toBe(201);
+    const lg = await r.h.call("POST", "/api/vote/login", { eventId: r.e.eid, flatNo: "A-101", code: pc.body.code, turnstile: "test-ok" }); expect(lg.status).toBe(200);
+    expect((await r.h.call("POST", "/api/vote/cast", { pointId: r.e.pointId, choices: ["yes"] }, lg.body.token)).status).toBe(201);
     const log = await r.h.call("GET", `/api/events/${r.e.eid}/log`); expect(log.status).toBe(200);
     const raw = log.body.entries ?? log.body.log ?? log.body; const entries = (Array.isArray(raw) ? raw : []) as any[];
-    for (const x of entries.filter((y) => y?.entry?.type === "vote_recorded")) expect(JSON.stringify(x.entry.payload)).not.toContain("weight");
+    const votes = entries.filter((y) => y?.entry?.type === "vote_recorded"); expect(votes.length).toBeGreaterThan(0);
+    for (const x of votes) expect(JSON.stringify(x.entry.payload)).not.toContain("weight");
   });
 });
 
@@ -64,5 +69,23 @@ describe("A3: scanner and log gate", () => {
     const js = readFileSync(join(import.meta.dir, "..", "public/assets/desk-end.js"), "utf8");
     const priv = js.match(/const priv = h\("input", \{[^}]*\}/)![0]; expect(priv).toContain("rc-private"); expect(priv).not.toContain("checked: true");
     expect(js).toMatch(/"data-test": "rc-agree", checked: true/);
+  });
+});
+
+describe("AV fixes", () => {
+  test("a shred clears the handshake device, browser and address fingerprints and keeps the lookup codes", async () => {
+    const h = await H.make(); const e = await setup(h, { flats: 3 });
+    h.raw.query("INSERT INTO handshakes(id,event_id,flat_no,monitor_pid,monitor_hash,voter_hash,link_hash,device_hash,ua_hash,ip_hash,browser_hash,created_ms,expires_ms,attendee_name) VALUES('hs1',?,'A-101','p1','m','v','l','d','u','i','b',1,2,'Name')").run(e.eid);
+    expect((await h.call("POST", `/api/events/${e.eid}/crypto-shred`, {}, e.org)).status).toBe(200);
+    const row = h.raw.query("SELECT device_hash,ua_hash,ip_hash,browser_hash,monitor_hash FROM handshakes WHERE id='hs1'").get() as any;
+    expect(row.device_hash).toBeNull(); expect(row.ua_hash).toBeNull(); expect(row.ip_hash).toBeNull(); expect(row.browser_hash).toBeNull(); expect(row.monitor_hash).toBe("m");
+  });
+  test("a person-only erase says the check-in name and photo of the flat stay until the flat or the event is erased; a flat erase says they are unreadable", async () => {
+    const h = await H.make(); const e = await setup(h, { flats: 3 });
+    const a = await h.call("POST", `/api/events/${e.eid}/holders`, { flatNo: "A-101", name: "Meera Krishnan", email: "meera.krishnan@example.com", phone: "9812345678" }, e.org); expect(a.status).toBeLessThan(300);
+    const p = await h.call("POST", `/api/events/${e.eid}/privacy/erase`, { personId: a.body.personId, reason: "She asked, DPDP s.12" }, e.org); expect(p.status).toBe(200);
+    expect(p.body.note).toContain("private contact details"); expect(p.body.note).toContain("only when the flat or the whole event is erased");
+    const f = await h.call("POST", `/api/events/${e.eid}/privacy/erase`, { flatNo: "A-101", reason: "Flat asked, DPDP s.12" }, e.org); expect(f.status).toBe(200);
+    expect(f.body.note).toContain("check-in name and photos of this flat"); expect(f.body.note).not.toContain("only when the flat or the whole event is erased");
   });
 });

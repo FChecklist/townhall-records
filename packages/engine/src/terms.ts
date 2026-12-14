@@ -3,7 +3,7 @@
 import { sha256Hex } from "./crypto";
 import { BRAND } from "./brand";
 
-export const TERMS_VERSION = "2026-12-14.1";
+export const TERMS_VERSION = "2026-12-14.2";
 export const TERMS_TEXT = `By using ${BRAND} you agree to the following.
 
 1. Everything is recorded. Every action you take on this service is written to a tamper-evident record. For each action we also keep, privately and encrypted: your IP address, a device identifier and a browser-session identifier created by your browser, a small cookie that lets us recognise your browser when you open your link again, your browser type, screen, language and time-zone settings, the approximate place the network reports for your address, and the time. This is required, for everyone, so that the meeting or election can be checked afterwards.
@@ -14,7 +14,7 @@ export const TERMS_TEXT = `By using ${BRAND} you agree to the following.
 
 4. Personal details. Your name, email address and mobile number are never published in full; they appear partly hidden with * . If the society turns it on, the Attendance Monitor may take your photo, with your agreement, together with the date, time and place of the photo. The photo is stored encrypted, is not public, and can be seen only by the Organizer and Hosts; only its fingerprint and time are in the public record. You may refuse the photo and ask for the Organizer's alternative. On the public page and in the PDF EVERY name, email address and mobile number, including those of the Organizer, Hosts and Attendance Monitors, is shown only in a hidden form (for example Raj****** Aga******, ********poor@*****.com, ******3210). The full value is seen only by the person who is doing the work or the verification, on their own screen and only while they do it; it is hidden again as soon as it is done. The date, time and role of everything you do are public. Payments are taken through IT SERVICES BY RAJAT AGARWAL, which sees the payer's name, email and mobile number for the payment ledger only. The Grievance Officer for personal data is Rajat Agarwal; write to him through the privacy form of any event; he answers within 30 days.
 
-5. The records are permanent. The public record cannot be edited or deleted by anyone, including the platform owner. Private details (contacts, IP addresses, device identifiers) can be made unreadable on a lawful erasure request; the public fingerprints then remain, and so do the masked name, the last digits of your email and mobile number, and your flat number.
+5. The records are permanent. The public record cannot be edited or deleted by anyone, including the platform owner. Private details (contacts, IP addresses, device identifiers) can be made unreadable on a lawful erasure request; the public fingerprints then remain, and so do the masked name, the last letters of your email, the last four digits of your mobile number, and your flat number.
 
 6. Your duties. Use your own passcode, never share it, and do not try to vote more than once for a flat or for a flat that is not yours. Attempts are recorded.
 

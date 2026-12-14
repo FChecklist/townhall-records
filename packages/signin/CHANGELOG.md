@@ -4,7 +4,7 @@
 
 Version file: `packages/signin/version.json` (commit `ac833c8`, release date 2026-12-11, `deployed: false`).
 
-Audit fix: the sign-in code email carried no mark. Every outgoing Townhall mail starts with the small mark on its first line, so the code mail now does too. The mark is the same three Devanagari characters as the app's `MAIL_MARK`; this package keeps its own copy and a test checks the two are equal. The mail stays plain text: no HTML, no attributes. The live app is unchanged.
+Audit fix: the sign-in code e-mail carried no mark. Every outgoing Townhall mail starts with the small mark on its first line, so the code mail now does too. The mark is the same three Devanagari characters as the app's `MAIL_MARK`; this package keeps its own copy and a test checks the two are equal. The mail stays plain text: no HTML, no attributes. The live app is unchanged.
 
 - `requestCode` in `src/codes.ts` puts the mark on the first line of the body through `markedMailBody`.
 - New test file `test/mail-mark.test.ts` (3 tests): the mark matches the app's, the body starts with the mark on its own line, and the body has no HTML tags. Package total 204 tests, all pass.
@@ -43,7 +43,7 @@ Version file: `packages/signin/version.json` (commit `a8cf1bc`, release date bla
 
 First slice of the shared sign-in (TR-2). A new package; the live app's sign-in is unchanged.
 
-- Request and check a 6-digit code for an email ID: salted scrypt hash, 10-minute default expiry, attempts counted atomically BEFORE the check, rate limits per email ID and per address, same answer for known and unknown IDs. Store and mail sender are interfaces; no real sender.
+- Request and check a 6-digit code for an e-mail ID: salted scrypt hash, 10-minute default expiry, attempts counted atomically BEFORE the check, rate limits per e-mail ID and per address, same answer for known and unknown IDs. Store and mail sender are interfaces; no real sender.
 - Session token signed with ES256 (WebCrypto): issuer, one audience (a product), society, person, unique ID, key ID, short expiry, role snapshot. Public key set and a verify function that needs no private key. Algorithm pinned in code.
 - Roles per society (organizer, host, voter, official, signer): one Organizer, up to 10 hosts, atomic in the store. Verification requires live role and revocation callbacks. Sign-out by session and by person.
 - No cookie set. In-memory store for tests with a documented atomicity contract. No D1 store (listed as open in `docs/SIGNIN.md`).

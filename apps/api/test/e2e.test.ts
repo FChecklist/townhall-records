@@ -78,6 +78,6 @@ describe("a whole meeting, end to end", () => {
     expect((await h.call("GET", `/api/r/${e.eid}/check`)).body).toMatchObject({ ok: true, chain: true, model: true, seal: true });
     expect(log2.entries.at(-1)!.entry.type).toBe("key_destroyed"); expect((log2.entries.at(-1)!.entry.payload as any).auto).toBe(true);
     expect((await verifyReportHtml((await h.call("GET", `/api/events/${e.eid}/report/original`, undefined, e.org)).text, { publicKey: log2.publicKey })).ok).toBe(true); // the sealed original still verifies after erasure
-    void TERMS_VERSION; void ORG;
+    delete (h.env as any).RETENTION_SWEEP; /* put the harness env back as it was */ void TERMS_VERSION; void ORG;
   });
 });

@@ -15,7 +15,7 @@ Security fix: the wrong-code limit was not strict under parallel guesses (the at
 
 First version of the shared signoff module (TR-5).
 
-- Request signatures on a document from named people by email link plus 6-digit code.
+- Request signatures on a document from named people by e-mail link plus 6-digit code.
 - Hash-chained signature rows, threshold (N of M) to FINAL, decline, replay and stale-document refusal.
 - Chain verification (edited, removed, reordered rows) and a plain-words report.
 - In-memory store for tests; the module returns messages and never sends them.
@@ -46,7 +46,7 @@ Each line: the change made, and which tests went red. After each, the file was r
 | 2 | Chain does not check the link to the previous row | 1: re-hashed edited row (verifyChain alone) |
 | 3 | Chain does not check row numbers | 1: skipped row number (verifyChain alone) |
 | 4 | Chain ignores the recorded head | 1: cut-off last row (verifyChain alone) |
-| 5 | Someone else's email accepted | 3 |
+| 5 | Someone else's e-mail accepted | 3 |
 | 6 | "Already used" claim always succeeds (replay) | 1: two at the same moment |
 | 7 | Expiry ignored | 1 |
 | 8 | No lock after too many wrong codes | 2 |
