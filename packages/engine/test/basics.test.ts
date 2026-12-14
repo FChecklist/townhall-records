@@ -47,7 +47,7 @@ describe("masking (Amendment A6 examples)", () => {
     expect(scanPublic("tel9876543210").length).toBeGreaterThan(0);
   });
   test("allow-list lets a public 10-digit registration number through; forbidden strings are caught", () => {
-    expect(scanPublic("Reg 1234567890", { allow: ["1234567890"] })).toEqual([]);
+    expect(scanPublic("Reg 1234567890")).toEqual([]); // a reference that starts with 1 to 5 is not a mobile number; there is no allow list any more
     expect(scanPublic("Mr Rajat Agarwal attended", { forbidden: ["Rajat Agarwal"] }).length).toBe(1);
   });
 });

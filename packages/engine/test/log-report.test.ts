@@ -269,18 +269,14 @@ describe("the public page / report", () => {
     await one.appoint(OFFICER, "attendance_officer", ORG.pid); await one.start(); await one.attend("A-101", { pid: OFFICER.pid, role: "attendance_officer" }, true);
     expect(await line(one)).toContain("1 flat(s) marked by 1 Attendance Monitor(s).");
   });
-  test("audit AH: an allowed value matches only as a whole value, so short flat numbers cannot eat digits of a phone number", async () => {
+  test("audit AK: there is no allow list; nothing is exempt from the scan", async () => {
     const { flatProblem, cleanSchedule } = await import("../src");
-    const allow = ["101", "1201", "10", "1"];
-    expect(scanPublic("Call 9876543210 for changes", { allow }).some((f) => f.kind === "phone")).toBe(true);
-    expect(scanPublic("write 98765 43210 now", { allow }).some((f) => f.kind === "phone")).toBe(true);
-    expect(scanPublic("flats 10 and 101 changed", { allow }).filter((f) => f.kind === "phone")).toEqual([]);
-    expect(scanPublic("Reg 1234567890", { allow: ["1234567890"] })).toEqual([]);
-    expect(scanPublic("call 9876543210", { allow: ["1", "2"] }).some((f) => f.kind === "phone")).toBe(true);
-    expect(scanPublic("write to raman.kapoor@example.com", { allow: ["a"] }).some((f) => f.kind === "email")).toBe(true);
-    expect(scanPublic("write to a@example.com", { allow: ["a"] }).some((f) => f.kind === "email")).toBe(true);
-    for (const [t, al] of [["98 76 54 32 10", ["10"]], ["98 7 6 5 4 3 2 1 0", ["1"]], ["98765/43210", ["43210"]], ["+91 9876 543210", ["543210"]]] as const) expect(scanPublic("call " + t, { allow: [...al] }).some((f) => f.kind === "phone")).toBe(true);
-    expect(scanPublic("flats 1 and 2 and 10 and 101", { allow: ["1", "2", "10", "101"] }).filter((f) => f.kind === "phone")).toEqual([]);
+    // there is no allow list: nothing is exempt from the scan, with or without a registration number in the payload
+    for (const t of ["98765,43210", "Call 98765,43210", "98765|43210", "98765:43210", "98765;43210", "98765, 43210", "call 9876543210", "98 76 54 32 10", "98765/43210", "+91 9876 543210"]) expect(scanPublic(t).some((f) => f.kind === "phone")).toBe(true);
+    for (const t of [{ reg: "MH/1234/2020", note: "call 98765,43210" }, { reg: "98765", note: "98765,43210" }, { reg: "43210", note: "Call 98765,43210" }]) await expect(appendEntry({ eid: "x".repeat(32), prev: null, type: "t", actor: { system: true }, payload: t, ts: 1, privateKey: (await generateSigningKey()).privateKeyPkcs8 })).rejects.toThrow(/not masked/);
+    for (const m of ["write raman(@)gmail.com", "write raman\uFF20gmail.com", "write raman{at}gmail{dot}com", "write raman_at_gmail_com", "write raman-at-gmail-dot-com", "write raman_at_gmail_in"]) expect(scanPublic(m).some((f) => f.kind === "email")).toBe(true);
+    for (const ok of ["the cat_at_home", "stay-at-home order", "tea at 5pm", "plan_at_10"]) expect(scanPublic(ok).filter((f) => f.kind === "email")).toEqual([]);
+    for (const t of ["flats 1 and 2 and 10 and 101", "Reg 1234567890", "MH/1234/2020"]) expect(scanPublic(t).filter((f) => f.kind === "phone")).toEqual([]);
     const grouped = ["+91 98 12 12 34 56", "98 12 12 34 56", "98-12-12-34-56", "98.12.12.34.56", "98/12/12/34/56", "98 01 01 99 10", "98 12 12 3456"];
     for (const g of grouped) { expect(scanPublic("call " + g).some((f) => f.kind === "phone")).toBe(true); expect(flatProblem(g)).not.toBeNull(); }
     for (const d of ["14-12-2026 10:30", "14.12.26 10.30", "Resolution 12-2026-0045", "Flat 1201-1202-12", "14/12/2026 10:30", "2026-12-14"]) expect(scanPublic("on " + d).filter((f) => f.kind === "phone")).toEqual([]);

@@ -4,8 +4,8 @@ Principle given by the owner: **automate the manual process, keep transparency, 
 
 | Manual meeting | In AOA-RWA |
 |---|---|
-| Members sign the attendance register at the door; a scrutineer checks ID | The Attendance Officer (signed in with e-mail) marks the flat present; optional ID check; the report says whether attendance was independently verified |
-| Voter and scrutineer are physically together | **Both type a 4-digit code that appears only on the other person's screen**: proof that two screens, two people, are in the same place |
+| Members sign the attendance register at the door; a scrutineer checks ID | The Attendance Officer (signed in with e-mail) marks the flat present; optional ID check; the report says how attendance was recorded |
+| Voter and scrutineer are physically together | **Both type a 4-digit code that appears only on the other person's screen**: the check-in is done with two screens side by side |
 | Blank ballot papers are handed out; the register shows who took one, the paper shows nothing about who | Printed paper with a **unique QR**; the ledger shows the flat took a paper; **the serial is never stored with the flat**, the serial pool has no time and no order |
 | Voter ticks boxes in a booth, drops the paper in a sealed box | Voter ticks check boxes with a pen; the paper goes into the box; ticked = yes, empty = no |
 | Counting: papers taken out in random order, counted under watch, invalid papers set aside, spoiled papers cancelled, unreturned papers noted | **Every paper is photographed by the officer**; the system reads the QR and the ticked boxes; invalid / voided / not-returned papers are counted separately and printed on the report |
@@ -20,7 +20,7 @@ Principle given by the owner: **automate the manual process, keep transparency, 
 3. Officer reads their code aloud, the person reads theirs aloud; each types the other's code. Wrong codes count (5 per side kills the handshake); 10-minute expiry; one live handshake per flat; the officer's device must differ from the voter's device.
 4. When both are confirmed: the flat is marked present (`method: mutual_code_exchange`), that phone + browser are bound to the flat for this event and the voter gets a session that only works on that phone. Starting a new handshake for the same flat (another phone) ends the old session automatically; the log records `device_bound` with `replaced: true`.
 Why this is safe: the codes are derived from a server secret and only their hashes are compared; they never appear in the log or the audit rows; a remote person never sees either screen.
-Limit (stated): an officer who owns two devices could play both roles. The audit trail records both devices (shown to the Organizer as shortened codes), the report prints "not independently verified" for non-officer marks, and every handshake is a public log entry; it is detectable, not impossible.
+Limit (stated): an officer who owns two devices could play both roles. The audit trail records both devices (shown to the Organizer as shortened codes), the report says attendance was "not recorded by an Attendance Monitor" for non-officer marks, and every handshake is a public log entry; it is detectable, not impossible.
 
 ## 3. The SMS idea, and better options
 Owner's idea: the officer enters the person's mobile number; the person sends an SMS from their own phone "somewhere"; the system reads it and confirms the sender number; then the codes are exchanged.

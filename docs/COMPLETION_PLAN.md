@@ -124,7 +124,7 @@ Rule: one address per purpose, role decides what you see, every page has Who / W
 | # | Address | Page | Notes |
 |---|---|---|---|
 | 1 | `/e/CODE` | **Notice, Live and Result page** (publish agenda / meeting / election) | One address for the whole life of the event: agenda notice, then live board (six-step tracker, quorum, countdown), then the sealed report. Public, masked, shareable (WhatsApp card + QR), Verify button inside. |
-| 2 | `/desk` | **Team Desk** (Organizer, Host/Co-host, Attendance Monitor, Officials) | Sign in by e-mail 6-digit code or one-tap link; the desk shows only what your role may do. Organizer/Host: Setup (8 steps with Back/Next) and Voting day. Monitor: phone-first Check-in station (flat search, proof, 4-digit exchange, voter code). "Co-host" = Host in the product (up to 4 hosts). |
+| 2 | `/desk` | **Team Desk** (Organizer, Host/Co-host, Attendance Monitor, Officials) | Sign in by e-mail 6-digit code or one-tap link; the desk shows only what your role may do. Organizer/Host: Setup (8 steps with Back/Next) and Voting day. Monitor: phone-first Check-in station (flat search, ID or known face, 4-digit exchange, voter code). "Co-host" = Host in the product (up to 4 hosts). |
 | 3 | `/v/CODE` | **Voter page** (attendance + voting, accountless) | Phone-first PWA: flat + 6-digit code, confirm presence, one question per screen, receipt, resume link. |
 
 **Recommended additions**

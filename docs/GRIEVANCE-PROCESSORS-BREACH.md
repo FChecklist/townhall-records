@@ -4,7 +4,7 @@ Prepared for the owner's signature. Not legal advice: have a lawyer read it once
 
 ## 1. Grievance Officer (DPDP s.13, GDPR art. 77 contact)
 - **Name:** Rajat Agarwal (owner of the service, "IT SERVICES BY RAJAT AGARWAL").
-- **How a person reaches him:** the privacy form of any event (`POST /api/events/:id/privacy/contact`, no sign-in, Turnstile-protected); the page `GET /api/privacy/officer` returns his name and the contact e-mail set in the deployment (`GRIEVANCE_EMAIL`). **Owner: fill in the e-mail address to publish** (the official one: ********ffice@gmail.com is used for owner mail elsewhere; confirm which address to show).
+- **How a person reaches him:** the privacy form of any event (`POST /api/events/:id/privacy/contact`, no sign-in, Turnstile-protected); the page `GET /api/privacy/officer` returns his name and the contact e-mail set in the deployment (`GRIEVANCE_EMAIL`). **Owner: fill in the e-mail address to publish** (the official one: the owner's own address, kept in the owner's records and not repeated here, is used for owner mail elsewhere; confirm which address to show).
 - **Promise:** acknowledge within 3 days, answer within 30 days. Every request, answer and refusal is a dated entry in the event's log (`privacy_request`, `privacy_resolved`), so the promise is checkable.
 - The Organizer of each event is the first point (they answer requests about their own society's data); the Grievance Officer is the escalation and the contact for the platform itself.
 - [x] named in the terms and served by the code; [ ] owner confirms the published e-mail address.

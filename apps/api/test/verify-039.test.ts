@@ -258,7 +258,7 @@ describe("audit AD: every text field that publishes free text is marked so the n
   const UNPUBLISHED: Record<string, string> = {
     "flat-search": "search box", "rec-search": "search box", "voter-number": "4-digit exchange number",
     "scan-code": "paper code, not published", "code-proxy-ref": "holder reference stays in the private code row",     "confirm-input": "4-digit confirmation", "shred-input": "4-digit confirmation", "erase-flat": "flat number", "res-note": "privacy resolution note: the log keeps only the action", 
- "holder-name": "person field (hidden form)",
+
     "pay-link-url": "a link", "public-link": "a link", 
     "lost-event": "event code", "code": "sign-in code", "owner-code": "sign-in code", "rec-id": "payment id, owner console only", "ledger-month": "month", "payer-name": "person field, private", "pf-event": "event code", "pf-name": "private request", "pf-details": "private request",
     "clone-code": "event code", "verify-code": "event code", "resume-link": "link", "officer-code": "4-digit number", "login-flat": "flat number", "login-code": "sign-in code", "lock-input": "4-digit number", "rc-input": "receipt",
@@ -276,7 +276,7 @@ describe("audit AD: every text field that publishes free text is marked so the n
         const ty = /type:\s*"([^"]+)"/.exec(seg)?.[1] ?? (kinds[i] === "textarea" ? "textarea" : "text"); if (SKIP.has(ty)) return;
         const dt = /"data-test":\s*"([^"]*)"/.exec(seg)?.[1] || "(none)"; seen++;
         const pub = /"data-publishes":\s*"([^"]*)"/.exec(seg)?.[1]; if (pub !== undefined) { if (pub !== "1" && pub !== "candidates" && pub !== "person") missing.push(`${f}: ${dt} has an unknown notice kind`); marked++; return; }
-        const key = dt === "(none)" ? `${f}:(none)` : dt; if (UNPUBLISHED[key]) return; missing.push(`${f}: ${dt}`);
+        const EXACT: Record<string, string> = { "home.js:(none)": "e.g. the event link or code", "start.js:(none)": "const ti = (attrs) =>" }; /* a box without a data-test is exempt only when its text is exactly this one */ const key = dt === "(none)" ? `${f}:(none)` : dt; if (UNPUBLISHED[key] && (dt !== "(none)" || seg.includes(EXACT[key] ?? "\u0000"))) return; missing.push(`${f}: ${dt}`);
       });
     }
     expect(missing).toEqual([]); expect(marked).toBeGreaterThanOrEqual(30); expect(seen).toBeGreaterThan(marked);

@@ -18,7 +18,7 @@ Evidence: tests live in `apps/api/test/*.test.ts` and `packages/engine/test/*.te
 ## 2. Roles (who, how many, what they may and may not do)
 - [x] **Organizer**: exactly 1; creates the event; pays or forwards a payment link; sets rules, flat list, agenda; appoints Hosts and Monitors; may also act as Host and Monitor. Must confirm their e-mail by code. (`team`)
 - [x] **Host**: up to 4 more (5 including the Organizer); everything the Organizer can do except pay-by-session and erase; may also act as Monitor. (`team`)
-- [x] **Attendance Monitor**: up to 10 besides the Organizer/Hosts; up to 15 in all if they also monitor; checks proof, marks attendance, runs the 4-digit exchange, takes the optional photo, issues voter codes. Cannot change rules, agenda or list. (`team`, `offline`)
+- [x] **Attendance Monitor**: up to 10 besides the Organizer/Hosts; up to 15 in all if they also monitor; looks at the ID or recognises the member, records the check-in, runs the 4-digit exchange, takes the optional photo, issues voter codes. Cannot change rules, agenda or list. (`team`, `offline`)
 - [x] **Voter / flat holder**: one vote per flat per point (or the flat's weight); must be marked present; own phone bound to the flat; can reopen the same link and continue at the exact point. (`security`, `resume`)
 - [x] **Proxy holder**: only if proxy voting is ticked; per-holder limit; shown separately; hidden when numbers are tiny. (`security`)
 - [x] **Committee / Returning Officer / Government Officer / Observer / any other title**: optional free-text entries typed by the Organizer or Host (name, designation, authority, note); published before start; attendance marked; blank signature cells and signature lines. (`officials`)

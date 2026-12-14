@@ -9,7 +9,7 @@ import { HOST, OFFICER, ORG, PRIVATE_STRINGS, Scenario, testKey } from "./helper
 
 const PEOPLE = [ORG, HOST, OFFICER];
 const NAME_PARTS = PEOPLE.flatMap((p) => [p.name, ...p.name.split(" ")]);
-const scan = (text: string) => scanPublic(text, { allow: ["REG/2020/118"], forbidden: PRIVATE_STRINGS });
+const scan = (text: string) => scanPublic(text, { forbidden: PRIVATE_STRINGS });
 const reports = (text: string, secret: string) => scan(text).some((f) => f.kind === "forbidden" && f.sample === secret);
 
 // exactly how pdf.test.ts reads a PDF: latin-1 bytes, then the printed strings

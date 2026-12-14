@@ -35,7 +35,7 @@ This amendment OVERRIDES any conflicting text in `PRODUCT-SPEC.md` (sections 3, 
 
 ## A6. Privacy by masking (applies to every public page, download and log)
 - **Never published in full:** e-mail addresses, mobile numbers, personal names. They appear **partially hidden with `*`** only, for example:
-  - e-mail `rajat@gmail.com` -> `ra****@g****.com`
+  - e-mail `rajat@example.com` -> `ra****@e****.com` (this early idea was replaced by the hidden form `********ajat@example.com`)
   - mobile `9876543210` -> `98******10`
   - name `Rajat Agarwal` -> `R**** A*****`
 - **Never masked (intentionally public):** house/flat number, society name, society address, registration number, event title/type/date/venue, point numbers, agenda text, vote counts, vote %, quorum figures, rule texts and rule-change history, roles and designation labels.

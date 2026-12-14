@@ -239,7 +239,7 @@ route("POST", "/api/events", async (c) => {
   const soc = b.society ?? {};
   const society = {
     name: pstr(soc.name ?? tpl?.society.name, "society name", 2, 120), address: pstr(soc.address ?? tpl?.society.address, "society address", 2, 240),
-    registrationNo: pstr(soc.registrationNo ?? tpl?.society.registrationNo, "registration number", 1, 60), kind: str(soc.kind ?? tpl?.society.kind ?? "AOA", "society kind", 2, 30),
+    registrationNo: pstr(soc.registrationNo ?? tpl?.society.registrationNo, "registration number", 1, 60), kind: pstr(soc.kind ?? tpl?.society.kind ?? "AOA", "society kind", 2, 30),
   };
   const pack = needPack(b.packId ?? tpl?.packId);
   const country = (isCountry(b.country) ? b.country : pack.jurisdiction.split("-")[0]!).toUpperCase();
@@ -247,7 +247,7 @@ route("POST", "/api/events", async (c) => {
   const scheduledMs = int(b.schedule?.start?.atMs ?? b.scheduledMs, "scheduledMs", c.now - 86_400_000, c.now + 3 * 366 * 86_400_000);
   let schedule: Schedule = (b.schedule ? cleanSchedule(b.schedule) : null) ?? defaultSchedule(scheduledMs, pstr(b.venue, "venue", 2, 200));
   { const sv = validateSchedule(schedule); if (sv) throw err(400, "bad_schedule", sv); }
-  const title = pstr(b.title ?? tpl?.title, "title", 3, 120), venue = pstr(b.venue, "venue", 2, 200), timezone = optStr(b.timezone ?? tpl?.timezone, "timezone", 60) || "UTC";
+  const title = pstr(b.title ?? tpl?.title, "title", 3, 120), venue = pstr(b.venue, "venue", 2, 200), timezone = popt(b.timezone ?? tpl?.timezone, "timezone", 60) || "UTC";
 
   let rs: RuleSet = tpl ? { packId: pack.id, params: { ...tpl.params }, options: { ...tpl.options }, locked: { ...pack.locked } } : newRuleSet(pack, kind, eventType as any);
   if (b.useRecommended) rs = applyRecommended(rs);
@@ -255,7 +255,7 @@ route("POST", "/api/events", async (c) => {
   await requireTerms(c);
   const eid = randomHex(16), pid = newId("p_", 8);
   c.eventId = eid;
-  const tx = Tx.fresh(c, eid); tx.regAllow = [society.registrationNo];
+  const tx = Tx.fresh(c, eid);
   const stmts: D1Stmt[] = [];
   const { db } = c;
   await tx.add("event_created", { pid, role: "organizer" }, { kind, eventType, title, venue, scheduledMs: schedule.start.atMs, schedule: schedule as any, country, packId: pack.id, timezone, society, createdFrom: tpl ? tpl.createdFrom : null } as any,
@@ -944,7 +944,7 @@ function pointInput(b: any, cur?: any) {
 }
 route("POST", "/api/events/:id/points", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "edit_setup"); const st = await tx.st(); decide(canAmendPoint(st, null));
-  const p = pointInput(c.body); const number = optStr(c.body.number, "number", 12) || String(st.pointOrder.length + 1);
+  const p = pointInput(c.body); const number = popt(c.body.number, "number", 12) || String(st.pointOrder.length + 1);
   if (p.kind === "election_post" && !st.rules?.options.secret_ballot && !p.secret) p.secret = false; // organizer's explicit choice stands unless the pack locks it
   if (st.rules?.locked.secret_ballot?.value && p.kind === "election_post") p.secret = true;
   const pointId = newId("pt_", 8);
@@ -954,7 +954,7 @@ route("POST", "/api/events/:id/points", async (c, m) => {
 route("PUT", "/api/events/:id/points/:pid", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "edit_setup"); const st = await tx.st(); decide(canAmendPoint(st, m[2]!));
   const cur = st.points.get(m[2]!); if (!cur) throw err(404, "unknown_point", "No such agenda point.");
-  const p = pointInput(c.body, cur.def); const number = optStr(c.body.number, "number", 12) || cur.def.number; const rev = cur.def.rev + 1;
+  const p = pointInput(c.body, cur.def); const number = popt(c.body.number, "number", 12) || cur.def.number; const rev = cur.def.rev + 1;
   await tx.add("point_amended", ENTRY_ACTOR(st, pid), { pointId: m[2]!, number, ...p, rev } as any, (seq) => [pointStmt(c, tx.eid, m[2]!, { number, ...p }, rev, seq)]);
   await tx.commit(); return json({ ok: true, rev });
 });
@@ -1730,7 +1730,7 @@ route("GET", "/api/super/events/:id/audit", async (c, m) => {
   await tx.commit(); return json({ rows: await readAudit(c, tx.eid, true) }); // every full read is itself on the public page
 });
 route("POST", "/api/super/payments/reconcile", async (c) => {
-  await requireSession(c, "super"); const pid = str(c.body.paymentId, "paymentId", 3, 40), note = str(c.body.note, "note", 3, 300);
+  await requireSession(c, "super"); const pid = str(c.body.paymentId, "paymentId", 3, 40), note = publicReason(c.body.note, 3);
   const p = await c.db.prepare("SELECT event_id, amount_minor, currency, mode FROM payments WHERE payment_id=? ORDER BY id DESC LIMIT 1").bind(pid).first<any>(); if (!p) throw err(404, "no_payment", "No such payment.");
   // 0.3.9: the reconcile is written to the event's log (a platform_action is accepted even after the report is published) and keeps the payment's own mode instead of "test".
   const tx = await Tx.load(c, p.event_id); const who = await superHash(c);

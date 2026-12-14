@@ -31,8 +31,6 @@ export function maskName(name: string): string {
 }
 
 export interface ScanOptions {
-  /** Exact public strings (e.g. a 10-digit registration number) that are allowed to appear. */
-  allow?: string[];
   /** Known private values (full e-mails, phones, names). None of them may appear, case-insensitively. */
   forbidden?: string[];
 }
@@ -46,7 +44,7 @@ const PHONE_SHAPES: RegExp[] = [
   /(?<![\w-])\d{5}[\s-]\d{5}(?![\w-])/g, // 98765 43210
   /(?<![\w-])\d{3}[\s-]\d{3}[\s-]\d{4}(?![\w-])/g, // 987-654-3210
   /(?<!\d)0{1,2}91[6-9]\d{9}(?!\d)/g, // 0919876543210, 00919876543210 (dialling prefixes)
-  /(?<!\d)[6-9]\d{4}[,|_+:]\d{5}(?!\d)/g, // 98765,43210 and 98765|43210
+  /(?<!\d)[6-9]\d{4}[,|_+:;]\s?\d{5}(?!\d)/g, // 98765,43210, 98765|43210 and 98765, 43210
   /(?<!\d)91\d{10}(?!\d)/g, // 919876543210
   /(?<!\d)0\d{10}(?!\d)/g, // 09876543210 (trunk prefix)
   /(?<!\d)[6-9]\d{9}(?!\d)/gi, // 9876543210 (an Indian mobile number starts with 6 to 9, whatever word comes before it; a plain number such as Plot 1000000001 is not flagged)
@@ -59,13 +57,11 @@ const HEXID = /(?<![A-Za-z0-9_-])(?=[0-9a-fA-F_-]*[a-fA-F])[0-9a-fA-F_-]{11,}(?!
 /** audit AJ: before any scan, every Unicode decimal digit (Devanagari, Arabic-Indic, fullwidth ...) becomes its ASCII digit and invisible format characters (zero-width, bidi marks, soft hyphen, BOM) are removed, so a number cannot hide behind other digits or invisible characters. */
 const isNd = (cp: number) => cp >= 0 && /^\p{Nd}$/u.test(String.fromCodePoint(cp));
 export function foldText(s: string): string {
-  return s.replace(/[\p{Cf}\u200B-\u200F\u2060\uFEFF\u00AD]/gu, "").replace(/\p{Nd}/gu, (ch) => { const cp = ch.codePointAt(0)!; let n = 0; while (isNd(cp - 1 - n)) n++; return String(n % 10); });
+  return s.replace(/\uFF20/g, "@").replace(/\uFF0E/g, ".").replace(/[\p{Cf}\u200B-\u200F\u2060\uFEFF\u00AD]/gu, "").replace(/\p{Nd}/gu, (ch) => { const cp = ch.codePointAt(0)!; let n = 0; while (isNd(cp - 1 - n)) n++; return String(n % 10); });
 }
 export function scanPublic(text: string, opt: ScanOptions = {}): ScanFinding[] {
   const out: ScanFinding[] = [];
   const folded = foldText(text); let t = folded;
-  // an allowed value (a registration number, a flat number) is removed only as a WHOLE value, never as part of a longer run of letters or digits (audit AH: "10" must not eat digits of a phone number)
-  for (const a of opt.allow ?? []) if (a) t = t.replace(new RegExp("(?<![A-Za-z0-9@_+-])(?<!\\w\\.)(?<!\\d[ \\t/.()-]+)" + a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![A-Za-z0-9@_+-])(?!\\.\\w)(?![ \\t/.()-]+\\d)", "g"), " ");
   // 0.3.9: only the exact masked form is skipped: eight stars right before the visible letters (********poor@example.com). One star ("Contact *a@example.com") no longer hides a real address.
   for (const m of t.matchAll(EMAIL)) { const i = m.index ?? 0; const local = m[0].slice(0, m[0].indexOf("@")); const maskedForm = i >= 8 && t.slice(i - 8, i) === "********" && t[i - 9] !== "*" && local.length <= 4; if (!maskedForm) out.push({ kind: "email", sample: m[0] }); }
   // opaque tokens that contain a letter are ids/hashes; pure digit tokens (13-digit timestamps) are numbers, kept visible only if exactly 10 or 12 digits
@@ -76,7 +72,7 @@ export function scanPublic(text: string, opt: ScanOptions = {}): ScanFinding[] {
   const seen = new Set(out.filter((f) => f.kind === "phone").map((f) => f.sample.replace(/\D/g, "")));
   for (const m of strippedHex.matchAll(SPACED_NUMBER)) { const s = m[0]; if (!/[\s()./-]/.test(s)) continue; const d = s.replace(/\D/g, ""); const core = d.length === 10 ? d : d.length === 11 && d[0] === "0" ? d.slice(1) : d.length === 12 && d.startsWith("91") ? d.slice(2) : d.length === 13 && d.startsWith("091") ? d.slice(3) : d.length === 14 && d.startsWith("0091") ? d.slice(4) : ""; const ok = /^[6-9]\d{9}$/.test(core); /* an Indian mobile number starts with 6, 7, 8 or 9: 12-2026-0045 or flat 1201-1202-12 are not phone numbers */ if (ok && !seen.has(d)) { out.push({ kind: "phone", sample: s }); seen.add(d); } }
   // audit AJ: addresses written to dodge the scan ("raman @ example . com", "raman(at)example.com", "raman [at] example [dot] com")
-  const mailText = t.replace(/\s*[\[(]\s*at\s*[\])]\s*/gi, "@").replace(/\s*[\[(]\s*dot\s*[\])]\s*/gi, ".").replace(/\s*@\s*/g, "@").replace(/(?<=@[A-Za-z0-9-]+)\s*\.\s*(?=[A-Za-z])/g, ".");
+  const mailText = t.replace(/\s*[\[({]\s*(?:at|@)\s*[\])}]\s*/gi, "@").replace(/\s*[\[({]\s*dot\s*[\])}]\s*/gi, ".").replace(/\b([A-Za-z0-9.]+)[_-]at[_-]([A-Za-z0-9]+)(?:[_-]dot)?[_-](com|in|org|net|co|edu|gov|info)\b/gi, "$1@$2.$3").replace(/\s*@\s*/g, "@").replace(/(?<=@[A-Za-z0-9-]+)\s*\.\s*(?=[A-Za-z])/g, ".");
   if (mailText !== t) for (const m of mailText.matchAll(/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z]{2,})+/g)) if (!t.includes(m[0])) out.push({ kind: "email", sample: m[0] });
   const low = folded.toLowerCase();
   for (const f of opt.forbidden ?? []) if (f && low.includes(f.toLowerCase())) out.push({ kind: "forbidden", sample: f });

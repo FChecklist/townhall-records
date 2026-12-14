@@ -5,8 +5,9 @@ import { scanPublic, type ScanFinding } from "../src/masking";
 const OPAQUE_TOKEN = /[A-Za-z0-9]{40,}/g;
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 export function scanForTest(text: string, opt: { allow?: string[]; forbidden?: string[] } = {}): ScanFinding[] {
-  const out = scanPublic(text, { allow: opt.allow });
-  const rest = text.replace(OPAQUE_TOKEN, (tok) => (/\d/.test(tok) ? " " : tok)).toLowerCase();
+  let shown = text; for (const a of opt.allow ?? []) if (a) shown = shown.split(a).join(" "); // test side only: strings the page may legitimately show (a registration number, staff contact points)
+  const out = scanPublic(shown);
+  const rest = shown.replace(OPAQUE_TOKEN, (tok) => (/\d/.test(tok) ? " " : tok)).toLowerCase();
   for (const f of opt.forbidden ?? []) { if (!f) continue; if (new RegExp("(?<![a-z0-9])" + esc(f.toLowerCase()) + "(?![a-z0-9])").test(rest)) out.push({ kind: "forbidden", sample: f }); }
   return out;
 }

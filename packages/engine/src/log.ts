@@ -14,11 +14,10 @@ export const signingMessage = (eid: string, seq: number, hash: string) => `aoa-r
 export interface AppendArgs {
   eid: string; prev: SignedEntry | null; type: string; actor: Actor; payload: Record<string, Json>; ts: number; privateKey: string;
   /** Exact public strings (such as a registration number) that the privacy guard may let through. */
-  scanAllow?: string[];
 }
 /** Builds the next entry, refuses payloads that contain a complete e-mail or phone number, signs it. */
 export async function appendEntry(a: AppendArgs): Promise<SignedEntry> {
-  const bad = scanPublic(canonical(a.payload), { allow: a.scanAllow }).filter((f) => f.kind !== "forbidden");
+  const bad = scanPublic(canonical(a.payload)).filter((f) => f.kind !== "forbidden");
   if (bad.length) throw new Error(`log payload not masked (${bad[0]!.kind})`);
   if (a.prev && (a.prev.entry.eid !== a.eid)) throw new Error("log: prev belongs to another event");
   const entry: LogEntry = {
