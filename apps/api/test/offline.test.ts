@@ -328,3 +328,14 @@ describe("after a shred a handshake link writes nothing", () => {
     expect((h.raw.query("SELECT attendee_name FROM handshakes WHERE id=?").get(hs.body.handshakeId) as any).attendee_name).toBe("");
   });
 });
+
+describe("a flat erase clears that flat's handshake name and token", () => {
+  test("open a handshake with a name, erase the flat, the stored name and token are gone and the staff read still works", async () => {
+    const h = await H.make(); const e = await liveEvent(h, { mode: "online" });
+    h.device = OFFICER_DEV; const hs = await ok(h.call("POST", `/api/events/${e.eid}/handshakes`, { flatNo: "A-101", attendeeName: "Owner One" }, e.off.token));
+    expect((h.raw.query("SELECT attendee_name FROM handshakes WHERE id=?").get(hs.body.handshakeId) as any).attendee_name).toStartWith("enc1:");
+    expect((await h.call("POST", `/api/events/${e.eid}/privacy/erase`, { flatNo: "A-101", reason: "Flat asked, DPDP s.12" }, e.org)).status).toBe(200);
+    const row = h.raw.query("SELECT attendee_name, voter_token FROM handshakes WHERE id=?").get(hs.body.handshakeId) as any; expect(row.attendee_name).toBe(""); expect(row.voter_token).toBeNull();
+    const st = await h.call("GET", `/api/events/${e.eid}/handshakes/${hs.body.handshakeId}`, undefined, e.off.token); expect(st.status).toBe(200); expect(JSON.stringify(st.body)).not.toContain("Owner One");
+  });
+});

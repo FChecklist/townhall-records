@@ -276,7 +276,7 @@ describe("terms and privacy: every term and right kept; only the vocabulary chan
       "1. Everything is recorded.", "2. Who can see it.", "3. Secret ballots stay secret.", "4. Personal details.", "5. The records are permanent.", "6. Your duties.", "7. Software only.", "8. How it performs.", "9. The full record.",
       "tamper-evident record", "when an association, a court or a law-enforcement authority lawfully asks for them", "THAT your home voted", "WHAT you voted", "receipt code that proves your ballot is counted without revealing your choice",
       "If the association turns it on, the Attendance Monitor may take your photo, with your agreement", "You may refuse the photo and ask for the Organizer's alternative", "The Grievance Officer for personal data is Rajat Agarwal", "he answers within 30 days",
-      "cannot be edited or deleted by anyone, including the platform owner", "do not try to vote more than once for a home or for a home that is not yours", "we do not coordinate with any government authority",
+      "any change to the record can be detected", "do not try to vote more than once for a home or for a home that is not yours", "we do not coordinate with any government authority",
       "The association and its Organizer are responsible for their bylaws, notices, rules, results", "The service is provided as it is.", "is not liable for any loss arising from an association's meeting, election or dispute",
       "Anyone can download it and save it as a PDF.", "By using Townhall Records you confirm that you have read and accept these terms."]) expect(terms).toContain(s);
     expect(terms).not.toMatch(/\b(society|societies|flat|flats|bye-laws?)\b/i);

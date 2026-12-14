@@ -1,11 +1,11 @@
 # Builds the browser verifier bundle with the SAME bun version CI uses and offers the two generated files as an artifact.
-# (touch this file on the branch to rebuild: round 64)
+# (touch this file on the branch to rebuild: round 64; it also runs on the release branch townhall-089-retention-copy)
 # Run by hand (workflow_dispatch) after a change to the engine; commit the two files it produces.
 name: build-verifier
 on:
   workflow_dispatch:
   push:
-    branches: [fix/townhall-089]
+    branches: [fix/townhall-089, townhall-089-retention-copy]
     paths: [".github/workflows/build-verifier.yml"]
 jobs:
   build:

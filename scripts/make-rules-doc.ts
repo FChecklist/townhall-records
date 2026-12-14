@@ -62,7 +62,7 @@ details{margin:8px 0;border:1px solid #ccc;border-radius:4px;padding:6px 10px} s
 <a href="#s11">11. Records, audit and privacy</a><a href="#s12">12. Report, PDF and publishing</a><a href="#s13">13. Languages, price and limits</a></div>
 
 <h2 id="s1">1. What the service does</h2>
-<p>One portal for a housing society (AOA, RWA, HOA, co-operative society) to run a <b>meeting</b> or an <b>election</b>: set the rules from the right law, list the flats and their vote weightage, publish the agenda, check people in, vote, and publish one sealed report that anybody can verify. Everything that matters is written in a signed, chained, public log that cannot be edited or deleted by anyone, including the platform owner.</p>
+<p>One portal for a housing society (AOA, RWA, HOA, co-operative society) to run a <b>meeting</b> or an <b>election</b>: set the rules from the right law, list the flats and their vote weightage, publish the agenda, check people in, vote, and publish one sealed report that anybody can verify. Everything that matters is written in a signed, chained, public log in which any change can be detected.</p>
 <ul><li>Pay per event, no subscription.</li><li>Mobile first; every choice is a tick-box.</li><li>One public page: a live dashboard during the event, which becomes the sealed final report.</li><li>The report is a single file with the data and a verifier inside; any change to it is detected.</li></ul>
 
 <h2 id="s2">2. Roles and how many</h2>

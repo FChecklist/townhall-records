@@ -7,3 +7,16 @@ packages/engine/src/masking.ts (scanPublic) and the log gate in packages/engine/
 ## Reports sealed before 0.3.9 fail verification (owner item)
 
 Any report sealed by a build before this head (0.3.9 test or staging builds, and older ones) will fail the verifier because the chronology wording changed ("e-mail" became "email" in lifecycle.ts, for example email_verified and report_emailed): the verifier compares the whole replayed model by exact string. None exist in production (0.3.9 is not deployed). A report sealed and verified with the new code passes: apps/api/test/lifecycle.test.ts (seal, then verifyReportHtml gives ok, seal, chain and model true).
+
+## What an erasure does not remove (exact list)
+
+Exact technical list of what an erasure does NOT remove (owner item; the public text is only the short generic statement). Corrected 14 Dec 2026:
+- The signed public record: flat numbers next to the masked names (people.flat_no; flatNo in attendance_marked, holder_added, vote_recorded, roll_set; person_erased refs; privacy_requests.subject_ref); the reason typed for an erasure (publicReason only scans it for contact details, so a name typed there is published); docLast4 is written as null and never stored.
+- The people list (append-only): the masked name, the last letters of the email (up to four letters of the local part) and the last four digits of the phone.
+- Payment records: this product's payment_attempt (payer_email_masked, payer_phone_masked, vpa_masked, card last four, RRN; a shred does not touch it) and the full payer name, email and mobile number in ledger B (IT Services) and at Razorpay.
+- Audit and security records with one-way lookup codes: access_audit.actor_ref and the platform-wide blind indexes ip_idx, dev_idx, bsid_idx, bid_idx; the "acc" fingerprint (HMAC with PEPPER of the IP and device) in every public log entry; private_contacts.email_idx; handshakes monitor_hash, voter_hash, link_hash (device_hash, ua_hash, ip_hash, browser_hash and the attendee name are cleared by a shred; a flat erase also clears that flat's handshake name and token); geo_error and flags in attendance_evidence (the place itself is in the encrypted blob and is destroyed).
+- Passcodes and sessions (sessions are never deleted).
+- Platform-key audit rows (encrypted client record) for requests with no known event to /api/super, /api/internal, /api/owner, /api/pay and /api/auth; with an event id the row uses the event key and a shred destroys it.
+- A recreated event: the copy made with includePrivateRoll (privateRoll true) is not reached by an erasure of the source event.
+- Mail already sent (Resend); super_admin_actions.reason; roll_documents.file_name.
+- A person-only erase destroys the contact key (p:<pid>); the check-in name and photo of that person's flat use the flat key (f:<flat>) and stay readable until that flat or the whole event is erased. Only the Organizer can erase.

@@ -6,16 +6,12 @@ import { join } from "node:path";
 import { appendEntry, generateSigningKey, scanPublic } from "../../../packages/engine/src";
 import { H, OFFP, appointVerified, setup } from "./harness";
 
-describe("A1: the erase answers say what stays", () => {
-  test("crypto-shred answer lists what remains and no longer claims 'opened by anyone'", async () => {
+describe("A1: the erase answers carry one short generic statement", () => {
+  test("crypto-shred answer: the generic statement, the Organizer rule, no itemised list", async () => {
     const h = await H.make(); const e = await setup(h, { flats: 6 });
     const r = await h.call("POST", `/api/events/${e.eid}/crypto-shred`, {}, e.org); expect(r.status).toBe(200);
-    for (const part of ["flat numbers", "last four digits of the phone", "held by IT Services (the central ledger)", "bank reference number", "platform's own key", "ARE cleared", "Lookup codes for devices and links", "Only the Organizer", "held by IT Services", "Razorpay"]) expect(r.body.note).toContain(part);
-    expect(r.body.note).not.toMatch(/people\.flat_no|subject_ref|\/api\/super|any route with no event id|docLast4|last four characters|location|or the owner/);
-    expect(r.body.note).not.toContain("opened by anyone"); expect(r.body.note).not.toContain("read by anyone");
-  });
-  test("the privacy page, and the handler carry no 'can no longer be opened by anyone'", () => {
-    for (const f of ["public/assets/privacy.js", "src/handler.ts"]) expect(readFileSync(join(import.meta.dir, "..", f), "utf8")).not.toContain("can no longer be opened by anyone");
+    for (const part of ["Erasing destroys the key to the private details held for this event", "It does not remove: the signed public record", "payment records (also held by IT Services and Razorpay)", "mail already sent", "becomes part of the public record", "Only the Organizer can erase"]) expect(r.body.note).toContain(part);
+    expect(r.body.note).not.toMatch(/people\.flat_no|subject_ref|\/api\/super|docLast4|attendance_evidence|opened by anyone|read by anyone|or the owner|nothing is erased on a timer/);
   });
 });
 
