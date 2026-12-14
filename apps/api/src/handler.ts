@@ -238,16 +238,16 @@ route("POST", "/api/events", async (c) => {
   }
   const soc = b.society ?? {};
   const society = {
-    name: str(soc.name ?? tpl?.society.name, "society name", 2, 120), address: str(soc.address ?? tpl?.society.address, "society address", 2, 240),
+    name: pstr(soc.name ?? tpl?.society.name, "society name", 2, 120), address: pstr(soc.address ?? tpl?.society.address, "society address", 2, 240),
     registrationNo: pstr(soc.registrationNo ?? tpl?.society.registrationNo, "registration number", 1, 60), kind: str(soc.kind ?? tpl?.society.kind ?? "AOA", "society kind", 2, 30),
   };
   const pack = needPack(b.packId ?? tpl?.packId);
   const country = (isCountry(b.country) ? b.country : pack.jurisdiction.split("-")[0]!).toUpperCase();
   if (!isCountry(country)) throw err(400, "bad_country", "Please choose the country of the society (two letters, for example IN or US).");
   const scheduledMs = int(b.schedule?.start?.atMs ?? b.scheduledMs, "scheduledMs", c.now - 86_400_000, c.now + 3 * 366 * 86_400_000);
-  let schedule: Schedule = (b.schedule ? cleanSchedule(b.schedule) : null) ?? defaultSchedule(scheduledMs, str(b.venue, "venue", 2, 200));
+  let schedule: Schedule = (b.schedule ? cleanSchedule(b.schedule) : null) ?? defaultSchedule(scheduledMs, pstr(b.venue, "venue", 2, 200));
   { const sv = validateSchedule(schedule); if (sv) throw err(400, "bad_schedule", sv); }
-  const title = str(b.title ?? tpl?.title, "title", 3, 120), venue = str(b.venue, "venue", 2, 200), timezone = optStr(b.timezone ?? tpl?.timezone, "timezone", 60) || "UTC";
+  const title = pstr(b.title ?? tpl?.title, "title", 3, 120), venue = pstr(b.venue, "venue", 2, 200), timezone = optStr(b.timezone ?? tpl?.timezone, "timezone", 60) || "UTC";
 
   let rs: RuleSet = tpl ? { packId: pack.id, params: { ...tpl.params }, options: { ...tpl.options }, locked: { ...pack.locked } } : newRuleSet(pack, kind, eventType as any);
   if (b.useRecommended) rs = applyRecommended(rs);
@@ -406,6 +406,11 @@ const flatStr = (v: unknown, name: string): string => { const f = str(v, name, 1
 const textCheck = (r: string, name: string): string => { if (r && scanPublic(r).length) throw err(400, "text_has_contact", `${name} cannot hold an e-mail address or a phone number.`); return r; };
 const pstr = (v: unknown, name: string, min: number, max: number): string => textCheck(str(v, name, min, max), name);
 const popt = (v: unknown, name: string, max: number): string => textCheck(optStr(v, name, max), name);
+/** audit AJ: the reason a paper ballot was voided is one of a few fixed words (it is kept in a plain column, so it cannot be free text). */
+const VOID_REASONS = ["spoiled", "wrong_flat", "damaged", "other"];
+const voidReason = (v: unknown): string => { if (v === undefined || v === null || v === "") return "spoiled"; if (typeof v === "string" && VOID_REASONS.includes(v)) return v; throw err(400, "bad_void_reason", "The reason must be spoiled, wrong_flat, damaged or other."); };
+/** audit AJ: the place-finding error is stored as one of a few fixed words, not as the browser's text. */
+const geoCode = (v: unknown): string | null => { const t = typeof v === "string" ? v.toLowerCase() : ""; return !t ? null : /denied|permission/.test(t) ? "denied" : /time/.test(t) ? "timeout" : /support|unavail|position/.test(t) ? "unavailable" : "other"; };
 const decFlat = (s: string) => { let f: string; try { f = decodeURIComponent(s); } catch { throw err(400, "no_flat", "That flat is not on the list."); } if (flatProblem(f)) throw err(400, "no_flat", "That flat is not on the list."); return f; };
 const published = async (c: Ctx, eid: string) => !!(await c.db.prepare("SELECT 1 x FROM reports WHERE event_id=?").bind(eid).first());
 /** True when no attendance or sign-in bookkeeping may be written any more: the report is published, or the event is closed, cancelled or suspended. */
@@ -550,7 +555,7 @@ async function setRoll(c: Ctx, tx: Tx, st: EventState, pid: string, clean: Array
   const rev = st.rollRev + 1;
   await tx.add("roll_set", ENTRY_ACTOR(st, pid), { rev, flats: clean, source: meta.source, reason: meta.reason, op: meta.op ?? "replace", pdfSha256: meta.pdfSha256 ?? null, diff: { added: meta.diff.added.length, removed: meta.diff.removed.length, changed: meta.diff.changed, addedFlats: meta.diff.added, removedFlats: meta.diff.removed } } as any,
     (seq) => [...clean.map((f) => c.db.prepare("INSERT INTO flats(event_id,flat_no,weight,eligible,rev) VALUES(?,?,?,?,?)").bind(tx.eid, f.flatNo, f.weight, f.eligible ? 1 : 0, rev)),
-      ...(pdf ? [c.db.prepare("INSERT INTO roll_documents(event_id,rev,file_name,size,sha256,pdf,by_pid,at_ms,log_seq) VALUES(?,?,?,?,?,?,?,?,?)").bind(tx.eid, rev, pdf.name, pdf.bytes.length, pdf.sha, new Uint8Array(0) /* the PDF holds names: only its size and fingerprint are kept (the fingerprint is in the public log); the file itself is not stored, so there is nothing to erase */, pid, c.now, seq)] : [])]);
+      ...(pdf ? [c.db.prepare("INSERT INTO roll_documents(event_id,rev,file_name,size,sha256,pdf,by_pid,at_ms,log_seq) VALUES(?,?,?,?,?,?,?,?,?)").bind(tx.eid, rev, "roll.pdf" /* audit AJ: the uploaded file name is client text and is not kept; the size and the fingerprint are */, pdf.bytes.length, pdf.sha, new Uint8Array(0) /* the PDF holds names: only its size and fingerprint are kept (the fingerprint is in the public log); the file itself is not stored, so there is nothing to erase */, pid, c.now, seq)] : [])]);
   await tx.commit();
   const have = new Set((await c.db.prepare("SELECT DISTINCT flat_no f FROM people WHERE event_id=? AND flat_no IS NOT NULL").bind(tx.eid).all<{ f: string }>()).results.map((r) => r.f)); let named = 0;
   const todo = names.filter((f) => f.name.length >= 2 && !have.has(f.flatNo)); const key = todo.length ? await eventKey(c, tx.eid) : null;
@@ -625,7 +630,7 @@ route("POST", "/api/events/:id/attendance/photo", async (c, m) => {
   const checks = c.body.checks && typeof c.body.checks === "object" ? Object.fromEntries(Object.entries(c.body.checks).filter(([k, v]) => typeof v === "boolean" && ATTENDANCE_CHECKS.some((x) => x.id === k)).slice(0, 12)) : null;
   await tx.add("evidence_filed", ENTRY_ACTOR(st, pid), { flatNo, kind: "photo", sha256: sha, size: bytes.length, capturedMs, hasLocation: !!client, flags, by: pid } as any, (seq) => [
     c.db.prepare("INSERT INTO attendance_evidence(event_id,flat_no,kind,mime,sha256,size,ct,captured_ms,server_ms,lat,lon,accuracy_m,geo_error,net_lat,net_lon,flags,consent,checks_json,by_pid,log_seq) VALUES(?,?,'photo',?,?,?,?,?,?,?,?,?,?,?,?,?,1,?,?,?)")
-      .bind(tx.eid, flatNo, mime, sha, bytes.length, ct, capturedMs, c.now, client?.lat ?? null, client?.lon ?? null, client?.accuracyM ?? null, optStr(c.body.geoError, "geoError", 80) || null, net?.lat ?? null, net?.lon ?? null, flags.join(","), checks ? JSON.stringify(checks) : null, pid, seq)]);
+      .bind(tx.eid, flatNo, mime, sha, bytes.length, ct, capturedMs, c.now, client?.lat ?? null, client?.lon ?? null, client?.accuracyM ?? null, geoCode(c.body.geoError), net?.lat ?? null, net?.lon ?? null, flags.join(","), checks ? JSON.stringify(checks) : null, pid, seq)]);
   await tx.commit(); return json({ ok: true, sha256: sha, flags, hasLocation: !!client, message: flags.includes("ok") ? "Photo saved with time and place." : "Photo saved. Please look at the notes: " + flags.join(", ") }, 201);
 });
 route("GET", "/api/events/:id/attendance/photos/:evid", async (c, m) => {
@@ -862,8 +867,8 @@ route("GET", "/api/events/:id/privacy/requests", async (c, m) => {
 });
 route("POST", "/api/events/:id/privacy/requests/:rid/resolve", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "read_contacts"); const st = await tx.st(); const action = c.body.action === "refused" ? "refused" : c.body.action === "done" ? "done" : (() => { throw err(400, "bad_action", "action must be done or refused."); })();
-  const note = str(c.body.note, "note", 5, 500); const r = await c.db.prepare("SELECT id FROM privacy_requests WHERE id=? AND event_id=?").bind(m[2]!, tx.eid).first(); if (!r) throw err(404, "no_request", "No such request.");
-  await tx.add("privacy_resolved", ENTRY_ACTOR(st, pid), { requestId: m[2]!, action } as any, (seq) => [c.db.prepare("INSERT INTO privacy_resolutions(request_id,event_id,action,note,by_pid,at_ms,log_seq) VALUES(?,?,?,?,?,?,?)").bind(m[2]!, tx.eid, action, note, pid, c.now, seq)]);
+  const note = str(c.body.note, "note", 5, 500); const r = await c.db.prepare("SELECT id FROM privacy_requests WHERE id=? AND event_id=?").bind(m[2]!, tx.eid).first(); if (!r) throw err(404, "no_request", "No such request."); const noteCt = await (async () => { try { return await aesEncrypt(await eventKey(c, tx.eid), note, tx.eid + "|privres|" + m[2]!); } catch { return "erased"; } })(); /* audit AJ: the note is private and is kept encrypted under the event key, so crypto-shredding erases it */
+  await tx.add("privacy_resolved", ENTRY_ACTOR(st, pid), { requestId: m[2]!, action } as any, (seq) => [c.db.prepare("INSERT INTO privacy_resolutions(request_id,event_id,action,note,by_pid,at_ms,log_seq) VALUES(?,?,?,?,?,?,?)").bind(m[2]!, tx.eid, action, noteCt, pid, c.now, seq)]);
   await tx.commit(); return json({ ok: true });
 });
 /** Erase ONE person (their contact) and/or ONE flat's attendee data (photos and the name written at check-in). Organizer only; also after the event is over. The public record is unchanged. */
@@ -908,7 +913,7 @@ route("GET", "/api/privacy/officer", async (c) => json({ grievanceOfficer: c.env
 function pointInput(b: any, cur?: any) {
   const kindIn = b.kind ?? cur?.kind;
   const kind = ["discussion", "resolution", "election_post"].includes(kindIn) ? (kindIn as string) : (() => { throw err(400, "bad_kind", "kind must be discussion, resolution or election_post."); })();
-  const title = str(b.title ?? cur?.title, "title", 2, 200), body = optStr(b.body ?? cur?.body, "body", 4000);
+  const title = pstr(b.title ?? cur?.title, "title", 2, 200), body = popt(b.body ?? cur?.body, "body", 4000);
   let options: string[] = []; const labels: Record<string, string> = {};
   if (kind === "resolution") {
     const abstain = b.abstain !== undefined ? b.abstain !== false : cur ? cur.options.includes("abstain") : true;
@@ -917,7 +922,7 @@ function pointInput(b: any, cur?: any) {
     const raw = Array.isArray(b.candidates) ? b.candidates : cur ? cur.options.map((id: string) => ({ id, label: cur.labels?.[id] ?? id })) : [];
     const seenLabel = new Set<string>();
     for (const x of raw) {
-      const label = str(typeof x === "string" ? x : x?.label, "candidate", 1, 80); const given = typeof x === "object" && x ? x.id : undefined;
+      const label = pstr(typeof x === "string" ? x : x?.label, "candidate", 1, 80); const given = typeof x === "object" && x ? x.id : undefined;
       let id: string; if (given) { if (!cur?.options.includes(given)) throw err(400, "bad_candidate_id", "Unknown candidate id."); id = given; } else id = "c_" + randomHex(6);
       if (options.includes(id) || seenLabel.has(label.toLowerCase())) throw err(400, "dup_candidate", "Two candidates have the same name or id.");
       seenLabel.add(label.toLowerCase()); options.push(id); labels[id] = label;
@@ -1009,7 +1014,7 @@ route("POST", "/api/events/:id/people", async (c, m) => {
     await tx.add("role_appointed", ENTRY_ACTOR(st, pid), { pid: target, role, appointedBy: pid, maskedName: st.people.get(target)!.maskedName, maskedEmail: st.people.get(target)!.maskedEmail }, (seq) => [roleStmt(c, tx.eid, target, role, "appoint", pid, seq)]);
   }
   if (c.body.label) {
-    const label = str(c.body.label, "label", 2, 40);
+    const label = pstr(c.body.label, "label", 2, 40);
     const rev = ((await c.db.prepare("SELECT MAX(rev) r FROM person_labels WHERE person_id=?").bind(target).first<{ r: number }>())?.r ?? 0) + 1;
     await tx.add("label_set", ENTRY_ACTOR(st, pid), { pid: target, label }, (seq) => [c.db.prepare("INSERT INTO person_labels(person_id,event_id,label,rev,log_seq) VALUES(?,?,?,?,?)").bind(target, tx.eid, label, rev, seq)]);
   }
@@ -1047,7 +1052,7 @@ route("POST", "/api/events/:id/checkin/takeover", async (c, m) => {
 route("POST", "/api/events/:id/people/:pid/label", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "edit_setup"); const st = await tx.st(); const target = m[2]!;
   if (!st.people.has(target)) throw err(404, "no_person", "No such person.");
-  const label = str(c.body.label, "label", 2, 40);
+  const label = pstr(c.body.label, "label", 2, 40);
   const rev = ((await c.db.prepare("SELECT MAX(rev) r FROM person_labels WHERE person_id=?").bind(target).first<{ r: number }>())?.r ?? 0) + 1;
   await tx.add("label_set", ENTRY_ACTOR(st, pid), { pid: target, label }, (seq) => [c.db.prepare("INSERT INTO person_labels(person_id,event_id,label,rev,log_seq) VALUES(?,?,?,?,?)").bind(target, tx.eid, label, rev, seq)]);
   await tx.commit(); return json({ ok: true, rev });
@@ -1167,7 +1172,7 @@ route("POST", "/api/events/:id/evidence", async (c, m) => {
   const { tx } = await staff(c, m[1]!, "mark_attendance"); const st = await tx.st();
   if (!st.rules?.options.attendance_photo && !st.rules?.options.id_check) throw err(403, "evidence_off", "Photos and ID images are switched off for this event.");
   const ct = str(c.body.ct, "ct", 16, 300_000), kind = ["photo", "id"].includes(c.body.kind) ? (c.body.kind as string) : (() => { throw err(400, "bad_kind", "kind must be photo or id."); })();
-  await c.db.prepare("INSERT INTO private_evidence(event_id,flat_no,kind,ct,evidence_hash,created_ms) VALUES(?,?,?,?,?,?)").bind(tx.eid, flatStr(c.body.flatNo, "flatNo"), kind, ct, str(c.body.evidenceHash, "evidenceHash", 16, 64), c.now).run();
+  await c.db.prepare("INSERT INTO private_evidence(event_id,flat_no,kind,ct,evidence_hash,created_ms) VALUES(?,?,?,?,?,?)").bind(tx.eid, flatStr(c.body.flatNo, "flatNo"), kind, ct, (/^[0-9a-f]{64}$/.test(String(c.body.evidenceHash ?? "")) ? String(c.body.evidenceHash) : (() => { throw err(400, "bad_evidence_hash", "The photo fingerprint is not in the right form."); })()), c.now).run();
   return json({ ok: true }, 201);
 });
 route("POST", "/api/events/:id/passcodes/voter", async (c, m) => {
@@ -1486,13 +1491,13 @@ route("GET", "/api/events/:id/points/:pid/paper/preview", async (c, m) => {
   return json({ svg: renderPaperSvg(layout, "SAMPLE.0000000000000000", design, { sample: true }), layout });
 });
 route("POST", "/api/events/:id/points/:pid/paper/void", async (c, m) => {
-  const { tx, pid } = await staff(c, m[1]!, "issue_voter_code"); const { st } = await paperPoint(c, tx, m[2]!, true);
+  const { tx, pid } = await staff(c, m[1]!, "issue_voter_code"); const { st } = await paperPoint(c, tx, m[2]!, true); const vreason = voidReason(c.body.reason);
   const tk = await parsePaperToken(c.env.PEPPER, tx.eid, m[2]!, c.body.token); if (!tk.ok) throw err(400, "bad_token", "This QR code is not a ballot paper of this vote.");
   const flatNo = flatStr(c.body.flatNo, "flatNo"); if (!st.ledger.get(m[2]!)?.has(flatNo)) throw err(409, "no_paper_for_flat", "That flat was not given a paper ballot.");
   if (!(await paperFlatOk(c.env.PEPPER, tx.eid, m[2]!, String(c.body.token), flatNo))) throw err(409, "paper_not_for_flat", "This paper was not given to that flat."); // a paper can only be voided for the flat it was printed for
   if (await c.db.prepare("SELECT 1 x FROM paper_marks WHERE serial=?").bind(tk.serial).first()) throw err(409, "already_handled", "This paper was already counted or voided.");
   await tx.add("paper_voided", ENTRY_ACTOR(st, pid), { pointId: m[2]!, flatNo });
-  await tx.commit([c.db.prepare("INSERT INTO paper_marks(event_id,point_id,serial,kind,reason,image_sha256,by_pid,at_ms) VALUES(?,?,?,'voided',?,NULL,?,?)").bind(tx.eid, m[2]!, tk.serial, optStr(c.body.reason, "reason", 200) || "spoiled", pid, c.now),
+  await tx.commit([c.db.prepare("INSERT INTO paper_marks(event_id,point_id,serial,kind,reason,image_sha256,by_pid,at_ms) VALUES(?,?,?,'voided',?,NULL,?,?)").bind(tx.eid, m[2]!, tk.serial, vreason, pid, c.now),
     c.db.prepare("INSERT INTO kv_state(k,v) VALUES(?,'1') ON CONFLICT(k) DO UPDATE SET v=CAST(v AS INTEGER)+1").bind(reissueKey(tx.eid, m[2]!, flatNo))]);
   return json({ ok: true, note: "Another paper may now be given to this flat." });
 });

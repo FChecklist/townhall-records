@@ -388,3 +388,15 @@ describe("audit AI2: the audit log stores no client text from the path", () => {
     expect(rows.every((r) => String(r.route).length <= 120)).toBe(true);
   });
 });
+
+describe("audit AJ: client text kept in plain columns", () => {
+  test("a roll file name is not kept; a paper void reason is one of four words; a privacy note is stored encrypted; geo errors are fixed words", async () => {
+    const h = await H.make(); const e = await setup(h, { flats: 5 });
+    expect(h.raw.query("SELECT COUNT(*) c FROM roll_documents WHERE file_name <> 'roll.pdf'").get()).toMatchObject({ c: 0 });
+    const req = await h.call("POST", "/api/privacy/request", { type: "correct", note: "my surname is spelt wrongly" }, e.org); expect(req.status).toBeLessThan(300);
+    const rid = req.body.requestId; const rs = await h.call("POST", `/api/events/${e.eid}/privacy/requests/${rid}/resolve`, { action: "done", note: "Sent the data to Asha Rao by post" }, e.org); expect(rs.status).toBe(200);
+    const row = h.raw.query("SELECT note FROM privacy_resolutions WHERE request_id=?").get(rid) as any; expect(row.note).not.toContain("Asha"); expect(row.note.length).toBeGreaterThan(20);
+    const { readFileSync } = await import("node:fs"); const { join } = await import("node:path"); const src = readFileSync(join(import.meta.dir, "../src/handler.ts"), "utf8");
+    expect(src).toContain('VOID_REASONS = ["spoiled", "wrong_flat", "damaged", "other"]'); expect(src).toContain("geoCode(c.body.geoError)");
+  });
+});

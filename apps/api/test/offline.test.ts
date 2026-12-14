@@ -195,7 +195,7 @@ describe("printed ballot papers with unique QR codes", () => {
     const faint = await issue("A-102"); const r2 = pageImage(faint.layout, [], [id.Chitra!]); expect(detectTicks(r2.g, r2.w, r2.h, faint.layout).find((x) => x.option === id.Chitra)!.state).toBe("uncertain"); // the app shows this box to the officer to confirm; this paper stays unscanned here
     const spoiled = await issue("A-103");
     expect((await h.call("POST", `/api/events/${e.eid}/points/${e.pointId}/paper`, { flatNo: "A-103" }, e.off.token)).body.error).toBe("already_voted"); // no second paper without handing the first back
-    const vd = await ok(h.call("POST", `/api/events/${e.eid}/points/${e.pointId}/paper/void`, { token: spoiled.token, flatNo: "A-103", reason: "torn" }, e.off.token)); expect(vd.status).toBe(200);
+    const vd = await ok(h.call("POST", `/api/events/${e.eid}/points/${e.pointId}/paper/void`, { token: spoiled.token, flatNo: "A-103", reason: "damaged" }, e.off.token)); expect(vd.status).toBe(200);
     expect((await scanPaper(h, e, spoiled, [id.Asha!])).res.body.error).toBe("already_handled"); // a voided paper never counts
     const again = await issue("A-103"); expect(again.serial).not.toBe(spoiled.serial); expect((await scanPaper(h, e, again, [id.Bimal!])).res.status).toBe(201);
     expect((await h.call("POST", `/api/events/${e.eid}/points/${e.pointId}/paper`, { flatNo: "A-103" }, e.off.token)).body.error).toBe("already_voted"); // the allowance was used once

@@ -36,6 +36,20 @@ Second round (coordinator audit A on c95a3c1, 13 Dec 2026):
 - Not changed: free-text fields of an official (designation, authority, note, group label) are published as typed; the Organizer must not type a name there.
 - Weak static-wiring tests were replaced by behaviour tests.
 
+Forty-third round (coordinator audit AJ1, 14 Dec 2026):
+- Plain columns that keep client text, all of them (listed from every migration), and what each one holds now:
+  societies.name, address, registration_no; events.title, venue; agenda_points.title, body, options and labels; person_labels.label; event_rules.reason; super_admin_actions.reason: PUBLISHED on purpose (they are in the public record), screened for e-mail and phone shapes with a field-named refusal (text_has_contact), not erased (the public record is unchanged).
+  people.masked_*: masked forms only. private_contacts.ct, private_evidence.ct, attendance_evidence.ct, privacy_requests.ct, access_audit.ct: ENCRYPTED under the event key (shredded with it).
+  privacy_resolutions.note: was plain, now ENCRYPTED under the event key (shredded with it); it is never shown again.
+  roll_documents.file_name: was plain client text, now the fixed label "roll.pdf" (size and fingerprint are kept).
+  paper_marks.reason: was free text, now a FIXED CHOICE (spoiled, wrong_flat, damaged, other; 400 bad_void_reason otherwise; the desk sends none and gets "spoiled").
+  attendance_evidence.geo_error: was the browser's text, now a FIXED CODE (denied, timeout, unavailable, other).
+  attendance.method and doc_type: whitelisted values; attendance.flat_no, flats.flat_no, voter_ledger.flat_no: the flat-number rule; handshakes.attendee_name: sealed with the server's key (not the event key) and short-lived (an owner item: it is not shredded with the event key); mobile_masked and mobile_fp: masked or hashed; sessions and handshakes ua_hash, device_hash: hashes.
+  payment_attempt, payment_refund, webhook_log: ids and names that come from the signed central-service webhook (the event-id header is shape-checked); mail_outbox and rate_limits.body: test mode only, nothing stored in production; kv_state: internal keys.
+  access_audit.route: masked path (round 42).
+- The evidence upload route (/evidence) takes the same 64-lowercase-hex fingerprint as the attendance route.
+- Create-event title, venue, society name and address, agenda point title, body and candidate names, and people labels now refuse with the field-named text_has_contact.
+
 Forty-second round (coordinator audit AI2, 14 Dec 2026):
 - Audit log: the stored route keeps only the words that appear in the route table; any other path segment is stored as :x (known id shapes stay :id, :pid, :pt) and the whole route is cut at 120 characters, so a phone number or e-mail address typed into a path never reaches the plain route column. The payment webhook's event-id header is stored only if it is a plain id of at most 64 letters, digits, - or _. User agent, language, referer and device text are capped and stored encrypted (already so).
 - Grouped Indian mobile numbers ("+91 98 12 12 34 56", "98 12 12 34 56", "98-12-12-34-56", "98.12.12.34.56", "98/12/12/34/56", "98 01 01 99 10", "98 12 12 3456") are flagged and refused as flats: the date cut is gone, the mobile test runs on the raw digit run. Dates and times still save because they start with 0 to 5 as a digit run ("14-12-2026 10:30", "14.12.26 10.30", "Resolution 12-2026-0045", "Flat 1201-1202-12"). Limit, said plainly: a date written with a one-digit day 6 to 9 and exactly the right number of digits after it could be read as a number; none of the tested shapes is.
