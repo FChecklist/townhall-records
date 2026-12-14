@@ -462,3 +462,15 @@ describe("audit AP2: no platform-key audit row leads back to an erased event", (
     const linked = h.raw.query("SELECT COUNT(*) c FROM access_audit r JOIN access_audit p ON p.id=r.ref_id WHERE r.id>? AND r.event_id=? AND p.event_id<>r.event_id").get(start, e.eid) as any; expect(linked.c).toBe(0);
   });
 });
+
+describe("audit AQ2: what a shred clears in the handshake table", () => {
+  test("a handshake with a mobile number: after the shred the keyed hash, the masked number, the sealed name and the device hashes are gone", async () => {
+    const h = await H.make(); const e = await setup(h, { flats: 3 }); const off = await appointVerified(h, e, OFFP, "attendance_officer");
+    await h.call("POST", `/api/events/${e.eid}/agenda/publish`, {}, e.org); await h.call("POST", `/api/events/${e.eid}/start`, {}, e.org);
+    const hs = await h.call("POST", `/api/events/${e.eid}/handshakes`, { flatNo: "A-101", attendeeName: "Owner One", mobile: "9876543210" }, off.token); expect(hs.status).toBeLessThan(300);
+    const before = h.raw.query("SELECT mobile_fp, mobile_masked, attendee_name FROM handshakes WHERE event_id=?").get(e.eid) as any; expect(before.mobile_fp).toBeTruthy(); expect(before.mobile_masked).toBeTruthy();
+    expect((await h.call("POST", `/api/events/${e.eid}/crypto-shred`, {}, e.org)).status).toBe(200);
+    const after = h.raw.query("SELECT mobile_fp, mobile_masked, attendee_name, device_hash, ua_hash, ip_hash, voter_token FROM handshakes WHERE event_id=?").get(e.eid) as any;
+    expect(after.mobile_fp).toBeNull(); expect(after.mobile_masked).toBeNull(); expect(after.attendee_name).toBe(""); expect(after.device_hash).toBeNull(); expect(after.ua_hash).toBeNull(); expect(after.ip_hash).toBeNull(); expect(after.voter_token).toBeNull();
+  });
+});

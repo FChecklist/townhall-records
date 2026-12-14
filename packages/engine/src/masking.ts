@@ -63,8 +63,8 @@ export function foldText(s: string): string {
   return s.normalize("NFKC").replace(/[\p{Cf}\u200B-\u200F\u2060\uFEFF\u00AD\u3164\u115F\u1160]/gu, "").normalize("NFD").replace(/\p{M}/gu, "").replace(/\p{Nd}/gu, (ch) => { const cp = ch.codePointAt(0)!; let n = 0; while (isNd(cp - 1 - n)) n++; return String(n % 10); })
     .replace(/[\u3002\uFF0E\uFF61\uFE52\u00B7\u2027\u22C5\u2E33]/g, ".").replace(/\[\.\]|\(\.\)|\{\.\}/g, ".").replace(/\uFF20/g, "@")
     .replace(/[\p{Pd}\u2212\uFE63\uFF0D\u2011\u2022\u2219\u30FB]/gu, "-")
-    .replace(/([A-Za-z0-9._%+-]+)\\([A-Za-z0-9-]+\.(?:com|in|org|net|co|edu|gov|io)\b)/g, "$1@$2")
-    .replace(/\\/g, "/").replace(/\p{Zs}/gu, " ");
+    .replace(/([A-Za-z0-9._%+-]+)\\([A-Za-z0-9-]+\.(?:com|in|org|net|co|edu|gov|io|info|me|biz|xyz)\b)/gi, "$1@$2")
+    .replace(/[\u2044\u2215\u29F8]/g, "/").replace(/\\/g, "/").replace(/\p{Zs}/gu, " ");
 }
 export function scanPublic(text: string, opt: ScanOptions = {}): ScanFinding[] {
   const out: ScanFinding[] = [];
@@ -86,7 +86,7 @@ export function scanPublic(text: string, opt: ScanOptions = {}): ScanFinding[] {
   const TLDS = ["com", "in", "org", "net", "co", "edu", "gov", "io", "info", "me", "biz", "xyz"];
   const ci = (w: string) => w.split("").map((ch) => `[${ch}${ch.toUpperCase()}]`).join("");
   const TLD = "(?:" + TLDS.join("|") + ")", TLDI = "(?:" + TLDS.map(ci).join("|") + ")", AT = "[aA][tT]", DOTW = "[dD][oO][tT]";
-  const mailText = t.replace(/\s*[\[({]\s*(?:at|@)\s*[\])}]\s*/gi, "@").replace(/\s*[\[({]\s*dot\s*[\])}]\s*/gi, ".")
+  const mailText = t.replace(/\s*[\[({]\s*(?:at|a|@)\s*[\])}]\s*/gi, "@").replace(/\s*[\[({]\s*dot\s*[\])}]\s*/gi, ".")
     .replace(new RegExp("(?<![A-Za-z0-9])([A-Za-z0-9._-]+?)[_-]" + AT + "[_-]([A-Za-z0-9]+)(?:[_-]" + DOTW + "[_-]|[_.-])(" + TLDI + ")\\b", "g"), "$1@$2.$3")
     .replace(new RegExp("(?<![A-Za-z0-9._%+-])([A-Za-z0-9][A-Za-z0-9._-]+)\\s+" + AT + "\\s+([A-Za-z0-9-]{2,})(?:(?:\\.|\\s+\\.\\s*|,|\\s+" + DOTW + "\\s+)(" + TLDI + ")|\\s*\\.\\s+(" + TLD + "))\\b", "g"), (_m, a, b, c, d) => a + "@" + b + "." + (c ?? d))
     .replace(/\s*@\s*/g, "@")

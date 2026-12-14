@@ -279,6 +279,8 @@ describe("the public page / report", () => {
     expect(scanPublic("write raman at example dot com").some((f) => f.kind === "email")).toBe(true);
     for (const m of ["Raman AT example DOT com", "RAMAN KAPOOR AT EXAMPLE DOT COM", "raman.kapoor AT example.com"]) expect(scanPublic("write " + m).some((f) => f.kind === "email")).toBe(true);
     expect(scanPublic("call 1-98765-43210").some((f) => f.kind === "phone")).toBe(true);
+    for (const m of ["raman\\example.info", "raman\\example.me", "Raman\\Example.COM", "neha(a)example.com", "neha[a]example.com"]) expect(scanPublic("write " + m).some((f) => f.kind === "email")).toBe(true);
+    expect(scanPublic("call 98765\u204443210").some((f) => f.kind === "phone")).toBe(true); expect(scanPublic("call 98765\u221543210").some((f) => f.kind === "phone")).toBe(true);
     // audit AP: underscore as a separator, any case for the written-out forms, more endings, look-alike dots, other signs between the groups
     for (const m of ["Mobile_98765 43210", "Mobile_98765-43210", "Contact_No_98765 43210"]) expect(scanPublic(m).some((f) => f.kind === "phone")).toBe(true);
     for (const ok of ["id p_org0000000000001", "id p_9123456789abcdef"]) expect(scanPublic(ok).filter((f) => f.kind === "phone")).toEqual([]);
