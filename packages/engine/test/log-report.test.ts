@@ -270,13 +270,23 @@ describe("the public page / report", () => {
     expect(await line(one)).toContain("1 flat(s) marked by 1 Attendance Monitor(s).");
   });
   test("audit AK: there is no allow list; nothing is exempt from the scan", async () => {
-    const { flatProblem, cleanSchedule } = await import("../src");
+    const { flatProblem, cleanSchedule, maskEmail } = await import("../src");
     // there is no allow list: nothing is exempt from the scan, with or without a registration number in the payload
     for (const t of ["98765,43210", "Call 98765,43210", "98765|43210", "98765:43210", "98765;43210", "98765, 43210", "call 9876543210", "98 76 54 32 10", "98765/43210", "+91 9876 543210"]) expect(scanPublic(t).some((f) => f.kind === "phone")).toBe(true);
     for (const t of [{ reg: "MH/1234/2020", note: "call 98765,43210" }, { reg: "98765", note: "98765,43210" }, { reg: "43210", note: "Call 98765,43210" }]) await expect(appendEntry({ eid: "x".repeat(32), prev: null, type: "t", actor: { system: true }, payload: t, ts: 1, privateKey: (await generateSigningKey()).privateKeyPkcs8 })).rejects.toThrow(/not masked/);
     for (const t of ["98765, 43210", "98765 | 43210", "98765 : 43210", "98765 + 43210", "Flat 1201 call 98765432101201", "call 9876543210120", "call 1009876543210", "call 9\u0303876543210"]) expect(scanPublic(t).some((f) => f.kind === "phone")).toBe(true);
     for (const ok of ["time 1734172800000 stamp", "id p_org0000000000001", "hash " + "a1b2c3d4".repeat(8), "ts 20261214103000"]) expect(scanPublic(ok).filter((f) => f.kind === "phone")).toEqual([]);
     expect(scanPublic("write raman at example dot com").some((f) => f.kind === "email")).toBe(true);
+    // audit AL: Unicode dashes, a middle dot, a backslash and a non-breaking space between the groups
+    for (const sep of ["\u2013", "\u2014", "\u2011", "\u2212", "\uFF0D", "\u00B7", "\\"]) expect(scanPublic("call 98765" + sep + "43210").some((f) => f.kind === "phone")).toBe(true);
+    expect(scanPublic("call 98765\u00A043210").some((f) => f.kind === "phone")).toBe(true);
+    // the 12-digit 91 shape needs a 6 to 9 after the 91; a plain reference or a 5+5 amount is not a number
+    expect(scanPublic("call 919876543210").some((f) => f.kind === "phone")).toBe(true);
+    for (const ok of ["Ref 912345678901", "Amount 12345 67890", "Ref 123456789012"]) expect(scanPublic(ok).filter((f) => f.kind === "phone")).toEqual([]);
+    // plain-language addresses
+    for (const m of ["raman at gmail.com", "raman_at_gmail.com", "raman.kapoor_at_gmail.com", "raman@gmail dot com"]) expect(scanPublic("write " + m).some((f) => f.kind === "email")).toBe(true);
+    for (const ok of ["tea at 5pm", "stay-at-home", "meet @ 5pm", "cost @ rs.5 each", "********poor@*****.com"]) expect(scanPublic(ok).filter((f) => f.kind === "email")).toEqual([]);
+    expect(maskEmail("raman.kapoor@example.com")).toBe("********poor@*****.com"); expect(scanPublic(maskEmail("a.b@yahoo.co.in")).length).toBe(0);
     for (const m of ["write raman(@)gmail.com", "write raman\uFF20gmail.com", "write raman{at}gmail{dot}com", "write raman_at_gmail_com", "write raman-at-gmail-dot-com", "write raman_at_gmail_in"]) expect(scanPublic(m).some((f) => f.kind === "email")).toBe(true);
     for (const ok of ["the cat_at_home", "stay-at-home order", "tea at 5pm", "plan_at_10"]) expect(scanPublic(ok).filter((f) => f.kind === "email")).toEqual([]);
     for (const t of ["flats 1 and 2 and 10 and 101", "Reg 1234567890", "MH/1234/2020"]) expect(scanPublic(t).filter((f) => f.kind === "phone")).toEqual([]);
@@ -294,7 +304,7 @@ describe("the public page / report", () => {
     expect(flatProblem("९८७६५४३२१०")).not.toBeNull(); expect(flatProblem("９८７६５४३２१०")).not.toBeNull();
     for (const ok of ["time 1734172800000 stamp", "id p_org0000000000001 here", "on 14-12-2026 10:30", "Rs 10,00,00,000", "Plot 1000000001", "Resolution 12-2026-0045", "Flat 1201-1202-12", "items 7, 8, 9, 10, 11, 12"]) expect(scanPublic(ok).filter((f) => f.kind === "phone")).toEqual([]);
     for (const m of ["write raman @ example . com", "write raman(at)example.com", "write raman [at] example [dot] com"]) expect(scanPublic(m).some((f) => f.kind === "email")).toBe(true);
-    for (const ok of ["meet @ 5pm", "cost @ rs.5 each", "the (at) sign", "********poor@example.com"]) expect(scanPublic(ok).filter((f) => f.kind === "email")).toEqual([]);
+    for (const ok of ["meet @ 5pm", "cost @ rs.5 each", "the (at) sign", "********poor@*****.com"]) expect(scanPublic(ok).filter((f) => f.kind === "email")).toEqual([]);
     expect(maskName("Rajat 98765 43210")).not.toMatch(/\d/); expect(maskName("Rajat Agarwal")).toBe("Raj****** Aga******");
   });
   test("provenance: who appointed whom is a tree rooted at the Organizer", async () => {

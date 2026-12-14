@@ -53,14 +53,10 @@ describe("production (TEST_MODE off) with no mail provider: nothing is stored an
 });
 
 describe("the privacy scanner no longer skips an e-mail just because a star comes before it", () => {
-  test("'Contact *a@example.com' is found; the real masked form is still skipped", () => {
+  test("a masked address passes without any exemption; an address with a real domain is an address, however it is dressed", () => {
     expect(scanPublic("Contact *a@example.com").map((f) => f.kind)).toEqual(["email"]);
-    expect(scanPublic("x **a@example.com").map((f) => f.kind)).toEqual(["email"]);
-    expect(scanPublic("x *******a@example.com").map((f) => f.kind)).toEqual(["email"]); // seven stars is not the masked form
-    expect(scanPublic("mail ********poor@example.com ok")).toEqual([]);
-    expect(scanPublic("********rajat.agarwal@example.com").map((f) => f.kind)).toEqual(["email"]); // a long visible part is not the masked form
-    expect(scanPublic("*********poor@example.com").map((f) => f.kind)).toEqual(["email"]); // nine stars is not the masked form
-    expect(scanPublic("********a@example.com")).toEqual([]);
+    expect(scanPublic("mail ********poor@*****.com ok")).toEqual([]);
+    for (const t of ["********ram@gmail.com", "Contact ********ab@yahoo.co.in", "********poor@example.com", "********a@example.com", "*********poor@example.com", "********rajat.agarwal@example.com"]) expect(scanPublic(t).some((f) => f.kind === "email")).toBe(true);
   });
 });
 

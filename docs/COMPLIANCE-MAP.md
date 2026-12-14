@@ -27,7 +27,7 @@ The society (Organizer) is the data fiduciary / controller of its members' data;
 | Data | Public page / PDF / log | Organizer / Host | Attendance Monitor | The person |
 |---|---|---|---|---|
 | Name | `Raj****** Aga******` | full (contacts) | full only while checking that flat in | own |
-| E-mail | `********poor@example.com` | full | not shown | own |
+| E-mail | `********poor@*****.com` | full | not shown | own |
 | Mobile | `******3210` | full | full only while checking that flat in | own |
 | ID number | never kept | never kept | never kept | n/a |
 | Flat number, weight | shown | shown | shown | shown |

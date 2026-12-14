@@ -20,15 +20,15 @@ describe("canonical JSON", () => {
 
 describe("masking (Amendment A6 examples)", () => {
   test("e-mail, phone, name match the owner's examples", () => {
-    expect(maskEmail("raman.kapoor@example.com")).toBe("********poor@example.com");
-    expect(maskEmail("rajat@example.com")).toBe("********at@example.com");
+    expect(maskEmail("raman.kapoor@example.com")).toBe("********poor@*****.com");
+    expect(maskEmail("rajat@example.com")).toBe("********at@*****.com");
     expect(maskPhone("9876543210")).toBe("******3210");
     expect(maskName("Rajat Agarwal")).toBe("Raj****** Aga******");
     expect(maskName("Rajat Kumar Agarwal")).toBe("Raj****** Kum****** Aga******");
     expect(maskName("Anil")).toBe("Ani******"); expect(maskName("Om Rao")).toBe("O****** R******");
   });
   test("odd inputs never leak", () => {
-    expect(maskEmail("a@b.co.in")).toBe("********a@b.co.in");
+    expect(maskEmail("a@b.co.in")).toBe("********a@*****.in");
     expect(maskEmail("not an email")).toBe("********@****");
     expect(maskPhone("+91 98765 43210")).toBe("******3210");
     expect(maskPhone("123")).toBe("******");

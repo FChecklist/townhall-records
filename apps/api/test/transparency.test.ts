@@ -19,16 +19,16 @@ describe("one universal masking rule", () => {
     const page = (await h.call("GET", `/api/r/${e.eid}`)).text; const everything = page + (await h.call("GET", `/api/events/${e.eid}/log`)).text + JSON.stringify((await h.call("GET", `/api/events/${e.eid}`)).body);
     for (const p of [ORG, HOSTP, OFFP]) for (const secret of [p.email, p.phone, p.name, ...p.name.split(" ")]) expect(everything).not.toContain(secret);
     expect(page).toContain("Raj****** Aga******"); expect(page).toContain("Neh****** Gup******"); expect(page).toContain("Sun****** Ver******");
-    expect(page).toContain("********rwal@example.com");
+    expect(page).toContain("********rwal@*****.com");
     expect(scanForTest(page, { allow: ["REG/2020/118"], forbidden: PRIVATE })).toEqual([]);
   });
-  test("a flat holder is hidden the same way: Mee****** Kri******, ********hnan@example.com, ******5678", async () => {
+  test("a flat holder is hidden the same way: Mee****** Kri******, ********hnan@*****.com, ******5678", async () => {
     const h = await H.make(); const e = await newEvent(h); await ok(h.call("PUT", `/api/events/${e.eid}/roll`, { flats: flatsOf(2) }, e.org));
     await ok(h.call("POST", `/api/events/${e.eid}/holders`, { flatNo: "A-101", name: "Meera Krishnan", email: "meera.krishnan@example.com", phone: "9812345678" }, e.org));
     const everything = JSON.stringify((await h.call("GET", `/api/events/${e.eid}`)).body) + (await h.call("GET", `/api/r/${e.eid}`)).text + (await h.call("GET", `/api/events/${e.eid}/log`)).text;
     for (const secret of ["Meera", "Krishnan", "meera.krishnan", "9812345678", "812345678"]) expect(everything).not.toContain(secret);
     expect((await getLog(h, e.eid)).entries.find((x) => x.entry.type === "holder_added")!.entry.payload).toMatchObject({ maskedName: "Mee****** Kri******" });
-    expect(h.raw.query("SELECT masked_email, masked_phone FROM people WHERE flat_no='A-101'").get()).toEqual({ masked_email: "********hnan@example.com", masked_phone: "******5678" });
+    expect(h.raw.query("SELECT masked_email, masked_phone FROM people WHERE flat_no='A-101'").get()).toEqual({ masked_email: "********hnan@*****.com", masked_phone: "******5678" });
   });
   test("the WORKING view: the Attendance Monitor sees the full name while checking the person in; once marked present it is hidden again; each look is logged", async () => {
     const h = await H.make(); const e = await live(h);

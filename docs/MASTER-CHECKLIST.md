@@ -115,7 +115,7 @@ Evidence: tests live in `apps/api/test/*.test.ts` and `packages/engine/test/*.te
 - [ ] external witness of the daily anchor (publish it somewhere not under our control) [R]
 
 ## 14. Privacy: DPDP Act 2023 and GDPR
-- [x] ONE universal masking rule on the public page, PDF, log and every public answer: name `Raj****** Aga******` (first 3 letters of first, middle if any, last; 6 stars always), e-mail `********poor@example.com` (last 4 letters before @, domain visible), mobile `******3210` (last 4 digits). Applies to everyone including Organizer, Hosts and Monitors. (`basics`, `transparency`)
+- [x] ONE universal masking rule on the public page, PDF, log and every public answer: name `Raj****** Aga******` (first 3 letters of first, middle if any, last; 6 stars always), e-mail `********poor@*****.com` (last 4 letters before @, domain visible), mobile `******3210` (last 4 digits). Applies to everyone including Organizer, Hosts and Monitors. (`basics`, `transparency`)
 - [x] full values appear only on the working screen of the person doing the verification, only while they do it, and each look is logged (`transparency`)
 - [x] flat number visible; ID number never kept; only "ID (type) seen by" (`transparency`)
 - [x] data minimisation: no addresses of people, no ID numbers, optional photo and location only on consent

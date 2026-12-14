@@ -1172,13 +1172,6 @@ route("POST", "/api/events/:id/attendance", async (c, m) => {
       c.db.prepare("INSERT INTO private_evidence(event_id,flat_no,kind,ct,evidence_hash,created_ms) VALUES(?,?,'attendee_name',?,?,?)").bind(tx.eid, flatNo, ct, evidenceHash ?? "", c.now)]);
   await tx.commit(); return json({ ok: true, independent, present: (await tx.st()).attendance.size });
 });
-route("POST", "/api/events/:id/evidence", async (c, m) => {
-  const { tx } = await staff(c, m[1]!, "mark_attendance"); const st = await tx.st();
-  if (!st.rules?.options.attendance_photo && !st.rules?.options.id_check) throw err(403, "evidence_off", "Photos and ID images are switched off for this event.");
-  const ct = str(c.body.ct, "ct", 16, 300_000), kind = ["photo", "id"].includes(c.body.kind) ? (c.body.kind as string) : (() => { throw err(400, "bad_kind", "kind must be photo or id."); })();
-  await c.db.prepare("INSERT INTO private_evidence(event_id,flat_no,kind,ct,evidence_hash,created_ms) VALUES(?,?,?,?,?,?)").bind(tx.eid, flatStr(c.body.flatNo, "flatNo"), kind, ct, (/^[0-9a-f]{64}$/.test(String(c.body.evidenceHash ?? "")) ? String(c.body.evidenceHash) : (() => { throw err(400, "bad_evidence_hash", "The photo fingerprint is not in the right form."); })()), c.now).run();
-  return json({ ok: true }, 201);
-});
 route("POST", "/api/events/:id/passcodes/voter", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "issue_voter_code"); const st = await tx.st();
   const flatNo = flatStr(c.body.flatNo, "flatNo");

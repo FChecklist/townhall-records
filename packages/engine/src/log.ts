@@ -13,7 +13,6 @@ export const signingMessage = (eid: string, seq: number, hash: string) => `aoa-r
 
 export interface AppendArgs {
   eid: string; prev: SignedEntry | null; type: string; actor: Actor; payload: Record<string, Json>; ts: number; privateKey: string;
-  /** Exact public strings (such as a registration number) that the privacy guard may let through. */
 }
 /** Builds the next entry, refuses payloads that contain a complete e-mail or phone number, signs it. */
 export async function appendEntry(a: AppendArgs): Promise<SignedEntry> {

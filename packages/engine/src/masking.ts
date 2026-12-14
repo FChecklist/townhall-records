@@ -4,14 +4,15 @@ const stars = (n: number) => "*".repeat(Math.max(1, n));
 /** The owner's rules for what anyone but the Organizer/Hosts may see. The number of stars never depends on the real length, so the length leaks nothing. */
 const STARS = "*".repeat(6);
 
-/** raman.kapoor@example.com -> ********poor@example.com (the last 4 letters of the part before @, then the whole domain). Short names show fewer letters. */
+/** raman.kapoor@example.com -> ********poor@*****.com (the last 4 letters of the part before @, stars for the domain name, only the ending kept). Short names show fewer letters. It has no domain-looking part, so the scanner needs no exemption for it. */
 export function maskEmail(email: string): string {
   const e = email.trim();
   const at = e.lastIndexOf("@");
   if (at < 1 || at === e.length - 1 || /\s/.test(e)) return "********@****";
   const local = Array.from(e.slice(0, at)), domain = e.slice(at + 1);
   const show = Math.min(4, Math.max(1, Math.floor(local.length / 2)));
-  return "********" + local.slice(local.length - show).join("") + "@" + domain;
+  const tld = (domain.split(".").pop() ?? "").replace(/[^A-Za-z0-9]/g, "");
+  return "********" + local.slice(local.length - show).join("") + "@*****" + (domain.includes(".") && tld ? "." + tld : "");
 }
 
 /** 9876543210 -> ******3210 (only the last 4 digits; a leading 91 on a 12-digit number is dropped) */
@@ -41,11 +42,11 @@ const SPACED_NUMBER = /(?<![\w])\+?[\d(][\d\s()./-]{7,}\d(?![\w])/g;
 // audit AI: the mobile-number test is run on the raw digit run first. There is no date cut any more: a date such as 14-12-2026 10:30 starts with 1 or 2 (or 0), so it is never a 6-to-9 mobile number, and a grouped number such as 98 12 12 34 56 is no longer mistaken for a date.
 const PHONE_SHAPES: RegExp[] = [
   /(?<![\w])\+?91[\s-]?\d{5}[\s-]?\d{5}(?![\w])/g, // +91 98765 43210
-  /(?<![\w-])\d{5}[\s-]\d{5}(?![\w-])/g, // 98765 43210
+  /(?<![\w-])[6-9]\d{4}[\s-]\d{5}(?![\w-])/g, // 98765 43210
   /(?<![\w-])\d{3}[\s-]\d{3}[\s-]\d{4}(?![\w-])/g, // 987-654-3210
   /(?<!\d)0{1,2}91[6-9]\d{9}(?!\d)/g, // 0919876543210, 00919876543210 (dialling prefixes)
   /(?<!\d)[6-9]\d{4}\s*[,|_+:;]\s*\d{5}(?!\d)/g, // 98765,43210, 98765 | 43210, 98765, 43210
-  /(?<!\d)91\d{10}(?!\d)/g, // 919876543210
+  /(?<!\d)91[6-9]\d{9}(?!\d)/g, // 919876543210 (a mobile number after 91 starts with 6 to 9)
   /(?<!\d)0\d{10}(?!\d)/g, // 09876543210 (trunk prefix)
   /(?<!\d)[6-9]\d{9}(?!\d)/gi, // 9876543210 (an Indian mobile number starts with 6 to 9, whatever word comes before it; a plain number such as Plot 1000000001 is not flagged)
 ];
@@ -57,13 +58,13 @@ const HEXID = /(?<![A-Za-z0-9_-])(?=[0-9a-fA-F_-]*[a-fA-F])[0-9a-fA-F_-]{11,}(?!
 /** audit AJ: before any scan, every Unicode decimal digit (Devanagari, Arabic-Indic, fullwidth ...) becomes its ASCII digit and invisible format characters (zero-width, bidi marks, soft hyphen, BOM) are removed, so a number cannot hide behind other digits or invisible characters. */
 const isNd = (cp: number) => cp >= 0 && /^\p{Nd}$/u.test(String.fromCodePoint(cp));
 export function foldText(s: string): string {
-  return s.normalize("NFD").replace(/\p{M}/gu, "").replace(/\uFF20/g, "@").replace(/\uFF0E/g, ".").replace(/[\p{Cf}\u200B-\u200F\u2060\uFEFF\u00AD]/gu, "").replace(/\p{Nd}/gu, (ch) => { const cp = ch.codePointAt(0)!; let n = 0; while (isNd(cp - 1 - n)) n++; return String(n % 10); });
+  return s.normalize("NFD").replace(/\p{M}/gu, "").replace(/[\p{Pd}\u2212\uFE63\uFF0D\u2011\u00B7\u2022]/gu, "-").replace(/\\/g, "/").replace(/\p{Zs}/gu, " ").replace(/\uFF20/g, "@").replace(/\uFF0E/g, ".").replace(/[\p{Cf}\u200B-\u200F\u2060\uFEFF\u00AD]/gu, "").replace(/\p{Nd}/gu, (ch) => { const cp = ch.codePointAt(0)!; let n = 0; while (isNd(cp - 1 - n)) n++; return String(n % 10); });
 }
 export function scanPublic(text: string, opt: ScanOptions = {}): ScanFinding[] {
   const out: ScanFinding[] = [];
   const folded = foldText(text); let t = folded;
-  // 0.3.9: only the exact masked form is skipped: eight stars right before the visible letters (********poor@example.com). One star ("Contact *a@example.com") no longer hides a real address.
-  for (const m of t.matchAll(EMAIL)) { const i = m.index ?? 0; const local = m[0].slice(0, m[0].indexOf("@")); const maskedForm = i >= 8 && t.slice(i - 8, i) === "********" && t[i - 9] !== "*" && local.length <= 4; if (!maskedForm) out.push({ kind: "email", sample: m[0] }); }
+  // audit AL: no exemption at all. The masked form of an address ("********poor@*****.com") has no domain-looking part, so nothing in it matches.
+  for (const m of t.matchAll(EMAIL)) out.push({ kind: "email", sample: m[0] });
   // opaque tokens that contain a letter are ids/hashes; pure digit tokens (13-digit timestamps) are numbers, kept visible only if exactly 10 or 12 digits
   const stripped = t.replace(OPAQUE, (tok) => (/[A-Za-z]/.test(tok) || /^1[5-9]\d{11}$/.test(tok) ? " " : tok));
   // audit AK: only a 13-digit run that looks like a time in milliseconds (1.5 to 2.0 trillion) is blanked; a longer digit run is read for a mobile number at its start or end ("9876543210120", "1009876543210", "98765432101201")
@@ -76,6 +77,8 @@ export function scanPublic(text: string, opt: ScanOptions = {}): ScanFinding[] {
   // audit AJ: addresses written to dodge the scan ("raman @ example . com", "raman(at)example.com", "raman [at] example [dot] com")
   const mailText = t.replace(/\s*[\[({]\s*(?:at|@)\s*[\])}]\s*/gi, "@").replace(/\s*[\[({]\s*dot\s*[\])}]\s*/gi, ".").replace(/\b([A-Za-z0-9.]+)[_-]at[_-]([A-Za-z0-9]+)(?:[_-]dot)?[_-](com|in|org|net|co|edu|gov|info)\b/gi, "$1@$2.$3").replace(/\s*@\s*/g, "@").replace(/(?<=@[A-Za-z0-9-]+)\s*\.\s*(?=[A-Za-z])/g, ".");
   for (const m of t.matchAll(/\b([A-Za-z0-9._-]+)\s+at\s+([A-Za-z0-9-]+)\s+dot\s+(com|in|org|net|co|edu|gov|io)\b/gi)) out.push({ kind: "email", sample: m[0] });
+  const TLD = "(?:com|in|org|net|co|edu|gov|io)";
+  for (const re of [new RegExp("(?<![A-Za-z0-9._%+-])[A-Za-z0-9][A-Za-z0-9._-]+\\s+at\\s+[A-Za-z0-9-]{2,}\\." + TLD + "\\b", "gi"), new RegExp("(?<![A-Za-z0-9._%+-])[A-Za-z0-9][A-Za-z0-9.]+_at_[A-Za-z0-9-]{2,}\\." + TLD + "\\b", "gi"), new RegExp("[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\\s+dot\\s+" + TLD + "\\b", "gi")]) for (const m of t.matchAll(re)) out.push({ kind: "email", sample: m[0] });
   if (mailText !== t) for (const m of mailText.matchAll(/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z]{2,})+/g)) if (!t.includes(m[0])) out.push({ kind: "email", sample: m[0] });
   const low = text.toLowerCase(); /* names are matched as typed (folding them would make a short name such as "neha" match inside random text) */
   for (const f of opt.forbidden ?? []) if (f && low.includes(f.toLowerCase())) out.push({ kind: "forbidden", sample: f });
