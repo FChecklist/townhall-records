@@ -68,7 +68,7 @@ describe("a whole meeting, end to end", () => {
     await ok(h.call("POST", `/api/events/${e.eid}/privacy/erase`, { personId: holder.id, flatNo: "A-101", reason: "owner asked on 24 Oct" }, e.org));
     const cs = (await ok(h.call("GET", `/api/events/${e.eid}/contacts`, undefined, e.org))).body.contacts; expect(cs.find((c: any) => c.pid === holder.id)).toMatchObject({ erased: true }); expect(cs.find((c: any) => c.email === "owner2@example.com")).toBeTruthy();
     // 10 retention: after the keeping period everything private is erased by the scheduler, the public record still verifies
-    advance(h, 400 * DAY); const { handle } = await import("../src/handler");
+    (h.env as any).RETENTION_SWEEP = "1"; /* the sweep is off by default (owner, 14 Dec 2026); this test switches it on */ advance(h, 400 * DAY); const { handle } = await import("../src/handler");
     const tick = await handle(new Request("http://localhost/api/internal/tick", { method: "POST", headers: { "x-internal-secret": "tick", "x-device-id": "scheduler-device-000001", "content-type": "application/json" }, body: "{}" }), h.env, h.now); const tb: any = await tick.json();
     expect(tb.erased).toBe(1); expect((await h.call("GET", `/api/events/${e.eid}/contacts`, undefined, e.org)).status).toBe(410);
     const log2 = await getLog(h, e.eid);
