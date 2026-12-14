@@ -426,3 +426,21 @@ describe("audit AL2: after a shred nothing about the client is kept for the even
     for (const bad of ["raman @ example . com", "raman @ example.com", "raman at example.com", "raman@example dot com", "raman(at)example.com", "raman [at] example [dot] com"]) expect(scanPublic("write " + bad).some((f) => f.kind === "email")).toBe(true);
   });
 });
+
+describe("audit AP: strict yes/no fields and what an erased event still shows", () => {
+  test("a flat is eligible only when told so with a real boolean; a wrong type is a 400", async () => {
+    const h = await H.make(); const e = await setup(h, { flats: 3 });
+    for (const bad of ["no", "false", 0, null]) { const r = await h.call("PUT", `/api/events/${e.eid}/roll`, { flats: [{ flatNo: "A-1", weight: 1, eligible: bad }], reason: "list" }, e.org); expect(r.status).toBe(400); expect(r.body.error).toBe("bad_eligible"); }
+    const url = `/api/events/${e.eid}/roll/flat`;
+    const a1 = await h.call("POST", url, { op: "add", flatNo: "Z-1", eligible: "no", reason: "new flat handed over" }, e.org); expect(a1.status).toBe(400); expect(a1.body.error).toBe("bad_eligible");
+    const c1 = await h.call("POST", url, { op: "change", flatNo: "A-101", eligible: "false", reason: "changed my mind" }, e.org); expect(c1.status).toBe(400); expect(c1.body.error).toBe("bad_eligible");
+    expect((await h.call("POST", url, { op: "add", flatNo: "Z-2", eligible: false, reason: "not a voting flat" }, e.org)).status).toBe(200);
+  });
+  test("after a shred the flat evidence shows no fingerprint and no person id; the shred answer says what is still stored", async () => {
+    const h = await H.make(); const e = await setup(h, { flats: 3 });
+    const sh = await h.call("POST", `/api/events/${e.eid}/crypto-shred`, {}, e.org); expect(sh.status).toBe(200);
+    expect(sh.body.note).toContain("while the server secret stays secret"); expect(sh.body.note).toContain("log number"); expect(sh.body.note).toContain("the id of the person who took it");
+    const ev = await h.call("GET", `/api/events/${e.eid}/flats/A-101/evidence`, undefined, e.org);
+    if (ev.status === 200) { const txt = JSON.stringify(ev.body); for (const k of ["deviceFingerprint", "browserFingerprint", "ipFingerprint", "takenBy\":\"p_", "browserSessionFingerprint", "browserCookieFingerprint"]) expect(txt).not.toContain(k); }
+  });
+});

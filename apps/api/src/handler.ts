@@ -236,7 +236,7 @@ route("POST", "/api/events", async (c) => {
     srcTx = await Tx.load(c, String(b.cloneFrom)); const sst = await srcTx.st();
     const m = /^Bearer ([0-9a-f]{64})$/.exec(c.req.headers.get("authorization") ?? "");
     if (m) { const sess = await c.db.prepare("SELECT person_id, event_id FROM sessions WHERE token_hash=? AND kind='staff' AND expires_ms>?").bind(await pepperHash(c.env, "session", m[1]!), c.now).first<any>(); isSrcOrg = !!sess && sess.event_id === srcTx.eid && !!(sst.people.get(sess.person_id)?.roles.includes("organizer") || sst.people.get(sess.person_id)?.roles.includes("host")) && !!sst.people.get(sess.person_id)?.verified; }
-    tpl = cloneTemplate(sst, { cloneIsVerifiedOrganizerOfSource: isSrcOrg, wantPrivateRoll: !!b.privateRoll });
+    tpl = cloneTemplate(sst, { cloneIsVerifiedOrganizerOfSource: isSrcOrg, wantPrivateRoll: sbool(b.privateRoll, "privateRoll", false) });
   }
   const soc = b.society ?? {};
   const society = {
@@ -413,6 +413,8 @@ const VOID_REASONS = ["spoiled", "wrong_flat", "damaged", "other"];
 const voidReason = (v: unknown): string => { if (v === undefined || v === null || v === "") return "spoiled"; if (typeof v === "string" && VOID_REASONS.includes(v)) return v; throw err(400, "bad_void_reason", "The reason must be spoiled, wrong_flat, damaged or other."); };
 /** audit AJ: the place-finding error is stored as one of a few fixed words, not as the browser's text. */
 const geoCode = (v: unknown): string | null => { const t = typeof v === "string" ? v.toLowerCase() : ""; return !t ? null : /denied|permission/.test(t) ? "denied" : /time/.test(t) ? "timeout" : /support|unavail|position/.test(t) ? "unavailable" : "other"; };
+/** audit AP: a yes/no field that changes who can vote, whether a ballot is secret or a privacy setting must be exactly true or false when it is sent; anything else is a 400, never a silent yes. */
+const sbool = (v: unknown, name: string, dflt: boolean): boolean => { if (v === undefined) return dflt; if (typeof v === "boolean") return v; throw err(400, "bad_" + name, `${name} must be true or false.`); };
 const decFlat = (s: string) => { let f: string; try { f = decodeURIComponent(s); } catch { throw err(400, "no_flat", "That flat is not on the list."); } if (flatProblem(f)) throw err(400, "no_flat", "That flat is not on the list."); return f; };
 const published = async (c: Ctx, eid: string) => !!(await c.db.prepare("SELECT 1 x FROM reports WHERE event_id=?").bind(eid).first());
 /** True when no attendance or sign-in bookkeeping may be written any more: the report is published, or the event is closed, cancelled or suspended. */
@@ -544,7 +546,7 @@ route("PUT", "/api/events/:id/roll", async (c, m) => {
   const flats = c.body.flats; if (!Array.isArray(flats) || flats.length < 1 || flats.length > 3000) throw err(400, "bad_flats", "Give 1 to 3000 flats.");
   const seen = new Set<string>(); const clean = flats.map((f: any) => {
     const flatNo = flatStr(f.flatNo, "flat number"); if (seen.has(flatNo)) throw err(400, "dup_flat", `Flat ${flatNo} is listed twice.`); seen.add(flatNo);
-    return { flatNo, weight: f.weight === undefined ? 1 : int(f.weight, "weight", 1, 1_000_000_000), eligible: f.eligible !== false };
+    return { flatNo, weight: f.weight === undefined ? 1 : int(f.weight, "weight", 1, 1_000_000_000), eligible: sbool(f.eligible, "eligible", true) };
   });
   const rev = st.rollRev + 1;
   await tx.add("roll_set", ENTRY_ACTOR(st, pid), { rev, flats: clean }, () => clean.map((f) => c.db.prepare("INSERT INTO flats(event_id,flat_no,weight,eligible,rev) VALUES(?,?,?,?,?)").bind(tx.eid, f.flatNo, f.weight, f.eligible ? 1 : 0, rev)));
@@ -597,10 +599,10 @@ route("POST", "/api/events/:id/roll/flat", async (c, m) => {
   const op = String(c.body.op ?? ""); if (!["add", "change", "remove"].includes(op)) throw err(400, "bad_op", "op must be add, change or remove.");
   const flatNo = flatStr(c.body.flatNo, "flat number"); const reason = publicReason(c.body.reason);
   const cur = st.roll.find((f) => f.flatNo === flatNo); const next = st.roll.map((f) => ({ flatNo: f.flatNo, weight: f.weight, eligible: f.eligible }));
-  if (op === "add") { if (cur) throw err(409, "dup_flat", `Flat ${flatNo} is already on the list.`); next.push({ flatNo, weight: c.body.weight === undefined ? 1 : int(c.body.weight, "weight", 1, 1_000_000_000), eligible: c.body.eligible !== false }); }
+  if (op === "add") { if (cur) throw err(409, "dup_flat", `Flat ${flatNo} is already on the list.`); next.push({ flatNo, weight: c.body.weight === undefined ? 1 : int(c.body.weight, "weight", 1, 1_000_000_000), eligible: sbool(c.body.eligible, "eligible", true) }); }
   else if (!cur) throw err(404, "no_flat", `Flat ${flatNo} is not on the list.`);
   else if (op === "remove") next.splice(next.findIndex((f) => f.flatNo === flatNo), 1);
-  else { const e = next.find((f) => f.flatNo === flatNo)!; if (c.body.weight === undefined && c.body.eligible === undefined) throw err(400, "nothing_to_change", "Say the new weight or whether the flat can vote."); if (c.body.weight !== undefined) e.weight = int(c.body.weight, "weight", 1, 1_000_000_000); if (c.body.eligible !== undefined) e.eligible = c.body.eligible !== false; }
+  else { const e = next.find((f) => f.flatNo === flatNo)!; if (c.body.weight === undefined && c.body.eligible === undefined) throw err(400, "nothing_to_change", "Say the new weight or whether the flat can vote."); if (c.body.weight !== undefined) e.weight = int(c.body.weight, "weight", 1, 1_000_000_000); if (c.body.eligible !== undefined) e.eligible = sbool(c.body.eligible, "eligible", true); }
   if (!next.length) throw err(400, "empty", "The list cannot be empty.");
   const diff = diffRoll(st.roll, next); const name = optStr(c.body.name, "name", 80);
   const r = await setRoll(c, tx, st, pid, next, { source: "manual", reason, op, diff }, op === "add" && name ? [{ flatNo, weight: 1, eligible: true, name, mobile: "", email: "", sheetRow: 0 }] : []);
@@ -805,7 +807,7 @@ route("GET", "/api/events/:id/officials/full", async (c, m) => {
 });
 route("POST", "/api/events/:id/officials/:oid/attendance", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "mark_attendance"); const st = await tx.st(); if (!st.officials.has(m[2]!)) throw err(404, "no_official", "No such entry.");
-  const mode = c.body.mode === "online" ? "online" : "physical"; const present = c.body.present !== false;
+  const mode = c.body.mode === "online" ? "online" : "physical"; const present = sbool(c.body.present, "present", true);
   await tx.add("official_attendance", ENTRY_ACTOR(st, pid), { id: m[2]!, present, mode } as any); await tx.commit(); return json({ ok: true, present });
 });
 /** "Make a new meeting or election from this old one": the Organizer or a Host of the old event gets a new event with the same society, rules, options, own rules, officials, agenda,
@@ -815,9 +817,9 @@ route("POST", "/api/events/:id/recreate", async (c, m) => {
   const b = c.body; if (!b.schedule && !b.scheduledMs) throw err(400, "need_date", "Give the new date, time and place.");
   const kind = b.kind === "election" || b.kind === "meeting" ? b.kind : st.created!.kind;
   const sub = new Request(new URL("/api/events", c.url).toString(), { method: "POST", headers: new Headers({ "content-type": "application/json", authorization: c.req.headers.get("authorization") ?? "", "cf-connecting-ip": c.ip, "user-agent": c.req.headers.get("user-agent") ?? "", ...(c.deviceId ? { "x-device-id": c.deviceId } : {}) }),
-    body: JSON.stringify({ kind, eventType: b.eventType ?? st.created!.eventType, title: b.title ?? st.created!.title, venue: b.venue ?? st.created!.schedule.start.place, schedule: b.schedule, scheduledMs: b.scheduledMs, cloneFrom: tx.eid, privateRoll: b.privateRoll !== false, organizer: { name: me.name, email: me.email, phone: me.phone }, turnstile: b.turnstile, acceptTerms: b.acceptTerms, termsVersion: b.termsVersion, useRecommended: false }) });
+    body: JSON.stringify({ kind, eventType: b.eventType ?? st.created!.eventType, title: b.title ?? st.created!.title, venue: b.venue ?? st.created!.schedule.start.place, schedule: b.schedule, scheduledMs: b.scheduledMs, cloneFrom: tx.eid, privateRoll: sbool(b.privateRoll, "privateRoll", true), organizer: { name: me.name, email: me.email, phone: me.phone }, turnstile: b.turnstile, acceptTerms: b.acceptTerms, termsVersion: b.termsVersion, useRecommended: false }) });
   const res = await handle(sub, c.env, c.now); const body: any = await res.clone().json().catch(() => ({}));
-  return json({ ...body, copied: "society, rules, options, the society's own rules, officials, agenda, flat list" + (b.privateRoll !== false ? " and the private names and contacts" : ""), notCopied: "votes, attendance, codes, payments, photos, dates, the team (appoint them again)", next: "The new Organizer confirms with the code e-mailed to them." }, res.status);
+  return json({ ...body, copied: "society, rules, options, the society's own rules, officials, agenda, flat list" + (sbool(b.privateRoll, "privateRoll", true) ? " and the private names and contacts" : ""), notCopied: "votes, attendance, codes, payments, photos, dates, the team (appoint them again)", next: "The new Organizer confirms with the code e-mailed to them." }, res.status);
 });
 // ---- privacy rights (DPDP Act 2023 / GDPR): see what is held about you, ask for a correction, withdraw, erase ONE person, complain. Every step is logged.
 const SUBJECT_TYPES = ["access", "correct", "erase", "withdraw", "grievance"];
@@ -922,7 +924,7 @@ function pointInput(b: any, cur?: any) {
   const title = pstr(b.title ?? cur?.title, "title", 2, 200), body = popt(b.body ?? cur?.body, "body", 4000);
   let options: string[] = []; const labels: Record<string, string> = {};
   if (kind === "resolution") {
-    const abstain = b.abstain !== undefined ? b.abstain !== false : cur ? cur.options.includes("abstain") : true;
+    const abstain = b.abstain !== undefined ? sbool(b.abstain, "abstain", true) : cur ? cur.options.includes("abstain") : true;
     options = ["yes", "no", ...(abstain ? ["abstain"] : [])]; labels.yes = "Yes"; labels.no = "No"; if (abstain) labels.abstain = "Abstain";
   } else if (kind === "election_post") {
     const raw = Array.isArray(b.candidates) ? b.candidates : cur ? cur.options.map((id: string) => ({ id, label: cur.labels?.[id] ?? id })) : [];
@@ -946,7 +948,7 @@ function pointInput(b: any, cur?: any) {
     if (format === "top_n") { topN = int(b.topN ?? cur?.topN, "topN", 1, n); }
   }
   let design; try { design = normalizeBallotDesign(b.design ?? cur?.design); } catch (e: any) { throw err(400, "bad_design", e.message); }
-  return { kind, title, body, options, labels, maxChoices, minChoices, majorityClass, secret: b.secret !== undefined ? b.secret === true : cur?.secret === true, format, seats, topN, design };
+  return { kind, title, body, options, labels, maxChoices, minChoices, majorityClass, secret: b.secret !== undefined ? sbool(b.secret, "secret", false) : cur?.secret === true, format, seats, topN, design };
 }
 route("POST", "/api/events/:id/points", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "edit_setup"); const st = await tx.st(); decide(canAmendPoint(st, null));
@@ -1042,7 +1044,7 @@ route("POST", "/api/events/:id/people/:pid/remove", async (c, m) => {
 route("POST", "/api/events/:id/checkin/takeover", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "edit_setup"); const st = await tx.st();
   if (st.status !== "agenda_published" && st.status !== "live" && st.status !== "postponed") throw err(409, "bad_state", "Check-in opens once the notice is published.");
-  const on = c.body.on !== false;
+  const on = sbool(c.body.on, "on", true);
   if (on) {
     if (!anyOfficer(st)) throw err(409, "no_monitor", "No Attendance Monitor is appointed, so the Organizer and Hosts already do the check-in.");
     if (st.checkinTakeover) throw err(409, "already_taken", "The check-in is already taken over.");
@@ -1086,7 +1088,7 @@ route("POST", "/api/events/:id/crypto-shred", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "erase_data"); const st = await tx.st(); // organizer only, also after the event closed
   await tx.add("key_destroyed", ENTRY_ACTOR(st, pid), { by: pid });
   await tx.commit([c.db.prepare("UPDATE event_keys SET wrapped_key=NULL, destroyed_ms=? WHERE event_id=?").bind(c.now, tx.eid)]);
-  return json({ ok: true, note: "The private details can no longer be read. The public record is unchanged. What remains about earlier requests is the masked route, method, kind of person, status and time of each one, plus one-way fingerprints that cannot be turned back into an address or device." });
+  return json({ ok: true, note: "The private details can no longer be read. The public record is unchanged. What is still stored, and no longer shown by the app: for each earlier request, the masked route, method, kind of person, status, time and log number; for sessions and handshakes, one-way fingerprints of the device and browser (they cannot be turned back into an address or device while the server secret stays secret); for check-in photos, the photo fingerprint, size, time, notes, ticks and the id of the person who took it." });
 });
 
 // ------------------------------------------------------------------------------------------------ payment (TEST mode only in this build)
@@ -1159,7 +1161,7 @@ route("POST", "/api/events/:id/attendance", async (c, m) => {
   if (!f || !f.eligible) throw err(400, "no_flat", "That flat is not on the voting list.");
   const attendee = str(c.body.attendeeName, "attendeeName", 2, 80), mode = c.body.mode === "online" ? "online" : "physical";
   const method = str(c.body.method ?? "visual", "method", 2, 40), docType = optStr(c.body.docType, "docType", 30) || null, docLast4: string | null = null; if (!CHECKIN_METHODS.includes(method)) throw err(400, "bad_method", "That way of checking in is not known."); if (docType && !CHECKIN_DOCS.includes(docType)) throw err(400, "bad_doctype", "That kind of ID is not on the list."); /* audit AE2: both are published as typed, so only the values the app knows are accepted */ // an ID number, even its last digits, is never kept: only the kind of document and who checked it
-  const evidenceHash = optStr(c.body.evidenceHash, "evidenceHash", 64) || null; if (evidenceHash && !/^[0-9a-f]{64}$/.test(evidenceHash)) throw err(400, "bad_evidence_hash", "The photo fingerprint is not in the right form."); const present = c.body.present !== false;
+  const evidenceHash = optStr(c.body.evidenceHash, "evidenceHash", 64) || null; if (evidenceHash && !/^[0-9a-f]{64}$/.test(evidenceHash)) throw err(400, "bad_evidence_hash", "The photo fingerprint is not in the right form."); const present = sbool(c.body.present, "present", true);
   const checks = c.body.checks && typeof c.body.checks === "object" ? Object.fromEntries(Object.entries(c.body.checks).filter(([, v]) => typeof v === "boolean").slice(0, 12)) as Record<string, boolean> : null;
   if (checks && Object.keys(c.body.checks).some((k) => !ATTENDANCE_CHECKS.some((x) => x.id === k))) throw err(400, "bad_checks", "One of the ticked boxes is not known."); /* audit AF2: the keys go into the public log, so only the known box ids are accepted */
   if (present && st.rules?.options.attendance_checklist) {
@@ -1574,10 +1576,10 @@ async function flatEvidence(c: Ctx, tx: Tx, flatNo: string, full: boolean) {
   return {
     flatNo, journey, statement: voted.length ? `Flat ${flatNo} is recorded as having voted on ${voted.map((v) => "point " + v.number).join(", ")}.` : `Flat ${flatNo} has not voted on any point yet.`,
     attendance: att.map((a) => ({ atMs: a.at_ms, mode: a.mode, method: a.method, independent: !!a.independent, logSeq: a.log_seq })),
-    handshakes: hs.map((h) => ({ id: h.id, kind: h.kind, createdMs: h.created_ms, voterConfirmedMs: h.voter_confirmed_ms, monitorConfirmedMs: h.monitor_confirmed_ms, completedMs: h.completed_ms, voidedMs: h.voided_ms, wrongTries: { voter: h.tries_voter, officer: h.tries_monitor }, mobileConfirmed: !!h.sms_confirmed_ms, mobile: h.mobile_masked, deviceFingerprint: sh(h.device_hash), browserFingerprint: sh(h.browser_hash) })),
-    sessions: ses.map((x) => ({ createdMs: x.created_ms, endedOrExpiresMs: x.expires_ms, deviceFingerprint: sh(x.device_hash), browserFingerprint: sh(x.browser_hash), kind: x.voter_kind })),
+    handshakes: hs.map((h) => ({ id: h.id, kind: h.kind, createdMs: h.created_ms, voterConfirmedMs: h.voter_confirmed_ms, monitorConfirmedMs: h.monitor_confirmed_ms, completedMs: h.completed_ms, voidedMs: h.voided_ms, wrongTries: { voter: h.tries_voter, officer: h.tries_monitor }, mobileConfirmed: !!h.sms_confirmed_ms, ...(erasedEv ? { erased: true } : { mobile: h.mobile_masked, deviceFingerprint: sh(h.device_hash), browserFingerprint: sh(h.browser_hash) }) })),
+    sessions: ses.map((x) => ({ createdMs: x.created_ms, endedOrExpiresMs: x.expires_ms, kind: x.voter_kind, ...(erasedEv ? { erased: true } : { deviceFingerprint: sh(x.device_hash), browserFingerprint: sh(x.browser_hash) }) })),
     voted, activity,
-    photos: await Promise.all((await c.db.prepare("SELECT id, mime, sha256, size, ct, captured_ms, server_ms, geo_error, flags, by_pid, checks_json, log_seq, flat_no FROM attendance_evidence WHERE event_id=? AND flat_no=? ORDER BY id").bind(eid, flatNo).all<any>()).results.map(async (x) => { const o = await openPhotoCt(c, eid, x.flat_no, x.sha256, x.ct); const g = o?.g ?? null; return { id: x.id, mime: x.mime, sha256: x.sha256, size: x.size, takenAtMs: x.captured_ms, savedAtMs: x.server_ms, place: g && g.lat !== null ? { lat: g.lat, lon: g.lon, accuracyM: g.accuracyM } : null, placeError: x.geo_error, networkPlace: g && g.netLat !== null ? { lat: g.netLat, lon: g.netLon } : null, flags: String(x.flags).split(","), takenBy: x.by_pid, checks: x.checks_json ? JSON.parse(x.checks_json) : null, logSeq: x.log_seq, url: `/api/events/${eid}/attendance/photos/${x.id}` }; })),
+    photos: await Promise.all((await c.db.prepare("SELECT id, mime, sha256, size, ct, captured_ms, server_ms, geo_error, flags, by_pid, checks_json, log_seq, flat_no FROM attendance_evidence WHERE event_id=? AND flat_no=? ORDER BY id").bind(eid, flatNo).all<any>()).results.map(async (x) => { const o = await openPhotoCt(c, eid, x.flat_no, x.sha256, x.ct); const g = o?.g ?? null; return { id: x.id, mime: x.mime, sha256: x.sha256, size: x.size, takenAtMs: x.captured_ms, savedAtMs: x.server_ms, place: g && g.lat !== null ? { lat: g.lat, lon: g.lon, accuracyM: g.accuracyM } : null, placeError: x.geo_error, networkPlace: g && g.netLat !== null ? { lat: g.netLat, lon: g.netLon } : null, flags: String(x.flags).split(","), takenBy: erasedEv ? null : x.by_pid, checks: x.checks_json ? JSON.parse(x.checks_json) : null, logSeq: x.log_seq, url: `/api/events/${eid}/attendance/photos/${x.id}` }; })),
     resumes: tx.entries.filter((e) => e.entry.type === "session_resumed" && (e.entry.payload as any).flatNo === flatNo).map((e) => ({ seq: e.entry.seq, atMs: e.entry.ts, via: (e.entry.payload as any).via, deviceChanged: (e.entry.payload as any).deviceChanged })),
   };
 }
