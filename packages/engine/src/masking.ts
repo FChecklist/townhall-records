@@ -74,7 +74,9 @@ export function scanPublic(text: string, opt: ScanOptions = {}): ScanFinding[] {
   // audit AP: an underscore is a separator too ("Mobile_98765 43210", "Mobile_98765-43210"): the formatted shapes are read again with underscores as spaces (the bare 10-digit shapes are not, so ids such as p_ plus hex stay safe)
   if (t.includes("_")) { const u = t.replace(/_/g, " "); for (const re of [PHONE_SHAPES[0]!, PHONE_SHAPES[1]!, PHONE_SHAPES[2]!, PHONE_SHAPES[4]!]) for (const m of u.match(re) ?? []) out.push({ kind: "phone", sample: m }); for (const m of u.matchAll(SPACED_NUMBER)) { const d = m[0].replace(/\D/g, ""); if (/[\s()./-]/.test(m[0]) && /^[6-9]\d{9}$/.test(d)) out.push({ kind: "phone", sample: m[0] }); } }
   // opaque tokens that contain a letter are ids/hashes; pure digit tokens (13-digit timestamps) are numbers, kept visible only if exactly 10 or 12 digits
-  const stripped = t.replace(OPAQUE, (tok) => (/[A-Za-z]/.test(tok) || /^1[5-9]\d{11}$/.test(tok) ? " " : tok));
+  // a hyphen between letters and a mobile number ("Mob-9876543210", "Phone-98765-43210") is a separator, not part of an id: the label is split off before the opaque-token strip below. Only a 10-digit mobile run (6-9 first) that ends the token is split, so hashes and ids stay untouched.
+  const labelled = t.replace(/(?<=[A-Za-z])-+(?=(?:\+?91-?)?[6-9]\d{4}-?\d{5}(?![A-Za-z0-9]))/g, " ");
+  const stripped = labelled.replace(OPAQUE, (tok) => (/[A-Za-z]/.test(tok) || /^1[5-9]\d{11}$/.test(tok) ? " " : tok));
   // audit AK: only a 13-digit run that looks like a time in milliseconds (1.5 to 2.0 trillion) is blanked; a longer digit run is read for a mobile number at its start or end ("9876543210120", "1009876543210", "98765432101201")
   for (const m of stripped.matchAll(/(?<![A-Za-z0-9_+\/=:,\[-])(?<!\d\.)\d{13,}(?![A-Za-z0-9_+\/=-])/g)) { const r = m[0]; if (/^1[5-9]\d{11}$/.test(r)) continue; /* a time in milliseconds */ if (/^[6-9]\d{9}/.test(r) || /[6-9]\d{9}$/.test(r) || /^0{1,2}91[6-9]\d{9}$/.test(r)) out.push({ kind: "phone", sample: r }); }
   const strippedHex = stripped.replace(HEXID, " "); // short id fragments such as 9761113379ed (digits then hex letters) are ids, not phone numbers
@@ -95,7 +97,8 @@ export function scanPublic(text: string, opt: ScanOptions = {}): ScanFinding[] {
   if (mailText !== t) for (const m of mailText.matchAll(/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z]{2,})+/g)) if (!t.includes(m[0])) out.push({ kind: "email", sample: m[0] });
   // a number joined to a word by an underscore ("Mobile_9876543210") is still a number
   for (const m of t.matchAll(/(?<=_)[6-9]\d{9}(?![A-Za-z0-9])|(?<![A-Za-z0-9])[6-9]\d{9}(?=_)/g)) out.push({ kind: "phone", sample: m[0] });
-  const low = text.toLowerCase(); /* names are matched as typed (folding them would make a short name such as "neha" match inside random text) */
-  for (const f of opt.forbidden ?? []) if (f && low.includes(f.toLowerCase())) out.push({ kind: "forbidden", sample: f });
+  // the text and each forbidden name are folded the same way (NFKC, zero-width, look-alike signs) before they are compared, so an invisible character cannot hide a name
+  const low = folded.toLowerCase(); const lowRaw = text.toLowerCase();
+  for (const f of opt.forbidden ?? []) if (f && (low.includes(foldText(f).toLowerCase()) || lowRaw.includes(f.toLowerCase()))) out.push({ kind: "forbidden", sample: f });
   return out;
 }

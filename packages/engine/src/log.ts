@@ -11,12 +11,22 @@ export const genesisHash = (eid: string) => sha256Hex("aoa-rwa/genesis/v1\n" + e
 export const entryHash = (e: LogEntry) => sha256Hex("aoa-rwa/entry/v1\n" + canonical(e));
 export const signingMessage = (eid: string, seq: number, hash: string) => `aoa-rwa/sig/v1\n${eid}\n${seq}\n${hash}`;
 
+/** Every string (keys and values) inside a payload, as typed. */
+function payloadStrings(v: Json, out: string[] = []): string[] {
+  if (typeof v === "string") out.push(v);
+  else if (Array.isArray(v)) for (const x of v) payloadStrings(x, out);
+  else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) { out.push(k); payloadStrings(x as Json, out); }
+  return out;
+}
 export interface AppendArgs {
   eid: string; prev: SignedEntry | null; type: string; actor: Actor; payload: Record<string, Json>; ts: number; privateKey: string;
 }
 /** Builds the next entry, refuses payloads that contain a complete e-mail or phone number, signs it. */
 export async function appendEntry(a: AppendArgs): Promise<SignedEntry> {
-  const rawText = canonical(a.payload); const bad = [...scanPublic(rawText), ...scanPublic(rawText.replace(/\\[ntr]/g, " "))];
+  const rawText = canonical(a.payload);
+  // canonical() is JSON, which writes one backslash as two ("raman.kapoor\\\\gmail.com"), so the scan also reads every string value as typed (raw), and a doubled backslash is folded back to one.
+  const rawStrings = payloadStrings(a.payload);
+  const bad = [...scanPublic(rawText), ...scanPublic(rawText.replace(/\\[ntr]/g, " ")), ...scanPublic(rawText.replace(/\\\\/g, "\\")), ...rawStrings.flatMap((x) => scanPublic(x))];
   if (bad.length) throw new Error(`log payload not masked (${bad[0]!.kind})`);
   if (a.prev && (a.prev.entry.eid !== a.eid)) throw new Error("log: prev belongs to another event");
   const entry: LogEntry = {
