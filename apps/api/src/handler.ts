@@ -80,8 +80,8 @@ async function requireTerms(c: Ctx): Promise<void> {
 }
 const termsEntry = async (subject: "pid" | "flat", ref: string) => ({ subject, ref, version: TERMS_VERSION, termsSha256: await termsSha256() });
 const DEVICE_RE = /^[A-Za-z0-9_-]{16,64}$/;
-async function auditKey(c: Ctx, eid: string): Promise<{ key: Bytes; scope: "event" | "platform" }> {
-  if (eid !== "platform") { try { return { key: await eventKey(c, eid), scope: "event" }; } catch { /* destroyed or none: platform key */ } }
+async function auditKey(c: Ctx, eid: string): Promise<{ key: Bytes | null; scope: "event" | "platform" }> {
+  if (eid !== "platform") { try { return { key: await eventKey(c, eid), scope: "event" }; } catch { /* the key is destroyed (or never existed): NOTHING about the client is kept for this event any more (audit AL) */ return { key: null, scope: "platform" }; } }
   return { key: await deriveKey32(c.env.MASTER_SECRET, "platform-audit"), scope: "platform" };
 }
 /** Browser-side protection on every answer: no framing, no sniffing, HTTPS only, no referrer, camera and place only for our own pages, and a closed content policy (the sealed report is one self-contained page, so it may run its own inline code and nothing from elsewhere). */
@@ -97,11 +97,12 @@ const routeName = (path: string) => path.split("/").map((w) => (!w ? w : KNOWN_W
 async function writeAudit(c: Ctx, phase: "request" | "result", status: number | null): Promise<number> {
   const eid = c.eventId ?? "platform"; const { key, scope } = await auditKey(c, eid); const h = c.req.headers;
   const everything = { ip: c.ip, device: c.deviceId || null, browserSession: c.bsid || null, browserCookie: c.bid || c.newBid || null, ua: (h.get("user-agent") ?? "").slice(0, 300), acceptLanguage: (h.get("accept-language") ?? "").slice(0, 120), referer: (h.get("referer") ?? "").slice(0, 200), secChUa: (h.get("sec-ch-ua") ?? "").slice(0, 200), secChUaPlatform: (h.get("sec-ch-ua-platform") ?? "").slice(0, 40), secChUaMobile: (h.get("sec-ch-ua-mobile") ?? "").slice(0, 8), client: c.client, network: c.cf, forwardedFor: (h.get("x-forwarded-for") ?? "").slice(0, 200) };
-  const ct = await aesEncrypt(key, JSON.stringify(everything), "audit|" + eid);
-  const bidNow = c.bid || c.newBid || "";
+  const erased = key === null; // an event whose key is destroyed keeps only the masked route, the method, the kind of actor and the time
+  const ct = key === null ? "" : await aesEncrypt(key, JSON.stringify(everything), "audit|" + eid);
+  const bidNow = erased ? "" : c.bid || c.newBid || "";
   const r = await c.db.prepare("INSERT INTO access_audit(at_ms,event_id,phase,ref_id,method,route,actor_kind,actor_ref,status,log_seq,ct,ip_idx,dev_idx,key_scope,bsid_idx,bid_idx) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING id")
-    .bind(c.now, eid, phase, phase === "result" ? c.auditId ?? null : null, c.req.method, routeName(c.url.pathname), c.actor?.kind ?? "anon", c.actor?.ref ?? null, status, phase === "result" ? c.lastSeq ?? null : null, ct, (await pepperHash(c.env, "ip", c.ip)).slice(0, 24), (await pepperHash(c.env, "dev", c.deviceId || "none")).slice(0, 24), scope,
-      c.bsid ? (await pepperHash(c.env, "bsid", c.bsid)).slice(0, 24) : null, bidNow ? (await pepperHash(c.env, "bid", bidNow)).slice(0, 24) : null).first<{ id: number }>();
+    .bind(c.now, eid, phase, phase === "result" ? c.auditId ?? null : null, c.req.method, routeName(c.url.pathname), c.actor?.kind ?? "anon", erased ? null : c.actor?.ref ?? null, status, phase === "result" ? c.lastSeq ?? null : null, ct, erased ? "-" : (await pepperHash(c.env, "ip", c.ip)).slice(0, 24), erased ? "-" : (await pepperHash(c.env, "dev", c.deviceId || "none")).slice(0, 24), scope,
+      !erased && c.bsid ? (await pepperHash(c.env, "bsid", c.bsid)).slice(0, 24) : null, bidNow ? (await pepperHash(c.env, "bid", bidNow)).slice(0, 24) : null).first<{ id: number }>();
   return r!.id;
 }
 /** Whitelist of what the browser may tell us about itself (screen, language, time zone ...). Anything else is dropped. */
@@ -113,7 +114,7 @@ function sanitizeClient(raw: string | null): Record<string, string | number | bo
 }
 function pickCf(req: Request): Record<string, string | number> | null {
   const cf = (req as any).cf as Record<string, unknown> | undefined; const out: Record<string, string | number> = {};
-  for (const k of ["country", "region", "regionCode", "city", "postalCode", "timezone", "continent", "asn", "asOrganization", "colo", "latitude", "longitude", "tlsVersion", "httpProtocol", "isEUCountry"]) { const v = cf?.[k]; if (typeof v === "string" || typeof v === "number") out[k] = typeof v === "string" ? v.slice(0, 80) : v; }
+  for (const k of ["country", "region", "regionCode", "timezone", "continent", "asn", "asOrganization", "colo", "tlsVersion", "httpProtocol", "isEUCountry"]) { const v = cf?.[k]; if (typeof v === "string" || typeof v === "number") out[k] = typeof v === "string" ? v.slice(0, 80) : v; }
   const ipc = req.headers.get("cf-ipcountry"); if (ipc && !out.country) out.country = ipc.slice(0, 4);
   return Object.keys(out).length ? out : null;
 }
@@ -123,7 +124,7 @@ async function readAudit(c: Ctx, eid: string, full: boolean): Promise<any[]> {
   const out = [];
   for (const r of rows) {
     let d: any = null;
-    try { const k = r.key_scope === "event" ? await eventKey(c, eid) : await deriveKey32(c.env.MASTER_SECRET, "platform-audit"); d = JSON.parse(await aesDecrypt(k, r.ct, "audit|" + eid)); } catch { /* erased */ }
+    try { if (!r.ct) throw 0; if (r.key_scope !== "event" && eid !== "platform") throw 0; const k = r.key_scope === "event" ? await eventKey(c, eid) : await deriveKey32(c.env.MASTER_SECRET, "platform-audit"); d = JSON.parse(await aesDecrypt(k, r.ct, "audit|" + eid)); } catch { /* erased */ }
     out.push({ id: r.id, at: r.at_ms, method: r.method, route: r.route, actor: r.actor_kind, ref: r.actor_ref, status: r.status, logSeq: r.log_seq, ...(d ? (full ? { ip: d.ip, device: d.device, userAgent: d.ua } : { ip: maskIp(d.ip), device: String(d.device ?? "").slice(0, 6) + "...", userAgent: String(d.ua).split(/[ /]/)[0] }) : { erased: true }), ipFingerprint: r.ip_idx.slice(0, 8), deviceFingerprint: r.dev_idx.slice(0, 8) });
   }
   return out;
@@ -624,7 +625,7 @@ route("POST", "/api/events/:id/attendance/photo", async (c, m) => {
   const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
   const g = c.body.geo && typeof c.body.geo === "object" ? { lat: num(c.body.geo.lat), lon: num(c.body.geo.lon), accuracyM: num(c.body.geo.accuracyM) } : null;
   const client = g && g.lat !== null && g.lon !== null ? { lat: g.lat, lon: g.lon, accuracyM: g.accuracyM ?? undefined } : null;
-  const nl = num(Number((c.cf as any)?.latitude)), nn = num(Number((c.cf as any)?.longitude)); const net = nl !== null && nn !== null ? { lat: nl, lon: nn } : null;
+  const nl = num(Number(((c.req as any).cf)?.latitude)), nn = num(Number(((c.req as any).cf)?.longitude)); const net = nl !== null && nn !== null ? { lat: nl, lon: nn } : null;
   const capturedMs = num(c.body.capturedAtMs); const flags = geoFlags(client, net, capturedMs, c.now);
   const sha = await sha256Hex(bytes as Bytes); const ct = await aesEncrypt((await subjectKey(c, tx.eid, "f:" + flatNo, true))!, JSON.stringify({ v: 2, p: raw, g: { lat: client?.lat ?? null, lon: client?.lon ?? null, accuracyM: client?.accuracyM ?? null, netLat: net?.lat ?? null, netLon: net?.lon ?? null } }), tx.eid + "|photo|" + sha); /* audit AK: the place goes inside the encrypted blob, so shredding the key erases it too; the plain columns stay empty */
   const checks = c.body.checks && typeof c.body.checks === "object" ? Object.fromEntries(Object.entries(c.body.checks).filter(([k, v]) => typeof v === "boolean" && ATTENDANCE_CHECKS.some((x) => x.id === k)).slice(0, 12)) : null;
@@ -1084,7 +1085,7 @@ route("POST", "/api/events/:id/crypto-shred", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "erase_data"); const st = await tx.st(); // organizer only, also after the event closed
   await tx.add("key_destroyed", ENTRY_ACTOR(st, pid), { by: pid });
   await tx.commit([c.db.prepare("UPDATE event_keys SET wrapped_key=NULL, destroyed_ms=? WHERE event_id=?").bind(c.now, tx.eid)]);
-  return json({ ok: true, note: "The private details can no longer be read. The public record is unchanged." });
+  return json({ ok: true, note: "The private details can no longer be read. The public record is unchanged. What is kept about the requests made for this event is only the address route, the method, the kind of person and the time of each one: no address, device, browser or place." });
 });
 
 // ------------------------------------------------------------------------------------------------ payment (TEST mode only in this build)
@@ -1561,7 +1562,7 @@ async function flatEvidence(c: Ctx, tx: Tx, flatNo: string, full: boolean) {
   const q = "SELECT * FROM access_audit WHERE event_id=? AND phase='result' AND (actor_ref=? " + (devs.length ? `OR dev_idx IN (${devs.map(() => "?").join(",")}) ` : "") + (bids.length ? `OR bid_idx IN (${bids.map(() => "?").join(",")}) ` : "") + ") ORDER BY id LIMIT 800";
   const rows = (await c.db.prepare(q).bind(eid, flatNo, ...devs, ...bids).all<any>()).results;
   const key = await auditKey(c, eid).then((k) => k.key).catch(() => null);
-  const decode = async (r: any) => { try { const k = r.key_scope === "event" ? await eventKey(c, eid) : await deriveKey32(c.env.MASTER_SECRET, "platform-audit"); return JSON.parse(await aesDecrypt(k, r.ct, "audit|" + eid)); } catch { return null; } };
+  const decode = async (r: any) => { try { if (!r.ct || (r.key_scope !== "event" && eid !== "platform")) return null; const k = r.key_scope === "event" ? await eventKey(c, eid) : await deriveKey32(c.env.MASTER_SECRET, "platform-audit"); return JSON.parse(await aesDecrypt(k, r.ct, "audit|" + eid)); } catch { return null; } };
   void key;
   const view = (d: any) => (!d ? { erased: true } : full ? d : { ip: maskIp(d.ip), device: String(d.device ?? "").slice(0, 6) + "...", browserSession: d.browserSession ? String(d.browserSession).slice(0, 4) + "..." : null, browser: String(d.ua ?? "").split(/[ /]/)[0], country: d.network?.country ?? null });
   const activity = []; const byLogSeq = new Map<number, any>();
