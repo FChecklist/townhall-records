@@ -135,15 +135,15 @@ async function viewTerms(eid, pid, code) {
   // Hidden by owner order (10 Dec 2026). The tick box is hidden and pre-ticked, so the
   // button press is the acceptance and the server still gets the same terms record.
   // Do not unhide until the owner approves.
-  const agree = h("input", { type: "checkbox", "data-test": "agree", checked: true });
+  const agree = h("input", { type: "checkbox", "data-test": "agree" }); // VARIANT: visible and NOT ticked; the person ticks it, and that tick is the acceptance
   const out = h("div");
   const go = h("button", { class: "btn gold big", "data-test": "agree-signin", onclick: (ev) => {
     out.replaceChildren();
-    busy(ev.currentTarget, () => signIn(eid, pid, code, true, () => viewTerms(eid, pid, code), out));
-  } }, t("I agree. Sign me in"));
+    if (!agree.checked) return; busy(ev.currentTarget, () => signIn(eid, pid, code, agree.checked, () => viewTerms(eid, pid, code), out));
+  } }, t("I agree. Sign me in")); go.disabled = true; agree.addEventListener("change", () => { go.disabled = !agree.checked; });
   page(wwh(t("Team member, first sign-in"), t("Read the terms, then press the button."), t("Scroll the text, then press the button."), t("Everyone who works on a meeting accepts the same terms once.")),
     h("div", { class: "card" }, h("h2", null, t("Terms")), h("div", { tabindex: "0", role: "region", "aria-label": t("Terms and conditions"), "data-test": "terms-text", style: "max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;white-space:pre-wrap;font-size:14px" }, tm.text),
-      h("label", { class: "choice", style: "display:none" }, agree, h("div", null, h("b", null, t("I agree to these terms")), h("span", { class: "d" }, t("Version ") + tm.version))), h("div", { style: "margin-top:14px" }, go), out));
+      h("label", { class: "choice" }, agree, h("div", null, h("b", null, t("I agree to these terms")), h("span", { class: "d" }, t("Version ") + tm.version))), h("div", { style: "margin-top:14px" }, go), out));
 }
 
 // ---------------------------------------------------------------- session end
