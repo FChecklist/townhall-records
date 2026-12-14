@@ -296,7 +296,7 @@ describe("the public page / report", () => {
     for (const ok of ["time 1734172800000 stamp", "id p_org0000000000001 here", "on 14-12-2026 10:30", "Rs 10,00,00,000", "Plot 1000000001", "Resolution 12-2026-0045", "Flat 1201-1202-12", "items 7, 8, 9, 10, 11, 12"]) expect(scanPublic(ok).filter((f) => f.kind === "phone")).toEqual([]);
     for (const m of ["write raman @ example . com", "write raman(at)example.com", "write raman [at] example [dot] com"]) expect(scanPublic(m).some((f) => f.kind === "email")).toBe(true);
     for (const ok of ["meet @ 5pm", "cost @ rs.5 each", "the (at) sign", "********poor@example.com"]) expect(scanPublic(ok).filter((f) => f.kind === "email")).toEqual([]);
-    expect(maskName("Rajat 98765 43210")).not.toMatch(/\d/); expect(maskName("Raj Agarwal")).toBe("Raj****** Aga******");
+    expect(maskName("Rajat 98765 43210")).not.toMatch(/\d/); expect(maskName("Rajat Agarwal")).toBe("Raj****** Aga******");
   });
   test("provenance: who appointed whom is a tree rooted at the Organizer", async () => {
     const s = await Scenario.create();
