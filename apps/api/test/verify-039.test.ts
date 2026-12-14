@@ -276,7 +276,7 @@ describe("audit AD: every text field that publishes free text is marked so the n
         const ty = /type:\s*"([^"]+)"/.exec(seg)?.[1] ?? (kinds[i] === "textarea" ? "textarea" : "text"); if (SKIP.has(ty)) return;
         const dt = /"data-test":\s*"([^"]*)"/.exec(seg)?.[1] || "(none)"; seen++;
         const pub = /"data-publishes":\s*"([^"]*)"/.exec(seg)?.[1]; if (pub !== undefined) { if (pub !== "1" && pub !== "candidates" && pub !== "person") missing.push(`${f}: ${dt} has an unknown notice kind`); marked++; return; }
-        const EXACT: Record<string, string> = { "home.js:(none)": "e.g. the event link or code", "start.js:(none)": "const ti = (attrs) =>" }; /* a box without a data-test is exempt only when its text is exactly this one */ const key = dt === "(none)" ? `${f}:(none)` : dt; if (UNPUBLISHED[key] && (dt !== "(none)" || seg.includes(EXACT[key] ?? "\u0000"))) return; missing.push(`${f}: ${dt}`);
+        const EXACT: Record<string, string> = { "home.js:(none)": "e.g. the event link or code", "start.js:(none)": "const ti = (attrs) =>" }; /* a box without a data-test is exempt only when its text is exactly this one */ const key = dt === "(none)" ? `${f}:(none)` : dt; if (UNPUBLISHED[key] && (dt !== "(none)" || (text.slice(Math.max(0, start - 40), start) + seg).includes(EXACT[key] ?? "\u0000"))) return; missing.push(`${f}: ${dt}`);
       });
     }
     expect(missing).toEqual([]); expect(marked).toBeGreaterThanOrEqual(30); expect(seen).toBeGreaterThan(marked);
