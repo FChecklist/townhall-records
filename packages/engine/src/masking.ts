@@ -77,7 +77,7 @@ export function scanPublic(text: string, opt: ScanOptions = {}): ScanFinding[] {
   const mailText = t.replace(/\s*[\[({]\s*(?:at|@)\s*[\])}]\s*/gi, "@").replace(/\s*[\[({]\s*dot\s*[\])}]\s*/gi, ".").replace(/\b([A-Za-z0-9.]+)[_-]at[_-]([A-Za-z0-9]+)(?:[_-]dot)?[_-](com|in|org|net|co|edu|gov|info)\b/gi, "$1@$2.$3").replace(/\s*@\s*/g, "@").replace(/(?<=@[A-Za-z0-9-]+)\s*\.\s*(?=[A-Za-z])/g, ".");
   for (const m of t.matchAll(/\b([A-Za-z0-9._-]+)\s+at\s+([A-Za-z0-9-]+)\s+dot\s+(com|in|org|net|co|edu|gov|io)\b/gi)) out.push({ kind: "email", sample: m[0] });
   if (mailText !== t) for (const m of mailText.matchAll(/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z]{2,})+/g)) if (!t.includes(m[0])) out.push({ kind: "email", sample: m[0] });
-  const low = folded.toLowerCase();
-  for (const f of opt.forbidden ?? []) if (f && low.includes(foldText(f).toLowerCase())) out.push({ kind: "forbidden", sample: f });
+  const low = text.toLowerCase(); /* names are matched as typed (folding them would make a short name such as "neha" match inside random text) */
+  for (const f of opt.forbidden ?? []) if (f && low.includes(f.toLowerCase())) out.push({ kind: "forbidden", sample: f });
   return out;
 }
