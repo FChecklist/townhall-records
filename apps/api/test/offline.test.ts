@@ -316,3 +316,15 @@ describe("0.3.9 audit U: the officer's side has its own limit per check-in", () 
     expect(last).toBe(429);
   });
 });
+
+describe("after a shred a handshake link writes nothing", () => {
+  test("opening the link of a not-yet-completed handshake after the event key is destroyed leaves every fingerprint, name and token NULL", async () => {
+    const h = await H.make(); const e = await liveEvent(h, { mode: "online" });
+    h.device = OFFICER_DEV; const hs = await ok(h.call("POST", `/api/events/${e.eid}/handshakes`, { flatNo: "A-101", attendeeName: "Owner One" }, e.off.token));
+    expect((await h.call("POST", `/api/events/${e.eid}/crypto-shred`, {}, e.org)).status).toBe(200);
+    h.device = VOTER_DEV; const r = await h.call("GET", `/api/h/${hs.body.token}`); expect(r.status).toBeGreaterThanOrEqual(400); expect(r.body.error).toBe("expired");
+    const row = h.raw.query("SELECT device_hash,ua_hash,ip_hash,browser_hash,voter_token,mobile_fp FROM handshakes WHERE id=?").get(hs.body.handshakeId) as any;
+    for (const k of ["device_hash", "ua_hash", "ip_hash", "browser_hash", "voter_token", "mobile_fp"]) expect(row[k]).toBeNull();
+    expect((h.raw.query("SELECT attendee_name FROM handshakes WHERE id=?").get(hs.body.handshakeId) as any).attendee_name).toBe("");
+  });
+});

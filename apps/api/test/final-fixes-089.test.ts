@@ -10,7 +10,7 @@ describe("A1: the erase answers say what stays", () => {
   test("crypto-shred answer lists what remains and no longer claims 'opened by anyone'", async () => {
     const h = await H.make(); const e = await setup(h, { flats: 6 });
     const r = await h.call("POST", `/api/events/${e.eid}/crypto-shred`, {}, e.org); expect(r.status).toBe(200);
-    for (const part of ["flat numbers", "last four digits of the phone", "central payment ledger kept by IT Services", "bank reference number", "platform's own key", "ARE cleared", "lookup codes", "Only the Organizer"].slice(0, 7)) expect(r.body.note).toContain(part);
+    for (const part of ["flat numbers", "last four digits of the phone", "central payment ledger kept by IT Services", "bank reference number", "platform's own key", "ARE cleared", "Lookup codes for devices and links", "Only the Organizer", "held by IT Services", "Razorpay"]) expect(r.body.note).toContain(part);
     expect(r.body.note).not.toMatch(/people\.flat_no|subject_ref|\/api\/super|any route with no event id|docLast4|last four characters|location|or the owner/);
     expect(r.body.note).not.toContain("opened by anyone"); expect(r.body.note).not.toContain("read by anyone");
   });
@@ -84,5 +84,21 @@ describe("AV fixes", () => {
     expect(p.body.note).toContain("private contact details"); expect(p.body.note).toContain("only when the flat or the whole event is erased");
     const f = await h.call("POST", `/api/events/${e.eid}/privacy/erase`, { flatNo: "A-101", reason: "Flat asked, DPDP s.12" }, e.org); expect(f.status).toBe(200);
     expect(f.body.note).toContain("check-in name and photos of this flat"); expect(f.body.note).not.toContain("only when the flat or the whole event is erased");
+  });
+});
+
+describe("English is the default language", () => {
+  const root = join(import.meta.dir, "../../..");
+  test("the app: no saved choice and browser language hi gives English; a saved choice hi gives Hindi", () => {
+    const core = readFileSync(join(root, "apps/api/public/assets/core.js"), "utf8");
+    const line = core.match(/try \{ LANG = localStorage[^\n]*?\} catch \{ LANG = "en"; \}/)![0];
+    const run = (saved: string | null, nav: string) => new Function("localStorage", "navigator", `let LANG = "en"; ${line} return LANG;`)({ getItem: () => saved }, { language: nav });
+    expect(run(null, "hi-IN")).toBe("en"); expect(run("hi", "en-US")).toBe("hi"); expect(run(null, "en-GB")).toBe("en");
+  });
+  test("the report page: ?lang or a saved choice, else English whatever the browser says", () => {
+    const r = readFileSync(join(root, "packages/engine/src/render.ts"), "utf8");
+    const stmt = r.match(/var start=[^;]*;/)![0];
+    const run = (q: string | undefined, saved: string | undefined, nav: string) => new Function("q", "saved", "navigator", `var start; ${stmt} return start;`)(q, saved, { language: nav });
+    expect(run(undefined, undefined, "hi-IN")).toBe("en"); expect(run(undefined, "hi", "en")).toBe("hi"); expect(run("hi", undefined, "en")).toBe("hi");
   });
 });

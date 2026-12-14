@@ -31,7 +31,7 @@ let LANG = "en", DICT = {};
 export const lang = () => LANG;
 export async function initLang() {
   DICT = {};
-  try { LANG = localStorage.getItem("tw_lang") || (navigator.language || "en").slice(0, 2); } catch { LANG = "en"; }
+  try { LANG = localStorage.getItem("tw_lang") || "en" /* English is the default whatever the browser language is (owner rule, 14 Dec 2026); the language switch still lets a person choose another */; } catch { LANG = "en"; }
   if (!["en", "hi", "mr", "bn", "ta", "te", "gu", "kn", "ml", "pa", "ur", "es", "fr", "pt", "ar", "zh"].includes(LANG)) LANG = "en";
   if (LANG !== "en") { try { const r = await fetch(`/assets/ui-${LANG}.json`); if (r.ok) DICT = await r.json(); } catch { DICT = {}; } }
   document.documentElement.lang = LANG; document.documentElement.dir = ["ar", "ur"].includes(LANG) ? "rtl" : "ltr";

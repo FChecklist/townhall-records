@@ -24,3 +24,6 @@ test("the erase confirm texts and the privacy page say what stays, with no 'read
   expect(priv).not.toMatch(/people\.flat_no|subject_ref|\/api\/super|docLast4|last four characters|Organizer or the owner|or the owner/);
   expect(src("packages/engine/src/rules.ts")).toContain("automatic erasure is off unless the operator turns it on");
 });
+test("'Organizer or the owner' appears in no public text source", () => {
+  for (const f of ["apps/api/public/assets/privacy.js", "apps/api/public/assets/desk-end.js", "apps/api/public/assets/desk-rights.js", "apps/api/src/handler.ts", "packages/engine/src/rules.ts", "packages/engine/src/terms.ts", "scripts/make-rules-doc.ts", "scripts/make-site.ts", "site/privacy.html", "site/hoa/privacy.html", "site/terms.html", "site/hoa/terms.html", "apps/api/wrangler.toml"]) expect(src(f)).not.toMatch(/Organizer or (the )?owner/);
+});

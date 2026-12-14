@@ -145,7 +145,7 @@ ${model.problems.length ? `<h2 class="warn">Problems found in the log</h2><div c
 <script>(function(){var D=JSON.parse(document.getElementById('aoa-i18n').textContent);var sel=document.getElementById('lang-select');var RTL={ar:1,ur:1};
 function apply(l){var d=D[l]||D.en;document.documentElement.lang=l;document.documentElement.dir=RTL[l]?'rtl':'ltr';var ns=document.querySelectorAll('[data-i18n]');for(var i=0;i<ns.length;i++){var k=ns[i].getAttribute('data-i18n');if(d[k])ns[i].textContent=d[k];}sel.value=l;try{localStorage.setItem('aoaLang',l);}catch(e){}}
 var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];var saved;try{saved=localStorage.getItem('aoaLang');}catch(e){}
-var start=q||saved||(navigator.language||'en').slice(0,2);if(!D[start])start='en';sel.onchange=function(){apply(sel.value);};if(start!=='en')apply(start);else sel.value='en';})();</script>
+var start=q||saved||'en';if(!D[start])start='en';sel.onchange=function(){apply(sel.value);};if(start!=='en')apply(start);else sel.value='en';})();</script>
 <script>(function(){var LIVE=${live ? "true" : "false"};var d=JSON.parse(document.getElementById('aoa-data').textContent);var out=document.getElementById('verify-out');
 function show(ok,p){out.textContent=ok?'Verified: every entry links, every signature is valid and all figures match the log.':'NOT VERIFIED: '+p.join('; ');out.style.color=ok?'#117a4d':'#b25b00';}
 async function run(){out.textContent='Checking…';try{var sealEl=document.getElementById('aoa-seal');var r=await aoaVerify.verifyEmbedded(d,undefined);var p=r.problems.slice();
