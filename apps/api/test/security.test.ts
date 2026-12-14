@@ -307,7 +307,7 @@ describe("privacy: nothing personal in public output", () => {
   test("text with a phone number or e-mail typed into a public field is refused instead of published", async () => {
     const h = await H.make(); const e = await setup(h);
     const r = await h.call("POST", `/api/events/${e.eid}/points`, { kind: "discussion", title: "Call 9876543210 for details" }, e.org);
-    expect(r.status).toBe(400); expect(r.body.error).toBe("contains_personal_data");
+    expect(r.status).toBe(400); expect(r.body.error).toBe("text_has_contact");
   });
 });
 

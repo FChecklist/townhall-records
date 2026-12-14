@@ -61,6 +61,7 @@ export const FIXES = {
   cookie_required: "Allow cookies for this page in your browser, then open the link again.",
   paper_not_for_flat: "Check the flat number and the paper. Each paper can only be voided for the flat it was given to.",
   secret_weighted: "Use an open vote for this point, or give every flat the same voting weight first.",
+  bad_void_reason: "Choose spoiled, wrong flat, damaged or other as the reason.",
   text_has_contact: "Write that text again without an e-mail address or a phone number.",
   bad_flat: "Type the flat number with letters, digits, space, dot, slash or hyphen only, not a mobile number.",
   bad_scope: "Reload the screen and try the change again.",
