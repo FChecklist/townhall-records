@@ -18,7 +18,7 @@ export interface SheetProblem { row: number | null; message: string }
 export interface SheetResult { ok: boolean; flats: SheetFlat[]; problems: SheetProblem[]; totalWeight: number; eligibleCount: number }
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-const HEAD_KEYS = ["flat", "owner", "vote", "can vote", "mobile", "e mail"];
+const HEAD_KEYS = ["flat", "owner", "vote", "can vote", "mobile", "e mail", "email"];
 
 export function parseRollTable(r: PdfRead): SheetResult {
   const bad = (m: string): SheetResult => ({ ok: false, flats: [], problems: [{ row: null, message: m }], totalWeight: 0, eligibleCount: 0 });
@@ -28,7 +28,7 @@ export function parseRollTable(r: PdfRead): SheetResult {
   const hIdx = r.rows.findIndex((row, i) => i > idRow && row.filter((c) => HEAD_KEYS.some((k) => norm(c.text).startsWith(k))).length >= 3);
   if (hIdx < 0) return bad("The grey heading row is missing or changed. Please use the downloaded sheet and do not change the headings.");
   const header = r.rows[hIdx]!; const colOf = (key: string) => header.findIndex((c) => norm(c.text).startsWith(key));
-  const cols = { flat: colOf("flat"), name: colOf("owner"), weight: colOf("vote"), elig: colOf("can vote"), mobile: colOf("mobile"), email: colOf("e mail") };
+  const cols = { flat: colOf("flat"), name: colOf("owner"), weight: colOf("vote"), elig: colOf("can vote"), mobile: colOf("mobile"), email: colOf("e mail") >= 0 ? colOf("e mail") : colOf("email") };
   if (cols.flat < 0 || cols.weight < 0 || cols.elig < 0) return bad("A heading is missing (Flat / House No, Vote weightage, Can vote?). Please use the downloaded sheet.");
   const xs = header.map((c) => c.x); const colAt = (x: number) => { let best = -1; for (let i = 0; i < xs.length; i++) if (xs[i]! <= x + 3) best = i; return best; };
   const problems: SheetProblem[] = [], flats: SheetFlat[] = []; const seen = new Map<string, number>(); let n = 0;

@@ -51,7 +51,7 @@ export async function requestCode(p: {
   const cfg = cfgOf(p.config);
   if (typeof now !== "number" || !Number.isFinite(now)) throw new Error("now must be a finite number");
   const email = normaliseEmail(rawEmail);
-  if (!email) return { ok: false, reason: "bad_email", message: "Please type your email." };
+  if (!email) return { ok: false, reason: "bad_email", message: "Please type a correct email." };
   const a = countOf(await p.store.hit(`req:addr:${addrOf(address)}`, now, cfg.windowMs));
   const e = countOf(await p.store.hit(`req:email:${email}`, now, cfg.windowMs));
   if (a > cfg.requestPerAddress || e > cfg.requestPerEmail) return { ok: false, reason: "slow_down", message: SLOW_DOWN_TEXT };
