@@ -35,7 +35,7 @@ export class Scenario {
   rules0!: RuleSet;
   async add(type: string, actor: Actor, payload: Record<string, any>, tsAdd = 1000): Promise<SignedEntry> {
     this.t += tsAdd;
-    const e = await appendEntry({ eid: this.eid, prev: this.entries.at(-1) ?? null, type, actor, payload, ts: this.t, privateKey: this.key.privateKeyPkcs8, scanAllow: ["REG/2020/118"] });
+    const e = await appendEntry({ eid: this.eid, prev: this.entries.at(-1) ?? null, type, actor, payload, ts: this.t, privateKey: this.key.privateKeyPkcs8 });
     this.entries.push(e); return e;
   }
   async appoint(p: { pid: string; name: string; email: string }, role: string, by: string | null, verify = true) {
