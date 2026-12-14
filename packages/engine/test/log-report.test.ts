@@ -270,7 +270,7 @@ describe("the public page / report", () => {
     expect(await line(one)).toContain("1 flat(s) marked by 1 Attendance Monitor(s).");
   });
   test("audit AK: there is no allow list; nothing is exempt from the scan", async () => {
-    const { flatProblem, cleanSchedule, maskEmail } = await import("../src");
+    const { flatProblem, cleanSchedule, maskEmail, maskName } = await import("../src");
     // there is no allow list: nothing is exempt from the scan, with or without a registration number in the payload
     for (const t of ["98765,43210", "Call 98765,43210", "98765|43210", "98765:43210", "98765;43210", "98765, 43210", "call 9876543210", "98 76 54 32 10", "98765/43210", "+91 9876 543210"]) expect(scanPublic(t).some((f) => f.kind === "phone")).toBe(true);
     for (const t of [{ reg: "MH/1234/2020", note: "call 98765,43210" }, { reg: "98765", note: "98765,43210" }, { reg: "43210", note: "Call 98765,43210" }]) await expect(appendEntry({ eid: "x".repeat(32), prev: null, type: "t", actor: { system: true }, payload: t, ts: 1, privateKey: (await generateSigningKey()).privateKeyPkcs8 })).rejects.toThrow(/not masked/);
