@@ -1,4 +1,4 @@
-// Project P06 (Townhall), app 0.3.9, 13 Dec 2026.
+// Project P06 (Townhall), app 0.3.12 (first written 0.3.9, 13 Dec 2026; free-text masking 0.3.10 to 0.3.12).
 // Officials' names on PUBLIC routes are masked on output (DEC-P06-001; coordinator option A, 13 Dec 2026).
 // The stored signed log is NOT changed: the stored chain keeps the original names, and nothing is re-sealed.
 // Official names are STORED in full in the signed log and are only MASKED WHEN SHOWN (output masking). So a

@@ -10,6 +10,16 @@ Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry 
 
 Tests only, no version change: the ledger webhook test stamps events from the harness clock instead of the real date (the site-summary test failed from 1 Dec 2026).
 
+## 0.3.12 - in-app product (apps/api) - release date: 2026-12-15 (PATCH on 0.3.11; not deployed; same branch and PR)
+
+Change TOWNHALL-20261214-FIX3. Round-3 audit A.
+
+- M1: the 24-hour same-contact rule (409 contact_recent) moved into personStmts, so every creator of a person is covered: /people, /holders, roll import, clone and event creation (all call it). Several persons with one address inside ONE request (a roll import with one owner of several flats) are still allowed; a second request within 24 hours is not.
+- M2: the rule recognises the same inbox written two ways. normaliseEmailForReuse (apps/api/src/core.ts) is used ONLY here: lowercase, NFC, trim, drop a "+tag" for every domain, and for gmail only drop dots and treat googlemail.com as gmail.com. It is keyed with the pepper (kind "email-norm:<event>") and kept as a marker row "recent-contact:<event>:<hash>" in kv_state, written in the same commit as the person. private_contacts.email_idx, the stored contact, signing and erasure are unchanged (the marker holds only a keyed hash and a time; like email_idx it is not removed by a shred). People added before this release have no marker; for them only the exact-address check applies.
+- Known limit: a Host added with the same address for a second flat (holders) within 24 hours is refused; the role or flat goes to the existing person.
+- m1: the verify-039 scan now drops only opaque 24+ character JSON strings inside the embedded data block and the shortened hash cells; the rest of the page, scripts included, is scanned. m3: KNOWN_ISSUES says the whole free-text field is hidden. m4: version.json releasedAtIST, public-mask.ts header and the template comment in handler.ts brought up to date.
+- Not changed: Turnstile, Terms clause 5, Hindi, owner-decided items.
+
 ## 0.3.11 - in-app product (apps/api) - release date: 2026-12-15 (PATCH on 0.3.10; not deployed; same branch and PR as 0.3.10)
 
 Change TOWNHALL-20261214-FIX2. Fixes from audits A and B on PR 32 head 4bfbb512.

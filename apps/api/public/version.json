@@ -1,10 +1,15 @@
 {
   "product": "Townhall Records (Meetings and Elections for AOA, RWA and HOA societies)",
-  "version": "0.3.11",
+  "version": "0.3.12",
   "releasedAt": "2026-12-15",
-  "releasedAtIST": "2026-12-13 IST (build date; not deployed; deploy date set when deployed)",
+  "releasedAtIST": "2026-12-15 IST (build date; not deployed; deploy date set when deployed)",
   "commit": "unverified until merge",
   "changes": [
+    {
+      "version": "0.3.12",
+      "releasedAt": "2026-12-15",
+      "notes": "Audit round 3 (PATCH): the 24-hour same-contact rule now covers every way a person is added (holders, roll import, clone) and treats plus-address and dotted Gmail forms as the same inbox. Not deployed."
+    },
     {
       "version": "0.3.11",
       "releasedAt": "2026-12-15",

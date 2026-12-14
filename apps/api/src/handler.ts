@@ -15,7 +15,7 @@ import { paperFlatOk } from "../../../packages/engine/src/paper";
 import { alertOwner, centralConfigured, centralOrder, centralVerify, handleRazorpayWebhook, ownerLedger, pushSiteSummary, recordAttempt, hmacHex as payHmac, same as paySame } from "./payments";
 import {
   ApiError, D1PasscodeStore, Tx, missingSecrets, mailConfigured, reserveAttempt, reserveSliding, refundAttempt, bump, type AttemptToken, actorOf, checkTurnstile, createSession, err, int, json, loadEntries, mailLimit, mailQuotaLeft, mailsToday, newId, optStr, pepperHash, publicKey, rateLimit, readBody, requireSession,
-  sendMail, str, email as emailOf, type Ctx, type D1Stmt, type Env,
+  sendMail, str, email as emailOf, type Ctx, type D1Stmt, type Env, normaliseEmailForReuse,
 } from "./core";
 
 export const PACKS: Map<string, EnginePack> = loadAllPacks(rulePacks, [], extraPacks);
@@ -54,10 +54,25 @@ async function subjectKey(c: Ctx, eid: string, ref: string, create: boolean, evK
   await c.db.prepare("INSERT OR IGNORE INTO subject_keys(event_id,ref,wrapped_key,created_ms,destroyed_ms) VALUES(?,?,?,?,NULL)").bind(eid, ref, await aesEncrypt(ek!, b64url(k), eid + "|subj|" + ref), c.now).run();
   return subjectKey(c, eid, ref, false, ek!); // read back what is really stored (another request may have won the race)
 }
+/** Keys already claimed by the request being served (so a roll import may add one address for several flats). */
+const sameRequest = new WeakMap<object, Set<string>>();
 async function personStmts(c: Ctx, eid: string, pid: string, p: Contact, flatNo: string | null, key: Bytes): Promise<D1Stmt[]> {
   const sk = (await subjectKey(c, eid, "p:" + pid, true, key))!; const ct = await aesEncrypt(sk, JSON.stringify(p), eid + "|" + pid);
   const idx = p.email ? await pepperHash(c.env, "email:" + eid, p.email) : "";
-  return [
+  // Why (change FIX3): the sign-in guess budget and the staff-reset cap belong to a person id, so the same inbox must not get a NEW id (a fresh budget) within 24 hours of being added.
+  // Every creator of a person goes through here (people, holders, roll import, clone, event creation). Two parts: the exact-address hash that private_contacts already holds, and a marker keyed on the NORMALISED address
+  // (so name+1@ and dotted Gmail forms are the same inbox). The marker lives in kv_state and is written in the same commit as the person. Several persons with one address inside ONE request (a roll import) are allowed.
+  const extra: D1Stmt[] = [];
+  if (p.email) {
+    const mk = "recent-contact:" + eid + ":" + (await pepperHash(c.env, "email-norm:" + eid, normaliseEmailForReuse(p.email))); const seen = (sameRequest.get(c) ?? new Set<string>());
+    if (!seen.has(mk)) {
+      const since = c.now - 24 * 3600_000; const marker = await kvGet(c, mk);
+      const exact = await c.db.prepare("SELECT 1 x FROM private_contacts WHERE event_id=? AND email_idx=? AND created_ms>?").bind(eid, idx, since).first();
+      if (exact || (marker && Number(marker) > since)) throw err(409, "contact_recent", "That email address was added to this event in the last 24 hours. Give the role to the person already added, or try again later.");
+    }
+    seen.add(mk); sameRequest.set(c, seen); extra.push(c.db.prepare("INSERT INTO kv_state(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").bind(mk, String(c.now)));
+  }
+  return [...extra,
     c.db.prepare("INSERT INTO people(id,event_id,masked_name,masked_email,masked_phone,flat_no,created_ms) VALUES(?,?,?,?,?,?,?)").bind(pid, eid, maskName(p.name), p.email ? maskEmail(p.email) : "", p.phone ? maskPhone(p.phone) : "", flatNo, c.now),
     c.db.prepare("INSERT INTO private_contacts(person_id,event_id,ct,email_idx,created_ms) VALUES(?,?,?,?,?)").bind(pid, eid, ct, idx, c.now),
   ];
@@ -166,7 +181,7 @@ route("GET", "/api/events/:id/log", async (c, m) => {
 });
 route("GET", "/api/events/:id/template", async (c, m) => {
   const t = cloneTemplate(await (await Tx.load(c, m[1]!)).st(), { cloneIsVerifiedOrganizerOfSource: false });
-  // DEC-P06-001: the public template shows masked official names. The Organizer's own clone path keeps the real names.
+  // DEC-P06-001: officials are copied into a template only for the verified Organizer or Host of the source event (clone.ts), so this anonymous read gets none; the map only masks names if that ever changes.
   return json({ ...t, officials: t.officials.map((o) => ({ ...o, name: maskName(o.name) })) });
 });
 route("GET", "/api/events/:id/receipts/:pid", async (c, m) => {
@@ -1017,10 +1032,6 @@ route("POST", "/api/events/:id/people", async (c, m) => {
   if (target) { if (!st.people.has(target)) throw err(404, "no_person", "No such person."); to = (await contactOf(c, tx.eid, target)).email; }
   else {
     const p = { name: str(c.body.name, "name", 2, 80), email: emailOf(c.body.email), phone: optStr(c.body.phone, "phone", 20) };
-    // Why: the sign-in guess budget and the staff-reset cap belong to a person id. Removing a role and adding the same e-mail again would mint a NEW id and so a fresh budget.
-    // So the same contact (the keyed hash that private_contacts.email_idx already holds) cannot be added as a new person within 24 hours of being added; give the role to the existing person instead.
-    { const idx = await pepperHash(c.env, "email:" + tx.eid, p.email); const recent = await c.db.prepare("SELECT 1 x FROM private_contacts WHERE event_id=? AND email_idx=? AND created_ms>?").bind(tx.eid, idx, c.now - 24 * 3600_000).first();
-      if (recent) throw err(409, "contact_recent", "That email address was added to this event in the last 24 hours. Give the role to the person already added, or try again later."); }
     target = newId("p_", 8); to = p.email; stmts.push(...(await personStmts(c, tx.eid, target, p, (c.body.flatNo ? flatStr(c.body.flatNo, "flatNo") : null), await eventKey(c, tx.eid))));
     if (replaces) await tx.add("role_removed", ENTRY_ACTOR(st, pid), { pid: replaces, role: "attendance_officer", removedBy: pid, reason: "Replaced: " + swapReason }, (seq) => [roleStmt(c, tx.eid, replaces, "attendance_officer", "remove", pid, seq)]);
     const tt = target;

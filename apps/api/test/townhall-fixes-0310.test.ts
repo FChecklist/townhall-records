@@ -13,6 +13,7 @@ import { advance } from "./states";
 import { verifyReportHtml } from "../../../packages/engine/src";
 import { build } from "./states";
 import { MASKED_FREE_TEXT } from "../src/public-mask";
+import { normaliseEmailForReuse } from "../src/core";
 import { maskName } from "../../../packages/engine/src/masking";
 
 const root = join(import.meta.dir, "../../..");
@@ -209,5 +210,33 @@ describe("FIX2 minors: cap answer agrees with the 24-hour window; removed erase 
       for (const gone of ["It does not remove:", "which contains flat numbers", "masked names, emails and phone numbers shown in the people list", "carry one-way lookup codes", "also held by IT Services and Razorpay", "or mail already sent", "before anything is written to the public record"]) expect(t, f + ": " + gone).not.toContain(gone);
     }
     const k = src("docs/KNOWN_ISSUES.md"); expect(k).toContain("holds the raw person id or flat number in plain text"); expect(k).not.toContain("Audit and security records with one-way lookup codes");
+  });
+});
+
+describe("FIX3: every way of adding a person, and the same inbox written differently", () => {
+  const people = (h: H, eid: string, body: object, tok: string) => h.call("POST", `/api/events/${eid}/people`, body, tok);
+  test("normaliser: plus tags everywhere, dots and googlemail only for gmail", () => {
+    expect(normaliseEmailForReuse("  Neha.Gupta+Tag@Example.COM ")).toBe("neha.gupta@example.com");
+    expect(normaliseEmailForReuse("N.e.h.a+x@googlemail.com")).toBe("neha@gmail.com");
+    expect(normaliseEmailForReuse("a.b@corp.com")).toBe("a.b@corp.com"); // dots kept outside gmail
+  });
+  test("/holders, plus-address, a different role and a Gmail dotted form are all refused after a remove; the existing person can still get the role", async () => {
+    const h = await H.make(); const e = await setup(h, { flats: 3 }); const host = await appointVerified(h, e, HOSTP, "host");
+    expect((await h.call("POST", `/api/events/${e.eid}/people/${host.pid}/remove`, { role: "host", reason: "left" }, e.org)).status).toBeLessThan(300);
+    const holder = await h.call("POST", `/api/events/${e.eid}/holders`, { flatNo: "A-101", name: "Neha Gupta", email: HOSTP.email, phone: "9123456780" }, e.org);
+    expect(holder.status).toBe(409); expect(holder.body.error).toBe("contact_recent");
+    const plus = await people(h, e.eid, { name: "Neha Gupta", email: HOSTP.email.replace("@", "+two@"), phone: HOSTP.phone, role: "host" }, e.org); expect(plus.status).toBe(409);
+    const other = await people(h, e.eid, { name: "Neha Gupta", email: HOSTP.email.toUpperCase(), phone: HOSTP.phone, role: "attendance_officer" }, e.org); expect(other.status).toBe(409);
+    expect((await people(h, e.eid, { personId: host.pid, role: "host" }, e.org)).status).toBe(201); // existing person: same id, same budget
+    // Gmail: dots and googlemail.com are the same inbox
+    const g = await appointVerified(h, e, { name: "Gita Rao", email: "g.i.t.a@gmail.com", phone: "9000000001" }, "attendance_officer");
+    expect((await h.call("POST", `/api/events/${e.eid}/people/${g.pid}/remove`, { role: "attendance_officer", reason: "left" }, e.org)).status).toBeLessThan(300);
+    for (const mail of ["gita@gmail.com", "gi.ta+x@googlemail.com"]) expect((await people(h, e.eid, { name: "Gita Rao", email: mail, phone: "9000000001", role: "attendance_officer" }, e.org)).status, mail).toBe(409);
+    expect((await h.call("POST", `/api/events/${e.eid}/holders`, { flatNo: "A-102", name: "Someone New", email: "someone.new@example.com", phone: "9000000002" }, e.org)).status).toBe(201); // a different inbox is fine
+  });
+  test("a second holder with the same inbox in a later request is refused; after 24 hours it is allowed", async () => {
+    const h = await H.make(); const e = await setup(h, { flats: 3 }); const add = (flat: string) => h.call("POST", `/api/events/${e.eid}/holders`, { flatNo: flat, name: "Meera Krishnan", email: "meera.krishnan@example.com", phone: "9812345678" }, e.org);
+    expect((await add("A-101")).status).toBeLessThan(300); expect((await add("A-102")).status).toBe(409);
+    advance(h, 25 * 3600_000); expect((await add("A-102")).status).toBeLessThan(300);
   });
 });

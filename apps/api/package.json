@@ -1,1 +1,1 @@
-{ "name": "@aoa-rwa/api", "version": "0.3.11", "private": true, "type": "module", "main": "src/handler.ts" }
+{ "name": "@aoa-rwa/api", "version": "0.3.12", "private": true, "type": "module", "main": "src/handler.ts" }

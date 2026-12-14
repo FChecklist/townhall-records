@@ -306,3 +306,13 @@ export class Tx {
 export const actorOf = (pid: string, role: string): Actor => ({ pid, role });
 export const maskedActor = (state: EventState, pid: string): Actor => ({ pid, role: state.people.get(pid)?.roles[0] ?? "none" });
 export { hex };
+
+/** For ONE use only: spotting the same inbox written two ways when a contact is added again (see personStmts in handler.ts). NOT used for sign-in, e-mail_idx or anything that is signed or erased.
+ *  lowercase, NFC, trim; drop a "+tag" in the part before the @ for every domain; for gmail only: drop dots and treat googlemail.com as gmail.com. */
+export function normaliseEmailForReuse(email: string): string {
+  const e = email.normalize("NFC").trim().toLowerCase(); const at = e.lastIndexOf("@"); if (at < 1) return e;
+  let local = e.slice(0, at), domain = e.slice(at + 1); local = local.split("+")[0]!;
+  if (domain === "googlemail.com") domain = "gmail.com";
+  if (domain === "gmail.com") local = local.replace(/\./g, "");
+  return local + "@" + domain;
+}

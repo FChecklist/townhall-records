@@ -1,9 +1,17 @@
 {
-  "version": "0.3.11",
+  "version": "0.3.12",
   "date": "2026-12-15",
   "name": "Townhall",
-  "stage": "not deployed (unreleased app code; see CHANGELOG 0.3.11)",
+  "stage": "not deployed (unreleased app code; see CHANGELOG 0.3.12)",
   "notes": [
+    {
+      "version": "0.3.12",
+      "date": "2026-12-15",
+      "title": "Same email cannot be re-added within 24 hours",
+      "items": [
+        "This now also covers adding a flat holder, a roll import and a copy of an event, and different spellings of the same inbox."
+      ]
+    },
     {
       "version": "0.3.11",
       "date": "2026-12-15",
