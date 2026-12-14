@@ -13,4 +13,4 @@ IP addresses, device identifiers and browser type are now recorded for every act
 
 
 ## UPDATE 2026-10-24: one universal rule (supersedes the examples above)
-Everything public (page, PDF, log, public answers) shows EVERY person, staff included, only in the hidden form: `Raj****** Aga******`, `********rwal@gmail.com`, `******3210`. Full values are visible only on the working screen of the person doing the verification, only while they do it. See docs/COMPLIANCE-MAP.md for the DPDP/GDPR mapping and docs/MASTER-CHECKLIST.md section 14.
+Everything public (page, PDF, log, public answers) shows EVERY person, staff included, only in the hidden form: `Raj****** Aga******`, `********poor@example.com`, `******3210`. Full values are visible only on the working screen of the person doing the verification, only while they do it. See docs/COMPLIANCE-MAP.md for the DPDP/GDPR mapping and docs/MASTER-CHECKLIST.md section 14.

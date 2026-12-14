@@ -48,7 +48,7 @@ export function parseRollTable(r: PdfRead): SheetResult {
     let eligible = true; if (el) { const e = el.toLowerCase(); if (["yes", "y", "true"].includes(e)) eligible = true; else if (["no", "n", "false"].includes(e)) eligible = false; else p(`"Can vote?" says "${el}". Choose Yes or No.`); }
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) p(`the e-mail "${email}" does not look right.`);
     if (mobile && !/^[+\d][\d\s-]{6,17}$/.test(mobile)) p(`the mobile number "${mobile}" does not look right.`);
-    if (name.length > 80) p("the name is too long.");
+    if (name.length > 80) p("the name is too long."); if ((name.match(/\p{Nd}/gu) ?? []).length >= 5) p("the name cannot hold a phone number or an ID number.");
     flats.push({ flatNo, weight, eligible, name, mobile, email, sheetRow });
   }
   if (!flats.length && !problems.length) problems.push({ row: null, message: "No flats were found below the headings. Type at least one flat." });

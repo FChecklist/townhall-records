@@ -17,7 +17,7 @@ const notice = [
   h("section", { class: "card" }, h("h2", null, t("What is public and what is private")),
     h("div", { class: "grid g2" },
       h("div", { class: "msg info" }, h("div", null, h("span", { class: "ti" }, t("Public, but hidden with stars")),
-        h("span", null, t("Names, e-mails and mobile numbers are only ever shown on a public page in a hidden form, for example Raj****** Aga******, ********rwal@gmail.com and ******3210. The hiding is done on the server before anything is written to the public record.")),
+        h("span", null, t("Names, e-mails and mobile numbers are only ever shown on a public page in a hidden form, for example Raj****** Aga******, ********poor@example.com and ******3210. The hiding is done on the server before anything is written to the public record.")),
         h("span", null, t("Also public: flat numbers, event details, agenda, vote counts, quorum figures, rule texts and the dated log of actions.")))),
       h("div", { class: "msg ok" }, h("div", null, h("span", { class: "ti" }, t("Private and encrypted")),
         h("span", null, t("Full contact details, the name written at check-in, photos and the technical details above are stored encrypted. Only the person doing a check can see a full value, and only while doing it. Every such look is written in the log.")),

@@ -36,6 +36,13 @@ Second round (coordinator audit A on c95a3c1, 13 Dec 2026):
 - Not changed: free-text fields of an official (designation, authority, note, group label) are published as typed; the Organizer must not type a name there.
 - Weak static-wiring tests were replaced by behaviour tests.
 
+Forty-fourth round (coordinator audit AJ2, 14 Dec 2026):
+- The scanners first fold every Unicode decimal digit to its ASCII digit (Devanagari, Arabic-Indic, fullwidth and the rest of \p{Nd}) and remove invisible format characters (zero-width, left-to-right and right-to-left marks, soft hyphen, BOM). This covers the e-mail and phone scan, the text checks and the flat rule. Dialling prefixes 0091 and 091 before a 6-to-9 mobile number are now flagged, including the bare 14-digit run that the 13-digit timestamp rule used to blank; a 13-digit timestamp starting with 1 still saves.
+- Added separators: "98765,43210", "98765|43210", "98765_43210", "98765+43210" and "98765:43210" in the 5+5 shape (a looser comma rule would flag lists such as "7, 8, 9, 10"; none of the date, time, amount and id strings is flagged). Written-out addresses are flagged: "raman @ example . com", "raman(at)example.com", "raman [at] example [dot] com"; "meet @ 5pm", "cost @ rs.5 each" and the masked example are not.
+- The real-looking masked example "********rwal@gmail.com" is replaced by "********poor@example.com" in the terms, the privacy page, the Hindi dictionary, the generated terms pages (site/terms.html, site/hoa/terms.html), their generators and the docs; searched the whole repo, none left. The masked-form exemption accepts the new example.
+- maskName shows no digits: a name word with a digit becomes ****** ; a roll row whose name holds five or more digits is refused with a per-row message. webhook_log.event is capped at 64 characters.
+- Owner items: "Impossible to quietly rewrite." on the home pages; imageCt on the paper scan (stored as sent, private evidence only, no client sends it).
+
 Forty-third round (coordinator audit AJ1, 14 Dec 2026):
 - Plain columns that keep client text, all of them (listed from every migration), and what each one holds now:
   societies.name, address, registration_no; events.title, venue; agenda_points.title, body, options and labels; person_labels.label; event_rules.reason; super_admin_actions.reason: PUBLISHED on purpose (they are in the public record), screened for e-mail and phone shapes with a field-named refusal (text_has_contact), not erased (the public record is unchanged).

@@ -27,7 +27,7 @@ export function maskName(name: string): string {
   const w = name.trim().split(/\s+/).filter(Boolean);
   if (!w.length) return "*";
   const pick = w.length <= 2 ? w : [w[0]!, w[1]!, w[w.length - 1]!]; // first, middle (the second word), last
-  return pick.map((x) => { const c = Array.from(x); return c.slice(0, c.length <= 3 ? 1 : 3).join("") + STARS; }).join(" ");
+  return pick.map((x) => { if (/\p{Nd}/u.test(x)) return "*" + STARS; const c = Array.from(x); return c.slice(0, c.length <= 3 ? 1 : 3).join("") + STARS; }).join(" ");
 }
 
 export interface ScanOptions {
@@ -45,6 +45,8 @@ const PHONE_SHAPES: RegExp[] = [
   /(?<![\w])\+?91[\s-]?\d{5}[\s-]?\d{5}(?![\w])/g, // +91 98765 43210
   /(?<![\w-])\d{5}[\s-]\d{5}(?![\w-])/g, // 98765 43210
   /(?<![\w-])\d{3}[\s-]\d{3}[\s-]\d{4}(?![\w-])/g, // 987-654-3210
+  /(?<!\d)0{1,2}91[6-9]\d{9}(?!\d)/g, // 0919876543210, 00919876543210 (dialling prefixes)
+  /(?<!\d)[6-9]\d{4}[,|_+:]\d{5}(?!\d)/g, // 98765,43210 and 98765|43210
   /(?<!\d)91\d{10}(?!\d)/g, // 919876543210
   /(?<!\d)0\d{10}(?!\d)/g, // 09876543210 (trunk prefix)
   /(?<!\d)[6-9]\d{9}(?!\d)/gi, // 9876543210 (an Indian mobile number starts with 6 to 9, whatever word comes before it; a plain number such as Plot 1000000001 is not flagged)
@@ -54,21 +56,29 @@ const OPAQUE = /[A-Za-z0-9_-]{14,}/g;
 /** A run of 11+ hex characters / digits that includes at least one hex LETTER (an id or hash fragment). Real phone numbers have no letters. */
 const HEXID = /(?<![A-Za-z0-9_-])(?=[0-9a-fA-F_-]*[a-fA-F])[0-9a-fA-F_-]{11,}(?![A-Za-z0-9_-])/g;
 
+/** audit AJ: before any scan, every Unicode decimal digit (Devanagari, Arabic-Indic, fullwidth ...) becomes its ASCII digit and invisible format characters (zero-width, bidi marks, soft hyphen, BOM) are removed, so a number cannot hide behind other digits or invisible characters. */
+const isNd = (cp: number) => cp >= 0 && /^\p{Nd}$/u.test(String.fromCodePoint(cp));
+export function foldText(s: string): string {
+  return s.replace(/[\p{Cf}\u200B-\u200F\u2060\uFEFF\u00AD]/gu, "").replace(/\p{Nd}/gu, (ch) => { const cp = ch.codePointAt(0)!; let n = 0; while (isNd(cp - 1 - n)) n++; return String(n % 10); });
+}
 export function scanPublic(text: string, opt: ScanOptions = {}): ScanFinding[] {
   const out: ScanFinding[] = [];
-  let t = text;
+  const folded = foldText(text); let t = folded;
   // an allowed value (a registration number, a flat number) is removed only as a WHOLE value, never as part of a longer run of letters or digits (audit AH: "10" must not eat digits of a phone number)
   for (const a of opt.allow ?? []) if (a) t = t.replace(new RegExp("(?<![A-Za-z0-9@_+-])(?<!\\w\\.)(?<!\\d[ \\t/.()-]+)" + a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![A-Za-z0-9@_+-])(?!\\.\\w)(?![ \\t/.()-]+\\d)", "g"), " ");
   // 0.3.9: only the exact masked form is skipped: eight stars right before the visible letters (********poor@example.com). One star ("Contact *a@example.com") no longer hides a real address.
   for (const m of t.matchAll(EMAIL)) { const i = m.index ?? 0; const local = m[0].slice(0, m[0].indexOf("@")); const maskedForm = i >= 8 && t.slice(i - 8, i) === "********" && t[i - 9] !== "*" && local.length <= 4; if (!maskedForm) out.push({ kind: "email", sample: m[0] }); }
   // opaque tokens that contain a letter are ids/hashes; pure digit tokens (13-digit timestamps) are numbers, kept visible only if exactly 10 or 12 digits
-  const stripped = t.replace(OPAQUE, (tok) => (/[A-Za-z]/.test(tok) || /^\d{13,}$/.test(tok) ? " " : tok));
+  const stripped = t.replace(OPAQUE, (tok) => (/[A-Za-z]/.test(tok) || (/^\d{13,}$/.test(tok) && !/^0{1,2}91[6-9]\d{9}$/.test(tok)) ? " " : tok));
   const strippedHex = stripped.replace(HEXID, " "); // short id fragments such as 9761113379ed (digits then hex letters) are ids, not phone numbers
   for (const re of PHONE_SHAPES) for (const m of strippedHex.match(re) ?? []) out.push({ kind: "phone", sample: m });
   // audit AE2: numbers typed with odd spacing or brackets ("9876 543210", "(98765) 43210", "98 76 54 32 10"). After the strips above, a run of digits joined by spaces, hyphens, dots or brackets is a phone number when it holds exactly 10 digits (or 11 with a leading 0, 12 with 91, 13 with 091), unless it is a date such as 2026-12-14. Runs without a separator were already judged by the patterns above.
   const seen = new Set(out.filter((f) => f.kind === "phone").map((f) => f.sample.replace(/\D/g, "")));
-  for (const m of strippedHex.matchAll(SPACED_NUMBER)) { const s = m[0]; if (!/[\s()./-]/.test(s)) continue; const d = s.replace(/\D/g, ""); const core = d.length === 10 ? d : d.length === 11 && d[0] === "0" ? d.slice(1) : d.length === 12 && d.startsWith("91") ? d.slice(2) : d.length === 13 && d.startsWith("091") ? d.slice(3) : ""; const ok = /^[6-9]\d{9}$/.test(core); /* an Indian mobile number starts with 6, 7, 8 or 9: 12-2026-0045 or flat 1201-1202-12 are not phone numbers */ if (ok && !seen.has(d)) { out.push({ kind: "phone", sample: s }); seen.add(d); } }
-  const low = text.toLowerCase();
+  for (const m of strippedHex.matchAll(SPACED_NUMBER)) { const s = m[0]; if (!/[\s()./-]/.test(s)) continue; const d = s.replace(/\D/g, ""); const core = d.length === 10 ? d : d.length === 11 && d[0] === "0" ? d.slice(1) : d.length === 12 && d.startsWith("91") ? d.slice(2) : d.length === 13 && d.startsWith("091") ? d.slice(3) : d.length === 14 && d.startsWith("0091") ? d.slice(4) : ""; const ok = /^[6-9]\d{9}$/.test(core); /* an Indian mobile number starts with 6, 7, 8 or 9: 12-2026-0045 or flat 1201-1202-12 are not phone numbers */ if (ok && !seen.has(d)) { out.push({ kind: "phone", sample: s }); seen.add(d); } }
+  // audit AJ: addresses written to dodge the scan ("raman @ example . com", "raman(at)example.com", "raman [at] example [dot] com")
+  const mailText = t.replace(/\s*[\[(]\s*at\s*[\])]\s*/gi, "@").replace(/\s*[\[(]\s*dot\s*[\])]\s*/gi, ".").replace(/\s*@\s*/g, "@").replace(/(?<=@[A-Za-z0-9-]+)\s*\.\s*(?=[A-Za-z])/g, ".");
+  if (mailText !== t) for (const m of mailText.matchAll(/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z]{2,})+/g)) if (!t.includes(m[0])) out.push({ kind: "email", sample: m[0] });
+  const low = folded.toLowerCase();
   for (const f of opt.forbidden ?? []) if (f && low.includes(f.toLowerCase())) out.push({ kind: "forbidden", sample: f });
   return out;
 }

@@ -630,7 +630,7 @@
 "Names are never shown on this screen.": "इस स्क्रीन पर नाम कभी नहीं दिखाए जाते।",
 "Names of the posts, one per line": "पदों के नाम, हर पंक्ति में एक",
 "Names, e-mail addresses and mobile numbers of the team and of flat holders, so that codes and reports can be sent and people can be checked in.": "टीम और फ्लैट धारकों के नाम, e-mail पते और मोबाइल नंबर, ताकि कोड और रिपोर्ट भेजी जा सकें और लोगों को चेक-इन किया जा सके।",
-"Names, e-mails and mobile numbers are only ever shown on a public page in a hidden form, for example Raj****** Aga******, ********rwal@gmail.com and ******3210. The hiding is done on the server before anything is written to the public record.": "नाम, e-mail और मोबाइल नंबर सार्वजनिक पेज पर हमेशा छिपे रूप में ही दिखते हैं, जैसे Raj****** Aga******, ********rwal@gmail.com और ******3210। सार्वजनिक रिकॉर्ड में कुछ भी लिखने से पहले सर्वर पर ही इन्हें छिपा दिया जाता है।",
+"Names, e-mails and mobile numbers are only ever shown on a public page in a hidden form, for example Raj****** Aga******, ********poor@example.com and ******3210. The hiding is done on the server before anything is written to the public record.": "नाम, e-mail और मोबाइल नंबर सार्वजनिक पेज पर हमेशा छिपे रूप में ही दिखते हैं, जैसे Raj****** Aga******, ********poor@example.com और ******3210। सार्वजनिक रिकॉर्ड में कुछ भी लिखने से पहले सर्वर पर ही इन्हें छिपा दिया जाता है।",
 "Need a person?": "किसी व्यक्ति की ज़रूरत है?",
 "Needed": "ज़रूरी",
 "Needed because a list already exists. It is shown on the public record.": "ज़रूरी है क्योंकि सूची पहले से मौजूद है। यह सार्वजनिक रिकॉर्ड पर दिखता है।",

@@ -119,7 +119,7 @@ export async function handleRazorpayWebhook(c: Ctx, raw: string, markPaid: PaidH
   await logHook(c, evId, name, 1, result); return { result };
 }
 async function logHook(c: Ctx, evId: string | null, name: string | null, ok: number, result: string) {
-  try { await c.db.prepare("INSERT OR IGNORE INTO webhook_log(rzp_event_id,event,signature_ok,result,at_ms) VALUES(?,?,?,?,?)").bind(evId, name, ok, result.slice(0, 120), c.now).run(); } catch { /* the log never blocks a delivery */ }
+  try { await c.db.prepare("INSERT OR IGNORE INTO webhook_log(rzp_event_id,event,signature_ok,result,at_ms) VALUES(?,?,?,?,?)").bind(evId, name ? name.slice(0, 64) : null, ok, result.slice(0, 120), c.now).run(); } catch { /* the log never blocks a delivery */ }
 }
 /** Which of OUR payments is this Razorpay payment? By the payment_ref we put in the order notes, and only if the order id matches too. */
 async function ourPayment(c: Ctx, pay: any) {
