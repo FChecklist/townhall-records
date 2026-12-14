@@ -114,7 +114,7 @@ function sanitizeClient(raw: string | null): Record<string, string | number | bo
 }
 function pickCf(req: Request): Record<string, string | number> | null {
   const cf = (req as any).cf as Record<string, unknown> | undefined; const out: Record<string, string | number> = {};
-  for (const k of ["country", "region", "regionCode", "timezone", "continent", "asn", "asOrganization", "colo", "tlsVersion", "httpProtocol", "isEUCountry"]) { const v = cf?.[k]; if (typeof v === "string" || typeof v === "number") out[k] = typeof v === "string" ? v.slice(0, 80) : v; }
+  for (const k of ["country"]) { const v = cf?.[k]; if (typeof v === "string" || typeof v === "number") out[k] = typeof v === "string" ? v.slice(0, 80) : v; }
   const ipc = req.headers.get("cf-ipcountry"); if (ipc && !out.country) out.country = ipc.slice(0, 4);
   return Object.keys(out).length ? out : null;
 }
@@ -942,7 +942,7 @@ function pointInput(b: any, cur?: any) {
   let format: string | null = null, seats: string[] = [], topN: number | null = null;
   if (kind === "election_post") {
     format = b.format ?? cur?.format ?? "single_post"; if (!["single_post", "ranked_posts", "top_n"].includes(format!)) throw err(400, "bad_format", "format must be single_post, ranked_posts or top_n.");
-    if (format === "ranked_posts") { seats = (b.seats ?? cur?.seats ?? []).map((x: unknown) => str(x, "post name", 2, 60)); if (!seats.length || seats.length > n || new Set(seats.map((x) => x.toLowerCase())).size !== seats.length) throw err(400, "bad_seats", "Give the post names (President, Vice President ...): at least one, all different, no more than the candidates."); }
+    if (format === "ranked_posts") { seats = (b.seats ?? cur?.seats ?? []).map((x: unknown) => pstr(x, "post name", 2, 60)); if (!seats.length || seats.length > n || new Set(seats.map((x) => x.toLowerCase())).size !== seats.length) throw err(400, "bad_seats", "Give the post names (President, Vice President ...): at least one, all different, no more than the candidates."); }
     if (format === "top_n") { topN = int(b.topN ?? cur?.topN, "topN", 1, n); }
   }
   let design; try { design = normalizeBallotDesign(b.design ?? cur?.design); } catch (e: any) { throw err(400, "bad_design", e.message); }
@@ -1509,7 +1509,6 @@ route("POST", "/api/events/:id/points/:pid/paper/scan", async (c, m) => {
   if (await c.db.prepare("SELECT 1 x FROM paper_marks WHERE serial=?").bind(tk.serial).first()) throw err(409, "already_handled", "This paper was already counted or voided.");
   const image = optStr(c.body.imageSha256, "imageSha256", 64); if (!/^[0-9a-f]{64}$/.test(image)) throw err(400, "image_required", "Every paper must be photographed: send the photo's SHA-256.");
   let raw = c.body.choices; if (c.body.marks !== undefined) { const mk = c.body.marks; if (!mk || typeof mk !== "object" || Array.isArray(mk)) throw err(400, "bad_ballot", "marks must list each box as true or false."); raw = Object.entries(mk).filter(([, v]) => v === true).map(([k]) => k); for (const [k, v] of Object.entries(mk)) if (!pt.def.options.includes(k) || typeof v !== "boolean") throw err(400, "bad_ballot", "That box is not on this ballot."); }
-  if (c.body.imageCt) await c.db.prepare("INSERT INTO private_evidence(event_id,flat_no,kind,ct,evidence_hash,created_ms) VALUES(?,?,'paper',?,?,?)").bind(tx.eid, "paper", str(c.body.imageCt, "imageCt", 16, 300_000), image, c.now).run();
   const bc = validateBallot(pt.def as PointDef, raw);
   if (!bc.ok) { await c.db.prepare("INSERT INTO paper_marks(event_id,point_id,serial,kind,reason,image_sha256,by_pid,at_ms) VALUES(?,?,?,'invalid',?,?,?,?)").bind(tx.eid, m[2]!, tk.serial, bc.reason, image, pid, c.now).run(); return json({ result: "invalid", reason: bc.reason, note: "Recorded as an invalid ballot and not counted." }); }
   const receipt = await receiptOf(m[2]!, bc.choices, await hmacHex(c.env.PEPPER, ["aoa-rwa/paper-receipt/v1", tx.eid, m[2]!, tk.serial].join("|"))); /* audit Y: a private 256-bit nonce, so the receipt cannot be searched from the printed serial */
@@ -1790,7 +1789,7 @@ export async function handle(req: Request, env: Env, now = Date.now(), ctx?: { w
     if (!hit) throw err(404, "not_found", "Not found.");
     // 0.3.9: fail closed. Without PEPPER, MASTER_SECRET, SIGNING_KEY and INTERNAL_SECRET every route that needs them answers 503 (names are logged, never values).
     if (!/^\/api\/(health|terms|schema|packs)(\/|$)/.test(url.pathname)) { const miss = missingSecrets(env); if (miss.length) { console.error("townhall: missing secrets: " + miss.join(",")); throw err(503, "not_configured", "This service is not available right now. Please try again later."); } if (env.TEST_MODE === "1" && (env.RESEND_API_KEY || !isLocalHost(url.hostname) || (!!env.PUBLIC_ORIGIN && !isLocalHost((() => { try { return new URL(env.PUBLIC_ORIGIN!).hostname; } catch { return "bad.invalid"; } })())))) { console.error("townhall: TEST_MODE is on together with a real mail provider: refusing to run"); throw err(503, "not_configured", "This service is not available right now. Please try again later."); } }
-    const body = await readBody(req, url.pathname.endsWith("/roll/import") ? 9_000_000 : url.pathname.endsWith("/attendance/photo") && /^Bearer\s+[A-Za-z0-9._~+\/=-]{16,}$/.test(req.headers.get("authorization") ?? "") ? 600_000 : 65_536);
+    const body = await readBody(req, url.pathname.endsWith("/roll/import") && /^Bearer\s+[A-Za-z0-9._~+\/=-]{16,}$/.test(req.headers.get("authorization") ?? "") ? 9_000_000 : url.pathname.endsWith("/attendance/photo") && /^Bearer\s+[A-Za-z0-9._~+\/=-]{16,}$/.test(req.headers.get("authorization") ?? "") ? 600_000 : 65_536);
     const dev = req.headers.get("x-device-id") ?? (url.pathname === "/api/pay/webhook" && req.headers.get("x-razorpay-signature") ? "razorpay-forwarder-0001" : ""); // the webhook is HMAC-signed and has no browser: it needs no device id from the forwarder
     const c: Ctx = { req, env, db: env.DB, now, url, ip: (req.headers.get("cf-connecting-ip") ?? "local").slice(0, 64), body, deviceId: DEVICE_RE.test(dev) ? dev : "", bsid: /^[A-Za-z0-9_-]{8,64}$/.test(req.headers.get("x-browser-session") ?? "") ? req.headers.get("x-browser-session")! : "", bid: /(?:^|;\s*)tw_bid=([0-9a-f]{32})/.exec(req.headers.get("cookie") ?? "")?.[1] ?? "", client: sanitizeClient(req.headers.get("x-client-info")), cf: pickCf(req) };
     if (ctx) c.wait = (p) => ctx.waitUntil(p);

@@ -28,7 +28,7 @@ describe("masking (Amendment A6 examples)", () => {
     expect(maskName("Anil")).toBe("Ani******"); expect(maskName("Om Rao")).toBe("O****** R******");
   });
   test("odd inputs never leak", () => {
-    expect(maskEmail("a@b.co.in")).toBe("********a@*****.in");
+    expect(maskEmail("a@b.co.in")).toBe("*********@*****.in");
     expect(maskEmail("not an email")).toBe("********@****");
     expect(maskPhone("+91 98765 43210")).toBe("******3210");
     expect(maskPhone("123")).toBe("******");

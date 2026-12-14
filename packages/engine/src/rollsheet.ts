@@ -2,10 +2,10 @@
 // a row with a problem is reported and the Organizer must fix the sheet (or use manual entry); the roll is only changed when there are zero problems and the Organizer confirms.
 import { ROLL_HEADERS, ROLL_TEMPLATE_ID } from "./rolltemplate";
 import type { PdfRead } from "./pdftext";
-import { scanPublic } from "./masking";
+import { foldText, scanPublic } from "./masking";
 
 /** audit AH: a flat number is written into the public roll and log, so it holds letters, digits, space, dot, slash and hyphen only (24 characters at most) and never looks like a mobile number or an e-mail address. null when fine, otherwise a plain-words problem. One rule for the desk, the API and the roll import. */
-export const FLAT_RE = /^[\p{L}\p{N}][\p{L}\p{N} .\/-]{0,23}$/u;
+export const FLAT_RE = /^[\p{L}0-9][\p{L}0-9 .\/-]{0,23}$/u; // letters and plain digits only (no superscript, circled or other-script digits)
 export function flatProblem(f: string): string | null {
   if (f.length > 24) return "the Flat / House No is too long (24 letters at most).";
   if (!FLAT_RE.test(f)) return "the Flat / House No can hold letters, digits, space, dot, slash and hyphen only.";
@@ -48,7 +48,7 @@ export function parseRollTable(r: PdfRead): SheetResult {
     let eligible = true; if (el) { const e = el.toLowerCase(); if (["yes", "y", "true"].includes(e)) eligible = true; else if (["no", "n", "false"].includes(e)) eligible = false; else p(`"Can vote?" says "${el}". Choose Yes or No.`); }
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) p(`the e-mail "${email}" does not look right.`);
     if (mobile && !/^[+\d][\d\s-]{6,17}$/.test(mobile)) p(`the mobile number "${mobile}" does not look right.`);
-    if (name.length > 80) p("the name is too long."); if ((name.match(/\p{Nd}/gu) ?? []).length >= 5) p("the name cannot hold a phone number or an ID number.");
+    if (name.length > 80) p("the name is too long."); if ((foldText(name).match(/[0-9]/g) ?? []).length >= 5) p("the name cannot hold a phone number or an ID number.");
     flats.push({ flatNo, weight, eligible, name, mobile, email, sheetRow });
   }
   if (!flats.length && !problems.length) problems.push({ row: null, message: "No flats were found below the headings. Type at least one flat." });

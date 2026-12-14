@@ -12,7 +12,7 @@ export function maskEmail(email: string): string {
   const local = Array.from(e.slice(0, at)), domain = e.slice(at + 1);
   const show = Math.min(4, Math.max(1, Math.floor(local.length / 2)));
   const tld = (domain.split(".").pop() ?? "").replace(/[^A-Za-z0-9]/g, "");
-  return "********" + local.slice(local.length - show).join("") + "@*****" + (domain.includes(".") && tld ? "." + tld : "");
+  return "********" + (local.length === 1 ? "*" : local.slice(local.length - show).join("")) + "@*****" + (domain.includes(".") && tld ? "." + tld : "");
 }
 
 /** 9876543210 -> ******3210 (only the last 4 digits; a leading 91 on a 12-digit number is dropped) */
@@ -28,7 +28,7 @@ export function maskName(name: string): string {
   const w = name.trim().split(/\s+/).filter(Boolean);
   if (!w.length) return "*";
   const pick = w.length <= 2 ? w : [w[0]!, w[1]!, w[w.length - 1]!]; // first, middle (the second word), last
-  return pick.map((x) => { if (/\p{Nd}/u.test(x)) return "*" + STARS; const c = Array.from(x); return c.slice(0, c.length <= 3 ? 1 : 3).join("") + STARS; }).join(" ");
+  return pick.map((x) => { if (/[0-9]/.test(foldText(x))) return "*" + STARS; const c = Array.from(x); return c.slice(0, c.length <= 3 ? 1 : 3).join("") + STARS; }).join(" ");
 }
 
 export interface ScanOptions {
@@ -58,7 +58,13 @@ const HEXID = /(?<![A-Za-z0-9_-])(?=[0-9a-fA-F_-]*[a-fA-F])[0-9a-fA-F_-]{11,}(?!
 /** audit AJ: before any scan, every Unicode decimal digit (Devanagari, Arabic-Indic, fullwidth ...) becomes its ASCII digit and invisible format characters (zero-width, bidi marks, soft hyphen, BOM) are removed, so a number cannot hide behind other digits or invisible characters. */
 const isNd = (cp: number) => cp >= 0 && /^\p{Nd}$/u.test(String.fromCodePoint(cp));
 export function foldText(s: string): string {
-  return s.normalize("NFD").replace(/\p{M}/gu, "").replace(/[\p{Pd}\u2212\uFE63\uFF0D\u2011\u00B7\u2022\u30FB]/gu, "-").replace(/\\/g, "/").replace(/\p{Zs}/gu, " ").replace(/\uFF20/g, "@").replace(/\uFF0E/g, ".").replace(/[\p{Cf}\u200B-\u200F\u2060\uFEFF\u00AD]/gu, "").replace(/\p{Nd}/gu, (ch) => { const cp = ch.codePointAt(0)!; let n = 0; while (isNd(cp - 1 - n)) n++; return String(n % 10); });
+  // audit AM: compatibility forms first (full-width and mathematical letters, superscript and circled digits become plain ones), then the invisible characters and fillers go,
+  // then marks, then the look-alike dots, dashes and brackets become the plain sign. A backslash between a name and a domain is an @; between digits it is a slash.
+  return s.normalize("NFKC").replace(/[\p{Cf}\u200B-\u200F\u2060\uFEFF\u00AD\u3164\u115F\u1160]/gu, "").normalize("NFD").replace(/\p{M}/gu, "")
+    .replace(/[\u3002\uFF0E\uFF61\uFE52]/g, ".").replace(/\[\.\]|\(\.\)|\{\.\}/g, ".").replace(/\uFF20/g, "@")
+    .replace(/[\p{Pd}\u2212\uFE63\uFF0D\u2011\u00B7\u2022\u2219\u30FB]/gu, "-")
+    .replace(/([A-Za-z0-9._%+-]+)\\([A-Za-z0-9-]+\.(?:com|in|org|net|co|edu|gov|io)\b)/g, "$1@$2")
+    .replace(/\\/g, "/").replace(/\p{Zs}/gu, " ");
 }
 export function scanPublic(text: string, opt: ScanOptions = {}): ScanFinding[] {
   const out: ScanFinding[] = [];
