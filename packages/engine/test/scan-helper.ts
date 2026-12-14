@@ -9,5 +9,6 @@ export function scanForTest(text: string, opt: { allow?: string[]; forbidden?: s
   const out = scanPublic(shown);
   const rest = shown.replace(OPAQUE_TOKEN, (tok) => (/\d/.test(tok) ? " " : tok)).toLowerCase();
   for (const f of opt.forbidden ?? []) { if (!f) continue; if (new RegExp("(?<![a-z0-9])" + esc(f.toLowerCase()) + "(?![a-z0-9])").test(rest)) out.push({ kind: "forbidden", sample: f }); }
+  for (const f of out) if (f.kind === "phone") { const i = shown.indexOf(f.sample); if (i >= 0) f.sample = f.sample + " <<" + shown.slice(Math.max(0, i - 25), i) + "|" + shown.slice(i + f.sample.length, i + f.sample.length + 25) + ">>"; } // context for a failure message
   return out;
 }
