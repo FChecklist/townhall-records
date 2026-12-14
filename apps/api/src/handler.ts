@@ -97,12 +97,15 @@ const routeName = (path: string) => path.split("/").map((w) => (!w ? w : KNOWN_W
 async function writeAudit(c: Ctx, phase: "request" | "result", status: number | null): Promise<number> {
   const eid = c.eventId ?? "platform"; const { key, scope } = await auditKey(c, eid); const h = c.req.headers;
   const everything = { ip: c.ip, device: c.deviceId || null, browserSession: c.bsid || null, browserCookie: c.bid || c.newBid || null, ua: (h.get("user-agent") ?? "").slice(0, 300), acceptLanguage: (h.get("accept-language") ?? "").slice(0, 120), referer: (h.get("referer") ?? "").slice(0, 200), secChUa: (h.get("sec-ch-ua") ?? "").slice(0, 200), secChUaPlatform: (h.get("sec-ch-ua-platform") ?? "").slice(0, 40), secChUaMobile: (h.get("sec-ch-ua-mobile") ?? "").slice(0, 8), client: c.client, network: c.cf, forwardedFor: (h.get("x-forwarded-for") ?? "").slice(0, 200) };
-  const erased = key === null || (c.req.method === "POST" && /\/crypto-shred$/.test(c.url.pathname)); /* the shred call itself is written without client data from the start */ // an event whose key is destroyed keeps only the masked route, the method, the kind of actor and the time
+  // audit AP2: a request row keeps a client record only when it is tied to an event whose key is live (encrypted under it, so a shred destroys it) or is a genuinely platform-level route (console, owner, internal, payments, sign-in). A request whose event is not known when it arrives (creating an event, an unknown handshake link) keeps NO client record, so no platform-key row can lead back to an erased event.
+  const platformPath = /^\/api\/(super|internal|owner|pay|auth)(\/|$)/.test(c.url.pathname);
+  const erased = key === null || (c.req.method === "POST" && /\/crypto-shred$/.test(c.url.pathname)) || (eid === "platform" && !platformPath); /* the shred call itself is written without client data from the start */ // an event whose key is destroyed keeps only the masked route, the method, the kind of actor and the time
   const ct = erased || key === null ? "" : await aesEncrypt(key, JSON.stringify(everything), "audit|" + eid);
   const bidNow = erased ? "" : c.bid || c.newBid || "";
   const r = await c.db.prepare("INSERT INTO access_audit(at_ms,event_id,phase,ref_id,method,route,actor_kind,actor_ref,status,log_seq,ct,ip_idx,dev_idx,key_scope,bsid_idx,bid_idx) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING id")
-    .bind(c.now, eid, phase, phase === "result" ? c.auditId ?? null : null, c.req.method, routeName(c.url.pathname), c.actor?.kind ?? "anon", erased ? null : c.actor?.ref ?? null, status, phase === "result" ? c.lastSeq ?? null : null, ct, erased ? "-" : (await pepperHash(c.env, "ip", c.ip)).slice(0, 24), erased ? "-" : (await pepperHash(c.env, "dev", c.deviceId || "none")).slice(0, 24), scope,
+    .bind(c.now, eid, phase, phase === "result" && c.auditScope === scope + ":" + eid ? c.auditId ?? null : null, c.req.method, routeName(c.url.pathname), c.actor?.kind ?? "anon", erased ? null : c.actor?.ref ?? null, status, phase === "result" ? c.lastSeq ?? null : null, ct, erased ? "-" : (await pepperHash(c.env, "ip", c.ip)).slice(0, 24), erased ? "-" : (await pepperHash(c.env, "dev", c.deviceId || "none")).slice(0, 24), scope,
       !erased && c.bsid ? (await pepperHash(c.env, "bsid", c.bsid)).slice(0, 24) : null, bidNow ? (await pepperHash(c.env, "bid", bidNow)).slice(0, 24) : null).first<{ id: number }>();
+  if (phase === "request") c.auditScope = scope + ":" + eid; // a result row points to its request row only when both are in the same scope
   return r!.id;
 }
 /** Whitelist of what the browser may tell us about itself (screen, language, time zone ...). Anything else is dropped. */
@@ -1088,7 +1091,7 @@ route("POST", "/api/events/:id/crypto-shred", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "erase_data"); const st = await tx.st(); // organizer only, also after the event closed
   await tx.add("key_destroyed", ENTRY_ACTOR(st, pid), { by: pid });
   await tx.commit([c.db.prepare("UPDATE event_keys SET wrapped_key=NULL, destroyed_ms=? WHERE event_id=?").bind(c.now, tx.eid)]);
-  return json({ ok: true, note: "The private details can no longer be read. The public record is unchanged. What is still stored, and no longer shown by the app: for each earlier request, the masked route, method, kind of person, status, time and log number; for sessions and handshakes, one-way fingerprints of the device and browser (they cannot be turned back into an address or device while the server secret stays secret); for check-in photos, the photo fingerprint, size, time, notes, ticks and the id of the person who took it." });
+  return json({ ok: true, note: "The private details can no longer be read. The public record is unchanged. What is still stored, and no longer shown by the app (requests that arrived before their event was known, such as creating an event, keep no client record at all): for each earlier request, the masked route, method, kind of person, status, time and log number; for sessions and handshakes, one-way fingerprints of the device and browser (they cannot be turned back into an address or device while the server secret stays secret); for check-in photos, the photo fingerprint, size, time, notes, ticks and the id of the person who took it." });
 });
 
 // ------------------------------------------------------------------------------------------------ payment (TEST mode only in this build)
@@ -1798,6 +1801,7 @@ export async function handle(req: Request, env: Env, now = Date.now(), ctx?: { w
     if (!c.bid && url.pathname.startsWith("/api/")) c.newBid = randomHex(16); // every browser gets its (server-issued) browser cookie with its first answer
     if (req.method !== "GET") await rateLimit(c, "any-ip", c.ip, 600, 60); else await rateLimit(c, "read-ip", c.ip, 240, 60);
     c.eventId = /\/api\/(?:events|r|vote)\/([0-9a-f]{32})/.exec(url.pathname)?.[1] ?? (typeof body.eventId === "string" && /^[0-9a-f]{32}$/.test(body.eventId) ? body.eventId : undefined);
+    if (!c.eventId) { const hm = /^\/api\/h\/([^/]+)/.exec(url.pathname); if (hm) { const hr = await env.DB.prepare("SELECT event_id FROM handshakes WHERE link_hash=?").bind(await pepperHash(env, "hs-link", hm[1]!)).first<{ event_id: string }>().catch(() => null); if (hr) c.eventId = hr.event_id; } } // a handshake link belongs to an event: audit it under that event's key
     const bearer = /^Bearer ([0-9a-f]{64})$/.exec(req.headers.get("authorization") ?? "");
     if (bearer) { const sr = await env.DB.prepare("SELECT kind, person_id, flat_no, event_id FROM sessions WHERE token_hash=? AND expires_ms>?").bind(await pepperHash(env, "session", bearer[1]!), now).first<any>(); if (sr) { c.actor = { kind: sr.kind, ref: sr.person_id ?? sr.flat_no ?? sr.kind }; c.eventId ??= sr.event_id ?? undefined; } }
     const mustAudit = req.method !== "GET" || !!bearer || url.pathname.startsWith("/api/h/") || env.AUDIT_PUBLIC_READS === "1";

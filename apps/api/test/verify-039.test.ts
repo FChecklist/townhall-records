@@ -444,3 +444,21 @@ describe("audit AP: strict yes/no fields and what an erased event still shows", 
     if (ev.status === 200) { const txt = JSON.stringify(ev.body); for (const k of ["deviceFingerprint", "browserFingerprint", "ipFingerprint", "takenBy\":\"p_", "browserSessionFingerprint", "browserCookieFingerprint"]) expect(txt).not.toContain(k); }
   });
 });
+
+describe("audit AP2: no platform-key audit row leads back to an erased event", () => {
+  test("requests of an event keep no client record outside the event key; no result row points to a platform row of another scope", async () => {
+    const h = await H.make(); h.device = "device-ap2-aaaaaaaa0001";
+    const start = (h.raw.query("SELECT COALESCE(MAX(id),0) m FROM access_audit").get() as any).m;
+    const e = await setup(h, { flats: 3 });
+    await h.call("GET", "/api/h/not-a-real-handshake-token", undefined, undefined, "77.77.77.77");
+    await h.call("GET", `/api/events/${e.eid}/audit`, undefined, e.org, "77.77.77.77");
+    await h.call("GET", `/api/events/${e.eid}/flats/A-101/evidence`, undefined, e.org, "77.77.77.77");
+    await h.call("PUT", `/api/events/${e.eid}/roll`, { flats: [{ flatNo: "A-1", weight: 1, eligible: true }], reason: "list of flats" }, e.org, "77.77.77.77");
+    expect((await h.call("POST", `/api/events/${e.eid}/crypto-shred`, {}, e.org, "77.77.77.77")).status).toBe(200);
+    const platform = h.raw.query("SELECT route, ct, ip_idx, dev_idx, bsid_idx, bid_idx FROM access_audit WHERE id>? AND event_id='platform'").all(start) as any[];
+    for (const r of platform) if (!/^\/api\/(super|internal|owner|pay|auth)(\/|$)/.test(r.route)) { expect(r.ct).toBe(""); expect(r.ip_idx).toBe("-"); expect(r.dev_idx).toBe("-"); expect(r.bsid_idx).toBeNull(); expect(r.bid_idx).toBeNull(); }
+    expect(platform.some((r) => r.route === "/api/h/:x")).toBe(true);
+    const mine = h.raw.query("SELECT ct, key_scope FROM access_audit WHERE id>? AND event_id=?").all(start, e.eid) as any[]; for (const r of mine) if (r.key_scope !== "event") expect(r.ct).toBe("");
+    const linked = h.raw.query("SELECT COUNT(*) c FROM access_audit r JOIN access_audit p ON p.id=r.ref_id WHERE r.id>? AND r.event_id=? AND p.event_id<>r.event_id").get(start, e.eid) as any; expect(linked.c).toBe(0);
+  });
+});

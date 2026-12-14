@@ -39,13 +39,13 @@ export const err = (status: number, code: string, message: string, extra?: Recor
 export const json = (o: unknown, status = 200, headers: Record<string, string> = {}) =>
   new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers } });
 
-export interface Ctx { wait?: (p: Promise<unknown>) => void; req: Request; env: Env; db: D1; now: number; url: URL; ip: string; body: any; deviceId: string; bsid: string; bid: string; client: Record<string, string | number | boolean>; cf: Record<string, string | number> | null; newBid?: string; auditId?: number; eventId?: string; actor?: { kind: string; ref: string | null }; lastSeq?: number }
+export interface Ctx { auditScope?: string; wait?: (p: Promise<unknown>) => void; req: Request; env: Env; db: D1; now: number; url: URL; ip: string; body: any; deviceId: string; bsid: string; bid: string; client: Record<string, string | number | boolean>; cf: Record<string, string | number> | null; newBid?: string; auditId?: number; eventId?: string; actor?: { kind: string; ref: string | null }; lastSeq?: number }
 
 export async function readBody(req: Request, max = 65_536): Promise<any> {
   if (req.method === "GET" || req.method === "HEAD") return {};
   const cl = Number(req.headers.get("content-length") ?? NaN); if (Number.isFinite(cl) && cl > max * 4) throw err(413, "too_large", "That request is too big."); /* refuse an announced huge body before reading it */
   const t = await req.text();
-  if (t.length > max) throw err(413, "too_large", "That request is too big.");
+  if (t.length > max || new TextEncoder().encode(t).length > max * 4) throw err(413, "too_large", "That request is too big.");
   if (!t) return {};
   try { const v = JSON.parse(t); if (v === null || typeof v !== "object") throw 0; Object.defineProperty(v, "__raw", { value: t, enumerable: false }); return v; } catch { throw err(400, "bad_json", "The request body must be JSON."); }
 }

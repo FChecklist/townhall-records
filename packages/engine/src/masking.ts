@@ -42,7 +42,7 @@ const SPACED_NUMBER = /(?<![A-Za-z0-9])\+?[\d(][\d\s()./-]{7,}\d(?![A-Za-z0-9])/
 // audit AI: the mobile-number test is run on the raw digit run first. There is no date cut any more: a date such as 14-12-2026 10:30 starts with 1 or 2 (or 0), so it is never a 6-to-9 mobile number, and a grouped number such as 98 12 12 34 56 is no longer mistaken for a date.
 const PHONE_SHAPES: RegExp[] = [
   /(?<![A-Za-z0-9])\+?91[\s-]?[6-9]\d{4}[\s-]?\d{5}(?![A-Za-z0-9])/g, // +91 98765 43210
-  /(?<![A-Za-z0-9-])[6-9]\d{4}[\s-]\d{5}(?![A-Za-z0-9-])/g, // 98765 43210
+  /(?<![A-Za-z0-9])[6-9]\d{4}[\s-]\d{5}(?![A-Za-z0-9-])/g, // 98765 43210
   /(?<![A-Za-z0-9-])\d{3}[\s-]\d{3}[\s-]\d{4}(?![A-Za-z0-9-])/g, // 987-654-3210
   /(?<!\d)0{1,2}91[6-9]\d{9}(?!\d)/g, // 0919876543210, 00919876543210 (dialling prefixes)
   /(?<!\d)[6-9]\d{4}\s*[,|_+:;*~]\s*\d{5}(?!\d)/g, // 98765,43210, 98765 | 43210, 98765, 43210
