@@ -407,8 +407,10 @@ describe("audit AL2: after a shred nothing about the client is kept for the even
     await h.call("GET", `/api/events/${e.eid}/audit`, undefined, e.org);
     const before = (h.raw.query("SELECT COALESCE(MAX(id),0) m FROM access_audit").get() as any).m;
     const sh = await h.call("POST", `/api/events/${e.eid}/crypto-shred`, {}, e.org); expect(sh.status).toBe(200); expect(sh.body.note).toContain("no address, device, browser or place");
+    const own = h.raw.query("SELECT ct, ip_idx FROM access_audit WHERE event_id=? AND id>? AND phase='result' AND route LIKE '%crypto-shred'").all(e.eid, before) as any[]; expect(own.length).toBe(1); expect(own[0].ct).toBe(""); expect(own[0].ip_idx).toBe("-"); // the shred's own result row
+    const mid = (h.raw.query("SELECT COALESCE(MAX(id),0) m FROM access_audit").get() as any).m;
     await h.call("GET", `/api/events/${e.eid}/audit`, undefined, e.org);
-    const after = h.raw.query("SELECT ct, ip_idx, dev_idx, actor_ref, bsid_idx, bid_idx FROM access_audit WHERE event_id=? AND id>?").all(e.eid, before) as any[];
+    const after = h.raw.query("SELECT ct, ip_idx, dev_idx, actor_ref, bsid_idx, bid_idx FROM access_audit WHERE event_id=? AND id>?").all(e.eid, mid) as any[];
     expect(after.length).toBeGreaterThan(0); for (const r of after) { expect(r.ct).toBe(""); expect(r.ip_idx).toBe("-"); expect(r.dev_idx).toBe("-"); expect(r.actor_ref).toBeNull(); expect(r.bsid_idx).toBeNull(); expect(r.bid_idx).toBeNull(); }
     const org = await h.call("GET", `/api/events/${e.eid}/audit`, undefined, e.org);
     if (org.status === 200) for (const r of org.body.rows) { expect(r.ip).toBeUndefined(); expect(r.device).toBeUndefined(); }
