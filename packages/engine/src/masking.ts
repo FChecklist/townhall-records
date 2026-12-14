@@ -41,7 +41,7 @@ const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g;
 const SPACED_NUMBER = /(?<![\w])\+?[\d(][\d\s()./-]{7,}\d(?![\w])/g;
 // audit AI: the mobile-number test is run on the raw digit run first. There is no date cut any more: a date such as 14-12-2026 10:30 starts with 1 or 2 (or 0), so it is never a 6-to-9 mobile number, and a grouped number such as 98 12 12 34 56 is no longer mistaken for a date.
 const PHONE_SHAPES: RegExp[] = [
-  /(?<![\w])\+?91[\s-]?\d{5}[\s-]?\d{5}(?![\w])/g, // +91 98765 43210
+  /(?<![\w])\+?91[\s-]?[6-9]\d{4}[\s-]?\d{5}(?![\w])/g, // +91 98765 43210
   /(?<![\w-])[6-9]\d{4}[\s-]\d{5}(?![\w-])/g, // 98765 43210
   /(?<![\w-])\d{3}[\s-]\d{3}[\s-]\d{4}(?![\w-])/g, // 987-654-3210
   /(?<!\d)0{1,2}91[6-9]\d{9}(?!\d)/g, // 0919876543210, 00919876543210 (dialling prefixes)
