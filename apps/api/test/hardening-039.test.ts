@@ -56,7 +56,7 @@ describe("the privacy scanner no longer skips an e-mail just because a star come
   test("a masked address passes without any exemption; an address with a real domain is an address, however it is dressed", () => {
     expect(scanPublic("Contact *a@example.com").map((f) => f.kind)).toEqual(["email"]);
     expect(scanPublic("mail ********poor@*****.com ok")).toEqual([]);
-    for (const t of ["********ram@gmail.com", "Contact ********ab@yahoo.co.in", "********poor@example.com", "********a@example.com", "*********poor@example.com", "********rajat.agarwal@example.com"]) expect(scanPublic(t).some((f) => f.kind === "email")).toBe(true);
+    for (const t of ["********ram@example.com", "Contact ********ab@example.co.in", "********poor@example.com", "********a@example.com", "*********poor@example.com", "********rajat.agarwal@example.com"]) expect(scanPublic(t).some((f) => f.kind === "email")).toBe(true);
   });
 });
 

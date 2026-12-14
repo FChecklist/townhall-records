@@ -16,7 +16,7 @@ export interface AppendArgs {
 }
 /** Builds the next entry, refuses payloads that contain a complete e-mail or phone number, signs it. */
 export async function appendEntry(a: AppendArgs): Promise<SignedEntry> {
-  const bad = scanPublic(canonical(a.payload)).filter((f) => f.kind !== "forbidden");
+  const rawText = canonical(a.payload); const bad = [...scanPublic(rawText), ...scanPublic(rawText.replace(/\\[ntr]/g, " "))].filter((f) => f.kind !== "forbidden");
   if (bad.length) throw new Error(`log payload not masked (${bad[0]!.kind})`);
   if (a.prev && (a.prev.entry.eid !== a.eid)) throw new Error("log: prev belongs to another event");
   const entry: LogEntry = {

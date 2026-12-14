@@ -406,8 +406,8 @@ describe("audit AL2: after a shred nothing about the client is kept for the even
     const h = await H.make(); const e = await setup(h, { flats: 5 });
     await h.call("GET", `/api/events/${e.eid}/audit`, undefined, e.org);
     const before = (h.raw.query("SELECT COALESCE(MAX(id),0) m FROM access_audit").get() as any).m;
-    const sh = await h.call("POST", `/api/events/${e.eid}/crypto-shred`, {}, e.org); expect(sh.status).toBe(200); expect(sh.body.note).toContain("no address, device, browser or place");
-    const own = h.raw.query("SELECT ct, ip_idx FROM access_audit WHERE event_id=? AND id>? AND phase='result' AND route LIKE '%crypto-shred'").all(e.eid, before) as any[]; expect(own.length).toBe(1); expect(own[0].ct).toBe(""); expect(own[0].ip_idx).toBe("-"); // the shred's own result row
+    const sh = await h.call("POST", `/api/events/${e.eid}/crypto-shred`, {}, e.org); expect(sh.status).toBe(200); expect(sh.body.note).toContain("one-way fingerprints that cannot be turned back into an address or device");
+    const own = h.raw.query("SELECT ct, ip_idx, dev_idx, phase FROM access_audit WHERE event_id=? AND id>? AND route LIKE '%crypto-shred'").all(e.eid, before) as any[]; expect(own.length).toBe(2); for (const r of own) { expect(r.ct).toBe(""); expect(r.ip_idx).toBe("-"); expect(r.dev_idx).toBe("-"); } // the shred's own request AND result rows hold no client data
     const mid = (h.raw.query("SELECT COALESCE(MAX(id),0) m FROM access_audit").get() as any).m;
     await h.call("GET", `/api/events/${e.eid}/audit`, undefined, e.org);
     const after = h.raw.query("SELECT ct, ip_idx, dev_idx, actor_ref, bsid_idx, bid_idx FROM access_audit WHERE event_id=? AND id>?").all(e.eid, mid) as any[];
@@ -415,12 +415,14 @@ describe("audit AL2: after a shred nothing about the client is kept for the even
     const org = await h.call("GET", `/api/events/${e.eid}/audit`, undefined, e.org);
     if (org.status === 200) for (const r of org.body.rows) { expect(r.ip).toBeUndefined(); expect(r.device).toBeUndefined(); }
     await h.call("POST", "/api/super/request", { email: "owner@example.com" }); const sup = (await h.call("POST", "/api/super/verify", { code: h.codeFor("owner@example.com") })).body.token;
+    const dos = await h.call("GET", `/api/events/${e.eid}/flats/A-101/evidence`, undefined, e.org); void dos;
+    const rowsOrg = await h.call("GET", `/api/events/${e.eid}/audit`, undefined, e.org); if (rowsOrg.status === 200) for (const r of rowsOrg.body.rows) { expect(r.ipFingerprint).toBeUndefined(); expect(r.deviceFingerprint).toBeUndefined(); expect(r.ref).toBeUndefined(); }
     const full = await h.call("GET", `/api/super/events/${e.eid}/audit?reason=${encodeURIComponent("check after shred")}`, undefined, sup); expect(full.status).toBe(200);
     for (const r of full.body.rows) { expect(r.ip).toBeUndefined(); expect(r.device).toBeUndefined(); expect(r.userAgent).toBeUndefined(); }
   });
   test("two sentences with a handle sign are saved; every address form is still flagged", async () => {
     const { scanPublic } = await import("../../../packages/engine/src");
     for (const ok of ["Chair @ Hall. Next steps", "Venue @ Hall. Please", "Meet @ Hall. In the evening"]) expect(scanPublic(ok).filter((f) => f.kind === "email")).toEqual([]);
-    for (const bad of ["raman @ example . com", "raman @ example.com", "raman at gmail.com", "raman@gmail dot com", "raman(at)example.com", "raman [at] example [dot] com"]) expect(scanPublic("write " + bad).some((f) => f.kind === "email")).toBe(true);
+    for (const bad of ["raman @ example . com", "raman @ example.com", "raman at example.com", "raman@example dot com", "raman(at)example.com", "raman [at] example [dot] com"]) expect(scanPublic("write " + bad).some((f) => f.kind === "email")).toBe(true);
   });
 });

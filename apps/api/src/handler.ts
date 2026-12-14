@@ -97,8 +97,8 @@ const routeName = (path: string) => path.split("/").map((w) => (!w ? w : KNOWN_W
 async function writeAudit(c: Ctx, phase: "request" | "result", status: number | null): Promise<number> {
   const eid = c.eventId ?? "platform"; const { key, scope } = await auditKey(c, eid); const h = c.req.headers;
   const everything = { ip: c.ip, device: c.deviceId || null, browserSession: c.bsid || null, browserCookie: c.bid || c.newBid || null, ua: (h.get("user-agent") ?? "").slice(0, 300), acceptLanguage: (h.get("accept-language") ?? "").slice(0, 120), referer: (h.get("referer") ?? "").slice(0, 200), secChUa: (h.get("sec-ch-ua") ?? "").slice(0, 200), secChUaPlatform: (h.get("sec-ch-ua-platform") ?? "").slice(0, 40), secChUaMobile: (h.get("sec-ch-ua-mobile") ?? "").slice(0, 8), client: c.client, network: c.cf, forwardedFor: (h.get("x-forwarded-for") ?? "").slice(0, 200) };
-  const erased = key === null; // an event whose key is destroyed keeps only the masked route, the method, the kind of actor and the time
-  const ct = key === null ? "" : await aesEncrypt(key, JSON.stringify(everything), "audit|" + eid);
+  const erased = key === null || (c.req.method === "POST" && /\/crypto-shred$/.test(c.url.pathname)); /* the shred call itself is written without client data from the start */ // an event whose key is destroyed keeps only the masked route, the method, the kind of actor and the time
+  const ct = erased || key === null ? "" : await aesEncrypt(key, JSON.stringify(everything), "audit|" + eid);
   const bidNow = erased ? "" : c.bid || c.newBid || "";
   const r = await c.db.prepare("INSERT INTO access_audit(at_ms,event_id,phase,ref_id,method,route,actor_kind,actor_ref,status,log_seq,ct,ip_idx,dev_idx,key_scope,bsid_idx,bid_idx) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING id")
     .bind(c.now, eid, phase, phase === "result" ? c.auditId ?? null : null, c.req.method, routeName(c.url.pathname), c.actor?.kind ?? "anon", erased ? null : c.actor?.ref ?? null, status, phase === "result" ? c.lastSeq ?? null : null, ct, erased ? "-" : (await pepperHash(c.env, "ip", c.ip)).slice(0, 24), erased ? "-" : (await pepperHash(c.env, "dev", c.deviceId || "none")).slice(0, 24), scope,
@@ -121,10 +121,11 @@ function pickCf(req: Request): Record<string, string | number> | null {
 const maskIp = (ip: string) => (ip.includes(":") ? ip.split(":").slice(0, 2).join(":") + ":*" : ip.split(".").slice(0, 2).join(".") + ".*.*");
 async function readAudit(c: Ctx, eid: string, full: boolean): Promise<any[]> {
   const rows = (await c.db.prepare("SELECT * FROM access_audit WHERE event_id=? AND phase='result' ORDER BY id DESC LIMIT 500").bind(eid).all<any>()).results;
-  const out = [];
+  const out = []; const erasedEv = eid !== "platform" && (await eventKey(c, eid).then(() => false).catch(() => true));
   for (const r of rows) {
     let d: any = null;
     try { if (!r.ct) throw 0; if (r.key_scope !== "event" && eid !== "platform") throw 0; const k = r.key_scope === "event" ? await eventKey(c, eid) : await deriveKey32(c.env.MASTER_SECRET, "platform-audit"); d = JSON.parse(await aesDecrypt(k, r.ct, "audit|" + eid)); } catch { /* erased */ }
+    if (erasedEv) { out.push({ id: r.id, at: r.at_ms, method: r.method, route: r.route, actor: r.actor_kind, status: r.status, logSeq: r.log_seq, erased: true }); continue; } // an erased event shows no fingerprints and no person id (audit AM)
     out.push({ id: r.id, at: r.at_ms, method: r.method, route: r.route, actor: r.actor_kind, ref: r.actor_ref, status: r.status, logSeq: r.log_seq, ...(d ? (full ? { ip: d.ip, device: d.device, userAgent: d.ua } : { ip: maskIp(d.ip), device: String(d.device ?? "").slice(0, 6) + "...", userAgent: String(d.ua).split(/[ /]/)[0] }) : { erased: true }), ipFingerprint: r.ip_idx.slice(0, 8), deviceFingerprint: r.dev_idx.slice(0, 8) });
   }
   return out;
@@ -768,7 +769,7 @@ route("POST", "/api/pay/link/:token/test-pay", async (c, m) => {
 route("POST", "/api/events/:id/options/override", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "edit_setup"); const st = await tx.st(); const key = str(c.body.key, "key", 2, 60);
   if (typeof c.body.value !== "boolean") throw err(400, "bad_value", "value must be yes or no."); const declaration = pstr(c.body.declaration, "declaration", 10, 400);
-  const lock = st.rules?.locked[key]; if (!lock) throw err(409, "not_locked", "The law pack does not lock that option, so you can change it normally.");
+  const lock = st.rules && Object.prototype.hasOwnProperty.call(st.rules.locked, key) ? st.rules.locked[key] : undefined; if (!lock) throw err(409, "not_locked", "The law pack does not lock that option, so you can change it normally.");
   if (st.status === "live" || [...st.points.values()].some((x) => x.state !== "pending")) throw err(403, "frozen", "This cannot change once the event has started.");
   await tx.add("option_overridden", ENTRY_ACTOR(st, pid), { key, value: c.body.value, declaration, lawReason: lock.reason } as any, (seq) => [c.db.prepare("INSERT INTO event_options(event_id,key,value,locked,locked_reason,rev,log_seq) VALUES(?,?,?,0,NULL,?,?)").bind(tx.eid, key, c.body.value ? 1 : 0, 1000 + st.overrides.length, seq)]);
   await tx.commit(); return json({ ok: true, shownOnReport: true, message: "Recorded. The report will show what the law pack said and your declaration." });
@@ -793,7 +794,7 @@ route("POST", "/api/events/:id/officials", async (c, m) => {
   if (given && !st.officials.has(given)) throw err(404, "no_official", "No such entry."); if (!given && st.officials.size >= 60) throw err(400, "too_many", "That is enough entries (60).");
   const id = given || newId("of_", 6);
   // DEC-P06-001: the Organizer's edit form shows masked names. If the form sends back the masked form unchanged, keep the real name.
-  const typedName = str(c.body.name, "name", 2, 120); const prevName = given ? st.officials.get(given)?.name : undefined;
+  const typedName = pstr(c.body.name, "name", 2, 120); const prevName = given ? st.officials.get(given)?.name : undefined;
   const entry = { id, group, groupLabel: popt(c.body.groupLabel, "groupLabel", 100) ?? "", name: prevName && typedName === maskName(prevName) ? prevName : typedName,designation: popt(c.body.designation, "designation", 160) ?? "", authority: popt(c.body.authority, "authority", 200) ?? "", note: popt(c.body.note, "note", 300) ?? "" };
   await tx.add("official_set", ENTRY_ACTOR(st, pid), entry as any); await tx.commit(); return json({ ok: true, id, count: (await tx.st()).officials.size }, given ? 200 : 201);
 });
@@ -1085,7 +1086,7 @@ route("POST", "/api/events/:id/crypto-shred", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "erase_data"); const st = await tx.st(); // organizer only, also after the event closed
   await tx.add("key_destroyed", ENTRY_ACTOR(st, pid), { by: pid });
   await tx.commit([c.db.prepare("UPDATE event_keys SET wrapped_key=NULL, destroyed_ms=? WHERE event_id=?").bind(c.now, tx.eid)]);
-  return json({ ok: true, note: "The private details can no longer be read. The public record is unchanged. What is kept about the requests made for this event is only the address route, the method, the kind of person and the time of each one: no address, device, browser or place." });
+  return json({ ok: true, note: "The private details can no longer be read. The public record is unchanged. What remains about earlier requests is the masked route, method, kind of person, status and time of each one, plus one-way fingerprints that cannot be turned back into an address or device." });
 });
 
 // ------------------------------------------------------------------------------------------------ payment (TEST mode only in this build)
@@ -1566,7 +1567,8 @@ async function flatEvidence(c: Ctx, tx: Tx, flatNo: string, full: boolean) {
   void key;
   const view = (d: any) => (!d ? { erased: true } : full ? d : { ip: maskIp(d.ip), device: String(d.device ?? "").slice(0, 6) + "...", browserSession: d.browserSession ? String(d.browserSession).slice(0, 4) + "..." : null, browser: String(d.ua ?? "").split(/[ /]/)[0], country: d.network?.country ?? null });
   const activity = []; const byLogSeq = new Map<number, any>();
-  for (const r of rows) { const a = { id: r.id, atMs: r.at_ms, method: r.method, route: r.route, actor: r.actor_kind, status: r.status, logSeq: r.log_seq, ipFingerprint: r.ip_idx.slice(0, 8), deviceFingerprint: r.dev_idx.slice(0, 8), browserSessionFingerprint: r.bsid_idx?.slice(0, 8) ?? null, browserCookieFingerprint: r.bid_idx?.slice(0, 8) ?? null, ...view(await decode(r)) }; activity.push(a); if (r.log_seq && r.route === "/api/vote/cast" && r.status === 201) byLogSeq.set(r.log_seq, a); }
+  const erasedEv = await eventKey(c, eid).then(() => false).catch(() => true);
+  for (const r of rows) { const a = erasedEv ? { id: r.id, atMs: r.at_ms, method: r.method, route: r.route, actor: r.actor_kind, status: r.status, logSeq: r.log_seq, erased: true } : { id: r.id, atMs: r.at_ms, method: r.method, route: r.route, actor: r.actor_kind, status: r.status, logSeq: r.log_seq, ipFingerprint: r.ip_idx.slice(0, 8), deviceFingerprint: r.dev_idx.slice(0, 8), browserSessionFingerprint: r.bsid_idx?.slice(0, 8) ?? null, browserCookieFingerprint: r.bid_idx?.slice(0, 8) ?? null, ...view(await decode(r)) }; activity.push(a); if (r.log_seq && r.route === "/api/vote/cast" && r.status === 201) byLogSeq.set(r.log_seq, a); }
   const journey = journeyFor(st, flatNo, c.now);
   const voted = ledger.map((l) => { const p = st.points.get(l.point_id)!; return { pointId: l.point_id, number: p?.def.number, title: p?.def.title, secret: !!p?.def.secret, votedMs: l.voted_ms, channel: l.channel, kind: l.kind, logSeq: l.log_seq, castRequest: byLogSeq.get(l.log_seq) ?? null, choice: p && !p.def.secret ? (st.ledger.get(l.point_id)?.get(flatNo)?.choices ?? null) : "secret ballot: never recorded with the person" }; });
   const sh = (h: string | null) => (h ? h.slice(0, 8) : null);
@@ -1788,7 +1790,7 @@ export async function handle(req: Request, env: Env, now = Date.now(), ctx?: { w
     if (!hit) throw err(404, "not_found", "Not found.");
     // 0.3.9: fail closed. Without PEPPER, MASTER_SECRET, SIGNING_KEY and INTERNAL_SECRET every route that needs them answers 503 (names are logged, never values).
     if (!/^\/api\/(health|terms|schema|packs)(\/|$)/.test(url.pathname)) { const miss = missingSecrets(env); if (miss.length) { console.error("townhall: missing secrets: " + miss.join(",")); throw err(503, "not_configured", "This service is not available right now. Please try again later."); } if (env.TEST_MODE === "1" && (env.RESEND_API_KEY || !isLocalHost(url.hostname) || (!!env.PUBLIC_ORIGIN && !isLocalHost((() => { try { return new URL(env.PUBLIC_ORIGIN!).hostname; } catch { return "bad.invalid"; } })())))) { console.error("townhall: TEST_MODE is on together with a real mail provider: refusing to run"); throw err(503, "not_configured", "This service is not available right now. Please try again later."); } }
-    const body = await readBody(req, url.pathname.endsWith("/roll/import") ? 9_000_000 : url.pathname.endsWith("/evidence") ? 400_000 : url.pathname.endsWith("/attendance/photo") && /^Bearer\s+[A-Za-z0-9._~+\/=-]{16,}$/.test(req.headers.get("authorization") ?? "") ? 600_000 : 65_536);
+    const body = await readBody(req, url.pathname.endsWith("/roll/import") ? 9_000_000 : url.pathname.endsWith("/attendance/photo") && /^Bearer\s+[A-Za-z0-9._~+\/=-]{16,}$/.test(req.headers.get("authorization") ?? "") ? 600_000 : 65_536);
     const dev = req.headers.get("x-device-id") ?? (url.pathname === "/api/pay/webhook" && req.headers.get("x-razorpay-signature") ? "razorpay-forwarder-0001" : ""); // the webhook is HMAC-signed and has no browser: it needs no device id from the forwarder
     const c: Ctx = { req, env, db: env.DB, now, url, ip: (req.headers.get("cf-connecting-ip") ?? "local").slice(0, 64), body, deviceId: DEVICE_RE.test(dev) ? dev : "", bsid: /^[A-Za-z0-9_-]{8,64}$/.test(req.headers.get("x-browser-session") ?? "") ? req.headers.get("x-browser-session")! : "", bid: /(?:^|;\s*)tw_bid=([0-9a-f]{32})/.exec(req.headers.get("cookie") ?? "")?.[1] ?? "", client: sanitizeClient(req.headers.get("x-client-info")), cf: pickCf(req) };
     if (ctx) c.wait = (p) => ctx.waitUntil(p);

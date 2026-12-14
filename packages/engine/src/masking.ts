@@ -58,7 +58,7 @@ const HEXID = /(?<![A-Za-z0-9_-])(?=[0-9a-fA-F_-]*[a-fA-F])[0-9a-fA-F_-]{11,}(?!
 /** audit AJ: before any scan, every Unicode decimal digit (Devanagari, Arabic-Indic, fullwidth ...) becomes its ASCII digit and invisible format characters (zero-width, bidi marks, soft hyphen, BOM) are removed, so a number cannot hide behind other digits or invisible characters. */
 const isNd = (cp: number) => cp >= 0 && /^\p{Nd}$/u.test(String.fromCodePoint(cp));
 export function foldText(s: string): string {
-  return s.normalize("NFD").replace(/\p{M}/gu, "").replace(/[\p{Pd}\u2212\uFE63\uFF0D\u2011\u00B7\u2022]/gu, "-").replace(/\\/g, "/").replace(/\p{Zs}/gu, " ").replace(/\uFF20/g, "@").replace(/\uFF0E/g, ".").replace(/[\p{Cf}\u200B-\u200F\u2060\uFEFF\u00AD]/gu, "").replace(/\p{Nd}/gu, (ch) => { const cp = ch.codePointAt(0)!; let n = 0; while (isNd(cp - 1 - n)) n++; return String(n % 10); });
+  return s.normalize("NFD").replace(/\p{M}/gu, "").replace(/[\p{Pd}\u2212\uFE63\uFF0D\u2011\u00B7\u2022\u30FB]/gu, "-").replace(/\\/g, "/").replace(/\p{Zs}/gu, " ").replace(/\uFF20/g, "@").replace(/\uFF0E/g, ".").replace(/[\p{Cf}\u200B-\u200F\u2060\uFEFF\u00AD]/gu, "").replace(/\p{Nd}/gu, (ch) => { const cp = ch.codePointAt(0)!; let n = 0; while (isNd(cp - 1 - n)) n++; return String(n % 10); });
 }
 export function scanPublic(text: string, opt: ScanOptions = {}): ScanFinding[] {
   const out: ScanFinding[] = [];
@@ -74,12 +74,16 @@ export function scanPublic(text: string, opt: ScanOptions = {}): ScanFinding[] {
   // audit AE2: numbers typed with odd spacing or brackets ("9876 543210", "(98765) 43210", "98 76 54 32 10"). After the strips above, a run of digits joined by spaces, hyphens, dots or brackets is a phone number when it holds exactly 10 digits (or 11 with a leading 0, 12 with 91, 13 with 091), unless it is a date such as 2026-12-14. Runs without a separator were already judged by the patterns above.
   const seen = new Set(out.filter((f) => f.kind === "phone").map((f) => f.sample.replace(/\D/g, "")));
   for (const m of strippedHex.matchAll(SPACED_NUMBER)) { const s = m[0]; if (!/[\s()./-]/.test(s)) continue; const d = s.replace(/\D/g, ""); const core = d.length === 10 ? d : d.length === 11 && d[0] === "0" ? d.slice(1) : d.length === 12 && d.startsWith("91") ? d.slice(2) : d.length === 13 && d.startsWith("091") ? d.slice(3) : d.length === 14 && d.startsWith("0091") ? d.slice(4) : ""; const ok = /^[6-9]\d{9}$/.test(core); /* an Indian mobile number starts with 6, 7, 8 or 9: 12-2026-0045 or flat 1201-1202-12 are not phone numbers */ if (ok && !seen.has(d)) { out.push({ kind: "phone", sample: s }); seen.add(d); } }
-  // audit AJ: addresses written to dodge the scan ("raman @ example . com", "raman(at)example.com", "raman [at] example [dot] com")
-  const mailText = t.replace(/\s*[\[({]\s*(?:at|@)\s*[\])}]\s*/gi, "@").replace(/\s*[\[({]\s*dot\s*[\])}]\s*/gi, ".").replace(/\b([A-Za-z0-9.]+)[_-]at[_-]([A-Za-z0-9]+)(?:[_-]dot)?[_-](com|in|org|net|co|edu|gov|info)\b/gi, "$1@$2.$3").replace(/\s*@\s*/g, "@").replace(/(?<=@[A-Za-z0-9-]+)\s+\.\s+(?=(?:com|in|org|net|co|edu|gov|io)\b)/gi, ".");
-  for (const m of t.matchAll(/\b([A-Za-z0-9._-]+)\s+at\s+([A-Za-z0-9-]+)\s+dot\s+(com|in|org|net|co|edu|gov|io)\b/gi)) out.push({ kind: "email", sample: m[0] });
+  // audit AJ/AM: addresses written to dodge the scan. A space or a comma next to the dot of a domain belongs to the address when the ending is a known LOWERCASE one (a sentence that ends in a dot before a capitalised word, "Hall. In the evening", is not a domain).
   const TLD = "(?:com|in|org|net|co|edu|gov|io)";
-  for (const re of [new RegExp("(?<![A-Za-z0-9._%+-])[A-Za-z0-9][A-Za-z0-9._-]+\\s+at\\s+[A-Za-z0-9-]{2,}\\." + TLD + "\\b", "gi"), new RegExp("(?<![A-Za-z0-9._%+-])[A-Za-z0-9][A-Za-z0-9.]+_at_[A-Za-z0-9-]{2,}\\." + TLD + "\\b", "gi"), new RegExp("[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\\s+dot\\s+" + TLD + "\\b", "gi")]) for (const m of t.matchAll(re)) out.push({ kind: "email", sample: m[0] });
+  const mailText = t.replace(/\s*[\[({]\s*(?:at|@)\s*[\])}]\s*/gi, "@").replace(/\s*[\[({]\s*dot\s*[\])}]\s*/gi, ".")
+    .replace(new RegExp("(?<![A-Za-z0-9])([A-Za-z0-9._-]+?)[_-]at[_-]([A-Za-z0-9]+)(?:[_-]dot[_-]|[_.-])(" + TLD + ")\\b", "g"), "$1@$2.$3")
+    .replace(new RegExp("(?<![A-Za-z0-9._%+-])([A-Za-z0-9][A-Za-z0-9._-]+)\\s+at\\s+([A-Za-z0-9-]{2,})(?:\\.|\\s+\\.\\s*|\\s*\\.\\s+|,|\\s+dot\\s+)(" + TLD + ")\\b", "g"), "$1@$2.$3")
+    .replace(/\s*@\s*/g, "@")
+    .replace(new RegExp("(?<=@[A-Za-z0-9-]+)(?:\\s+\\.\\s*|\\s*\\.\\s+|,|\\s+dot\\s+)(?=" + TLD + "\\b)", "g"), ".");
   if (mailText !== t) for (const m of mailText.matchAll(/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z]{2,})+/g)) if (!t.includes(m[0])) out.push({ kind: "email", sample: m[0] });
+  // a number joined to a word by an underscore ("Mobile_9876543210") is still a number
+  for (const m of t.matchAll(/(?<=_)[6-9]\d{9}(?![A-Za-z0-9])|(?<![A-Za-z0-9])[6-9]\d{9}(?=_)/g)) out.push({ kind: "phone", sample: m[0] });
   const low = text.toLowerCase(); /* names are matched as typed (folding them would make a short name such as "neha" match inside random text) */
   for (const f of opt.forbidden ?? []) if (f && low.includes(f.toLowerCase())) out.push({ kind: "forbidden", sample: f });
   return out;

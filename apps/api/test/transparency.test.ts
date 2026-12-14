@@ -20,7 +20,7 @@ describe("one universal masking rule", () => {
     for (const p of [ORG, HOSTP, OFFP]) for (const secret of [p.email, p.phone, p.name, ...p.name.split(" ")]) expect(everything).not.toContain(secret);
     expect(page).toContain("Raj****** Aga******"); expect(page).toContain("Neh****** Gup******"); expect(page).toContain("Sun****** Ver******");
     expect(page).toContain("********rwal@*****.com");
-    expect(scanForTest(page, { allow: ["REG/2020/118"], forbidden: PRIVATE })).toEqual([]);
+    expect(scanForTest(page, { ignoreStrings: ["REG/2020/118"], forbidden: PRIVATE })).toEqual([]);
   });
   test("a flat holder is hidden the same way: Mee****** Kri******, ********hnan@*****.com, ******5678", async () => {
     const h = await H.make(); const e = await newEvent(h); await ok(h.call("PUT", `/api/events/${e.eid}/roll`, { flats: flatsOf(2) }, e.org));

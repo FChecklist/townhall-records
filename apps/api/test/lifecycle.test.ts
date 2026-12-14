@@ -44,7 +44,7 @@ describe("a whole event through the API", () => {
     expect(model.points[0]!.tally!.options.find((o) => o.option === "yes")!.count).toBe(4);
     expect(model.attendance.line).toContain("recorded by 1");
     // the same page, public, with private details never in it
-    expect(scanForTest(rep.text, { allow: ["REG/2020/118", ...STAFF_PUBLIC], forbidden: PRIVATE })).toEqual([]);
+    expect(scanForTest(rep.text, { ignoreStrings: ["REG/2020/118", ...STAFF_PUBLIC], forbidden: PRIVATE })).toEqual([]);
     expect(h.count("SELECT COUNT(*) c FROM reports")).toBe(1);
     void HOSTP; void newEvent; void ORG; void extractData;
   });

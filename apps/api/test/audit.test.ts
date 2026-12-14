@@ -113,7 +113,7 @@ describe("every action: IP address + device ID, audited before it is processed",
     // public output never shows an IP address or a device id
     for (const p of [`/api/r/${e.eid}`, `/api/events/${e.eid}/log`, `/api/r/${e.eid}/data`, `/api/events/${e.eid}`]) {
       const t = (await h.call("GET", p)).text;
-      expect(scanForTest(t, { allow: ["R1", ...STAFF_PUBLIC], forbidden: [DEVICE, "9.9.9."] })).toEqual([]);
+      expect(scanForTest(t, { ignoreStrings: ["R1", ...STAFF_PUBLIC], forbidden: [DEVICE, "9.9.9."] })).toEqual([]);
     }
   });
   test("what the Organizer sees is SHORTENED; what the owner sees is FULL, needs a reason, and the viewing is on the public page", async () => {
