@@ -101,7 +101,7 @@ export async function renderReportPdf(data: EmbeddedData, seal: Seal | null, opt
   d.row(["", "Day", "Date", "Time", "Place"], [105, 70, 100, 50, 168], { font: "F2" });
   for (const k of MILESTONE_KEYS) { const x = m.schedule[k], p = dayParts(x.atMs, m.timezone); d.row([milestoneLabel(m.kind, k), p.day, p.date, p.time, x.place], [105, 70, 100, 50, 168]); }
   d.h("3. People and who appointed whom");
-  for (const p of m.people) d.row([p.pid, p.maskedName, p.roles.join(" + ").replace(/_/g, " "), p.label ?? "", p.verified ? "e-mail verified" : "not verified"], [112, 100, 120, 70, 88], { font: "F1", size: 8 });
+  for (const p of m.people) d.row([p.pid, p.maskedName, p.roles.join(" + ").replace(/_/g, " "), p.label ?? "", p.verified ? "email verified" : "not verified"], [112, 100, 120, 70, 88], { font: "F1", size: 8 });
   d.h("4. Attendance and quorum");
   d.text(m.attendance.line, { font: "F2" });
   d.text(checkinNote(m.attendance.line), { size: 8.5 });

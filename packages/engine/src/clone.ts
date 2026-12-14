@@ -1,7 +1,7 @@
 // Clone-from-event (Amendment A5). Whitelist copy: only fields named here ever leave the source event.
 // Copied: society name/address/registration number, pack and chosen options/rules, flat list with weights, agenda structure, designation labels.
 // Also copied (owner directive 2026-10-24, "recreate from old data"): candidate names and ballot design of each point, the optional committee / officer entries, the society's own rules and the declarations for overridden options.
-// NEVER copied: e-mail addresses, phone numbers, names (unless the verified Organizer or a Host asks for the private roll), passcodes, images, votes, attendance, payments, dates, the people/roles themselves.
+// NEVER copied: email addresses, phone numbers, names (unless the verified Organizer or a Host asks for the private roll), passcodes, images, votes, attendance, payments, dates, the people/roles themselves.
 import type { Json } from "./canonical";
 import type { EventState } from "./replay";
 

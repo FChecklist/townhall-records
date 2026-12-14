@@ -5,16 +5,16 @@ import { buildReportModel } from "../src/model";
 
 const NOW = 1_790_000_000_000;
 
-describe("roles and e-mail verification (A1, A3)", () => {
+describe("roles and email verification (A1, A3)", () => {
   test("ORGANIZER CANNOT BE THE ONLY UNVERIFIED PERSON ACTING: an unverified lone organizer cannot do anything, not even pay", async () => {
-    const s = await Scenario.create(); s.entries.splice(3); // created, rules, organizer appointed — e-mail NOT verified
+    const s = await Scenario.create(); s.entries.splice(3); // created, rules, organizer appointed — email NOT verified
     const st = await s.state();
     for (const a of ["edit_setup", "pay", "publish_agenda", "start", "mark_attendance", "issue_voter_code", "close_event"] as const) {
       const d = canDo(st, ORG.pid, a, { pointId: "pt_1" });
       expect(d).toMatchObject({ ok: false, code: "email_not_verified" });
     }
   });
-  test("an unverified appointee (Host or Officer) cannot act either, until their own e-mail is verified", async () => {
+  test("an unverified appointee (Host or Officer) cannot act either, until their own email is verified", async () => {
     const s = await Scenario.create(); await s.appoint(HOST, "host", ORG.pid, false);
     expect(canDo(await s.state(), HOST.pid, "edit_setup")).toMatchObject({ ok: false, code: "email_not_verified" });
     await s.add("email_verified", { pid: HOST.pid, role: "host" }, { pid: HOST.pid });

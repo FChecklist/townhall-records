@@ -9,7 +9,7 @@ export interface SignoffRequest {
   title: string;
   docFingerprint: string; // SHA-256 hex of the document
   threshold: number; // N
-  signers: string[]; // M people, normalised e-mail IDs
+  signers: string[]; // M people, normalised email IDs
   createdAt: string; // ISO time
   status: RequestStatus;
   headHash: string; // hash of the newest row (or genesis hash)

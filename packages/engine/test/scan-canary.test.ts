@@ -1,4 +1,4 @@
-// Proves the privacy scans are not vacuous: every secret (full name, first name, surname of all three people, plus e-mails and phones where the output can carry them) is PLANTED into each output kind the scans read, and the very same scan call must report it. A scan blinded by an encoding step (e.g. the PDF writer turning letters above U+00FF into "?") fails here.
+// Proves the privacy scans are not vacuous: every secret (full name, first name, surname of all three people, plus emails and phones where the output can carry them) is PLANTED into each output kind the scans read, and the very same scan call must report it. A scan blinded by an encoding step (e.g. the PDF writer turning letters above U+00FF into "?") fails here.
 import { describe, expect, test } from "bun:test";
 import { buildReportModel, extractData, extractSeal } from "../src/model";
 import { renderReportHtml, sealReport } from "../src/render";
@@ -71,7 +71,7 @@ describe("the scans can see a leak in every output they read", () => {
       expect([secret, dump.toLowerCase().includes(secret.toLowerCase())]).toEqual([secret, true]); // the exact check log-report.test.ts uses on the clone
     }
   });
-  test("an e-mail or phone cannot be written into a log entry at all (the append guard refuses it)", async () => {
+  test("an email or phone cannot be written into a log entry at all (the append guard refuses it)", async () => {
     const s = await Scenario.create();
     for (const secret of [ORG.email, HOST.phone]) await expect(s.addPoint("pt_x", "9", { title: secret })).rejects.toThrow();
   });

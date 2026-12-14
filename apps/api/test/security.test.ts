@@ -138,7 +138,7 @@ describe("voting rules through the API", () => {
 });
 
 describe("roles", () => {
-  test("nobody acts without verifying their e-mail: no token, no staff action (organizer included)", async () => {
+  test("nobody acts without verifying their email: no token, no staff action (organizer included)", async () => {
     const h = await H.make();
     const r = await h.call("POST", "/api/events", { kind: "meeting", eventType: "agm", title: "AGM", venue: "Hall", scheduledMs: h.now + 9 * DAY, packId: "in-up-aoa", society: { name: "Sky Heights", address: "Addr 1", registrationNo: "R1", kind: "AOA" }, organizer: ORG, turnstile: "test-ok" });
     expect(r.status).toBe(201);
@@ -146,7 +146,7 @@ describe("roles", () => {
     // a guessed token is not a session
     expect((await h.call("POST", `/api/events/${r.body.eventId}/pay`, {}, "0".repeat(64))).status).toBe(401);
   });
-  test("an appointed Host cannot act until THEIR e-mail is verified (and the log says who appointed them)", async () => {
+  test("an appointed Host cannot act until THEIR email is verified (and the log says who appointed them)", async () => {
     const h = await H.make(); const e = await setup(h);
     const r = await h.call("POST", `/api/events/${e.eid}/people`, { name: HOSTP.name, email: HOSTP.email, phone: HOSTP.phone, role: "host" }, e.org);
     expect(r.status).toBe(201);
@@ -272,7 +272,7 @@ async function superLogin(h: H): Promise<string> {
 }
 
 describe("privacy: nothing personal in public output", () => {
-  test("PUBLIC REPORT, event view, log, template and receipts contain no full e-mail, phone number or name; public tables hold masked values only", async () => {
+  test("PUBLIC REPORT, event view, log, template and receipts contain no full email, phone number or name; public tables hold masked values only", async () => {
     const h = await H.make(); const e = await liveEvent(h, { secret: true });
     await appointVerified(h, e, HOSTP, "host");
     const v = await e.voter("A-101"); await h.call("POST", "/api/vote/cast", { pointId: e.pointId, choices: ["yes"] }, v.token);
@@ -286,7 +286,7 @@ describe("privacy: nothing personal in public output", () => {
     for (const t of publicTables) expect(scanForTest(JSON.stringify(h.raw.query(`SELECT * FROM ${t}`).all()), { ignoreStrings: ["REG/2020/118", ...STAFF_PUBLIC], forbidden: PRIVATE })).toEqual([]);
     expect((h.raw.query("SELECT masked_email FROM people LIMIT 1").get() as any).masked_email).toBe(maskEmail(ORG.email));
   });
-  test("the private store is encrypted: no plaintext e-mail in private_contacts; contacts readable only by verified staff, and each read is logged", async () => {
+  test("the private store is encrypted: no plaintext email in private_contacts; contacts readable only by verified staff, and each read is logged", async () => {
     const h = await H.make(); const e = await liveEvent(h);
     expect(JSON.stringify(h.raw.query("SELECT * FROM private_contacts").all())).not.toContain("example.com");
     expect(JSON.stringify(h.raw.query("SELECT * FROM private_evidence").all())).not.toContain("Owner");
@@ -304,7 +304,7 @@ describe("privacy: nothing personal in public output", () => {
     expect((await h.call("GET", `/api/r/${e.eid}`)).text).toBe(before);
     expect(h.count("SELECT COUNT(*) c FROM private_contacts")).toBeGreaterThan(0); // ciphertext rows stay (append-only), unreadable
   });
-  test("text with a phone number or e-mail typed into a public field is refused instead of published", async () => {
+  test("text with a phone number or email typed into a public field is refused instead of published", async () => {
     const h = await H.make(); const e = await setup(h);
     const r = await h.call("POST", `/api/events/${e.eid}/points`, { kind: "discussion", title: "Call 9876543210 for details" }, e.org);
     expect(r.status).toBe(400); expect(r.body.error).toBe("text_has_contact");
@@ -425,7 +425,7 @@ describe("platform: payments, mail quota, abuse limits, super console", () => {
     for (let i = 0; i < 5; i++) expect((await mk("6.6.6.6", "test-ok")).status).toBe(201);
     expect((await mk("6.6.6.6", "test-ok")).status).toBe(429);
   });
-  test("SUPER CONSOLE: sign-in by e-mail code; read-only overview; suspend only a future event; every action is in the event's own log; no edit routes exist", async () => {
+  test("SUPER CONSOLE: sign-in by email code; read-only overview; suspend only a future event; every action is in the event's own log; no edit routes exist", async () => {
     const h = await H.make(); const future = await setup(h); const live = await liveEvent(h);
     expect((await h.call("GET", "/api/super/overview")).status).toBe(401);
     expect((await h.call("GET", "/api/super/overview", undefined, future.org)).status).toBe(401); // an Organizer token is not a console token

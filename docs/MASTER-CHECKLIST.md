@@ -121,7 +121,7 @@ Evidence: tests live in `apps/api/test/*.test.ts` and `packages/engine/test/*.te
 - [x] data minimisation: no addresses of people, no ID numbers, optional photo and location only on consent
 - [x] encryption: each person's contact under its own key, each flat's photo and attendee name under its own key, all wrapped under the event key, wrapped under the master secret (`transparency`)
 - [x] erasure of ONE person or flat by destroying their key, also after publication; the public record keeps verifying (`transparency`)
-- [x] erasure of everything private by destroying the event key; [x] automatic after the retention period (default 365 days, never shorter than the pack's record-keeping period) [~] retention job written; its test is pending (see section R)
+- [x] erasure of everything private by destroying the event key; [ ] automatic erasure after a retention period: built but OFF by default (setting RETENTION_SWEEP); private details are kept until erased on request
 - [x] subject rights: access (self and by Organizer with a reason), correction, withdrawal, erasure, grievance via signed-in route or public form; every step logged; requests are accepted after publication (`transparency`)
 - [x] consent: terms ticked once by everyone, as a signed log entry; photo needs consent; terms say what is public and what is hidden
 - [x] Grievance Officer: Rajat Agarwal (terms + `GET /api/privacy/officer`); processors and breach procedure written (`docs/GRIEVANCE-PROCESSORS-BREACH.md`)
@@ -150,7 +150,7 @@ Evidence: tests live in `apps/api/test/*.test.ts` and `packages/engine/test/*.te
 2. Switch on payments through IT Services (registration + one real payment); refunds none by decision.
 3. Real-device paper-ballot photos; real Excel-saved PDF for the flat list.
 4. Mutation checks for: team limits, photo, outcomes, postponement fees, own rules, officials, privacy, working view, ballot lock, retention.
-5. Retention job test; erase-photo test; recreate test with officials and own rules already passes, retention not.
+5. Retention job test (only relevant if RETENTION_SWEEP is switched on); erase-photo test; recreate test with officials and own rules already passes, retention not.
 6. New options from the law researchers' gap lists (section 6).
 7. Second research round for the NOT READ regimes; lawyer review of every pack.
 8. Correction of a holder's name; two-person rule for name changes after attendance; roll published and hash-locked before the meeting.

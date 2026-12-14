@@ -336,7 +336,7 @@ function teamTab(m) {
   const groups = new Map(); for (const o of m.officials) { if (!groups.has(o.groupLabel)) groups.set(o.groupLabel, []); groups.get(o.groupLabel).push(o); }
   return h("div", null,
     card(h("h3", null, t("People who run this event")), h("p", { class: "small muted" }, t("Names are hidden on purpose. The tree shows who appointed whom.")), m.tree.length ? h("ul", null, m.tree.map(node)) : h("p", { class: "muted" }, t("Nobody yet.")),
-      m.people.length ? table([t("Person (hidden)"), t("Role"), t("E-mail confirmed")], m.people.map((p) => [p.maskedName, p.roles.map(roleWord).join(" + ") + (p.label ? " · " + p.label : ""), p.verified ? t("Yes") : t("Not yet")]), "people") : null),
+      m.people.length ? table([t("Person (hidden)"), t("Role"), t("Email confirmed")], m.people.map((p) => [p.maskedName, p.roles.map(roleWord).join(" + ") + (p.label ? " · " + p.label : ""), p.verified ? t("Yes") : t("Not yet")]), "people") : null),
     card(h("h3", null, t("Committee, officers and observers")), groups.size ? [...groups.entries()].map(([g, list]) => h("div", null, h("h3", { style: "margin-top:14px" }, g), table([t("Name"), t("Designation"), t("Authority"), t("Present"), t("Published")], list.map((o) => [o.name, o.designation, o.authority, o.present ? t("Yes") + (o.mode ? " (" + o.mode + ")" : "") : t("No"), o.beforeStart ? t("Before the start") : t("After the start")])))) : h("p", { class: "muted" }, t("None were named for this event."))));
 }
 const TAB_FN = { overview: overviewTab, agenda: agendaTab, rules: rulesTab, attendance: attendanceTab, results: resultsTab, record: recordTab, team: teamTab };

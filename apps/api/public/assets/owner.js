@@ -4,18 +4,18 @@ const TOK = "super";
 const tok = () => store.get(TOK);
 const FUTURE = ["setup", "agenda_published"];
 
-// ---------------------------------------------------------------- sign-in by e-mail code
+// ---------------------------------------------------------------- sign-in by email code
 function signIn(note) {
   const box = h("div"); const code = h("input", { type: "text", inputmode: "numeric", autocomplete: "one-time-code", maxlength: 6, id: "o-code", "aria-label": t("6-digit code"), "data-test": "owner-code" });
-  const em = h("input", { type: "email", autocomplete: "email", id: "o-email", "aria-label": t("Owner e-mail address"), "data-test": "owner-email", placeholder: t("Owner e-mail address") });
-  const ask = h("button", { class: "btn", "data-test": "owner-request", onclick: () => busy(ask, async () => { try { await post("/api/super/request", { email: em.value.trim(), turnstile: await turnstileToken() }); mount(box, msg("ok", t("If this console is set up, a code was e-mailed to the owner."), t("It works once, for 15 minutes."))); code.focus(); } catch (e) { mount(box, errorBox(e)); } }) }, t("E-mail me a code"));
+  const em = h("input", { type: "email", autocomplete: "email", id: "o-email", "aria-label": t("Owner email address"), "data-test": "owner-email", placeholder: t("Owner email address") });
+  const ask = h("button", { class: "btn", "data-test": "owner-request", onclick: () => busy(ask, async () => { try { await post("/api/super/request", { email: em.value.trim(), turnstile: await turnstileToken() }); mount(box, msg("ok", t("If this console is set up, a code was emailed to the owner."), t("It works once, for 15 minutes."))); code.focus(); } catch (e) { mount(box, errorBox(e)); } }) }, t("Email me a code"));
   const go = h("button", { class: "btn gold", "data-test": "owner-verify", onclick: () => busy(go, async () => {
-    if (!/^\d{6}$/.test(code.value.trim())) { mount(box, msg("warn", t("Type the 6 digits from the e-mail."))); return; }
+    if (!/^\d{6}$/.test(code.value.trim())) { mount(box, msg("warn", t("Type the 6 digits from the email."))); return; }
     try { const r = await post("/api/super/verify", { code: code.value.trim(), turnstile: await turnstileToken() }); store.set(TOK, r.token); await home(); } catch (e) { mount(box, errorBox(e)); }
   }) }, t("Sign in"));
   mount(app(), h("div", { class: "card", style: "max-width:520px;margin:30px auto" }, h("h1", null, t("Owner console")), note,
-    h("p", { class: "muted" }, t("For the service owner only. We e-mail a 6-digit code to the owner's address.")),
-    field(t("Owner e-mail address"), em), h("div", null, ask), field(t("Code"), code), h("div", { style: "margin-top:14px" }, go), box));
+    h("p", { class: "muted" }, t("For the service owner only. We email a 6-digit code to the owner's address.")),
+    field(t("Owner email address"), em), h("div", null, ask), field(t("Code"), code), h("div", { style: "margin-top:14px" }, go), box));
 }
 
 // ---------------------------------------------------------------- the console
@@ -46,7 +46,7 @@ async function home() {
       stat(t("Payments"), payList.length, payList.filter((p) => p.state === "paid").length + t(" paid"), "k-payments"),
       stat(t("Release"), rel ? rel.version : "?", rel ? rel.date : null, "k-release")),
     h("div", { class: "grid g3" },
-      h("div", { class: "card" }, h("h3", null, t("E-mail today")), h("p", { "data-test": "mail-count" }, mailToday + " / " + (mail.dailyLimit ?? "?")),
+      h("div", { class: "card" }, h("h3", null, t("Email today")), h("p", { "data-test": "mail-count" }, mailToday + " / " + (mail.dailyLimit ?? "?")),
         mail.quotaReached ? h("span", { class: "badge bad", "data-test": "mail-quota" }, t("Daily limit reached. New codes will not be sent.")) : h("span", { class: "badge ok", "data-test": "mail-quota" }, t("Within the daily limit"))),
       h("div", { class: "card" }, h("h3", null, t("Health")), h("span", { class: o.health?.ok ? "badge ok" : "badge bad", "data-test": "health" }, o.health?.ok ? t("Running") : t("Problem")), " ", o.health?.testMode ? h("span", { class: "badge warn" }, t("Test mode")) : null,
         h("dl", { class: "kv", style: "margin-top:10px" }, ...Object.entries(o.storage || {}).flatMap(([k, v]) => [h("dt", null, k.replace(/_/g, " ")), h("dd", null, String(v))]))),

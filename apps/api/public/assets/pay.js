@@ -21,7 +21,7 @@ function summary(d) {
 }
 function frameOf(d, ...kids) {
   stopPoll();
-  mount(root, wwh(t("Anyone with this link: a treasurer, a committee member or a member"), t("Pay the fee for this event"), t("Give your name and e-mail, then pay"), t("The event cannot go ahead until the fee is paid")), summary(d),
+  mount(root, wwh(t("Anyone with this link: a treasurer, a committee member or a member"), t("Pay the fee for this event"), t("Give your name and email, then pay"), t("The event cannot go ahead until the fee is paid")), summary(d),
     d.paid ? null : stepBar([{ title: t("Your details"), state: S.step > 0 ? "done" : "cur" }, { title: t("Pay"), state: S.step > 0 ? "cur" : "todo" }, { title: t("Receipt"), state: "todo" }]), ...kids);
 }
 function stopPoll() { alive++; clearTimeout(timer); }
@@ -61,15 +61,15 @@ function payerStep() {
     for (const i of [name, mail]) i.classList.remove("err");
     const nm = name.value.trim(), em = mail.value.trim(); const bad = [];
     if (nm.length < 2) { name.classList.add("err"); bad.push(t("Type your name (at least 2 letters).")); }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { mail.classList.add("err"); bad.push(t("Type your e-mail correctly, for example name@example.com.")); }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { mail.classList.add("err"); bad.push(t("Type your email correctly.")); }
     if (bad.length) { mount(slot, msg("bad", bad[0], bad[1] || null, null)); return; }
     await busy(btn, async () => {
       try { await post(`/api/pay/link/${token}/payer`, { name: nm, email: em }); S.payer = { name: nm, email: em }; S.step = 1; payStep(); }
-      catch (e) { mount(slot, isNet(e) ? msg("warn", t("Not sent yet"), t("Your name and e-mail are kept on this screen. Check your connection and press the button again."), null) : errorBox(e, save)); }
+      catch (e) { mount(slot, isNet(e) ? msg("warn", t("Not sent yet"), t("Your name and email are kept on this screen. Check your connection and press the button again."), null) : errorBox(e, save)); }
     });
   }
   frameOf(d, S.verifyError ? errorBox(S.verifyError) : null, h("div", { class: "card" }, h("h3", null, t("Step 1: who is paying?")),
-    msg("info", t("Your name and e-mail are stored encrypted."), t("They are used only for your receipt. They are never shown on any public page."), null), field(t("Your name"), name), field(t("Your e-mail"), mail), btn, slot));
+    msg("info", t("Your name and email are stored encrypted."), t("They are used only for your receipt. They are never shown on any public page."), null), field(t("Your name"), name), field(t("Your email"), mail), btn, slot));
   startPoll();
 }
 function payStep() {

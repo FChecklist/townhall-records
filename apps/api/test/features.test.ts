@@ -1,4 +1,4 @@
-// Owner additions of 2026-10-23: prices by country, unique ids, ballot design, checkbox ballots, election formats, PDF for signature, e-mail of the report,
+// Owner additions of 2026-10-23: prices by country, unique ids, ballot design, checkbox ballots, election formats, PDF for signature, email of the report,
 // automatic publication within 120 seconds, and a published record that nobody can change.
 import { describe, expect, test } from "bun:test";
 import { scanForTest } from "../../../packages/engine/test/scan-helper";
@@ -153,7 +153,7 @@ describe("the final report as a PDF for the Returning Officer", () => {
     const rep = await h.call("GET", `/api/r/${e.eid}`); expect(t).not.toContain(extractSeal(rep.text)!.fileSha256); // 0.3.9: the public PDF is the masked public view and prints no sealed-file digest
     const found = scanForTest(t, { ignoreStrings: ["REG/2020/118", ...STAFF_PUBLIC], forbidden: PRIVATE }); expect(found.map((f) => f.kind + ":" + f.sample)).toEqual([]);
   });
-  test("the publish step answers with the report and the PDF; the Organizer is e-mailed the PDF automatically", async () => {
+  test("the publish step answers with the report and the PDF; the Organizer is emailed the PDF automatically", async () => {
     const h = await H.make(); const c = await closed(h);
     expect(c.closeRes.body.pdf).toBe(`/api/r/${c.eid}/pdf`);
     const mail = h.raw.query("SELECT * FROM mail_outbox WHERE to_addr=? AND subject LIKE 'Report:%'").all(ORG.email) as any[];
@@ -162,7 +162,7 @@ describe("the final report as a PDF for the Returning Officer", () => {
     expect(log.length).toBe(1); expect(log[0].recipients).toEqual([maskEmail(ORG.email)]); expect(JSON.stringify(log)).not.toContain(ORG.email);
     expect(log[0].pdfSha256).toMatch(/^[0-9a-f]{64}$/); expect(log[0].pdfSha256).not.toBe((await fetchPdf(h, c.eid)).sha); // the mailed PDF carries the seal; the public one is the masked view
   });
-  test("the Organizer can e-mail the same report to others (up to 10); others cannot; the log records who was mailed in masked form", async () => {
+  test("the Organizer can email the same report to others (up to 10); others cannot; the log records who was mailed in masked form", async () => {
     const h = await H.make(); const c = await closed(h);
     const ok = await h.call("POST", `/api/events/${c.eid}/report/email`, { to: ["returning.officer@example.com", "chair@example.com", "chair@example.com"] }, c.org); expect(ok.status).toBe(200); expect(ok.body.sent).toBe(2);
     expect(h.count("SELECT COUNT(*) c FROM mail_outbox WHERE to_addr IN ('returning.officer@example.com','chair@example.com')")).toBe(2);

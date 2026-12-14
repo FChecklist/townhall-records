@@ -226,7 +226,7 @@ route("POST", "/api/events", async (c) => {
   const b = c.body;
   await rateLimit(c, "create-ip", c.ip, 5, 3600); await rateLimit(c, "create-ip-d", c.ip, 10, 86400);
   await checkTurnstile(c, b.turnstile);
-  if (!(await mailQuotaLeft(c, "create"))) throw err(503, "mail_quota_reached", "We cannot send e-mail right now (daily limit reached). Please try again tomorrow.");
+  if (!(await mailQuotaLeft(c, "create"))) throw err(503, "mail_quota_reached", "We cannot send email right now (daily limit reached). Please try again tomorrow.");
   const kind = b.kind === "election" ? "election" : b.kind === "meeting" ? "meeting" : (() => { throw err(400, "bad_kind", "kind must be meeting or election."); })();
   const eventType = EVENT_TYPES.includes(b.eventType) ? (b.eventType as string) : (() => { throw err(400, "bad_event_type", "Unknown event type."); })();
   const o = b.organizer ?? {};
@@ -300,10 +300,10 @@ route("POST", "/api/events", async (c) => {
     stmts.push(...srcTx!.stmts); srcTx!.stmts = [];
   }
   await tx.commit(stmts);
-  // issue the e-mail passcode (organizer must verify before anything else, including payment)
+  // issue the email passcode (organizer must verify before anything else, including payment)
   try { await issueLogin(c, eid, pid, org.email, society.name, "create"); }
-  catch (e) { if (!(e instanceof ApiError)) throw e; return json({ eventId: eid, personId: pid, mailSent: false, next: "The event was created but the code could not be e-mailed. Ask for a new code on the sign-in page with your e-mail address." }, 201); } // the event exists, so the caller is told its id and the way back in (no orphan)
-  return json({ eventId: eid, personId: pid, next: "Enter the 6-digit code we e-mailed you." }, 201);
+  catch (e) { if (!(e instanceof ApiError)) throw e; return json({ eventId: eid, personId: pid, mailSent: false, next: "The event was created but the code could not be emailed. Ask for a new code on the sign-in page with your email address." }, 201); } // the event exists, so the caller is told its id and the way back in (no orphan)
+  return json({ eventId: eid, personId: pid, next: "Enter the 6-digit code we emailed you." }, 201);
 });
 async function eventKey2(c: Ctx, eid: string, stmts: D1Stmt[]): Promise<Bytes> {
   const key = crypto.getRandomValues(new Uint8Array(32));
@@ -314,7 +314,7 @@ const pointStmt = (c: Ctx, eid: string, pointId: string, p: any, rev: number, se
   c.db.prepare("INSERT INTO agenda_points(point_id,event_id,number,title,body,kind,options_json,max_choices,majority_class,secret,extra_json,rev,log_seq) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)").bind(pointId, eid, p.number, p.title, p.body, p.kind, JSON.stringify(p.options), p.maxChoices, p.majorityClass, p.secret ? 1 : 0, JSON.stringify({ labels: p.labels ?? {}, minChoices: p.minChoices ?? 1, format: p.format ?? null, seats: p.seats ?? [], topN: p.topN ?? null, design: p.design ?? null }), rev, seq);
 
 /**
- * B1 (owner decision, 2 Nov 2026): once the notice has gone out, a change of title or place is mailed to the flat holders who have an e-mail on the list, with the old and the new words,
+ * B1 (owner decision, 2 Nov 2026): once the notice has gone out, a change of title or place is mailed to the flat holders who have an email on the list, with the old and the new words,
  * so nobody turns up at the wrong place. Best effort: a mail problem (daily limit, provider down) never undoes the change; the counts come back to the Organizer.
  * Goes through sendMail, so with no provider configured the mails only land in the local outbox (nothing leaves the machine until the owner sets the mail sender).
  */
@@ -350,7 +350,7 @@ async function mailDetailsChanged(c: Ctx, eid: string, society: string, kind: st
   await work(); return out;
 }
 
-// ------------------------------------------------------------------------------------------------ e-mail passcode login
+// ------------------------------------------------------------------------------------------------ email passcode login
 /** The epoch of a subject (a person, a flat, the console). The break-glass route raises it, which starts every counter of that subject from zero. */
 const subjEpoch = async (c: Ctx, key: string) => key + "|e" + ((await kvGet(c, "epoch:" + key)) ?? "0");
 /** The GUESS counters also depend on a second epoch that the staff reset raises: a staff reset frees a locked person but never gives back the code-request budget. */
@@ -358,7 +358,7 @@ const guessEpoch = async (c: Ctx, key: string) => (await subjEpoch(c, key)) + "|
 /**
  * 0.3.9: every passcode check goes through TWO counters of wrong guesses that a new code does not reset.
  * Tier 1: per subject AND client (hashed IP), strict: only the client that keeps guessing is blocked, nobody else.
- * Tier 2: per subject over everybody, loose: when it trips the person is told by e-mail, and from then on only a code issued AFTER the trip can be tried (a new code by the e-mail link works); it never refuses a new code.
+ * Tier 2: per subject over everybody, loose: when it trips the person is told by email, and from then on only a code issued AFTER the trip can be tried (a new code by the email link works); it never refuses a new code.
  * A guess is reserved with one atomic upsert before the code is checked and given back only when the code was right.
  */
 /** The one-tap link token of a code: stored (hashed) when the code is issued, compared in constant time. */
@@ -377,7 +377,7 @@ type AlertWhy = "trip" | "burned";
 /** Runs a notification after the answer when the host allows it (waitUntil), otherwise before; a failure is never the caller's problem. */
 const defer = async (c: Ctx, fn: () => Promise<unknown>) => { const run = () => fn().catch((e) => console.error("townhall: notification failed: " + String((e as any)?.code ?? e).slice(0, 80))); if (c.wait) c.wait(new Promise((ok) => setTimeout(ok, 0)).then(run)); else await run(); }; // with a host context the work starts AFTER the answer has been returned
 async function guardedVerify(c: Ctx, kind: string, subjectKey: string, a: Parameters<typeof verifyPasscode>[0], o: { t1: number; t2: number; daily: number; alert?: (why: AlertWhy) => Promise<void> }) {
-  // 0.3.9 ROOT RULE: a guess is charged ONLY when it is made against a LIVE code (unused, unexpired, not locked). With no live code a guess cannot succeed, so it costs no budget anywhere and changes no state: a stranger who knows only public ids cannot lock anybody out of anything unless a live code exists, and then only for that code's life (the person asks for a new one, which needs the e-mail address).
+  // 0.3.9 ROOT RULE: a guess is charged ONLY when it is made against a LIVE code (unused, unexpired, not locked). With no live code a guess cannot succeed, so it costs no budget anywhere and changes no state: a stranger who knows only public ids cannot lock anybody out of anything unless a live code exists, and then only for that code's life (the person asks for a new one, which needs the email address).
   const rows0 = (await a.store.forSubject(a.eventId, a.purpose, a.subject)).filter((r) => !r.voidedMs); const live0 = rows0[rows0.length - 1];
   if (!live0 || live0.usedMs || live0.expiresMs <= c.now || live0.lockedUntilMs > c.now) return verifyPasscode(a);
   const sk = await guessEpoch(c, subjectKey); const taken: AttemptToken[] = []; const giveBack = async () => { for (const t of taken) await refundAttempt(c, t); };
@@ -389,9 +389,9 @@ async function guardedVerify(c: Ctx, kind: string, subjectKey: string, a: Parame
     const t2 = await take(kind + "2", sk, o.t2, 3600, true);
     const dayTok = await reserveSliding(c, kind + "D", sk, o.daily, 24, true); taken.push(dayTok);
     if (dayTok.over) {
-      // Daily cap tripped: typed-code sign-in is OFF while it lasts (a sliding 24 hours). The ONLY way in is the e-mailed link: its token exists only in that e-mail and is bound to the code issued with it. A right token costs nothing from any shared budget. A staff reset or the owner's break-glass also frees the subject.
+      // Daily cap tripped: typed-code sign-in is OFF while it lasts (a sliding 24 hours). The ONLY way in is the emailed link: its token exists only in that email and is bound to the code issued with it. A right token costs nothing from any shared budget. A staff reset or the owner's break-glass also frees the subject.
       await alertOnce("tripD:" + dayTok.k + ":" + dayIdx, "trip");
-      if (!(await linkTokenOk(c, live0.id, c.body?.linkToken))) throw err(429, "rate_limited", "Too many tries. Please use the link in your e-mail, or ask for a new one.", { retryAfterSec: 86400 });
+      if (!(await linkTokenOk(c, live0.id, c.body?.linkToken))) throw err(429, "rate_limited", "Too many tries. Please use the link in your email, or ask for a new one.", { retryAfterSec: 86400 });
       await refundAttempt(c, dayTok); taken.splice(taken.indexOf(dayTok), 1); // a right link token is not counted against the daily cap (refunded exactly once)
     }
     if (t2.over) {
@@ -408,7 +408,7 @@ async function guardedVerify(c: Ctx, kind: string, subjectKey: string, a: Parame
 /** audit AG: a flat number is written into the public log and the roll, so it is limited to letters, digits, space, dot, slash and hyphen (24 characters at most), wherever it comes from. */
 const flatStr = (v: unknown, name: string): string => { const f = str(v, name, 1, 24); if (flatProblem(f)) throw err(400, "bad_flat", "A flat number can hold letters, digits, space, dot, slash and hyphen only, and cannot look like a mobile number."); return f; };
 /** audit AI: free text that is published is scanned (no allow list) and a refusal names the field. */
-const textCheck = (r: string, name: string): string => { if (r && scanPublic(r).length) throw err(400, "text_has_contact", `${name} cannot hold an e-mail address or a phone number.`); return r; };
+const textCheck = (r: string, name: string): string => { if (r && scanPublic(r).length) throw err(400, "text_has_contact", `${name} cannot hold an email address or a phone number.`); return r; };
 const pstr = (v: unknown, name: string, min: number, max: number): string => textCheck(str(v, name, min, max), name);
 const popt = (v: unknown, name: string, max: number): string => textCheck(optStr(v, name, max), name);
 /** audit AJ: the reason a paper ballot was voided is one of a few fixed words (it is kept in a plain column, so it cannot be free text). */
@@ -432,15 +432,15 @@ async function reserveTry(c: Ctx, h: Handshake, side: "voter" | "monitor"): Prom
   if ((r?.meta?.changes ?? 0) === 1) return { h: side === "voter" ? { ...h, triesVoter: 0 } : { ...h, triesMonitor: 0 }, reserved: true };
   const row = await c.db.prepare("SELECT * FROM handshakes WHERE id=?").bind(h.id).first<any>(); return { h: row ? await hsFrom(c, row) : h, reserved: false };
 }
-const mailDown = () => err(503, "mail_unavailable", "We cannot send e-mail right now. Please try again later.");
+const mailDown = () => err(503, "mail_unavailable", "We cannot send email right now. Please try again later.");
 async function issueLogin(c: Ctx, eid: string, pid: string, to: string, society: string, pool: "staff" | "create" = "staff"): Promise<void> {
   if (!mailConfigured(c.env)) throw mailDown(); // 0.3.9: checked BEFORE any passcode or log entry is written
-  if (!(await mailQuotaLeft(c, pool))) throw err(503, "mail_quota_reached", "We cannot send e-mail right now (daily limit reached). Please try again tomorrow."); // before any write, the same for every address
+  if (!(await mailQuotaLeft(c, pool))) throw err(503, "mail_quota_reached", "We cannot send email right now (daily limit reached). Please try again tomorrow."); // before any write, the same for every address
   // 0.3.9: at most 2 code mails per person per hour and 6 a day from a device that has not signed in before (30 an hour from one that has), and 6 an hour from one address. Someone who knows a registered address can still use up these few mails; that is why sign-in codes have their own bounded pool and the person is told once an hour.
   const trusted = !!c.deviceId && (await kvGet(c, "trusted:" + (await pepperHash(c.env, "trusted", eid + "|" + pid + "|" + c.deviceId)))) !== null;
   // order matters: the person's own limit and the address limit are charged FIRST, the event-wide pool only for a request that passed them, so one address can use at most its own 2 an hour and 6 a day of the pool
   if (!(await bump(c, "reissue-person", await subjEpoch(c, eid + "|" + pid), trusted ? 30 : 2)) || (!trusted && !(await bump(c, "reissue-person-day", await subjEpoch(c, eid + "|" + pid), 6, 86400)))) {
-    if (await bump(c, "reissue-alert", eid + "|" + pid, 1)) await sendMail(c, to, `Sign-in codes for ${BRAND}`, "Many sign-in codes were asked for your account in the last hour, so no more will be e-mailed for now. If it was not you, no action is needed. If you need to sign in, ask the organizer for a reset, or sign in again from the device you used before.\n", [], "alert").catch(() => {});
+    if (await bump(c, "reissue-alert", eid + "|" + pid, 1)) await sendMail(c, to, `Sign-in codes for ${BRAND}`, "Many sign-in codes were asked for your account in the last hour, so no more will be emailed for now. If it was not you, no action is needed. If you need to sign in, ask the organizer for a reset, or sign in again from the device you used before.\n", [], "alert").catch(() => {});
     return;
   }
   if (!trusted && !(await bump(c, "login-mail-ip", c.ip, 6, 3600))) return; // one address cannot ask for code mails for many people
@@ -448,7 +448,7 @@ async function issueLogin(c: Ctx, eid: string, pid: string, to: string, society:
   const tx = await Tx.load(c, eid); const pub = await published(c, eid);
   const { code, voidedIds, row: codeRow } = await issuePasscode({ store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: eid, purpose: "login", subject: pid, nowMs: c.now, ttlMs: LOGIN_TTL_MS, newId: () => newId("pc_"), issuedBy: null });
   if (!pub) { await tx.add("passcode_issued", { system: true }, { purpose: "login", subjectKind: "person", subject: pid, voided: voidedIds.length }); await tx.commit(); }
-  const linkTok = randomHex(16); await kvSet(c, "ltok:" + codeRow.id, c.now + ":" + (await pepperHash(c.env, "ltok", linkTok))); // the link token is bound to THIS code and lives only in this e-mail
+  const linkTok = randomHex(16); await kvSet(c, "ltok:" + codeRow.id, c.now + ":" + (await pepperHash(c.env, "ltok", linkTok))); // the link token is bound to THIS code and lives only in this email
   const origin = (c.env.PUBLIC_ORIGIN ?? c.url.origin).replace(/\/+$/, "");
   try { await sendMail(c, to, `Your ${BRAND} code`, `Your 6-digit code for ${society} is ${code}.\nIt works once and expires in 15 minutes. Never share it.\n\nOr tap this one-tap link on the phone or laptop where you want to work:\n${origin}/desk/#e=${eid}&p=${pid}&c=${code}&t=${linkTok}\n`, [], pool); } catch (e) { await restoreCodes(c, voidedIds, codeRow.id); throw e; }
 }
@@ -457,9 +457,9 @@ route("POST", "/api/auth/request", async (c) => {
   await rateLimit(c, "auth-ip", c.ip, 20, 600); await rateLimit(c, "auth-person-ip", eid + pid + "|" + c.ip, 5, 600); await rateLimit(c, "auth-person-ip-h", eid + pid + "|" + c.ip, 3, 3600); await rateLimit(c, "auth-event-ip", eid + "|" + c.ip, 60, 600); if (!(await bump(c, "auth-event-all", eid, 300, 600))) console.error("townhall: heavy sign-in traffic on one event"); /* the event-wide figure is only an alert threshold */ // per client: one visitor cannot use up the requests of another
   await checkTurnstile(c, c.body.turnstile);
   if (!mailConfigured(c.env)) throw mailDown(); // same answer for every address: no account-existence oracle, nothing stored
-  if (!(await mailQuotaLeft(c))) throw err(503, "mail_quota_reached", "We cannot send e-mail right now (daily limit reached). Please try again tomorrow."); // same answer, known or not, before anything is written
+  if (!(await mailQuotaLeft(c))) throw err(503, "mail_quota_reached", "We cannot send email right now (daily limit reached). Please try again tomorrow."); // same answer, known or not, before anything is written
   const job = async () => { // in production this runs after the answer is sent, so a known and an unknown person are answered at the same speed
-    // 0.3.9: a code is mailed ONLY when the person id AND the registered e-mail address match (the address is not public). The same work is done for every request, a mismatch costs no mail and no quota.
+    // 0.3.9: a code is mailed ONLY when the person id AND the registered email address match (the address is not public). The same work is done for every request, a mismatch costs no mail and no quota.
     const em = typeof c.body.email === "string" ? c.body.email.normalize("NFC").trim().toLowerCase() : ""; const idx = await pepperHash(c.env, "email:" + eid, em);
     const reg = await c.db.prepare("SELECT email_idx FROM private_contacts WHERE person_id=? AND event_id=?").bind(pid, eid).first<{ email_idx: string }>();
     const known = em.length > 3 && !!reg && sameSecret(idx, reg.email_idx);
@@ -468,13 +468,13 @@ route("POST", "/api/auth/request", async (c) => {
   if (c.wait) c.wait(job().catch((e) => console.error("townhall: sign-in mail failed: " + String((e as any)?.code ?? e).slice(0, 80)))); else await job();
   return json({ sent: true }); // same answer whether or not the person exists
 });
-/** Lost link? The event code plus the e-mail the person was added with. Same answer whether or not it matches (no account oracle). */
+/** Lost link? The event code plus the email the person was added with. Same answer whether or not it matches (no account oracle). */
 route("POST", "/api/auth/lookup", async (c) => {
   const eid = str(c.body.eventId, "eventId", 10, 64); const em = emailOf(c.body.email);
   await rateLimit(c, "auth-ip", c.ip, 20, 600); await rateLimit(c, "auth-event-ip", eid + "|" + c.ip, 60, 600); if (!(await bump(c, "auth-event-all", eid, 300, 600))) console.error("townhall: heavy sign-in traffic on one event"); /* the event-wide figure is only an alert threshold */ await rateLimit(c, "auth-lookup", (await pepperHash(c.env, "lk", eid + em)) + "|" + c.ip, 5, 600); await rateLimit(c, "auth-lookup-h", (await pepperHash(c.env, "lk", eid + em)) + "|" + c.ip, 8, 3600);
   await checkTurnstile(c, c.body.turnstile);
   if (!mailConfigured(c.env)) throw mailDown();
-  if (!(await mailQuotaLeft(c))) throw err(503, "mail_quota_reached", "We cannot send e-mail right now (daily limit reached). Please try again tomorrow.");
+  if (!(await mailQuotaLeft(c))) throw err(503, "mail_quota_reached", "We cannot send email right now (daily limit reached). Please try again tomorrow.");
   const job = async () => {
     const idx = await pepperHash(c.env, "email:" + eid, em);
     const row = await c.db.prepare("SELECT person_id FROM private_contacts WHERE event_id=? AND email_idx=? ORDER BY created_ms LIMIT 1").bind(eid, idx).first<{ person_id: string }>();
@@ -489,7 +489,7 @@ route("POST", "/api/auth/verify", async (c) => {
   await checkTurnstile(c, c.body.turnstile); // with the keys set this never fails open
   c.eventId = eid;
   { const pre = await Tx.load(c, eid).catch(() => null); const stp = pre ? await pre.st() : null; if (stp?.people.has(pid) && !stp.terms.has("pid:" + pid)) await requireTerms(c); } // checked BEFORE the code is used up
-  const res = await guardedVerify(c, "login", eid + "|" + pid, { store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: eid, purpose: "login", subject: pid, code, nowMs: c.now }, { t1: 10, t2: 100, daily: 20, alert: async (why) => { if (why === "burned") { const c0 = await contactOf(c, eid, pid); await sendMail(c, c0.email, "Your sign-in code was locked", "Wrong codes were tried against your sign-in code, so it was locked. No action is needed unless it was you. Ask for a new code: you will be asked for your e-mail address.\n", [], "alert"); return; } const ct = await contactOf(c, eid, pid); await sendMail(c, ct.email, "Someone is trying to sign in", "Someone is trying to sign in to your account by guessing the code. No action is needed unless it was you. To sign in yourself, ask for a new code: only a new code will work now.\n", [], "alert"); } });
+  const res = await guardedVerify(c, "login", eid + "|" + pid, { store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: eid, purpose: "login", subject: pid, code, nowMs: c.now }, { t1: 10, t2: 100, daily: 20, alert: async (why) => { if (why === "burned") { const c0 = await contactOf(c, eid, pid); await sendMail(c, c0.email, "Your sign-in code was locked", "Wrong codes were tried against your sign-in code, so it was locked. No action is needed unless it was you. Ask for a new code: you will be asked for your email address.\n", [], "alert"); return; } const ct = await contactOf(c, eid, pid); await sendMail(c, ct.email, "Someone is trying to sign in", "Someone is trying to sign in to your account by guessing the code. No action is needed unless it was you. To sign in yourself, ask for a new code: only a new code will work now.\n", [], "alert"); } });
   if (!res.ok) {
     if (res.lockedNow && !(await published(c, eid))) { const tx = await Tx.load(c, eid).catch(() => null); if (tx) { await tx.add("passcode_locked", { system: true }, { purpose: "login", subjectKind: "person", subject: pid }); await tx.commit(); } }
     throw err(401, "invalid_code", "That code did not work. Check it and try again, or ask for a new one.");
@@ -592,7 +592,7 @@ route("POST", "/api/events/:id/roll/import", async (c, m) => {
   if (c.body.confirm === undefined) return json({ applied: false, ...preview, next: res.ok ? "Check the table. If it is right, send the same PDF again with confirm set to the confirmCode." : "Fix the sheet and upload the PDF again. Nothing was saved." });
   if (!res.ok) throw err(422, "sheet_has_problems", "The sheet still has problems. Nothing was saved. Fix them and upload again.");
   if (String(c.body.confirm) !== sha.slice(0, 8)) throw err(409, "confirm_mismatch", "The confirm code does not match this file. Upload the file again and check the table.");
-  const reason = popt(c.body.reason, "reason", 200) ?? ""; if (reason && scanPublic(reason).length) throw err(400, "reason_has_contact", "A reason in the public record cannot hold an e-mail address or a phone number."); if (st.roll.length && reason.length < 5) throw err(400, "reason_required", "This replaces the list you already have. Please write why (at least 5 letters).");
+  const reason = popt(c.body.reason, "reason", 200) ?? ""; if (reason && scanPublic(reason).length) throw err(400, "reason_has_contact", "A reason in the public record cannot hold an email address or a phone number."); if (st.roll.length && reason.length < 5) throw err(400, "reason_required", "This replaces the list you already have. Please write why (at least 5 letters).");
   const r = await setRoll(c, tx, st, pid, clean, { source: "pdf", reason: reason || "first upload", pdfSha256: sha, diff }, res.flats, { name: str(c.body.fileName ?? "flat-list.pdf", "fileName", 1, 120), bytes, sha });
   return json({ applied: true, rev: r.rev, flats: clean.length, namesAdded: r.named, pdfSha256: sha });
 });
@@ -657,7 +657,7 @@ const kvGet = async (c: Ctx, k: string) => (await c.db.prepare("SELECT v FROM kv
 const kvSet = (c: Ctx, k: string, v: string) => c.db.prepare("INSERT INTO kv_state(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").bind(k, v).run();
 const cleanReasons = (b: any) => {
   const codes = Array.isArray(b.reasonCodes) ? [...new Set((b.reasonCodes as unknown[]).filter((x): x is string => typeof x === "string"))] : [];
-  if (codes.some((x) => !REASON_IDS.has(x))) throw err(400, "bad_reason", "One of the reasons ticked is not known."); const reason = optStr(b.reason, "reason", 200) ?? ""; if (reason && scanPublic(reason).length) throw err(400, "reason_has_contact", "A reason in the public record cannot hold an e-mail address or a phone number.");
+  if (codes.some((x) => !REASON_IDS.has(x))) throw err(400, "bad_reason", "One of the reasons ticked is not known."); const reason = optStr(b.reason, "reason", 200) ?? ""; if (reason && scanPublic(reason).length) throw err(400, "reason_has_contact", "A reason in the public record cannot hold an email address or a phone number.");
   return { codes, reason };
 };
 route("GET", "/api/events/:id/end-options", async (c, m) => {
@@ -814,7 +814,7 @@ route("POST", "/api/events/:id/officials/:oid/attendance", async (c, m) => {
   await tx.add("official_attendance", ENTRY_ACTOR(st, pid), { id: m[2]!, present, mode } as any); await tx.commit(); return json({ ok: true, present });
 });
 /** "Make a new meeting or election from this old one": the Organizer or a Host of the old event gets a new event with the same society, rules, options, own rules, officials, agenda,
- *  flat list and (optionally) the private names and contacts. They give the new date, place and title and tick the terms again; the new Organizer then confirms by the usual e-mailed code. */
+ *  flat list and (optionally) the private names and contacts. They give the new date, place and title and tick the terms again; the new Organizer then confirms by the usual emailed code. */
 route("POST", "/api/events/:id/recreate", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "edit_setup"); const st = await tx.st(); const me = await contactOf(c, tx.eid, pid);
   const b = c.body; if (!b.schedule && !b.scheduledMs) throw err(400, "need_date", "Give the new date, time and place.");
@@ -822,7 +822,7 @@ route("POST", "/api/events/:id/recreate", async (c, m) => {
   const sub = new Request(new URL("/api/events", c.url).toString(), { method: "POST", headers: new Headers({ "content-type": "application/json", authorization: c.req.headers.get("authorization") ?? "", "cf-connecting-ip": c.ip, "user-agent": c.req.headers.get("user-agent") ?? "", ...(c.deviceId ? { "x-device-id": c.deviceId } : {}) }),
     body: JSON.stringify({ kind, eventType: b.eventType ?? st.created!.eventType, title: b.title ?? st.created!.title, venue: b.venue ?? st.created!.schedule.start.place, schedule: b.schedule, scheduledMs: b.scheduledMs, cloneFrom: tx.eid, privateRoll: sbool(b.privateRoll, "privateRoll", true), organizer: { name: me.name, email: me.email, phone: me.phone }, turnstile: b.turnstile, acceptTerms: b.acceptTerms, termsVersion: b.termsVersion, useRecommended: false }) });
   const res = await handle(sub, c.env, c.now); const body: any = await res.clone().json().catch(() => ({}));
-  return json({ ...body, copied: "society, rules, options, the society's own rules, officials, agenda, flat list" + (sbool(b.privateRoll, "privateRoll", true) ? " and the private names and contacts" : ""), notCopied: "votes, attendance, codes, payments, photos, dates, the team (appoint them again)", next: "The new Organizer confirms with the code e-mailed to them." }, res.status);
+  return json({ ...body, copied: "society, rules, options, the society's own rules, officials, agenda, flat list" + (sbool(b.privateRoll, "privateRoll", true) ? " and the private names and contacts" : ""), notCopied: "votes, attendance, codes, payments, photos, dates, the team (appoint them again)", next: "The new Organizer confirms with the code emailed to them." }, res.status);
 });
 // ---- privacy rights (DPDP Act 2023 / GDPR): see what is held about you, ask for a correction, withdraw, erase ONE person, complain. Every step is logged.
 const SUBJECT_TYPES = ["access", "correct", "erase", "withdraw", "grievance"];
@@ -833,19 +833,19 @@ async function subjectExport(c: Ctx, tx: Tx, st: EventState, pid: string) {
   const reqs = (await c.db.prepare("SELECT id, type, channel, at_ms FROM privacy_requests WHERE event_id=? AND subject_ref=? ORDER BY at_ms").bind(tx.eid, "p:" + pid).all<any>()).results;
   return { person: { id: pid, roles: person.roles, label: person.label, emailVerified: person.verified, flatNo: (await c.db.prepare("SELECT flat_no f FROM people WHERE id=?").bind(pid).first<{ f: string | null }>())?.f ?? null },
     stored: contact ? { name: contact.name, email: contact.email, phone: contact.phone } : "erased", appointedBy: person.appointedBy, attendanceMarkedByThem: mine, termsAccepted: st.terms.has("pid:" + pid),
-    requests: reqs, why: "Your contact details are kept only to run this meeting or election, to e-mail you a sign-in code and the report. They are never shown in full to anyone but the Organizer and Hosts.", rights: "You may ask for a correction, withdraw consent, ask for erasure, or complain, through the privacy request route." };
+    requests: reqs, why: "Your contact details are kept only to run this meeting or election, to email you a sign-in code and the report. They are never shown in full to anyone but the Organizer and Hosts.", rights: "You may ask for a correction, withdraw consent, ask for erasure, or complain, through the privacy request route." };
 }
 route("GET", "/api/me/data", async (c) => {
   const s = await requireSession(c, "staff"); const tx = await Tx.load(c, s.eventId!); const st = await tx.st();
   await tx.add("subject_access", ENTRY_ACTOR(st, s.personId!), { by: s.personId!, self: true } as any); await tx.commit(); return json(await subjectExport(c, tx, st, s.personId!));
 });
-/** audit AE: a reason taken from the address line goes into the public log, so it is capped at 200 characters and refused if it holds an e-mail address or a phone number. */
-const publicReason = (v: unknown, min = 5, max = 200): string => { const r = str(v, "reason", min, max); if (scanPublic(r).length) throw err(400, "reason_has_contact", "A reason in the public record cannot hold an e-mail address or a phone number."); return r; };
+/** audit AE: a reason taken from the address line goes into the public log, so it is capped at 200 characters and refused if it holds an email address or a phone number. */
+const publicReason = (v: unknown, min = 5, max = 200): string => { const r = str(v, "reason", min, max); if (scanPublic(r).length) throw err(400, "reason_has_contact", "A reason in the public record cannot hold an email address or a phone number."); return r; };
 route("GET", "/api/events/:id/privacy/export/:pid", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "read_contacts"); const st = await tx.st(); const reason = publicReason(c.url.searchParams.get("reason")); if (!st.people.has(m[2]!)) throw err(404, "no_person", "No such person.");
   await tx.add("subject_access", ENTRY_ACTOR(st, pid), { by: pid, subject: m[2]!, reason } as any); await tx.commit(); return json(await subjectExport(c, tx, st, m[2]!));
 });
-/** A signed-in person (staff or voter) files a request about their own data; or anyone files one through the public form with an e-mail the Organizer can reply to. */
+/** A signed-in person (staff or voter) files a request about their own data; or anyone files one through the public form with an email the Organizer can reply to. */
 async function fileRequest(c: Ctx, eid: string, channel: string, subjectRef: string | null, type: string, detail: Record<string, unknown>) {
   if (!SUBJECT_TYPES.includes(type)) throw err(400, "bad_type", "type must be access, correct, erase, withdraw or grievance.");
   const tx = await Tx.load(c, eid); const st = await tx.st(); const id = newId("pr_", 8);
@@ -865,10 +865,10 @@ route("POST", "/api/events/:id/privacy/contact", async (c, m) => {
   try { await rateLimit(c, "privacy-pub", c.ip, 5, 3600); } catch (e) { if (e instanceof ApiError && e.status === 429) throw err(429, "rate_limited", "Too many privacy requests from this address just now, so yours was NOT filed." + (c.env.GRIEVANCE_EMAIL ? " Write to the Grievance Officer: " + c.env.GRIEVANCE_EMAIL + "." : " Write to the Grievance Officer (the address is on the privacy page)."), { grievanceEmail: c.env.GRIEVANCE_EMAIL ?? null }); throw e; }
   await checkTurnstile(c, c.body.turnstile); c.eventId = m[1]!;
   const detail = { name: str(c.body.name, "name", 2, 80), email: emailOf(c.body.email), note: str(c.body.note, "note", 3, 1000) };
-  // 0.3.9: the public log cannot be filled by anonymous forms: a daily cap per event and one for the whole service; over the cap the answer stays the same and nothing is filed (a late request goes to the grievance e-mail)
+  // 0.3.9: the public log cannot be filled by anonymous forms: a daily cap per event and one for the whole service; over the cap the answer stays the same and nothing is filed (a late request goes to the grievance email)
   const gm = c.env.GRIEVANCE_EMAIL ? " Write to the Grievance Officer: " + c.env.GRIEVANCE_EMAIL + "." : " Write to the Grievance Officer (the address is on the privacy page).";
   if (!(await bump(c, "privacy-event", m[1]!, 30, 86400)) || !(await bump(c, "privacy-all", "all", 500, 86400))) throw err(429, "rate_limited", "Too many privacy requests were sent for this event today, so yours was NOT filed here." + gm, { grievanceEmail: c.env.GRIEVANCE_EMAIL ?? null }); // never "received" for a request that was not filed
-  const id = await fileRequest(c, m[1]!, "public_form", null, String(c.body.type ?? ""), detail).catch((e) => { if (e instanceof ApiError && e.status === 410) throw err(410, "data_erased", "The private details of this event have been erased, so this form cannot take your request." + gm, { grievanceEmail: c.env.GRIEVANCE_EMAIL ?? null }); throw e; }); return json({ requestId: id, message: "Received. The Organizer will reply to the e-mail you gave." }, 201);
+  const id = await fileRequest(c, m[1]!, "public_form", null, String(c.body.type ?? ""), detail).catch((e) => { if (e instanceof ApiError && e.status === 410) throw err(410, "data_erased", "The private details of this event have been erased, so this form cannot take your request." + gm, { grievanceEmail: c.env.GRIEVANCE_EMAIL ?? null }); throw e; }); return json({ requestId: id, message: "Received. The Organizer will reply to the email you gave." }, 201);
 });
 route("GET", "/api/events/:id/privacy/requests", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "read_contacts"); const st = await tx.st(); const key = await eventKey(c, tx.eid);
@@ -1091,7 +1091,7 @@ route("POST", "/api/events/:id/crypto-shred", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "erase_data"); const st = await tx.st(); // organizer only, also after the event closed
   await tx.add("key_destroyed", ENTRY_ACTOR(st, pid), { by: pid });
   await tx.commit([c.db.prepare("UPDATE event_keys SET wrapped_key=NULL, destroyed_ms=? WHERE event_id=?").bind(c.now, tx.eid), c.db.prepare("UPDATE handshakes SET mobile_fp=NULL, mobile_masked=NULL, attendee_name='', voter_token=NULL, device_hash=NULL, ua_hash=NULL, ip_hash=NULL WHERE event_id=?").bind(tx.eid)]); /* audit AQ: the keyed hash of the phone number, the masked number, the sealed name and the device hashes of the handshakes are cleared with the key */
-  return json({ ok: true, note: "The private details can no longer be read. The public record is unchanged. What is still stored, and no longer shown by the app (requests that arrived before their event was known, such as creating an event, keep no client record at all): for each earlier request, the masked route, method, kind of person, status, time and log number; for sessions and handshakes, one-way fingerprints of the device and browser (they cannot be turned back into an address or device while the server secret stays secret); for check-in photos, the photo fingerprint, size, time, notes, ticks and the id of the person who took it; the keyed hash of each member's e-mail address used for sign-in lookup (private_contacts is append-only), the masked name, e-mail and phone shown in the public people list, and the keyed hashes of sign-in codes. The keyed hash of a phone number given at a handshake, its masked form, the sealed attendee name and the handshake device hashes ARE cleared." });
+  return json({ ok: true, note: "Private details are kept until the Organizer or the owner erases them, and nothing is erased on a timer. This erasure has now been done: the private details can no longer be read. The public record is unchanged. What is still stored, and no longer shown by the app (requests that arrived before their event was known, such as creating an event, keep no client record at all): for each earlier request, the masked route, method, kind of person, status, time and log number; for sessions and handshakes, one-way fingerprints of the device and browser (they cannot be turned back into an address or device while the server secret stays secret); for check-in photos, the photo fingerprint, size, time, notes, ticks and the id of the person who took it; the keyed hash of each member's email address used for sign-in lookup (private_contacts is append-only), the masked name, email and phone shown in the public people list, and the keyed hashes of sign-in codes. The keyed hash of a phone number given at a handshake, its masked form, the sealed attendee name and the handshake device hashes ARE cleared." });
 });
 
 // ------------------------------------------------------------------------------------------------ payment (TEST mode only in this build)
@@ -1249,10 +1249,10 @@ async function closeAndPublish(c: Ctx, tx: Tx, pid: string | null, end?: { outco
     c.db.prepare("INSERT INTO anchors(event_id,head_seq,head_hash,kind,sig,at_ms) VALUES(?,?,?,'report',?,?)").bind(tx.eid, seal.headSeq, seal.headHash, seal.sig, c.now),
     c.db.prepare("UPDATE handshakes SET voided_ms=? WHERE event_id=? AND voided_ms IS NULL AND completed_ms IS NULL").bind(c.now, tx.eid), // a handshake still open at the close can never complete
   ]);
-  try { // best effort: the Organizer gets the PDF by e-mail straight away; a mail problem never blocks or undoes the publication
+  try { // best effort: the Organizer gets the PDF by email straight away; a mail problem never blocks or undoes the publication
     const org = [...st.people.values()].find((p) => p.roles.includes("organizer"));
     if (org) await emailReport(c, tx.eid, [(await contactOf(c, tx.eid, org.pid)).email], { system: true });
-  } catch (e) { console.error("auto e-mail of the report failed", String((e as any)?.message ?? e)); }
+  } catch (e) { console.error("auto email of the report failed", String((e as any)?.message ?? e)); }
   return { fileSha256: seal.fileSha256, headSeq: seal.headSeq };
 }
 route("POST", "/api/events/:id/close", async (c, m) => {
@@ -1277,15 +1277,15 @@ route("POST", "/api/internal/tick", async (c) => {
       c.eventId = r.event_id; await closeAndPublish(c, tx, null); closed.push(r.event_id);
     } catch (e) { failed.push(r.event_id); await platformAlert(c, "tick_close_failed", "event " + r.event_id.slice(0, 8) + ": " + String((e as any)?.code ?? (e as any)?.message ?? e).slice(0, 80)); } // one failing event never stops the others
   }
-  // retention: once the keeping period after publication is over, the private details are erased for ever (the event key is destroyed); the public record is unchanged
+  // retention: OFF unless the deployment sets RETENTION_SWEEP to "1". By default private details are kept until the Organizer or the owner erases them (the shred route); with the setting on, the private details of an event are erased once the rule privacy.retentionDays has passed (the event key is destroyed); the public record is unchanged
   const erased: string[] = [];
-  const old = (await c.db.prepare("SELECT r.event_id FROM reports r JOIN event_keys k ON k.event_id=r.event_id WHERE k.wrapped_key IS NOT NULL AND r.rev=(SELECT MAX(rev) FROM reports WHERE event_id=r.event_id) AND r.published_ms < ? LIMIT 25").bind(c.now - 30 * 86_400_000).all<{ event_id: string }>()).results;
+  const old = c.env.RETENTION_SWEEP !== "1" ? [] : (await c.db.prepare("SELECT r.event_id FROM reports r JOIN event_keys k ON k.event_id=r.event_id WHERE k.wrapped_key IS NOT NULL AND r.rev=(SELECT MAX(rev) FROM reports WHERE event_id=r.event_id) AND r.published_ms < ? LIMIT 25").bind(c.now - 30 * 86_400_000).all<{ event_id: string }>()).results;
   for (const r of old) {
     try {
       const tx = await Tx.load(c, r.event_id); const st = await tx.st(); const pub = st.closedInfo?.ts ?? 0; const params = st.rules?.params ?? {};
       const days = Math.max((params["privacy.retentionDays"] as number | null) ?? 365, (((params["retention.years"] as number | null) ?? 0) * 365));
       if (!pub || c.now < pub + days * 86_400_000) continue;
-      c.eventId = r.event_id; await tx.add("key_destroyed", { system: true }, { auto: true, reason: `retention period of ${days} days is over` } as any);
+      c.eventId = r.event_id; await tx.add("key_destroyed", { system: true }, { auto: true, reason: `automatic erasure after ${days} days (switched on by the deployment)` } as any);
       await tx.commit([c.db.prepare("UPDATE event_keys SET wrapped_key=NULL, destroyed_ms=? WHERE event_id=?").bind(c.now, r.event_id), c.db.prepare("UPDATE handshakes SET mobile_fp=NULL, mobile_masked=NULL, attendee_name='', voter_token=NULL, device_hash=NULL, ua_hash=NULL, ip_hash=NULL WHERE event_id=?").bind(r.event_id)]); erased.push(r.event_id);
     } catch (e) { failed.push(r.event_id); await platformAlert(c, "tick_erase_failed", "event " + r.event_id.slice(0, 8) + ": " + String((e as any)?.code ?? (e as any)?.message ?? e).slice(0, 80)); } // one failing event never stops the others or the site summary
   }
@@ -1314,7 +1314,7 @@ async function emailReport(c: Ctx, eid: string, to: string[], actor: Actor): Pro
 route("POST", "/api/events/:id/report/email", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "read_contacts"); const st = await tx.st();
   await rateLimit(c, "report-email", tx.eid, 5, 3600);
-  const to = Array.isArray(c.body.to) ? (c.body.to as unknown[]).map((x) => emailOf(x)) : []; if (!to.length || to.length > 10) throw err(400, "bad_recipients", "Give 1 to 10 e-mail addresses.");
+  const to = Array.isArray(c.body.to) ? (c.body.to as unknown[]).map((x) => emailOf(x)) : []; if (!to.length || to.length > 10) throw err(400, "bad_recipients", "Give 1 to 10 email addresses.");
   await emailReport(c, tx.eid, [...new Set(to)], ENTRY_ACTOR(st, pid)); return json({ ok: true, sent: new Set(to).size });
 });
 
@@ -1683,7 +1683,7 @@ route("POST", "/api/super/request", async (c) => {
   await rateLimit(c, "super-req-ip", c.ip, 6, 600); await rateLimit(c, "super-req-ip-h", c.ip, 12, 3600); if (!(await bump(c, "super-req-all-h", await subjEpoch(c, "platform-super"), 60, 3600))) console.error("townhall: many console code requests"); // over everybody this is only an alert threshold; per-client caps refuse, and the owner has the break-glass route
   await checkTurnstile(c, c.body.turnstile); // with the keys set this never fails open; without them it is a deploy-gate item (CHANGELOG)
   if (c.env.SUPER_EMAIL && !mailConfigured(c.env)) throw mailDown();
-  // 0.3.9: the owner's e-mail address is the second factor. EVERY request does the same work: it reads the owner mail pool, writes one counter (a dummy key when the address does not match) and compares in constant time; for a match the code is issued and mailed AFTER the answer (waitUntil), so the answer and its speed are the same either way.
+  // 0.3.9: the owner's email address is the second factor. EVERY request does the same work: it reads the owner mail pool, writes one counter (a dummy key when the address does not match) and compares in constant time; for a match the code is issued and mailed AFTER the answer (waitUntil), so the answer and its speed are the same either way.
   const given = typeof c.body.email === "string" ? c.body.email.normalize("NFC").trim().toLowerCase() : "";
   const gh = await pepperHash(c.env, "super-email", given), wh = await pepperHash(c.env, "super-email", (c.env.SUPER_EMAIL ?? "").normalize("NFC").trim().toLowerCase());
   const match = !!c.env.SUPER_EMAIL && given.length > 3 && sameSecret(gh, wh);
@@ -1819,7 +1819,7 @@ export async function handle(req: Request, env: Env, now = Date.now(), ctx?: { w
     return res;
   } catch (e: any) {
     if (e instanceof ApiError) return json({ error: e.code, message: e.message, ...e.extra }, e.status);
-    if (String(e?.message ?? "").startsWith("log payload not masked")) return json({ error: "contains_personal_data", message: "Please remove e-mail addresses and phone numbers from the text you typed." }, 400);
+    if (String(e?.message ?? "").startsWith("log payload not masked")) return json({ error: "contains_personal_data", message: "Please remove email addresses and phone numbers from the text you typed." }, 400);
     console.error("api error", String(e?.stack ?? e));
     return json({ error: "server_error", message: "Something went wrong on our side. Please try again." }, 500);
   }

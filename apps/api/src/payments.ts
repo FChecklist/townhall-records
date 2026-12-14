@@ -3,7 +3,7 @@
 //   verify -> POST {central}/api/pay/verify   checks the checkout signature AND asks Razorpay what really happened
 //   hook   <- the central service forwards each Razorpay webhook here (raw body, X-Razorpay-Signature, X-Razorpay-Event-Id)
 //   summary-> POST {central}/api/pay/site-summary  (ledger C -> ledger B monthly totals)
-// Ledger C (this product) keeps one row per attempt, per refund and per delivery, with the same ids as A and B. Nothing here ever stores card data or a payer's full e-mail or mobile number.
+// Ledger C (this product) keeps one row per attempt, per refund and per delivery, with the same ids as A and B. Nothing here ever stores card data or a payer's full email or mobile number.
 import { maskEmail, maskPhone } from "../../../packages/engine/src";
 import { ApiError, bump, err, sendMail, type Ctx, type Env } from "./core";
 /** Tells the owner (SUPER_EMAIL) that a payment needs attention: ONCE per payment and reason (Razorpay retries do not mail again). A failure to send is written to super_admin_actions, never lost silently. */

@@ -8,7 +8,7 @@ const rows = [["A-101", "Asha Rao", "1", "Yes", "9876543210", "asha@example.com"
 const pdf = async (r = rows) => b64(await excelLikePdf([sheet(r)]));
 
 describe("flat list from a PDF: flat numbers are checked", () => {
-  test("a phone-shaped or e-mail-shaped flat is refused row by row (a clear message, no server error) and nothing is saved", async () => {
+  test("a phone-shaped or email-shaped flat is refused row by row (a clear message, no server error) and nothing is saved", async () => {
     const h = await H.make(); const e = await newEvent(h); const url = `/api/events/${e.eid}/roll/import`;
     const bad = [["A-101", "Asha Rao", "1", "Yes", "", ""], ["9876543210", "Bimal Sen", "1", "Yes", "", ""], ["a@example.com", "Charu Das", "1", "Yes", "", ""], ["10", "Dev Rao", "1", "Yes", "", ""]];
     const p = await h.call("POST", url, { pdfBase64: await pdf(bad) }, e.org); expect(p.status).toBe(200); expect(p.body.ok).toBe(false);

@@ -211,7 +211,7 @@ type PD = { intro: string; does: string[]; steps: Array<[string, string]>; note:
 const PD: Record<string, PD> = {
   "voter-list": {
     intro: "The voter list is the list of members and homes that may take part in a vote. Voter List will keep it in one place, so everyone works from the same list.",
-    does: ["The list will be kept in one place and updated as members change.", "It will be used on paper in the room and online on the phone.", "Every change will carry the date and time it was made.", "On public pages and in the PDF, names, e-mail addresses and phone numbers will show only in hidden form, partly covered with *.", "Attendance can be added for $9 more. Meetings and Elections are sold only with the Voter List."],
+    does: ["The list will be kept in one place and updated as members change.", "It will be used on paper in the room and online on the phone.", "Every change will carry the date and time it was made.", "On public pages and in the PDF, names, email addresses and phone numbers will show only in hidden form, partly covered with *.", "Attendance can be added for $9 more. Meetings and Elections are sold only with the Voter List."],
     steps: [["Set the rules", "The association decides who may vote, as its bylaws say."], ["Keep the list", "Members and homes will be updated in one place."], ["Use it", "The list will be used in the room on paper, or online on phones."]],
     note: "Who may vote is decided by the association's own rules and the law where it is, not by the software.", others: "Attendance and Quorum, Meetings and Elections",
   },
@@ -275,7 +275,7 @@ pages.push({ file: "how-it-works.html", path: "/how-it-works", title: "How it wo
 <li>Verification will sit beside the entry: who checked, how, and when.</li>
 <li>The complete record will be published when the event ends.</li>
 <li>Any member will be able to download it and save it as a PDF.</li>
-<li>Names, e-mail addresses and phone numbers will appear only in hidden form, partly covered with *.</li></ul></div>
+<li>Names, email addresses and phone numbers will appear only in hidden form, partly covered with *.</li></ul></div>
 <div class="card"><h3>Secret ballots stay secret</h3><p class="muted">For a secret ballot, a home will be recorded as having voted, and when, never what it voted. Each online voter will get a receipt code that proves the ballot was counted without showing the choice.</p></div></div></div></section>
 <section class="s alt"><div class="wrap"><div class="kicker">Four products</div><h2>Use one, or <em>all four</em></h2>
 <p class="lede">Start with the Voter List, and add Attendance later at the difference. Meetings and Elections are sold only with the Voter List.</p>${prodCards()}
@@ -305,27 +305,27 @@ ${band("Questions about price?", "Larger association, or a case that does not fi
 
 // ------------------------------------------------------------------ contact
 pages.push({ file: "contact.html", path: "/contact", title: "Talk to us | Townhall Records", cur: "",
-  desc: "Talk to Townhall Records about a first meeting or election for an association. Phone (+91) 96503 97480, e-mail grievance@townhall-records.com. Not open to the public yet.",
+  desc: "Talk to Townhall Records about a first meeting or election for an association. Phone (+91) 96503 97480, email grievance@townhall-records.com. Not open to the public yet.",
   body: `<section class="hero slim"><div class="wrap"><div><div class="kicker">Contact</div>${soon("We are happy to talk about how it will work.")}
 <h1>Talk to <em>us</em></h1>
 <p class="lead">Townhall Records is not open to the public yet. If the association would like to talk about a first meeting or election, or has a question about how it will work, please call or write.</p></div></div></section>
 <section class="s"><div class="wrap"><div class="grid g2">
 <div class="card contactbox"><h3>Phone</h3><p><a class="tel" href="tel:${TEL}">${PHONE}</a></p><p class="muted">Rajat Agarwal, ${OWNER}. The number is in India, so the country code is +91.</p></div>
-<div class="card contactbox"><h3>E-mail</h3><p><a class="tel" href="mailto:${MAIL}">${MAIL}</a></p><p class="muted">Also the address for grievances and privacy requests. See <a href="/privacy">Data and privacy</a>.</p></div></div>
+<div class="card contactbox"><h3>Email</h3><p><a class="tel" href="mailto:${MAIL}">${MAIL}</a></p><p class="muted">Also the address for grievances and privacy requests. See <a href="/privacy">Data and privacy</a>.</p></div></div>
 <p class="note">There is no sign-in, sign-up or payment page yet, so there is nothing to fill in. ${PAY} Nothing can be paid for yet.</p></div></section>` });
 
 // ------------------------------------------------------------------ privacy (vocabulary changes only: see the report)
 pages.push({ file: "privacy.html", path: "/privacy", title: "Data and privacy | Townhall Records", cur: "",
-  desc: "What Townhall Records keeps, for how long, and how to ask about it.",
+  desc: "What Townhall Records keeps, and how to ask for it to be erased.",
   body: `<div class="wrap legal"><h1>Data and <em>privacy</em></h1>
 <div class="card"><h3>What you can count on</h3><ul class="tick">
-<li>Names, e-mails and phone numbers are hidden as **** on every public page, PDF and log, for everyone.</li>
+<li>Names, emails and phone numbers are hidden as **** on every public page, PDF and log, for everyone.</li>
 <li>Full details appear only on the working screen of the person doing a check, only while doing it.</li>
-<li>Private details are encrypted. They are erased on request or after one year.</li>
+<li>Private details are encrypted. They are kept until they are erased on request.</li>
 <li>No advertising trackers. We never sell data.</li>
 <li>The complete record of each event, with every detail and personal details hidden as ****, can be downloaded by anyone and saved as a PDF.</li></ul></div>
 <div class="card"><h3>Your rights</h3><p class="muted">You can ask what we hold about you, ask us to correct or erase it, or withdraw consent. Once the products open, use the form on the event page. Until then, call ${PHONE}. We acknowledge a request within 3 days and answer within 30 days.</p></div>
-<div class="card"><h3>Grievance Officer</h3><p class="muted">Rajat Agarwal, ${OWNER}. Phone <a href="tel:${TEL}">${PHONE}</a>. E-mail <a href="mailto:${MAIL}">${MAIL}</a>.</p></div>
+<div class="card"><h3>Grievance Officer</h3><p class="muted">Rajat Agarwal, ${OWNER}. Phone <a href="tel:${TEL}">${PHONE}</a>. Email <a href="mailto:${MAIL}">${MAIL}</a>.</p></div>
 <p class="muted mt">Townhall Records is designed around India's Digital Personal Data Protection Act and the GDPR. Your association decides its own rules; we provide software only.</p></div>` });
 
 // ------------------------------------------------------------------ terms (vocabulary changes only: see the report)
@@ -337,7 +337,7 @@ const TERMS = `The four products are not open to the public yet. When they open,
 
 3. Secret ballots stay secret. For a secret ballot, the system records THAT your home voted, when, and from which device. It does not record, and cannot show, WHAT you voted. Your choice is kept in a separate box that holds no home number and no time. You receive a receipt code that proves your ballot is counted without revealing your choice.
 
-4. Personal details. Your name, e-mail address and mobile number are never published in full; they appear partly hidden with * . If the association turns it on, the Attendance Monitor may take your photo, with your agreement, together with the date, time and place of the photo. The photo is stored encrypted, is not public, and can be seen only by the Organizer and Hosts; only its fingerprint and time are in the public record. You may refuse the photo and ask for the Organizer's alternative. On the public page and in the PDF EVERY name, e-mail address and mobile number, including those of the Organizer, Hosts and Attendance Monitors, is shown only in a hidden form (for example Raj****** Aga******, ********poor@*****.com, ******3210). The full value is seen only by the person who is doing the work or the verification, on their own screen and only while they do it; it is hidden again as soon as it is done. The date, time and role of everything you do are public. Payments are taken through IT SERVICES BY RAJAT AGARWAL, which sees the payer's name, e-mail and mobile number for the payment ledger only. The Grievance Officer for personal data is Rajat Agarwal; write to him through the privacy form of any event; he answers within 30 days.
+4. Personal details. Your name, email address and mobile number are never published in full; they appear partly hidden with * . If the association turns it on, the Attendance Monitor may take your photo, with your agreement, together with the date, time and place of the photo. The photo is stored encrypted, is not public, and can be seen only by the Organizer and Hosts; only its fingerprint and time are in the public record. You may refuse the photo and ask for the Organizer's alternative. On the public page and in the PDF EVERY name, email address and mobile number, including those of the Organizer, Hosts and Attendance Monitors, is shown only in a hidden form (for example Raj****** Aga******, ********poor@*****.com, ******3210). The full value is seen only by the person who is doing the work or the verification, on their own screen and only while they do it; it is hidden again as soon as it is done. The date, time and role of everything you do are public. Payments are taken through IT SERVICES BY RAJAT AGARWAL, which sees the payer's name, email and mobile number for the payment ledger only. The Grievance Officer for personal data is Rajat Agarwal; write to him through the privacy form of any event; he answers within 30 days.
 
 5. The records are permanent. The public record cannot be edited or deleted by anyone, including the platform owner. Private details (contacts, IP addresses, device identifiers) can be made unreadable on a lawful erasure request; the public fingerprints then remain but cannot be traced back to you.
 

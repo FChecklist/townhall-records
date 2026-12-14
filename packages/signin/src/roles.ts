@@ -6,7 +6,7 @@ export type RoleAnswer =
   | { ok: false; reason: "bad_input" | "not_allowed" | "already" | "organizer_exists" | "host_limit" | "organizer_stays" };
 
 export const ROLE_TEXT: Record<Exclude<RoleAnswer, { ok: true }>["reason"], string> = {
-  bad_input: "The society, e-mail ID or role was not understood.",
+  bad_input: "The society, email ID or role was not understood.",
   not_allowed: "Only the Organizer of this society can change roles.",
   already: "This person already has this role.",
   organizer_exists: "This society already has an Organizer. There is room for one.",

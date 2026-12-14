@@ -74,7 +74,7 @@ export async function renderTeam(ctx, el) {
     const monBox = canMon ? h("input", { type: "checkbox", checked: isMon, disabled: monOff, "data-test": "also-monitor-" + p.pid, onchange: (ev) => toggleMonitor(p, ev.target.checked, ev.target) }) : null;
     return h("div", { class: "card tint", style: "margin-bottom:10px", "data-test": "person-" + p.pid },
       h("div", { class: "row" }, h("div", { class: "sp" }, h("b", { class: "mono", "data-test": "pname" }, p.maskedName), me ? " " + t("(you)") : "", h("div", { class: "muted small mono" }, p.maskedEmail)),
-        h("div", { class: "row" }, p.roles.map((r) => h("span", { class: "badge", "data-test": "role-" + r }, t(ROLE_WORD[r] || r))), p.verified ? h("span", { class: "badge ok", "data-test": "verified" }, "✓ " + t("E-mail confirmed")) : h("span", { class: "badge warn", "data-test": "unverified" }, t("Not signed in yet")))),
+        h("div", { class: "row" }, p.roles.map((r) => h("span", { class: "badge", "data-test": "role-" + r }, t(ROLE_WORD[r] || r))), p.verified ? h("span", { class: "badge ok", "data-test": "verified" }, "✓ " + t("Email confirmed")) : h("span", { class: "badge warn", "data-test": "unverified" }, t("Not signed in yet")))),
       p.roles.some((r) => r !== "organizer") ? h("div", { class: "row", style: "margin-top:10px" }, lab, labBtn) : p.label ? h("div", { class: "small muted", style: "margin-top:6px" }, t("Label: ") + p.label) : null,
       monBox ? h("label", { class: "choice", style: "margin-top:10px" + (monOff ? ";opacity:.7" : "") }, monBox, h("div", null, h("b", null, me ? t("I will also act as an Attendance Monitor") : t("Also acts as an Attendance Monitor")), monOff ? h("span", { class: "d", style: "color:var(--warn)" }, t("All ") + lim.monitorsTotal + t(" Attendance Monitor places are taken. Remove a monitor first.")) : h("span", { class: "d" }, t("Tick this if this person will also check people in at the door.")))) : null,
       h("div", { class: "row", style: "margin-top:10px" }, p.roles.filter((r) => r !== "organizer" && !(canMon && r === "attendance_officer")).map((r) => h("button", { class: "btn ghost", "data-test": "remove-" + r + "-" + p.pid, onclick: () => removeRole(p, r) }, t("Remove as ") + t(ROLE_WORD[r])))));
@@ -83,7 +83,7 @@ export async function renderTeam(ctx, el) {
 
   // ---- add person
   const name = h("input", { type: "text", maxlength: 80, autocomplete: "off", "data-publishes": "person", "data-test": "add-name", "aria-label": t("Name") });
-  const email = h("input", { type: "email", maxlength: 120, autocomplete: "off", "data-test": "add-email", "aria-label": t("E-mail") });
+  const email = h("input", { type: "email", maxlength: 120, autocomplete: "off", "data-test": "add-email", "aria-label": t("Email") });
   const phone = h("input", { type: "tel", maxlength: 20, autocomplete: "off", "data-test": "add-phone", "aria-label": t("Mobile number") });
   const label = h("input", { type: "text", maxlength: 40, autocomplete: "off", "data-publishes": "1", "data-test": "add-label", "aria-label": t("Label") });
   const roleR = radios("role", [
@@ -94,7 +94,7 @@ export async function renderTeam(ctx, el) {
     clearErrs(form); out.replaceChildren(); let ok = true;
     const nm = name.value.trim(), em = email.value.trim(), ph = phone.value.trim(), lb = label.value.trim(), role = roleR.value();
     if (nm.length < 2) ok = errAt(name, t("Please type the person's name."));
-    if (!EMAIL_RE.test(em)) ok = errAt(email, t("Please type a correct e-mail, like name@example.com."));
+    if (!EMAIL_RE.test(em)) ok = errAt(email, t("Please type a correct email."));
     if (ph && (ph.replace(/\D/g, "").length < 7 || !/^[+()\d\s-]{7,20}$/.test(ph))) ok = errAt(phone, t("That mobile number looks wrong. Use digits only, or leave it empty."));
     if (lb && (lb.length < 2 || lb.length > 40)) ok = errAt(label, t("The label must be 2 to 40 letters, or leave it empty."));
     if (!role) { out.replaceChildren(msg("bad", t("Please choose Host or Attendance Monitor."), null, null)); ok = false; }
@@ -102,13 +102,13 @@ export async function renderTeam(ctx, el) {
     busy(ev.currentTarget, async () => {
       try {
         await ctx.call.post("/people", { name: nm, email: em, ...(ph ? { phone: ph } : {}), role, ...(lb ? { label: lb } : {}) });
-        await done(t("Added. We e-mailed them a sign-in code."));
+        await done(t("Added. We emailed them a sign-in code."));
       } catch (e) { fail(e); }
     });
   } }, t("Add this person"));
   const form = h("div", { class: "card", "data-test": "add-form" }, h("h3", null, t("Add a person")),
-    h("p", { class: "muted" }, t("We e-mail them a code and a sign-in link. Their name is hidden on the public page.")),
-    h("div", { class: "grid g2" }, h("div", null, field(t("Name"), name), field(t("E-mail"), email)), h("div", null, field(t("Mobile number (optional)"), phone, t("Only for the team. Never shown to members.")), field(t("Label (optional)"), label, t("A title shown next to the name, like Secretary. It gives no extra rights.")))),
+    h("p", { class: "muted" }, t("We email them a code and a sign-in link. Their name is hidden on the public page.")),
+    h("div", { class: "grid g2" }, h("div", null, field(t("Name"), name), field(t("Email"), email)), h("div", null, field(t("Mobile number (optional)"), phone, t("Only for the team. Never shown to members.")), field(t("Label (optional)"), label, t("A title shown next to the name, like Secretary. It gives no extra rights.")))),
     h("label", { class: "f" }, t("What will this person do?")), roleR,
     h("div", { style: "margin-top:14px" }, add, !anyOpen ? h("div", { class: "why-off", "data-test": "why-off" }, t("The team is full. Remove someone first, or tick \"also acts as an Attendance Monitor\" on a Host's row.")) : null));
 
@@ -138,7 +138,7 @@ export async function renderTeam(ctx, el) {
       } }, o ? t("Save changes") : t("Add to the list"));
       editor.replaceChildren(h("div", { class: "card tint", "data-test": "off-form" }, h("h4", { style: "margin:0 0 6px" }, o ? t("Change this entry") : t("Add an entry")),
         field(t("Who is it?"), sel), field(t("Heading (you may change the words)"), head), field(t("Name"), nm), field(t("Designation"), des, t("Example: Retired District Judge.") + " " + t(FREE_TEXT_NOTE)), field(t("Authority or status"), aut, t("Example: Appointed by the Registrar.") + " " + t(FREE_TEXT_NOTE)), field(t("Note"), nt),
-        h("p", { class: "hint" }, t("Use plain text. Do not type e-mail addresses or phone numbers here; this list is public.")),
+        h("p", { class: "hint" }, t("Use plain text. Do not type email addresses or phone numbers here; this list is public.")),
         h("div", { class: "row", style: "margin-top:12px" }, save, h("button", { class: "btn ghost", "data-test": "off-cancel", onclick: () => editor.replaceChildren() }, t("Cancel"))), eout));
       editor.scrollIntoView({ block: "center", behavior: "smooth" });
     }
@@ -157,7 +157,7 @@ export async function renderTeam(ctx, el) {
   offBox.replaceChildren(officialsView());
 
   mount(el,
-    wwh(t("Organizer or Host"), t("Add the people who will help on the day."), t("Fill in the form and press Add. Each person gets a sign-in e-mail."), t("Every action is recorded under the name of the person who did it.")),
+    wwh(t("Organizer or Host"), t("Add the people who will help on the day."), t("Fill in the form and press Add. Each person gets a sign-in email."), t("Every action is recorded under the name of the person who did it.")),
     counts, list, absentCard(ctx, done, fail), out, form, offBox);
 }
 

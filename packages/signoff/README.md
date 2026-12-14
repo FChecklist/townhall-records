@@ -3,7 +3,7 @@
 ## What
 
 A small, dependency-free package that lets an organizer ask named people to sign off a result document, collects their answers, checks them and reports.
-Each person gets a personal link and a 6-digit code (by e-mail, sent by the caller). They can sign or decline.
+Each person gets a personal link and a 6-digit code (by email, sent by the caller). They can sign or decline.
 
 ## Why
 
@@ -37,10 +37,10 @@ Tip: the message holds link and code together because that is the requested flow
 
 ## Logic
 
-- **Row** (one per answer): person (e-mail ID), time, document fingerprint (SHA-256), code proof, previous row hash, row hash. Also the action (`sign` or `decline`) and a row number.
+- **Row** (one per answer): person (email ID), time, document fingerprint (SHA-256), code proof, previous row hash, row hash. Also the action (`sign` or `decline`) and a row number.
 - **Code proof** = scrypt (a deliberately slow hash from `node:crypto`) of the code with a random salt that is new for every invitation. The code and the link token are never stored: only hashes. A 6-digit code has only a million values, so the slow hash and own salt make guessing from a copy of the store costly, but not impossible: treat the store as private.
 - **Chain**: each row hash covers the row's content and the previous row hash. The first row follows a hash made from the request id. The request record keeps the newest hash and the row count (the "head").
-- **Checks on sign/decline**, in this order: link known, not already used, not locked, not expired, request not already FINAL, e-mail matches the one the link was made for, code right (wrong codes are counted; at the limit the link locks), and for signing, the document fingerprint is still the requested one (else refused, link stays usable).
+- **Checks on sign/decline**, in this order: link known, not already used, not locked, not expired, request not already FINAL, email matches the one the link was made for, code right (wrong codes are counted; at the limit the link locks), and for signing, the document fingerprint is still the requested one (else refused, link stays usable).
 - **One use only**: the store moves the link from `pending` to `used`/`declined` atomically; a second try is refused. If the row then cannot be written (an error, or the request became FINAL at the same moment), the link is given back so the person can try again. A missing or non-finite `now` is rejected before anything is claimed.
 - **Threshold**: when the number of `sign` rows reaches N, the request becomes `FINAL`. Declines do not count. After FINAL, the other links are politely refused.
 - **Verification** finds a changed row, a removed row, a swapped order, a cut-off last row (via the head), a row for another document version, a person not asked, the same person twice, a code proof that does not match, and a FINAL flag that does not fit the rows.

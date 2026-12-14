@@ -135,14 +135,14 @@ await prop("log chain: random edit, drop, swap, duplicate, forge or truncation i
 // ------------------------------------------------------------------ 6. masking
 const A = "abcdefghijklmnopqrstuvwxyz";
 const word = (a: number, b: number) => Array.from({ length: ri(a, b) }, () => A[ri(0, 25)]).join("");
-await prop("masking: no complete e-mail, phone number or name survives; the originals are always caught by the scanner", 1_000_000, () => {
+await prop("masking: no complete email, phone number or name survives; the originals are always caught by the scanner", 1_000_000, () => {
   const email = `${word(2, 12)}${rnd() < 0.3 ? "." + word(2, 6) : ""}@${word(3, 10)}.${pick(["com", "org", "co.in", "net"])}`;
   const phone = pick(["", "+91 ", "91", "0"]) + String(ri(6, 9)) + String(ri(0, 999999999)).padStart(9, "0"); const name = `${word(3, 9)} ${word(3, 9)}`;
   const m = [maskEmail(email), maskPhone(phone), maskName(name)].join(" | ");
   if (scanPublic(m).length) return "masked output flagged: " + m;
-  if (!scanPublic(email).some((f) => f.kind === "email")) return "plain e-mail not caught " + email;
+  if (!scanPublic(email).some((f) => f.kind === "email")) return "plain email not caught " + email;
   if (!scanPublic("call " + phone).some((f) => f.kind === "phone")) return "plain phone not caught " + phone;
-  const local = email.split("@")[0]!; if (local.length > 3 && maskEmail(email).split("@")[0]!.includes(local.slice(0, 3))) return "e-mail local part leaks " + maskEmail(email);
+  const local = email.split("@")[0]!; if (local.length > 3 && maskEmail(email).split("@")[0]!.includes(local.slice(0, 3))) return "email local part leaks " + maskEmail(email);
   for (const w of name.split(" ")) if (w.length > 1 && maskName(name).includes(w.slice(0, 2))) return "name leaks " + maskName(name);
   return null;
 });

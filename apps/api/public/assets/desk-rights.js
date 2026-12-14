@@ -36,8 +36,8 @@ export const SECTIONS = {
   },
   end: {
     label: "End or move", who: "Organizer or Host", open: "Go to End or move",
-    what: "End, postpone or cancel the meeting, share the payment link, answer privacy requests and e-mail the report.",
-    items: ["End, stop, postpone or cancel", "Payment link", "Start again from this event", "Erase private details (Organizer only)", "Privacy requests", "E-mail the report"],
+    what: "End, postpone or cancel the meeting, share the payment link, answer privacy requests and email the report.",
+    items: ["End, stop, postpone or cancel", "Payment link", "Start again from this event", "Erase private details (Organizer only)", "Privacy requests", "Email the report"],
   },
   record: {
     label: "Record", who: "Everyone on the team", open: "Open the Record",

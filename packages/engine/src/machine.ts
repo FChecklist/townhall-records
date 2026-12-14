@@ -18,7 +18,7 @@ export const anyOfficer = (s: EventState) => currentRoles(s).some((p) => p.roles
 export function canDo(s: EventState, pid: string | null, action: Action, ctx: { pointId?: string; adjourned?: boolean; nowMs?: number } = {}): Decision {
   const p = pid ? s.people.get(pid) : undefined;
   if (!p) return no("unknown_person", "You are not part of this event.");
-  if (!p.verified) return no("email_not_verified", "Confirm your e-mail first. Until then you cannot act."); // O11: nobody acts unverified, not even a lone Organizer
+  if (!p.verified) return no("email_not_verified", "Confirm your email first. Until then you cannot act."); // O11: nobody acts unverified, not even a lone Organizer
   const roles = p.roles;
   if (!roles.length) return no("no_role", "You have no role in this event.");
   const isOH = roles.includes("organizer") || roles.includes("host");

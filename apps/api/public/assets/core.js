@@ -90,7 +90,7 @@ export const put = (p, b, tok) => api("PUT", p, b ?? {}, tok);
 // ---------------------------------------------------------------- errors in plain words: what happened, how to fix. The server's own sentence is always shown.
 export const FIX = {
   offline: ["No internet connection.", "Check your Wi-Fi or mobile data. Your work on this screen is kept. Press Try again when you are back online."],
-  not_signed_in: ["You are not signed in, or your sign-in has ended.", "Sign in again with your e-mail. It takes under a minute."],
+  not_signed_in: ["You are not signed in, or your sign-in has ended.", "Sign in again with your email. It takes under a minute."],
   invalid_code: ["That code is not right.", "Check the 6 digits (or ask for a new code) and try again. After 5 wrong tries the code is locked for 15 minutes."],
   turnstile: ["We could not confirm you are a person.", "Reload the page and try again."],
   rate_limited: ["Too many tries in a short time.", "Wait a few minutes and try again. This protects everyone's votes."],
@@ -100,7 +100,7 @@ export const FIX = {
   device_required: ["Your browser did not send its device number.", "Reload the page. If it still fails, turn off private browsing and try again."],
   audit_unavailable: ["We could not record this action, so it was not done.", "Nothing was changed. Try again in a minute."],
   reason_required: ["A reason is needed for this change.", "Type a short reason (a few words) in the Reason box. It is shown on the public record."],
-  contains_personal_data: ["The text has an e-mail address or a phone number.", "Delete it from the text. Private details are kept in the private fields, not in public text."],
+  contains_personal_data: ["The text has an email address or a phone number.", "Delete it from the text. Private details are kept in the private fields, not in public text."],
   sheet_has_problems: ["The flat list has problems.", "Read the list of problems, fix them in the sheet, save it as PDF again, and upload it again."],
   not_pdf: ["That file is not a PDF.", "In Excel choose File, Save As, PDF. Then upload that PDF."],
   too_large: ["The file is too big.", "Use a smaller file (flat list under 6 MB, photo under 400 KB)."],
@@ -110,7 +110,7 @@ export const FIX = {
   already_voted: ["This flat has already voted on this question.", "Nothing more to do. Your vote is on record."],
   confirm_mismatch: ["That number is not right.", "Type the 4-digit number shown on the screen. Five wrong tries cancel the request."],
   data_erased: ["These private details have been erased.", "They cannot be shown any more. The public record is unchanged."],
-  mail_quota_reached: ["We cannot send e-mail right now.", "Try again later today, or use the one-tap link if you already have it."],
+  mail_quota_reached: ["We cannot send email right now.", "Try again later today, or use the one-tap link if you already have it."],
   server_error: ["Something went wrong on our side.", "Nothing you typed is lost on this screen. Try again in a minute. If it keeps happening, tell the Grievance Officer (Help page)."],
   not_found: ["We could not find that.", "Check the event code or link, and try again."],
 };
@@ -186,7 +186,7 @@ if (typeof MutationObserver !== "undefined" && typeof document !== "undefined") 
   const addNotes = () => { for (const el of document.querySelectorAll("[data-publishes]")) { if (el.dataset.noted) continue; el.dataset.noted = "1"; const note = t(el.dataset.publishes === "candidates" ? CANDIDATE_NOTE : el.dataset.publishes === "person" ? PERSON_NOTE : FREE_TEXT_NOTE); const wrap = el.parentElement; if (wrap && wrap.textContent.includes(note)) continue; const p = document.createElement("p"); p.className = "fine free-note"; p.textContent = note; el.insertAdjacentElement("afterend", p); } };
   new MutationObserver(addNotes).observe(document.documentElement, { childList: true, subtree: true });
 }
-export const PERSON_NOTE = "Names and e-mail addresses are shown in the public record only partly hidden, for example Raj****** Aga******.";
+export const PERSON_NOTE = "Names and email addresses are shown in the public record only partly hidden, for example Raj****** Aga******.";
 export const CANDIDATE_NOTE = "Candidate names are published in the record; add only people who agreed.";
 export function field(label, input, hint) { return h("div", null, h("label", { class: "f" }, label), hint ? h("div", { class: "hint" }, hint) : null, input); }
 /** Numbered step bar. steps = [{title, state}] state: done|cur|todo */

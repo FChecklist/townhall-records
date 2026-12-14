@@ -209,7 +209,7 @@ function step3({ ctx, act, next, S, redraw }) {
     card(h("h3", null, t("Your flat list now")), flats ? h("p", { "data-test": "roll-now" }, `${flats} ${t("flats")} · ${t("total weight")} ${weight}`) : h("p", { class: "muted" }, t("No flats yet.")), whyLine(t("Quorum, majorities and who may vote are all worked out from this list."))),
     ...flatListCards(ctx),
     card(h("h3", null, t("1. Get the sheet and fill it")),
-      h("ol", null, [t("Press \"Download the Excel sheet\" (set the number of flats first)."), t("Open it in Excel. One row per flat: flat number, vote weight, can vote (Yes/No), then name, mobile and e-mail if you have them."), t("Press File, then Save As, then choose PDF."), t("Come back here and upload that PDF.")].map((x) => h("li", null, x))),
+      h("ol", null, [t("Press \"Download the Excel sheet\" (set the number of flats first)."), t("Open it in Excel. One row per flat: flat number, vote weight, can vote (Yes/No), then name, mobile and email if you have them."), t("Press File, then Save As, then choose PDF."), t("Come back here and upload that PDF.")].map((x) => h("li", null, x))),
       h("div", { class: "row" }, field(t("Number of flats"), n), dl), tbox),
     card(h("h3", null, t("2. Upload the PDF")), file, ubox, h("div", { style: "margin-top:12px" }, S.imp ? null : check)),
   ];
@@ -238,7 +238,7 @@ function step3({ ctx, act, next, S, redraw }) {
   // holder contacts
   const hf = h("input", { type: "text", maxlength: "24", pattern: "[A-Za-z0-9][A-Za-z0-9 ./-]*", "data-publishes": "1", "data-test": "holder-flat", "aria-label": t("Flat number") });
   const hn = h("input", { type: "text", maxlength: "80", "data-publishes": "person", "data-test": "holder-name", "aria-label": t("Name") });
-  const he = h("input", { type: "email", maxlength: "120", "data-test": "holder-email", "aria-label": t("E-mail") });
+  const he = h("input", { type: "email", maxlength: "120", "data-test": "holder-email", "aria-label": t("Email") });
   const hp = h("input", { type: "tel", maxlength: "20", "data-test": "holder-phone", "aria-label": t("Mobile number") });
   const hgo = h("button", { class: "btn", "data-test": "holder-go", onclick: async () => {
     if (!hf.value.trim() || hn.value.trim().length < 2) { hbox.replaceChildren(msg("bad", t("Flat number and name are needed."), null, null)); return; }
@@ -246,7 +246,7 @@ function step3({ ctx, act, next, S, redraw }) {
   } }, t("Save this contact"));
   out.push(card(h("details", null, h("summary", { style: "cursor:pointer;font-weight:600" }, t("Add a flat holder's contact (optional)")),
     h("p", { class: "muted small" }, t("Kept private and encrypted. The public page and the report show only a hidden form such as Raj****** A******. Used to send the holder their voting information.")),
-    h("div", { class: "grid g2" }, field(t("Flat number"), hf), field(t("Name"), hn), field(t("E-mail (optional)"), he), field(t("Mobile (optional)"), hp)), hbox, hgo)));
+    h("div", { class: "grid g2" }, field(t("Flat number"), hf), field(t("Name"), hn), field(t("Email (optional)"), he), field(t("Mobile (optional)"), hp)), hbox, hgo)));
   out.push(h("div", null, h("button", { class: "btn gold big", "data-test": "step3-next", disabled: !flats, onclick: next }, t("The flat list is ready: next, the agenda")), flats ? null : h("div", { class: "why-off" }, t("Upload and confirm your flat list first."))));
   return out;
 }
@@ -292,7 +292,7 @@ async function step4({ ctx, next }) {
 // ================================================================ 5 Helpers
 async function step5({ ctx, next }) {
   const holder = h("div");
-  const out = [wwh(t("You, the Organizer or Host"), t("Add helpers (optional)"), t("Add a Host or an Attendance Monitor by e-mail. They get a code by e-mail."), t("Helpers check people in at the door and share the work. You can skip this step.")), whyLine(t("A second person means the meeting does not depend on one phone.")), holder];
+  const out = [wwh(t("You, the Organizer or Host"), t("Add helpers (optional)"), t("Add a Host or an Attendance Monitor by email. They get a code by email."), t("Helpers check people in at the door and share the work. You can skip this step.")), whyLine(t("A second person means the meeting does not depend on one phone.")), holder];
   try { const mod = await import("./desk-team.js"); await mod.renderTeam(ctx, holder); }
   catch (e) { holder.replaceChildren(card(h("h3", null, t("The helpers screen is not available right now")), note(t("You can skip this step and add helpers later from the Team tab.")), h("button", { class: "btn ghost", onclick: () => ctx.go("team") }, t("Open the Team tab")))); }
   out.push(h("div", { style: "margin-top:16px" }, h("button", { class: "btn gold big", "data-test": "step5-next", onclick: next }, t("Helpers are done (or skip): next, pay"))));

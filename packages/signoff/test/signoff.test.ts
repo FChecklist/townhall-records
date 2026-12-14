@@ -91,7 +91,7 @@ describe("signing", () => {
     expect(r.row.codeProof).toMatch(/^[0-9a-f]{64}$/);
     expect(r.row.codeProof).not.toContain(a.code);
   });
-  test("e-mail is matched without caring about case or spaces", async () => {
+  test("email is matched without caring about case or spaces", async () => {
     const { store, by } = await setup();
     const a = by(PEOPLE[0]);
     expect((await go(store, { ...a, person: "  ANN@Example.org " })).ok).toBe(true);
@@ -104,7 +104,7 @@ describe("signing", () => {
 });
 
 describe("one person cannot sign as another", () => {
-  test("someone else's e-mail with my link is refused", async () => {
+  test("someone else's email with my link is refused", async () => {
     const { store, by } = await setup();
     const a = by(PEOPLE[0]);
     const r = await go(store, { ...a, person: PEOPLE[1] });

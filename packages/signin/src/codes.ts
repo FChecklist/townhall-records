@@ -1,7 +1,7 @@
 import { DEFAULT_CONFIG, type MailSender, type SigninConfig, type SigninStore } from "./types";
 import { hashCode, normaliseEmail, randomCode, randomSalt, safeEqualHex } from "./util";
 
-export const ACCEPTED_TEXT = "If this e-mail ID can sign in, a code has been sent. It works for a short time.";
+export const ACCEPTED_TEXT = "If this email ID can sign in, a code has been sent. It works for a short time.";
 export const NOT_ACCEPTED_TEXT = "This code was not accepted. Please check it, or ask for a new one.";
 export const SLOW_DOWN_TEXT = "Too many tries just now. Please wait a few minutes and try again.";
 
@@ -12,7 +12,7 @@ export const MAIL_MARK = "१३९";
 export const markedMailBody = (text: string): string => MAIL_MARK + "\n" + text;
 
 export type RequestAnswer =
-  | { ok: true; message: string } // the SAME answer for known and unknown e-mail IDs
+  | { ok: true; message: string } // the SAME answer for known and unknown email IDs
   | { ok: false; reason: "bad_email" | "slow_down"; message: string };
 
 const cfgOf = (c?: Partial<SigninConfig>): SigninConfig => {
@@ -51,7 +51,7 @@ export async function requestCode(p: {
   const cfg = cfgOf(p.config);
   if (typeof now !== "number" || !Number.isFinite(now)) throw new Error("now must be a finite number");
   const email = normaliseEmail(rawEmail);
-  if (!email) return { ok: false, reason: "bad_email", message: "Please type an e-mail ID such as name@example.com." };
+  if (!email) return { ok: false, reason: "bad_email", message: "Please type your email." };
   const a = countOf(await p.store.hit(`req:addr:${addrOf(address)}`, now, cfg.windowMs));
   const e = countOf(await p.store.hit(`req:email:${email}`, now, cfg.windowMs));
   if (a > cfg.requestPerAddress || e > cfg.requestPerEmail) return { ok: false, reason: "slow_down", message: SLOW_DOWN_TEXT };

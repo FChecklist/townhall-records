@@ -12,3 +12,4 @@ database_id = "00000000-0000-0000-0000-000000000000"   # placeholder: local D1 o
 migrations_dir = "../../migrations"
 
 [vars]
+# RETENTION_SWEEP: leave UNSET (off). Private details are kept until the Organizer or the owner erases them. Set to "1" only to switch on automatic erasure after the rule privacy.retentionDays.

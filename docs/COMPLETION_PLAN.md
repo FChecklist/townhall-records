@@ -77,7 +77,7 @@ Layers
 * Steps: numbered with Back/Next everywhere there is a form; radio buttons and check boxes instead of drop-downs wherever there are few choices; no typing where a tick will do.
 * Every screen answers four questions in plain words at the top: **who** (your role), **what** (what to do now), **how** (the button), **why** (what it protects). Every error: what happened, how to fix, and a button that does the fix where possible.
 * Residents never make accounts: voter link + flat + 6-digit code; the voter keeps a resume link. Admin roles: e-mail + 6-digit code or one-tap link.
-* Privacy words: "designed around DPDP and GDPR", "private details are encrypted", "erased on request or after the retention period"; never "100% deleted" or "legally compliant".
+* Privacy words: "designed around DPDP and GDPR", "private details are encrypted", "kept until erased on request"; never "100% deleted" or "legally compliant".
 * Logs: the signed chronology is already read-only; add a "Record" tab visible to Organizer, Host, Monitor and the public (masked), plus Super read-only.
 * Versioning: `release.json` (version, date, notes) read by the footer and the What's new page; every deploy bumps it.
 * Tech: plain HTML + small ES modules, no framework, no build step beyond what exists (engine imported as source), because RAM is tight and the verifier must stay auditable.
@@ -134,7 +134,7 @@ Rule: one address per purpose, role decides what you see, every page has Who / W
 | 5 | `/pay/CODE` | **Pay page** (anyone with the link: treasurer, a member, the one who postpones) | Payment is allowed for anyone by link; needs a plain page with receipt. |
 | 6 | `/e/CODE/screen` | **Hall screen** (projector view) | Big text: current question, quorum, countdown, no names. Cheap (same data as page 1), very useful in the room. |
 | 7 | `/verify` | **Verify a report** | Drop the sealed report file; checks signatures and recounts offline. This is the trust page. |
-| 8 | `/privacy` | **Privacy and my data** | Privacy request form, erase my details, retention, Grievance Officer, processors; wording "designed around DPDP/GDPR". |
+| 8 | `/privacy` | **Privacy and my data** | Privacy request form, erase my details, kept until erased, Grievance Officer, processors; wording "designed around DPDP/GDPR". |
 | 9 | `/help` | **Guides and FAQ** | Role guides (English + Hindi already written), printable one-page cards for officers, contact. |
 | 10 | `/new` | **What's new** (+ `/terms`, `/price`) | Owner standard: reads `release.json`; terms and price pages. |
 | 11 | `/owner` | **Owner console** (Rajat only) | Events, payments ledger, mail quota, audit with reason, health, release. |

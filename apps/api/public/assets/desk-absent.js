@@ -52,7 +52,7 @@ export function absentCard(ctx, done, fail) {
     if (!need()) return;
     const which = mons.length > 1 ? h("select", { "aria-label": t("Which Attendance Monitor is replaced"), "data-test": "replace-which" }, mons.map((p) => h("option", { value: p.pid }, p.maskedName))) : null;
     const nm = h("input", { type: "text", maxlength: 80, autocomplete: "off", "data-publishes": "person", "data-test": "replace-name", "aria-label": t("Name of the new Attendance Monitor") });
-    const em = h("input", { type: "email", maxlength: 120, autocomplete: "off", "data-test": "replace-email", "aria-label": t("E-mail of the new Attendance Monitor") });
+    const em = h("input", { type: "email", maxlength: 120, autocomplete: "off", "data-test": "replace-email", "aria-label": t("Email of the new Attendance Monitor") });
     const ph = h("input", { type: "tel", maxlength: 20, autocomplete: "off", "data-test": "replace-phone", "aria-label": t("Mobile number (optional)") });
     const eout = h("div");
     const go = h("button", { class: "btn gold", "data-test": "replace-go", onclick: (ev) => {
@@ -60,14 +60,14 @@ export function absentCard(ctx, done, fail) {
       let bad = false;
       if (nm.value.trim().length < 2) { nm.classList.add("err"); bad = true; }
       if (!EMAIL_RE.test(em.value.trim())) { em.classList.add("err"); bad = true; }
-      if (bad) { eout.replaceChildren(msg("bad", t("Please type the new person's name and a correct e-mail."), null, null)); return; }
+      if (bad) { eout.replaceChildren(msg("bad", t("Please type the new person's name and a correct email."), null, null)); return; }
       busy(ev.currentTarget, async () => {
         try { await ctx.call.post("/people", { role: "attendance_officer", name: nm.value.trim(), email: em.value.trim(), ...(ph.value.trim() ? { phone: ph.value.trim() } : {}), replaces: which ? which.value : mons[0].pid, reason: reason.value.trim() }); await done(t("Done. The new Attendance Monitor was sent a sign-in code. The old one no longer has the role.")); }
         catch (e) { eout.replaceChildren(errorBox(e)); }
       });
     } }, t("Replace the Monitor"));
     slot.replaceChildren(h("div", { class: "card tint", "data-test": "replace-form" }, h("h4", { style: "margin:0 0 6px" }, t("Who takes over from the Monitor?")), which ? field(t("Which Monitor is replaced"), which) : null,
-      field(t("Name"), nm), field(t("E-mail"), em), field(t("Mobile number (optional)"), ph, t("Only for the team. Never shown to members.")), h("div", { class: "row", style: "margin-top:10px" }, go, h("button", { class: "btn ghost", "data-test": "replace-cancel", onclick: () => slot.replaceChildren() }, t("Cancel"))), eout));
+      field(t("Name"), nm), field(t("Email"), em), field(t("Mobile number (optional)"), ph, t("Only for the team. Never shown to members.")), h("div", { class: "row", style: "margin-top:10px" }, go, h("button", { class: "btn ghost", "data-test": "replace-cancel", onclick: () => slot.replaceChildren() }, t("Cancel"))), eout));
   }
 
   const takeBtn = h("button", { class: "btn gold", "data-test": "takeover-go", disabled: !can, "aria-disabled": can ? null : "true", onclick: (ev) => { if (!need()) return; busy(ev.currentTarget, async () => { try { await ctx.call.post("/checkin/takeover", { on: true, reason: reason.value.trim() }); await done(t("Done. You can now check people in. It is written in the record.")); } catch (e) { fail(e); } }); } }, t("I will do the check-in myself"));

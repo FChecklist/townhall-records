@@ -92,7 +92,7 @@
  {
   "id": "E11",
   "scope": "engine",
-  "claim": "log refuses unmasked e-mail/phone payloads",
+  "claim": "log refuses unmasked email/phone payloads",
   "file": "packages/engine/src/log.ts",
   "find": "if (bad.length) throw new Error",
   "replace": "if (false) throw new Error",
@@ -218,7 +218,7 @@
  {
   "id": "E25",
   "scope": "engine",
-  "claim": "nobody acts with an unverified e-mail (even a lone organizer)",
+  "claim": "nobody acts with an unverified email (even a lone organizer)",
   "file": "packages/engine/src/machine.ts",
   "find": "if (!p.verified) return no(\"email_not_verified\"",
   "replace": "if (false) return no(\"email_not_verified\"",
@@ -263,7 +263,7 @@
  {
   "id": "E30",
   "scope": "engine",
-  "claim": "masking hides e-mail",
+  "claim": "masking hides email",
   "file": "packages/engine/src/masking.ts",
   "find": "return l + \"@\" + d;",
   "replace": "return e;",
@@ -425,7 +425,7 @@
  {
   "id": "A15",
   "scope": "api",
-  "claim": "people table holds masked e-mail only",
+  "claim": "people table holds masked email only",
   "file": "apps/api/src/handler.ts",
   "find": "p.email ? maskEmail(p.email) : \"\", p.phone ? maskPhone(p.phone) : \"\", flatNo, c.now)",
   "replace": "p.email, p.phone ? maskPhone(p.phone) : \"\", flatNo, c.now)",
@@ -497,7 +497,7 @@
  {
   "id": "A23",
   "scope": "api",
-  "claim": "text with phone/e-mail is refused, not published",
+  "claim": "text with phone/email is refused, not published",
   "file": "packages/engine/src/log.ts",
   "find": "if (bad.length) throw new Error",
   "replace": "if (false) throw new Error",
@@ -677,7 +677,7 @@
  {
   "id": "A38",
   "scope": "api",
-  "claim": "report e-mails show recipients masked in the public log",
+  "claim": "report emails show recipients masked in the public log",
   "file": "apps/api/src/handler.ts",
   "find": "recipients: to.map((x) => maskEmail(x))",
   "replace": "recipients: to",
@@ -812,7 +812,7 @@
  {
   "id": "U02",
   "scope": "api",
-  "claim": "lookup is rate limited per event+e-mail",
+  "claim": "lookup is rate limited per event+email",
   "file": "apps/api/src/handler.ts",
   "find": "await rateLimit(c, \"auth-lookup\", await pepperHash(c.env, \"lk\", eid + em), 5, 600);",
   "replace": "",

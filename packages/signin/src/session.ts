@@ -24,7 +24,7 @@ export type IssueAnswer =
   | { ok: true; token: string; claims: SessionClaims }
   | { ok: false; reason: "bad_input" | "no_role" };
 
-/** Make a token for a person who has already proved the e-mail ID (see signIn). One product per token. */
+/** Make a token for a person who has already proved the email ID (see signIn). One product per token. */
 export async function issueSession(p: {
   signer: Signer; issuer: string; audience: Product; society: string; person: string; now: number;
   liveRoles: LiveRoles; ttlMs?: number;
@@ -65,7 +65,7 @@ export async function signIn(p: {
     ttlMs: ttlMs as number | undefined, liveRoles: (s, x) => p.store.getRoles(s, x),
   });
   if (!r.ok) {
-    return { ok: false, reason: r.reason, message: r.reason === "no_role" ? "This e-mail ID has no role in this society." : "The society or product was not understood." };
+    return { ok: false, reason: r.reason, message: r.reason === "no_role" ? "This email ID has no role in this society." : "The society or product was not understood." };
   }
   return r;
 }

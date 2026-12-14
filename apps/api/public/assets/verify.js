@@ -114,7 +114,7 @@ function showResult(r) {
       h("span", { class: "fix" }, t("What it found:")), h("ul", { style: "margin:4px 0 0 18px" }, r.problems.map((p) => h("li", null, p))))));
     nodes.push(h("div", { class: "card" }, h("h3", null, t("What to do")), h("ol", null,
       h("li", null, t("Do not share or act on this copy.")),
-      h("li", null, t("Download the report again from the event page and check that copy. A file can be damaged by a download, an e-mail program or a phone's file viewer.")),
+      h("li", null, t("Download the report again from the event page and check that copy. A file can be damaged by a download, an email program or a phone's file viewer.")),
       h("li", null, t("If the new copy also fails, write to the Grievance Officer. Give the event code and the lines above. You will find the contact on the Help page.")))
       , h("div", { class: "row" }, h("a", { class: "btn", href: "/help/", "data-test": "grievance-link" }, t("Contact the Grievance Officer")), h("a", { class: "btn ghost", href: "/privacy/" }, t("Privacy page"))),
       r.facts && r.facts.length ? h("details", { style: "margin-top:14px" }, h("summary", null, t("Facts the check could read")), h("dl", { class: "kv" }, r.facts.flatMap(([a, b]) => [h("dt", null, a), h("dd", null, b)]))) : null,

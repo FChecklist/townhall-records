@@ -54,7 +54,7 @@ export async function render(ctx, el) {
       mount(out, rows.length ? h("div", { class: "tw" }, h("table", { class: "t", "data-test": "who-table" }, h("thead", null, h("tr", null, [t("When"), t("Who"), t("Role"), t("What they did"), t("Entry")].map((x) => h("th", null, x)))),
         h("tbody", null, shown.map((x) => h("tr", null, h("td", null, h("div", null, dayOf(x.ts)), timeSpan(x.ts)), h("td", null, h("b", null, x.who), x.email ? h("div", { class: "muted tiny" }, x.email) : null), h("td", null, t(x.role || "")), h("td", null, x.what), h("td", { class: "mono" }, "#" + x.seq)))))) : h("p", { class: "muted" }, all.length ? t("Nothing matches.") : t("Nobody has acted yet.")), more(shown.length, rows.length, () => { limit += 100; paint(); }));
     };
-    mount(body, h("div", { class: "card" }, h("h2", null, t("Who did what")), h("p", { class: "muted" }, t("Every action by a named person. Names and e-mails are partly hidden, the same way as on the public page.")), search((v) => { q = v; limit = 100; paint(); }, t("Search by name, role or action")), out));
+    mount(body, h("div", { class: "card" }, h("h2", null, t("Who did what")), h("p", { class: "muted" }, t("Every action by a named person. Names and emails are partly hidden, the same way as on the public page.")), search((v) => { q = v; limit = 100; paint(); }, t("Search by name, role or action")), out));
     paint();
   }
 
