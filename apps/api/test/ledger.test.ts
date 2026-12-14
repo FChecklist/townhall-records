@@ -108,7 +108,7 @@ describe("ledger C for the owner, and the summary sent to ledger B", () => {
   });
 });
 describe("the Grievance Officer", () => {
-  test("is Rajat Agarwal, reachable through the privacy form, with the e-mail the deployment sets", async () => {
+  test("is Rajat Agarwal, reachable through the privacy form, with the email the deployment sets", async () => {
     const h = await H.make({ GRIEVANCE_NAME: "Rajat Agarwal", GRIEVANCE_EMAIL: "grievance@example.com" }); const r = await h.call("GET", "/api/privacy/officer"); expect(r.body).toMatchObject({ grievanceOfficer: "Rajat Agarwal", configured: true, email: "grievance@example.com", answerWithin: "30 days" });
     const h2 = await H.make({ GRIEVANCE_EMAIL: "grievance@example.com" }); const r2 = await h2.call("GET", "/api/privacy/officer"); expect(r2.body.configured).toBe(false); expect(r2.body.grievanceOfficer).not.toContain("Rajat"); // no person is named until the deploy sets GRIEVANCE_NAME
     expect((await h.call("GET", "/api/terms")).text).toContain("Grievance Officer for personal data is Rajat Agarwal");

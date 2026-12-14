@@ -2,7 +2,7 @@
 // so the sheet opens in Excel / LibreOffice / Google Sheets with: a title that names the template, plain instructions, a dropdown for Yes/No, whole-number checks,
 // grey header, and print settings (landscape, one page wide) so that "Save as PDF" gives a clean table the reader below can understand.
 export const ROLL_TEMPLATE_ID = "TOWNHALL-ROLL-V1";
-export const ROLL_HEADERS = ["Flat / House No", "Owner name", "Vote weightage", "Can vote? (Yes/No)", "Mobile (optional)", "E-mail (optional)"] as const;
+export const ROLL_HEADERS = ["Flat / House No", "Owner name", "Vote weightage", "Can vote? (Yes/No)", "Mobile (optional)", "Email (optional)"] as const;
 export const ROLL_FIRST_ROW = 5; // rows 1-4 are title, instructions and the header
 
 const te = new TextEncoder();

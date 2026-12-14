@@ -16,7 +16,7 @@
 14. **Owner additions of 2026-10-23 built in:** worldwide custom packs, 8-step console with progress, one public page that is the live dashboard and then the sealed report (`docs/design/WORLDWIDE-AND-LIVE-PAGE.md`).
 
 ## Owner decisions needed
-a) Are candidate names in election reports public (current) or masked/consent-gated? b) Retention period for private data (OPEN-QUESTIONS 4, 18). c) Signing-key custody and rotation plan, and where anchors are published. d) Whether weighted secret ballots are allowed at all. e) Lawyer review of remote voting in India (OPEN-QUESTIONS 2) before selling there. f) Price tables outside India. g) Whether to lift the daily mail limit (90) with a paid plan or a second free provider.
+a) Are candidate names in election reports public (current) or masked/consent-gated? b) Retention period for private data: DECIDED 14 Dec 2026, private details are kept until erased on request (no automatic erasure in this release). c) Signing-key custody and rotation plan, and where anchors are published. d) Whether weighted secret ballots are allowed at all. e) Lawyer review of remote voting in India (OPEN-QUESTIONS 2) before selling there. f) Price tables outside India. g) Whether to lift the daily mail limit (90) with a paid plan or a second free provider.
 
 15. **IP + device audit instead of "never store IP"** (owner directive; supersedes PM-STANDARDS section 2 on this point), encrypted and shortened as described.
 16. **Fail-closed audit**: no audit row, no action.

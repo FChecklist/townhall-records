@@ -19,7 +19,7 @@ const WORDS: Record<RefusalReason, string> = {
   locked: "Too many codes were tried, so this link is paused. Please ask the organizer to send you a new one.",
   expired: "This link has run out of time. Please ask the organizer to send you a new one.",
   "request-final": "This sign-off already has enough signatures and is closed. Thank you.",
-  "wrong-person": "This link was made for someone else, so we cannot use it for this e-mail address.",
+  "wrong-person": "This link was made for someone else, so we cannot use it for this email address.",
   "wrong-code": "That code does not look right. Please try again.",
   "stale-document": "The document has changed since this request was made. Please ask the organizer for a fresh request so you sign what you have seen.",
 };
@@ -48,7 +48,7 @@ export async function createRequest(
   if (input.ttlMs !== undefined && !(Number.isFinite(input.ttlMs) && input.ttlMs > 0))
     throw new Error("ttlMs must be a finite number above zero");
   const signers = input.signers.map(normalizeEmail);
-  for (const s of signers) if (!EMAIL.test(s)) throw new Error(`not an e-mail address: ${s}`);
+  for (const s of signers) if (!EMAIL.test(s)) throw new Error(`not an email address: ${s}`);
   if (new Set(signers).size !== signers.length) throw new Error("the same person is listed twice");
   if (!Number.isInteger(input.threshold) || input.threshold < 1 || input.threshold > signers.length)
     throw new Error("threshold must be a whole number from 1 to the number of signers");
@@ -105,7 +105,7 @@ export interface RespondInput {
   store: SignoffStore;
   token: string;
   code: string;
-  person: string; // e-mail the signer says they are
+  person: string; // email the signer says they are
   currentFingerprint: string; // fingerprint of the document as it is now
   now: number;
 }

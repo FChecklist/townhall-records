@@ -21,7 +21,7 @@ function payloadStrings(v: Json, out: string[] = []): string[] {
 export interface AppendArgs {
   eid: string; prev: SignedEntry | null; type: string; actor: Actor; payload: Record<string, Json>; ts: number; privateKey: string;
 }
-/** Builds the next entry, refuses payloads that contain a complete e-mail or phone number, signs it. */
+/** Builds the next entry, refuses payloads that contain a complete email or phone number, signs it. */
 export async function appendEntry(a: AppendArgs): Promise<SignedEntry> {
   const rawText = canonical(a.payload);
   // canonical() is JSON, which writes one backslash as two ("raman.kapoor\\\\gmail.com"), so the scan also reads every string value as typed (raw), and a doubled backslash is folded back to one.

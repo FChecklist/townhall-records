@@ -25,7 +25,7 @@ export function progressOf(s: EventState): Progress {
   const closed = s.status === "closed";
 
   const raw: Array<Omit<Step, "n" | "status"> & { done: boolean; needs: string[] }> = [
-    { id: "email", icon: "mail", optional: false, title: T("Confirm your e-mail", "अपना ई-मेल पक्का करें"), hint: T("We send a 6-digit code to your e-mail.", "आपके ई-मेल पर 6 अंकों का कोड भेजा जाता है।"), done: organizerVerified, needs: [] },
+    { id: "email", icon: "mail", optional: false, title: T("Confirm your email", "अपना ई-मेल पक्का करें"), hint: T("We send a 6-digit code to your email.", "आपके ई-मेल पर 6 अंकों का कोड भेजा जाता है।"), done: organizerVerified, needs: [] },
     { id: "rules", icon: "rules", optional: false, title: T("Choose your rules", "अपने नियम चुनें"), hint: T("Pick the country pack or type your bye-law numbers. Tick what you need.", "देश का पैक चुनें या अपने उप-नियम के अंक भरें। जो चाहिए उस पर निशान लगाएँ।"), done: missing.length === 0, needs: ["email"], detail: missing.length ? "Still needed: " + missing.join(", ") : undefined },
     { id: "flats", icon: "building", optional: false, title: T("Add the flats", "फ्लैट जोड़ें"), hint: T("Paste or upload the list of flat numbers.", "फ्लैट नंबर की सूची चिपकाएँ या अपलोड करें।"), done: eligible > 0, needs: ["email"], detail: eligible ? `${eligible} flats` : undefined },
     { id: "agenda", icon: "agenda", optional: false, title: T("Write the agenda or ballot", "एजेंडा या मतपत्र लिखें"), hint: T("One point per question. Yes / No, or a list of candidates.", "हर सवाल का एक बिंदु। हाँ / ना, या उम्मीदवारों की सूची।"), done: pts.length > 0, needs: ["email"], detail: pts.length ? `${pts.length} points` : undefined },

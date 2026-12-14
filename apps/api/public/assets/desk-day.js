@@ -337,21 +337,21 @@ function closeCard(ctx, m) {
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 function publishedCard(ctx, m) {
   const eid = ctx.eid, url = location.origin + "/e/" + eid;
-  const box = h("textarea", { rows: 3, placeholder: t("One e-mail address per line (up to 10)"), "data-publishes": "person", "data-test": "report-emails", "aria-label": t("E-mail addresses") });
+  const box = h("textarea", { rows: 3, placeholder: t("One email address per line (up to 10)"), "data-publishes": "person", "data-test": "report-emails", "aria-label": t("Email addresses") });
   const slot = h("div");
   const btn = h("button", { class: "btn", "data-test": "report-email", onclick: async () => {
     slot.replaceChildren();
     const to = [...new Set(box.value.split(/[\s,;]+/).map((x) => x.trim()).filter(Boolean))];
-    if (!to.length || to.length > 10 || to.some((x) => !EMAIL.test(x))) { box.classList.add("err"); slot.replaceChildren(msg("bad", t("Give 1 to 10 valid e-mail addresses."), t("Put each one on its own line."), null)); return; }
+    if (!to.length || to.length > 10 || to.some((x) => !EMAIL.test(x))) { box.classList.add("err"); slot.replaceChildren(msg("bad", t("Give 1 to 10 valid email addresses."), t("Put each one on its own line."), null)); return; }
     box.classList.remove("err");
     try { const r = await busy(btn, () => ctx.call.post("/report/email", { to })); S.emailed = r.sent; slot.replaceChildren(msg("ok", `${t("Report sent to")} ${r.sent} ${t("address(es).")}`, null, null)); await ctx.refresh(); }
     catch (e) { slot.replaceChildren(errorBox(e, () => btn.click())); }
-  } }, t("E-mail the report"));
+  } }, t("Email the report"));
   return h("div", { class: "card", "data-test": "published-card" }, h("h2", null, t("The report is published")),
     m.status !== "closed" ? msg("ok", t("Closed."), t("Open the public page to see the report."), null) : null,
     h("div", { class: "row" }, h("a", { class: "btn gold", href: "/e/" + eid, target: "_blank", rel: "noopener", "data-test": "public-link" }, t("Open the public page")),
       h("a", { class: "btn ghost", href: `/api/r/${eid}/pdf`, target: "_blank", rel: "noopener", "data-test": "pdf-link" }, t("Download PDF")),
       h("button", { class: "btn ghost", onclick: () => copyText(url) }, t("Copy the link"))),
     h("p", { class: "small mono muted", style: "word-break:break-all" }, url),
-    h("h3", { style: "margin-top:18px" }, t("E-mail the report")), field(t("Send to"), box), h("div", { style: "margin-top:10px" }, btn), slot);
+    h("h3", { style: "margin-top:18px" }, t("Email the report")), field(t("Send to"), box), h("div", { style: "margin-top:10px" }, btn), slot);
 }

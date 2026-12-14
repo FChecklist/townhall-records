@@ -41,7 +41,7 @@ All payments will be made in Moneypenny Credits, paid to IT Services by Rajat Ag
 - [Elections](https://home.townhall-records.com/elections): the election product
 - [How it works](https://home.townhall-records.com/how-it-works): the six steps
 - [Pricing](https://home.townhall-records.com/pricing): the price list
-- [Contact](https://home.townhall-records.com/contact): phone and e-mail
+- [Contact](https://home.townhall-records.com/contact): phone and email
 - [Data and privacy](https://home.townhall-records.com/privacy): how personal data is handled
 - [Terms](https://home.townhall-records.com/terms): the terms
 - [Health](https://home.townhall-records.com/health): JSON saying which products are live (none yet)
@@ -50,4 +50,4 @@ All payments will be made in Moneypenny Credits, paid to IT Services by Rajat Ag
 ## Contact
 
 Townhall Records is software owned by IT Services by Rajat Agarwal, a sole proprietorship in India.
-Phone (+91) 96503 97480. E-mail grievance@townhall-records.com (grievances and privacy).
+Phone (+91) 96503 97480. Email grievance@townhall-records.com (grievances and privacy).

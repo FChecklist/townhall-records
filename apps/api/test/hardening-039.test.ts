@@ -52,7 +52,7 @@ describe("production (TEST_MODE off) with no mail provider: nothing is stored an
   });
 });
 
-describe("the privacy scanner no longer skips an e-mail just because a star comes before it", () => {
+describe("the privacy scanner no longer skips an email just because a star comes before it", () => {
   test("a masked address passes without any exemption; an address with a real domain is an address, however it is dressed", () => {
     expect(scanPublic("Contact *a@example.com").map((f) => f.kind)).toEqual(["email"]);
     expect(scanPublic("mail ********poor@*****.com ok")).toEqual([]);
@@ -107,7 +107,7 @@ describe("the scheduler secret is compared by value (behaviour)", () => {
 
 const IP = (a: number, b: number) => a + ".9." + b + ".1";
 const ORGMAIL = "rajat.agarwal@example.com";
-/** Asks for a new code the way the person does (with the registered e-mail) and returns it. */
+/** Asks for a new code the way the person does (with the registered email) and returns it. */
 async function liveCode(h: H, e: { eid: string; pid: string }, ip: string) { await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: ORGMAIL }, undefined, ip); return h.codeFor(ORGMAIL); }
 describe("a guess costs budget only against a LIVE code (audit J root fix)", () => {
   test("100 wrong guesses with no live code change no counter: the person can still request a code and sign in by typing it", async () => {
@@ -121,7 +121,7 @@ describe("a guess costs budget only against a LIVE code (audit J root fix)", () 
     for (let i = 0; i < 4; i++) expect((await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: "33333" + i }, undefined, "8.8.8.8")).status).toBe(401);
     expect((await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code }, undefined, "1.2.3.5")).status).toBe(200);
   });
-  test("a code burned by a stranger's guesses: the person gets ONE alert mail, the old code is dead, and a new code (asked with the e-mail address) works", async () => {
+  test("a code burned by a stranger's guesses: the person gets ONE alert mail, the old code is dead, and a new code (asked with the email address) works", async () => {
     const h = await H.make(); const e = await newEvent(h); const code = await liveCode(h, e, "1.2.3.4"); const before = h.count("SELECT COUNT(*) c FROM mail_outbox");
     for (let i = 0; i < 8; i++) await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: "44444" + (i % 10) }, undefined, "8.8." + i + ".8");
     expect((h.raw.query("SELECT subject FROM mail_outbox ORDER BY id").all() as any[]).slice(before).filter((m) => /sign-in code was locked/.test(m.subject)).length).toBe(1);
@@ -138,7 +138,7 @@ describe("a guess costs budget only against a LIVE code (audit J root fix)", () 
     const h = await H.make(); const e = await newEvent(h);
     for (let i = 0; i < 12; i++) { h.now += 61 * 60_000; const code = await liveCode(h, e, "1.1." + i + ".9"); expect((await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code }, undefined, "1.1.1.1")).status).toBe(200); }
   });
-  test("a lookup by e-mail is under the same per-client request cap", async () => {
+  test("a lookup by email is under the same per-client request cap", async () => {
     const h = await H.make(); const e = await newEvent(h); const st: number[] = [];
     for (let i = 0; i < 7; i++) st.push((await h.call("POST", "/api/auth/lookup", { eventId: e.eid, email: ORGMAIL }, undefined, "9.9.9.9")).status);
     expect(st.slice(5)).toEqual([429, 429]);
@@ -193,7 +193,7 @@ describe("mail quota: the same answer for known and unknown, and nothing written
 
 describe("audit D: a daily cap, a sign-in that one visitor cannot block for the event, MAIL_FROM", () => {
   const linkTokenFor = (h: H, to: string) => { const rows = h.raw.query("SELECT body FROM mail_outbox WHERE to_addr=? ORDER BY id DESC").all(to) as any[]; const m = rows.map((r) => /[&#]t=([0-9a-f]{32})/.exec(r.body)).find(Boolean); if (!m) throw new Error("no link token for " + to); return m[1]!; };
-  test("D1: over 24 hours a stranger cannot make more than 20 counted wrong guesses; typed sign-in then stops; only the e-mailed link token works; strangers cannot spend it; one alert", async () => {
+  test("D1: over 24 hours a stranger cannot make more than 20 counted wrong guesses; typed sign-in then stops; only the emailed link token works; strangers cannot spend it; one alert", async () => {
     const h = await H.make(); const e = await newEvent(h); let wrong = 0, refused = 0; const before = h.count("SELECT COUNT(*) c FROM mail_outbox");
     for (let r = 0; r < 8; r++) { h.now += 20 * 60_000; await liveCode(h, e, "6." + r + ".0.1"); for (let i = 0; i < 4; i++) { const st = (await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.pid, code: "77777" + i }, undefined, "5." + r + "." + i + ".1")).status; if (st === 401) wrong++; else if (st === 429) refused++; } }
     expect(wrong).toBeLessThanOrEqual(20); expect(refused).toBeGreaterThanOrEqual(12);
@@ -298,9 +298,9 @@ describe("audit F: mail pools, per-person code mails, Turnstile, TEST_MODE, sing
   });
 });
 
-describe("audit G: a code request needs the registered e-mail (a second factor the public does not have)", () => {
+describe("audit G: a code request needs the registered email (a second factor the public does not have)", () => {
   const snap = (h: H) => JSON.stringify([h.count("SELECT COUNT(*) c FROM mail_outbox"), h.count("SELECT COUNT(*) c FROM passcodes"), h.count("SELECT COUNT(*) c FROM mail_counter"), (h.raw.query("SELECT COALESCE(SUM(n),0) n FROM mail_counter").get() as any).n]);
-  test("a public person id alone, or with a wrong e-mail, costs no mail, no quota and no code; the answer is the same as for a right one", async () => {
+  test("a public person id alone, or with a wrong email, costs no mail, no quota and no code; the answer is the same as for a right one", async () => {
     const h = await H.make(); const e = await newEvent(h); const before = snap(h);
     const rs = [await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid }, undefined, "1.1.1.1"), await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: "nobody@example.com" }, undefined, "1.1.1.2"),
       await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: "p_nobody00000000", email: "rajat.agarwal@example.com" }, undefined, "1.1.1.3"), await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid, email: 42 }, undefined, "1.1.1.4")];
@@ -313,7 +313,7 @@ describe("audit G: a code request needs the registered e-mail (a second factor t
     const h = await H.make(); const e = await newEvent(h); const before = snap(h);
     for (let i = 0; i < 40; i++) await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.pid }, undefined, "14." + i + ".0.1"); expect(snap(h)).toBe(before);
   });
-  test("console: no e-mail or a wrong one issues and mails nothing; the owner's address does", async () => {
+  test("console: no email or a wrong one issues and mails nothing; the owner's address does", async () => {
     const h = await H.make(); const before = snap(h);
     for (const body of [{}, { email: "someone@example.com" }, { email: 5 }]) expect((await h.call("POST", "/api/super/request", body, undefined, "2.2.2." + Math.floor(Math.random() * 200))).body).toEqual({ sent: true });
     expect(snap(h)).toBe(before);
@@ -335,7 +335,7 @@ describe("audit G: a code request needs the registered e-mail (a second factor t
 });
 
 describe("audit H: public forms cannot fill the log, and a close voids open handshakes", () => {
-  test("anonymous privacy forms: at most 30 a day per event are filed; the 31st is refused honestly (429) with the grievance e-mail, never 'received'", async () => {
+  test("anonymous privacy forms: at most 30 a day per event are filed; the 31st is refused honestly (429) with the grievance email, never 'received'", async () => {
     const h = await H.make({ GRIEVANCE_EMAIL: "grievance@example.com" }); const e = await newEvent(h); const st: number[] = []; let last: any = null;
     for (let i = 0; i < 40; i++) { last = await h.call("POST", `/api/events/${e.eid}/privacy/contact`, { type: "access", name: "Some One", email: "some.one@example.com", note: "please tell me what you hold", turnstile: "test-ok" }, undefined, "17." + i + ".0.1"); st.push(last.status); }
     expect(st.filter((x) => x === 201).length).toBe(30); expect(st.slice(30).every((x) => x === 429)).toBe(true); expect(last.body.grievanceEmail).toBe("grievance@example.com"); expect(last.body.message).toContain("grievance@example.com"); expect(last.body.message).not.toContain("Received");
@@ -466,7 +466,7 @@ describe("audit M: flat reset, privacy answers, console recovery", () => {
     expect((await h.call("POST", `/api/events/${e.eid}/flats/A-101/unlock`, {}, e.org)).status).toBe(200); expect((h.raw.query("SELECT v FROM kv_state WHERE k=?").get(`epoch:g:${e.eid}|A-101`) as any).v).toBe("1");
     expect(h.count("SELECT COUNT(*) c FROM mail_outbox")).toBe(mails); expect((await h.call("POST", `/api/events/${e.eid}/flats/%E0%A4%A/unlock`, {}, e.org)).status).toBe(400); // a malformed escape is a 400
   });
-  test("the signed-in privacy route names the grievance e-mail when it cannot file", async () => {
+  test("the signed-in privacy route names the grievance email when it cannot file", async () => {
     const h = await H.make({ GRIEVANCE_EMAIL: "grievance@example.com" }); const e = await newEvent(h); let last: any = null;
     for (let i = 0; i < 31; i++) last = await h.call("POST", "/api/privacy/request", { type: "access", note: "what do you hold" }, e.org, "18." + i + ".0.1");
     expect(last.status).toBe(429); expect(last.body.grievanceEmail).toBe("grievance@example.com"); expect(last.body.message).toContain("grievance@example.com");
@@ -519,7 +519,7 @@ describe("audit P: small boxes, owner pool, sign-in pool, logout", () => {
     const h = await H.make(); const e = await newEvent(h); expect((await h.call("GET", `/api/events/${e.eid}/privacy/requests`, undefined, e.org)).status).toBe(200);
     expect((await h.call("POST", "/api/auth/logout", {}, e.org)).status).toBe(200); expect((await h.call("GET", `/api/events/${e.eid}/privacy/requests`, undefined, e.org)).status).toBe(401); expect((await h.call("POST", "/api/auth/logout", {})).status).toBe(401);
   });
-  test("X-09: the anonymous privacy form names the grievance e-mail when this address has sent too many", async () => {
+  test("X-09: the anonymous privacy form names the grievance email when this address has sent too many", async () => {
     const h = await H.make({ GRIEVANCE_EMAIL: "grievance@example.com" }); const e = await newEvent(h); let last: any = null;
     for (let i = 0; i < 6; i++) last = await h.call("POST", `/api/events/${e.eid}/privacy/contact`, { type: "access", name: "Some One", email: "some.one@example.com", note: "what do you hold", turnstile: "test-ok" }, undefined, "53.0.0.1");
     expect(last.status).toBe(429); expect(last.body.grievanceEmail).toBe("grievance@example.com");

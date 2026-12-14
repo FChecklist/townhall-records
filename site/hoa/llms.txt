@@ -36,7 +36,7 @@ Payments will be taken by IT Services by Rajat Agarwal through Razorpay.
 - [How it works](https://hoa.townhall-records.com/how-it-works): the six steps
 - [For HOA boards](https://hoa.townhall-records.com/for-hoa-boards): who it is for, and common questions
 - [Pricing](https://hoa.townhall-records.com/pricing): the price list in US dollars
-- [Contact](https://hoa.townhall-records.com/contact): phone and e-mail
+- [Contact](https://hoa.townhall-records.com/contact): phone and email
 - [California](https://hoa.townhall-records.com/california): HOA software page for California, naming its law (Davis-Stirling Common Interest Development Act); general information, not legal advice
 - [Florida](https://hoa.townhall-records.com/florida): HOA software page for Florida, naming its law (Chapter 720, Florida Statutes); general information, not legal advice
 - [Texas](https://hoa.townhall-records.com/texas): HOA software page for Texas, naming its law (Property Code Chapter 209); general information, not legal advice
@@ -50,4 +50,4 @@ Payments will be taken by IT Services by Rajat Agarwal through Razorpay.
 ## Contact
 
 Townhall Records is software owned by IT Services by Rajat Agarwal, a sole proprietorship in India.
-Phone (+91) 96503 97480. E-mail grievance@townhall-records.com (grievances and privacy).
+Phone (+91) 96503 97480. Email grievance@townhall-records.com (grievances and privacy).

@@ -16,7 +16,7 @@ export const safeEqualHex = (a: string, b: string): boolean => {
 };
 
 const EMAIL = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]+$/;
-/** Trim and lower-case; undefined if it does not look like an e-mail ID. */
+/** Trim and lower-case; undefined if it does not look like an email ID. */
 export function normaliseEmail(raw: unknown): string | undefined {
   if (typeof raw !== "string") return undefined;
   const e = raw.trim().toLowerCase();

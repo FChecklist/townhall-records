@@ -5,7 +5,7 @@
 * **Private (encrypted at rest):** full contact details of staff and flat holders, attendee names, optional evidence images (encrypted on the device first).
 * **Never stored:** passcode digits, full ID numbers (only document type and last 4 characters), card data, ballot choices next to any identity. IP addresses and device identifiers ARE stored, privately and encrypted, as the owner directed (see the addendum below).
 * **Erasure:** private data can be made unreadable by destroying the event data key (`POST /api/events/:id/crypto-shred`); the public record and its hash commitments remain, so the proof survives and the personal data does not. The destruction is logged.
-* **Retention:** the public record is permanent by design (owner decision). The retention period for private data is an open owner/lawyer decision (OPEN-QUESTIONS #4, #18).
+* **Retention:** the public record is permanent by design (owner decision). Private data is kept until the Organizer or the owner erases it (owner decision, 14 Dec 2026): there is no automatic deletion unless the deployment sets RETENTION_SWEEP to "1".
 * **Consent and notice texts, grievance contact:** UI session.
 
 ## Addendum 2026-10-23

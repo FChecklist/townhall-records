@@ -1,8 +1,8 @@
-// Team Desk tab "End or move": end / stop / postpone / cancel (with the "Are you sure?" and the 4-digit number), the pay link, recreate, erase, privacy requests, e-mail the report.
+// Team Desk tab "End or move": end / stop / postpone / cancel (with the "Are you sure?" and the 4-digit number), the pay link, recreate, erase, privacy requests, email the report.
 // Module contract: export async function render(ctx, el). Works with priv = null (monitor): then it only says the part is for the Organizer or Host.
 import { FREE_TEXT_NOTE, h, mount, t, get, msg, errorBox, radios, checks, field, stepBar, wwh, busy, confirmBox, toast, loading, fmtMoney, fmtTime, copyText, turnstileToken, shortCode } from "/assets/core.js";
 
-const SECTIONS = [["end", "End or move this event"], ["link", "Pay link"], ["recreate", "Recreate this event"], ["privacy", "Privacy"], ["report", "E-mail the report"]];
+const SECTIONS = [["end", "End or move this event"], ["link", "Pay link"], ["recreate", "Recreate this event"], ["privacy", "Privacy"], ["report", "Email the report"]];
 let SUB = "end", FLASH = null, pollGen = 0; // remembered while the tab is re-drawn after a successful write
 
 const MILES = ["start", "votingStart", "votingEnd", "end"];
@@ -71,7 +71,7 @@ export async function render(ctx, el) {
     function s1() {
       const postpone = E.choice === "postpone"; const kind = m.kind || "meeting"; const slot = h("div");
       const rs = checks("end-reasons", o.reasons.map((x) => ({ value: x.id, label: t(x.label) })), E.codes, (v) => { E.codes = v; }); rs.setAttribute("data-test", "end-reasons");
-      const other = h("textarea", { rows: 3, maxlength: 400, "data-publishes": "1", "data-test": "end-reason-text", "aria-label": t("Other details"), placeholder: t("Write a short reason in plain words. No phone numbers or e-mail addresses."), value: E.other, oninput: () => { E.other = other.value; } });
+      const other = h("textarea", { rows: 3, maxlength: 400, "data-publishes": "1", "data-test": "end-reason-text", "aria-label": t("Other details"), placeholder: t("Write a short reason in plain words. No phone numbers or email addresses."), value: E.other, oninput: () => { E.other = other.value; } });
       const inputs = {}, places = {};
       const mk = postpone ? MILES.map((k) => {
         const i = h("input", { type: "datetime-local", "data-test": "new-" + k, value: E.sched[k] || "", "aria-label": t(milestoneLabel(kind, k)) });
@@ -192,13 +192,13 @@ export async function render(ctx, el) {
     const num = String(1000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 9000)); const typed = h("input", { type: "text", inputmode: "numeric", maxlength: "4", "data-test": "shred-input", "aria-label": t("Type the 4-digit number"), style: "font-size:28px;text-align:center;letter-spacing:.3em;min-height:60px", placeholder: "----" });
     const sure = h("input", { type: "checkbox", "data-test": "shred-sure" }); const slot2 = h("div"), why2 = h("div", { class: "why-off" });
     const go2 = h("button", { class: "btn wine", "data-test": "shred-go", onclick: () => busy(go2, async () => {
-      if (!(await confirmBox(t("Erase all private details?"), t("Every name, e-mail address and phone number kept for this event will no longer be readable by anyone, including you and us. Votes and the public record stay as they are. This cannot be undone."), t("Yes, erase all"), t("No")))) return;
+      if (!(await confirmBox(t("Erase all private details?"), t("Every name, email address and phone number kept for this event will no longer be readable by anyone, including you and us. Votes and the public record stay as they are. This cannot be undone."), t("Yes, erase all"), t("No")))) return;
       try { const r = await ctx.call.post("/crypto-shred", {}); await done({ kind: "ok", title: t("All private details of this event were erased."), body: r.note, fix: null }); } catch (e) { mount(slot2, errorBox(e, () => go2.click())); }
     }) }, t("Erase all private details"));
     const upd2 = () => { const ok = sure.checked && typed.value.trim() === num; go2.disabled = !ok; why2.textContent = ok ? "" : !sure.checked ? t("Tick the box first.") : t("Type the 4-digit number shown above to unlock the button."); }; sure.addEventListener("change", upd2); typed.addEventListener("input", upd2); upd2();
     mount(body, honest,
       h("div", { class: "card" }, h("h2", null, t("Erase one person or flat")), h("p", null, t("Use this when someone asks for their own details to be erased.")), kindR, pw, fw, field(t("Reason"), reason), go, slot),
-      h("div", { class: "card" }, h("h2", null, t("Erase all private details")), h("p", null, t("This removes the key to every name, e-mail address and phone number kept for this event. Use it when the event is over and you no longer need them.")),
+      h("div", { class: "card" }, h("h2", null, t("Erase all private details")), h("p", null, t("This removes the key to every name, email address and phone number kept for this event. Use it when the event is over and you no longer need them.")),
         h("p", { class: "center", style: "margin-bottom:4px" }, t("To unlock the button, type this number:")), h("code", { class: "code s", "data-test": "shred-number" }, num), field(t("Type the number here"), typed),
         h("label", { class: "choice" }, sure, h("div", null, h("b", null, t("I understand this cannot be undone")))), go2, why2, slot2), reqCard());
   }
@@ -227,14 +227,14 @@ export async function render(ctx, el) {
     return h("div", { class: "card" }, h("h2", null, t("Privacy requests")), h("p", { class: "muted" }, t("People can ask to see, correct or erase their details, withdraw consent, or complain. Answer within 30 days. Opening this list is recorded on the public page.")), go, list);
   }
 
-  // ------------------------------------------------------------ 5. e-mail the report
+  // ------------------------------------------------------------ 5. email the report
   function secReport() {
-    const to = h("textarea", { rows: 3, "data-publishes": "person", "data-test": "report-to", placeholder: t("One or more e-mail addresses, separated by commas (up to 10)"), "aria-label": t("E-mail addresses") }), slot = h("div");
+    const to = h("textarea", { rows: 3, "data-publishes": "person", "data-test": "report-to", placeholder: t("One or more email addresses, separated by commas (up to 10)"), "aria-label": t("Email addresses") }), slot = h("div");
     const go = h("button", { class: "btn big", "data-test": "report-go", onclick: () => busy(go, async () => {
       const list = to.value.split(/[,\s;]+/).map((x) => x.trim()).filter(Boolean);
-      if (!list.length || list.length > 10 || list.some((x) => !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x))) { mount(slot, msg("bad", t("Check the e-mail addresses."), t("Give 1 to 10 addresses, separated by commas."), null)); return; }
+      if (!list.length || list.length > 10 || list.some((x) => !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x))) { mount(slot, msg("bad", t("Check the email addresses."), t("Give 1 to 10 addresses, separated by commas."), null)); return; }
       try { await ctx.call.post("/report/email", { to: list }); mount(slot, msg("ok", t("The report was sent."), null, null)); } catch (e) { mount(slot, errorBox(e, () => go.click())); }
     }) }, t("Send the report"));
-    mount(body, h("div", { class: "card" }, h("h2", null, t("E-mail the final report")), h("p", { class: "muted" }, t("Available once the report has been published. The addresses are used to send this one e-mail.")), field(t("To"), to), go, slot));
+    mount(body, h("div", { class: "card" }, h("h2", null, t("Email the final report")), h("p", { class: "muted" }, t("Available once the report has been published. The addresses are used to send this one email.")), field(t("To"), to), go, slot));
   }
 }

@@ -1,4 +1,4 @@
-// B1 (owner decision, 2 Nov 2026): after the notice went out, a change of title or place is mailed to the flat holders who have an e-mail on the list, with the old and the new words.
+// B1 (owner decision, 2 Nov 2026): after the notice went out, a change of title or place is mailed to the flat holders who have an email on the list, with the old and the new words.
 // Real handler and migrations on SQLite; the mails land in the local outbox stub (nothing leaves the machine). A mail problem never undoes the change.
 import { describe, expect, test } from "bun:test";
 import { H, HOSTP, appointVerified, newEvent } from "./harness";
@@ -9,7 +9,7 @@ const b64 = (b: Uint8Array) => btoa(String.fromCharCode(...b));
 const SUBJECT = "Meeting details changed%";
 const sent = (h: H) => h.raw.query("SELECT to_addr, subject, body FROM mail_outbox WHERE subject LIKE ? ORDER BY id").all(SUBJECT) as Array<{ to_addr: string; subject: string; body: string }>;
 
-/** An event with a flat list whose holders have e-mails (owner1..owner4, owner4 shares owner3's address), one point, paid; the notice is NOT published yet. */
+/** An event with a flat list whose holders have emails (owner1..owner4, owner4 shares owner3's address), one point, paid; the notice is NOT published yet. */
 async function world() {
   const h = await H.make(); const e = await newEvent(h, { eventType: "agm" });
   const rows = [["A-101", "Owner Number1 Kumar", "1", "Yes", "9876543211", "owner1@example.com"], ["A-102", "Owner Number2 Kumar", "1", "Yes", "9876543212", "owner2@example.com"],
@@ -24,7 +24,7 @@ const basics = (h: H, eid: string, body: unknown, token: string) => h.call("PUT"
 const model = async (h: H, eid: string) => (await h.call("GET", `/api/events/${eid}`)).body.model;
 
 describe("meeting details changed: mail to the members", () => {
-  test("before the notice nobody is mailed; after it, a place change reaches every holder with an e-mail once, with the old and the new words and the reason", async () => {
+  test("before the notice nobody is mailed; after it, a place change reaches every holder with an email once, with the old and the new words and the reason", async () => {
     const { h, e } = await world();
     const early = await ok(basics(h, e.eid, { venue: "Community hall" }, e.org)); expect(early.body.mailed).toBe(0); expect(sent(h).length).toBe(0); // nobody has been told anything yet
     await ok(h.call("POST", `/api/events/${e.eid}/agenda/publish`, {}, e.org));
@@ -58,7 +58,7 @@ describe("meeting details changed: mail to the members", () => {
     const r = await ok(basics(h, e.eid, { venue: "Hall C" }, e.org)); expect(r.body.mailed).toBe(2); expect(r.body.mailFailed).toBe(1);
     expect(sent(h).length).toBe(2); expect((await model(h, e.eid)).venue).toBe("Hall C");
   });
-  test("a flat list without any e-mail mails nobody and reports zero (the Organizer is told on the screen to tell people)", async () => {
+  test("a flat list without any email mails nobody and reports zero (the Organizer is told on the screen to tell people)", async () => {
     const h = await H.make(); const e = await newEvent(h, { eventType: "agm" });
     await ok(h.call("PUT", `/api/events/${e.eid}/roll`, { flats: [{ flatNo: "A-101", weight: 1, eligible: true }, { flatNo: "A-102", weight: 1, eligible: true }] }, e.org));
     await ok(h.call("POST", `/api/events/${e.eid}/points`, { kind: "resolution", title: "Approve the accounts", secret: false, majorityClass: "simple" }, e.org));

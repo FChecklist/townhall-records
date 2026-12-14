@@ -39,33 +39,33 @@ function viewLanding(notice) {
   shell = null;
   const list = recents();
   const eventIn = h("input", { type: "text", autocomplete: "off", placeholder: t("Paste your event code or link"), "data-test": "lost-event", "aria-label": t("Event code") });
-  const emailIn = h("input", { type: "email", autocomplete: "email", placeholder: "name@example.com", "data-test": "lost-email", "aria-label": t("Your e-mail") });
+  const emailIn = h("input", { type: "email", autocomplete: "email", placeholder: "Email", "data-test": "lost-email", "aria-label": t("Your email") });
   const out = h("div", { "data-test": "lost-result" });
   const send = h("button", { class: "btn big", "data-test": "lost-send", onclick: (e) => {
     out.replaceChildren(); for (const i of [eventIn, emailIn]) i.classList.remove("err");
     const id = parseEid(eventIn.value); const em = emailIn.value.trim(); let bad = false;
     if (!id) { eventIn.classList.add("err"); out.append(note("bad", t("That does not look like an event code."), t("It is 32 letters and digits, or a link that contains them."))); bad = true; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { emailIn.classList.add("err"); out.append(note("bad", t("Please type your e-mail correctly."), t("Use the e-mail you were added with."))); bad = true; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { emailIn.classList.add("err"); out.append(note("bad", t("Please type your email correctly."), t("Use the email you were added with."))); bad = true; }
     if (bad) return;
     busy(e.currentTarget, async () => {
       try {
         const ts = await turnstileToken(); await post("/api/auth/lookup", { eventId: id, email: em, turnstile: ts });
-        out.replaceChildren(note("ok", t("Done. If those details match, an e-mail is on its way."), t("It has a 6-digit code and a one-tap link. Open the e-mail on this device and tap the link."), t("Nothing arrived in two minutes? Look in Spam, or check the spelling of the e-mail.")));
+        out.replaceChildren(note("ok", t("Done. If those details match, an email is on its way."), t("It has a 6-digit code and a one-tap link. Open the email on this device and tap the link."), t("Nothing arrived in two minutes? Look in Spam, or check the spelling of the email.")));
       } catch (er) { out.replaceChildren(errorBox(er)); }
     });
-  } }, t("E-mail me a new link"));
+  } }, t("Email me a new link"));
   page(
-    wwh(t("Organizer, Host or Attendance Monitor"), t("Sign in to your Team Desk."), t("Open the link in your e-mail, or type the 6-digit code we sent."), t("Only the team can change a meeting. Signing in keeps it safe.")),
+    wwh(t("Organizer, Host or Attendance Monitor"), t("Sign in to your Team Desk."), t("Open the link in your email, or type the 6-digit code we sent."), t("Only the team can change a meeting. Signing in keeps it safe.")),
     notice ? note("warn", notice, null, null) : null,
     list.length ? h("div", { class: "card", "data-test": "recent" }, h("h2", null, t("Your events")), h("p", { class: "muted small" }, t("Saved on this device only: the event code and title. No personal details.")),
       list.map((x) => h("div", { class: "row", style: "padding:10px 0;border-top:1px solid var(--line2)" }, h("div", { class: "sp" }, h("b", null, x.t || t("Event")), h("div", { class: "muted small mono" }, shortCode(x.e))),
         h("button", { class: "btn", "data-test": "open-" + x.e.slice(0, 6), onclick: () => openRecent(x) }, t("Open")),
         h("button", { class: "btn ghost", "aria-label": t("Remove from this list"), onclick: () => { store.pref("events", recents().filter((y) => y.e !== x.e)); viewLanding(notice); } }, t("Remove"))))) : null,
     h("div", { class: "card" }, h("h2", null, t("Sign in")),
-      h("ol", { class: "small" }, h("li", null, t("Best: open the e-mail we sent you and tap the sign-in link.")), h("li", null, t("Or open the Team Desk from your event page and type the 6-digit code.")), h("li", null, t("Lost the e-mail? Use the box below."))),
+      h("ol", { class: "small" }, h("li", null, t("Best: open the email we sent you and tap the sign-in link.")), h("li", null, t("Or open the Team Desk from your event page and type the 6-digit code.")), h("li", null, t("Lost the email? Use the box below."))),
       h("p", { class: "muted small" }, t("New here? "), h("a", { href: "/start/" }, t("Start a meeting or election")), ".")),
-    h("div", { class: "card" }, h("h3", null, t("Lost your link?")), h("p", { class: "muted" }, t("Type the event code and the e-mail you were added with. We send a new code and link.")),
-      field(t("Event code"), eventIn), field(t("Your e-mail"), emailIn), h("div", { style: "margin-top:14px" }, send), out));
+    h("div", { class: "card" }, h("h3", null, t("Lost your link?")), h("p", { class: "muted" }, t("Type the event code and the email you were added with. We send a new code and link.")),
+      field(t("Event code"), eventIn), field(t("Your email"), emailIn), h("div", { style: "margin-top:14px" }, send), out));
 }
 
 function openRecent(x) {
@@ -78,7 +78,7 @@ function viewTap(l) {
   const out = h("div", { "data-test": "tap-result" });
   page(wwh(t("Team member"), t("Sign in to your Team Desk."), t("Tap the big button once."), t("We never sign you in by itself, so a link opened by mistake does nothing.")),
     h("div", { class: "card center" }, h("div", { class: "eyebrow" }, t("Event ") + shortCode(l.e)), h("h1", null, t("Ready when you are")),
-      h("p", { class: "muted" }, t("You opened your sign-in link from the e-mail.")),
+      h("p", { class: "muted" }, t("You opened your sign-in link from the email.")),
       h("button", { class: "btn gold big", "data-test": "tap-signin", onclick: (e) => busy(e.currentTarget, () => signIn(l.e, l.p, l.c, false, () => viewTap(l), out)) }, t("Tap to sign in")), out,
       h("p", { style: "margin-top:18px" }, h("a", { href: "#", "data-test": "use-code", onclick: (ev) => { ev.preventDefault(); oneTap = null; viewCode(l.e, l.p); } }, t("Not now. I will type the code instead.")))));
 }
@@ -89,27 +89,27 @@ function viewCode(e, p, notice, fresh) {
   const out = h("div", { "data-test": "code-result" });
   const go = h("button", { class: "btn gold big", "data-test": "signin", onclick: (ev) => {
     out.replaceChildren(); code.classList.remove("err");
-    if (!/^\d{6}$/.test(code.value)) { code.classList.add("err"); out.append(note("bad", t("Please type all 6 digits."), t("The code in your e-mail has 6 numbers."))); code.focus(); return; }
+    if (!/^\d{6}$/.test(code.value)) { code.classList.add("err"); out.append(note("bad", t("Please type all 6 digits."), t("The code in your email has 6 numbers."))); code.focus(); return; }
     busy(ev.currentTarget, () => signIn(e, p, code.value, false, () => viewCode(e, p), out));
   } }, t("Sign in"));
   let wait = 0;
-  const mail = h("input", { type: "email", autocomplete: "email", "aria-label": t("Your e-mail address"), "data-test": "resend-email", placeholder: t("Your e-mail address"), style: "max-width:260px" }); // 0.3.9: a new code is mailed only to the address the person was registered with
+  const mail = h("input", { type: "email", autocomplete: "email", "aria-label": t("Your email address"), "data-test": "resend-email", placeholder: t("Your email address"), style: "max-width:260px" }); // 0.3.9: a new code is mailed only to the address the person was registered with
   const again = h("button", { class: "btn ghost", "data-test": "resend", onclick: (ev) => {
     out.replaceChildren();
     busy(ev.currentTarget, async () => {
       try {
-        if (!/.@./.test(mail.value)) { out.replaceChildren(note("bad", t("Type your e-mail address first."), t("It is the address the code is sent to."))); return; }
+        if (!/.@./.test(mail.value)) { out.replaceChildren(note("bad", t("Type your email address first."), t("It is the address the code is sent to."))); return; }
         await post("/api/auth/request", { eventId: e, personId: p, email: mail.value.trim(), turnstile: await turnstileToken() });
-        out.replaceChildren(note("ok", t("A new code is on its way."), t("Use the newest e-mail. The old code no longer works."), null));
+        out.replaceChildren(note("ok", t("A new code is on its way."), t("Use the newest email. The old code no longer works."), null));
       } catch (er) { out.replaceChildren(errorBox(er)); }
     });
   } }, t("Send me a new code"));
-  page(wwh(t("Team member"), t("Type the 6-digit code from your e-mail."), t("Type it in the big box and press Sign in."), t("The code proves the e-mail is yours. It works once.")),
+  page(wwh(t("Team member"), t("Type the 6-digit code from your email."), t("Type it in the big box and press Sign in."), t("The code proves the email is yours. It works once.")),
     notice ? note("warn", notice, null, null) : null,
     h("div", { class: "card center" }, h("div", { class: "eyebrow" }, t("Event ") + shortCode(e)), h("h2", null, t("Your 6-digit code")),
       fresh ? h("p", { class: "muted small" }, t("No code yet? Press \"Send me a new code\" first.")) : null,
       code, h("div", { style: "margin-top:14px" }, go), out, h("div", { class: "row", style: "justify-content:center;margin-top:16px" }, mail, again),
-      h("p", { class: "muted small", style: "margin-top:16px" }, h("a", { href: "#", "data-test": "lost", onclick: (ev) => { ev.preventDefault(); store.del("desk_pending"); viewLanding(); } }, t("Lost the e-mail? Get a new link.")))));
+      h("p", { class: "muted small", style: "margin-top:16px" }, h("a", { href: "#", "data-test": "lost", onclick: (ev) => { ev.preventDefault(); store.del("desk_pending"); viewLanding(); } }, t("Lost the email? Get a new link.")))));
   code.focus();
 }
 
@@ -117,7 +117,7 @@ function viewCode(e, p, notice, fresh) {
 async function signIn(eid, pid, code, accepted, retryView, out) {
   const show = (el) => { if (out) out.replaceChildren(el); };
   try {
-    let body = { eventId: eid, personId: pid, code, turnstile: await turnstileToken(), ...(oneTap && oneTap.t ? { linkToken: oneTap.t } : {}) }; // the token of the e-mailed link: the only thing that still works when typed sign-in is switched off after many wrong guesses
+    let body = { eventId: eid, personId: pid, code, turnstile: await turnstileToken(), ...(oneTap && oneTap.t ? { linkToken: oneTap.t } : {}) }; // the token of the emailed link: the only thing that still works when typed sign-in is switched off after many wrong guesses
     if (accepted) { const tm = await getTerms(); body = { ...body, acceptTerms: true, termsVersion: tm.version }; }
     const r = await post("/api/auth/verify", body);
     oneTap = null; SES = { eid, pid, token: r.token, roles: r.roles || [] }; store.set("desk", SES); store.del("desk_pending");

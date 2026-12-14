@@ -1,4 +1,4 @@
-// Owner directive 2026-10-24: everyone except the Organizer, Hosts and Attendance Monitors is shown only in the hidden form; those three publish their full name and e-mail
+// Owner directive 2026-10-24: everyone except the Organizer, Hosts and Attendance Monitors is shown only in the hidden form; those three publish their full name and email
 // (after agreeing), keep their mobile hidden except the last 4 digits, and every action carries who, role, date and time. An ID number is never kept. Privacy rights work per person.
 import { describe, expect, test } from "bun:test";
 import { scanForTest } from "../../../packages/engine/test/scan-helper";

@@ -116,7 +116,7 @@ describe("0.3.9 audit F1: signing in after the report is published", () => {
     expect(entries(h, e.eid)).toBe(n0);
     expect((await h.call("GET", `/api/events/${e.eid}/report/original`, undefined, v.body.token)).status).toBe(200); // the original download is reachable again after a fresh sign-in
   });
-  test("a person appointed but never signed in before publication can sign in afterwards (terms and e-mail verification are not appended)", async () => {
+  test("a person appointed but never signed in before publication can sign in afterwards (terms and email verification are not appended)", async () => {
     const h = await H.make(); const e = await closedWithOfficial(h, true); const n0 = entries(h, e.eid);
     await h.call("POST", "/api/auth/request", { eventId: e.eid, personId: e.hostPid, email: HOSTP.email }, undefined, "1.2.3.4");
     const v = await h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: e.hostPid, code: h.codeFor(HOSTP.email) }, undefined, "1.2.3.5"); expect(v.status).toBe(200);
@@ -288,7 +288,7 @@ describe("audit AD: every text field that publishes free text is marked so the n
 });
 
 describe("audit AE: reasons from the address line, and officer counts from the rows", () => {
-  test("a reason taken from the address line is capped at 200 characters and refused with an e-mail address or a phone number (export, audit, dossier)", async () => {
+  test("a reason taken from the address line is capped at 200 characters and refused with an email address or a phone number (export, audit, dossier)", async () => {
     const h = await H.make(); const e = await setup(h, { flats: 5 });
     await h.call("POST", "/api/super/request", { email: "owner@example.com" }); const sup = (await h.call("POST", "/api/super/verify", { code: h.codeFor("owner@example.com") })).body.token;
     const q = (r: string) => encodeURIComponent(r);

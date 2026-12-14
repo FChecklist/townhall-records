@@ -9,13 +9,13 @@ const ROLES = [
   ["watching", "Resident watching", "You want to see what is happening, not vote."],
 ];
 const WATCH = [
-  { title: "Open the notice", what: "Open the event link or type the event code on the Home page.", how: "Press Open. No sign-in is needed.", where: "Home page, box called Join an event.", when: "Any time. Before, during and after the event.", why: "The notice shows the agenda, the rules and the dates, so nobody is surprised.", withWhom: "Nobody. It is public.", which: "You only see hidden forms of names, e-mails and mobile numbers." },
+  { title: "Open the notice", what: "Open the event link or type the event code on the Home page.", how: "Press Open. No sign-in is needed.", where: "Home page, box called Join an event.", when: "Any time. Before, during and after the event.", why: "The notice shows the agenda, the rules and the dates, so nobody is surprised.", withWhom: "Nobody. It is public.", which: "You only see hidden forms of names, emails and mobile numbers." },
   { title: "Watch the count", what: "See how many flats are checked in and whether the quorum is reached.", how: "Keep the page open. It refreshes by itself.", where: "The event page.", when: "On the meeting day.", why: "Quorum decides if the meeting can make decisions.", withWhom: "The Host and the Attendance Monitors.", which: "Nothing to choose." },
   { title: "Check the result", what: "Read the published report and check that it has not been changed.", how: "Open the event page after it says Published. Use Verify a report to check the signature.", where: "The event page, and the Verify a report page.", when: "After the Organizer publishes, usually within two minutes of the count.", why: "Anyone can check the result. That is the point of the record.", withWhom: "Anyone.", which: "You may download the PDF report." },
 ];
 const FAQ = [
   ["What if the internet drops?", "What you typed stays on the screen. Press Try again when you are back online. On voting day, tell the Attendance Monitor. A paper ballot is the back-up, and the Host can add it to the count."],
-  ["What if I lose my code?", "Ask the Attendance Monitor at the desk for a new one. The old code stops working when a new one is made. For team sign-in, press Send code again on the sign-in page and use the newest e-mail."],
+  ["What if I lose my code?", "Ask the Attendance Monitor at the desk for a new one. The old code stops working when a new one is made. For team sign-in, press Send code again on the sign-in page and use the newest email."],
   ["Can I change my vote?", "No. Once you press Vote, your vote is final. This keeps the result fair for every flat. You get a receipt code to keep."],
   ["What is a secret ballot?", "Your vote is counted but nobody can see which option your flat chose. The record shows only that your flat voted. Your receipt code lets you check that your vote was counted, without showing the choice to anyone else."],
   ["How do I check the result?", "Open the event page after it is published. The report has a signature. On the Verify a report page, you can check that the report has not been changed since it was signed."],
@@ -59,7 +59,7 @@ mount(app(),
   h("section", { class: "card noprint", "data-test": "contact" }, h("h2", null, t("Need a person?")),
     h("p", null, t("Write to the Organizer of your society first. For anything about personal data, or if you are not satisfied:")),
     h("dl", { class: "kv" }, h("dt", null, t("Grievance Officer")), h("dd", null, officer?.grievanceOfficer || "Rajat Agarwal"),
-      h("dt", null, t("E-mail")), h("dd", null, officer?.email || "(+91) 96503 97480"),
+      h("dt", null, t("Email")), h("dd", null, officer?.email || "(+91) 96503 97480"),
       h("dt", null, t("Privacy form")), h("dd", null, h("a", { href: "/privacy/#form" }, t("Make a privacy request")))),
     h("p", { class: "muted" }, t("We acknowledge within 3 days and answer within 30 days."))));
 show("organizer");

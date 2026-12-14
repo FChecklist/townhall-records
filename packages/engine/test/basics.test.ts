@@ -19,7 +19,7 @@ describe("canonical JSON", () => {
 });
 
 describe("masking (Amendment A6 examples)", () => {
-  test("e-mail, phone, name match the owner's examples", () => {
+  test("email, phone, name match the owner's examples", () => {
     expect(maskEmail("raman.kapoor@example.com")).toBe("********poor@*****.com");
     expect(maskEmail("rajat@example.com")).toBe("********at@*****.com");
     expect(maskPhone("9876543210")).toBe("******3210");

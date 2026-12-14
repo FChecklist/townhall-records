@@ -1,7 +1,7 @@
 // Project: TOWNHALL (Townhall Records shared sign-in package)
 // Version: 0.1.3 (change id CHG-TOWNHALL-20261211-001)
 // Date: 11 Dec 2026
-// Purpose: the sign-in code e-mail starts with the small mark on its first line, the same mark
+// Purpose: the sign-in code email starts with the small mark on its first line, the same mark
 // the app puts on every outgoing mail. The mail stays plain text (no HTML tags).
 import { describe, expect, test } from "bun:test";
 import { MemoryStore, requestCode, MAIL_MARK, type MailMessage, type MailSender } from "../src/index";
@@ -23,7 +23,7 @@ describe("sign-in mail carries the mark", () => {
     expect(MAIL_MARK).toBe(APP_MAIL_MARK);
   });
 
-  test("the code e-mail body starts with the mark on its own line", async () => {
+  test("the code email body starts with the mark on its own line", async () => {
     const mail = new Outbox();
     await requestCode({ store: new MemoryStore(), mail, email: EMAIL, address: "1.2.3.4", now: NOW });
     expect(mail.sent.length).toBe(1);

@@ -144,11 +144,11 @@ describe("the Attendance Monitor is absent: take over, hand back, replace", () =
     const w = await worldOf("setup"); const pg = await open(w.h, "/desk/", { session: session(w, "organizer") }); await load(pg, "desk.js"); await go(pg, "Team");
     expect(pg.q("[data-test=takeover-go]").hasAttribute("disabled")).toBe(true); expect(clean(pg.q("[data-test=absent-why]").textContent ?? "")).toContain("Check-in opens once the notice is published."); pg.done();
   });
-  test("Replace the Monitor: the form needs a reason, a name and an e-mail; then the old Monitor loses the role and the new one is on the team", async () => {
+  test("Replace the Monitor: the form needs a reason, a name and an email; then the old Monitor loses the role and the new one is on the team", async () => {
     const w = await worldOf("live"); const pg = await open(w.h, "/desk/", { session: session(w, "organizer") }); errors.length = 0; await load(pg, "desk.js"); await go(pg, "Team");
     pg.q("[data-test=replace-open]").click(); await wait(40); expect(pg.q("[data-test=replace-form]")).toBeNull(); expect(clean(pg.q("[data-test=absent-result]").textContent ?? "")).toContain("Please say why");
     pg.q("[data-test=absent-reason]").value = "Moved away on short notice"; pg.q("[data-test=replace-open]").click(); await wait(40);
-    expect(pg.q("[data-test=replace-form]")).toBeTruthy(); pg.q("[data-test=replace-go]").click(); await wait(40); expect(clean(pg.q("[data-test=replace-form]").textContent ?? "")).toContain("Please type the new person's name and a correct e-mail.");
+    expect(pg.q("[data-test=replace-form]")).toBeTruthy(); pg.q("[data-test=replace-go]").click(); await wait(40); expect(clean(pg.q("[data-test=replace-form]").textContent ?? "")).toContain("Please type the new person's name and a correct email.");
     pg.q("[data-test=replace-name]").value = "Kiran Mehta"; pg.q("[data-test=replace-email]").value = "kiran.mehta@example.com";
     pg.q("[data-test=replace-go]").click(); await wait(100); await after(pg);
     const m = await modelOf(w); const mons = m.people.filter((p: any) => p.roles.includes("attendance_officer"));

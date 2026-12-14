@@ -55,7 +55,7 @@ describe("signed hash chain", () => {
     expect((await verifyChain(cut, k.publicKeyRaw, head)).problems[0]!.reason).toBe("truncated"); // ... the anchor exposes it
     expect((await verifyChain(s.entries, k.publicKeyRaw, { seq: 5, hash: "0".repeat(64) })).problems[0]!.reason).toBe("head_mismatch");
   });
-  test("a payload carrying a full e-mail or phone number cannot even be written", async () => {
+  test("a payload carrying a full email or phone number cannot even be written", async () => {
     const k = await testKey();
     await expect(appendEntry({ eid: "x".repeat(32), prev: null, type: "t", actor: { system: true }, payload: { who: "rajat@example.com" }, ts: 1, privateKey: k.privateKeyPkcs8 })).rejects.toThrow(/not masked/);
     await expect(appendEntry({ eid: "x".repeat(32), prev: null, type: "t", actor: { system: true }, payload: { who: "9876543210" }, ts: 1, privateKey: k.privateKeyPkcs8 })).rejects.toThrow(/not masked/);
@@ -161,7 +161,7 @@ describe("the public page / report", () => {
     expect(v.model).toBe(false); expect(v.ok).toBe(false); // ... but the figures are not what the log produces
     expect(v.problems.join()).toContain("displayed figures do not match the log");
   });
-  test("PUBLIC OUTPUT contains no complete e-mail, phone number or person name (scanner over HTML, JSON and log)", async () => {
+  test("PUBLIC OUTPUT contains no complete email, phone number or person name (scanner over HTML, JSON and log)", async () => {
     const { html, s, model } = await built();
     // staff and an attendee all have real-looking private contacts in the test data
     await s.appoint(HOST, "host", ORG.pid); await s.appoint(OFFICER, "attendance_officer", HOST.pid);

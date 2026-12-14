@@ -33,7 +33,7 @@ describe("reading the saved-as-PDF sheet", () => {
   test("every problem is named by flat and nothing is guessed", async () => {
     const r = parseRollTable(await readPdfTable(await excelLikePdf([sheet([["A-1", "", "x", "Maybe", "", "not-an-email"], ["A-1", "", "", "", "", ""], ["", "No Flat", "", "", "", ""]])])));
     expect(r.ok).toBe(false); const m = r.problems.map((p) => p.message).join("\n");
-    expect(m).toContain("not a whole number"); expect(m).toContain("Choose Yes or No"); expect(m).toContain("e-mail"); expect(m).toContain("already listed"); expect(m).toContain("Flat / House No is empty");
+    expect(m).toContain("not a whole number"); expect(m).toContain("Choose Yes or No"); expect(m).toContain("email"); expect(m).toContain("already listed"); expect(m).toContain("Flat / House No is empty");
   });
   test("other files are refused in plain words", async () => {
     const wrong = parseRollTable(await readPdfTable(await excelLikePdf([sheet(good, "My own list")]))); expect(wrong.ok).toBe(false); expect(wrong.problems[0]!.message).toContain("not our roll sheet");

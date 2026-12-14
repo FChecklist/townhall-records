@@ -1,4 +1,4 @@
-// /start/ : "Start a meeting or election" - five numbered steps with Back / Next, then the e-mailed code.
+// /start/ : "Start a meeting or election" - five numbered steps with Back / Next, then the emailed code.
 import { h, $, frame, app, mount, t, get, post, store, field, radios, checks, wwh, stepBar, errorBox, msg, busy, fmtTime, turnstileToken, loading, config } from "/assets/core.js";
 await frame({ active: "/start/" });
 
@@ -87,7 +87,7 @@ function stepKind() {
   } }, t("Look it up"));
   const cloneWrap = h("details", { class: "card tint", open: !!S.clone }, h("summary", { style: "cursor:pointer;font-weight:600;min-height:32px" }, t("Start from an old event (optional)")),
     h("p", { class: "muted", style: "margin-top:10px" }, t("Held a meeting here before? Copy its society, rules and flat list. You will not have to type them again.")),
-    field(t("Old event code"), h("div", { class: "row", "data-wrap": "1" }, code, look), t("The code is shown on the old event's page and in your e-mails.")), cloneOut);
+    field(t("Old event code"), h("div", { class: "row", "data-wrap": "1" }, code, look), t("The code is shown on the old event's page and in your emails.")), cloneOut);
   showClone();
   const node = h("div", null, h("h2", null, t("What do you want to run?")), kindR,
     h("h3", { style: "margin-top:22px" }, t("What kind of event is it?")), typeR,
@@ -202,20 +202,20 @@ function stepWhen() {
 function stepYou() {
   const o = S.org;
   const name = ti({ value: o.name, maxlength: 80, autocomplete: "name", "data-publishes": "person", "data-test": "org-name", "aria-label": t("Your name"), oninput: (e) => { o.name = e.target.value; } });
-  const email = h("input", { type: "email", value: o.email, maxlength: 120, autocomplete: "email", "data-test": "org-email", "aria-label": t("Your e-mail"), oninput: (e) => { o.email = e.target.value; } });
+  const email = h("input", { type: "email", value: o.email, maxlength: 120, autocomplete: "email", placeholder: "Email", "data-test": "org-email", "aria-label": t("Your email"), oninput: (e) => { o.email = e.target.value; } });
   const phone = h("input", { type: "tel", value: o.phone, maxlength: 20, autocomplete: "tel", "data-test": "org-phone", "aria-label": t("Your mobile number"), oninput: (e) => { o.phone = e.target.value; } });
   const agree = h("input", { type: "checkbox", checked: S.agree, "data-test": "agree", onchange: (e) => { S.agree = e.target.checked; } });
   const agreeBox = h("label", { class: "choice", "data-wrap": "1" }, agree, h("div", null, h("b", null, t("I agree to these terms")), h("span", { class: "d" }, t("Version ") + (terms?.version || ""))));
   const termsBox = h("div", { tabindex: "0", role: "region", "aria-label": t("Terms and conditions"), "data-test": "terms-text", style: "max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;white-space:pre-wrap;font-size:14px" }, terms?.text || "");
   const node = h("div", null, h("h2", null, t("About you")),
     msg("info", t("Price for this event: ") + priceFor(), t("You pay once per event, from your Team Desk, before you publish the notice. Nothing is charged now."), null),
-    h("p", { class: "muted" }, t("You become the Organizer. A 6-digit code is sent to your e-mail to confirm it is you.")),
-    field(t("Your name"), name), field(t("Your e-mail"), email, t("The code and your sign-in link come here.")), field(t("Your mobile number (optional)"), phone, t("Only for the team. It is never shown to members.")),
+    h("p", { class: "muted" }, t("You become the Organizer. A 6-digit code is sent to your email to confirm it is you.")),
+    field(t("Your name"), name), field(t("Your email"), email, t("The code and your sign-in link come here.")), field(t("Your mobile number (optional)"), phone, t("Only for the team. It is never shown to members.")),
     h("h3", { style: "margin-top:22px" }, t("The terms")), h("p", { class: "muted small" }, t("Please read them. Scroll to the end.")), termsBox, agreeBox);
   return { node, check() {
     clearErrs(node); let ok = true; o.name = name.value.trim(); o.email = email.value.trim(); o.phone = phone.value.trim();
     if (o.name.length < 2) ok = errAt(name, t("Please type your name."));
-    if (!EMAIL_RE.test(o.email)) ok = errAt(email, t("Please type a correct e-mail, like name@example.com."));
+    if (!EMAIL_RE.test(o.email)) ok = errAt(email, t("Please type a correct email."));
     if (o.phone && (o.phone.replace(/\D/g, "").length < 7 || !/^[+()\d\s-]{7,20}$/.test(o.phone))) ok = errAt(phone, t("That mobile number looks wrong. Use digits only (you may add + and spaces), or leave it empty."));
     if (!S.agree) ok = errAt(agreeBox, t("Please tick \"I agree\" to continue."));
     return ok;
@@ -236,7 +236,7 @@ function render() {
     if (!current.check()) { const f = $("[data-err]", app()); if (f) f.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
     if (!last) { S.step++; render(); window.scrollTo(0, 0); return; }
     await busy(e.currentTarget, () => submit(err));
-  } }, last ? t("Start my event and e-mail me the code") : t("Next"));
+  } }, last ? t("Start my event and email me the code") : t("Next"));
   const back = S.step > 0 ? h("button", { class: "btn ghost big", "data-test": "back", onclick: () => { S.step--; render(); window.scrollTo(0, 0); } }, t("Back")) : h("a", { class: "btn ghost big", href: "/", "data-test": "cancel" }, t("Cancel"));
   mount(app(), h("div", { class: "narrow", style: "margin:0 auto" },
     wwh(t("The person who runs the meeting (the Organizer)"), t("Answer five short screens. Step ") + (S.step + 1) + t(" of ") + BUILD.length + ".", t("Type your answers and press Next. You can go Back any time."), t("Your society's rules and your details go into the record, so everything stays clear and checkable.")),
@@ -274,7 +274,7 @@ async function submit(errBox) {
 function renderDone() {
   const r = S.done; const link = `/desk/#e=${r.eventId}&p=${r.personId}`;
   mount(app(), h("div", { class: "narrow", style: "margin:0 auto" },
-    wwh(t("The Organizer"), t("Open your e-mail and find the 6-digit code."), t("Press the big button, then type the code. Or tap the link in the e-mail."), t("The code proves the e-mail is yours.")),
+    wwh(t("The Organizer"), t("Open your email and find the 6-digit code."), t("Press the big button, then type the code. Or tap the link in the email."), t("The code proves the email is yours.")),
     h("div", { class: "card center" }, h("h1", null, t("Your "), h("em", null, t("6-digit code")), t(" is on its way.")),
       h("p", null, t("It was sent to ") + S.org.email + t(". It works once and lasts 15 minutes. If you cannot see it, look in Spam.")),
       h("a", { class: "btn gold big", href: link, "data-test": "go-desk" }, t("Enter my code")),

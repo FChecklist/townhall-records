@@ -33,7 +33,7 @@
     {
       "version": "0.3.4",
       "releasedAt": "2026-12-11",
-      "notes": "Every app page links to Terms: the offline and hall pages now carry the Terms link in their own footer. Every outgoing e-mail starts with the small mark १३९ on its first line. Test: apps/api/test/terms-link.test.ts and apps/api/test/mail-mark.test.ts."
+      "notes": "Every app page links to Terms: the offline and hall pages now carry the Terms link in their own footer. Every outgoing email starts with the small mark १३९ on its first line. Test: apps/api/test/terms-link.test.ts and apps/api/test/mail-mark.test.ts."
     },
     {
       "version": "0.3.3",

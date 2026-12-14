@@ -1,7 +1,7 @@
 // GENERATED UI GRID in a fake browser (happy-dom) wired to the REAL handler and migrations: every page module runs exactly as shipped, against a real event in each state.
 // Cases are generated from tables: page x state x role x language (and every desk tab for every role/state). Nothing hand-written per case.
 // Checks per case: no console errors / unhandled rejections, the expected tabs for the role, no "being finished" placeholder (a module that is missing or crashed), no "undefined"/"NaN"/"[object" in the text,
-// no error box on a healthy path, and on public pages no private value (names, e-mails, phone numbers) anywhere.
+// no error box on a healthy path, and on public pages no private value (names, emails, phone numbers) anywhere.
 // Run: bun test --isolate --timeout 300000 apps/api/test/ui.test.ts   (about 200 MB)
 import { afterAll, describe, expect, test } from "bun:test";
 import { Window } from "happy-dom";

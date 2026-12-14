@@ -24,7 +24,7 @@ export interface Env {
   TURNSTILE_SITE_KEY?: string; // DEC-P06-010: the check is on only when both the site key and the secret are set
   RESEND_API_KEY?: string; MAIL_FROM?: string; MAIL_DAILY_LIMIT?: string;
   /** Injected mailers (local file stub, second provider). */
-  MAILER?: Mailer; MAILER2?: Mailer; MAIL_OWNER_RESERVE?: string; MAIL_CREATE_POOL?: string; MAIL_ALERT_POOL?: string; MAIL_NOTICE_POOL?: string; SECRET_MIN_ROLL?: string; CREATE_PER_ADDRESS?: string;
+  RETENTION_SWEEP?: string; MAILER?: Mailer; MAILER2?: Mailer; MAIL_OWNER_RESERVE?: string; MAIL_CREATE_POOL?: string; MAIL_ALERT_POOL?: string; MAIL_NOTICE_POOL?: string; SECRET_MIN_ROLL?: string; CREATE_PER_ADDRESS?: string;
   RAZORPAY_WEBHOOK_SECRET?: string; OWNER_LEDGER_KEY?: string; GRIEVANCE_NAME?: string; GRIEVANCE_EMAIL?: string; PAY_SERVICE_KEY?: string; PAY_SERVICE_URL?: string; PAY_SITE?: string; PAY_WEBHOOK_SECRET?: string;
   PUBLIC_ORIGIN?: string;
   /** "1" = also write an audit row for anonymous reads of public pages (off by default: public data, read-heavy). */
@@ -63,7 +63,7 @@ export const int = (v: unknown, name: string, min = 0, max = 1e12): number => {
   return v;
 };
 export const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
-export const email = (v: unknown): string => { const s = str(v, "email", 3, 254).toLowerCase(); if (!EMAIL_RE.test(s)) throw err(400, "bad_email", "That e-mail address does not look right."); return s; };
+export const email = (v: unknown): string => { const s = str(v, "email", 3, 254).toLowerCase(); if (!EMAIL_RE.test(s)) throw err(400, "bad_email", "That email address does not look right."); return s; };
 
 export const newId = (prefix: string, bytes = 8) => prefix + randomHex(bytes);
 
@@ -196,7 +196,7 @@ export function poolInfo(env: Env, pool: MailPool, provider: string): { key: str
 }
 export async function sendMail(c: Ctx, to: string, subject: string, text: string, attachments: Attachment[] = [], pool: MailPool = "staff"): Promise<void> {
   // 0.3.9: in production with no mail provider nothing is stored (the outbox would hold a login code in plain text) and the caller gets a neutral error.
-  if (!mailConfigured(c.env)) throw err(503, "mail_unavailable", "We cannot send e-mail right now. Please try again later.");
+  if (!mailConfigured(c.env)) throw err(503, "mail_unavailable", "We cannot send email right now. Please try again later.");
   // Why: the mark is added here, once, so no caller can forget it. Mail is plain text, so the mark is plain text too.
   const body = markedMailBody(text);
   const providers: Mailer[] = [];
@@ -216,8 +216,8 @@ export async function sendMail(c: Ctx, to: string, subject: string, text: string
     try { sent = await p.send(to, subject, body, attachments); } catch { sent = false; } finally { if (!sent) await c.db.prepare("UPDATE mail_counter SET n=n-1 WHERE day=? AND provider=? AND n>0").bind(day, key).run(); } // the slot always goes back when nothing was sent
     if (sent) return;
   }
-  if (attempted) throw err(503, "mail_provider_failed", "We cannot send e-mail right now. Please try again later."); // a provider refused the mail: not a quota problem
-  throw err(503, "mail_quota_reached", "We cannot send e-mail right now (daily limit reached). Please try again tomorrow.");
+  if (attempted) throw err(503, "mail_provider_failed", "We cannot send email right now. Please try again later."); // a provider refused the mail: not a quota problem
+  throw err(503, "mail_quota_reached", "We cannot send email right now (daily limit reached). Please try again tomorrow.");
 }
 export async function mailQuotaLeft(c: Ctx, pool: MailPool = "staff"): Promise<boolean> {
   if (!mailConfigured(c.env)) return false;

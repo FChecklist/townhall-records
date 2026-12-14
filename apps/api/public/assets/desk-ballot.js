@@ -79,7 +79,7 @@ function pointForm(ctx, u, cur, o) {
   const topN = h("input", { type: "number", min: "1", max: "50", value: cur?.topN ?? 3, "data-test": "point-topn" });
   const secRes = h("div", null, field(t("How many votes are needed to pass?"), majR), abstain);
   const secEl = h("div", null,
-    field(t("Candidates"), cands, t("One name per line, at least two. Do not type phone numbers or e-mail addresses.")),
+    field(t("Candidates"), cands, t("One name per line, at least two. Do not type phone numbers or email addresses.")),
     h("div", { class: "grid g2" }, field(t("Most a voter may tick"), maxIn), field(t("Fewest a voter must tick (0 allows a blank ballot)"), minIn)),
     field(t("What kind of election is this?"), fmtR),
     h("div", { class: "seats" }, field(t("Names of the posts, one per line"), seats, t("Needed for \"One election for all posts\". Not more posts than candidates."))),
@@ -112,7 +112,7 @@ function pointForm(ctx, u, cur, o) {
   const card = h("div", { class: "card", "data-test": "point-form" },
     h("h3", null, cur ? t("Edit point ") + cur.number : t("Add a point")),
     frozen ? msg("warn", t("Voting has opened on this point, so it can no longer be changed."), null, t("You can still read it here.")) : null,
-    field(t("What kind of point is this?"), kindR), field(t("Title"), title), field(t("Details (optional)"), body, t("Shown to members with the notice. Do not type e-mail addresses or phone numbers.")),
+    field(t("What kind of point is this?"), kindR), field(t("Title"), title), field(t("Details (optional)"), body, t("Shown to members with the notice. Do not type email addresses or phone numbers.")),
     secVote, secRes, secEl, box, h("div", { class: "row", style: "margin-top:16px" }, save, cancel));
   sync();
   return card;

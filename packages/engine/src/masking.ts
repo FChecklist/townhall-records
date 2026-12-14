@@ -1,4 +1,4 @@
-// Masking of personal data (Amendment A6) and the scanner that proves no complete e-mail or phone number is left in public output.
+// Masking of personal data (Amendment A6) and the scanner that proves no complete email or phone number is left in public output.
 const stars = (n: number) => "*".repeat(Math.max(1, n));
 
 /** The owner's rules for what anyone but the Organizer/Hosts may see. The number of stars never depends on the real length, so the length leaks nothing. */
@@ -32,7 +32,7 @@ export function maskName(name: string): string {
 }
 
 export interface ScanOptions {
-  /** Known private values (full e-mails, phones, names). None of them may appear, case-insensitively. */
+  /** Known private values (full emails, phones, names). None of them may appear, case-insensitively. */
   forbidden?: string[];
 }
 export interface ScanFinding { kind: "email" | "phone" | "forbidden"; sample: string }

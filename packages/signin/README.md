@@ -1,6 +1,6 @@
 # signin (TR-2, version 0.1.3)
 
-One e-mail-ID sign-in that the five products (voter list, attendance, meeting, election, records) can share. First slice: a dependency-free package, not wired into the live app. Design, open decision and what is not built: `docs/SIGNIN.md`.
+One email-ID sign-in that the five products (voter list, attendance, meeting, election, records) can share. First slice: a dependency-free package, not wired into the live app. Design, open decision and what is not built: `docs/SIGNIN.md`.
 
 ```ts
 import { MemoryStore, bootstrapOrganizer, requestCode, signIn, verifySession, liveChecksFrom, publishKeySet, generateSigningKey } from "./src/index";

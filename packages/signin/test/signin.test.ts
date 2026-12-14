@@ -127,7 +127,7 @@ describe("codes", () => {
     expect((await verifyCode({ store: w.store, email: ANN, code, address: ADDR, now: T0 + 10, config: cfg })).ok).toBe(false);
   });
 
-  test("malformed codes and e-mail IDs are refused", async () => {
+  test("malformed codes and email IDs are refused", async () => {
     const w = await world();
     await requestCode({ store: w.store, mail: w.mail, email: ANN, address: ADDR, now: T0 });
     for (const code of ["12345", "1234567", "abcdef", "", "12 456"]) {
@@ -137,7 +137,7 @@ describe("codes", () => {
     expect((await requestCode({ store: w.store, mail: w.mail, email: 5 as unknown as string, address: ADDR, now: T0 })).ok).toBe(false);
   });
 
-  test("same answer for a known and an unknown e-mail ID; mail only for the known one", async () => {
+  test("same answer for a known and an unknown email ID; mail only for the known one", async () => {
     const w = await world();
     const isKnown = async (e: string) => e === ANN;
     const a = await requestCode({ store: w.store, mail: w.mail, email: ANN, address: ADDR, now: T0, isKnown });
@@ -164,7 +164,7 @@ describe("codes", () => {
 });
 
 describe("rate limits", () => {
-  test("per e-mail: the 4th request in a window is slowed, and the next window is fine", async () => {
+  test("per email: the 4th request in a window is slowed, and the next window is fine", async () => {
     const w = await world();
     const ask = (at: number, addr = ADDR) => requestCode({ store: w.store, mail: w.mail, email: ANN, address: addr, now: at });
     for (let i = 0; i < 3; i++) expect((await ask(T0 + i, `10.0.0.${i}`)).ok).toBe(true);
@@ -174,7 +174,7 @@ describe("rate limits", () => {
     expect((await ask(T0 + 10 * MIN, "10.0.0.9")).ok).toBe(true);
   });
 
-  test("per address: many different e-mail IDs from one address are slowed", async () => {
+  test("per address: many different email IDs from one address are slowed", async () => {
     const w = await world();
     let slowed = 0;
     for (let i = 0; i < 12; i++) {
@@ -185,7 +185,7 @@ describe("rate limits", () => {
     expect((await requestCode({ store: w.store, mail: w.mail, email: "q@example.com", address: "203.0.113.5", now: T0 })).ok).toBe(true);
   });
 
-  test("slow-down text is the same for known and unknown e-mail IDs", async () => {
+  test("slow-down text is the same for known and unknown email IDs", async () => {
     const w = await world();
     const isKnown = async (e: string) => e === ANN;
     const out: unknown[] = [];
@@ -197,7 +197,7 @@ describe("rate limits", () => {
     expect(out[0]).toEqual(out[1]);
   });
 
-  test("code checks are limited per e-mail ID and per address", async () => {
+  test("code checks are limited per email ID and per address", async () => {
     const w = await world();
     await requestCode({ store: w.store, mail: w.mail, email: ANN, address: ADDR, now: T0 });
     const cfg = { checkPerEmail: 4, maxAttempts: 100 };

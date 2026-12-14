@@ -123,13 +123,13 @@ $('#main').innerHTML=`
 <button class="b" onclick="sendNotice()">Attach notice PDF and send</button>
 <div id="noticeMsg" class="note">${S.notice?`<span class="ok">Notice stored: ${esc(S.notice.name)} (${S.notice.size} bytes), sha-256 ${S.notice.hash.slice(0,16)}..., dated ${S.notice.date}. Days before meeting: ${S.notice.days} (required ${c.noticeDaysReq}) ${S.notice.days>=c.noticeDaysReq?'<b class=ok>OK</b>':'<b class=bad>TOO SHORT</b>'}</span>`:'No notice attached yet.'}</div></div>
 
-<div class="card"><h2>Step 4. Staff with verified e-mail (organizer, host, monitors, election officer)</h2>
-<div class="row"><div><label>E-mail</label><input id="stEmail" placeholder="name@example.org"></div>
+<div class="card"><h2>Step 4. Staff with verified email (organizer, host, monitors, election officer)</h2>
+<div class="row"><div><label>Email</label><input id="stEmail" placeholder="name@example.org"></div>
 <div><label>Role</label><select id="stRole"><option>organizer</option><option>host</option><option>monitor</option><option>officer</option></select></div></div>
 <button class="b" onclick="addStaff()">Add and send verification code</button>
-<table><tr><th>E-mail</th><th>Role</th><th>Status</th><th></th></tr>${S.staff.map((s,i)=>`<tr><td>${esc(s.email)}</td><td>${s.role}</td><td>${s.verified?'<span class=ok>verified '+fmt(s.verifiedAt)+'</span>':'<span class=warn>pending</span>'}</td>
+<table><tr><th>Email</th><th>Role</th><th>Status</th><th></th></tr>${S.staff.map((s,i)=>`<tr><td>${esc(s.email)}</td><td>${s.role}</td><td>${s.verified?'<span class=ok>verified '+fmt(s.verifiedAt)+'</span>':'<span class=warn>pending</span>'}</td>
 <td>${s.verified?'':`<input id="vc${i}" placeholder="6-digit code" style="width:130px"> <button class="b s" onclick="verifyStaff(${i})">Verify</button>`}</td></tr>`).join('')||'<tr><td colspan=4 class=mut>None yet. Add at least: 1 host, 1 monitor, 1 officer.</td></tr>'}</table>
-<h3>Simulated inbox (in the real product this is real e-mail)</h3>
+<h3>Simulated inbox (in the real product this is real email)</h3>
 <table>${S.inbox.slice().reverse().map(m=>`<tr><td>${fmt(m.t)}</td><td>${esc(m.to)}</td><td>${esc(m.body)}</td></tr>`).join('')||'<tr><td class=mut>empty</td></tr>'}</table>
 <button class="b s" onclick="quickStaff()">Quick demo staff (3 people, auto-verified)</button></div>
 `}
@@ -139,7 +139,7 @@ async function saveCfg(){const c=S.cfg;if(S.phase!=='setup'){alert('Rules are lo
 function loadCsv(inp){const f=inp.files[0];if(!f)return;f.text().then(t=>{document.getElementById('rollTa').value=t})}
 async function saveRoll(){const t=document.getElementById('rollTa').value;const {out,errs}=parseRoll(t);
  if(errs.length){document.getElementById('rollMsg').innerHTML='<p class=bad>'+errs.map(esc).join('<br>')+'</p>';return}
- if(S.notice){const ap=prompt('Notice already sent. Approver e-mail (verified officer/host, not the organizer):');if(!staffOK(ap,['officer','host'])){alert('Not a verified approver');return}
+ if(S.notice){const ap=prompt('Notice already sent. Approver email (verified officer/host, not the organizer):');if(!staffOK(ap,['officer','host'])){alert('Not a verified approver');return}
   await L('roll.edit.approved','organizer',{approver:await sha(ap),old:S.roll.length,new:out.length})}
  const old=S.roll.length;S.roll=out;S.rollText=t;S.rollVersion++;
  await L('roll.saved','organizer',{version:S.rollVersion,flats:out.length,prevFlats:old,commitment:(await sha(t)).slice(0,16)});draw()}
@@ -148,7 +148,7 @@ async function sendNotice(){const f=document.getElementById('noticeFile').files[
  const days=Math.round((new Date(S.cfg.meetingDate)-new Date(nd))/864e5);
  S.notice={name:f.name,size:f.size,hash:h,date:nd,days};
  await L('notice.sent','organizer',{file:f.name,size:f.size,sha256:h,date:nd,daysBefore:days,required:S.cfg.noticeDaysReq,ok:days>=S.cfg.noticeDaysReq});draw()}
-async function addStaff(){const e=document.getElementById('stEmail').value.trim().toLowerCase(),r=document.getElementById('stRole').value;if(!/^\S+@\S+\.\S+$/.test(e)){alert('Enter a valid e-mail');return}
+async function addStaff(){const e=document.getElementById('stEmail').value.trim().toLowerCase(),r=document.getElementById('stRole').value;if(!/^\S+@\S+\.\S+$/.test(e)){alert('Enter a valid email');return}
  if(S.staff.some(s=>s.email===e)){alert('Already added');return}
  const code=String(100000+rnd(900000));S.staff.push({email:e,role:r,verified:false,codeHash:await sha('st|'+e+'|'+code)});
  S.inbox.push({t:now(),to:e,body:'Your AOA-RWA verification code is '+code});await L('staff.invited',S.staff.length?'organizer':'',{emailRef:(await sha(e)).slice(0,10),role:r});draw()}
@@ -163,7 +163,7 @@ function vMonitor(){const mons=S.staff.filter(s=>s.verified&&['monitor','host','
 $('#main').innerHTML=`
 <div class="card"><h2>Check-in desk (physical or online attendee)</h2>
 ${mons.length?'':'<p class=warn>Add and verify a monitor in tab 1 first (or use Quick demo staff).</p>'}
-<div class="row"><div><label>Monitor (verified e-mail)</label><select id="mMon">${mons.map(m=>`<option>${esc(m.email)}</option>`).join('')}</select></div>
+<div class="row"><div><label>Monitor (verified email)</label><select id="mMon">${mons.map(m=>`<option>${esc(m.email)}</option>`).join('')}</select></div>
 <div><label>Flat</label><select id="mFlat" onchange="mFlatChange()">${S.roll.map(r=>`<option>${esc(r.flat)}</option>`).join('')}</select></div>
 <div><label>Who is attending</label><select id="mWho"></select></div>
 <div><label>Name (if other family member)</label><input id="mName"></div>
@@ -213,7 +213,7 @@ function vVoter(){const m=$('#main');
  <p class="note">You are voting as <b>${vs.role==='proxy'?'PROXY voter for flat '+esc(vs.flat):'OFFICIAL voter for flat '+esc(vs.flat)}</b>. Your choice is secret: the ballot box keeps no name. Change your mind freely; nothing is recorded until you press Submit.</p>
  ${['Yes','No','Abstain'].map(o=>`<label style="font-size:16px;color:var(--ink)"><input type="radio" name="ch" style="width:auto" value="${o}" ${vs.choice===o?'checked':''} onchange="vs.choice=this.value"> ${o}</label>`).join('')}
  <button class="b" onclick="submitVote()">Submit vote (final)</button> <button class="b s" onclick="vs=null;draw()">Cancel</button></div>`;return}
- m.innerHTML=`<div class="card"><h2>Voter screen</h2><p class="note">Voting is ${S.phase==='voting'?'<b class=ok>OPEN</b>':'<b class=warn>'+S.phase+'</b>'}. Enter your attendance number and the 6-digit code given by the monitor. No e-mail or SMS needed.</p>
+ m.innerHTML=`<div class="card"><h2>Voter screen</h2><p class="note">Voting is ${S.phase==='voting'?'<b class=ok>OPEN</b>':'<b class=warn>'+S.phase+'</b>'}. Enter your attendance number and the 6-digit code given by the monitor. No email or SMS needed.</p>
  <div class="row"><div><label>Attendance number</label><input id="vAtt" type="number"></div><div><label>6-digit code</label><input id="vCode" maxlength="6" inputmode="numeric"></div></div>
  <button class="b" onclick="enterCode()">Verify code</button><div id="vMsg"></div></div>`}
 async function enterCode(){const att=+document.getElementById('vAtt').value,code=document.getElementById('vCode').value.trim(),msg=document.getElementById('vMsg');
@@ -256,8 +256,8 @@ const ready=!!S.notice&&hosts.length>0;
 $('#main').innerHTML=`<div class="card"><h2>Host console</h2>
 <p>Phase: <b>${S.phase}</b>${S.endsAt?' | closes '+fmt(S.endsAt):''} | extensions: ${S.extensions}</p>
 ${!ready&&S.phase==='setup'?'<p class=warn>Needs: notice sent (tab 1 step 3) and a verified host (step 4).</p>':''}
-<div class="row"><div><label>Host (verified e-mail)</label><select id="hHost">${hosts.map(h=>`<option>${esc(h.email)}</option>`).join('')}</select></div>
-<div><label>Approver e-mail (a different verified person, e.g. officer)</label><input id="hApp" placeholder="officer@sunrise.example"></div></div>
+<div class="row"><div><label>Host (verified email)</label><select id="hHost">${hosts.map(h=>`<option>${esc(h.email)}</option>`).join('')}</select></div>
+<div><label>Approver email (a different verified person, e.g. officer)</label><input id="hApp" placeholder="officer@sunrise.example"></div></div>
 <button class="b" ${S.phase==='setup'&&ready?'':'disabled'} onclick="startVoting()">Start voting (${S.cfg.durationMin} min)</button>
 <button class="b w" ${open?'':'disabled'} onclick="extendVoting()">Extend by 30 minutes</button>
 <button class="b d" ${open?'':'disabled'} onclick="stopVoting()">Stop voting now</button>

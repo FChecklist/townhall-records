@@ -70,7 +70,7 @@ export function describeAction(type: string, p: any): string {
       case "role_removed": return `Removed a ${role(n(p.role))}${n(p.reason) ? ": " + n(p.reason) : ""}`;
       case "checkin_takeover": return p.on === false ? `Handed the check-in back to the Attendance Monitor${n(p.reason) ? ": " + n(p.reason) : ""}` : `Took over the check-in from the Attendance Monitor (the Monitor is absent): ${n(p.reason)}`;
       case "terms_accepted": return "Accepted the terms";
-      case "email_verified": return "Confirmed their e-mail address";
+      case "email_verified": return "Confirmed their email address";
       case "roll_set": return `Set the flat list (revision ${p.rev}, ${Array.isArray(p.flats) ? p.flats.length : "?"} flats${p.source ? ", by " + n(p.source) : ""})${n(p.reason) ? ": " + n(p.reason) : ""}`;
       case "holder_added": return `Added the holder of flat ${n(p.flatNo)} (${n(p.maskedName)})`;
       case "rule_changed": return `Changed rule ${n(p.param)}: ${JSON.stringify(p.old)} to ${JSON.stringify(p.new)} (${n(p.reason)})`;
@@ -94,7 +94,7 @@ export function describeAction(type: string, p: any): string {
       case "payment_state": return `Payment ${n(p.state)}`;
       case "event_postponed": return `Postponed the event (${p.phase === "before_start" ? "before" : "after"} the start time, fee ${p.feeMinor || 0})`;
       case "event_closed": return `Ended the event as ${n(p.outcome) || "completed"}`;
-      case "report_emailed": return "E-mailed the report";
+      case "report_emailed": return "Emailed the report";
       case "contacts_read": return "Viewed the private contact details";
       case "subject_access": return "Opened a person's stored data (access request)";
       case "person_erased": return "Erased a person's private details";
