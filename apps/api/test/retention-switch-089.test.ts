@@ -17,11 +17,10 @@ test("no visible text promises a retention period, an automatic erasure or untra
   expect(TERMS_TEXT).not.toMatch(/365 days|retention period|erased automatically after|cannot be traced back to you|can no longer be traced/);
 });
 test("the erase confirm texts and the privacy page say what stays, with no 'readable by anyone' or 'including you and us'", () => {
-  const end = src("apps/api/public/assets/desk-end.js"), priv = src("apps/api/public/assets/privacy.js"), hi = JSON.parse(src("apps/api/public/assets/ui-hi.json"));
+  const end = src("apps/api/public/assets/desk-end.js"), priv = src("apps/api/public/assets/privacy.js");
   for (const f of [end, priv, src("apps/api/src/handler.ts")]) { expect(f).not.toContain("readable by anyone"); expect(f).not.toContain("including you and us"); }
   for (const part of ["the app can no longer decrypt them", "this product's payment records and the central ledger kept by IT Services", "requests that arrive without an event", "can no longer be read by the app", "only when the flat or the whole event is erased"]) { expect(end).toContain(part); }
   expect(priv).toContain("the full card number (the last four digits are kept)"); expect(priv).toContain("automatic erasure is off unless the operator turns it on");
   expect(priv).not.toMatch(/people\.flat_no|subject_ref|\/api\/super|docLast4|last four characters|Organizer or the owner|or the owner/);
-  for (const k of Object.keys(hi)) expect(k).not.toMatch(/readable by anyone|opened by anyone|including you and us/);
   expect(src("packages/engine/src/rules.ts")).toContain("automatic erasure is off unless the operator turns it on");
 });

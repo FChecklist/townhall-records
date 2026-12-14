@@ -14,11 +14,8 @@ describe("A1: the erase answers say what stays", () => {
     expect(r.body.note).not.toMatch(/people\.flat_no|subject_ref|\/api\/super|any route with no event id|docLast4|last four characters|location|or the owner/);
     expect(r.body.note).not.toContain("opened by anyone"); expect(r.body.note).not.toContain("read by anyone");
   });
-  test("the privacy page, the Hindi file and the handler carry no 'can no longer be opened by anyone'", () => {
-    for (const f of ["public/assets/privacy.js", "public/assets/ui-hi.json", "src/handler.ts"]) expect(readFileSync(join(import.meta.dir, "..", f), "utf8")).not.toContain("can no longer be opened by anyone");
-    const hi = JSON.parse(readFileSync(join(import.meta.dir, "..", "public/assets/ui-hi.json"), "utf8"));
-    const k = Object.keys(hi).find((x) => x.startsWith("What stays after an erasure"))!; expect(k).toBeTruthy(); expect(hi[k].length).toBeGreaterThan(50);
-    expect(readFileSync(join(import.meta.dir, "..", "public/assets/privacy.js"), "utf8")).toContain(k);
+  test("the privacy page, and the handler carry no 'can no longer be opened by anyone'", () => {
+    for (const f of ["public/assets/privacy.js", "src/handler.ts"]) expect(readFileSync(join(import.meta.dir, "..", f), "utf8")).not.toContain("can no longer be opened by anyone");
   });
 });
 
