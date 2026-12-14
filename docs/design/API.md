@@ -4,14 +4,14 @@ One entry point: `apps/api/src/handler.ts` -> `handle(request, env, now)`; the P
 
 ## Auth classes
 * **PUB** no login. Forms that create things or send mail also need a **Turnstile** token (`turnstile` field; verified through the `Turnstile` interface, a stub accepts `test-ok` locally).
-* **STAFF(roles)** `Authorization: Bearer <token>` from `/api/auth/verify`. Token is bound to (event, person); allowed roles are recomputed from `role_assignments` on every call. The person must have a verified e-mail.
+* **STAFF(roles)** `Authorization: Bearer <token>` from `/api/auth/verify`. Token is bound to (event, person); allowed roles are recomputed from `role_assignments` on every call. The person must have a verified email.
 * **VOTER** `Bearer` from `/api/vote/login`; bound to (event, flat).
 * **SUPER** `Bearer` from `/api/super/verify`; the identity is the single address in `SUPER_EMAIL` (never revealed).
 
-## Rate limits (fixed windows in `rate_limits`, keys are salted hashes, never raw IP/e-mail)
+## Rate limits (fixed windows in `rate_limits`, keys are salted hashes, never raw IP/email)
 | Class | Limit |
 |---|---|
-| AUTH | per IP 20 / 10 min; per e-mail-hash 5 / 10 min; per event 60 / 10 min |
+| AUTH | per IP 20 / 10 min; per email-hash 5 / 10 min; per event 60 / 10 min |
 | VOTE-LOGIN | per IP 20 / 10 min; per event 300 / 10 min; plus the per-passcode 5-try lock (15 min) |
 | CREATE | per IP 5 events / hour |
 | WRITE | per session 120 / min |
@@ -29,7 +29,7 @@ Exceeded -> `429 {error:"rate_limited", retryAfterSec}`.
 | GET `/api/health` | PUB | `{ok}` |
 | GET `/api/pubkey` | PUB | `{alg:"Ed25519",kid,publicKey}` |
 | GET `/api/packs`, `/api/packs/:id` | PUB | pack summaries; one pack = parameters (value or `null` = must be set), locked options with reasons, notice rules |
-| POST `/api/events` | PUB + Turnstile, CREATE | create event; creator becomes Organizer (unverified); body: kind, eventType, title, venue, scheduledMs, packId, society{name,address,registrationNo,kind}, organizer{name,email,phone}, cloneFrom?, useRecommended? -> `{eventId, personId}`; mails an e-mail passcode |
+| POST `/api/events` | PUB + Turnstile, CREATE | create event; creator becomes Organizer (unverified); body: kind, eventType, title, venue, scheduledMs, packId, society{name,address,registrationNo,kind}, organizer{name,email,phone}, cloneFrom?, useRecommended? -> `{eventId, personId}`; mails an email passcode |
 | POST `/api/auth/request` | PUB + Turnstile, AUTH | body {eventId,personId}; always 200 (no account oracle); sends a fresh login passcode (voids the old) |
 | POST `/api/auth/verify` | PUB, AUTH | {eventId,personId,code} -> `{token,roles}`; first success logs `email_verified` |
 | GET `/api/events/:id` | PUB, READ | masked public view (society, event, status, options, rules, roles tree, agenda, roll) |
@@ -46,7 +46,7 @@ Exceeded -> `429 {error:"rate_limited", retryAfterSec}`.
 | PUT `/api/events/:id/options` | O,H | `{options:{key:bool}}`; locked-by-law keys refused |
 | PUT `/api/events/:id/rules` | O,H | `{scope?, changes:{param:value}, reason}`; refused once the point is open (logged `rule_change_rejected`) |
 | PUT `/api/events/:id/roll` | O,H | `{flats:[{flatNo,weight,eligible}]}` new rev; before voting only |
-| POST `/api/events/:id/people` | O,H | appoint: {name,email,phone?,role,label?,flatNo?} or {personId,role}; records `appointed_by`; mails the new person an e-mail passcode |
+| POST `/api/events/:id/people` | O,H | appoint: {name,email,phone?,role,label?,flatNo?} or {personId,role}; records `appointed_by`; mails the new person an email passcode |
 | POST `/api/events/:id/people/:pid/remove` | O,H | {role} |
 | POST `/api/events/:id/people/:pid/label` | O,H | {label} (designation label, no rights) |
 | POST `/api/events/:id/points` | O,H | add agenda point; PUT `.../points/:pid` amends (refused after it opened) |
@@ -72,7 +72,7 @@ Exceeded -> `429 {error:"rate_limited", retryAfterSec}`.
 ### Super console (hidden path `/api/super/*`)
 | Method path | Purpose |
 |---|---|
-| POST `/api/super/request`, `/api/super/verify` | e-mail passcode fallback login (WebAuthn passkey is added by the UI session); login alert mail |
+| POST `/api/super/request`, `/api/super/verify` | email passcode fallback login (WebAuthn passkey is added by the UI session); login alert mail |
 | GET `/api/super/overview` | societies, events, payments, mail counters and quota state, chain/anchor status, health. Read-only |
 | POST `/api/super/events/:id/suspend` | {reason}; only for an event that has not started; logged in the event's chain |
 | POST `/api/super/payments/reconcile` | {paymentId, note}; appends a reconcile state row |
@@ -87,12 +87,12 @@ Routes added during the build, all in `apps/api/src/handler.ts`:
 * `GET /api/events/:id` returns `{model, progress}`: the public view and the 8-step console state in one call.
 * Rate limits as built: AUTH per address 20/10 min, per person 5/10 min, per event 60/10 min · VOTE-LOGIN per address 400/10 min (a hall shares one Wi-Fi address), per address+flat 20/10 min, per event 600/10 min, plus the 5-try lock on the passcode itself · CREATE 5 events per address per hour · WRITE 120/min per session · all writes 600/min per address, reads 240/min.
 * Failed passcode attempts are counted (5 tries then a 15-minute lock) but not chained one by one, so nobody can flood the public log; the lock itself, every issue, every success and every refused vote (`vote_rejected`) are logged.
-* A text field containing a complete e-mail address or phone number is refused with `contains_personal_data` instead of being published.
+* A text field containing a complete email address or phone number is refused with `contains_personal_data` instead of being published.
 * `PUT /api/events/:id/schedule` {schedule:{start,votingStart,votingEnd,end:{atMs,place}}, reason}: Organizer/Host, before the event starts. `POST /api/events` also accepts `schedule` and `timezone`. `GET /api/r/:id/head` now includes `serverNow`.
 
 ## Addendum 2026-10-23 (owner directives)
 * Every non-public-read request needs header `x-device-id`; bodies of `POST /api/events`, `POST /api/auth/verify` (first time) and `POST /api/vote/login` (first time per flat) need `acceptTerms: true` and `termsVersion` equal to `GET /api/terms`.
-* `GET /api/terms` · `GET /api/r/:id/pdf` (public, after publication) · `POST /api/events/:id/report/email` {to:[1..10 e-mails]} (Organizer/Host) · `GET /api/events/:id/audit` (Organizer/Host, shortened) · `GET /api/super/events/:id/audit?reason=` (owner, full, logged) · `POST /api/internal/tick` (scheduler, secret header; run every minute).
+* `GET /api/terms` · `GET /api/r/:id/pdf` (public, after publication) · `POST /api/events/:id/report/email` {to:[1..10 emails]} (Organizer/Host) · `GET /api/events/:id/audit` (Organizer/Host, shortened) · `GET /api/super/events/:id/audit?reason=` (owner, full, logged) · `POST /api/internal/tick` (scheduler, secret header; run every minute).
 * `POST /api/events` also takes `country` (two letters). `POST/PUT .../points`: resolutions take `abstain`; election posts take `candidates` (strings or {id,label}), `maxChoices`, `minChoices`, `format` (`single_post`|`ranked_posts`|`top_n`), `seats`, `topN`, `design`. `POST /api/vote/cast` takes `marks` {optionId: true|false} or `choices` [ids].
 * `GET /api/schema` now lists prices (`priceText`), election formats and the default ballot design.
 
@@ -106,7 +106,7 @@ Routes added during the build, all in `apps/api/src/handler.ts`:
 
 ## Flat list from a PDF (owner directive 2026-10-23: PDF only)
 * `GET /api/events/:id/roll/template?flats=N` (staff, edit_setup) -> `flat-list-template.xlsx` (title line `TOWNHALL-ROLL-V1`, grey headings, Yes/No dropdown, whole-number check, landscape one page wide). Fill it, **File > Save As > PDF**, upload the PDF.
-* `POST /api/events/:id/roll/import` `{ pdfBase64, fileName?, confirm?, reason? }` - only `%PDF-` files (413 over 6 MB). Without `confirm`: **preview only, nothing saved** (problems named by flat, counts, total weight, added/removed/changed, table). With `confirm` = the 8-letter `confirmCode` of that same file: saved as a new roll revision; the PDF is kept (`roll_documents`, append-only, private) and its SHA-256 is in the public `roll_set` entry. Replacing an existing list needs `reason`. Names, e-mails, mobiles become private holders (never public).
+* `POST /api/events/:id/roll/import` `{ pdfBase64, fileName?, confirm?, reason? }` - only `%PDF-` files (413 over 6 MB). Without `confirm`: **preview only, nothing saved** (problems named by flat, counts, total weight, added/removed/changed, table). With `confirm` = the 8-letter `confirmCode` of that same file: saved as a new roll revision; the PDF is kept (`roll_documents`, append-only, private) and its SHA-256 is in the public `roll_set` entry. Replacing an existing list needs `reason`. Names, emails, mobiles become private holders (never public).
 * `POST /api/events/:id/roll/flat` `{ op: add|change|remove, flatNo, weight?, eligible?, name?, reason }` - manual entry/correction, `reason` (5+ letters) always required; each is a new `roll_set` revision whose before/after is public. Refused once voting has started (same rule as the list).
 * The PDF reader (`pdftext.ts`) reads text PDFs only (what Excel/LibreOffice/Google Sheets produce); a scan or photo is refused with a plain message.
 
@@ -124,7 +124,7 @@ Routes added during the build, all in `apps/api/src/handler.ts`:
 * Cancel is refused once any point has opened (choose Stopped in between). Stop needs a started event. Postpone needs no point open. New date: any future date, no minimum gap; the venue and time are chosen by the Organizer/Host.
 * **Price of postponing** (`postponeQuote`, also re-checked on replay): before the scheduled start time: free, unlimited. After it: the first is free; every later one costs 50% of the event price (India meeting Rs 249.50, election Rs 749.50; elsewhere USD 2.50 / 7.50, rounded up). A quorum failure counts as after the start time. When a fee is due, `confirm` answers 202 `awaitingPayment` with a `payPath`; the new date takes effect the moment the fee is paid (by anyone).
 * After a postponement that happens after the start, attendance is cleared and taken again; the same event continues (same list, rules, team, votes cast so far); `start` resumes it (sitting 2, 3 ...).
-* `POST /api/events/:id/pay-link` (Organizer/Host) -> `{ payPath: "/pay/<token>" }` for the event price; the same unpaid link is returned if it already exists. `GET /api/pay/link/:token` (public) shows what is being paid; `POST .../payer` stores the payer's name and e-mail encrypted (never public); `POST .../test-pay` completes it in test mode. Live payments go through the central Razorpay path once the keys are set.
+* `POST /api/events/:id/pay-link` (Organizer/Host) -> `{ payPath: "/pay/<token>" }` for the event price; the same unpaid link is returned if it already exists. `GET /api/pay/link/:token` (public) shows what is being paid; `POST .../payer` stores the payer's name and email encrypted (never public); `POST .../test-pay` completes it in test mode. Live payments go through the central Razorpay path once the keys are set.
 * `POST /api/events/:id/options/override` `{ key, value, declaration }` - where the society's own bye-laws differ from a LOCKED option; logged as `option_overridden`, the page shows what the law pack said and the declaration. `POST /api/events/:id/custom-rules` `{ title, kind: text|number|yes_no, value, note?, remove? }` - any extra rule; shown on the page. Both are refused once the event has started.
 * Extra law packs written by the research agents are merged by `bun scripts/merge-extra-packs.ts` into `docs/research/rule-packs-extra.json`; a pack that fails the product's own checks is skipped and named.
 
@@ -136,11 +136,11 @@ Routes added during the build, all in `apps/api/src/handler.ts`:
 * Every PDF page and the web report carry a diagonal watermark `MEETING ID <event id>` / `ELECTION ID <event id>`; the event id is also in the PDF footer.
 
 ## Universal masking, working view, chronology, ballot lock, recreate, privacy rights, retention (owner directive 2026-10-24)
-* **One masking rule for every public output** (page, PDF, log, `GET /api/events/:id`, templates): name `Raj****** Aga******`, e-mail `********poor@*****.com`, mobile `******3210`; the Organizer, Hosts and Attendance Monitors are hidden the same way. Full values only on authenticated working screens: `GET /api/events/:id/verify/:flat` (Monitor; full name and mobile of the holder while that flat is not yet marked present, hidden afterwards; each look is a `contacts_read` entry), `GET /api/events/:id/contacts` (Organizer/Host), `GET /api/me/data` (the person).
+* **One masking rule for every public output** (page, PDF, log, `GET /api/events/:id`, templates): name `Raj****** Aga******`, email `********poor@*****.com`, mobile `******3210`; the Organizer, Hosts and Attendance Monitors are hidden the same way. Full values only on authenticated working screens: `GET /api/events/:id/verify/:flat` (Monitor; full name and mobile of the holder while that flat is not yet marked present, hidden afterwards; each look is a `contacts_read` entry), `GET /api/events/:id/contacts` (Organizer/Host), `GET /api/me/data` (the person).
 * An ID number is never accepted or kept (`docLast4` is ignored); `attendance_marked` carries `idChecked` and `idVerifiedBy`; the page shows "ID (type) seen by (hidden name, role), date and time" and "Marked present by (hidden name, role), date and time".
 * **Chronology**: `model.chronology` lists every log entry in order (seq, time, who, what, fingerprint); `model.accountability` lists the actions of named people; both are on the page and in the PDF (section 7B). Replay flags time running backwards by more than 5 s.
 * **Ballot lock** (option `vote_lock_code`): `POST /api/vote/prepare` -> review + 4-digit `lockCode`; `POST /api/vote/cast` must carry that `lockCode` (5 tries, 5 minutes). The number is recomputed from the ballot with a server secret; only a random nonce is stored, so nothing links voter to choice.
-* **Recreate**: `POST /api/events/:id/recreate` (Organizer or Host of the old event) with the new date/place/title and the terms tick: copies society, rules, options, own rules, overrides, officials, agenda with candidates and ballot design, flat list and (default) the private names/contacts re-encrypted; not votes, attendance, codes, payments, photos or the team. The new Organizer confirms by the usual e-mailed code.
+* **Recreate**: `POST /api/events/:id/recreate` (Organizer or Host of the old event) with the new date/place/title and the terms tick: copies society, rules, options, own rules, overrides, officials, agenda with candidates and ballot design, flat list and (default) the private names/contacts re-encrypted; not votes, attendance, codes, payments, photos or the team. The new Organizer confirms by the usual emailed code.
 * **Privacy rights**: `GET /api/me/data`; `GET /api/events/:id/privacy/export/:pid?reason=`; `POST /api/privacy/request` (signed in); `POST /api/events/:id/privacy/contact` (public form, Turnstile); `GET /api/events/:id/privacy/requests`; `POST .../requests/:rid/resolve`; `POST /api/events/:id/privacy/erase` `{ personId?, flatNo?, reason }` (Organizer; destroys that person's or flat's own key; also after publication). Migration 0009 adds `subject_keys`, `privacy_requests`, `privacy_resolutions` and lets `person_erased`, `privacy_request`, `privacy_resolved`, `subject_access` through the freeze.
 * **Retention**: rule `privacy.retentionDays` (default 365, 30-3650); the scheduler (`/api/internal/tick`) erases all private details after the longer of that and the pack's `retention.years`, logged as `key_destroyed` with `auto: true`, ONLY when the deployment setting `RETENTION_SWEEP` is "1" (off by default: private details are kept until erased on request).
 * **Security headers** on every response (HSTS, nosniff, DENY framing, no referrer, permissions policy, closed CSP).

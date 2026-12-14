@@ -16,7 +16,7 @@ Evidence: tests live in `apps/api/test/*.test.ts` and `packages/engine/test/*.te
 | Auditable | hash-chained, Ed25519-signed log; database refuses edits and deletes; per-request access audit (IP, device, browser) written before the action; nothing is hidden from the audit, only from the public | [x] `security`, `audit` |
 
 ## 2. Roles (who, how many, what they may and may not do)
-- [x] **Organizer**: exactly 1; creates the event; pays or forwards a payment link; sets rules, flat list, agenda; appoints Hosts and Monitors; may also act as Host and Monitor. Must confirm their e-mail by code. (`team`)
+- [x] **Organizer**: exactly 1; creates the event; pays or forwards a payment link; sets rules, flat list, agenda; appoints Hosts and Monitors; may also act as Host and Monitor. Must confirm their email by code. (`team`)
 - [x] **Host**: up to 4 more (5 including the Organizer); everything the Organizer can do except pay-by-session and erase; may also act as Monitor. (`team`)
 - [x] **Attendance Monitor**: up to 10 besides the Organizer/Hosts; up to 15 in all if they also monitor; looks at the ID or recognises the member, records the check-in, runs the 4-digit exchange, takes the optional photo, issues voter codes. Cannot change rules, agenda or list. (`team`, `offline`)
 - [x] **Voter / flat holder**: one vote per flat per point (or the flat's weight); must be marked present; own phone bound to the flat; can reopen the same link and continue at the exact point. (`security`, `resume`)
@@ -48,7 +48,7 @@ Evidence: tests live in `apps/api/test/*.test.ts` and `packages/engine/test/*.te
 - [x] postponing: before the start time free and unlimited; after it the first is free, every later one costs 50% of the event price (India Rs 249.50/749.50; elsewhere USD 2.50/7.50), payable by anyone through a link; the new date takes effect when paid; fee re-checked by the verifier. (`postpone`)
 - [x] ending: choose one outcome with tick-box reasons, press Yes, type the 4-digit number shown; five wrong tries kill the request. (`postpone`)
 - [x] automatic close and publish within 120 s of the scheduled end (can be switched off). (`features`)
-- [x] after publication nothing can be added (database triggers); only entries ABOUT the record (anchors, privacy erasure, report e-mails ...). (`security`)
+- [x] after publication nothing can be added (database triggers); only entries ABOUT the record (anchors, privacy erasure, report emails ...). (`security`)
 
 ## 5. Setup checklist for an Organizer
 - [x] society name, address, registration number, kind (AOA/RWA/HOA/co-operative)
@@ -95,7 +95,7 @@ Evidence: tests live in `apps/api/test/*.test.ts` and `packages/engine/test/*.te
 
 ## 11. Payment
 - [x] pay-per-event: India Rs 499 meeting / Rs 1499 election; elsewhere USD 5 / 15 (`postpone`)
-- [x] anyone with the link can pay without signing in; payer name and e-mail kept encrypted and private (`postpone`)
+- [x] anyone with the link can pay without signing in; payer name and email kept encrypted and private (`postpone`)
 - [x] no refunds [D]
 - [x] ALL payment goes through IT SERVICES BY RAJAT AGARWAL, like Corporate Tambola: order, verify, forwarded webhook, ledger C (`payment_attempt`, `payment_refund`, `webhook_log`, owner ledger), C->B monthly summary; ids shared with ledgers A and B (`ledger`; docs/payments/PAYMENTS-VIA-IT-SERVICES.md)
 - [~] **to switch on (owner says go):** register this product as a website in the central service (SQL and key script prepared in docs/payments), set the Pages secrets, one real Rs 1 payment to prove A = B = C. International cards depend on the owner's Razorpay application.
@@ -115,7 +115,7 @@ Evidence: tests live in `apps/api/test/*.test.ts` and `packages/engine/test/*.te
 - [ ] external witness of the daily anchor (publish it somewhere not under our control) [R]
 
 ## 14. Privacy: DPDP Act 2023 and GDPR
-- [x] ONE universal masking rule on the public page, PDF, log and every public answer: name `Raj****** Aga******` (first 3 letters of first, middle if any, last; 6 stars always), e-mail `********poor@*****.com` (last 4 letters before @, domain visible), mobile `******3210` (last 4 digits). Applies to everyone including Organizer, Hosts and Monitors. (`basics`, `transparency`)
+- [x] ONE universal masking rule on the public page, PDF, log and every public answer: name `Raj****** Aga******` (first 3 letters of first, middle if any, last; 6 stars always), email `********poor@*****.com` (last 4 letters before @, domain visible), mobile `******3210` (last 4 digits). Applies to everyone including Organizer, Hosts and Monitors. (`basics`, `transparency`)
 - [x] full values appear only on the working screen of the person doing the verification, only while they do it, and each look is logged (`transparency`)
 - [x] flat number visible; ID number never kept; only "ID (type) seen by" (`transparency`)
 - [x] data minimisation: no addresses of people, no ID numbers, optional photo and location only on consent
@@ -125,11 +125,11 @@ Evidence: tests live in `apps/api/test/*.test.ts` and `packages/engine/test/*.te
 - [x] subject rights: access (self and by Organizer with a reason), correction, withdrawal, erasure, grievance via signed-in route or public form; every step logged; requests are accepted after publication (`transparency`)
 - [x] consent: terms ticked once by everyone, as a signed log entry; photo needs consent; terms say what is public and what is hidden
 - [x] Grievance Officer: Rajat Agarwal (terms + `GET /api/privacy/officer`); processors and breach procedure written (`docs/GRIEVANCE-PROCESSORS-BREACH.md`)
-- [~] **Still the owner's / a lawyer's:** confirm the published grievance e-mail, accept each provider's online DPA, sign the breach procedure, data location statement, counsel's review of `docs/COMPLIANCE-MAP.md`
+- [~] **Still the owner's / a lawyer's:** confirm the published grievance email, accept each provider's online DPA, sign the breach procedure, data location statement, counsel's review of `docs/COMPLIANCE-MAP.md`
 
 ## 15. Security
 - [x] AES-256-GCM field encryption; HMAC-keyed blind indexes and fingerprints; Ed25519 signatures; SHA-256; no passwords anywhere
-- [x] staff sign-in by e-mail code (6 digits, single use, tied to person and purpose, 6 wrong tries lock); in-room confirmations by 4-digit numbers (5 tries, short life) instead of SMS or WhatsApp
+- [x] staff sign-in by email code (6 digits, single use, tied to person and purpose, 6 wrong tries lock); in-room confirmations by 4-digit numbers (5 tries, short life) instead of SMS or WhatsApp
 - [x] rate limits per IP, person, event; Turnstile on public forms; sessions bound to the device (or browser cookie)
 - [x] security headers on every answer: HTTPS-only, no framing, no sniffing, no referrer, camera and place only for our own pages, closed content policy (`transparency`)
 - [x] privacy by design in the ballot box (no flat, no time, random order) and in the ballot lock
@@ -156,5 +156,5 @@ Evidence: tests live in `apps/api/test/*.test.ts` and `packages/engine/test/*.te
 8. Correction of a holder's name; two-person rule for name changes after attendance; roll published and hash-locked before the meeting.
 9. External witness for the daily anchor; independent security review; key rotation.
 10. Brand clearance for the name "Townhall"; native review of translations.
-11. Owner: confirm grievance e-mail, accept DPAs, sign the breach procedure (drafted).
+11. Owner: confirm grievance email, accept DPAs, sign the breach procedure (drafted).
 12. Register the product in the central payment service and prove A = B = C with one real payment.

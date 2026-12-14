@@ -41,7 +41,7 @@ export const PARAMS: ParamDef[] = [
   { id: "notice.delivery", label: "How notice must be delivered", type: "enum", enumValues: ["any", "post", "email", "posting"], default: "any", help: "Information shown on the report." },
   { id: "reserved.seats", label: "Seats reserved by law (for example for women)", type: "int", min: 0, max: 100, default: null, help: "Information shown on the report." },
   { id: "minutes.deadlineDays", label: "Minutes deadline (days)", type: "int", min: 0, max: 365, default: null, help: "Information only." },
-  { id: "privacy.retentionDays", label: "Days after the report is published before automatic erasure of the private details (full names, emails, mobile numbers, photos). Information only: automatic erasure is off in this release", type: "int", min: 30, max: 3650, default: 365, help: "In this release private details are kept until they are erased on request by the Organizer or the owner; nothing is erased on a timer. The public record only ever holds the hidden form." },
+  { id: "privacy.retentionDays", label: "Days after the report is published before automatic erasure of the private details (full names, emails, mobile numbers, photos). Information only: in this release automatic erasure is off unless the operator turns it on", type: "int", min: 30, max: 3650, default: 365, help: "In this release private details are kept until they are erased on request by the Organizer or the owner; nothing is erased on a timer unless the operator turns automatic erasure on. The public record only ever holds the hidden form." },
   { id: "retention.years", label: "Retention (years)", type: "int", min: 0, max: 100, default: null, help: "Information only." },
 ];
 export const PARAM_BY_ID = new Map(PARAMS.map((p) => [p.id, p]));

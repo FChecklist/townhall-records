@@ -1,6 +1,6 @@
 # AOA-RWA: product specification (PM, 2026-10-23, v1)
 
-> **READ FIRST: `AMENDMENT-1-SIMPLICITY-AND-PRIVACY.md` overrides conflicting text below** (roles reduced to Organizer/Host/Attendance Officer, everything optional with checkboxes, mandatory e-mail verification, masking of personal data, clone-from-old-event, who-appointed-whom).
+> **READ FIRST: `AMENDMENT-1-SIMPLICITY-AND-PRIVACY.md` overrides conflicting text below** (roles reduced to Organizer/Host/Attendance Officer, everything optional with checkboxes, mandatory email verification, masking of personal data, clone-from-old-event, who-appointed-whom).
 
 Owner: Rajat Agarwal. Status: approved direction, to be refined by the law study in `docs/research/` before the rule engine is frozen.
 
@@ -22,7 +22,7 @@ All marketing and in-app text uses the words "tamper-evident", "verifiable", "tr
 ## 3. Roles (all authenticate with a 6-digit passcode, never SMS or WhatsApp APIs)
 | Role | Mandatory? | Can do |
 |---|---|---|
-| **Organizer** | Mandatory, one per event | Creates the event, pays, sets rules, publishes agenda, appoints every other role, starts/ends the event. Authenticates with e-mail passcode + a device-bound passkey when available. |
+| **Organizer** | Mandatory, one per event | Creates the event, pays, sets rules, publishes agenda, appoints every other role, starts/ends the event. Authenticates with email passcode + a device-bound passkey when available. |
 | **Host** and **Co-host** | Optional | Run the live session: open/close agenda points, open/close voting, rule changes if the Organizer lets them. |
 | **Chairman, General Secretary, President, Vice President, Treasurer** | Optional | Named office-bearers shown on the report. They may be given sign-off/acknowledgement of the minutes and read rights; they do not alter votes. |
 | **Attendance Monitor** | **Mandatory, 1 to 2 people** | Validates identity of each attendee, records how it was checked, takes the attendee photo and the ID-document image on their own device, marks present. |
@@ -33,7 +33,7 @@ Public (no login): anyone can read and download the published report.
 
 ## 4. The 6-digit passcode (binding rules)
 Exactly as in `C:\ct\legacy-mirror\PM-STANDARDS.md` section 3, plus:
-- Voter passcode is generated per flat per event, issued to the Organizer/Attendance Monitor **at check-in** (shown once on screen, to be handed over in person, read out, or e-mailed free through Resend). Nothing is sent by SMS/WhatsApp API. The Organizer may copy a passcode into their own WhatsApp/phone chat manually; the product never pays or integrates for that.
+- Voter passcode is generated per flat per event, issued to the Organizer/Attendance Monitor **at check-in** (shown once on screen, to be handed over in person, read out, or emailed free through Resend). Nothing is sent by SMS/WhatsApp API. The Organizer may copy a passcode into their own WhatsApp/phone chat manually; the product never pays or integrates for that.
 - Only a keyed hash is stored. Single use per ballot session, expires with the event window, 5 wrong tries lock it for 15 minutes and alert the Organizer; per-IP and per-event rate limits; Turnstile on the entry form; every issue/attempt/success is logged (no digits).
 - A voter can only cast a ballot after the Attendance Monitor has marked that flat **present** (physical or declared remote attendance with identity check), unless the Organizer's rules allow absentee/proxy voting (see section 7).
 
@@ -70,7 +70,7 @@ House/Flat number list (with weightage fields), society address, **registration 
 10. **Abuse tests**: the test suite contains explicit cheating attempts (replay a passcode, vote twice, vote before present, vote after close, change rule mid-vote, edit a log row in the DB, delete a row, forge a signature, tamper with the downloaded report) and each must be shown to FAIL to cheat.
 
 ## 9. Super console (secret super admin = the owner)
-- Hidden route, not linked or indexed, behind **WebAuthn passkey** (primary) with a 6-digit e-mail passcode fallback, IP-rate-limited, with a login alert e-mail. The Super Admin identity is configured only by a server secret; nothing in the UI reveals who it is.
+- Hidden route, not linked or indexed, behind **WebAuthn passkey** (primary) with a 6-digit email passcode fallback, IP-rate-limited, with a login alert email. The Super Admin identity is configured only by a server secret; nothing in the UI reveals who it is.
 - Can see: all societies, events, payments (reconcile with Razorpay), health, error log, abuse signals, storage usage, chain-anchor status. Can: suspend a **future** event for abuse, resend a passcode, mark a payment manually reconciled.
 - Cannot: edit, hide or delete any record, vote, mark attendance, or change a published report. Every console action is logged and appears in each affected event's public log.
 

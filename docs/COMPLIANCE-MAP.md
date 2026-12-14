@@ -7,17 +7,17 @@ The society (Organizer) is the data fiduciary / controller of its members' data;
 |---|---|---|---|---|
 | Lawful purpose, consent or legitimate use | s.4, s.6, s.7 | 5(1)(a), 6, 7 | Terms ticked once by every Organizer, Host, Monitor and voter, recorded as a signed log entry; photo needs a separate consent tick; purpose is only to run the meeting/election | Built |
 | Notice in plain words | s.5 | 12-14 | Terms text lists what is recorded, what is public (hidden form only), what is private, who sees it, retention, rights | Built; Owner: translate and have a lawyer review |
-| Data minimisation | s.6 | 5(1)(c) | No ID numbers kept (only "ID seen, with its type"), no addresses of people, photo/location optional, contact is name + e-mail + mobile only | Built |
-| Purpose limitation | s.6 | 5(1)(b) | Contacts are used to sign in, to e-mail the report and to run the meeting; the platform owner can read audit values only with a typed reason that is logged publicly | Built |
+| Data minimisation | s.6 | 5(1)(c) | No ID numbers kept (only "ID seen, with its type"), no addresses of people, photo/location optional, contact is name + email + mobile only | Built |
+| Purpose limitation | s.6 | 5(1)(b) | Contacts are used to sign in, to email the report and to run the meeting; the platform owner can read audit values only with a typed reason that is logged publicly | Built |
 | Accuracy and correction | s.12 | 5(1)(d), 16 | Correction request route; the Organizer corrects through the flat list or a new holder | Partly: correcting an existing holder's name in place is not built |
 | Storage limitation | s.8(7) | 5(1)(e), 17 | Private details are kept until they are erased on request by the Organizer or the owner (the shred route); automatic erasure after a period is built but switched OFF by default (setting RETENTION_SWEEP) | Built; automatic sweep off by default |
 | Security safeguards | s.8(5) | 5(1)(f), 32 | AES-256-GCM per person/flat keys wrapped under an event key wrapped under a master secret; HMAC fingerprints; Ed25519-signed hash-chained log; rate limits; security headers; no passwords | Built; Owner: independent security review |
 | Access to one's data | s.11 | 15 | `GET /api/me/data` (signed-in), Organizer export with a reason (logged), voter `GET /api/vote/me` | Built |
 | Correction / erasure | s.12 | 16, 17 | Privacy requests (signed-in or public form), resolution by the Organizer, erasure of one person or one flat by destroying their key, also after publication; the public record keeps verifying because it only holds the hidden form | Built |
 | Withdraw consent | s.6(4) | 7(3) | Request type "withdraw" | Built (request logged; effect through erasure) |
-| Grievance redressal | s.13 | 77 | Request type "grievance" via public form on every event; handled and logged | Built; Grievance Officer = Rajat Agarwal (named in the terms, served by `GET /api/privacy/officer`); Owner: confirm the published e-mail |
+| Grievance redressal | s.13 | 77 | Request type "grievance" via public form on every event; handled and logged | Built; Grievance Officer = Rajat Agarwal (named in the terms, served by `GET /api/privacy/officer`); Owner: confirm the published email |
 | Breach notification | s.8(6) | 33, 34 | Not code. The access audit and the chain make a breach detectable | Written: docs/GRIEVANCE-PROCESSORS-BREACH.md (lead: Rajat Agarwal); Owner: sign it and save the authority contacts |
-| Processors | s.8(2) | 28 | The mail and payment providers see e-mail addresses / payer details | Listed with what each sees in docs/GRIEVANCE-PROCESSORS-BREACH.md; Owner: accept each online DPA once |
+| Processors | s.8(2) | 28 | The mail and payment providers see email addresses / payer details | Listed with what each sees in docs/GRIEVANCE-PROCESSORS-BREACH.md; Owner: accept each online DPA once |
 | Children's data | s.9 | 8 | No children's data is collected by design | Owner: confirm |
 | Cross-border / location | s.16 | 44-49 | Cloudflare edge; data location is the deployer's choice | Owner: state it in the notice |
 | Records of processing | - | 30 | Chronology and access audit are the record | Built |
@@ -27,7 +27,7 @@ The society (Organizer) is the data fiduciary / controller of its members' data;
 | Data | Public page / PDF / log | Organizer / Host | Attendance Monitor | The person |
 |---|---|---|---|---|
 | Name | `Raj****** Aga******` | full (contacts) | full only while checking that flat in | own |
-| E-mail | `********poor@*****.com` | full | not shown | own |
+| Email | `********poor@*****.com` | full | not shown | own |
 | Mobile | `******3210` | full | full only while checking that flat in | own |
 | ID number | never kept | never kept | never kept | n/a |
 | Flat number, weight | shown | shown | shown | shown |

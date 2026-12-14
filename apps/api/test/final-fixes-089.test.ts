@@ -10,8 +10,8 @@ describe("A1: the erase answers say what stays", () => {
   test("crypto-shred answer lists what remains and no longer claims 'opened by anyone'", async () => {
     const h = await H.make(); const e = await setup(h, { flats: 6 });
     const r = await h.call("POST", `/api/events/${e.eid}/crypto-shred`, {}, e.org); expect(r.status).toBe(200);
-    for (const part of ["flat numbers stay in the public record", "people.flat_no", "subject_ref", "last four digits of the phone", "RRN", "/api/pay/link/:token/*", "platform key", "docLast4", "attendance_evidence", "monitor_hash", "ip_idx", "masked email and masked phone", "ARE cleared"]) expect(r.body.note).toContain(part);
-    expect(r.body.note).not.toContain("masked name, the last four digits of the card"); expect(r.body.note).not.toContain("any route with no event id");
+    for (const part of ["flat numbers", "last four digits of the phone", "central payment ledger kept by IT Services", "bank reference number", "platform's own key", "ARE cleared", "lookup codes", "Check-in location records"]) expect(r.body.note).toContain(part);
+    expect(r.body.note).not.toMatch(/people\.flat_no|subject_ref|\/api\/super|any route with no event id/);
     expect(r.body.note).not.toContain("opened by anyone"); expect(r.body.note).not.toContain("read by anyone");
   });
   test("the privacy page, the Hindi file and the handler carry no 'can no longer be opened by anyone'", () => {

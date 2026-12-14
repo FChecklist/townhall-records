@@ -1,7 +1,7 @@
 # COMPLETION PLAN: AOA RWA "Townhall" (written 2026-10-27, Step 1 only; nothing built yet)
 
 ## 0. In one paragraph
-The engine and the API are finished and tested. **There is no screen yet** (the only page is an "API only" note and a developer prototype). Completing the product means: build the screens for every role (laptop design plus a separate phone/PWA design), wire them to the existing API, add the missing owner-standard items (release file, What's new, e-mail sign-in with one-tap link, plain error texts), prove it with generated tests, run it once on the real Cloudflare runtime locally, then deploy to Cloudflare Pages + D1. Estimate: about **190 working hours** (section 8).
+The engine and the API are finished and tested. **There is no screen yet** (the only page is an "API only" note and a developer prototype). Completing the product means: build the screens for every role (laptop design plus a separate phone/PWA design), wire them to the existing API, add the missing owner-standard items (release file, What's new, email sign-in with one-tap link, plain error texts), prove it with generated tests, run it once on the real Cloudflare runtime locally, then deploy to Cloudflare Pages + D1. Estimate: about **190 working hours** (section 8).
 
 ## 1. What exists and works today (evidence from running it on 2026-10-27)
 Run one file at a time through `scripts/ram-guard.ps1` (peak memory of any run: 100-172 MB; free RAM at start 826 MB).
@@ -25,7 +25,7 @@ Every screen: one decision, one big button, numbered steps with Back/Next, radio
 | Role | Screens (all missing today) |
 |---|---|
 | **Public / visitor** | Home (royal blue, serif + gold italic, the six steps Rules-Attendance-Quorum-Vote-Count-Publish), Price, How it works, Privacy and security page ("designed around DPDP/GDPR", no "100%" claims), Terms, Grievance Officer, What's new, Find an event by code, public event page (restyled live page + sealed report), Verify a report, Privacy request form |
-| **Organizer / Committee admin** | Start (wizard), e-mail sign-in (6-digit code or one-tap link), 8-step Console: 1 Basics, 2 Rules (pack + reasons), 3 Flats (upload, preview with every problem named), 4 Agenda + ballot design, 5 Helpers (Hosts, Officers, officials), 6 Pay (or send link), 7 Publish notice, 8 Voting day; postpone/stop/cancel with tick-boxes + 4-digit confirm; Recreate from an old event; Erase / privacy requests; Payments statement |
+| **Organizer / Committee admin** | Start (wizard), email sign-in (6-digit code or one-tap link), 8-step Console: 1 Basics, 2 Rules (pack + reasons), 3 Flats (upload, preview with every problem named), 4 Agenda + ballot design, 5 Helpers (Hosts, Officers, officials), 6 Pay (or send link), 7 Publish notice, 8 Voting day; postpone/stop/cancel with tick-boxes + 4-digit confirm; Recreate from an old event; Erase / privacy requests; Payments statement |
 | **Host** | Same console minus pay-by-session and erase |
 | **Attendance Officer (the "guard" at the door)** | Phone-first: flat search, look at the ID or recognise the member (full values only while checking, then masked), two-screen 4-digit exchange, photo, issue voter code (shown once, large), print ballot / scan paper (camera, later), attendance count |
 | **Voter / resident (accountless)** | Phone-first: open link, flat + 6 digits, see agenda, one question per screen, cast, receipt + save, resume the same point, verify my receipt |
@@ -76,7 +76,7 @@ Layers
 * Two designs: laptop (left step list, centre task, right "why/what next" help) and phone PWA (one thing per screen, bottom Back/Next, big buttons, installable, works when the network blinks and says so plainly).
 * Steps: numbered with Back/Next everywhere there is a form; radio buttons and check boxes instead of drop-downs wherever there are few choices; no typing where a tick will do.
 * Every screen answers four questions in plain words at the top: **who** (your role), **what** (what to do now), **how** (the button), **why** (what it protects). Every error: what happened, how to fix, and a button that does the fix where possible.
-* Residents never make accounts: voter link + flat + 6-digit code; the voter keeps a resume link. Admin roles: e-mail + 6-digit code or one-tap link.
+* Residents never make accounts: voter link + flat + 6-digit code; the voter keeps a resume link. Admin roles: email + 6-digit code or one-tap link.
 * Privacy words: "designed around DPDP and GDPR", "private details are encrypted", "kept until erased on request"; never "100% deleted" or "legally compliant".
 * Logs: the signed chronology is already read-only; add a "Record" tab visible to Organizer, Host, Monitor and the public (masked), plus Super read-only.
 * Versioning: `release.json` (version, date, notes) read by the footer and the What's new page; every deploy bumps it.
@@ -124,7 +124,7 @@ Rule: one address per purpose, role decides what you see, every page has Who / W
 | # | Address | Page | Notes |
 |---|---|---|---|
 | 1 | `/e/CODE` | **Notice, Live and Result page** (publish agenda / meeting / election) | One address for the whole life of the event: agenda notice, then live board (six-step tracker, quorum, countdown), then the sealed report. Public, masked, shareable (WhatsApp card + QR), Verify button inside. |
-| 2 | `/desk` | **Team Desk** (Organizer, Host/Co-host, Attendance Monitor, Officials) | Sign in by e-mail 6-digit code or one-tap link; the desk shows only what your role may do. Organizer/Host: Setup (8 steps with Back/Next) and Voting day. Monitor: phone-first Check-in station (flat search, ID or known face, 4-digit exchange, voter code). "Co-host" = Host in the product (up to 4 hosts). |
+| 2 | `/desk` | **Team Desk** (Organizer, Host/Co-host, Attendance Monitor, Officials) | Sign in by email 6-digit code or one-tap link; the desk shows only what your role may do. Organizer/Host: Setup (8 steps with Back/Next) and Voting day. Monitor: phone-first Check-in station (flat search, ID or known face, 4-digit exchange, voter code). "Co-host" = Host in the product (up to 4 hosts). |
 | 3 | `/v/CODE` | **Voter page** (attendance + voting, accountless) | Phone-first PWA: flat + 6-digit code, confirm presence, one question per screen, receipt, resume link. |
 
 **Recommended additions**

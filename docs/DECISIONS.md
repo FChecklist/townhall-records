@@ -10,7 +10,7 @@
 8. **Attendance marked by someone other than an officer** is `independent:false`; the page then says "not recorded by an Attendance Monitor" (or "only partly recorded").
 9. **Voter login rate limit is per address+flat**, not per address, because a hall shares one Wi-Fi address (found while simulating 120 voters).
 10. **Payment is TEST-only and uses the central-path call shape of Corporate Bingo** when `PAY_SERVICE_KEY` is set; otherwise a local test order. Live payments are not wired.
-11. **Super console login by e-mail code only** in this build; WebAuthn is a browser feature and goes to the UI session.
+11. **Super console login by email code only** in this build; WebAuthn is a browser feature and goes to the UI session.
 12. **The in-page verifier bundle is committed** (`verifier.generated.ts`) so reports are reproducible; a test fails if it is stale.
 13. **Deferred / rejected from the wishlist:** photo capture and on-device encryption (UI), GitHub anchor repo publishing (deployment), SMS/WhatsApp (never), Aadhaar numbers (never).
 14. **Owner additions of 2026-10-23 built in:** worldwide custom packs, 8-step console with progress, one public page that is the live dashboard and then the sealed report (`docs/design/WORLDWIDE-AND-LIVE-PAGE.md`).

@@ -14,10 +14,10 @@ Evidence files are in `docs/evidence/`. Reproduce: `bun test --isolate --timeout
 ## Phase 2 - pure engine (packages/engine)
 - [x] rule-pack loader + validator (reads docs/research/rule-packs.json; unset required values refuse to start; law-locked ticks) - `packs-tally.test.ts`, mutations E27 E28
 - [x] worldwide custom pack + data-defined packs - `packs-tally.test.ts`
-- [x] event state machine, roles, e-mail verification gate - `machine.test.ts`, E20-E27
+- [x] event state machine, roles, email verification gate - `machine.test.ts`, E20-E27
 - [x] quorum, adjourned quorum, majority classes (incl. unanimous / n/d), weightage, individual vote %, one vote per flat, proxy rules, secret vs open vote, election tally (no winner unless the pack says), formats single / ranked posts / first N, check-box counts - `packs-tally.test.ts`, `ballot.test.ts`; 17.2M-case oracle simulation (`docs/evidence/sim-engine.txt`)
 - [x] 6-digit passcode module, every listed test - `passcode.test.ts`, E01-E06, 40,000 lifecycle sequences vs model
-- [x] masking + scanner proving no full e-mail or 10-digit number in public output - `basics.test.ts`, E30, E50, A15, A23, 1M-case simulation
+- [x] masking + scanner proving no full email or 10-digit number in public output - `basics.test.ts`, E30, E50, A15, A23, 1M-case simulation
 - [x] hash-chained signed log + verifier; never throws on damaged input - `log-report.test.ts`, E07-E11, E49
 - [x] report generator (deterministic), seal, PDF, language drop-down - `log-report.test.ts`, `pdf.test.ts`, `newflows.test.ts`
 - [x] clone-from-event (what is and is not copied), provenance tree - `log-report.test.ts` E29, A07
@@ -27,7 +27,7 @@ Evidence files are in `docs/evidence/`. Reproduce: `bun test --isolate --timeout
 
 ## Phase 3 - API (apps/api, migrations/)
 - [x] all routes in API.md, thin Pages Function wrapper - `apps/api/test/*.test.ts`
-- [x] e-mail passcode verification for Organizer / Host / Officer behind a mailer interface (Resend adapter, local outbox stub, daily counter, quota state, second-provider slot) - `security.test.ts`, A11
+- [x] email passcode verification for Organizer / Host / Officer behind a mailer interface (Resend adapter, local outbox stub, daily counter, quota state, second-provider slot) - `security.test.ts`, A11
 - [x] Turnstile (fails closed), rate limits, no delete endpoint - A09, A10, A16
 - [x] append-only triggers on 26 record tables + chain trigger + freeze after publication - `security.test.ts`, `features.test.ts`, A01-A04, A34, A35, A39
 - [x] payment hook through the central path, TEST mode only - `security.test.ts`, A12
@@ -48,7 +48,7 @@ Evidence files are in `docs/evidence/`. Reproduce: `bun test --isolate --timeout
 | delete a row (trigger blocks) | security.test.ts | A03 |
 | forge or drop a log entry (verifier flags) | log-report.test.ts, security.test.ts | E07, E08, E09, E10 |
 | tamper with a downloaded report | log-report.test.ts, security.test.ts | E12, E13 |
-| public report has no full e-mail / phone / name | log-report.test.ts, security.test.ts | E30, E11, A15, A23 |
+| public report has no full email / phone / name | log-report.test.ts, security.test.ts | E30, E11, A15, A23 |
 | clone never copies contacts, passcodes, images, votes | log-report.test.ts, security.test.ts | E29, A07 |
 | Organizer cannot be the only unverified person acting | machine.test.ts, security.test.ts | E25 |
 | one person Host + Attendance Officer works | machine.test.ts, security.test.ts | E26 |
@@ -60,7 +60,7 @@ Evidence files are in `docs/evidence/`. Reproduce: `bun test --isolate --timeout
 - [x] schedule with day / date / time / place; count-down timers - E34-E38, A24, A25
 - [x] everything logged with IP and device; terms ticked by everyone; fail-closed audit; masked views - `audit.test.ts`, A26-A32
 - [x] prices India Rs 499 / 1499, world USD 19 / 19 (owner ruling (b), 11 Dec 2026; was USD 5 / 15) - A33
-- [x] PDF for signature; e-mail of the report; published within 120 s; frozen after publication - `features.test.ts`, A34-A39, E43
+- [x] PDF for signature; email of the report; published within 120 s; frozen after publication - `features.test.ts`, A34-A39, E43
 - [x] unique ids; ballot design; check boxes; min / max ticks; election formats - `ballot.test.ts`, `features.test.ts`, E39-E42, E47
 - [x] 4-digit code exchange, device binding, optional SMS check - `offline.test.ts`
 - [x] printed QR ballots: issue, void, photograph, read ticks, count, accounts - `offline.test.ts`, `newflows.test.ts`
