@@ -77,7 +77,7 @@ describe("AV fixes", () => {
     const h = await H.make(); const e = await setup(h, { flats: 3 });
     const a = await h.call("POST", `/api/events/${e.eid}/holders`, { flatNo: "A-101", name: "Meera Krishnan", email: "meera.krishnan@example.com", phone: "9812345678" }, e.org); expect(a.status).toBeLessThan(300);
     const p = await h.call("POST", `/api/events/${e.eid}/privacy/erase`, { personId: a.body.personId, reason: "She asked, DPDP s.12" }, e.org); expect(p.status).toBe(200);
-    expect(p.body.note).toContain("private contact details"); expect(p.body.note).toContain("only when the flat or the whole event is erased");
+    expect(p.body.note).toContain("held for this person (contact details)"); expect(p.body.note).not.toContain("held for this flat");
     const f = await h.call("POST", `/api/events/${e.eid}/privacy/erase`, { flatNo: "A-101", reason: "Flat asked, DPDP s.12" }, e.org); expect(f.status).toBe(200);
     expect(f.body.note).toContain("check-in name and photos of this flat"); expect(f.body.note).not.toContain("only when the flat or the whole event is erased");
   });

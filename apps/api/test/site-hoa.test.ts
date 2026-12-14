@@ -273,7 +273,7 @@ describe("terms and privacy: every term and right kept; only the vocabulary chan
   const terms = visible(read("terms.html")), priv = visible(read("privacy.html"));
   test("terms: the intro, all nine terms and the closing line", () => {
     for (const s of ["The four products are not open to the public yet. When they open, by using Townhall Records you agree to the following.",
-      "1. Everything is recorded.", "2. Who can see it.", "3. Secret ballots stay secret.", "4. Personal details.", "5. The records are permanent.", "6. Your duties.", "7. Software only.", "8. How it performs.", "9. The full record.",
+      "1. Everything is recorded.", "2. Who can see it.", "3. Secret ballots stay secret.", "4. Personal details.", "5. The records are tamper-evident.", "6. Your duties.", "7. Software only.", "8. How it performs.", "9. The full record.",
       "tamper-evident record", "when an association, a court or a law-enforcement authority lawfully asks for them", "THAT your home voted", "WHAT you voted", "receipt code that proves your ballot is counted without revealing your choice",
       "If the association turns it on, the Attendance Monitor may take your photo, with your agreement", "You may refuse the photo and ask for the Organizer's alternative", "The Grievance Officer for personal data is Rajat Agarwal", "he answers within 30 days",
       "any change to the record can be detected", "do not try to vote more than once for a home or for a home that is not yours", "we do not coordinate with any government authority",
