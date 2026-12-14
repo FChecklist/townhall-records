@@ -152,12 +152,12 @@ describe("every action: IP address + device ID, audited before it is processed",
     h.raw.exec("CREATE TABLE access_audit (id INTEGER PRIMARY KEY AUTOINCREMENT, at_ms INTEGER, event_id TEXT, phase TEXT, ref_id INTEGER, method TEXT, route TEXT, actor_kind TEXT, actor_ref TEXT, status INTEGER, log_seq INTEGER, ct TEXT, ip_idx TEXT, dev_idx TEXT, key_scope TEXT)");
     expect((await getLog(h, e.eid)).entries.length).toBe(before); // nothing happened
   });
-  test("after crypto-shredding the private traces are unreadable (the fingerprints remain)", async () => {
+  test("after crypto-shredding the private traces are unreadable (no fingerprints are shown any more)", async () => {
     const h = await H.make(); const e = await live(h);
     await h.call("POST", `/api/events/${e.eid}/close`, {}, e.org);
     await h.call("POST", `/api/events/${e.eid}/crypto-shred`, {}, e.org);
     await h.call("POST", "/api/super/request", { email: "owner@example.com" }); const sup = (await h.call("POST", "/api/super/verify", { code: h.codeFor("owner@example.com") })).body.token;
     const rows = (await h.call("GET", `/api/super/events/${e.eid}/audit?reason=${encodeURIComponent("after erasure")}`, undefined, sup)).body.rows;
-    expect(rows.filter((r: any) => r.erased).length).toBeGreaterThan(5); expect(rows.every((r: any) => r.ipFingerprint)).toBe(true);
+    expect(rows.filter((r: any) => r.erased).length).toBeGreaterThan(5); expect(rows.every((r: any) => r.ipFingerprint === undefined && r.deviceFingerprint === undefined && r.ref === undefined)).toBe(true); /* audit AM: an erased event shows no fingerprints and no person id */
   });
 });
