@@ -1,9 +1,17 @@
 {
-  "version": "0.3.14",
+  "version": "0.3.15",
   "date": "2026-12-15",
   "name": "Townhall",
-  "stage": "not deployed (unreleased app code; see CHANGELOG 0.3.14)",
+  "stage": "not deployed (unreleased app code; see CHANGELOG 0.3.15)",
   "notes": [
+    {
+      "version": "0.3.15",
+      "date": "2026-12-15",
+      "title": "Erased names stay hidden if typed again",
+      "items": [
+        "A one-way fingerprint of each name is kept for the life of the event, so the name can still be hidden if someone types it later."
+      ]
+    },
     {
       "version": "0.3.14",
       "date": "2026-12-15",

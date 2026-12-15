@@ -1,10 +1,15 @@
 {
   "product": "Townhall Records (Meetings and Elections for AOA, RWA and HOA societies)",
-  "version": "0.3.14",
+  "version": "0.3.15",
   "releasedAt": "2026-12-15",
   "releasedAtIST": "2026-12-15 IST (build date; not deployed; deploy date set when deployed)",
   "commit": "unverified until merge",
   "changes": [
+    {
+      "version": "0.3.15",
+      "releasedAt": "2026-12-15",
+      "notes": "Audit round 5 (PATCH): a hashed name index (one-way keyed fingerprints kept for the life of the event) hides a name typed after its owner was erased; robust fold for hiding tricks; public page no longer shows an internal error on Check. Not deployed."
+    },
     {
       "version": "0.3.14",
       "releasedAt": "2026-12-15",

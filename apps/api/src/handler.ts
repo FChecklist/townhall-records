@@ -10,7 +10,7 @@ import {
   sealReport, setOption, validateBallot, canonical, verifyReportHtml, verifyEmbedded, validateParam, verifyPasscode, LOGIN_TTL_MS, sha256Hex, type EnginePack, type EventState, type PointDef, type RuleSet, type Json, type Role,
 } from "../../../packages/engine/src";import { agendaPayload, openPointPayload, receiptOf, resultPayload, sealBoxPayload, type BoxBallot } from "../../../packages/engine/src/commands";
 import { verifyChain } from "../../../packages/engine/src";
-import { maskOfficialEntries, officialNames, maskOfficialNamesInHtml, maskOfficialFreeTextInHtml, maskOfficialNamesInModel, maskKnownNames, maskNamesInHtmlText, officialNameMap, maskTypedEntries, typedSnapshot, maskNamesInText, PUBLIC_OFFICIAL_NOTICE, PUBLIC_VIEW_NOTICE, sameSecret } from "./public-mask";
+import { maskOfficialEntries, officialNames, maskOfficialNamesInHtml, maskOfficialFreeTextInHtml, maskOfficialNamesInModel, maskKnownNames, maskNamesInHtmlText, officialNameMap, maskTypedEntries, typedSnapshot, maskProblems, indexEntriesFor, ngramKeys, TYPED_KEYS, PUBLIC_OFFICIAL_NOTICE, PUBLIC_VIEW_NOTICE, sameSecret } from "./public-mask";
 import { paperFlatOk } from "../../../packages/engine/src/paper";
 import { alertOwner, centralConfigured, centralOrder, centralVerify, handleRazorpayWebhook, ownerLedger, pushSiteSummary, recordAttempt, hmacHex as payHmac, same as paySame } from "./payments";
 import {
@@ -56,6 +56,22 @@ async function subjectKey(c: Ctx, eid: string, ref: string, create: boolean, evK
 }
 /** Keys already claimed by the request being served (so a roll import may add one address for several flats). */
 const sameRequest = new WeakMap<object, Set<string>>();
+/** The hashed name index (owner decision, FIX6): for every person a set of one-way KEYED fingerprints (HMAC with the server secret PEPPER, one salt per event) of the folded name, its orders and its parts of 3+ letters, each with the
+ *  masked form to show. It is NOT under the subject key, so erasing the person or shredding the event does not remove it: that is the point, a name typed LATER can still be hidden. It stays for the life of the event (nothing deletes an event today). */
+async function nameIndexKey(c: Ctx, eid: string, key: string): Promise<string> { return "nameidx:" + eid + ":" + (await pepperHash(c.env, "name-idx:" + eid, key)).slice(0, 32); }
+async function indexNameStmts(c: Ctx, eid: string, name: string): Promise<D1Stmt[]> {
+  const out: D1Stmt[] = []; for (const [k, masked] of indexEntriesFor(name)) out.push(c.db.prepare("INSERT OR IGNORE INTO kv_state(k,v) VALUES(?,?)").bind(await nameIndexKey(c, eid, k), masked)); return out;
+}
+async function indexNames(c: Ctx, eid: string, names: string[]): Promise<void> { for (const n of names) for (const s of await indexNameStmts(c, eid, n)) await s.run(); }
+/** candidate word-runs of the typed text that the index knows -> their masked form */
+async function indexHits(c: Ctx, eid: string, entries: Array<{ entry: { payload: unknown } }>): Promise<Map<string, string>> {
+  const rows = (await c.db.prepare("SELECT k, v FROM kv_state WHERE k LIKE ?").bind("nameidx:" + eid + ":%").all<{ k: string; v: string }>()).results; const hits = new Map<string, string>(); if (!rows.length) return hits;
+  const known = new Map(rows.map((r) => [r.k, r.v])); const cands = new Set<string>();
+  const walk = (v: unknown, key = ""): void => { if (typeof v === "string") { if (TYPED_KEYS.has(key)) for (const k of ngramKeys(v)) cands.add(k); } else if (Array.isArray(v)) v.forEach((x) => walk(x, key)); else if (v && typeof v === "object") for (const [k, x] of Object.entries(v as object)) walk(x, k); };
+  for (const e of entries) walk(e.entry.payload);
+  for (const k of cands) { const m = known.get(await nameIndexKey(c, eid, k)); if (m) hits.set(k, m); }
+  return hits;
+}
 async function personStmts(c: Ctx, eid: string, pid: string, p: Contact, flatNo: string | null, key: Bytes): Promise<D1Stmt[]> {
   const sk = (await subjectKey(c, eid, "p:" + pid, true, key))!; const ct = await aesEncrypt(sk, JSON.stringify(p), eid + "|" + pid);
   const idx = p.email ? await pepperHash(c.env, "email:" + eid, p.email) : "";
@@ -73,6 +89,7 @@ async function personStmts(c: Ctx, eid: string, pid: string, p: Contact, flatNo:
     seen.add(mk); sameRequest.set(c, seen); extra.push(c.db.prepare("INSERT INTO kv_state(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").bind(mk, String(c.now)));
   }
   return [...extra,
+    ...(p.name ? await indexNameStmts(c, eid, p.name) : []), // the one-way name index is written in the same commit as the person
     c.db.prepare("INSERT INTO people(id,event_id,masked_name,masked_email,masked_phone,flat_no,created_ms) VALUES(?,?,?,?,?,?,?)").bind(pid, eid, maskName(p.name), p.email ? maskEmail(p.email) : "", p.phone ? maskPhone(p.phone) : "", flatNo, c.now),
     c.db.prepare("INSERT INTO private_contacts(person_id,event_id,ct,email_idx,created_ms) VALUES(?,?,?,?,?)").bind(pid, eid, ct, idx, c.now),
   ];
@@ -106,7 +123,7 @@ async function publicBundle(c: Ctx, tx: Tx, limit?: number) {
   const names = await publicNames(c, tx.eid, tx.entries);
   const sn = await kvGet(c, "pubsnap:" + tx.eid); const snap = sn ? JSON.parse(sn) : null;
   const erased = !!(await c.db.prepare("SELECT 1 x FROM event_keys WHERE event_id=? AND destroyed_ms IS NOT NULL UNION ALL SELECT 1 FROM subject_keys WHERE event_id=? AND ref LIKE 'p:%' AND destroyed_ms IS NOT NULL LIMIT 1").bind(tx.eid, tx.eid).first());
-  const typed = maskTypedEntries(base, names, snap, erased && !snap); // erased with no snapshot (events erased before this release): typed text is replaced, not shown
+  const typed = maskTypedEntries(base, names, snap, erased && !snap, await indexHits(c, tx.eid, base)); // erased with no snapshot (events erased before this release): typed text is replaced, not shown
   const st = await replayLog(typed);
   const model = maskOfficialNamesInModel(buildReportModel(st), officialNameMap(base));
   return { model, st, typed, log: maskOfficialEntries(typed), names };
@@ -229,7 +246,10 @@ route("GET", "/api/r/:id", async (c, m) => {
   // from the pre-masked copy even after a key was destroyed. It has no seal block, as before it was not the sealed file. The sealed original stays available to the Organizer, byte for byte.
   const tx = await Tx.load(c, m[1]!); const rep = await c.db.prepare("SELECT html FROM reports WHERE event_id=? ORDER BY rev DESC LIMIT 1").bind(tx.eid).first<{ html: string }>();
   const pk = await publicKey(c.env); const pb = await publicBundle(c, tx, rep ? extractData(rep.html)?.log.length : undefined);
-  const html = maskOfficialNamesInHtml(renderReportHtml(pb.model, pb.log, pk.publicKey, pk.kid), officialNames(tx.entries));
+  // This public copy carries no seal, so the in-page "Verify" cannot work here: the button is hidden and the page says plainly where the record is checked instead of showing an internal error.
+  const html = maskOfficialNamesInHtml(renderReportHtml(pb.model, pb.log, pk.publicKey, pk.kid), officialNames(tx.entries))
+    .replace('<button class="noprint" id="vbtn" type="button"', '<span class="fine" data-testid="public-copy-check">This public copy has no seal, so it cannot be checked inside the page. To check the record, type the event code on the verify page.</span> <button class="noprint" id="vbtn" type="button" hidden')
+    .replace('<span id="verify-out" role="status">Not checked yet.</span>', '<span id="verify-out" role="status"></span>');
   const dl = c.url.searchParams.get("download") === "1";
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "content-disposition": `${dl ? "attachment" : "inline"}; filename="aoa-rwa-${m[1]!.slice(0, 8)}-public-view.html"`, "x-townhall-view": "public-masked", "x-content-type-options": "nosniff", "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:" } });
 });
@@ -242,7 +262,7 @@ route("GET", "/api/r/:id/head", async (c, m) => {
 /** 0.3.9 (coordinator, 13 Dec 2026): the public check runs on the SERVER over the raw stored chain and the sealed file. Only the result and masked text leave; names, raw log and sealed digest stay inside. */
 route("GET", "/api/r/:id/check", async (c, m) => {
   const eid = m[1]!; const tx = await Tx.load(c, eid); const pk = await publicKey(c.env); const names = await publicNames(c, eid, tx.entries);
-  const scrub = (s: string) => maskNamesInText(s, names); // officials AND people, any letter case
+  const scrub = (s: string) => maskProblems([s], names)[0]!; // officials AND people, any letter case
   const rep = await c.db.prepare("SELECT html FROM reports WHERE event_id=? ORDER BY rev DESC LIMIT 1").bind(eid).first<{ html: string }>();
   const model = buildReportModel(await tx.st());
   let afterSeal = 0; let ok: boolean, problems: string[], seal: boolean | null = null, chain: boolean, replayOk: boolean, keyMatches: boolean | null = null;
@@ -933,6 +953,7 @@ route("POST", "/api/events/:id/privacy/erase", async (c, m) => {
   const namesBefore = await publicNames(c, tx.eid, tx.entries); // taken while the keys still open: the pre-masked copy of the typed text is saved from these
   if (typeof c.body.personId === "string") { if (!(await c.db.prepare("SELECT 1 x FROM people WHERE id=? AND event_id=?").bind(c.body.personId, tx.eid).first())) throw err(404, "no_person", "No such person."); refs.push("p:" + c.body.personId); }
   if (typeof c.body.flatNo === "string") refs.push("f:" + flatStr(c.body.flatNo, "flatNo")); if (!refs.length) throw err(400, "nothing", "Say personId and/or flatNo.");
+  await indexNames(c, tx.eid, namesBefore); await saveTypedSnapshot(c, tx.eid, tx.entries, namesBefore); // BEFORE any key is destroyed: name index and pre-masked snapshot are in place first, so a failure after this point cannot expose a name
   for (const ref of refs) await c.db.prepare("INSERT INTO subject_keys(event_id,ref,wrapped_key,created_ms,destroyed_ms) VALUES(?,?,NULL,?,?) ON CONFLICT(event_id,ref) DO UPDATE SET wrapped_key=NULL, destroyed_ms=excluded.destroyed_ms").bind(tx.eid, ref, c.now, c.now).run();
   for (const ref of refs) if (ref.startsWith("f:")) await c.db.prepare("UPDATE handshakes SET attendee_name='', voter_token=NULL WHERE event_id=? AND flat_no=?").bind(tx.eid, ref.slice(2)).run(); /* the handshake name and hand-over token are sealed under the handshake key, not the flat key: erasing the flat clears them too */
   await tx.add("person_erased", ENTRY_ACTOR(st, pid), { refs, reason } as any); await tx.commit(); await saveTypedSnapshot(c, tx.eid, tx.entries, namesBefore); return json({ ok: true, erased: refs, note: [refs.some((r) => r.startsWith("p:")) ? ERASE_PERSON : "", refs.some((r) => r.startsWith("f:")) ? ERASE_FLAT : ""].filter(Boolean).join(" ") + " The reason you typed is published in the public record. Only the Organizer can erase private details." });
@@ -1136,13 +1157,14 @@ route("GET", "/api/events/:id/audit", async (c, m) => {
 });
 /** One short, generic statement of what an erasure does and does not remove (owner decision: one generic statement, not an itemised list). The exact technical list is only in docs/KNOWN_ISSUES.md.
  *  Plain English: the key is destroyed so the app cannot read the private details; some records stay by design. Official names are stored in the signed log and are only masked when shown (DEC-P06-001), so this text must not say the public record holds "masked names". */
-const ERASE_REST = "Some records are kept by design and are not removed by an erasure, such as the signed public record, payment records and security logs. Ask the Grievance Officer for the exact list.";
+const ERASE_REST = "Some records are kept by design and are not removed by an erasure, such as the signed public record, payment records and security logs. Ask the Grievance Officer for the exact list. A one-way fingerprint of each name is kept for the life of the event, so the name can still be hidden if someone types it later.";
 const ERASE_EVENT = "Erasing destroys the key to the private details held for this event, so the app can no longer read them. " + ERASE_REST;
 const ERASE_PERSON = "Erasing destroys the key to the contact details held for this person (email and phone), so the app can no longer read them. Their check-in name and photo stay readable until their flat or the whole event is erased. " + ERASE_REST; // scoped: a person erase destroys only the p:<pid> key
 const ERASE_FLAT = "Erasing destroys the key to the check-in names and photos held for this flat, so the app can no longer read them. " + ERASE_REST; // scoped: a flat erase destroys only the f:<flat> key
 route("POST", "/api/events/:id/crypto-shred", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "erase_data"); const st = await tx.st(); // organizer only, also after the event closed
-  const namesBefore = await publicNames(c, tx.eid, tx.entries); await tx.add("key_destroyed", ENTRY_ACTOR(st, pid), { by: pid });
+  const namesBefore = await publicNames(c, tx.eid, tx.entries); await indexNames(c, tx.eid, namesBefore); await saveTypedSnapshot(c, tx.eid, tx.entries, namesBefore); // before the key is destroyed
+  await tx.add("key_destroyed", ENTRY_ACTOR(st, pid), { by: pid });
   await tx.commit([c.db.prepare("UPDATE event_keys SET wrapped_key=NULL, destroyed_ms=? WHERE event_id=?").bind(c.now, tx.eid), c.db.prepare("UPDATE handshakes SET mobile_fp=NULL, mobile_masked=NULL, attendee_name='', voter_token=NULL, device_hash=NULL, ua_hash=NULL, ip_hash=NULL, browser_hash=NULL WHERE event_id=?").bind(tx.eid)]); /* audit AQ: the keyed hash of the phone number, the masked number, the sealed name and the device hashes of the handshakes are cleared with the key */
   await saveTypedSnapshot(c, tx.eid, tx.entries, namesBefore);
   return json({ ok: true, note: "Private details are kept until the Organizer erases them. " + ERASE_EVENT + " Only the Organizer can erase private details." });
@@ -1339,7 +1361,7 @@ route("POST", "/api/internal/tick", async (c) => {
       const tx = await Tx.load(c, r.event_id); const st = await tx.st(); const pub = st.closedInfo?.ts ?? 0; const params = st.rules?.params ?? {};
       const days = Math.max((params["privacy.retentionDays"] as number | null) ?? 365, (((params["retention.years"] as number | null) ?? 0) * 365));
       if (!pub || c.now < pub + days * 86_400_000) continue;
-      c.eventId = r.event_id; const namesBefore = await publicNames(c, r.event_id, tx.entries); await tx.add("key_destroyed", { system: true }, { auto: true, reason: `automatic erasure after ${days} days (switched on by the deployment)` } as any);
+      c.eventId = r.event_id; const namesBefore = await publicNames(c, r.event_id, tx.entries); await indexNames(c, r.event_id, namesBefore); await saveTypedSnapshot(c, r.event_id, tx.entries, namesBefore); await tx.add("key_destroyed", { system: true }, { auto: true, reason: `automatic erasure after ${days} days (switched on by the deployment)` } as any);
       await tx.commit([c.db.prepare("UPDATE event_keys SET wrapped_key=NULL, destroyed_ms=? WHERE event_id=?").bind(c.now, r.event_id), c.db.prepare("UPDATE handshakes SET mobile_fp=NULL, mobile_masked=NULL, attendee_name='', voter_token=NULL, device_hash=NULL, ua_hash=NULL, ip_hash=NULL, browser_hash=NULL WHERE event_id=?").bind(r.event_id)]); await saveTypedSnapshot(c, r.event_id, tx.entries, namesBefore); erased.push(r.event_id);
     } catch (e) { failed.push(r.event_id); await platformAlert(c, "tick_erase_failed", "event " + r.event_id.slice(0, 8) + ": " + String((e as any)?.code ?? (e as any)?.message ?? e).slice(0, 80)); } // one failing event never stops the others or the site summary
   }

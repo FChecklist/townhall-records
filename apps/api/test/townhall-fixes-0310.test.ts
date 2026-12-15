@@ -11,7 +11,7 @@ import { join } from "node:path";
 import { H, HOSTP, OFFP, appointVerified, newEvent, setup } from "./harness";
 import { advance } from "./states";
 import { verifyReportHtml } from "../../../packages/engine/src";
-import { maskKnownNames, maskNamesInText, maskOfficialNamesInModel } from "../src/public-mask";
+import { maskKnownNames, maskNamesInText, maskOfficialNamesInModel, maskProblems } from "../src/public-mask";
 import { scanForTest, stripOpaqueForTest } from "../../../packages/engine/test/scan-helper";
 import { build } from "./states";
 import { MASKED_FREE_TEXT } from "../src/public-mask";
@@ -44,11 +44,12 @@ describe("1 and 2: wording, and the one short generic erase statement", () => {
     const SCOPE = { person: "Erasing destroys the key to the contact details held for this person (email and phone), so the app can no longer read them. Their check-in name and photo stay readable until their flat or the whole event is erased.", flat: "Erasing destroys the key to the check-in names and photos held for this flat, so the app can no longer read them.", event: "Erasing destroys the key to the private details held for this event, so the app can no longer read them." };
     for (const [r, what] of [[p, "person"], [f, "flat"], [s, "event"]] as const) {
       expect(r.body.note).toContain(SCOPE[what]); // B-M3: each answer says only what its own key covers
-      expect(r.body.note).toContain("Ask the Grievance Officer for the exact list.");
+      expect(r.body.note).toContain("Ask the Grievance Officer for the exact list."); expect(r.body.note).toContain("A one-way fingerprint of each name is kept for the life of the event, so the name can still be hidden if someone types it later.");
       expect(r.body.note).not.toContain("masked names"); expect(r.body.note).not.toContain("It does not remove:");
-      expect(r.body.note.length).toBeLessThan(560); // short
+      expect(r.body.note.length).toBeLessThan(720); // short
     }
   });
+  test("the fingerprint sentence is in the privacy page and the confirm boxes", () => { for (const f of ["apps/api/public/assets/privacy.js", "apps/api/public/assets/desk-end.js"]) expect(src(f)).toContain("A one-way fingerprint of each name is kept for the life of the event"); });
   test("docs/KNOWN_ISSUES.md says officials' original names are stored in the signed log and masked only when shown", () => {
     const k = src("docs/KNOWN_ISSUES.md");
     expect(k).toContain("stored in FULL in the signed log"); expect(k).toContain("masked only when shown");
@@ -312,7 +313,7 @@ describe("FIX4 B1-B3: known names typed inside group labels, person labels and r
 
 describe("FIX4 B4: the scan helper ignores random tokens in one place, and still fails on a real phone number or email", () => {
   test("opaque tokens are blanked, a 10-digit number and an email in the same page still fail the scan", () => {
-    const noise = `<td>9193907226845854…</td> sig ${"A1b2".repeat(10)} head ${"9".repeat(13)}a 919390722684ed1f ${'"hash":"' + "7".repeat(40) + '"'}`;
+    const noise = `<td>9193907226845854…</td> "sig":"${"A1b2".repeat(21)}Ab" head ${"9".repeat(64)} ${'"hash":"' + "7".repeat(64) + '"'}`;
     expect(stripOpaqueForTest(noise).replace(/\s+/g, " ")).not.toMatch(/\d{10}/);
     expect(scanForTest(noise)).toEqual([]);
     expect(scanForTest(noise + " call 9876543210 now").map((f) => f.kind)).toContain("phone");
@@ -355,5 +356,49 @@ describe("FIX5 minors: the scan helper keeps seeing real numbers", () => {
   test("a 14-digit run with a phone number, and a phone number inside an embedded data string, are still flagged", () => {
     expect(scanForTest("call 98765432109876 now").length).toBeGreaterThan(0);
     expect(scanForTest('<script type="application/json" id="aoa-data">{"note":"ring 9876543210 please","hash":"' + "ab".repeat(32) + '"}</script>').map((f) => f.kind)).toContain("phone");
+  });
+});
+
+// ---------------------------------------------------------------------------------------------- FIX6 (0.3.15)
+describe("FIX6: the robust fold and the hashed name index", () => {
+  const M = (n: string) => maskName(n);
+  test("every listed hiding trick, joined words and reversed order are masked in the ORIGINAL text", () => {
+    const N = ["Meera Krishnan"];
+    const variants = ["Meera\u034FKrishnan", "Mee\u0000ra Krishnan", "Meera\u3164Krishnan", "Meera\u00B7Krishnan", "Meera Krish\u1E45an", "MeeraKrishnan", "Krishnan Meera", "KrishnanMeera", "MEERA-krishnan", "Meera_Krishnan", "Meera.Krishnan", "\uFF2Deera Krishnan", "Mee\u00ADra\u200B Krishnan", "Meera\u2060 \uFEFFKrishnan"];
+    for (const v of variants) expect(maskNamesInText("x " + v + " y", N), JSON.stringify(v)).toBe("x " + M("Meera Krishnan") + " y");
+    expect(maskNamesInText("Ed presides, edit, credit", ["Ed"])).toBe(`${M("Ed")} presides, edit, credit`);
+  });
+  test("a name typed AFTER its owner was erased (and after a shred) is hidden by the index: full, joined, reversed, a part, with tricks", async () => {
+    const h = await H.make(); const e = await setup(h, { flats: 3 });
+    const host = await h.call("POST", `/api/events/${e.eid}/people`, { name: "Meera Krishnan", email: "meera.krishnan@example.com", phone: "9812345678", role: "host" }, e.org); expect(host.status).toBe(201);
+    expect((await h.call("POST", `/api/events/${e.eid}/privacy/erase`, { personId: host.body.personId, reason: "asked" }, e.org)).status).toBe(200);
+    const idx = h.raw.query("SELECT k, v FROM kv_state WHERE k LIKE ?").all(`nameidx:${e.eid}:%`) as any[]; expect(idx.length).toBeGreaterThan(3);
+    expect(JSON.stringify(idx)).not.toMatch(/meera|krishnan/i); // one-way fingerprints and masked forms only
+    const typed = ["Meera Krishnan", "MeeraKrishnan", "Krishnan Meera", "Meera\u034FKrishnan", "Meera\u00B7Krish\u1E45an", "Krishnan"];
+    for (let i = 0; i < typed.length; i++) expect((await h.call("POST", `/api/events/${e.eid}/officials`, { group: "committee", groupLabel: "Chair " + typed[i], name: "Official Number" + "ABCDEFG"[i] + " Person" }, e.org)).status).toBeLessThan(300);
+    expect((await h.call("POST", `/api/events/${e.eid}/crypto-shred`, {}, e.org)).status).toBe(200);
+    const r = await h.call("GET", `/api/events/${e.eid}`); const labels = r.body.model.officials.map((o: any) => o.groupLabel as string);
+    for (let i = 0; i < typed.length; i++) expect(labels[i], typed[i]).toBe("Chair " + (i === 5 ? M("Krishnan") : M("Meera Krishnan"))); // masked text appears, not just "name absent"
+    for (const p of [`/api/events/${e.eid}/log`, `/api/r/${e.eid}/data`, `/api/r/${e.eid}`]) { const t = (await h.call("GET", p)).text; expect(t, p).not.toMatch(/Meera|Krishnan|Krish.an/); expect(t, p).toContain(M("Meera Krishnan")); }
+  });
+  test("fail closed: a contact that cannot be read makes every public path fail instead of showing text unmasked", async () => {
+    const h = await H.make(); const e = await setup(h, { flats: 3 });
+    const host = await h.call("POST", `/api/events/${e.eid}/people`, { name: "Neha Gupta", email: HOSTP.email, phone: HOSTP.phone, role: "host", label: "Neha Gupta (treasurer)" }, e.org); expect(host.status).toBe(201);
+    h.raw.exec("DROP TRIGGER private_contacts_no_update"); // test only: simulate a damaged stored contact
+    h.raw.query("UPDATE private_contacts SET ct=? WHERE person_id=?").run("not-a-valid-ciphertext", host.body.personId);
+    for (const p of [`/api/events/${e.eid}`, `/api/events/${e.eid}/log`, `/api/events/${e.eid}/template`, `/api/r/${e.eid}`, `/api/r/${e.eid}/data`]) { const r = await h.call("GET", p); expect(r.status, p).toBeGreaterThanOrEqual(500); expect(r.text, p).not.toContain("Neha Gupta"); }
+  });
+  test("the public check hides a person's name in any letter case (maskProblems)", () => {
+    expect(maskProblems(["entry for NEHA GUPTA does not fit", "neha-gupta changed it"], ["Neha Gupta"]).join(" ")).not.toMatch(/neha/i);
+  });
+  test("the public page says plainly that this copy cannot be checked in the page, and the verify button is hidden", async () => {
+    const h = await H.make(); const e = await closedWithFreeText(h); const page = (await h.call("GET", `/api/r/${e.eid}`)).text;
+    expect(page).toContain('data-testid="public-copy-check"'); expect(page).toMatch(/id="vbtn" type="button" hidden/); expect(page).not.toContain("Not checked yet.");
+  });
+  test("the scan helper blanks only exact random shapes: a phone in a hash field or a wrong-length value is still seen", () => {
+    const ok = '{"hash":"' + "ab".repeat(32) + '","sig":"' + "A".repeat(86) + '"}'; expect(scanForTest(ok)).toEqual([]);
+    expect(scanForTest('{"hash":"9876543210"}').map((f) => f.kind)).toContain("phone");
+    expect(scanForTest('{"sig":"call 9876543210"}').map((f) => f.kind)).toContain("phone");
+    expect(scanForTest("ref 12345678901234abcdef 9876543210").map((f) => f.kind)).toContain("phone");
   });
 });
