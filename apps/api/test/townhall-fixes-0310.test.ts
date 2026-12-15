@@ -267,7 +267,7 @@ describe("FIX4 B1-B3: known names typed inside group labels, person labels and r
     expect(JSON.stringify(maskKnownNames({ note: "ZZZZZZZZZZZZZZZZZZZZMohanakrishnanZZZZ", hash: "a".repeat(64), sig: "Qb1-_".repeat(20) }, MK))).not.toContain("Mohanakrishnan");
     expect((maskKnownNames({ hash: "a".repeat(64) }, ["aaaa"]) as any).hash).toBe("a".repeat(64)); // an opaque hash FIELD is left alone
     // not matched, by design (documented): initials and partial forms
-    expect(maskNamesInText("Anand K. Verma and Kumar Verma", AK)).toBe("Anand K. Verma and Kumar Verma");
+    expect(maskNamesInText("Anand K. Verma and Kumar Verma", AK)).toBe(`${M("Anand")} K. Verma and Kumar Verma`); // a part of 5+ letters alone IS hidden; "Verma" and "Kumar" are common family names and stay (stop list)
     expect(maskNamesInText("nothing here, edit and credit", NAMES)).toBe("nothing here, edit and credit"); // "ed" inside words stays
     expect(JSON.stringify(maskKnownNames({ a: ["Ed said", { b: "Neha Gupta" }], hash: "a".repeat(64) }, NAMES))).toContain(M("Neha Gupta"));
   });
@@ -343,7 +343,7 @@ describe("FIX5 Major C: names typed in labels and reasons stay hidden after the 
   test("an event erased before the snapshot existed fails closed: typed label and reason fields are replaced, never shown", async () => {
     const h = await H.make(); const e = await eventWithTypedNames(h) as any;
     expect((await h.call("POST", `/api/events/${e.eid}/crypto-shred`, {}, e.org)).status).toBe(200);
-    h.raw.query("DELETE FROM kv_state WHERE k=?").run(`pubsnap:${e.eid}`); // as if the erasure happened with an older build
+    h.raw.query("DELETE FROM kv_state WHERE k=? OR k LIKE ?").run(`pubsnap:${e.eid}`, `nameidx:${e.eid}:%`); // as if the erasure happened with an older build (no snapshot, no index)
     for (const p of [`/api/events/${e.eid}`, `/api/events/${e.eid}/log`, `/api/r/${e.eid}`, `/api/r/${e.eid}/data`]) { const r = await h.call("GET", p); for (const n of SECRETS) expect(r.text, p + " " + n).not.toContain(n); expect(r.text, p).toContain("[hidden after an erasure]"); }
   });
   test("the check answer hides a person's name in any letter case", async () => {
@@ -400,5 +400,57 @@ describe("FIX6: the robust fold and the hashed name index", () => {
     expect(scanForTest('{"hash":"9876543210"}').map((f) => f.kind)).toContain("phone");
     expect(scanForTest('{"sig":"call 9876543210"}').map((f) => f.kind)).toContain("phone");
     expect(scanForTest("ref 12345678901234abcdef 9876543210").map((f) => f.kind)).toContain("phone");
+  });
+});
+
+// ---------------------------------------------------------------------------------------------- FIX7 (0.3.16)
+describe("FIX7: C1 every free-text string, M1 name parts live, the legacy path", () => {
+  const FULLNAME = "Meera Kumari Krishnan Iyer";
+  const TRICKS = ["Meera Krishnan", "Meera\u200BKrishnan", "Meera\u034FKrishnan", "Meer\u00ADa Kumari", "Meera\u00B7Krishnan", "Iyer Krishnan Kumari Meera", "MeeraKumariKrishnanIyer", "Meera1Krishnan", "M\u0435era Krishnan", "Krishnan", "Meera"];
+  /** a person is added, ERASED, and only then are points typed with the name; the event is then run to the end */
+  async function typedAfterErase(h: H, erase = true) {
+    const e = await setup(h, { flats: 6 });
+    const host = await h.call("POST", `/api/events/${e.eid}/people`, { name: FULLNAME, email: "meera.krishnan@example.com", phone: "9812345678", role: "host", label: "Meera Krishnan (treasurer)" }, e.org); expect(host.status).toBe(201);
+    if (erase) expect((await h.call("POST", `/api/events/${e.eid}/privacy/erase`, { personId: host.body.personId, reason: "asked" }, e.org)).status).toBe(200);
+    for (let i = 0; i < TRICKS.length; i++) expect((await h.call("POST", `/api/events/${e.eid}/points`, { kind: "discussion", title: "Election of " + TRICKS[i] + " as Treasurer", body: "Proposed by " + TRICKS[i] + " for the year" }, e.org)).status, TRICKS[i]).toBeLessThan(300);
+    const off = await appointVerified(h, e, OFFP, "attendance_officer");
+    expect((await h.call("POST", `/api/events/${e.eid}/agenda/publish`, {}, e.org)).status).toBe(200);
+    expect((await h.call("POST", `/api/events/${e.eid}/start`, {}, e.org)).status).toBe(200);
+    for (let i = 0; i < 3; i++) await h.call("POST", `/api/events/${e.eid}/attendance`, { flatNo: `A-${101 + i}`, attendeeName: "Owner A-" + (101 + i), mode: "physical", method: "visual" }, off.token);
+    expect((await h.call("POST", `/api/events/${e.eid}/close`, {}, e.org)).status).toBe(200);
+    return e;
+  }
+  const LEAKS = /Meera|Krishnan|Kumari|Iyer|Meer.a Kumari/;
+  test("C1: after the erasure, titles and bodies typed with the name (and every trick) are hidden on every public path, PDF included, and the masked text appears", async () => {
+    const h = await H.make(); const e = await typedAfterErase(h);
+    for (const p of [`/api/events/${e.eid}`, `/api/events/${e.eid}/log`, `/api/events/${e.eid}/template`, `/api/r/${e.eid}`, `/api/r/${e.eid}/data`, `/api/r/${e.eid}/pdf`]) {
+      const r = await h.call("GET", p); expect(r.status, p).toBe(200); expect(r.text, p).not.toMatch(LEAKS); expect(r.text, p).toMatch(/Mee\*{6}|Kri\*{6}|Iye\*{6}|Kum\*{6}/);
+    }
+    const titles = (await h.call("GET", `/api/events/${e.eid}`)).body.model.points.map((x: any) => x.title as string);
+    expect(titles.some((t: string) => t.startsWith("Election of ") && t.endsWith(" as Treasurer") && !LEAKS.test(t))).toBe(true);
+    expect((await h.call("GET", `/api/events/${e.eid}/report/original`, undefined, e.org)).text).toContain("Election of Meera Krishnan as Treasurer"); // the sealed original keeps what was typed
+  });
+  test("M1: a person who is NOT erased: parts alone, any order and joined forms are hidden in titles, bodies and labels; an ordinary word is not", async () => {
+    const h = await H.make(); const e = await typedAfterErase(h, false);
+    for (const p of [`/api/events/${e.eid}`, `/api/events/${e.eid}/log`, `/api/r/${e.eid}`, `/api/r/${e.eid}/data`, `/api/r/${e.eid}/pdf`]) { const r = await h.call("GET", p); expect(r.text, p).not.toMatch(LEAKS); }
+    const t = (await h.call("GET", `/api/events/${e.eid}`)).body.model; expect(JSON.stringify(t)).toContain("Annual General Meeting 2026"); // words that are not part of a name stay
+    const { maskNamesInText } = await import("../src/public-mask");
+    expect(maskNamesInText("Green Park Apartments, the Park", ["Mohan Park"])).toBe("Green Park Apartments, the Park"); // "Park" is a stop word: not hidden on its own
+    expect(maskNamesInText("Mohan Park", ["Mohan Park"])).toBe(maskName("Mohan Park"));
+  });
+  test("legacy: an erased event with no snapshot and no index replaces typed titles and bodies too, never shows them", async () => {
+    const h = await H.make(); const e = await typedAfterErase(h);
+    h.raw.query("DELETE FROM kv_state WHERE k LIKE ? OR k=?").run(`nameidx:${e.eid}:%`, `pubsnap:${e.eid}`);
+    for (const p of [`/api/events/${e.eid}`, `/api/events/${e.eid}/log`, `/api/r/${e.eid}`]) { const r = await h.call("GET", p); expect(r.text, p).not.toMatch(LEAKS); expect(r.text, p).toContain("[hidden after an erasure]"); }
+  });
+  test("an id-shaped field is left alone, a name that is hex letters (Dead) does not corrupt it", async () => {
+    const { maskKnownNames } = await import("../src/public-mask");
+    expect((maskKnownNames({ hash: "0123dead4567beef0123dead4567beef", note: "Dead Beef spoke" }, ["Dead Beef"]) as any).hash).toBe("0123dead4567beef0123dead4567beef");
+    expect((maskKnownNames({ id: "Dead", note: "x" }, ["Dead"]) as any).id).not.toBe("Dead");
+  });
+  test("the public check: with a damaged stored log it reports problems, and none of them shows a name", async () => {
+    const h = await H.make(); const e = await typedAfterErase(h, false);
+    h.raw.exec("DROP TRIGGER IF EXISTS log_entries_no_update"); h.raw.query("UPDATE log_entries SET hash=? WHERE event_id=? AND seq=3").run("0".repeat(64), e.eid);
+    const r = await h.call("GET", `/api/r/${e.eid}/check`); expect(r.status).toBe(200); expect(r.body.ok).toBe(false); expect(r.body.problems.length).toBeGreaterThan(0); expect(r.text).not.toMatch(LEAKS);
   });
 });

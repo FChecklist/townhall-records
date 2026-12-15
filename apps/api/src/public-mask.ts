@@ -1,4 +1,4 @@
-// Project P06 (Townhall), app 0.3.12 (first written 0.3.9, 13 Dec 2026; free-text masking 0.3.10 to 0.3.12).
+// Project P06 (Townhall), app 0.3.16 (first written 0.3.9, 13 Dec 2026; name masking 0.3.10 to 0.3.16).
 // Officials' names on PUBLIC routes are masked on output (DEC-P06-001; coordinator option A, 13 Dec 2026).
 // The stored signed log is NOT changed: the stored chain keeps the original names, and nothing is re-sealed.
 // Official names are STORED in full in the signed log and are only MASKED WHEN SHOWN (output masking). So a
@@ -82,7 +82,9 @@ const maskWhat = (rows: unknown, typed: string[]): unknown => (Array.isArray(row
 // ---------------------------------------------------------------------------------------------------------------------------------------------
 interface Folded { s: string; from: number[]; to: number[]; bound: boolean[] }
 const DROP = /^[\p{Default_Ignorable_Code_Point}\p{Cf}\p{Cc}\p{Mn}\p{Me}]$/u;
-const SEPARATOR = /^[\s\p{Z}\p{P}\p{S}]$/u;
+const SEPARATOR = /^[\s\p{Z}\p{P}\p{S}\p{N}]$/u; // digits are boundaries too ("Meera1Krishnan"); names have no digits
+/** Look-alike letters from other scripts folded to the Latin letter they imitate (a small list: Cyrillic and Greek). */
+const CONFUSABLE: Record<string, string> = { "\u0430": "a", "\u0435": "e", "\u043E": "o", "\u0440": "p", "\u0441": "c", "\u0443": "y", "\u0445": "x", "\u0456": "i", "\u0458": "j", "\u0455": "s", "\u043A": "k", "\u043C": "m", "\u043D": "h", "\u0442": "t", "\u0432": "b", "\u03BF": "o", "\u03B1": "a", "\u03BD": "v", "\u03B9": "i", "\u03BA": "k", "\u03C1": "p", "\u03C4": "t", "\u03C5": "u", "\u03B5": "e", "\u0131": "i" };
 /** The fold: letters and digits only, with the original offsets of each one and whether a boundary came right before it. */
 export function foldText(text: string): Folded {
   const f: Folded = { s: "", from: [], to: [], bound: [] }; let pendingBound = true; let i = 0;
@@ -91,31 +93,42 @@ export function foldText(text: string): Folded {
     if (SEPARATOR.test(ch) || /^[\s]$/u.test(ch)) { pendingBound = true; continue; }
     for (const d of ch.normalize("NFKD")) {
       if (DROP.test(d)) continue; if (SEPARATOR.test(d)) { pendingBound = true; continue; }
-      for (const lc of d.toLowerCase()) { if (DROP.test(lc)) continue; f.s += lc; f.from.push(start); f.to.push(end); f.bound.push(pendingBound); pendingBound = false; }
+      for (const lc of d.toLowerCase()) { if (DROP.test(lc)) continue; f.s += CONFUSABLE[lc] ?? lc; f.from.push(start); f.to.push(end); f.bound.push(pendingBound); pendingBound = false; }
     }
   }
   return f;
 }
 /** The stream of a name: its letters and digits, folded, no boundaries. */
 export const nameKey = (name: string): string => foldText(name).s;
-/** All keys under which a name is recognised: the whole name, and every order of its parts (up to three parts). */
+const SPLIT = /[\s\p{Z}\p{P}\p{S}\p{N}]+/u;
+/**
+ * Common words that are not treated as a NAME PART on their own (a person called "Park" or "Green" must not hide every "Green Park Apartments"). Policy (0.3.16): a single part of a name is recognised
+ * as a whole word when it has 3 or more letters and is not in this short list of ordinary English words and society words; the whole name and its orders are always recognised, whatever the parts are.
+ * A person whose given name is one of these words is therefore hidden as a full name only. Extend the list when a real case shows up.
+ */
+const STOP_PARTS = new Set(["the", "and", "for", "are", "was", "not", "all", "any", "can", "had", "her", "his", "him", "one", "our", "out", "who", "why", "you", "may", "new", "old", "big", "day", "end", "set", "sun", "ray", "lee", "ann", "mar", "van", "von", "del", "bin", "abu", "ben",
+  "park", "green", "road", "club", "hall", "home", "city", "town", "tower", "towers", "court", "garden", "gardens", "plaza", "house", "villa", "heights", "enclave", "colony", "society", "apartments", "flat", "block", "phase", "sector", "north", "south", "east", "west", "chair", "member", "members", "secretary", "treasurer", "president", "officer", "meeting", "election", "committee", "annual", "general", "special", "agenda", "point", "item", "motion", "vote", "yes", "with", "from", "that", "this", "have", "will", "your", "monitor", "organizer", "organiser", "host", "hosts", "attendance", "number", "person", "owner", "owners", "holder", "voter", "mister", "madam", "shri", "smt", "kumar", "devi", "lal", "singh", "kaur", "prasad", "ram", "das", "jain", "shah", "sharma", "gupta", "verma", "yadav", "khan"]);
+/** The single parts of a name that count on their own (3+ letters, not an ordinary word). Note: common Indian family names are in the stop list on purpose: alone they would hide unrelated people; the full name and its orders are always hidden. */
+export function namePartKeys(name: string): string[] { return [...new Set(name.split(SPLIT).map(nameKey).filter((k) => k.length >= 3 && !STOP_PARTS.has(k)))]; }
+/** All keys under which the WHOLE name is recognised: its parts joined in every order (up to five parts; beyond that only the given order). */
 export function nameKeys(name: string): string[] {
-  const parts = name.split(/[\s\p{Z}\p{P}\p{S}]+/u).map(nameKey).filter(Boolean); const out = new Set<string>([parts.join("")]);
-  if (parts.length > 1 && parts.length <= 3) { const perm = (a: string[]): string[][] => (a.length <= 1 ? [a] : a.flatMap((x, i) => perm([...a.slice(0, i), ...a.slice(i + 1)]).map((r) => [x, ...r]))); for (const p of perm(parts)) out.add(p.join("")); }
+  const parts = name.split(SPLIT).map(nameKey).filter(Boolean); const out = new Set<string>([parts.join("")]);
+  if (parts.length > 1 && parts.length <= 5) { const perm = (a: string[]): string[][] => (a.length <= 1 ? [a] : a.flatMap((x, i) => perm([...a.slice(0, i), ...a.slice(i + 1)]).map((r) => [x, ...r]))); for (const q of perm(parts)) out.add(q.join("")); }
   return [...out].filter((k) => k.length >= 2);
 }
-type NameRule = { keys: string[]; masked: string };
+type NameRule = { keys: string[]; parts: Array<[string, string]>; masked: string };
 const rulesFor = (names: string[]): NameRule[] => {
   const seen = new Set<string>(); const out: NameRule[] = [];
-  for (const raw of [...names].sort((x, y) => y.length - x.length)) { const ks = nameKeys(raw); if (!ks.length || seen.has(ks[0]!)) continue; seen.add(ks[0]!); out.push({ keys: ks, masked: maskName(raw) }); }
+  for (const raw of [...names].sort((x, y) => y.length - x.length)) { const ks = nameKeys(raw); if (!ks.length || seen.has(ks[0]!)) continue; seen.add(ks[0]!); out.push({ keys: ks, parts: namePartKeys(raw).map((k) => [k, maskName(raw.split(SPLIT).find((w) => nameKey(w) === k) ?? raw)] as [string, string]), masked: maskName(raw) }); }
   return out;
 };
 type Span = [number, number, string];
 const wordStart = (f: Folded, i: number) => i === 0 || f.bound[i]!; const wordEnd = (f: Folded, e: number) => e >= f.s.length || f.bound[e]!;
 function spansFor(f: Folded, rules: NameRule[]): Span[] {
   const out: Span[] = [];
-  for (const r of rules) for (const k of r.keys) {
-    for (let at = f.s.indexOf(k); at >= 0; at = f.s.indexOf(k, at + 1)) { if (k.length < 4 && !(wordStart(f, at) && wordEnd(f, at + k.length))) continue; out.push([f.from[at]!, f.to[at + k.length - 1]!, r.masked]); }
+  for (const r of rules) {
+    for (const k of r.keys) for (let at = f.s.indexOf(k); at >= 0; at = f.s.indexOf(k, at + 1)) { if (k.length < 4 && !(wordStart(f, at) && wordEnd(f, at + k.length))) continue; out.push([f.from[at]!, f.to[at + k.length - 1]!, r.masked]); }
+    for (const [k, m] of r.parts) for (let at = f.s.indexOf(k); at >= 0; at = f.s.indexOf(k, at + 1)) { if (k.length >= 5 || (wordStart(f, at) && wordEnd(f, at + k.length))) out.push([f.from[at]!, f.to[at + k.length - 1]!, m]); } // a part alone: 5+ letters anywhere (also inside glued names), 3 to 4 letters as a whole word only
   }
   return out;
 }
@@ -134,56 +147,55 @@ function applyRules(text: string, rules: NameRule[], hits?: Map<string, string>)
 /** One string with every known name replaced by its masked form. A string with no name in it is returned exactly as it was. */
 export function maskNamesInText(text: string, names: string[]): string { return applyRules(text, rulesFor(names)); }
 
-// ---- the hashed name index (owner decision): word n-grams (1 to 4 words, joined without separators) of a text are looked up in a set of one-way keyed fingerprints of names ----
+// ---- the hashed name index (owner decision): word n-grams (1 to 6 words, joined without separators) of a text are looked up in a set of one-way keyed fingerprints of names ----
 /** The tokens of a folded text as [firstIndex, endIndex) over the letter stream. */
 function tokensOf(f: Folded): Array<[number, number]> {
   const t: Array<[number, number]> = []; let s = 0;
   for (let i = 1; i <= f.s.length; i++) if (i === f.s.length || f.bound[i]) { t.push([s, i]); s = i; }
   return f.s.length ? t : [];
 }
-/** Every key a text could be recognised by in the index: each run of 1 to 4 consecutive words, joined. */
-export function ngramKeys(text: string): string[] {
-  const f = foldText(text); const t = tokensOf(f); const out = new Set<string>();
-  for (let a = 0; a < t.length; a++) for (let n = 1; n <= 4 && a + n <= t.length; n++) { const k = f.s.slice(t[a]![0], t[a + n - 1]![1]); if (k.length >= 2) out.add(k); }
-  return [...out];
-}
-function indexSpans(f: Folded, hits: Map<string, string>): Span[] {
-  const t = tokensOf(f); const out: Span[] = [];
-  for (let a = 0; a < t.length; a++) for (let n = 1; n <= 4 && a + n <= t.length; n++) { const s0 = t[a]![0], e0 = t[a + n - 1]![1]; const m = hits.get(f.s.slice(s0, e0)); if (m) out.push([f.from[s0]!, f.to[e0 - 1]!, m]); }
+/** Every [key, first, end) a text could be recognised by in the index: each run of 1 to 6 consecutive words joined, and, inside a long word (8+ letters, e.g. two names glued together), every piece of 5 to 24 letters. */
+function candidatesOf(f: Folded): Array<[string, number, number]> {
+  const t = tokensOf(f); const out: Array<[string, number, number]> = [];
+  for (let a = 0; a < t.length; a++) {
+    for (let n = 1; n <= 6 && a + n <= t.length; n++) { const s0 = t[a]![0], e0 = t[a + n - 1]![1]; if (e0 - s0 >= 2) out.push([f.s.slice(s0, e0), s0, e0]); }
+    const [s0, e0] = t[a]!; if (e0 - s0 >= 8) for (let i = s0; i < e0; i++) for (let j = i + 5; j <= e0 && j - i <= 24; j++) if (!(i === s0 && j === e0)) out.push([f.s.slice(i, j), i, j]);
+  }
   return out;
+}
+export function ngramKeys(text: string): string[] { return [...new Set(candidatesOf(foldText(text)).map((c) => c[0]))]; }
+function indexSpans(f: Folded, hits: Map<string, string>): Span[] {
+  const out: Span[] = []; for (const [k, s0, e0] of candidatesOf(f)) { const m = hits.get(k); if (m) out.push([f.from[s0]!, f.to[e0 - 1]!, m]); } return out;
 }
 /** The keys and masked forms to store for a name: the whole name and each order of its parts (masked as the whole name), and every part of 3 or more letters (masked as that part). */
 export function indexEntriesFor(name: string): Array<[string, string]> {
   const out = new Map<string, string>(); const whole = maskName(name);
   for (const k of nameKeys(name)) out.set(k, whole);
-  for (const p of name.split(/[\s\p{Z}\p{P}\p{S}]+/u)) { const k = nameKey(p); if (k.length >= 3 && !out.has(k)) out.set(k, maskName(p)); }
+  for (const k of namePartKeys(name)) if (!out.has(k)) out.set(k, maskName(name.split(SPLIT).find((w) => nameKey(w) === k) ?? name));
   return [...out.entries()];
 }
 
 /** Fields that hold only opaque ids, hashes, signatures and keys. Only THESE (by name, and only while the value really looks opaque) are skipped; every other string is checked, whatever it looks like. */
-const OPAQUE_KEYS = new Set(["hash", "sig", "prev", "publicKey", "kid", "eid", "pid", "id", "key", "headHash", "fileSha256", "token"]);
+const OPAQUE_KEYS = new Set(["acc", "hash", "sig", "prev", "publicKey", "kid", "eid", "pid", "id", "key", "headHash", "fileSha256", "token"]);
 /** Every string anywhere inside a value (a model, a list of log entries) with the known names masked. */
 export function maskKnownNames<T>(value: T, names: string[]): T {
   const rules = rulesFor(names); if (!rules.length) return value;
   const walk = (v: unknown, key = ""): unknown => {
-    if (typeof v === "string") return OPAQUE_KEYS.has(key) && /^[\w+/=-]{16,}$/.test(v) ? v : applyRules(v, rules);
+    if (typeof v === "string") return OPAQUE_KEYS.has(key) && ID_SHAPE.test(v) ? v : applyRules(v, rules);
     if (Array.isArray(v)) return v.map((x) => walk(x, key));
     if (v && typeof v === "object") return Object.fromEntries(Object.entries(v as object).map(([k, x]) => [k, walk(x, k)]));
     return v;
   };
   return walk(value) as T;
 }
-const unesc = (x: string) => x.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
-/** The text between the tags of a page with the known names masked (scripts, styles and the tags themselves are not touched). */
-export function maskNamesInHtmlText(html: string, names: string[]): string {
-  const rules = rulesFor(names); if (!rules.length) return html;
-  return html.split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>)/).map((seg, i) => { if (i % 2 === 1 || !seg) return seg; const raw = unesc(seg), m = applyRules(raw, rules); return m === raw ? seg : esc(m); }).join("");
-}
-
 /** What a public reader sees instead of a typed label or reason when the person it may name has been erased and no pre-masked copy exists (events erased before this release). */
 export const TYPED_PLACEHOLDER = "[hidden after an erasure]";
 /** The payload fields that hold text typed by a person. The name index (parts of names, joined or reversed forms) is applied to these only, so ordinary words elsewhere are not touched. */
 export const TYPED_KEYS = new Set(["label", "groupLabel", "reason", "note"]);
+/** The text fields replaced outright when a person was erased by an older build and neither a snapshot nor an index exists (fail closed). */
+const PLACEHOLDER_KEYS = new Set(["label", "groupLabel", "reason", "note", "title", "body", "venue", "text", "declaration", "place"]);
+/** The exact shapes of the opaque fields: 32 to 128 hex characters, 43 or 86 base64url characters, or an id such as p_xxx / pt_xxx / of_xxx. A value that only looks a little like one (a name such as "Dead") is NOT exempt. */
+const ID_SHAPE = /^(?:[0-9a-f]{16,128}|[A-Za-z0-9_-]{43}|[A-Za-z0-9_-]{86}|[a-z]{1,4}_[0-9a-z]{6,32})$/;
 /**
  * Copies of the entries for PUBLIC use with every known name hidden inside the typed text, in the payload only.
  * `snap` = pre-masked payloads saved before a key was destroyed (seq -> payload), used instead of the raw payload.
@@ -197,7 +209,8 @@ export function maskTypedEntries(entries: SignedEntry[], names: string[], snap: 
     const p0 = (snap?.[String(se.entry?.seq)] ?? se.entry?.payload) as Record<string, unknown> | undefined; if (!p0 || typeof p0 !== "object") return se;
     const fromSnap = !!snap?.[String(se.entry?.seq)]; const keepName = se.entry.type === "official_set" ? (se.entry.payload as Record<string, unknown>).name : undefined;
     const walk = (v: unknown, key = ""): unknown => {
-      if (typeof v === "string") { if (OPAQUE_KEYS.has(key) && /^[\w+/=-]{16,}$/.test(v)) return v; let o = applyRules(v, rules, TYPED_KEYS.has(key) ? hits : undefined); if (placeholder && !fromSnap && TYPED_KEYS.has(key) && key !== "note" && v.trim()) o = TYPED_PLACEHOLDER; return o; }
+      // EVERY free-text string (titles, bodies, option labels, rule titles, reasons ...) is checked, not a list of fields; only the named opaque fields (ids, hashes, signatures) are skipped, and only while the value really has that shape
+      if (typeof v === "string") { if (OPAQUE_KEYS.has(key) && ID_SHAPE.test(v)) return v; let o = applyRules(v, rules, hits); if (placeholder && !fromSnap && PLACEHOLDER_KEYS.has(key) && v.trim()) o = TYPED_PLACEHOLDER; return o; }
       if (Array.isArray(v)) return v.map((x) => walk(x, key));
       if (v && typeof v === "object") return Object.fromEntries(Object.entries(v as object).map(([k, x]) => [k, walk(x, k)]));
       return v;
@@ -214,40 +227,7 @@ export function typedSnapshot(entries: SignedEntry[], names: string[]): Record<s
 }
 
 /** The problems list of the public check, with every known name (officials and people, any letter case) hidden. */
-export const maskProblems = (list: string[], names: string[]): string[] => list.map((s) => maskNamesInText(s, names));
-
-/** The embedded-data escaping of render.ts (jsonForScript), so the re-written block reads exactly like the original kind of block. */
-const jsonForScriptTag = (o: unknown) => JSON.stringify(o).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
-
-/**
- * Hides the typed designation, authority and note of every official in the PUBLIC report page (change TOWNHALL-20261214-FIX2).
- * Three places: (1) the officials table row, (2) the "Listed <name> (<designation>)" lines of the chronology and accountability tables,
- * (3) the embedded aoa-data block (parsed, masked with the same functions as the JSON paths, written back). Empty fields stay empty.
- * This is the PUBLIC view only: it already is not the sealed file (its seal does not verify, by design, see PUBLIC_VIEW_NOTICE), and the sealed original the Organizer downloads is untouched.
- */
-export function maskOfficialFreeTextInHtml(html: string, entries: SignedEntry[], names: string[] = []): string {
-  let out = html;
-  for (const se of entries) {
-    const p = se.entry?.payload as Record<string, unknown> | undefined;
-    if (se.entry?.type !== "official_set" || !p || typeof p.name !== "string") continue;
-    const m = esc(maskName(p.name)); const des = typeof p.designation === "string" ? p.designation : "", auth = typeof p.authority === "string" ? p.authority : "", note = typeof p.note === "string" ? p.note : "";
-    const star = (v: string) => (v.trim() ? MASKED_FREE_TEXT : "");
-    const row = (d: string, a: string, n: string) => `<td>${m}</td><td>${esc(d)}</td><td>${esc(a)}${n ? "<br><small>" + esc(n) + "</small>" : ""}</td>`;
-    if (des || auth || note) out = out.split(row(des, auth, note)).join(row(star(des), star(auth), star(note)));
-    if (des.trim()) out = out.split(`Listed ${m} (${esc(des)})`).join(`Listed ${m} (${MASKED_FREE_TEXT})`);
-  }
-  const OPEN = '<script type="application/json" id="aoa-data">'; const a = out.indexOf(OPEN);
-  if (a >= 0) {
-    const b = out.indexOf("</script>", a + OPEN.length);
-    try {
-      const d = JSON.parse(out.slice(a + OPEN.length, b)) as { model?: unknown; log?: SignedEntry[] };
-      const map = officialNameMap(entries);
-      const masked = maskKnownNames({ ...d, ...(d.model ? { model: maskOfficialNamesInModel(d.model, map) } : {}), ...(Array.isArray(d.log) ? { log: maskOfficialEntries(d.log) } : {}) }, names);
-      out = out.slice(0, a + OPEN.length) + jsonForScriptTag(masked) + out.slice(b);
-    } catch { /* an unreadable block is left for the name replacement and the scan below it to deal with */ }
-  }
-  return out;
-}
+export const maskProblems = (list: string[], names: string[], hits?: Map<string, string>): string[] => { const rules = rulesFor(names); return list.map((s) => applyRules(s, rules, hits)); };
 
 /** Returns a copy of a report model with officials' names, designations, authority and notes masked (model.officials[]), and the designation in the "Listed ..." lines of the chronology and of the accountability list too. */
 export function maskOfficialNamesInModel<T>(model: T, rawNames?: Map<string, string>): T {

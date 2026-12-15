@@ -1,9 +1,18 @@
 {
-  "version": "0.3.15",
+  "version": "0.3.16",
   "date": "2026-12-15",
   "name": "Townhall",
-  "stage": "not deployed (unreleased app code; see CHANGELOG 0.3.15)",
+  "stage": "not deployed (unreleased app code; see CHANGELOG 0.3.16)",
   "notes": [
+    {
+      "version": "0.3.16",
+      "date": "2026-12-15",
+      "title": "Names hidden everywhere on public pages",
+      "items": [
+        "A known name is hidden in every title, text and label on the public page, data and PDF, also when typed after the person was erased.",
+        "The privacy page now says who can read contact details."
+      ]
+    },
     {
       "version": "0.3.15",
       "date": "2026-12-15",

@@ -1,10 +1,15 @@
 {
   "product": "Townhall Records (Meetings and Elections for AOA, RWA and HOA societies)",
-  "version": "0.3.15",
+  "version": "0.3.16",
   "releasedAt": "2026-12-15",
   "releasedAtIST": "2026-12-15 IST (build date; not deployed; deploy date set when deployed)",
   "commit": "unverified until merge",
   "changes": [
+    {
+      "version": "0.3.16",
+      "releasedAt": "2026-12-15",
+      "notes": "Round 6 (PATCH): known names are hidden in EVERY free-text string on the public paths (titles, bodies, option labels, rule titles, event title and venue), also when typed after the person was erased; name parts alone, any order, joined and look-alike forms; privacy text corrected. Not deployed."
+    },
     {
       "version": "0.3.15",
       "releasedAt": "2026-12-15",
