@@ -24,8 +24,8 @@ describe("committee, officers and observers", () => {
     expect((await h.call("POST", url, { group: "nonsense", name: "X Y" }, e.org)).status).toBe(400); expect((await h.call("POST", url, { group: "observer", name: "X" }, e.org)).status).toBe(400);
     await ok(h.call("POST", url, { id: a.body.id, group: "committee", groupLabel: "Election Conduct Committee 2026", name: "Meera Iyer", designation: "Convenor", authority: "Elected at the 2025 AGM, resolution 7" }, e.org));
     await ok(h.call("POST", url, { id: b.body.id, remove: true }, e.org));
-    const model = (await h.call("GET", `/api/events/${e.eid}`)).body.model; expect(model.officials.map((o: any) => o.name)).toEqual(["Mee****** Iye******", "Ani****** Kum******", "P****** R****** C******"]); expect(model.officials[0].designation).toBe("Convenor"); expect(model.officials.every((o: any) => o.beforeStart)).toBe(true);
-    const page = (await h.call("GET", `/api/r/${e.eid}`)).text; expect(page).toContain("Election Conduct Committee 2026"); expect(page).toContain("Deputed by the Registrar"); expect(page).toContain("Signature");
+    const model = (await h.call("GET", `/api/events/${e.eid}`)).body.model; expect(model.officials.map((o: any) => o.name)).toEqual(["Mee****** Iye******", "Ani****** Kum******", "P****** R****** C******"]); expect(model.officials[0].designation).toBe("******"); /* FIX2: the anonymous route hides the typed designation */ expect(model.officials.every((o: any) => o.beforeStart)).toBe(true);
+    const page = (await h.call("GET", `/api/r/${e.eid}`)).text; expect(page).toContain("Election Conduct Committee 2026"); expect(page).not.toContain("Deputed by the Registrar"); /* FIX2: typed authority is hidden on the public page */ expect(page).toContain("Signature");
     expect((await h.call("POST", url, { group: "observer", name: "Late Entry" })).status).toBeGreaterThanOrEqual(401);
   });
   test("their attendance is marked by the monitor; it is cleared when the meeting is postponed; none can be added after the start", async () => {

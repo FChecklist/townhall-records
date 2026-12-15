@@ -150,7 +150,7 @@ describe("the final report as a PDF for the Returning Officer", () => {
     expect(new TextDecoder("latin1").decode(r1.bytes.slice(0, 8))).toBe("%PDF-1.4");
     const t = text(r1.bytes);
     for (const needle of ["Returning Officer / Presiding Officer - signature", e.eid, "Appendix A. Complete log", "Ticked (yes)", "Green Park Apartments", "Election"]) expect(t).toContain(needle);
-    const rep = await h.call("GET", `/api/r/${e.eid}`); expect(t).not.toContain(extractSeal(rep.text)!.fileSha256); // 0.3.9: the public PDF is the masked public view and prints no sealed-file digest
+    const rep = { text: (h.raw.query("SELECT html FROM reports WHERE event_id=?").get(e.eid) as any).html as string }; /* the sealed file is read from storage: the public page no longer carries the seal block */ expect(t).not.toContain(extractSeal(rep.text)!.fileSha256); // 0.3.9: the public PDF is the masked public view and prints no sealed-file digest
     const found = scanForTest(t, { ignoreStrings: ["REG/2020/118", ...STAFF_PUBLIC], forbidden: PRIVATE }); expect(found.map((f) => f.kind + ":" + f.sample)).toEqual([]);
   });
   test("the publish step answers with the report and the PDF; the Organizer is emailed the PDF automatically", async () => {

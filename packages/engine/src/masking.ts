@@ -1,4 +1,4 @@
-// Masking of personal data (Amendment A6) and the scanner that proves no complete email or phone number is left in public output.
+// Masking of personal data (Amendment A6) and a best-effort backstop scanner that catches the common ways a complete email or phone number could reach public output. It is NOT a proof: the real protection is masking at the source (see docs/KNOWN_ISSUES.md).
 const stars = (n: number) => "*".repeat(Math.max(1, n));
 
 /** The owner's rules for what anyone but the Organizer/Hosts may see. The number of stars never depends on the real length, so the length leaks nothing. */

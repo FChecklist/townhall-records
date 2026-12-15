@@ -6,16 +6,16 @@ import {
   type Bytes, BRAND, journeyFor, OFFICIAL_GROUPS, OFFICIAL_GROUP_IDS, OUTCOMES, REASON_CODES, REASON_IDS, postponeQuote, anyOfficer, ROLE_LIMITS, roleCounts, appointProblem, missingChecks, geoFlags, buildRollTemplateXlsx, readPdfTable, parseRollTable, diffRoll, type SheetFlat, HANDSHAKE_MAX_TRIES, HANDSHAKE_TTL_MS, codeHash, openLink, voterConfirm, monitorConfirm, type Handshake, hmacHex, newSerial, paperToken, parsePaperToken, paperLayout, renderPaperSvg, LANGUAGES, coverage, dictionary, isLang, playbook,
   defaultSchedule, validateSchedule, type Schedule, TERMS_VERSION, TERMS_TEXT, termsSha256, priceFor, isCountry, formatPrice, renderReportPdf, pdfSha256, extractSeal, normalizeBallotDesign, defaultBallotDesign, ballotInstruction, type Actor,
   CUSTOM_WORLD_PACK, OPTIONS, PARAMS, RuleError, aesDecrypt, aesEncrypt, applyRecommended, b64url, buildReportModel, canAmendPoint, canChangeRoll, canChangeRule, canDo, canVote, cloneTemplate,
-  deriveKey32, ATTENDANCE_CHECKS, flatProblem, cleanSchedule, scanPublic, effectiveWeight, extractData, fromB64url, issuePasscode, loadAllPacks, maskEmail, maskName, maskPhone, newRuleSet, parseMajority, progressOf, proxyAllowed, randomHex, renderReportHtml,
+  deriveKey32, replayLog, ATTENDANCE_CHECKS, flatProblem, cleanSchedule, scanPublic, effectiveWeight, extractData, fromB64url, issuePasscode, loadAllPacks, maskEmail, maskName, maskPhone, newRuleSet, parseMajority, progressOf, proxyAllowed, randomHex, renderReportHtml,
   sealReport, setOption, validateBallot, canonical, verifyReportHtml, verifyEmbedded, validateParam, verifyPasscode, LOGIN_TTL_MS, sha256Hex, type EnginePack, type EventState, type PointDef, type RuleSet, type Json, type Role,
 } from "../../../packages/engine/src";import { agendaPayload, openPointPayload, receiptOf, resultPayload, sealBoxPayload, type BoxBallot } from "../../../packages/engine/src/commands";
 import { verifyChain } from "../../../packages/engine/src";
-import { maskOfficialEntries, officialNames, maskOfficialNamesInHtml, maskOfficialNamesInModel, PUBLIC_OFFICIAL_NOTICE, PUBLIC_VIEW_NOTICE, sameSecret } from "./public-mask";
+import { maskOfficialEntries, officialNames, maskOfficialNamesInHtml, maskOfficialNamesInModel, officialNameMap, maskTypedEntries, typedSnapshot, maskProblems, indexEntriesFor, ngramKeys, PUBLIC_OFFICIAL_NOTICE, PUBLIC_VIEW_NOTICE, sameSecret } from "./public-mask";
 import { paperFlatOk } from "../../../packages/engine/src/paper";
 import { alertOwner, centralConfigured, centralOrder, centralVerify, handleRazorpayWebhook, ownerLedger, pushSiteSummary, recordAttempt, hmacHex as payHmac, same as paySame } from "./payments";
 import {
   ApiError, D1PasscodeStore, Tx, missingSecrets, mailConfigured, reserveAttempt, reserveSliding, refundAttempt, bump, type AttemptToken, actorOf, checkTurnstile, createSession, err, int, json, loadEntries, mailLimit, mailQuotaLeft, mailsToday, newId, optStr, pepperHash, publicKey, rateLimit, readBody, requireSession,
-  sendMail, str, email as emailOf, type Ctx, type D1Stmt, type Env,
+  sendMail, str, email as emailOf, type Ctx, type D1Stmt, type Env, normaliseEmailForReuse,
 } from "./core";
 
 export const PACKS: Map<string, EnginePack> = loadAllPacks(rulePacks, [], extraPacks);
@@ -54,10 +54,48 @@ async function subjectKey(c: Ctx, eid: string, ref: string, create: boolean, evK
   await c.db.prepare("INSERT OR IGNORE INTO subject_keys(event_id,ref,wrapped_key,created_ms,destroyed_ms) VALUES(?,?,?,?,NULL)").bind(eid, ref, await aesEncrypt(ek!, b64url(k), eid + "|subj|" + ref), c.now).run();
   return subjectKey(c, eid, ref, false, ek!); // read back what is really stored (another request may have won the race)
 }
+/** Keys already claimed by the request being served (so a roll import may add one address for several flats). */
+const sameRequest = new WeakMap<object, Set<string>>();
+/** The hashed name index (owner decision, FIX6): for every person a set of one-way KEYED fingerprints (HMAC with the server secret PEPPER, one salt per event) of the folded name, its orders and its parts of 3+ letters, each with the
+ *  masked form to show. It is NOT under the subject key, so erasing the person or shredding the event does not remove it: that is the point, a name typed LATER can still be hidden. It stays for the life of the event (nothing deletes an event today). */
+const nameIdxKeys = new Map<string, Promise<CryptoKey>>(); // the imported HMAC key, once per server secret (importing it for every word would be slow)
+async function nameIndexKey(c: Ctx, eid: string, key: string): Promise<string> {
+  // a real HMAC-SHA-256 under the server secret PEPPER; the event id is part of the message (a per-event salt). Not under any subject key.
+  let k = nameIdxKeys.get(c.env.PEPPER); if (!k) { k = crypto.subtle.importKey("raw", new TextEncoder().encode(c.env.PEPPER), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]); nameIdxKeys.set(c.env.PEPPER, k); }
+  const sig = new Uint8Array(await crypto.subtle.sign("HMAC", await k, new TextEncoder().encode("aoa-rwa/name-idx/v1|" + eid + "|" + key)));
+  return "nameidx:" + eid + ":" + Array.from(sig.slice(0, 16), (x) => x.toString(16).padStart(2, "0")).join("");
+}
+async function indexNameStmts(c: Ctx, eid: string, name: string): Promise<D1Stmt[]> {
+  const out: D1Stmt[] = []; for (const [k, masked] of indexEntriesFor(name)) out.push(c.db.prepare("INSERT OR IGNORE INTO kv_state(k,v) VALUES(?,?)").bind(await nameIndexKey(c, eid, k), masked)); return out;
+}
+async function indexNames(c: Ctx, eid: string, names: string[]): Promise<void> { for (const n of names) for (const s of await indexNameStmts(c, eid, n)) await s.run(); }
+/** every word-run (1 to 6 words, joined) of EVERY free-text string in the entries that the index knows -> its masked form; `any` = the event has an index at all */
+async function indexHits(c: Ctx, eid: string, entries: Array<{ entry: { payload: unknown } }>): Promise<{ hits: Map<string, string>; any: boolean }> {
+  const rows = (await c.db.prepare("SELECT k, v FROM kv_state WHERE k LIKE ?").bind("nameidx:" + eid + ":%").all<{ k: string; v: string }>()).results; const hits = new Map<string, string>(); if (!rows.length) return { hits, any: false };
+  const known = new Map(rows.map((r) => [r.k, r.v])); const cands = new Set<string>();
+  const walk = (v: unknown): void => { if (typeof v === "string") { for (const k of ngramKeys(v)) cands.add(k); } else if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === "object") for (const x of Object.values(v as object)) walk(x); };
+  for (const e of entries) walk(e.entry.payload);
+  const list = [...cands]; const keys = await Promise.all(list.map((k) => nameIndexKey(c, eid, k))); list.forEach((k, i) => { const m = known.get(keys[i]!); if (m) hits.set(k, m); });
+  return { hits, any: true };
+}
 async function personStmts(c: Ctx, eid: string, pid: string, p: Contact, flatNo: string | null, key: Bytes): Promise<D1Stmt[]> {
   const sk = (await subjectKey(c, eid, "p:" + pid, true, key))!; const ct = await aesEncrypt(sk, JSON.stringify(p), eid + "|" + pid);
   const idx = p.email ? await pepperHash(c.env, "email:" + eid, p.email) : "";
-  return [
+  // Why (change FIX3): the sign-in guess budget and the staff-reset cap belong to a person id, so the same inbox must not get a NEW id (a fresh budget) within 24 hours of being added.
+  // Every creator of a person goes through here (people, holders, roll import, clone, event creation). Two parts: the exact-address hash that private_contacts already holds, and a marker keyed on the NORMALISED address
+  // (so name+1@ and dotted Gmail forms are the same inbox). The marker lives in kv_state and is written in the same commit as the person. Several persons with one address inside ONE request (a roll import) are allowed.
+  const extra: D1Stmt[] = [];
+  if (p.email) {
+    const mk = "recent-contact:" + eid + ":" + (await pepperHash(c.env, "email-norm:" + eid, normaliseEmailForReuse(p.email))); const seen = (sameRequest.get(c) ?? new Set<string>());
+    if (!seen.has(mk)) {
+      const since = c.now - 24 * 3600_000; const marker = await kvGet(c, mk);
+      const exact = await c.db.prepare("SELECT 1 x FROM private_contacts WHERE event_id=? AND email_idx=? AND created_ms>?").bind(eid, idx, since).first();
+      if (exact || (marker && Number(marker) > since)) throw err(409, "contact_recent", "That email address was added to this event in the last 24 hours. Give the role to the person already added, or try again later.");
+    }
+    seen.add(mk); sameRequest.set(c, seen); extra.push(c.db.prepare("INSERT INTO kv_state(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").bind(mk, String(c.now)));
+  }
+  return [...extra,
+    ...(p.name ? await indexNameStmts(c, eid, p.name) : []), // the one-way name index is written in the same commit as the person
     c.db.prepare("INSERT INTO people(id,event_id,masked_name,masked_email,masked_phone,flat_no,created_ms) VALUES(?,?,?,?,?,?,?)").bind(pid, eid, maskName(p.name), p.email ? maskEmail(p.email) : "", p.phone ? maskPhone(p.phone) : "", flatNo, c.now),
     c.db.prepare("INSERT INTO private_contacts(person_id,event_id,ct,email_idx,created_ms) VALUES(?,?,?,?,?)").bind(pid, eid, ct, idx, c.now),
   ];
@@ -65,6 +103,36 @@ async function personStmts(c: Ctx, eid: string, pid: string, p: Contact, flatNo:
 /** null when that person was erased. Contacts written before per-person keys existed still open with the event key. */
 async function openContact(c: Ctx, eid: string, pid: string, ct: string): Promise<Contact | null> {
   try { const sk = await subjectKey(c, eid, "p:" + pid, false); return JSON.parse(await aesDecrypt(sk ?? (await eventKey(c, eid)), ct, eid + "|" + pid)); } catch (e) { if (e instanceof ApiError && e.status === 410) return null; throw e; }
+}
+/** Every name that must not show in full inside typed public text (labels, group labels, reasons): the officials' names in the log plus the names of the people of the event (decrypted here, never returned).
+ *  An erased person is skipped (openContact answers null for them); any OTHER failure is not swallowed: the request fails (fail closed) instead of showing text unmasked.
+ *  Once the event key is destroyed nothing can be decrypted; the pre-masked snapshot saved before that moment (saveTypedSnapshot) covers the people then.
+ *  Cost: one small AES-GCM open per person of the event per public request (a society of a few hundred people is tens of milliseconds, not measured on the free plan); not cached on purpose, so an erased name never lingers in memory. */
+async function publicNames(c: Ctx, eid: string, entries: Array<{ entry: { type: string; payload: unknown } }>): Promise<string[]> {
+  const out = new Set<string>(officialNames(entries as any));
+  const ek = await c.db.prepare("SELECT destroyed_ms FROM event_keys WHERE event_id=?").bind(eid).first<{ destroyed_ms: number | null }>();
+  if (ek?.destroyed_ms) return [...out];
+  for (const r of (await c.db.prepare("SELECT person_id, ct FROM private_contacts WHERE event_id=?").bind(eid).all<{ person_id: string; ct: string }>()).results) { const o = await openContact(c, eid, r.person_id, r.ct); if (o?.name && o.name.trim().length >= 2) out.add(o.name.trim()); }
+  return [...out];
+}
+/** Pre-masked copies of the typed text, saved BEFORE a key is destroyed (person erase, whole-event shred, retention sweep): masked text only, so public paths never depend on a key that can be destroyed. */
+async function saveTypedSnapshot(c: Ctx, eid: string, entries: Array<any>, namesBefore: string[]): Promise<void> {
+  const old = await kvGet(c, "pubsnap:" + eid); const prev: Record<string, unknown> = old ? JSON.parse(old) : {};
+  // an earlier snapshot (taken when other names were still readable) is the starting point, so a later one can only hide MORE, never put a name back
+  const start = entries.map((se) => (prev[String(se.entry.seq)] ? { ...se, entry: { ...se.entry, payload: prev[String(se.entry.seq)] } } : se));
+  const merged = { ...prev, ...typedSnapshot(start, namesBefore) };
+  await kvSet(c, "pubsnap:" + eid, JSON.stringify(merged));
+}
+/** What the public reads of an event are built from: the log with every known name hidden inside the typed text, the model replayed from THAT log (so labels, reasons and group labels in the model are masked too), and the public log. `limit` = only the first N entries (the sealed report's length). */
+async function publicBundle(c: Ctx, tx: Tx, limit?: number) {
+  const base = limit ? tx.entries.slice(0, limit) : tx.entries;
+  const names = await publicNames(c, tx.eid, tx.entries);
+  const sn = await kvGet(c, "pubsnap:" + tx.eid); const snap = sn ? JSON.parse(sn) : null;
+  const erased = !!(await c.db.prepare("SELECT 1 x FROM event_keys WHERE event_id=? AND destroyed_ms IS NOT NULL UNION ALL SELECT 1 FROM subject_keys WHERE event_id=? AND ref LIKE 'p:%' AND destroyed_ms IS NOT NULL LIMIT 1").bind(tx.eid, tx.eid).first());
+  const ih = await indexHits(c, tx.eid, base); const typed = maskTypedEntries(base, names, snap, erased && !snap && !ih.any, ih.hits); // erased with no snapshot (events erased before this release): typed text is replaced, not shown
+  const st = await replayLog(typed);
+  const model = maskOfficialNamesInModel(buildReportModel(st), officialNameMap(base));
+  return { model, st, typed, log: maskOfficialEntries(typed), names };
 }
 async function contactOf(c: Ctx, eid: string, pid: string): Promise<Contact> {
   const r = await c.db.prepare("SELECT ct FROM private_contacts WHERE person_id=? AND event_id=?").bind(pid, eid).first<{ ct: string }>();
@@ -155,17 +223,21 @@ route("GET", "/api/packs", async () => json([...PACKS.values()].map((p) => ({ id
 route("GET", "/api/packs/:id", async (c, m) => json(needPack(m[1])));
 
 route("GET", "/api/events/:id", async (c, m) => {
-  const st = await (await Tx.load(c, m[1]!)).st();
-  return json({ model: buildReportModel(st), progress: progressOf(st) });
+  const tx = await Tx.load(c, m[1]!); const st = await tx.st();
+  // FIX2: this anonymous route masked nothing in the officials fields before; the name is already masked by the model, the designation, authority, note and the "Listed ..." lines are masked here.
+  // FIX4: group labels, person labels and typed reasons also hide the known names typed inside them.
+  return json({ model: (await publicBundle(c, tx)).model, progress: progressOf(st) }); // FIX5: replayed from the log with known names hidden inside typed text (labels, group labels, reasons)
 });
 route("GET", "/api/events/:id/log", async (c, m) => {
   const e = await loadEntries(c.db, m[1]!); if (!e.length) throw err(404, "no_event", "No such event.");
   // 0.3.9 (DEC-P06-001, option A): officials' names are masked on output; the stored chain is unchanged.
-  return json({ head: { seq: e.length, hash: e.at(-1)!.hash }, entries: maskOfficialEntries(e), notice: PUBLIC_OFFICIAL_NOTICE, ...(await publicKey(c.env)) });
+  return json({ head: { seq: e.length, hash: e.at(-1)!.hash }, entries: (await publicBundle(c, await Tx.load(c, m[1]!))).log, notice: PUBLIC_OFFICIAL_NOTICE, ...(await publicKey(c.env)) }); // FIX5: typed text masked, from the pre-masked snapshot once a key was destroyed
 });
 route("GET", "/api/events/:id/template", async (c, m) => {
-  const t = cloneTemplate(await (await Tx.load(c, m[1]!)).st(), { cloneIsVerifiedOrganizerOfSource: false });
-  // DEC-P06-001: the public template shows masked official names. The Organizer's own clone path keeps the real names.
+  const pb = await publicBundle(c, await Tx.load(c, m[1]!)); // labels come from the replay of the masked log
+  const t = cloneTemplate(pb.st, { cloneIsVerifiedOrganizerOfSource: false });
+  // DEC-P06-001: officials are copied into a template only for the verified Organizer or Host of the source event (clone.ts), so this anonymous read gets none; the map only masks names if that ever changes.
+
   return json({ ...t, officials: t.officials.map((o) => ({ ...o, name: maskName(o.name) })) });
 });
 route("GET", "/api/events/:id/receipts/:pid", async (c, m) => {
@@ -175,16 +247,15 @@ route("GET", "/api/events/:id/receipts/:pid", async (c, m) => {
   return json(q ? { found: seal.receipts.includes(q) } : { receipts: seal.receipts, digest: seal.digest });
 });
 
-async function pageFor(c: Ctx, eid: string): Promise<{ html: string; sealed: boolean }> {
-  const rep = await c.db.prepare("SELECT html FROM reports WHERE event_id=? ORDER BY rev DESC LIMIT 1").bind(eid).first<{ html: string }>();
-  if (rep) return { html: rep.html, sealed: true };
-  const tx = await Tx.load(c, eid); const pk = await publicKey(c.env);
-  return { html: renderReportHtml(buildReportModel(await tx.st()), tx.entries, pk.publicKey, pk.kid), sealed: false };
-}
 route("GET", "/api/r/:id", async (c, m) => {
-  const { html: rawHtml } = await pageFor(c, m[1]!);
-  // 0.3.9: every raw official name in the page (including the embedded aoa-data) is replaced by its masked form.
-  const html = maskOfficialNamesInHtml(rawHtml, officialNames((await Tx.load(c, m[1]!)).entries));
+  // FIX5: the public page is rendered from the masked replay of the log (the sealed report's length when one exists), never from the stored sealed file, so labels, group labels and reasons are masked
+  // from the pre-masked copy even after a key was destroyed. It has no seal block, as before it was not the sealed file. The sealed original stays available to the Organizer, byte for byte.
+  const tx = await Tx.load(c, m[1]!); const rep = await c.db.prepare("SELECT html FROM reports WHERE event_id=? ORDER BY rev DESC LIMIT 1").bind(tx.eid).first<{ html: string }>();
+  const pk = await publicKey(c.env); const pb = await publicBundle(c, tx, rep ? extractData(rep.html)?.log.length : undefined);
+  // This public copy carries no seal, so the in-page "Verify" cannot work here: the button is hidden and the page says plainly where the record is checked instead of showing an internal error.
+  const html = maskOfficialNamesInHtml(renderReportHtml(pb.model, pb.log, pk.publicKey, pk.kid), officialNames(tx.entries))
+    .replace('<button class="noprint" id="vbtn" type="button"', '<span class="fine" data-testid="public-copy-check">This public copy has no seal, so it cannot be checked inside the page. To check the record, type the event code on the verify page.</span> <button class="noprint" id="vbtn" type="button" hidden')
+    .replace('<span id="verify-out" role="status">Not checked yet.</span>', '<span id="verify-out" role="status"></span>');
   const dl = c.url.searchParams.get("download") === "1";
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "content-disposition": `${dl ? "attachment" : "inline"}; filename="aoa-rwa-${m[1]!.slice(0, 8)}-public-view.html"`, "x-townhall-view": "public-masked", "x-content-type-options": "nosniff", "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:" } });
 });
@@ -196,8 +267,7 @@ route("GET", "/api/r/:id/head", async (c, m) => {
 });
 /** 0.3.9 (coordinator, 13 Dec 2026): the public check runs on the SERVER over the raw stored chain and the sealed file. Only the result and masked text leave; names, raw log and sealed digest stay inside. */
 route("GET", "/api/r/:id/check", async (c, m) => {
-  const eid = m[1]!; const tx = await Tx.load(c, eid); const pk = await publicKey(c.env); const names = officialNames(tx.entries);
-  const scrub = (s: string) => names.reduce((acc, n) => acc.split(n).join(maskName(n)), s);
+  const eid = m[1]!; const tx = await Tx.load(c, eid); const pk = await publicKey(c.env); const names = await publicNames(c, eid, tx.entries);
   const rep = await c.db.prepare("SELECT html FROM reports WHERE event_id=? ORDER BY rev DESC LIMIT 1").bind(eid).first<{ html: string }>();
   const model = buildReportModel(await tx.st());
   let afterSeal = 0; let ok: boolean, problems: string[], seal: boolean | null = null, chain: boolean, replayOk: boolean, keyMatches: boolean | null = null;
@@ -210,7 +280,8 @@ route("GET", "/api/r/:id/check", async (c, m) => {
   }
   else { const v = await verifyEmbedded({ model, log: tx.entries, publicKey: pk.publicKey, kid: pk.kid }); ok = v.ok; problems = v.problems; chain = !v.problems.some((p) => /log chain/.test(p)); replayOk = !v.problems.some((p) => /replay|displayed figures/.test(p)); }
   const ts = tx.entries.map((e) => e.entry.ts);
-  return json({ ok, problems: problems.map(scrub), seal, chain, model: replayOk, keyMatches, live: !rep, afterSeal, entries: tx.entries.length, firstTs: ts[0] ?? null, lastTs: ts.at(-1) ?? null, kid: pk.kid, head: { seq: tx.entries.length, hash: tx.entries.at(-1)!.hash }, officialsMasked: names.length > 0, notice: PUBLIC_OFFICIAL_NOTICE, viewNotice: PUBLIC_VIEW_NOTICE });
+  return json({ ok, problems: maskProblems(problems, names, (await indexHits(c, eid, [{ entry: { payload: { problems } } }])).hits), // officials, people and indexed (erased) names, any letter case
+   seal, chain, model: replayOk, keyMatches, live: !rep, afterSeal, entries: tx.entries.length, firstTs: ts[0] ?? null, lastTs: ts.at(-1) ?? null, kid: pk.kid, head: { seq: tx.entries.length, hash: tx.entries.at(-1)!.hash }, officialsMasked: names.length > 0, notice: PUBLIC_OFFICIAL_NOTICE, viewNotice: PUBLIC_VIEW_NOTICE });
 });
 /** 0.3.9: the SEALED file, byte for byte as published, for the signed-in Organizer (or anyone who may edit the setup). This is the file whose seal verifies. */
 route("GET", "/api/events/:id/report/original", async (c, m) => {
@@ -219,7 +290,7 @@ route("GET", "/api/events/:id/report/original", async (c, m) => {
   if (!rep) throw err(409, "not_published", "The report is published when the event closes.");
   return new Response(rep.html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "content-disposition": `attachment; filename="aoa-rwa-${tx.eid.slice(0, 8)}-report.html"`, "x-townhall-view": "sealed-original", "x-content-type-options": "nosniff", "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:" } });
 });
-route("GET", "/api/r/:id/data", async (c, m) => { const tx = await Tx.load(c, m[1]!); const pk = await publicKey(c.env); return json({ model: maskOfficialNamesInModel(buildReportModel(await tx.st())), log: maskOfficialEntries(tx.entries), notice: PUBLIC_OFFICIAL_NOTICE, ...pk }); });
+route("GET", "/api/r/:id/data", async (c, m) => { const tx = await Tx.load(c, m[1]!); const pk = await publicKey(c.env); const pb = await publicBundle(c, tx); return json({ model: pb.model, log: pb.log, notice: PUBLIC_OFFICIAL_NOTICE, ...pk }); });
 
 // ------------------------------------------------------------------------------------------------ create event (and clone)
 route("POST", "/api/events", async (c) => {
@@ -233,7 +304,7 @@ route("POST", "/api/events", async (c) => {
   const org = { name: str(o.name, "organizer name", 2, 80), email: emailOf(o.email), phone: optStr(o.phone, "phone", 20) };
   await rateLimit(c, "create-addr", await pepperHash(c.env, "create-addr", org.email), Math.max(1, parseInt(c.env.CREATE_PER_ADDRESS ?? "3", 10) || 3), 86400); // at most 3 events a day for one organizer address: nobody can use event creation to mail an address again and again
 
-  // clone source (anyone may clone a public event; the private roll only for its verified Organizer)
+  // clone source (anyone may clone a public event; the private roll only for its verified Organizer or Host: isSrcOrg below also admits the "host" role)
   let tpl: ReturnType<typeof cloneTemplate> | null = null; let srcTx: Tx | null = null; let isSrcOrg = false;
   if (b.cloneFrom) {
     srcTx = await Tx.load(c, String(b.cloneFrom)); const sst = await srcTx.st();
@@ -885,11 +956,15 @@ route("POST", "/api/events/:id/privacy/requests/:rid/resolve", async (c, m) => {
 /** Erase ONE person (their contact) and/or ONE flat's attendee data (photos and the name written at check-in). Organizer only; also after the event is over. The public record is unchanged. */
 route("POST", "/api/events/:id/privacy/erase", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "erase_data"); const st = await tx.st(); const reason = publicReason(c.body.reason); const refs: string[] = [];
+  const namesBefore = await publicNames(c, tx.eid, tx.entries); // taken while the keys still open: the pre-masked copy of the typed text is saved from these
   if (typeof c.body.personId === "string") { if (!(await c.db.prepare("SELECT 1 x FROM people WHERE id=? AND event_id=?").bind(c.body.personId, tx.eid).first())) throw err(404, "no_person", "No such person."); refs.push("p:" + c.body.personId); }
   if (typeof c.body.flatNo === "string") refs.push("f:" + flatStr(c.body.flatNo, "flatNo")); if (!refs.length) throw err(400, "nothing", "Say personId and/or flatNo.");
-  for (const ref of refs) await c.db.prepare("INSERT INTO subject_keys(event_id,ref,wrapped_key,created_ms,destroyed_ms) VALUES(?,?,NULL,?,?) ON CONFLICT(event_id,ref) DO UPDATE SET wrapped_key=NULL, destroyed_ms=excluded.destroyed_ms").bind(tx.eid, ref, c.now, c.now).run();
-  for (const ref of refs) if (ref.startsWith("f:")) await c.db.prepare("UPDATE handshakes SET attendee_name='', voter_token=NULL WHERE event_id=? AND flat_no=?").bind(tx.eid, ref.slice(2)).run(); /* the handshake name and hand-over token are sealed under the handshake key, not the flat key: erasing the flat clears them too */
-  await tx.add("person_erased", ENTRY_ACTOR(st, pid), { refs, reason } as any); await tx.commit(); return json({ ok: true, erased: refs, note: [refs.some((r) => r.startsWith("p:")) ? ERASE_PERSON : "", refs.some((r) => r.startsWith("f:")) ? ERASE_FLAT : ""].filter(Boolean).join(" ") + " Only the Organizer can erase private details." });
+  await indexNames(c, tx.eid, namesBefore); await saveTypedSnapshot(c, tx.eid, tx.entries, namesBefore); // BEFORE any key is destroyed: name index and pre-masked snapshot are in place first, so a failure after this point cannot expose a name
+  // ONE batch with the log entry (atomicity): the keys are destroyed in the same commit that writes the "person_erased" entry, so a failure cannot leave a destroyed key without its entry (the name index and the snapshot above are already in place).
+  const destroy: D1Stmt[] = [];
+  for (const ref of refs) destroy.push(c.db.prepare("INSERT INTO subject_keys(event_id,ref,wrapped_key,created_ms,destroyed_ms) VALUES(?,?,NULL,?,?) ON CONFLICT(event_id,ref) DO UPDATE SET wrapped_key=NULL, destroyed_ms=excluded.destroyed_ms").bind(tx.eid, ref, c.now, c.now));
+  for (const ref of refs) if (ref.startsWith("f:")) destroy.push(c.db.prepare("UPDATE handshakes SET attendee_name='', voter_token=NULL WHERE event_id=? AND flat_no=?").bind(tx.eid, ref.slice(2))); /* the handshake name and hand-over token are sealed under the handshake key, not the flat key: erasing the flat clears them too */
+  await tx.add("person_erased", ENTRY_ACTOR(st, pid), { refs, reason } as any); await tx.commit(destroy); await saveTypedSnapshot(c, tx.eid, tx.entries, namesBefore); return json({ ok: true, erased: refs, note: [refs.some((r) => r.startsWith("p:")) ? ERASE_PERSON : "", refs.some((r) => r.startsWith("f:")) ? ERASE_FLAT : ""].filter(Boolean).join(" ") + " The reason you typed is published in the public record. Only the Organizer can erase private details." });
 });
 /** The WORKING view: while an Attendance Monitor is checking a person in, they see that person's name in full to compare with the ID; the moment the flat is marked present it is hidden again. Every look is logged. */
 route("GET", "/api/events/:id/verify/:flat", async (c, m) => {
@@ -1088,15 +1163,18 @@ route("GET", "/api/events/:id/contacts", async (c, m) => {
 route("GET", "/api/events/:id/audit", async (c, m) => {
   const { tx } = await staff(c, m[1]!, "read_contacts"); return json({ note: "IP addresses are shortened here and the device code is shortened. The full values are released only on a lawful request.", rows: await readAudit(c, tx.eid, false) });
 });
-/** One short, generic statement of what an erasure does and does not remove (owner decision, 14 Dec 2026). The exact technical list is only in the CHANGELOG owner items and docs/KNOWN_ISSUES.md. */
-const ERASE_REST = "It does not remove: the signed public record (which contains flat numbers, masked names and, for an erasure, the reason typed), masked names, emails and phone numbers shown in the people list, payment records (also held by IT Services and Razorpay), audit and security records that carry one-way lookup codes, sign-in sessions, or mail already sent. Where a person's reason is typed it becomes part of the public record.";
-const ERASE_EVENT = "Erasing destroys the key to the private details held for this event (contacts, check-in names and photos, private evidence). " + ERASE_REST;
-const ERASE_PERSON = "Erasing destroys the key to the private details held for this person (contact details). " + ERASE_REST;
-const ERASE_FLAT = "Erasing destroys the key to the private details held for this flat (check-in names and photos, private evidence). " + ERASE_REST;
+/** One short, generic statement of what an erasure does and does not remove (owner decision: one generic statement, not an itemised list). The exact technical list is only in docs/KNOWN_ISSUES.md.
+ *  Plain English: the key is destroyed so the app cannot read the private details; some records stay by design. Official names are stored in the signed log and are only masked when shown (DEC-P06-001), so this text must not say the public record holds "masked names". */
+const ERASE_REST = "Some records are kept by design and are not removed by an erasure, such as the signed public record, payment records and security logs. Ask the Grievance Officer for the exact list. A one-way fingerprint of each name is kept for the life of the event, so the name can still be hidden if someone types it later.";
+const ERASE_EVENT = "Erasing destroys the key to the private details held for this event, so the app can no longer read them. " + ERASE_REST;
+const ERASE_PERSON = "Erasing destroys the key to the contact details held for this person (email and phone), so the app can no longer read them. Their check-in name and photo stay readable until their flat or the whole event is erased. " + ERASE_REST; // scoped: a person erase destroys only the p:<pid> key
+const ERASE_FLAT = "Erasing destroys the key to the check-in names and photos held for this flat, so the app can no longer read them. " + ERASE_REST; // scoped: a flat erase destroys only the f:<flat> key
 route("POST", "/api/events/:id/crypto-shred", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "erase_data"); const st = await tx.st(); // organizer only, also after the event closed
+  const namesBefore = await publicNames(c, tx.eid, tx.entries); await indexNames(c, tx.eid, namesBefore); await saveTypedSnapshot(c, tx.eid, tx.entries, namesBefore); // before the key is destroyed
   await tx.add("key_destroyed", ENTRY_ACTOR(st, pid), { by: pid });
   await tx.commit([c.db.prepare("UPDATE event_keys SET wrapped_key=NULL, destroyed_ms=? WHERE event_id=?").bind(c.now, tx.eid), c.db.prepare("UPDATE handshakes SET mobile_fp=NULL, mobile_masked=NULL, attendee_name='', voter_token=NULL, device_hash=NULL, ua_hash=NULL, ip_hash=NULL, browser_hash=NULL WHERE event_id=?").bind(tx.eid)]); /* audit AQ: the keyed hash of the phone number, the masked number, the sealed name and the device hashes of the handshakes are cleared with the key */
+  await saveTypedSnapshot(c, tx.eid, tx.entries, namesBefore);
   return json({ ok: true, note: "Private details are kept until the Organizer erases them. " + ERASE_EVENT + " Only the Organizer can erase private details." });
 });
 
@@ -1291,8 +1369,8 @@ route("POST", "/api/internal/tick", async (c) => {
       const tx = await Tx.load(c, r.event_id); const st = await tx.st(); const pub = st.closedInfo?.ts ?? 0; const params = st.rules?.params ?? {};
       const days = Math.max((params["privacy.retentionDays"] as number | null) ?? 365, (((params["retention.years"] as number | null) ?? 0) * 365));
       if (!pub || c.now < pub + days * 86_400_000) continue;
-      c.eventId = r.event_id; await tx.add("key_destroyed", { system: true }, { auto: true, reason: `automatic erasure after ${days} days (switched on by the deployment)` } as any);
-      await tx.commit([c.db.prepare("UPDATE event_keys SET wrapped_key=NULL, destroyed_ms=? WHERE event_id=?").bind(c.now, r.event_id), c.db.prepare("UPDATE handshakes SET mobile_fp=NULL, mobile_masked=NULL, attendee_name='', voter_token=NULL, device_hash=NULL, ua_hash=NULL, ip_hash=NULL, browser_hash=NULL WHERE event_id=?").bind(r.event_id)]); erased.push(r.event_id);
+      c.eventId = r.event_id; const namesBefore = await publicNames(c, r.event_id, tx.entries); await indexNames(c, r.event_id, namesBefore); await saveTypedSnapshot(c, r.event_id, tx.entries, namesBefore); await tx.add("key_destroyed", { system: true }, { auto: true, reason: `automatic erasure after ${days} days (switched on by the deployment)` } as any);
+      await tx.commit([c.db.prepare("UPDATE event_keys SET wrapped_key=NULL, destroyed_ms=? WHERE event_id=?").bind(c.now, r.event_id), c.db.prepare("UPDATE handshakes SET mobile_fp=NULL, mobile_masked=NULL, attendee_name='', voter_token=NULL, device_hash=NULL, ua_hash=NULL, ip_hash=NULL, browser_hash=NULL WHERE event_id=?").bind(r.event_id)]); await saveTypedSnapshot(c, r.event_id, tx.entries, namesBefore); erased.push(r.event_id);
     } catch (e) { failed.push(r.event_id); await platformAlert(c, "tick_erase_failed", "event " + r.event_id.slice(0, 8) + ": " + String((e as any)?.code ?? (e as any)?.message ?? e).slice(0, 80)); } // one failing event never stops the others or the site summary
   }
   const summaries = await pushSiteSummary(c).catch(() => 0);
@@ -1302,7 +1380,8 @@ async function reportBytes(c: Ctx, eid: string, publicView = false): Promise<{ h
   const rep = await c.db.prepare("SELECT html FROM reports WHERE event_id=? ORDER BY rev DESC LIMIT 1").bind(eid).first<{ html: string }>();
   if (!rep) throw err(409, "not_published", "The report is published when the event closes.");
   const data = extractData(rep.html)!, seal = extractSeal(rep.html);
-  const pdf = await renderReportPdf(publicView ? { ...data, model: maskOfficialNamesInModel(data.model), log: maskOfficialEntries(data.log) } : data, publicView ? null : seal, { publicView, reportUrl: `${(c.env.PUBLIC_ORIGIN ?? c.url.origin).replace(/\/+$/, "")}/api/r/${eid}` });
+  const pb = publicView ? await publicBundle(c, await Tx.load(c, eid), data.log.length) : null; // FIX5: the public PDF is built from the masked replay of the sealed length
+  const pdf = await renderReportPdf(pb ? { ...data, model: pb.model, log: pb.log } : data, publicView ? null : seal, { publicView, reportUrl: `${(c.env.PUBLIC_ORIGIN ?? c.url.origin).replace(/\/+$/, "")}/api/r/${eid}` });
   return { html: rep.html, pdf, pdfSha256: await pdfSha256(pdf), fileSha256: seal?.fileSha256 ?? "" };
 }
 route("GET", "/api/r/:id/pdf", async (c, m) => {
@@ -1757,11 +1836,24 @@ route("POST", "/api/internal/unlock", async (c) => {
   if (!key) throw err(400, "bad_unlock", "Say what to unlock: the console, a person or a flat.");
   await kvSet(c, "epoch:" + key, String(Number((await kvGet(c, "epoch:" + key)) ?? "0") + 1)); return json({ unlocked: true });
 });
+/** Why this exists: a staff reset starts the guess counters (and so the 24-hour guess budget) from zero. Without a cap, one account could reset again and again and so guess without limit.
+ *  So each subject (a person or a flat) can be reset by staff at most 3 times in any sliding 24 hours. A refused reset changes nothing and gives the refused try back, so the window does not grow longer. The owner's break-glass route (/api/internal/unlock) is not capped.
+ *  The request is still in the access audit like every request, refused ones included (the 429 is the result row). */
+async function capStaffResets(c: Ctx, subject: string, what: "sign-in" | "voter code"): Promise<void> {
+  const t = await reserveSliding(c, "staff-unlock", subject, 3, 24, true);
+  if (t.over) {
+    // the real wait: the oldest hour of use leaves the sliding 24 hours 24 hours after it started
+    const oldest = (await c.db.prepare("SELECT MIN(bucket) b FROM rate_limits WHERE k=? AND bucket>=? AND n>0").bind(t.k, t.bucket - 23).first<{ b: number | null }>())?.b ?? t.bucket;
+    const wait = Math.max(1, Math.ceil(((oldest + 24) * 3_600_000 - c.now) / 1000));
+    await refundAttempt(c, t); throw err(429, "too_many_resets", `This ${what} was already unlocked 3 times in the last 24 hours. Try again later, or ask the platform owner to unlock it.`, { retryAfterSec: wait });
+  }
+}
 /** Staff reset: the Organizer or a Host starts the guess and request counters of a person of THEIR OWN event from zero (audited like every request). If the Organizer is the one locked out, another Host or the owner's break-glass does it. */
 route("POST", "/api/events/:id/people/:pid/unlock", async (c, m) => {
   const { tx, pid: by } = await staff(c, m[1]!, "read_contacts"); const st = await tx.st(); const target = st.people.get(m[2]!); if (!target) throw err(404, "no_person", "No such person.");
   // The Organizer is never unlocked by staff (a Host could reset the Organizer for ever): the owner's break-glass does that. Only the GUESS counters are reset, never the code-request budget.
   if (target.roles.includes("organizer")) throw err(403, "not_allowed", "Only the platform owner can unlock the Organizer.");
+  await capStaffResets(c, tx.eid + "|" + m[2]!, "sign-in"); // at most 3 resets per person per 24 hours
   const key = tx.eid + "|" + m[2]!; await kvSet(c, "epoch:g:" + key, String(Number((await kvGet(c, "epoch:g:" + key)) ?? "0") + 1));
   try { if (!(await bump(c, "unlock-mail", tx.eid + "|" + m[2]!, 1, 3600))) throw 0; /* one unlock mail per person per hour */ const ct = await contactOf(c, tx.eid, m[2]!); await sendMail(c, ct.email, "Your sign-in was unlocked", "Your sign-in was unlocked by the event team. If you did not expect this, tell the Organizer.\n", [], "alert"); } catch { /* the access audit still has the reset */ }
   void by; return json({ unlocked: true });
@@ -1774,6 +1866,7 @@ route("POST", "/api/auth/logout", async (c) => {
 });
 route("POST", "/api/events/:id/flats/:flat/unlock", async (c, m) => {
   const { tx } = await staff(c, m[1]!, "read_contacts"); const st = await tx.st(); const flatNo = decFlat(m[2]!); if (!st.roll.some((x) => x.flatNo === flatNo)) throw err(404, "no_flat", "That flat is not on the list.");
+  await capStaffResets(c, tx.eid + "|" + flatNo, "voter code"); // at most 3 resets per flat per 24 hours
   const key = tx.eid + "|" + flatNo; await kvSet(c, "epoch:g:" + key, String(Number((await kvGet(c, "epoch:g:" + key)) ?? "0") + 1)); return json({ unlocked: true });
 });
 route("POST", "/api/internal/anchor", async (c) => {
@@ -1831,3 +1924,4 @@ export async function handle(req: Request, env: Env, now = Date.now(), ctx?: { w
   }
 }
 export { CUSTOM_WORLD_PACK, extractData, sha256Hex, maskPhone, mailLimit };
+

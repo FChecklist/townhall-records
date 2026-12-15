@@ -1,10 +1,45 @@
 {
   "product": "Townhall Records (Meetings and Elections for AOA, RWA and HOA societies)",
-  "version": "0.3.9",
-  "releasedAt": "2026-12-13",
-  "releasedAtIST": "2026-12-13 IST (build date; not deployed; deploy date set when deployed)",
+  "version": "0.3.16",
+  "releasedAt": "2026-12-15",
+  "releasedAtIST": "2026-12-15 IST (build date; not deployed; deploy date set when deployed)",
   "commit": "unverified until merge",
   "changes": [
+    {
+      "version": "0.3.16",
+      "releasedAt": "2026-12-15",
+      "notes": "Round 6 (PATCH): known names are hidden in EVERY free-text string on the public paths (titles, bodies, option labels, rule titles, event title and venue), also when typed after the person was erased; name parts alone, any order, joined and look-alike forms; privacy text corrected. Not deployed."
+    },
+    {
+      "version": "0.3.15",
+      "releasedAt": "2026-12-15",
+      "notes": "Audit round 5 (PATCH): a hashed name index (one-way keyed fingerprints kept for the life of the event) hides a name typed after its owner was erased; robust fold for hiding tricks; public page no longer shows an internal error on Check. Not deployed."
+    },
+    {
+      "version": "0.3.14",
+      "releasedAt": "2026-12-15",
+      "notes": "Audit round 4 (PATCH): names written with zero-width or soft-hyphen characters, or joined by hyphen, underscore or dot, are masked inside typed text; a name inside a long no-space string is masked. Not deployed."
+    },
+    {
+      "version": "0.3.13",
+      "releasedAt": "2026-12-15",
+      "notes": "Audit round 3, part B (PATCH): official and person names typed inside group labels, person labels and typed reasons are masked on every public path (before 0.3.13 they were NOT); erase answer repeats that a typed reason is public; staff-reset wait is the real remaining time; test scan helper ignores random tokens in one place. Not deployed."
+    },
+    {
+      "version": "0.3.12",
+      "releasedAt": "2026-12-15",
+      "notes": "Audit round 3 (PATCH): the 24-hour same-contact rule now covers every way a person is added (holders, roll import, clone) and treats plus-address and dotted Gmail forms as the same inbox. Not deployed."
+    },
+    {
+      "version": "0.3.11",
+      "releasedAt": "2026-12-15",
+      "notes": "Audit fixes on 0.3.10 (PATCH): official designation, authority and note hidden on every public path including the public report page and GET /api/events/:id; the same e-mail cannot be added again as a new person within 24 hours (fresh guess budget); erase wording scoped to what each key covers; docs corrected. Not deployed."
+    },
+    {
+      "version": "0.3.10",
+      "releasedAt": "2026-12-14",
+      "notes": "Townhall fixes (PATCH): the privacy and erase wording is now true (official names are stored in the signed log and masked when shown); one short generic erase statement; designation, authority and note of an official masked on the public log and report data; staff resets capped at 3 per person or flat per 24 hours. Not deployed."
+    },
     {
       "version": "0.3.9",
       "releasedAt": "2026-12-13",
