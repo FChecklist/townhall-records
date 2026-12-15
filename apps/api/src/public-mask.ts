@@ -34,6 +34,13 @@ export function maskOfficialEntries(entries: SignedEntry[]): SignedEntry[] {
   });
 }
 
+/** official id -> its latest raw name in the log (used so the model's already-masked name is replaced by the exact mask of the raw one, never masked twice). */
+export function officialNameMap(entries: SignedEntry[]): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const se of entries) { const p = se.entry?.payload as Record<string, unknown> | undefined; if (se.entry?.type === "official_set" && p && typeof p.id === "string" && typeof p.name === "string") out.set(p.id, p.name); }
+  return out;
+}
+
 /** The raw official names in the log (trimmed, at least two characters), longest first. */
 export function officialNames(entries: SignedEntry[]): string[] {
   const out = new Set<string>();
@@ -66,6 +73,50 @@ export function maskOfficialNamesInHtml(html: string, names: string[]): string {
 const maskListedLine = (what: string, typed: string[]): string => { const d = typed.find((t) => what.startsWith("Listed ") && what.endsWith(` (${t})`)); return d ? what.slice(0, what.length - d.length - 1) + `${MASKED_FREE_TEXT})` : what; };
 const maskWhat = (rows: unknown, typed: string[]): unknown => (Array.isArray(rows) ? rows.map((r) => (r && typeof r.what === "string" ? { ...r, what: maskListedLine(r.what, typed) } : r)) : rows);
 
+// ---------------------------------------------------------------------------------------------------------------------------------------------
+// Names inside typed text (change TOWNHALL-20261214-FIX4): group labels, person labels and typed reasons are free text. A known official or person name
+// typed inside any of them is replaced by its masked form on every PUBLIC path. The signed log and the sealed original are never changed.
+// What is matched: the full name, any letter case, with NBSP, zero-width characters and full-width letters folded first (NFKC). A name of four or more characters is matched
+// anywhere, even inside another word; a shorter name ("Ed") only as a whole word, so "presides" is left alone. A part of a name on its own (a surname alone) is NOT matched.
+// ---------------------------------------------------------------------------------------------------------------------------------------------
+const INVISIBLE = /[\u200B-\u200F\u2060\uFEFF\u00AD\u3164]/g;
+const foldForNames = (s: string) => s.normalize("NFKC").replace(INVISIBLE, "").replace(/\s+/g, " ");
+const reEsc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+type NameRule = { re: RegExp; masked: string };
+const rulesFor = (names: string[]): NameRule[] => {
+  const seen = new Set<string>(); const out: NameRule[] = [];
+  for (const raw of [...names].sort((a, b) => b.length - a.length)) {
+    const n = foldForNames(raw).trim(); if (n.length < 2 || seen.has(n.toLowerCase())) continue; seen.add(n.toLowerCase());
+    const body = n.split(" ").map(reEsc).join("\\s+");
+    out.push({ re: new RegExp(n.length < 4 ? `(?<![\\p{L}\\p{N}])${body}(?![\\p{L}\\p{N}])` : body, "giu"), masked: maskName(raw) });
+  }
+  return out;
+};
+/** One string with every known name replaced by its masked form. A string with no name in it is returned exactly as it was. */
+export function maskNamesInText(text: string, names: string[]): string { return applyRules(text, rulesFor(names)); }
+function applyRules(text: string, rules: NameRule[]): string {
+  if (!rules.length || !text) return text; const f = foldForNames(text); let out = f, hit = false;
+  for (const r of rules) { r.re.lastIndex = 0; if (r.re.test(out)) { hit = true; r.re.lastIndex = 0; out = out.replace(r.re, () => r.masked); } }
+  return hit ? out : text;
+}
+/** Every string anywhere inside a value (a model, a list of log entries) with the known names masked. Opaque tokens (hashes, signatures, keys) are left alone. */
+export function maskKnownNames<T>(value: T, names: string[]): T {
+  const rules = rulesFor(names); if (!rules.length) return value;
+  const walk = (v: unknown): unknown => {
+    if (typeof v === "string") return /^[\w+/=-]{20,}$/.test(v) ? v : applyRules(v, rules);
+    if (Array.isArray(v)) return v.map(walk);
+    if (v && typeof v === "object") return Object.fromEntries(Object.entries(v as object).map(([k, x]) => [k, walk(x)]));
+    return v;
+  };
+  return walk(value) as T;
+}
+const unesc = (x: string) => x.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+/** The text between the tags of a page with the known names masked (scripts, styles and the tags themselves are not touched). */
+export function maskNamesInHtmlText(html: string, names: string[]): string {
+  const rules = rulesFor(names); if (!rules.length) return html;
+  return html.split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>)/).map((seg, i) => (i % 2 === 1 || !seg ? seg : esc(applyRules(unesc(seg), rules)) === esc(unesc(seg)) ? seg : esc(applyRules(unesc(seg), rules)))).join("");
+}
+
 /** The embedded-data escaping of render.ts (jsonForScript), so the re-written block reads exactly like the original kind of block. */
 const jsonForScriptTag = (o: unknown) => JSON.stringify(o).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
 
@@ -75,7 +126,7 @@ const jsonForScriptTag = (o: unknown) => JSON.stringify(o).replace(/</g, "\\u003
  * (3) the embedded aoa-data block (parsed, masked with the same functions as the JSON paths, written back). Empty fields stay empty.
  * This is the PUBLIC view only: it already is not the sealed file (its seal does not verify, by design, see PUBLIC_VIEW_NOTICE), and the sealed original the Organizer downloads is untouched.
  */
-export function maskOfficialFreeTextInHtml(html: string, entries: SignedEntry[]): string {
+export function maskOfficialFreeTextInHtml(html: string, entries: SignedEntry[], names: string[] = []): string {
   let out = html;
   for (const se of entries) {
     const p = se.entry?.payload as Record<string, unknown> | undefined;
@@ -91,7 +142,8 @@ export function maskOfficialFreeTextInHtml(html: string, entries: SignedEntry[])
     const b = out.indexOf("</script>", a + OPEN.length);
     try {
       const d = JSON.parse(out.slice(a + OPEN.length, b)) as { model?: unknown; log?: SignedEntry[] };
-      const masked = { ...d, ...(d.model ? { model: maskOfficialNamesInModel(d.model) } : {}), ...(Array.isArray(d.log) ? { log: maskOfficialEntries(d.log) } : {}) };
+      const map = officialNameMap(entries);
+      const masked = maskKnownNames({ ...d, ...(d.model ? { model: maskOfficialNamesInModel(d.model, map) } : {}), ...(Array.isArray(d.log) ? { log: maskOfficialEntries(d.log) } : {}) }, names);
       out = out.slice(0, a + OPEN.length) + jsonForScriptTag(masked) + out.slice(b);
     } catch { /* an unreadable block is left for the name replacement and the scan below it to deal with */ }
   }
@@ -99,11 +151,11 @@ export function maskOfficialFreeTextInHtml(html: string, entries: SignedEntry[])
 }
 
 /** Returns a copy of a report model with officials' names, designations, authority and notes masked (model.officials[]), and the designation in the "Listed ..." lines of the chronology and of the accountability list too. */
-export function maskOfficialNamesInModel<T>(model: T): T {
+export function maskOfficialNamesInModel<T>(model: T, rawNames?: Map<string, string>): T {
   const m = model as unknown as { officials?: Array<{ name?: unknown }>; chronology?: unknown; accountability?: unknown };
   if (!m || !Array.isArray(m.officials)) return model;
   const typed = m.officials.map((o) => (o as any).designation).filter((d): d is string => typeof d === "string" && d.trim().length > 0).sort((x, y) => y.length - x.length);
-  const officials = m.officials.map((o) => (typeof o.name === "string" ? { ...o, name: o.name.includes("******") ? o.name : maskName(o.name) /* the report model already holds the masked name; masking it again would change short names such as "O****** R******" */, designation: maskFreeText((o as any).designation), authority: maskFreeText((o as any).authority), note: maskFreeText((o as any).note) } : o));
+  const officials = m.officials.map((o) => (typeof o.name === "string" ? { ...o, name: maskName(rawNames?.get((o as any).id) ?? o.name) /* with the raw name from the log (by id) the result is exactly maskName(raw); a name already masked in the model is never masked twice */, designation: maskFreeText((o as any).designation), authority: maskFreeText((o as any).authority), note: maskFreeText((o as any).note) } : o));
   return { ...(model as object), officials, ...(m.chronology ? { chronology: maskWhat(m.chronology, typed) } : {}), ...(m.accountability ? { accountability: maskWhat(m.accountability, typed) } : {}) } as unknown as T;
 }
 

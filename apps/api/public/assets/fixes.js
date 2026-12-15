@@ -138,7 +138,7 @@ export const FIXES = {
   quorum_not_met: "Wait until more flats are marked present, or adjourn the meeting if your rules allow.",
   rate_limited: "Wait a few minutes and try again. This protects everyone's votes.",
   contact_recent: "Choose the person who was already added and give them the role, or try again tomorrow.",
-  too_many_resets: "Unlocking is limited to 3 times in 24 hours. Wait a day, or ask the platform owner to unlock it.",
+  too_many_resets: "Unlocking is limited to 3 times in 24 hours. Try again later, or ask the platform owner to unlock it.",
   reason_needed: "Tick at least one reason, or write one.",
   reason_required: "Write a short reason (at least 5 letters). It is shown on the public record.",
   rules_unset: "Open Step 2 and set the rules named in the message.",

@@ -11,6 +11,8 @@ import { join } from "node:path";
 import { H, HOSTP, OFFP, appointVerified, newEvent, setup } from "./harness";
 import { advance } from "./states";
 import { verifyReportHtml } from "../../../packages/engine/src";
+import { maskKnownNames, maskNamesInText, maskOfficialNamesInModel } from "../src/public-mask";
+import { scanForTest, stripOpaqueForTest } from "../../../packages/engine/test/scan-helper";
 import { build } from "./states";
 import { MASKED_FREE_TEXT } from "../src/public-mask";
 import { normaliseEmailForReuse } from "../src/core";
@@ -44,7 +46,7 @@ describe("1 and 2: wording, and the one short generic erase statement", () => {
       expect(r.body.note).toContain(SCOPE[what]); // B-M3: each answer says only what its own key covers
       expect(r.body.note).toContain("Ask the Grievance Officer for the exact list.");
       expect(r.body.note).not.toContain("masked names"); expect(r.body.note).not.toContain("It does not remove:");
-      expect(r.body.note.length).toBeLessThan(480); // short
+      expect(r.body.note.length).toBeLessThan(560); // short
     }
   });
   test("docs/KNOWN_ISSUES.md says officials' original names are stored in the signed log and masked only when shown", () => {
@@ -201,7 +203,10 @@ describe("FIX2 minors: cap answer agrees with the 24-hour window; removed erase 
     const h = await H.make(); const e = await setup(h, { flats: 3 }); const u = `/api/events/${e.eid}/flats/A-101/unlock`;
     for (let i = 0; i < 3; i++) await h.call("POST", u, {}, e.org);
     const r = await h.call("POST", u, {}, e.org); expect(r.status).toBe(429);
-    expect(r.text).toContain("24 hours"); expect(r.text).toContain("86400"); expect(r.text).not.toContain("3600"); expect(r.text).toContain("voter code");
+    expect(r.text).toContain("24 hours"); expect(r.text).toContain("voter code"); expect(r.text).not.toContain("3600");
+    const wait = Number(/"retryAfterSec":\s*(\d+)/.exec(r.text)![1]); expect(wait).toBeGreaterThan(23 * 3600); expect(wait).toBeLessThanOrEqual(24 * 3600); // the real remaining wait, not a fixed number
+    h.now += 10 * 3600_000; h.raw.query("UPDATE sessions SET expires_ms = ?").run(h.now + 86_400_000);
+    const r2 = await h.call("POST", u, {}, e.org); expect(Number(/"retryAfterSec":\s*(\d+)/.exec(r2.text)![1])).toBeLessThan(wait - 9 * 3600); // ten hours later it is shorter
     expect(src("apps/api/public/assets/fixes.js")).toContain("3 times in 24 hours"); expect(src("apps/api/public/assets/fixes.js")).not.toContain("3 times today");
   });
   test("the old itemised erase phrases stay out of every visible source", () => {
@@ -238,5 +243,68 @@ describe("FIX3: every way of adding a person, and the same inbox written differe
     const h = await H.make(); const e = await setup(h, { flats: 3 }); const add = (flat: string) => h.call("POST", `/api/events/${e.eid}/holders`, { flatNo: flat, name: "Meera Krishnan", email: "meera.krishnan@example.com", phone: "9812345678" }, e.org);
     expect((await add("A-101")).status).toBeLessThan(300); expect((await add("A-102")).status).toBe(409);
     advance(h, 25 * 3600_000); expect((await add("A-102")).status).toBeLessThan(300);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------- FIX4 (0.3.13)
+const NAMES = ["Lakshmi Iyer", "Ed", "Neha Gupta"];
+describe("FIX4 B1-B3: known names typed inside group labels, person labels and reasons are masked on every public path", () => {
+  test("maskNamesInText: 2-letter name as a word only, case, NBSP, zero-width, full-width, inside other words; no other text touched", () => {
+    const M = (n: string) => maskName(n);
+    expect(maskNamesInText("Ed presides over presides", NAMES)).toBe(`${M("Ed")} presides over presides`);
+    expect(maskNamesInText("LAKSHMI IYER and lakshmi iyer", NAMES)).toBe(`${M("Lakshmi Iyer")} and ${M("Lakshmi Iyer")}`);
+    expect(maskNamesInText("Lakshmi\u00A0Iyer", NAMES)).toBe(M("Lakshmi Iyer"));
+    expect(maskNamesInText("Lak\u200Bshmi Iyer", NAMES)).toBe(M("Lakshmi Iyer"));
+    expect(maskNamesInText("\uFF2C\uFF41\uFF4B\uFF53\uFF48\uFF4D\uFF49 \uFF29\uFF59\uFF45\uFF52", NAMES)).toBe(M("Lakshmi Iyer"));
+    expect(maskNamesInText("xLakshmi Iyerx and Neha Guptas", NAMES)).toContain(M("Lakshmi Iyer")); // inside other words (4+ characters)
+    expect(maskNamesInText("Neha Guptas", NAMES)).toBe(M("Neha Gupta") + "s");
+    expect(maskNamesInText("nothing here, edit and credit", NAMES)).toBe("nothing here, edit and credit"); // "ed" inside words stays
+    expect(JSON.stringify(maskKnownNames({ a: ["Ed said", { b: "Neha Gupta" }], hash: "a".repeat(64) }, NAMES))).toContain(M("Neha Gupta"));
+  });
+  async function eventWithTypedNames(h: H) {
+    const e = await setup(h, { flats: 10 });
+    const add = (o: object) => h.call("POST", `/api/events/${e.eid}/officials`, { group: "committee", ...o }, e.org);
+    expect((await add({ name: "Lakshmi Iyer", groupLabel: "Chaired by Neha Gupta", designation: "", authority: "", note: "" })).status).toBeLessThan(300);
+    expect((await add({ name: "Ed", groupLabel: "Ed presides, LAKSHMI IYER seconds, Lakshmi\u00A0Iyer, Lak\u200Bshmi Iyer, \uFF2C\uFF41\uFF4B\uFF53\uFF48\uFF4D\uFF49 \uFF29\uFF59\uFF45\uFF52, xLakshmi Iyerx", designation: "", authority: "", note: "" })).status).toBeLessThan(300);
+    const host = await h.call("POST", `/api/events/${e.eid}/people`, { name: HOSTP.name, email: HOSTP.email, phone: HOSTP.phone, role: "host", label: "Neha Gupta (treasurer)" }, e.org); expect(host.status).toBe(201);
+    expect((await h.call("POST", `/api/events/${e.eid}/people/${host.body.personId}/remove`, { role: "host", reason: "Neha Gupta moved away; Ed agreed" }, e.org)).status).toBeLessThan(300);
+    const off = await appointVerified(h, e, OFFP, "attendance_officer");
+    expect((await h.call("POST", `/api/events/${e.eid}/agenda/publish`, {}, e.org)).status).toBe(200);
+    expect((await h.call("POST", `/api/events/${e.eid}/start`, {}, e.org)).status).toBe(200);
+    for (let i = 0; i < 3; i++) await h.call("POST", `/api/events/${e.eid}/attendance`, { flatNo: `A-${101 + i}`, attendeeName: "Owner A-" + (101 + i), mode: "physical", method: "visual" }, off.token);
+    expect((await h.call("POST", `/api/events/${e.eid}/points/${e.pointId}/open`, { minutes: 20 }, e.org)).status).toBe(200);
+    for (let i = 0; i < 3; i++) { const flat = `A-${101 + i}`; const c = await h.call("POST", `/api/events/${e.eid}/passcodes/voter`, { flatNo: flat }, off.token); const l = await h.call("POST", "/api/vote/login", { eventId: e.eid, flatNo: flat, code: c.body.code, turnstile: "test-ok" }); expect((await h.call("POST", "/api/vote/cast", { pointId: e.pointId, choices: ["yes"] }, l.body.token)).status).toBe(201); }
+    expect((await h.call("POST", `/api/events/${e.eid}/close`, {}, e.org)).status).toBe(200);
+    const er = await h.call("POST", `/api/events/${e.eid}/privacy/erase`, { flatNo: "A-101", reason: "Lakshmi Iyer asked for this" }, e.org); expect(er.status).toBe(200);
+    expect(er.body.note).toContain("The reason you typed is published in the public record."); // the answer warns, as the confirm box does
+    return e;
+  }
+  const FULL = ["Lakshmi Iyer", "LAKSHMI IYER", "Lakshmi\u00A0Iyer", "Lak\u200Bshmi Iyer", "\uFF2C\uFF41\uFF4B", "Neha Gupta", "xLakshmi Iyerx"];
+  test("every anonymous public path shows no full known name in labels, group labels or reasons; the sealed original and the log keep them and still verify", async () => {
+    const h = await H.make(); const e = await eventWithTypedNames(h); const pk = (await h.call("GET", "/api/pubkey")).body.publicKey;
+    const paths = [`/api/events/${e.eid}`, `/api/events/${e.eid}/log`, `/api/events/${e.eid}/template`, `/api/r/${e.eid}`, `/api/r/${e.eid}/data`];
+    for (const p of paths) { const r = await h.call("GET", p); expect(r.status, p).toBe(200); for (const n of FULL) expect(r.text, p + " " + n).not.toContain(n); expect(r.text, p).not.toMatch(/Ed presides/); }
+    const model = (await h.call("GET", `/api/events/${e.eid}`)).body.model; const labels = model.officials.map((o: any) => o.groupLabel as string);
+    expect(labels[0]).toBe(`Chaired by ${maskName("Neha Gupta")}`); expect(labels[1]).toContain(`${maskName("Ed")} presides`); expect(labels[1]).toContain("presides"); // "presides" is not damaged
+    const pdf = await h.call("GET", `/api/r/${e.eid}/pdf`); expect(pdf.status).toBe(200);
+    for (const n of ["Lakshmi Iyer", "Neha Gupta"]) expect(pdf.text, "pdf " + n).not.toContain(n);
+    const orig = await h.call("GET", `/api/events/${e.eid}/report/original`, undefined, e.org);
+    expect(orig.text).toContain("Chaired by Neha Gupta"); expect(orig.text).toContain("Neha Gupta moved away; Ed agreed"); // the sealed original keeps every typed word
+    expect(await verifyReportHtml(orig.text, { publicKey: pk })).toMatchObject({ ok: true, seal: true, chain: true, model: true });
+    expect((h.raw.query("SELECT COUNT(*) c FROM log_entries WHERE entry_json LIKE ?").get("%Lakshmi Iyer asked for this%") as any).c).toBeGreaterThan(0); // stored chain unchanged
+  });
+  test("B5: the model's own mask is exact: a raw name that already contains six stars is still masked from the raw name", () => {
+    const m = { officials: [{ id: "of_1", name: "Raj****** Aga******", designation: "", authority: "", note: "" }] };
+    expect((maskOfficialNamesInModel(m, new Map([["of_1", "Abc******def"]])) as any).officials[0].name).toBe(maskName("Abc******def"));
+  });
+});
+
+describe("FIX4 B4: the scan helper ignores random tokens in one place, and still fails on a real phone number or email", () => {
+  test("opaque tokens are blanked, a 10-digit number and an email in the same page still fail the scan", () => {
+    const noise = `<td>9193907226845854…</td> sig ${"A1b2".repeat(10)} head ${"9".repeat(14)} 919390722684ed1f`;
+    expect(stripOpaqueForTest(noise).replace(/\s+/g, " ")).not.toMatch(/\d{10}/);
+    expect(scanForTest(noise)).toEqual([]);
+    expect(scanForTest(noise + " call 9876543210 now").map((f) => f.kind)).toContain("phone");
+    expect(scanForTest(noise + " write to someone.real@example.com").map((f) => f.kind)).toContain("email");
   });
 });

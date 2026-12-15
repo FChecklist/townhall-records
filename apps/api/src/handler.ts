@@ -10,7 +10,7 @@ import {
   sealReport, setOption, validateBallot, canonical, verifyReportHtml, verifyEmbedded, validateParam, verifyPasscode, LOGIN_TTL_MS, sha256Hex, type EnginePack, type EventState, type PointDef, type RuleSet, type Json, type Role,
 } from "../../../packages/engine/src";import { agendaPayload, openPointPayload, receiptOf, resultPayload, sealBoxPayload, type BoxBallot } from "../../../packages/engine/src/commands";
 import { verifyChain } from "../../../packages/engine/src";
-import { maskOfficialEntries, officialNames, maskOfficialNamesInHtml, maskOfficialFreeTextInHtml, maskOfficialNamesInModel, PUBLIC_OFFICIAL_NOTICE, PUBLIC_VIEW_NOTICE, sameSecret } from "./public-mask";
+import { maskOfficialEntries, officialNames, maskOfficialNamesInHtml, maskOfficialFreeTextInHtml, maskOfficialNamesInModel, maskKnownNames, maskNamesInHtmlText, officialNameMap, PUBLIC_OFFICIAL_NOTICE, PUBLIC_VIEW_NOTICE, sameSecret } from "./public-mask";
 import { paperFlatOk } from "../../../packages/engine/src/paper";
 import { alertOwner, centralConfigured, centralOrder, centralVerify, handleRazorpayWebhook, ownerLedger, pushSiteSummary, recordAttempt, hmacHex as payHmac, same as paySame } from "./payments";
 import {
@@ -78,6 +78,12 @@ async function personStmts(c: Ctx, eid: string, pid: string, p: Contact, flatNo:
   ];
 }
 /** null when that person was erased. Contacts written before per-person keys existed still open with the event key. */
+/** Every name that must not show in full inside typed public text (labels, group labels, reasons): the officials' names in the log plus the names of the people of the event (decrypted here, never returned). An erased person is skipped. */
+async function publicNames(c: Ctx, eid: string, entries: Array<{ entry: { type: string; payload: unknown } }>): Promise<string[]> {
+  const out = new Set<string>(officialNames(entries as any));
+  try { for (const r of (await c.db.prepare("SELECT person_id, ct FROM private_contacts WHERE event_id=?").bind(eid).all<{ person_id: string; ct: string }>()).results) { const o = await openContact(c, eid, r.person_id, r.ct).catch(() => null); if (o?.name && o.name.trim().length >= 2) out.add(o.name.trim()); } } catch { /* no key (erased event): only the officials' names remain */ }
+  return [...out];
+}
 async function openContact(c: Ctx, eid: string, pid: string, ct: string): Promise<Contact | null> {
   try { const sk = await subjectKey(c, eid, "p:" + pid, false); return JSON.parse(await aesDecrypt(sk ?? (await eventKey(c, eid)), ct, eid + "|" + pid)); } catch (e) { if (e instanceof ApiError && e.status === 410) return null; throw e; }
 }
@@ -170,19 +176,21 @@ route("GET", "/api/packs", async () => json([...PACKS.values()].map((p) => ({ id
 route("GET", "/api/packs/:id", async (c, m) => json(needPack(m[1])));
 
 route("GET", "/api/events/:id", async (c, m) => {
-  const st = await (await Tx.load(c, m[1]!)).st();
+  const tx = await Tx.load(c, m[1]!); const st = await tx.st();
   // FIX2: this anonymous route masked nothing in the officials fields before; the name is already masked by the model, the designation, authority, note and the "Listed ..." lines are masked here.
-  return json({ model: maskOfficialNamesInModel(buildReportModel(st)), progress: progressOf(st) });
+  // FIX4: group labels, person labels and typed reasons also hide the known names typed inside them.
+  return json({ model: maskKnownNames(maskOfficialNamesInModel(buildReportModel(st), officialNameMap(tx.entries)), await publicNames(c, tx.eid, tx.entries)), progress: progressOf(st) });
 });
 route("GET", "/api/events/:id/log", async (c, m) => {
   const e = await loadEntries(c.db, m[1]!); if (!e.length) throw err(404, "no_event", "No such event.");
   // 0.3.9 (DEC-P06-001, option A): officials' names are masked on output; the stored chain is unchanged.
-  return json({ head: { seq: e.length, hash: e.at(-1)!.hash }, entries: maskOfficialEntries(e), notice: PUBLIC_OFFICIAL_NOTICE, ...(await publicKey(c.env)) });
+  return json({ head: { seq: e.length, hash: e.at(-1)!.hash }, entries: maskKnownNames(maskOfficialEntries(e), await publicNames(c, m[1]!, e)), notice: PUBLIC_OFFICIAL_NOTICE, ...(await publicKey(c.env)) });
 });
 route("GET", "/api/events/:id/template", async (c, m) => {
   const t = cloneTemplate(await (await Tx.load(c, m[1]!)).st(), { cloneIsVerifiedOrganizerOfSource: false });
   // DEC-P06-001: officials are copied into a template only for the verified Organizer or Host of the source event (clone.ts), so this anonymous read gets none; the map only masks names if that ever changes.
-  return json({ ...t, officials: t.officials.map((o) => ({ ...o, name: maskName(o.name) })) });
+  const ttx = await Tx.load(c, m[1]!); // person labels in the template are free text too
+  return json(maskKnownNames({ ...t, officials: t.officials.map((o) => ({ ...o, name: maskName(o.name) })) }, await publicNames(c, ttx.eid, ttx.entries)));
 });
 route("GET", "/api/events/:id/receipts/:pid", async (c, m) => {
   const st = await (await Tx.load(c, m[1]!)).st(); const seal = st.seals.get(m[2]!);
@@ -200,7 +208,7 @@ async function pageFor(c: Ctx, eid: string): Promise<{ html: string; sealed: boo
 route("GET", "/api/r/:id", async (c, m) => {
   const { html: rawHtml } = await pageFor(c, m[1]!);
   // 0.3.9: every raw official name in the page (including the embedded aoa-data) is replaced by its masked form.
-  const entries0 = (await Tx.load(c, m[1]!)).entries; const html = maskOfficialNamesInHtml(maskOfficialFreeTextInHtml(rawHtml, entries0), officialNames(entries0)); // free text first (its anchors use the masked name the page already shows)
+  const entries0 = (await Tx.load(c, m[1]!)).entries; const names0 = await publicNames(c, m[1]!, entries0); const html = maskNamesInHtmlText(maskOfficialNamesInHtml(maskOfficialFreeTextInHtml(rawHtml, entries0, names0), officialNames(entries0)), names0); // free text first (its anchors use the masked name the page already shows)
   const dl = c.url.searchParams.get("download") === "1";
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "content-disposition": `${dl ? "attachment" : "inline"}; filename="aoa-rwa-${m[1]!.slice(0, 8)}-public-view.html"`, "x-townhall-view": "public-masked", "x-content-type-options": "nosniff", "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:" } });
 });
@@ -235,7 +243,7 @@ route("GET", "/api/events/:id/report/original", async (c, m) => {
   if (!rep) throw err(409, "not_published", "The report is published when the event closes.");
   return new Response(rep.html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "content-disposition": `attachment; filename="aoa-rwa-${tx.eid.slice(0, 8)}-report.html"`, "x-townhall-view": "sealed-original", "x-content-type-options": "nosniff", "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:" } });
 });
-route("GET", "/api/r/:id/data", async (c, m) => { const tx = await Tx.load(c, m[1]!); const pk = await publicKey(c.env); return json({ model: maskOfficialNamesInModel(buildReportModel(await tx.st())), log: maskOfficialEntries(tx.entries), notice: PUBLIC_OFFICIAL_NOTICE, ...pk }); });
+route("GET", "/api/r/:id/data", async (c, m) => { const tx = await Tx.load(c, m[1]!); const pk = await publicKey(c.env); const nm = await publicNames(c, tx.eid, tx.entries); return json({ model: maskKnownNames(maskOfficialNamesInModel(buildReportModel(await tx.st()), officialNameMap(tx.entries)), nm), log: maskKnownNames(maskOfficialEntries(tx.entries), nm), notice: PUBLIC_OFFICIAL_NOTICE, ...pk }); });
 
 // ------------------------------------------------------------------------------------------------ create event (and clone)
 route("POST", "/api/events", async (c) => {
@@ -905,7 +913,7 @@ route("POST", "/api/events/:id/privacy/erase", async (c, m) => {
   if (typeof c.body.flatNo === "string") refs.push("f:" + flatStr(c.body.flatNo, "flatNo")); if (!refs.length) throw err(400, "nothing", "Say personId and/or flatNo.");
   for (const ref of refs) await c.db.prepare("INSERT INTO subject_keys(event_id,ref,wrapped_key,created_ms,destroyed_ms) VALUES(?,?,NULL,?,?) ON CONFLICT(event_id,ref) DO UPDATE SET wrapped_key=NULL, destroyed_ms=excluded.destroyed_ms").bind(tx.eid, ref, c.now, c.now).run();
   for (const ref of refs) if (ref.startsWith("f:")) await c.db.prepare("UPDATE handshakes SET attendee_name='', voter_token=NULL WHERE event_id=? AND flat_no=?").bind(tx.eid, ref.slice(2)).run(); /* the handshake name and hand-over token are sealed under the handshake key, not the flat key: erasing the flat clears them too */
-  await tx.add("person_erased", ENTRY_ACTOR(st, pid), { refs, reason } as any); await tx.commit(); return json({ ok: true, erased: refs, note: [refs.some((r) => r.startsWith("p:")) ? ERASE_PERSON : "", refs.some((r) => r.startsWith("f:")) ? ERASE_FLAT : ""].filter(Boolean).join(" ") + " Only the Organizer can erase private details." });
+  await tx.add("person_erased", ENTRY_ACTOR(st, pid), { refs, reason } as any); await tx.commit(); return json({ ok: true, erased: refs, note: [refs.some((r) => r.startsWith("p:")) ? ERASE_PERSON : "", refs.some((r) => r.startsWith("f:")) ? ERASE_FLAT : ""].filter(Boolean).join(" ") + " The reason you typed is published in the public record. Only the Organizer can erase private details." });
 });
 /** The WORKING view: while an Attendance Monitor is checking a person in, they see that person's name in full to compare with the ID; the moment the flat is marked present it is hidden again. Every look is logged. */
 route("GET", "/api/events/:id/verify/:flat", async (c, m) => {
@@ -1319,7 +1327,8 @@ async function reportBytes(c: Ctx, eid: string, publicView = false): Promise<{ h
   const rep = await c.db.prepare("SELECT html FROM reports WHERE event_id=? ORDER BY rev DESC LIMIT 1").bind(eid).first<{ html: string }>();
   if (!rep) throw err(409, "not_published", "The report is published when the event closes.");
   const data = extractData(rep.html)!, seal = extractSeal(rep.html);
-  const pdf = await renderReportPdf(publicView ? { ...data, model: maskOfficialNamesInModel(data.model), log: maskOfficialEntries(data.log) } : data, publicView ? null : seal, { publicView, reportUrl: `${(c.env.PUBLIC_ORIGIN ?? c.url.origin).replace(/\/+$/, "")}/api/r/${eid}` });
+  const nm = publicView ? await publicNames(c, eid, data.log) : []; // FIX4: labels, group labels and reasons hide known names in the public PDF too
+  const pdf = await renderReportPdf(publicView ? maskKnownNames({ ...data, model: maskOfficialNamesInModel(data.model, officialNameMap(data.log)), log: maskOfficialEntries(data.log) }, nm) : data, publicView ? null : seal, { publicView, reportUrl: `${(c.env.PUBLIC_ORIGIN ?? c.url.origin).replace(/\/+$/, "")}/api/r/${eid}` });
   return { html: rep.html, pdf, pdfSha256: await pdfSha256(pdf), fileSha256: seal?.fileSha256 ?? "" };
 }
 route("GET", "/api/r/:id/pdf", async (c, m) => {
@@ -1779,7 +1788,12 @@ route("POST", "/api/internal/unlock", async (c) => {
  *  The request is still in the access audit like every request, refused ones included (the 429 is the result row). */
 async function capStaffResets(c: Ctx, subject: string, what: "sign-in" | "voter code"): Promise<void> {
   const t = await reserveSliding(c, "staff-unlock", subject, 3, 24, true);
-  if (t.over) { await refundAttempt(c, t); throw err(429, "too_many_resets", `This ${what} was already unlocked 3 times in the last 24 hours. Wait a day, or ask the platform owner to unlock it.`, { retryAfterSec: 86400 }); }
+  if (t.over) {
+    // the real wait: the oldest hour of use leaves the sliding 24 hours 24 hours after it started
+    const oldest = (await c.db.prepare("SELECT MIN(bucket) b FROM rate_limits WHERE k=? AND bucket>=? AND n>0").bind(t.k, t.bucket - 23).first<{ b: number | null }>())?.b ?? t.bucket;
+    const wait = Math.max(1, Math.ceil(((oldest + 24) * 3_600_000 - c.now) / 1000));
+    await refundAttempt(c, t); throw err(429, "too_many_resets", `This ${what} was already unlocked 3 times in the last 24 hours. Try again later, or ask the platform owner to unlock it.`, { retryAfterSec: wait });
+  }
 }
 /** Staff reset: the Organizer or a Host starts the guess and request counters of a person of THEIR OWN event from zero (audited like every request). If the Organizer is the one locked out, another Host or the owner's break-glass does it. */
 route("POST", "/api/events/:id/people/:pid/unlock", async (c, m) => {

@@ -59,11 +59,7 @@ describe("0.3.9 verification: original for the Organizer, masked view for the pu
     const pk = (await h.call("GET", "/api/pubkey")).body.publicKey;
     expect((await verifyReportHtml(page.text, { publicKey: pk })).seal).toBe(false);
     // The scan is the real PII scanner, unchanged. Its INPUT drops only what is random hex by construction: the embedded data block and the shortened hash cells / head hash of the log table.
-    // Before, a hash that happened to be 13+ decimal digits in a row (a few percent of runs, different every run) was read as a phone number and failed the test at random.
-    // (FIX3: narrower than before. Only inside the embedded data block, opaque JSON strings of 24+ characters (hashes, signatures, keys, ids) are dropped; every other script and all the visible text are still scanned.)
-    const noOpaque = (blk: string) => blk.replace(/"[0-9A-Za-z_\-+/=]{24,}"/g, '""');
-    const visibleNoHashes = page.text.replace(/(<script type="application\/json" id="aoa-data">)([\s\S]*?)(<\/script>)/, (_m, a, b, c) => a + noOpaque(b) + c).replace(/<td>[0-9a-f]{16}…<\/td>/g, "<td></td>").replace(/head [0-9a-f]{64}/g, "head ");
-    expect(scanForTest(visibleNoHashes, { forbidden: [REAL] })).toEqual([]);
+    expect(scanForTest(page.text, { forbidden: [REAL] })).toEqual([]); // the whole page: random hash tokens are ignored by the helper itself (scan-helper.ts), nothing is cut out here
   });
   test("the public check runs on the server over the raw chain: intact, with masked names and no names or sealed digest in the answer", async () => {
     const h = await H.make(); const e = await closedWithOfficial(h);

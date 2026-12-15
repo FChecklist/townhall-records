@@ -10,6 +10,16 @@ Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry 
 
 Tests only, no version change: the ledger webhook test stamps events from the harness clock instead of the real date (the site-summary test failed from 1 Dec 2026).
 
+## 0.3.13 - in-app product (apps/api) - release date: 2026-12-15 (PATCH on 0.3.12; not deployed; same branch and PR)
+
+Change TOWNHALL-20261214-FIX4. Round-3 audit B. To be exact about the history: in 0.3.10, 0.3.11 and 0.3.12 only an official's name, designation, authority and note were masked on public paths. Group labels, person labels and typed reasons were NOT masked; they are from 0.3.13.
+
+- B1/B2/B3: on every public path (GET /api/events/:id, /log, /template, /r/:id page and embedded data, /r/:id/data, the public PDF) the known names (officials' names from the log, and the names of the event's people, decrypted on the server and never returned) are replaced by their masked form wherever they are typed inside a group label, a person label or a reason (erasure, role removal, name-change request, check-in takeover) or any other text. See apps/api/src/public-mask.ts (maskKnownNames, maskNamesInText, maskNamesInHtmlText). Matching rules and limits are in docs/KNOWN_ISSUES.md. The typed reason itself stays public (owner decision). The stored log and the sealed original are unchanged and still verify (tested).
+- The erase answer for a person or flat again says "The reason you typed is published in the public record." (the confirm box says it).
+- B4: the test scan helper (packages/engine/test/scan-helper.ts) blanks random tokens in ONE place: opaque tokens of 24+ characters and hex runs of 14+. verify-039 scans the whole page again (the FIX3 exclusion is removed). Unit test: a real 10-digit number and a real email in the same page still fail. The production scanner (masking.ts, log.ts) is unchanged.
+- B5: the 429 for a staff reset now carries the real remaining wait in retryAfterSec (tested to shrink as time passes); maskOfficialNamesInModel takes the raw name by official id from the log, so a raw name that contains six stars is still masked exactly; version.json dates agree.
+- Not changed: Turnstile, Terms clause 5, Hindi, owner-decided items.
+
 ## 0.3.12 - in-app product (apps/api) - release date: 2026-12-15 (PATCH on 0.3.11; not deployed; same branch and PR)
 
 Change TOWNHALL-20261214-FIX3. Round-3 audit A.

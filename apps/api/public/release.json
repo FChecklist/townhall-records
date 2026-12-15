@@ -1,9 +1,18 @@
 {
-  "version": "0.3.12",
+  "version": "0.3.13",
   "date": "2026-12-15",
   "name": "Townhall",
-  "stage": "not deployed (unreleased app code; see CHANGELOG 0.3.12)",
+  "stage": "not deployed (unreleased app code; see CHANGELOG 0.3.13)",
   "notes": [
+    {
+      "version": "0.3.13",
+      "date": "2026-12-15",
+      "title": "Names typed in labels and reasons are hidden on public pages",
+      "items": [
+        "A known official or person name typed inside a group label, a person label or a reason is hidden on the public page, data and PDF.",
+        "A reason you type for an erasure is still public; the erase answer says so."
+      ]
+    },
     {
       "version": "0.3.12",
       "date": "2026-12-15",
