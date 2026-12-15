@@ -248,6 +248,7 @@ describe("FIX3: every way of adding a person, and the same inbox written differe
 
 // ---------------------------------------------------------------------------------------------- FIX4 (0.3.13)
 const NAMES = ["Lakshmi Iyer", "Ed", "Neha Gupta"];
+let eventWithTypedNames: (h: H) => Promise<any>; // set inside the FIX4 describe, reused by the FIX5 one
 describe("FIX4 B1-B3: known names typed inside group labels, person labels and reasons are masked on every public path", () => {
   test("maskNamesInText: 2-letter name as a word only, case, NBSP, zero-width, full-width, inside other words; no other text touched", () => {
     const M = (n: string) => maskName(n);
@@ -258,13 +259,23 @@ describe("FIX4 B1-B3: known names typed inside group labels, person labels and r
     expect(maskNamesInText("\uFF2C\uFF41\uFF4B\uFF53\uFF48\uFF4D\uFF49 \uFF29\uFF59\uFF45\uFF52", NAMES)).toBe(M("Lakshmi Iyer"));
     expect(maskNamesInText("xLakshmi Iyerx and Neha Guptas", NAMES)).toContain(M("Lakshmi Iyer")); // inside other words (4+ characters)
     expect(maskNamesInText("Neha Guptas", NAMES)).toBe(M("Neha Gupta") + "s");
+    // round 4: invisible characters are allowed between any two characters and between words, never deleted so that words glue together
+    const AK = ["Anand Kumar Verma"], MK = ["Mohanakrishnan"];
+    for (const v of ["Anand\u200BKumar Verma", "Anand\u200B Kumar\u2060Verma", "An\u00ADand Kumar Ver\u00ADma", "Anand\uFEFFKumar\u200DVerma", "Anand-Kumar-Verma", "anand_kumar_verma", "Anand.Kumar.Verma", "Anand \u200C\u200B Kumar  Verma"]) expect(maskNamesInText("Chair: " + v + " presides", AK), v).toBe(`Chair: ${M("Anand Kumar Verma")} presides`);
+    expect(maskNamesInText("ZZZZZZZZZZZZZZZZZZZZMohanakrishnanZZZZ", MK)).not.toContain("Mohanakrishnan"); // a name inside a long no-space string
+    expect(JSON.stringify(maskKnownNames({ note: "ZZZZZZZZZZZZZZZZZZZZMohanakrishnanZZZZ", hash: "a".repeat(64), sig: "Qb1-_".repeat(20) }, MK))).not.toContain("Mohanakrishnan");
+    expect((maskKnownNames({ hash: "a".repeat(64) }, ["aaaa"]) as any).hash).toBe("a".repeat(64)); // an opaque hash FIELD is left alone
+    // not matched, by design (documented): initials and partial forms
+    expect(maskNamesInText("Anand K. Verma and Kumar Verma", AK)).toBe("Anand K. Verma and Kumar Verma");
     expect(maskNamesInText("nothing here, edit and credit", NAMES)).toBe("nothing here, edit and credit"); // "ed" inside words stays
     expect(JSON.stringify(maskKnownNames({ a: ["Ed said", { b: "Neha Gupta" }], hash: "a".repeat(64) }, NAMES))).toContain(M("Neha Gupta"));
   });
-  async function eventWithTypedNames(h: H) {
+  eventWithTypedNames = async (h: H) => {
     const e = await setup(h, { flats: 10 });
     const add = (o: object) => h.call("POST", `/api/events/${e.eid}/officials`, { group: "committee", ...o }, e.org);
     expect((await add({ name: "Lakshmi Iyer", groupLabel: "Chaired by Neha Gupta", designation: "", authority: "", note: "" })).status).toBeLessThan(300);
+    expect((await add({ name: "Anand Kumar Verma", groupLabel: "Anand\u200BKumar Verma chairs; An\u00ADand Kumar Ver\u00ADma; Anand-Kumar-Verma", designation: "", authority: "", note: "" })).status).toBeLessThan(300);
+    expect((await add({ name: "Mohanakrishnan", groupLabel: "ZZZZZZZZZZZZZZZZZZZZMohanakrishnanZZZZ", designation: "", authority: "", note: "" })).status).toBeLessThan(300);
     expect((await add({ name: "Ed", groupLabel: "Ed presides, LAKSHMI IYER seconds, Lakshmi\u00A0Iyer, Lak\u200Bshmi Iyer, \uFF2C\uFF41\uFF4B\uFF53\uFF48\uFF4D\uFF49 \uFF29\uFF59\uFF45\uFF52, xLakshmi Iyerx", designation: "", authority: "", note: "" })).status).toBeLessThan(300);
     const host = await h.call("POST", `/api/events/${e.eid}/people`, { name: HOSTP.name, email: HOSTP.email, phone: HOSTP.phone, role: "host", label: "Neha Gupta (treasurer)" }, e.org); expect(host.status).toBe(201);
     expect((await h.call("POST", `/api/events/${e.eid}/people/${host.body.personId}/remove`, { role: "host", reason: "Neha Gupta moved away; Ed agreed" }, e.org)).status).toBeLessThan(300);
@@ -275,23 +286,23 @@ describe("FIX4 B1-B3: known names typed inside group labels, person labels and r
     expect((await h.call("POST", `/api/events/${e.eid}/points/${e.pointId}/open`, { minutes: 20 }, e.org)).status).toBe(200);
     for (let i = 0; i < 3; i++) { const flat = `A-${101 + i}`; const c = await h.call("POST", `/api/events/${e.eid}/passcodes/voter`, { flatNo: flat }, off.token); const l = await h.call("POST", "/api/vote/login", { eventId: e.eid, flatNo: flat, code: c.body.code, turnstile: "test-ok" }); expect((await h.call("POST", "/api/vote/cast", { pointId: e.pointId, choices: ["yes"] }, l.body.token)).status).toBe(201); }
     expect((await h.call("POST", `/api/events/${e.eid}/close`, {}, e.org)).status).toBe(200);
-    const er = await h.call("POST", `/api/events/${e.eid}/privacy/erase`, { flatNo: "A-101", reason: "Lakshmi Iyer asked for this" }, e.org); expect(er.status).toBe(200);
+    const er = await h.call("POST", `/api/events/${e.eid}/privacy/erase`, { flatNo: "A-101", reason: "Lakshmi Iyer asked; An\u00ADand Kumar Ver\u00ADma too" }, e.org); expect(er.status).toBe(200);
     expect(er.body.note).toContain("The reason you typed is published in the public record."); // the answer warns, as the confirm box does
-    return e;
+    return Object.assign(e, { hostPid: host.body.personId as string });
   }
-  const FULL = ["Lakshmi Iyer", "LAKSHMI IYER", "Lakshmi\u00A0Iyer", "Lak\u200Bshmi Iyer", "\uFF2C\uFF41\uFF4B", "Neha Gupta", "xLakshmi Iyerx"];
+  const FULL = ["Anand\u200BKumar", "Ver\u00ADma", "Anand-Kumar-Verma", "Mohanakrishnan", "Lakshmi Iyer", "LAKSHMI IYER", "Lakshmi\u00A0Iyer", "Lak\u200Bshmi Iyer", "\uFF2C\uFF41\uFF4B", "Neha Gupta", "xLakshmi Iyerx"];
   test("every anonymous public path shows no full known name in labels, group labels or reasons; the sealed original and the log keep them and still verify", async () => {
     const h = await H.make(); const e = await eventWithTypedNames(h); const pk = (await h.call("GET", "/api/pubkey")).body.publicKey;
     const paths = [`/api/events/${e.eid}`, `/api/events/${e.eid}/log`, `/api/events/${e.eid}/template`, `/api/r/${e.eid}`, `/api/r/${e.eid}/data`];
     for (const p of paths) { const r = await h.call("GET", p); expect(r.status, p).toBe(200); for (const n of FULL) expect(r.text, p + " " + n).not.toContain(n); expect(r.text, p).not.toMatch(/Ed presides/); }
     const model = (await h.call("GET", `/api/events/${e.eid}`)).body.model; const labels = model.officials.map((o: any) => o.groupLabel as string);
-    expect(labels[0]).toBe(`Chaired by ${maskName("Neha Gupta")}`); expect(labels[1]).toContain(`${maskName("Ed")} presides`); expect(labels[1]).toContain("presides"); // "presides" is not damaged
+    expect(labels[0]).toBe(`Chaired by ${maskName("Neha Gupta")}`); expect(labels.find((x: string) => x.includes("chairs"))).toContain(`${maskName("Anand Kumar Verma")} chairs`); const edL = labels.find((x: string) => x.includes("presides"))!; expect(edL).toContain(`${maskName("Ed")} presides`); // "presides" is not damaged
     const pdf = await h.call("GET", `/api/r/${e.eid}/pdf`); expect(pdf.status).toBe(200);
-    for (const n of ["Lakshmi Iyer", "Neha Gupta"]) expect(pdf.text, "pdf " + n).not.toContain(n);
+    for (const n of ["Lakshmi Iyer", "Neha Gupta", "Mohanakrishnan", "Anand-Kumar-Verma"]) expect(pdf.text, "pdf " + n).not.toContain(n);
     const orig = await h.call("GET", `/api/events/${e.eid}/report/original`, undefined, e.org);
     expect(orig.text).toContain("Chaired by Neha Gupta"); expect(orig.text).toContain("Neha Gupta moved away; Ed agreed"); // the sealed original keeps every typed word
     expect(await verifyReportHtml(orig.text, { publicKey: pk })).toMatchObject({ ok: true, seal: true, chain: true, model: true });
-    expect((h.raw.query("SELECT COUNT(*) c FROM log_entries WHERE entry_json LIKE ?").get("%Lakshmi Iyer asked for this%") as any).c).toBeGreaterThan(0); // stored chain unchanged
+    expect((h.raw.query("SELECT COUNT(*) c FROM log_entries WHERE entry_json LIKE ?").get("%Lakshmi Iyer asked; An\u00ADand%") as any).c).toBeGreaterThan(0); // stored chain unchanged
   });
   test("B5: the model's own mask is exact: a raw name that already contains six stars is still masked from the raw name", () => {
     const m = { officials: [{ id: "of_1", name: "Raj****** Aga******", designation: "", authority: "", note: "" }] };
@@ -301,10 +312,48 @@ describe("FIX4 B1-B3: known names typed inside group labels, person labels and r
 
 describe("FIX4 B4: the scan helper ignores random tokens in one place, and still fails on a real phone number or email", () => {
   test("opaque tokens are blanked, a 10-digit number and an email in the same page still fail the scan", () => {
-    const noise = `<td>9193907226845854…</td> sig ${"A1b2".repeat(10)} head ${"9".repeat(14)} 919390722684ed1f`;
+    const noise = `<td>9193907226845854…</td> sig ${"A1b2".repeat(10)} head ${"9".repeat(13)}a 919390722684ed1f ${'"hash":"' + "7".repeat(40) + '"'}`;
     expect(stripOpaqueForTest(noise).replace(/\s+/g, " ")).not.toMatch(/\d{10}/);
     expect(scanForTest(noise)).toEqual([]);
     expect(scanForTest(noise + " call 9876543210 now").map((f) => f.kind)).toContain("phone");
     expect(scanForTest(noise + " write to someone.real@example.com").map((f) => f.kind)).toContain("email");
+  });
+});
+
+describe("FIX5 Major C: names typed in labels and reasons stay hidden after the person is erased and after a shred", () => {
+  const ALL = (eid: string) => [`/api/events/${eid}`, `/api/events/${eid}/log`, `/api/events/${eid}/template`, `/api/r/${eid}`, `/api/r/${eid}/data`, `/api/r/${eid}/pdf`, `/api/r/${eid}/check`];
+  const SECRETS = ["Neha Gupta", "NEHA GUPTA", "Lakshmi Iyer"];
+  async function allHidden(h: H, eid: string, what: string) {
+    for (const p of ALL(eid)) { const r = await h.call("GET", p); expect(r.status, what + " " + p).toBe(200); for (const n of SECRETS) expect(r.text, what + " " + p + " " + n).not.toContain(n); }
+  }
+  test("before and after erasing the person, and after crypto-shred, no anonymous path shows the name", async () => {
+    const h = await H.make(); const e = await eventWithTypedNames(h) as any; const pk = (await h.call("GET", "/api/pubkey")).body.publicKey;
+    await allHidden(h, e.eid, "before");
+    const er = await h.call("POST", `/api/events/${e.eid}/privacy/erase`, { personId: e.hostPid, reason: "Neha Gupta asked to be erased" }, e.org); expect(er.status).toBe(200);
+    await allHidden(h, e.eid, "after person erase");
+    expect((await h.call("POST", `/api/events/${e.eid}/crypto-shred`, {}, e.org)).status).toBe(200);
+    await allHidden(h, e.eid, "after shred");
+    // the stored log and the sealed original keep the typed text as typed, and the original still verifies
+    const orig = await h.call("GET", `/api/events/${e.eid}/report/original`, undefined, e.org); expect(orig.status).toBe(200);
+    expect(orig.text).toContain("Chaired by Neha Gupta"); expect(await verifyReportHtml(orig.text, { publicKey: pk })).toMatchObject({ ok: true, seal: true, chain: true, model: true });
+    expect((h.raw.query("SELECT COUNT(*) c FROM log_entries WHERE entry_json LIKE ?").get("%Neha Gupta asked to be erased%") as any).c).toBeGreaterThan(0);
+    const snap = h.raw.query("SELECT v FROM kv_state WHERE k=?").get(`pubsnap:${e.eid}`) as any; expect(snap.v).not.toContain("Neha Gupta"); // the snapshot holds masked text only
+  });
+  test("an event erased before the snapshot existed fails closed: typed label and reason fields are replaced, never shown", async () => {
+    const h = await H.make(); const e = await eventWithTypedNames(h) as any;
+    expect((await h.call("POST", `/api/events/${e.eid}/crypto-shred`, {}, e.org)).status).toBe(200);
+    h.raw.query("DELETE FROM kv_state WHERE k=?").run(`pubsnap:${e.eid}`); // as if the erasure happened with an older build
+    for (const p of [`/api/events/${e.eid}`, `/api/events/${e.eid}/log`, `/api/r/${e.eid}`, `/api/r/${e.eid}/data`]) { const r = await h.call("GET", p); for (const n of SECRETS) expect(r.text, p + " " + n).not.toContain(n); expect(r.text, p).toContain("[hidden after an erasure]"); }
+  });
+  test("the check answer hides a person's name in any letter case", async () => {
+    const h = await H.make(); const e = await eventWithTypedNames(h) as any;
+    expect((await h.call("GET", `/api/r/${e.eid}/check`)).text.toLowerCase()).not.toContain("neha gupta");
+  });
+});
+
+describe("FIX5 minors: the scan helper keeps seeing real numbers", () => {
+  test("a 14-digit run with a phone number, and a phone number inside an embedded data string, are still flagged", () => {
+    expect(scanForTest("call 98765432109876 now").length).toBeGreaterThan(0);
+    expect(scanForTest('<script type="application/json" id="aoa-data">{"note":"ring 9876543210 please","hash":"' + "ab".repeat(32) + '"}</script>').map((f) => f.kind)).toContain("phone");
   });
 });

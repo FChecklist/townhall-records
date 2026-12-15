@@ -76,18 +76,20 @@ const maskWhat = (rows: unknown, typed: string[]): unknown => (Array.isArray(row
 // ---------------------------------------------------------------------------------------------------------------------------------------------
 // Names inside typed text (change TOWNHALL-20261214-FIX4): group labels, person labels and typed reasons are free text. A known official or person name
 // typed inside any of them is replaced by its masked form on every PUBLIC path. The signed log and the sealed original are never changed.
-// What is matched: the full name, any letter case, with NBSP, zero-width characters and full-width letters folded first (NFKC). A name of four or more characters is matched
-// anywhere, even inside another word; a shorter name ("Ed") only as a whole word, so "presides" is left alone. A part of a name on its own (a surname alone) is NOT matched.
+// What is matched: the full name, any letter case; full-width letters and NBSP are normalised (NFKC); zero-width, joiner, soft-hyphen and other format characters are allowed between any two characters and between words; words may be joined by a space, hyphen, underscore or dot. A name of four or more characters is matched
+// anywhere, even inside another word; a shorter name ("Ed") only as a whole word, so "presides" is left alone. Not matched: initials ("Anand K. Verma"), partial forms ("Kumar Verma"), a part of a name on its own (a surname alone) is NOT matched.
 // ---------------------------------------------------------------------------------------------------------------------------------------------
-const INVISIBLE = /[\u200B-\u200F\u2060\uFEFF\u00AD\u3164]/g;
-const foldForNames = (s: string) => s.normalize("NFKC").replace(INVISIBLE, "").replace(/\s+/g, " ");
-const reEsc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+// "Invisible" characters (zero-width space, joiners, word joiner, BOM, soft hyphen, every other format character) are NOT deleted: they are allowed, as optional extras, between ANY two characters of a name
+// and between its words, so "Anand<ZWSP>Kumar Verma" and "Ver\u00ADma" still match. Between the words a space, NBSP, hyphen, underscore or dot (or any mix with invisible characters) is allowed too.
+const GAP = "[\\p{Cf}\\u00AD\\u200B-\\u200F\\u2060\\uFEFF\\u3164]*";
+const WORD_SEP = "(?:[\\s\\-_.]|[\\p{Cf}\\u00AD\\u200B-\\u200F\\u2060\\uFEFF\\u3164])+";
+const reEsc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 type NameRule = { re: RegExp; masked: string };
 const rulesFor = (names: string[]): NameRule[] => {
   const seen = new Set<string>(); const out: NameRule[] = [];
-  for (const raw of [...names].sort((a, b) => b.length - a.length)) {
-    const n = foldForNames(raw).trim(); if (n.length < 2 || seen.has(n.toLowerCase())) continue; seen.add(n.toLowerCase());
-    const body = n.split(" ").map(reEsc).join("\\s+");
+  for (const raw of [...names].sort((x, y) => y.length - x.length)) {
+    const n = raw.normalize("NFKC").replace(/[\p{Cf}\u00AD\u200B-\u200F\u2060\uFEFF\u3164]/gu, "").replace(/\s+/g, " ").trim(); if (n.length < 2 || seen.has(n.toLowerCase())) continue; seen.add(n.toLowerCase());
+    const body = n.split(" ").map((w) => Array.from(w).map(reEsc).join(GAP)).join(WORD_SEP);
     out.push({ re: new RegExp(n.length < 4 ? `(?<![\\p{L}\\p{N}])${body}(?![\\p{L}\\p{N}])` : body, "giu"), masked: maskName(raw) });
   }
   return out;
@@ -95,17 +97,19 @@ const rulesFor = (names: string[]): NameRule[] => {
 /** One string with every known name replaced by its masked form. A string with no name in it is returned exactly as it was. */
 export function maskNamesInText(text: string, names: string[]): string { return applyRules(text, rulesFor(names)); }
 function applyRules(text: string, rules: NameRule[]): string {
-  if (!rules.length || !text) return text; const f = foldForNames(text); let out = f, hit = false;
+  if (!rules.length || !text) return text; const f = text.normalize("NFKC"); let out = f, hit = false; // NFKC turns full-width letters and NBSP into plain ones; nothing is deleted
   for (const r of rules) { r.re.lastIndex = 0; if (r.re.test(out)) { hit = true; r.re.lastIndex = 0; out = out.replace(r.re, () => r.masked); } }
   return hit ? out : text;
 }
-/** Every string anywhere inside a value (a model, a list of log entries) with the known names masked. Opaque tokens (hashes, signatures, keys) are left alone. */
+/** Fields that hold only opaque ids, hashes, signatures and keys. Only THESE (by name, and only while the value really looks opaque) are skipped; every other string is checked, whatever it looks like. */
+const OPAQUE_KEYS = new Set(["hash", "sig", "prev", "publicKey", "kid", "eid", "pid", "id", "key", "headHash", "fileSha256", "token"]);
+/** Every string anywhere inside a value (a model, a list of log entries) with the known names masked. */
 export function maskKnownNames<T>(value: T, names: string[]): T {
   const rules = rulesFor(names); if (!rules.length) return value;
-  const walk = (v: unknown): unknown => {
-    if (typeof v === "string") return /^[\w+/=-]{20,}$/.test(v) ? v : applyRules(v, rules);
-    if (Array.isArray(v)) return v.map(walk);
-    if (v && typeof v === "object") return Object.fromEntries(Object.entries(v as object).map(([k, x]) => [k, walk(x)]));
+  const walk = (v: unknown, key = ""): unknown => {
+    if (typeof v === "string") return OPAQUE_KEYS.has(key) && /^[\w+/=-]{16,}$/.test(v) ? v : applyRules(v, rules);
+    if (Array.isArray(v)) return v.map((x) => walk(x, key));
+    if (v && typeof v === "object") return Object.fromEntries(Object.entries(v as object).map(([k, x]) => [k, walk(x, k)]));
     return v;
   };
   return walk(value) as T;
@@ -115,6 +119,33 @@ const unesc = (x: string) => x.replace(/&lt;/g, "<").replace(/&gt;/g, ">").repla
 export function maskNamesInHtmlText(html: string, names: string[]): string {
   const rules = rulesFor(names); if (!rules.length) return html;
   return html.split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>)/).map((seg, i) => (i % 2 === 1 || !seg ? seg : esc(applyRules(unesc(seg), rules)) === esc(unesc(seg)) ? seg : esc(applyRules(unesc(seg), rules)))).join("");
+}
+
+/** What a public reader sees instead of a typed label or reason when the person it may name has been erased and no pre-masked copy exists (events erased before this release). */
+export const TYPED_PLACEHOLDER = "[hidden after an erasure]";
+const TYPED_KEYS = new Set(["label", "groupLabel", "reason"]);
+/**
+ * Copies of the entries for PUBLIC use with every known name hidden inside the typed text (labels, group labels, reasons, anything else), in the payload only.
+ * `snap` = the pre-masked payloads saved at the moment a person's key was destroyed (seq -> payload); they are used instead of the raw payload, so the result does not depend on a key that no longer exists.
+ * `placeholder` = a person was erased but no snapshot exists: the typed label/groupLabel/reason fields are replaced by TYPED_PLACEHOLDER (fail closed).
+ * The official's own `name` field is left as it is here (it is masked separately, and the report model needs the raw name to mask it exactly once).
+ * The stored signed log and the sealed original are never changed; hashes and signatures are copied as they were.
+ */
+export function maskTypedEntries(entries: SignedEntry[], names: string[], snap: Record<string, unknown> | null, placeholder: boolean): SignedEntry[] {
+  return entries.map((se) => {
+    const p0 = (snap?.[String(se.entry?.seq)] ?? se.entry?.payload) as Record<string, unknown> | undefined; if (!p0 || typeof p0 !== "object") return se;
+    const fromSnap = !!snap?.[String(se.entry?.seq)]; const keepName = se.entry.type === "official_set" ? (se.entry.payload as Record<string, unknown>).name : undefined; // always the raw name from the log, never from a snapshot
+    let p: Record<string, unknown> = maskKnownNames(p0, names);
+    if (placeholder && !fromSnap) p = Object.fromEntries(Object.entries(p).map(([k, v]) => [k, TYPED_KEYS.has(k) && typeof v === "string" && v.trim() ? TYPED_PLACEHOLDER : v]));
+    if (keepName !== undefined) p = { ...p, name: keepName };
+    return { ...se, entry: { ...se.entry, payload: p as typeof se.entry.payload } };
+  });
+}
+/** The payloads that change when the known names are hidden (seq -> masked payload). Saved BEFORE a key is destroyed, so they never depend on it. Holds only masked text. */
+export function typedSnapshot(entries: SignedEntry[], names: string[]): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  for (const se of entries) { const p = se.entry.payload as Record<string, unknown>; if (!p || typeof p !== "object") continue; const m = maskKnownNames(p, names); if (JSON.stringify(m) !== JSON.stringify(p)) out[String(se.entry.seq)] = m; } // fully masked, official name included: a snapshot never holds a raw name
+  return out;
 }
 
 /** The embedded-data escaping of render.ts (jsonForScript), so the re-written block reads exactly like the original kind of block. */

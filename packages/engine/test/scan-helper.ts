@@ -4,9 +4,15 @@
 import { scanPublic, type ScanFinding } from "../src/masking";
 const OPAQUE_TOKEN = /[A-Za-z0-9]{40,}/g;
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-/** Test side only (audit B4): random hashes, signatures and keys in a page are read as phone numbers now and then (a run of 13+ digits). They are blanked here, in ONE place:
- *  opaque tokens of 24 or more letters, digits and + / = that contain a digit and no - or _ (so names joined by - or _ are still found); hex runs of 14 or more (the shortened hash cells and ids); never anything shorter, so a real 10-digit number or an email stays. The production scanner (log.ts, masking.ts) is not touched. */
-export const stripOpaqueForTest = (text: string): string => text.replace(/(?<![A-Za-z0-9+/=_-])(?=[A-Za-z0-9+/=]*\d)[A-Za-z0-9+/=]{24,}(?![A-Za-z0-9+/=_-])/g, " ").replace(/(?<![A-Za-z0-9])[0-9a-fA-F]{14,}(?![A-Za-z0-9])/g, " ");
+/** Test side only (audit B4, narrowed after round 4): the ONLY random shapes that were read as phone numbers are blanked, in one place:
+ *  (1) the values of the fields that hold hashes, signatures and keys in the embedded JSON ("hash", "sig", "prev", "publicKey", "kid", "headHash", "fileSha256");
+ *  (2) the shortened hash cells of the log table (16 hex characters and an ellipsis);
+ *  (3) a whole token of 14 or more hex characters standing alone that contains at least one letter a-f.
+ *  A phone number or an email inside any other long text or token is still seen. The production scanner (log.ts, masking.ts) is not touched. */
+export const stripOpaqueForTest = (text: string): string => text
+  .replace(/"(?:hash|sig|prev|publicKey|kid|headHash|fileSha256)":"[^"]*"/g, '"x":""')
+  .replace(/(?<![A-Za-z0-9])[0-9a-f]{16}…/g, " ")
+  .replace(/(?<![A-Za-z0-9])(?=[0-9a-f]*[a-f])[0-9a-f]{14,}(?![A-Za-z0-9])/g, " "); // only a run that really has a hex letter in it (a pure digit run is NOT blanked)
 export function scanForTest(text: string, opt: { ignoreStrings?: string[]; forbidden?: string[] } = {}): ScanFinding[] {
   let shown = stripOpaqueForTest(text); for (const a of opt.ignoreStrings ?? []) if (a) shown = shown.split(a).join(" "); // test side only: strings the page may legitimately show (a registration number, staff contact points)
   const out = scanPublic(shown);

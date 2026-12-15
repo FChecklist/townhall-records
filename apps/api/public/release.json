@@ -1,9 +1,17 @@
 {
-  "version": "0.3.13",
+  "version": "0.3.14",
   "date": "2026-12-15",
   "name": "Townhall",
-  "stage": "not deployed (unreleased app code; see CHANGELOG 0.3.13)",
+  "stage": "not deployed (unreleased app code; see CHANGELOG 0.3.14)",
   "notes": [
+    {
+      "version": "0.3.14",
+      "date": "2026-12-15",
+      "title": "Hidden names are harder to dodge",
+      "items": [
+        "A name typed with invisible characters or joined by a hyphen, underscore or dot is hidden on the public page too."
+      ]
+    },
     {
       "version": "0.3.13",
       "date": "2026-12-15",

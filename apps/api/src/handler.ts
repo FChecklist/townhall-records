@@ -6,11 +6,11 @@ import {
   type Bytes, BRAND, journeyFor, OFFICIAL_GROUPS, OFFICIAL_GROUP_IDS, OUTCOMES, REASON_CODES, REASON_IDS, postponeQuote, anyOfficer, ROLE_LIMITS, roleCounts, appointProblem, missingChecks, geoFlags, buildRollTemplateXlsx, readPdfTable, parseRollTable, diffRoll, type SheetFlat, HANDSHAKE_MAX_TRIES, HANDSHAKE_TTL_MS, codeHash, openLink, voterConfirm, monitorConfirm, type Handshake, hmacHex, newSerial, paperToken, parsePaperToken, paperLayout, renderPaperSvg, LANGUAGES, coverage, dictionary, isLang, playbook,
   defaultSchedule, validateSchedule, type Schedule, TERMS_VERSION, TERMS_TEXT, termsSha256, priceFor, isCountry, formatPrice, renderReportPdf, pdfSha256, extractSeal, normalizeBallotDesign, defaultBallotDesign, ballotInstruction, type Actor,
   CUSTOM_WORLD_PACK, OPTIONS, PARAMS, RuleError, aesDecrypt, aesEncrypt, applyRecommended, b64url, buildReportModel, canAmendPoint, canChangeRoll, canChangeRule, canDo, canVote, cloneTemplate,
-  deriveKey32, ATTENDANCE_CHECKS, flatProblem, cleanSchedule, scanPublic, effectiveWeight, extractData, fromB64url, issuePasscode, loadAllPacks, maskEmail, maskName, maskPhone, newRuleSet, parseMajority, progressOf, proxyAllowed, randomHex, renderReportHtml,
+  deriveKey32, replayLog, ATTENDANCE_CHECKS, flatProblem, cleanSchedule, scanPublic, effectiveWeight, extractData, fromB64url, issuePasscode, loadAllPacks, maskEmail, maskName, maskPhone, newRuleSet, parseMajority, progressOf, proxyAllowed, randomHex, renderReportHtml,
   sealReport, setOption, validateBallot, canonical, verifyReportHtml, verifyEmbedded, validateParam, verifyPasscode, LOGIN_TTL_MS, sha256Hex, type EnginePack, type EventState, type PointDef, type RuleSet, type Json, type Role,
 } from "../../../packages/engine/src";import { agendaPayload, openPointPayload, receiptOf, resultPayload, sealBoxPayload, type BoxBallot } from "../../../packages/engine/src/commands";
 import { verifyChain } from "../../../packages/engine/src";
-import { maskOfficialEntries, officialNames, maskOfficialNamesInHtml, maskOfficialFreeTextInHtml, maskOfficialNamesInModel, maskKnownNames, maskNamesInHtmlText, officialNameMap, PUBLIC_OFFICIAL_NOTICE, PUBLIC_VIEW_NOTICE, sameSecret } from "./public-mask";
+import { maskOfficialEntries, officialNames, maskOfficialNamesInHtml, maskOfficialFreeTextInHtml, maskOfficialNamesInModel, maskKnownNames, maskNamesInHtmlText, officialNameMap, maskTypedEntries, typedSnapshot, maskNamesInText, PUBLIC_OFFICIAL_NOTICE, PUBLIC_VIEW_NOTICE, sameSecret } from "./public-mask";
 import { paperFlatOk } from "../../../packages/engine/src/paper";
 import { alertOwner, centralConfigured, centralOrder, centralVerify, handleRazorpayWebhook, ownerLedger, pushSiteSummary, recordAttempt, hmacHex as payHmac, same as paySame } from "./payments";
 import {
@@ -78,14 +78,38 @@ async function personStmts(c: Ctx, eid: string, pid: string, p: Contact, flatNo:
   ];
 }
 /** null when that person was erased. Contacts written before per-person keys existed still open with the event key. */
-/** Every name that must not show in full inside typed public text (labels, group labels, reasons): the officials' names in the log plus the names of the people of the event (decrypted here, never returned). An erased person is skipped. */
-async function publicNames(c: Ctx, eid: string, entries: Array<{ entry: { type: string; payload: unknown } }>): Promise<string[]> {
-  const out = new Set<string>(officialNames(entries as any));
-  try { for (const r of (await c.db.prepare("SELECT person_id, ct FROM private_contacts WHERE event_id=?").bind(eid).all<{ person_id: string; ct: string }>()).results) { const o = await openContact(c, eid, r.person_id, r.ct).catch(() => null); if (o?.name && o.name.trim().length >= 2) out.add(o.name.trim()); } } catch { /* no key (erased event): only the officials' names remain */ }
-  return [...out];
-}
 async function openContact(c: Ctx, eid: string, pid: string, ct: string): Promise<Contact | null> {
   try { const sk = await subjectKey(c, eid, "p:" + pid, false); return JSON.parse(await aesDecrypt(sk ?? (await eventKey(c, eid)), ct, eid + "|" + pid)); } catch (e) { if (e instanceof ApiError && e.status === 410) return null; throw e; }
+}
+/** Every name that must not show in full inside typed public text (labels, group labels, reasons): the officials' names in the log plus the names of the people of the event (decrypted here, never returned).
+ *  An erased person is skipped (openContact answers null for them); any OTHER failure is not swallowed: the request fails (fail closed) instead of showing text unmasked.
+ *  Once the event key is destroyed nothing can be decrypted; the pre-masked snapshot saved before that moment (saveTypedSnapshot) covers the people then.
+ *  Cost: one small AES-GCM open per person of the event per public request (a society of a few hundred people is tens of milliseconds, not measured on the free plan); not cached on purpose, so an erased name never lingers in memory. */
+async function publicNames(c: Ctx, eid: string, entries: Array<{ entry: { type: string; payload: unknown } }>): Promise<string[]> {
+  const out = new Set<string>(officialNames(entries as any));
+  const ek = await c.db.prepare("SELECT destroyed_ms FROM event_keys WHERE event_id=?").bind(eid).first<{ destroyed_ms: number | null }>();
+  if (ek?.destroyed_ms) return [...out];
+  for (const r of (await c.db.prepare("SELECT person_id, ct FROM private_contacts WHERE event_id=?").bind(eid).all<{ person_id: string; ct: string }>()).results) { const o = await openContact(c, eid, r.person_id, r.ct); if (o?.name && o.name.trim().length >= 2) out.add(o.name.trim()); }
+  return [...out];
+}
+/** Pre-masked copies of the typed text, saved BEFORE a key is destroyed (person erase, whole-event shred, retention sweep): masked text only, so public paths never depend on a key that can be destroyed. */
+async function saveTypedSnapshot(c: Ctx, eid: string, entries: Array<any>, namesBefore: string[]): Promise<void> {
+  const old = await kvGet(c, "pubsnap:" + eid); const prev: Record<string, unknown> = old ? JSON.parse(old) : {};
+  // an earlier snapshot (taken when other names were still readable) is the starting point, so a later one can only hide MORE, never put a name back
+  const start = entries.map((se) => (prev[String(se.entry.seq)] ? { ...se, entry: { ...se.entry, payload: prev[String(se.entry.seq)] } } : se));
+  const merged = { ...prev, ...typedSnapshot(start, namesBefore) };
+  await kvSet(c, "pubsnap:" + eid, JSON.stringify(merged));
+}
+/** What the public reads of an event are built from: the log with every known name hidden inside the typed text, the model replayed from THAT log (so labels, reasons and group labels in the model are masked too), and the public log. `limit` = only the first N entries (the sealed report's length). */
+async function publicBundle(c: Ctx, tx: Tx, limit?: number) {
+  const base = limit ? tx.entries.slice(0, limit) : tx.entries;
+  const names = await publicNames(c, tx.eid, tx.entries);
+  const sn = await kvGet(c, "pubsnap:" + tx.eid); const snap = sn ? JSON.parse(sn) : null;
+  const erased = !!(await c.db.prepare("SELECT 1 x FROM event_keys WHERE event_id=? AND destroyed_ms IS NOT NULL UNION ALL SELECT 1 FROM subject_keys WHERE event_id=? AND ref LIKE 'p:%' AND destroyed_ms IS NOT NULL LIMIT 1").bind(tx.eid, tx.eid).first());
+  const typed = maskTypedEntries(base, names, snap, erased && !snap); // erased with no snapshot (events erased before this release): typed text is replaced, not shown
+  const st = await replayLog(typed);
+  const model = maskOfficialNamesInModel(buildReportModel(st), officialNameMap(base));
+  return { model, st, typed, log: maskOfficialEntries(typed), names };
 }
 async function contactOf(c: Ctx, eid: string, pid: string): Promise<Contact> {
   const r = await c.db.prepare("SELECT ct FROM private_contacts WHERE person_id=? AND event_id=?").bind(pid, eid).first<{ ct: string }>();
@@ -179,18 +203,19 @@ route("GET", "/api/events/:id", async (c, m) => {
   const tx = await Tx.load(c, m[1]!); const st = await tx.st();
   // FIX2: this anonymous route masked nothing in the officials fields before; the name is already masked by the model, the designation, authority, note and the "Listed ..." lines are masked here.
   // FIX4: group labels, person labels and typed reasons also hide the known names typed inside them.
-  return json({ model: maskKnownNames(maskOfficialNamesInModel(buildReportModel(st), officialNameMap(tx.entries)), await publicNames(c, tx.eid, tx.entries)), progress: progressOf(st) });
+  return json({ model: (await publicBundle(c, tx)).model, progress: progressOf(st) }); // FIX5: replayed from the log with known names hidden inside typed text (labels, group labels, reasons)
 });
 route("GET", "/api/events/:id/log", async (c, m) => {
   const e = await loadEntries(c.db, m[1]!); if (!e.length) throw err(404, "no_event", "No such event.");
   // 0.3.9 (DEC-P06-001, option A): officials' names are masked on output; the stored chain is unchanged.
-  return json({ head: { seq: e.length, hash: e.at(-1)!.hash }, entries: maskKnownNames(maskOfficialEntries(e), await publicNames(c, m[1]!, e)), notice: PUBLIC_OFFICIAL_NOTICE, ...(await publicKey(c.env)) });
+  return json({ head: { seq: e.length, hash: e.at(-1)!.hash }, entries: (await publicBundle(c, await Tx.load(c, m[1]!))).log, notice: PUBLIC_OFFICIAL_NOTICE, ...(await publicKey(c.env)) }); // FIX5: typed text masked, from the pre-masked snapshot once a key was destroyed
 });
 route("GET", "/api/events/:id/template", async (c, m) => {
-  const t = cloneTemplate(await (await Tx.load(c, m[1]!)).st(), { cloneIsVerifiedOrganizerOfSource: false });
+  const pb = await publicBundle(c, await Tx.load(c, m[1]!)); // labels come from the replay of the masked log
+  const t = cloneTemplate(pb.st, { cloneIsVerifiedOrganizerOfSource: false });
   // DEC-P06-001: officials are copied into a template only for the verified Organizer or Host of the source event (clone.ts), so this anonymous read gets none; the map only masks names if that ever changes.
-  const ttx = await Tx.load(c, m[1]!); // person labels in the template are free text too
-  return json(maskKnownNames({ ...t, officials: t.officials.map((o) => ({ ...o, name: maskName(o.name) })) }, await publicNames(c, ttx.eid, ttx.entries)));
+
+  return json({ ...t, officials: t.officials.map((o) => ({ ...o, name: maskName(o.name) })) });
 });
 route("GET", "/api/events/:id/receipts/:pid", async (c, m) => {
   const st = await (await Tx.load(c, m[1]!)).st(); const seal = st.seals.get(m[2]!);
@@ -199,16 +224,12 @@ route("GET", "/api/events/:id/receipts/:pid", async (c, m) => {
   return json(q ? { found: seal.receipts.includes(q) } : { receipts: seal.receipts, digest: seal.digest });
 });
 
-async function pageFor(c: Ctx, eid: string): Promise<{ html: string; sealed: boolean }> {
-  const rep = await c.db.prepare("SELECT html FROM reports WHERE event_id=? ORDER BY rev DESC LIMIT 1").bind(eid).first<{ html: string }>();
-  if (rep) return { html: rep.html, sealed: true };
-  const tx = await Tx.load(c, eid); const pk = await publicKey(c.env);
-  return { html: renderReportHtml(buildReportModel(await tx.st()), tx.entries, pk.publicKey, pk.kid), sealed: false };
-}
 route("GET", "/api/r/:id", async (c, m) => {
-  const { html: rawHtml } = await pageFor(c, m[1]!);
-  // 0.3.9: every raw official name in the page (including the embedded aoa-data) is replaced by its masked form.
-  const entries0 = (await Tx.load(c, m[1]!)).entries; const names0 = await publicNames(c, m[1]!, entries0); const html = maskNamesInHtmlText(maskOfficialNamesInHtml(maskOfficialFreeTextInHtml(rawHtml, entries0, names0), officialNames(entries0)), names0); // free text first (its anchors use the masked name the page already shows)
+  // FIX5: the public page is rendered from the masked replay of the log (the sealed report's length when one exists), never from the stored sealed file, so labels, group labels and reasons are masked
+  // from the pre-masked copy even after a key was destroyed. It has no seal block, as before it was not the sealed file. The sealed original stays available to the Organizer, byte for byte.
+  const tx = await Tx.load(c, m[1]!); const rep = await c.db.prepare("SELECT html FROM reports WHERE event_id=? ORDER BY rev DESC LIMIT 1").bind(tx.eid).first<{ html: string }>();
+  const pk = await publicKey(c.env); const pb = await publicBundle(c, tx, rep ? extractData(rep.html)?.log.length : undefined);
+  const html = maskOfficialNamesInHtml(renderReportHtml(pb.model, pb.log, pk.publicKey, pk.kid), officialNames(tx.entries));
   const dl = c.url.searchParams.get("download") === "1";
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "content-disposition": `${dl ? "attachment" : "inline"}; filename="aoa-rwa-${m[1]!.slice(0, 8)}-public-view.html"`, "x-townhall-view": "public-masked", "x-content-type-options": "nosniff", "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:" } });
 });
@@ -220,8 +241,8 @@ route("GET", "/api/r/:id/head", async (c, m) => {
 });
 /** 0.3.9 (coordinator, 13 Dec 2026): the public check runs on the SERVER over the raw stored chain and the sealed file. Only the result and masked text leave; names, raw log and sealed digest stay inside. */
 route("GET", "/api/r/:id/check", async (c, m) => {
-  const eid = m[1]!; const tx = await Tx.load(c, eid); const pk = await publicKey(c.env); const names = officialNames(tx.entries);
-  const scrub = (s: string) => names.reduce((acc, n) => acc.split(n).join(maskName(n)), s);
+  const eid = m[1]!; const tx = await Tx.load(c, eid); const pk = await publicKey(c.env); const names = await publicNames(c, eid, tx.entries);
+  const scrub = (s: string) => maskNamesInText(s, names); // officials AND people, any letter case
   const rep = await c.db.prepare("SELECT html FROM reports WHERE event_id=? ORDER BY rev DESC LIMIT 1").bind(eid).first<{ html: string }>();
   const model = buildReportModel(await tx.st());
   let afterSeal = 0; let ok: boolean, problems: string[], seal: boolean | null = null, chain: boolean, replayOk: boolean, keyMatches: boolean | null = null;
@@ -243,7 +264,7 @@ route("GET", "/api/events/:id/report/original", async (c, m) => {
   if (!rep) throw err(409, "not_published", "The report is published when the event closes.");
   return new Response(rep.html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "content-disposition": `attachment; filename="aoa-rwa-${tx.eid.slice(0, 8)}-report.html"`, "x-townhall-view": "sealed-original", "x-content-type-options": "nosniff", "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:" } });
 });
-route("GET", "/api/r/:id/data", async (c, m) => { const tx = await Tx.load(c, m[1]!); const pk = await publicKey(c.env); const nm = await publicNames(c, tx.eid, tx.entries); return json({ model: maskKnownNames(maskOfficialNamesInModel(buildReportModel(await tx.st()), officialNameMap(tx.entries)), nm), log: maskKnownNames(maskOfficialEntries(tx.entries), nm), notice: PUBLIC_OFFICIAL_NOTICE, ...pk }); });
+route("GET", "/api/r/:id/data", async (c, m) => { const tx = await Tx.load(c, m[1]!); const pk = await publicKey(c.env); const pb = await publicBundle(c, tx); return json({ model: pb.model, log: pb.log, notice: PUBLIC_OFFICIAL_NOTICE, ...pk }); });
 
 // ------------------------------------------------------------------------------------------------ create event (and clone)
 route("POST", "/api/events", async (c) => {
@@ -909,11 +930,12 @@ route("POST", "/api/events/:id/privacy/requests/:rid/resolve", async (c, m) => {
 /** Erase ONE person (their contact) and/or ONE flat's attendee data (photos and the name written at check-in). Organizer only; also after the event is over. The public record is unchanged. */
 route("POST", "/api/events/:id/privacy/erase", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "erase_data"); const st = await tx.st(); const reason = publicReason(c.body.reason); const refs: string[] = [];
+  const namesBefore = await publicNames(c, tx.eid, tx.entries); // taken while the keys still open: the pre-masked copy of the typed text is saved from these
   if (typeof c.body.personId === "string") { if (!(await c.db.prepare("SELECT 1 x FROM people WHERE id=? AND event_id=?").bind(c.body.personId, tx.eid).first())) throw err(404, "no_person", "No such person."); refs.push("p:" + c.body.personId); }
   if (typeof c.body.flatNo === "string") refs.push("f:" + flatStr(c.body.flatNo, "flatNo")); if (!refs.length) throw err(400, "nothing", "Say personId and/or flatNo.");
   for (const ref of refs) await c.db.prepare("INSERT INTO subject_keys(event_id,ref,wrapped_key,created_ms,destroyed_ms) VALUES(?,?,NULL,?,?) ON CONFLICT(event_id,ref) DO UPDATE SET wrapped_key=NULL, destroyed_ms=excluded.destroyed_ms").bind(tx.eid, ref, c.now, c.now).run();
   for (const ref of refs) if (ref.startsWith("f:")) await c.db.prepare("UPDATE handshakes SET attendee_name='', voter_token=NULL WHERE event_id=? AND flat_no=?").bind(tx.eid, ref.slice(2)).run(); /* the handshake name and hand-over token are sealed under the handshake key, not the flat key: erasing the flat clears them too */
-  await tx.add("person_erased", ENTRY_ACTOR(st, pid), { refs, reason } as any); await tx.commit(); return json({ ok: true, erased: refs, note: [refs.some((r) => r.startsWith("p:")) ? ERASE_PERSON : "", refs.some((r) => r.startsWith("f:")) ? ERASE_FLAT : ""].filter(Boolean).join(" ") + " The reason you typed is published in the public record. Only the Organizer can erase private details." });
+  await tx.add("person_erased", ENTRY_ACTOR(st, pid), { refs, reason } as any); await tx.commit(); await saveTypedSnapshot(c, tx.eid, tx.entries, namesBefore); return json({ ok: true, erased: refs, note: [refs.some((r) => r.startsWith("p:")) ? ERASE_PERSON : "", refs.some((r) => r.startsWith("f:")) ? ERASE_FLAT : ""].filter(Boolean).join(" ") + " The reason you typed is published in the public record. Only the Organizer can erase private details." });
 });
 /** The WORKING view: while an Attendance Monitor is checking a person in, they see that person's name in full to compare with the ID; the moment the flat is marked present it is hidden again. Every look is logged. */
 route("GET", "/api/events/:id/verify/:flat", async (c, m) => {
@@ -1120,8 +1142,9 @@ const ERASE_PERSON = "Erasing destroys the key to the contact details held for t
 const ERASE_FLAT = "Erasing destroys the key to the check-in names and photos held for this flat, so the app can no longer read them. " + ERASE_REST; // scoped: a flat erase destroys only the f:<flat> key
 route("POST", "/api/events/:id/crypto-shred", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "erase_data"); const st = await tx.st(); // organizer only, also after the event closed
-  await tx.add("key_destroyed", ENTRY_ACTOR(st, pid), { by: pid });
+  const namesBefore = await publicNames(c, tx.eid, tx.entries); await tx.add("key_destroyed", ENTRY_ACTOR(st, pid), { by: pid });
   await tx.commit([c.db.prepare("UPDATE event_keys SET wrapped_key=NULL, destroyed_ms=? WHERE event_id=?").bind(c.now, tx.eid), c.db.prepare("UPDATE handshakes SET mobile_fp=NULL, mobile_masked=NULL, attendee_name='', voter_token=NULL, device_hash=NULL, ua_hash=NULL, ip_hash=NULL, browser_hash=NULL WHERE event_id=?").bind(tx.eid)]); /* audit AQ: the keyed hash of the phone number, the masked number, the sealed name and the device hashes of the handshakes are cleared with the key */
+  await saveTypedSnapshot(c, tx.eid, tx.entries, namesBefore);
   return json({ ok: true, note: "Private details are kept until the Organizer erases them. " + ERASE_EVENT + " Only the Organizer can erase private details." });
 });
 
@@ -1316,8 +1339,8 @@ route("POST", "/api/internal/tick", async (c) => {
       const tx = await Tx.load(c, r.event_id); const st = await tx.st(); const pub = st.closedInfo?.ts ?? 0; const params = st.rules?.params ?? {};
       const days = Math.max((params["privacy.retentionDays"] as number | null) ?? 365, (((params["retention.years"] as number | null) ?? 0) * 365));
       if (!pub || c.now < pub + days * 86_400_000) continue;
-      c.eventId = r.event_id; await tx.add("key_destroyed", { system: true }, { auto: true, reason: `automatic erasure after ${days} days (switched on by the deployment)` } as any);
-      await tx.commit([c.db.prepare("UPDATE event_keys SET wrapped_key=NULL, destroyed_ms=? WHERE event_id=?").bind(c.now, r.event_id), c.db.prepare("UPDATE handshakes SET mobile_fp=NULL, mobile_masked=NULL, attendee_name='', voter_token=NULL, device_hash=NULL, ua_hash=NULL, ip_hash=NULL, browser_hash=NULL WHERE event_id=?").bind(r.event_id)]); erased.push(r.event_id);
+      c.eventId = r.event_id; const namesBefore = await publicNames(c, r.event_id, tx.entries); await tx.add("key_destroyed", { system: true }, { auto: true, reason: `automatic erasure after ${days} days (switched on by the deployment)` } as any);
+      await tx.commit([c.db.prepare("UPDATE event_keys SET wrapped_key=NULL, destroyed_ms=? WHERE event_id=?").bind(c.now, r.event_id), c.db.prepare("UPDATE handshakes SET mobile_fp=NULL, mobile_masked=NULL, attendee_name='', voter_token=NULL, device_hash=NULL, ua_hash=NULL, ip_hash=NULL, browser_hash=NULL WHERE event_id=?").bind(r.event_id)]); await saveTypedSnapshot(c, r.event_id, tx.entries, namesBefore); erased.push(r.event_id);
     } catch (e) { failed.push(r.event_id); await platformAlert(c, "tick_erase_failed", "event " + r.event_id.slice(0, 8) + ": " + String((e as any)?.code ?? (e as any)?.message ?? e).slice(0, 80)); } // one failing event never stops the others or the site summary
   }
   const summaries = await pushSiteSummary(c).catch(() => 0);
@@ -1327,8 +1350,8 @@ async function reportBytes(c: Ctx, eid: string, publicView = false): Promise<{ h
   const rep = await c.db.prepare("SELECT html FROM reports WHERE event_id=? ORDER BY rev DESC LIMIT 1").bind(eid).first<{ html: string }>();
   if (!rep) throw err(409, "not_published", "The report is published when the event closes.");
   const data = extractData(rep.html)!, seal = extractSeal(rep.html);
-  const nm = publicView ? await publicNames(c, eid, data.log) : []; // FIX4: labels, group labels and reasons hide known names in the public PDF too
-  const pdf = await renderReportPdf(publicView ? maskKnownNames({ ...data, model: maskOfficialNamesInModel(data.model, officialNameMap(data.log)), log: maskOfficialEntries(data.log) }, nm) : data, publicView ? null : seal, { publicView, reportUrl: `${(c.env.PUBLIC_ORIGIN ?? c.url.origin).replace(/\/+$/, "")}/api/r/${eid}` });
+  const pb = publicView ? await publicBundle(c, await Tx.load(c, eid), data.log.length) : null; // FIX5: the public PDF is built from the masked replay of the sealed length
+  const pdf = await renderReportPdf(pb ? { ...data, model: pb.model, log: pb.log } : data, publicView ? null : seal, { publicView, reportUrl: `${(c.env.PUBLIC_ORIGIN ?? c.url.origin).replace(/\/+$/, "")}/api/r/${eid}` });
   return { html: rep.html, pdf, pdfSha256: await pdfSha256(pdf), fileSha256: seal?.fileSha256 ?? "" };
 }
 route("GET", "/api/r/:id/pdf", async (c, m) => {

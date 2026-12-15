@@ -1,10 +1,15 @@
 {
   "product": "Townhall Records (Meetings and Elections for AOA, RWA and HOA societies)",
-  "version": "0.3.13",
+  "version": "0.3.14",
   "releasedAt": "2026-12-15",
   "releasedAtIST": "2026-12-15 IST (build date; not deployed; deploy date set when deployed)",
   "commit": "unverified until merge",
   "changes": [
+    {
+      "version": "0.3.14",
+      "releasedAt": "2026-12-15",
+      "notes": "Audit round 4 (PATCH): names written with zero-width or soft-hyphen characters, or joined by hyphen, underscore or dot, are masked inside typed text; a name inside a long no-space string is masked. Not deployed."
+    },
     {
       "version": "0.3.13",
       "releasedAt": "2026-12-15",
