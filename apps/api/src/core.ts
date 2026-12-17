@@ -122,7 +122,13 @@ export async function mailsToday(c: Ctx): Promise<Array<{ provider: string; n: n
   return (await c.db.prepare("SELECT provider, n FROM mail_counter WHERE day=?").bind(dayOf(c.now)).all<{ provider: string; n: number }>()).results;
 }
 /** Sends one mail through the first provider with quota left. Over quota everywhere -> 503 mail_quota_reached (shown in the super console). */
-export async function sendMail(c: Ctx, to: string, subject: string, text: string, attachments: Attachment[] = []): Promise<void> {
+// The 139 rule (owner, 2 Dec 2026): every outbound e-mail starts with the static Devanagari mark १३९.
+// Plain-text mail cannot carry the HTML attributes (lang, class), so the mark is the first line of the body.
+// This is the single send path, so every caller is covered; the test pins it.
+export const MARK_139 = "\u0967\u0969\u096f";
+export const withMark139 = (text: string): string => (text.startsWith(MARK_139) ? text : `${MARK_139}\n\n${text}`);
+export async function sendMail(c: Ctx, to: string, subject: string, rawText: string, attachments: Attachment[] = []): Promise<void> {
+  const text = withMark139(rawText);
   const providers: Mailer[] = [];
   if (c.env.MAILER) providers.push(c.env.MAILER);
   else if (c.env.RESEND_API_KEY) providers.push(new ResendMailer(c.env.RESEND_API_KEY, c.env.MAIL_FROM ?? "Townhall <noreply@example.invalid>"));
