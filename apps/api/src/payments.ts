@@ -5,7 +5,7 @@
 //   summary-> POST {central}/api/pay/site-summary  (ledger C -> ledger B monthly totals)
 // Ledger C (this product) keeps one row per attempt, per refund and per delivery, with the same ids as A and B. Nothing here ever stores card data or a payer's full e-mail or mobile number.
 import { maskEmail, maskPhone } from "../../../packages/engine/src";
-import { err, type Ctx, type Env } from "./core";
+import { err, testModeOn, type Ctx, type Env } from "./core";
 
 /** Every payment of this product goes through the owner's central service, IT SERVICES BY RAJAT AGARWAL, unless a deployment points elsewhere. It needs this product's site key and its registered host name (PAY_SITE). */
 export const CENTRAL_DEFAULT = "https://itservices-rajat-agarwal.pages.dev";
@@ -17,7 +17,7 @@ export const PRODUCT = "townhall";
 export interface OrderInfo { orderId: string | null; keyId: string | null; txnId: string | null }
 /** Opens the order at the central service. With the service configured a failure is an error (nobody pays into nothing); in TEST mode with no service a local test order is used. */
 export async function centralOrder(c: Ctx, p: { paymentId: string; kind: string; purpose: "event" | "reschedule"; amountMinor: number; currency: string; eventId: string; label: string; userRef: string }): Promise<OrderInfo> {
-  if (!centralConfigured(c.env)) { if (c.env.TEST_MODE === "1") return { orderId: null, keyId: null, txnId: null }; throw err(503, "pay_disabled", "Payments are not switched on yet."); }
+  if (!centralConfigured(c.env)) { if (testModeOn(c)) return { orderId: null, keyId: null, txnId: null }; throw err(503, "pay_disabled", "Payments are not switched on yet."); }
   let r: Response;
   try {
     r = await fetch(`${base(c.env)}/api/pay/order`, { method: "POST", headers: siteHeaders(c.env), signal: AbortSignal.timeout(8000),

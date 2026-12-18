@@ -1,10 +1,15 @@
 {
   "product": "Townhall Records (Meetings and Elections for AOA, RWA and HOA societies)",
-  "version": "0.3.3",
-  "releasedAt": "2026-12-10",
-  "releasedAtIST": "2026-12-10 IST (build date; not deployed; deploy date set when deployed)",
+  "version": "0.3.4",
+  "releasedAt": "2026-12-18",
+  "releasedAtIST": "2026-12-18 IST (build date; not deployed; deploy date set when deployed)",
   "commit": "unverified until merge",
   "changes": [
+    {
+      "version": "0.3.4",
+      "releasedAt": "2026-12-18",
+      "notes": "Payment test mode can no longer open test payments or the Turnstile test token on the public site (townhall-records.com and its subdomains), even if TEST_MODE is set. The committed config no longer sets TEST_MODE. The Pay button shows test wording only in test mode. Test: apps/api/test/test-mode-guard.test.ts. Audit PAY-W1 finding C3."
+    },
     {
       "version": "0.3.3",
       "releasedAt": "2026-12-10",

@@ -10,6 +10,18 @@ Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry 
 
 Tests only, no version change: the ledger webhook test stamps events from the harness clock instead of the real date (the site-summary test failed from 1 Dec 2026).
 
+## 0.3.4 - in-app product (apps/api) - release date: 2026-12-18 (not deployed)
+
+Payment test mode can no longer open test payments on the public site (audit PAY-W1, finding C3). This is a patch: a safety fix, no new feature.
+
+- **The committed config no longer turns test mode on.** `apps/api/wrangler.toml` does not set `TEST_MODE`. Local development gets it from `apps/api/.dev.vars`, which `scripts/gen-dev-vars.ts` writes; that file is gitignored.
+- **Production host guard.** `testModeOn()` in `apps/api/src/core.ts` is the one check for test mode. If `TEST_MODE` is on but the request is to `townhall-records.com` or one of its subdomains, the API refuses the test-payment confirm, the pay-link test payment, the webhook test branch, the local test order and the Turnstile test token, as live mode does. It also writes a warning to the log.
+- **No test wording when test mode is off.** The organizer's Pay button (`apps/api/public/assets/desk-setup.js`) shows "(test mode)" only when `apps/api/public/config.json` says test mode. The committed `config.json` now says `testMode: false`. `apps/api/dev.mjs` serves test mode for local use only.
+- Test: `apps/api/test/test-mode-guard.test.ts` (10 tests; 7 of them fail on the 0.3.3 code). The API suite went from 886 to 896 tests, all passing.
+- Not covered: the live value of `TEST_MODE` on the deployed site is unverified. A deployment on a host name that is not `townhall-records.com` (for example a `.pages.dev` preview) is not caught by the host check. The direct payment path to IT Services (audit M8) and the GST and tax wording are not changed here.
+
+Change id: CHG-TOWNHALL-20261218-PAYFIX2. Branch: `fix/townhall-test-mode-guard`.
+
 ## 0.3.3 - in-app product (apps/api) - release date: 2026-12-10 (not deployed)
 
 Hide the I agree tick box on the team desk first sign-in and on the end-of-event recreate screen (owner order 10 Dec 2026). The box is pre-ticked and hidden; pressing the button is the acceptance and the server keeps the same terms record. Removed the dead please-tick messages. Test: apps/api/test/hide-agree-box.test.ts.

@@ -13,7 +13,7 @@ import { agendaPayload, openPointPayload, receiptOf, resultPayload, sealBoxPaylo
 import { centralConfigured, centralOrder, centralVerify, handleRazorpayWebhook, ownerLedger, pushSiteSummary, recordAttempt, hmacHex as payHmac, same as paySame } from "./payments";
 import {
   ApiError, D1PasscodeStore, Tx, actorOf, checkTurnstile, createSession, err, int, json, loadEntries, mailLimit, mailQuotaLeft, mailsToday, newId, optStr, pepperHash, publicKey, rateLimit, readBody, requireSession,
-  sendMail, str, email as emailOf, type Ctx, type D1Stmt, type Env,
+  sendMail, str, email as emailOf, testModeOn, type Ctx, type D1Stmt, type Env,
 } from "./core";
 
 export const PACKS: Map<string, EnginePack> = loadAllPacks(rulePacks, [], extraPacks);
@@ -565,7 +565,7 @@ route("POST", "/api/events/:id/confirm", async (c, m) => {
 
 // ---- payment links: the Organizer or a Host creates one, anyone can pay it (no sign-in), like the Corporate Tambola payment link
 async function createPayment(c: Ctx, tx: Tx, st: EventState, pid: string, purpose: "event" | "reschedule", amountMinor: number, currency: string) {
-  const paymentId = newId("pay_", 8); const mode = c.env.TEST_MODE === "1" ? "test" : "live";
+  const paymentId = newId("pay_", 8); const mode = testModeOn(c) ? "test" : "live";
   const o = await centralOrder(c, { paymentId, kind: st.created!.kind, purpose, amountMinor, currency, eventId: tx.eid, label: `${st.created!.kind}: ${st.created!.title}`, userRef: pid });
   await tx.add("payment_state", ENTRY_ACTOR(st, pid), { paymentId, state: "created", amountMinor, currency, mode, purpose, txnId: o.txnId, orderId: o.orderId } as any, (seq) => [c.db.prepare("INSERT INTO payments(payment_id,event_id,state,mode,order_id,amount_minor,currency,ref,log_seq,at_ms,txn_id) VALUES(?,?,'created',?,?,?,?,?,?,?,?)").bind(paymentId, tx.eid, mode, o.orderId, amountMinor, currency, purpose, seq, c.now, o.txnId)]);
   await tx.commit(); return { paymentId, orderId: o.orderId, keyId: o.keyId, txnId: o.txnId };
@@ -588,7 +588,7 @@ route("POST", "/api/events/:id/pay-link", async (c, m) => {
 });
 route("GET", "/api/pay/link/:token", async (c, m) => {
   const p = await payByToken(c, m[1]!); const cr = p.st.created!;
-  return json({ event: { title: cr.title, society: cr.society.name, kind: cr.kind }, purpose: p.pay.purpose, amountMinor: p.pay.amountMinor, currency: p.pay.currency, paid: p.paid, orderId: p.orderId, mode: c.env.TEST_MODE === "1" ? "test" : "live", keyId: null, txnId: (await c.db.prepare("SELECT txn_id FROM payments WHERE payment_id=? AND state='created'").bind(p.paymentId).first<{ txn_id: string | null }>())?.txn_id ?? null, checkoutOrigin: centralConfigured(c.env) ? (c.env.PAY_SERVICE_URL ?? "https://itservices-rajat-agarwal.pages.dev").replace(/\/+$/, "") : null,
+  return json({ event: { title: cr.title, society: cr.society.name, kind: cr.kind }, purpose: p.pay.purpose, amountMinor: p.pay.amountMinor, currency: p.pay.currency, paid: p.paid, orderId: p.orderId, mode: testModeOn(c) ? "test" : "live", keyId: null, txnId: (await c.db.prepare("SELECT txn_id FROM payments WHERE payment_id=? AND state='created'").bind(p.paymentId).first<{ txn_id: string | null }>())?.txn_id ?? null, checkoutOrigin: centralConfigured(c.env) ? (c.env.PAY_SERVICE_URL ?? "https://itservices-rajat-agarwal.pages.dev").replace(/\/+$/, "") : null,
     note: p.pay.purpose === "reschedule" ? "This is the charge for postponing the meeting again. It is half the event price." : "This pays for the meeting or election. Anyone may pay." });
 });
 route("POST", "/api/pay/link/:token/payer", async (c, m) => {
@@ -597,7 +597,7 @@ route("POST", "/api/pay/link/:token/payer", async (c, m) => {
   await kvSet(c, "payer:" + p.paymentId, await aesEncrypt(await eventKey(c, p.eventId), JSON.stringify(who), p.eventId + "|payer|" + p.paymentId)); return json({ ok: true });
 });
 route("POST", "/api/pay/link/:token/test-pay", async (c, m) => {
-  if (c.env.TEST_MODE !== "1") throw err(404, "not_found", "Not found."); const p = await payByToken(c, m[1]!);
+  if (!testModeOn(c)) throw err(404, "not_found", "Not found."); const p = await payByToken(c, m[1]!);
   c.eventId = p.eventId; await markPaid(c, p.eventId, p.paymentId, "pay-link"); return json({ ok: true });
 });
 // ---- the society's own rules: say where its bye-laws differ from the law pack, and add any rule the pack has no field for
@@ -906,10 +906,10 @@ route("POST", "/api/events/:id/crypto-shred", async (c, m) => {
 // ------------------------------------------------------------------------------------------------ payment (TEST mode only in this build)
 route("POST", "/api/events/:id/pay", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "pay"); const st = await tx.st();
-  if (c.env.TEST_MODE !== "1" && !centralConfigured(c.env)) throw err(503, "pay_disabled", "Payments are not switched on yet.");
+  if (!testModeOn(c) && !centralConfigured(c.env)) throw err(503, "pay_disabled", "Payments are not switched on yet.");
   if (st.paid) throw err(409, "already_paid", "This event is already paid.");
   const price = priceFor(st.created!.kind, st.created!.country); const p = await createPayment(c, tx, st, pid, "event", price.amountMinor, price.currency);
-  return json({ paymentId: p.paymentId, amountMinor: price.amountMinor, currency: price.currency, price: formatPrice(price), mode: c.env.TEST_MODE === "1" ? "test" : "live", orderId: p.orderId, keyId: p.keyId, txnId: p.txnId, payPath: await payPathFor(c, p.paymentId) }, 201);
+  return json({ paymentId: p.paymentId, amountMinor: price.amountMinor, currency: price.currency, price: formatPrice(price), mode: testModeOn(c) ? "test" : "live", orderId: p.orderId, keyId: p.keyId, txnId: p.txnId, payPath: await payPathFor(c, p.paymentId) }, 201);
 });
 async function markPaid(c: Ctx, eid: string, paymentId: string, via: string): Promise<void> {
   const tx = await Tx.load(c, eid); const st = await tx.st();
@@ -923,7 +923,7 @@ async function markPaid(c: Ctx, eid: string, paymentId: string, via: string): Pr
   }
 }
 route("POST", "/api/pay/test-confirm", async (c) => {
-  if (c.env.TEST_MODE !== "1") throw err(404, "not_found", "Not found.");
+  if (!testModeOn(c)) throw err(404, "not_found", "Not found.");
   const eid = str(c.body.eventId, "eventId", 10, 64); const { pid } = await staff(c, eid, "pay");
   void pid; await markPaid(c, eid, str(c.body.paymentId, "paymentId", 3, 40), "test-confirm"); return json({ ok: true });
 });
@@ -932,7 +932,7 @@ route("POST", "/api/pay/webhook", async (c) => {
     const r = await handleRazorpayWebhook(c, String((c.body as any).__raw ?? JSON.stringify(c.body)), async (eid, pid2, via) => { c.eventId = eid; await markPaid(c, eid, pid2, via); }); return json({ ok: true, result: r.result });
   }
   const sig = c.req.headers.get("x-signature") ?? ""; const secret = c.env.PAY_WEBHOOK_SECRET;
-  if (!secret || c.env.TEST_MODE !== "1") throw err(404, "not_found", "Not found.");
+  if (!secret || !testModeOn(c)) throw err(404, "not_found", "Not found.");
   const raw = JSON.stringify(c.body);
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   const mac = Array.from(new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(raw))), (x) => x.toString(16).padStart(2, "0")).join("");
@@ -1472,7 +1472,7 @@ route("GET", "/api/super/overview", async (c) => {
   const mail = await mailsToday(c); const limit = mailLimit(c.env);
   const storage = await c.db.prepare("SELECT (SELECT COUNT(*) FROM log_entries) log_entries, (SELECT COUNT(*) FROM private_evidence) evidence, (SELECT COALESCE(SUM(LENGTH(ct)),0) FROM private_evidence) evidence_bytes, (SELECT COUNT(*) FROM events) events").first();
   const anchors = (await c.db.prepare("SELECT event_id, head_seq, kind, at_ms FROM anchors ORDER BY id DESC LIMIT 50").all()).results;
-  return json({ events, payments, mail: { today: mail, dailyLimit: limit, quotaReached: !(await mailQuotaLeft(c)) }, storage, anchors, health: { ok: true, testMode: c.env.TEST_MODE === "1" } });
+  return json({ events, payments, mail: { today: mail, dailyLimit: limit, quotaReached: !(await mailQuotaLeft(c)) }, storage, anchors, health: { ok: true, testMode: testModeOn(c) } });
 });
 route("POST", "/api/super/events/:id/suspend", async (c, m) => {
   const s = await requireSession(c, "super"); void s; const tx = await Tx.load(c, m[1]!); const st = await tx.st(); const reason = str(c.body.reason, "reason", 5, 300);

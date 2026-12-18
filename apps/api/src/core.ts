@@ -83,6 +83,26 @@ export async function rateLimit(c: Ctx, kind: string, value: string, limit: numb
   if ((row?.n ?? 0) > limit) throw err(429, "rate_limited", "Too many tries. Please wait a little and try again.", { retryAfterSec: windowSec });
 }
 
+// ---- test mode guard (PAY-FIX-2, finding C3) ----
+// The public site is townhall-records.com and every subdomain of it. Test mode must never run there,
+// even if the TEST_MODE flag is set by mistake in a deployment. A lookalike such as
+// "notTownhall-records.com" is not the production site, so it is not blocked.
+export function isProductionHost(hostname: string): boolean {
+  const h = hostname.toLowerCase();
+  return h === "townhall-records.com" || h.endsWith(".townhall-records.com");
+}
+/** The one place that decides whether test mode is on for this request.
+ *  Test mode = the TEST_MODE flag is "1" AND the request is not to a production host.
+ *  If the flag is on but the host is production, we refuse (fail closed) and write a warning to the log. */
+export function testModeOn(c: { env: Env; url: URL }): boolean {
+  if (c.env.TEST_MODE !== "1") return false;
+  if (isProductionHost(c.url.hostname)) {
+    console.warn("TEST_MODE guard: TEST_MODE is on but this request is to a production host. Test payments and the Turnstile test token are refused.");
+    return false;
+  }
+  return true;
+}
+
 // ---- turnstile (fails closed) ----
 export async function checkTurnstile(c: Ctx, token: unknown): Promise<void> {
   const t = typeof token === "string" ? token : "";
@@ -93,7 +113,7 @@ export async function checkTurnstile(c: Ctx, token: unknown): Promise<void> {
     } catch { /* fall through: closed */ }
     throw err(403, "turnstile", "Please complete the check and try again.");
   }
-  if (c.env.TEST_MODE === "1" && t === "test-ok") return;
+  if (testModeOn(c) && t === "test-ok") return;
   throw err(403, "turnstile", "Please complete the check and try again.");
 }
 

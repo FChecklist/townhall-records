@@ -12,4 +12,6 @@ database_id = "00000000-0000-0000-0000-000000000000"   # placeholder: local D1 o
 migrations_dir = "../../migrations"
 
 [vars]
-TEST_MODE = "1"   # local only. Never set in production: it enables the Turnstile test token and the test-payment confirm.
+# TEST_MODE is deliberately NOT set here. Production must never have it: it enables the Turnstile test token and the test-payment confirm.
+# Local development turns it on through apps/api/.dev.vars, which scripts/gen-dev-vars.ts writes (that file is gitignored, so no secret or flag is committed).
+# Even if it were set on a deployment, the API refuses test mode on the production host (townhall-records.com and its subdomains).

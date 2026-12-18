@@ -1,9 +1,17 @@
 {
-  "version": "0.3.3",
-  "date": "2026-12-10",
+  "version": "0.3.4",
+  "date": "2026-12-18",
   "name": "Townhall",
   "stage": "live",
   "notes": [
+    {
+      "version": "0.3.4",
+      "date": "2026-12-18",
+      "title": "Test payments blocked on the public site",
+      "items": [
+        "Payment test mode can no longer open test payments or the Turnstile test token on the public site (townhall-records.com and its subdomains), even if TEST_MODE is set. The committed config no longer sets TEST_MODE. The Pay button shows test wording only in test mode. Test: apps/api/test/test-mode-guard.test.ts. Audit PAY-W1 finding C3."
+      ]
+    },
     {
       "version": "0.3.3",
       "date": "2026-12-10",

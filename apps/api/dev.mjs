@@ -31,6 +31,9 @@ Bun.serve({
       const body = req.method === "GET" || req.method === "HEAD" ? undefined : await req.arrayBuffer();
       return handle(new Request(req.url, { method: req.method, headers: h, body }), env, Date.now());
     }
+    // Local only: the committed public/config.json is the production copy (testMode false). Here we serve test mode on,
+    // so the local Turnstile stub token and the local test payment buttons work. Production never reads this server.
+    if (url.pathname === "/config.json") return Response.json({ testMode: true, turnstileSiteKey: "", priceNote: "Test mode: no real money moves." }, { headers: { "cache-control": "no-store" } });
     let p = url.pathname; for (const [re, to] of REWRITES) if (re.test(p)) { p = to; break; }
     let f = join(PUB, p);
     if (existsSync(f) && statSync(f).isDirectory()) f = join(f, "index.html");
