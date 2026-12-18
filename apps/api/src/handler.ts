@@ -564,11 +564,15 @@ route("POST", "/api/events/:id/confirm", async (c, m) => {
 });
 
 // ---- payment links: the Organizer or a Host creates one, anyone can pay it (no sign-in), like the Corporate Tambola payment link
+// The label a new payment gets follows its money path. With the IT Services central service configured, every payment is a
+// LIVE order at the central service, on any host, so it is labelled "live" (the test routes refuse it). Without the central
+// service, a payment can only be a test payment, and only when test mode is on.
+const payModeFor = (c: Ctx): "test" | "live" => (centralConfigured(c.env) ? "live" : testModeOn(c) ? "test" : "live");
 async function createPayment(c: Ctx, tx: Tx, st: EventState, pid: string, purpose: "event" | "reschedule", amountMinor: number, currency: string) {
-  const paymentId = newId("pay_", 8); const mode = testModeOn(c) ? "test" : "live";
+  const paymentId = newId("pay_", 8); const mode = payModeFor(c);
   const o = await centralOrder(c, { paymentId, kind: st.created!.kind, purpose, amountMinor, currency, eventId: tx.eid, label: `${st.created!.kind}: ${st.created!.title}`, userRef: pid });
   await tx.add("payment_state", ENTRY_ACTOR(st, pid), { paymentId, state: "created", amountMinor, currency, mode, purpose, txnId: o.txnId, orderId: o.orderId } as any, (seq) => [c.db.prepare("INSERT INTO payments(payment_id,event_id,state,mode,order_id,amount_minor,currency,ref,log_seq,at_ms,txn_id) VALUES(?,?,'created',?,?,?,?,?,?,?,?)").bind(paymentId, tx.eid, mode, o.orderId, amountMinor, currency, purpose, seq, c.now, o.txnId)]);
-  await tx.commit(); return { paymentId, orderId: o.orderId, keyId: o.keyId, txnId: o.txnId };
+  await tx.commit(); return { paymentId, orderId: o.orderId, keyId: o.keyId, txnId: o.txnId, mode };
 }
 const payTokenFor = async (c: Ctx, paymentId: string) => paymentId + "." + (await pepperHash(c.env, "paylink", paymentId)).slice(0, 20);
 const payPathFor = async (c: Ctx, paymentId: string) => "/pay/" + (await payTokenFor(c, paymentId));
@@ -588,7 +592,7 @@ route("POST", "/api/events/:id/pay-link", async (c, m) => {
 });
 route("GET", "/api/pay/link/:token", async (c, m) => {
   const p = await payByToken(c, m[1]!); const cr = p.st.created!;
-  return json({ event: { title: cr.title, society: cr.society.name, kind: cr.kind }, purpose: p.pay.purpose, amountMinor: p.pay.amountMinor, currency: p.pay.currency, paid: p.paid, orderId: p.orderId, mode: testModeOn(c) ? "test" : "live", keyId: null, txnId: (await c.db.prepare("SELECT txn_id FROM payments WHERE payment_id=? AND state='created'").bind(p.paymentId).first<{ txn_id: string | null }>())?.txn_id ?? null, checkoutOrigin: centralConfigured(c.env) ? (c.env.PAY_SERVICE_URL ?? "https://itservices-rajat-agarwal.pages.dev").replace(/\/+$/, "") : null,
+  return json({ event: { title: cr.title, society: cr.society.name, kind: cr.kind }, purpose: p.pay.purpose, amountMinor: p.pay.amountMinor, currency: p.pay.currency, paid: p.paid, orderId: p.orderId, mode: (p.pay.mode === "test" && testModeOn(c)) ? "test" : "live", keyId: null, txnId: (await c.db.prepare("SELECT txn_id FROM payments WHERE payment_id=? AND state='created'").bind(p.paymentId).first<{ txn_id: string | null }>())?.txn_id ?? null, checkoutOrigin: centralConfigured(c.env) ? (c.env.PAY_SERVICE_URL ?? "https://itservices-rajat-agarwal.pages.dev").replace(/\/+$/, "") : null,
     note: p.pay.purpose === "reschedule" ? "This is the charge for postponing the meeting again. It is half the event price." : "This pays for the meeting or election. Anyone may pay." });
 });
 route("POST", "/api/pay/link/:token/payer", async (c, m) => {
@@ -598,7 +602,7 @@ route("POST", "/api/pay/link/:token/payer", async (c, m) => {
 });
 route("POST", "/api/pay/link/:token/test-pay", async (c, m) => {
   if (!testModeOn(c)) throw err(404, "not_found", "Not found."); const p = await payByToken(c, m[1]!);
-  c.eventId = p.eventId; await markPaid(c, p.eventId, p.paymentId, "pay-link"); return json({ ok: true });
+  c.eventId = p.eventId; await markPaid(c, p.eventId, p.paymentId, "pay-link", true); return json({ ok: true });
 });
 // ---- the society's own rules: say where its bye-laws differ from the law pack, and add any rule the pack has no field for
 route("POST", "/api/events/:id/options/override", async (c, m) => {
@@ -909,11 +913,14 @@ route("POST", "/api/events/:id/pay", async (c, m) => {
   if (!testModeOn(c) && !centralConfigured(c.env)) throw err(503, "pay_disabled", "Payments are not switched on yet.");
   if (st.paid) throw err(409, "already_paid", "This event is already paid.");
   const price = priceFor(st.created!.kind, st.created!.country); const p = await createPayment(c, tx, st, pid, "event", price.amountMinor, price.currency);
-  return json({ paymentId: p.paymentId, amountMinor: price.amountMinor, currency: price.currency, price: formatPrice(price), mode: testModeOn(c) ? "test" : "live", orderId: p.orderId, keyId: p.keyId, txnId: p.txnId, payPath: await payPathFor(c, p.paymentId) }, 201);
+  return json({ paymentId: p.paymentId, amountMinor: price.amountMinor, currency: price.currency, price: formatPrice(price), mode: p.mode, orderId: p.orderId, keyId: p.keyId, txnId: p.txnId, payPath: await payPathFor(c, p.paymentId) }, 201);
 });
-async function markPaid(c: Ctx, eid: string, paymentId: string, via: string): Promise<void> {
+// requireTest: the test routes (test-confirm, pay-link test-pay, the test webhook branch) may only complete a payment whose
+// recorded mode is "test". A live payment (a central-service order) can never be completed by a test route.
+async function markPaid(c: Ctx, eid: string, paymentId: string, via: string, requireTest = false): Promise<void> {
   const tx = await Tx.load(c, eid); const st = await tx.st();
   const created = st.payments.find((p) => p.paymentId === paymentId && p.state === "created"); if (!created) throw err(404, "no_payment", "No such payment.");
+  if (requireTest && created.mode !== "test") throw err(404, "no_payment", "No such payment."); // a test route never completes a live payment (same answer as "no such payment")
   if (st.payments.some((p) => p.paymentId === paymentId && p.state === "paid")) return; // idempotent
   await tx.add("payment_state", { system: true }, { paymentId, state: "paid", amountMinor: created.amountMinor, currency: created.currency, mode: created.mode, purpose: created.purpose }, (seq) => [c.db.prepare("INSERT INTO payments(payment_id,event_id,state,mode,order_id,amount_minor,currency,ref,log_seq,at_ms) VALUES(?,?,'paid',?,NULL,?,?,?,?,?)").bind(paymentId, eid, created.mode, created.amountMinor, created.currency, via, seq, c.now)]);
   await tx.commit();
@@ -925,7 +932,7 @@ async function markPaid(c: Ctx, eid: string, paymentId: string, via: string): Pr
 route("POST", "/api/pay/test-confirm", async (c) => {
   if (!testModeOn(c)) throw err(404, "not_found", "Not found.");
   const eid = str(c.body.eventId, "eventId", 10, 64); const { pid } = await staff(c, eid, "pay");
-  void pid; await markPaid(c, eid, str(c.body.paymentId, "paymentId", 3, 40), "test-confirm"); return json({ ok: true });
+  void pid; await markPaid(c, eid, str(c.body.paymentId, "paymentId", 3, 40), "test-confirm", true); return json({ ok: true });
 });
 route("POST", "/api/pay/webhook", async (c) => {
   if (c.req.headers.get("x-razorpay-signature")) { // a delivery forwarded by IT Services (Razorpay's own signature over the raw body)
@@ -937,7 +944,7 @@ route("POST", "/api/pay/webhook", async (c) => {
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   const mac = Array.from(new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(raw))), (x) => x.toString(16).padStart(2, "0")).join("");
   if (mac !== sig) throw err(401, "bad_signature", "Bad signature.");
-  if (c.body.state === "paid") await markPaid(c, String(c.body.eventId), String(c.body.paymentId), "webhook");
+  if (c.body.state === "paid") await markPaid(c, String(c.body.eventId), String(c.body.paymentId), "webhook", true);
   return json({ ok: true });
 });
 

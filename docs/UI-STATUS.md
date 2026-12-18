@@ -27,7 +27,7 @@
 1. **Never run on the real Cloudflare runtime** (wrangler + local D1): needs about 1.2 GB free RAM and the heavy lock; not done yet. SQLite is a close stand-in, not the same.
 2. **Not deployed.** `scripts/deploy-pages.ps1` and `apps/cron` are written but never run. Needs the owner's go, the secrets (signing-key backup place, Resend sender and key, Turnstile keys) and the IT Services ledger registration.
 3. **Real phones untested**: camera/photo capture and geolocation, scanning the QR with a phone camera, real network drops.
-4. **Real payment**: only test mode; the pay page shows whatever the service returns (`docs/ui-api-requests.md`: `payUrl`, `paidMs`).
+4. **Real payment**: through the IT Services central service only when `PAY_SERVICE_KEY` and `PAY_SITE` are set (production setting UNVERIFIED); otherwise test payments only; the pay page shows whatever the service returns (`docs/ui-api-requests.md`: `payUrl`, `paidMs`).
 5. **API requests still open** (`docs/ui-api-requests.md`): edit event title/venue before start; remove an agenda point; list of current flats in the model; a "name is wrong" change request; accept hand-entered paper ballots without a photo hash.
 6. **Paper**: officer enters ticks by hand; reading a photographed paper (camera) is not built.
 7. **Hindi** is a machine draft (1,857 strings) and needs a native reader; the other 14 languages fall back to English for the screens (the role guides keep their own text).

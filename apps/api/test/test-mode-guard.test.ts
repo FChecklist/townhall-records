@@ -3,7 +3,7 @@
 // committed as on, and it must never work on the production hosts, even if the flag is set there by mistake.
 // These tests drive the real API with different host spellings and must fail on the old code.
 // The host-name rules themselves are tested in test-mode-guard-hosts.test.ts.
-import { describe, expect, test } from "bun:test";
+import { afterEach, describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { handle } from "../src/handler";
@@ -179,5 +179,63 @@ describe("TEST_MODE guard (PAY-FIX-2, finding C3)", () => {
     const r = await handle(new Request("http://townhall-records.com/api/pay/test-confirm", { method: "POST", headers: { "content-type": "application/json", "x-forwarded-host": "x", "x-device-id": h.device ?? "device-test-00000001", "user-agent": "TestBrowser/1.0 (test)", authorization: "Bearer " + e.org }, body: JSON.stringify({ eventId: e.eid, paymentId: pid }) }), h.env, h.now);
     expect(r.status).toBe(404);
     expect(paidCount(h)).toBe(0);
+  });
+});
+
+// ---- A live payment is never completed by a test route (PAY-FIX-2 round 4, audit B4 MAJOR-1) ----
+// With the IT Services central service configured, a payment is a LIVE order, on any host. The three test routes
+// (test-confirm, the pay-link test payment, the test webhook branch) must refuse it even when TEST_MODE is on and the
+// request comes from a host that is not on the production list. The central order call is stubbed: nothing leaves the machine.
+describe("a live payment is never completed by a test route (PAY-FIX-2 round 4)", () => {
+  const realFetch = globalThis.fetch;
+  afterEach(() => { globalThis.fetch = realFetch; });
+  const env = { PAY_SERVICE_KEY: "site-key-123", PAY_SITE: "townhall.pages.dev", PAY_WEBHOOK_SECRET: "whsec-test-only" };
+  const NON_LISTED = "preview.example.test"; // not a production host, but TEST_MODE is on here
+
+  /** Creates a live payment and a pay link for it, both on the test host with the central service configured. */
+  async function liveRowAndLink() {
+    globalThis.fetch = (async (url: any, init: any) => {
+      if (String(url).endsWith("/api/pay/order")) return new Response(JSON.stringify({ ok: true, orderId: "order_live1", keyId: "rzp_test_stub", txn_id: "TWN-live1" }), { status: 200, headers: { "content-type": "application/json" } });
+      return realFetch(url, init);
+    }) as any;
+    const h = await H.make(env); const e = await newEvent(h);
+    h.host = "x";
+    const pay = await h.call("POST", `/api/events/${e.eid}/pay`, {}, e.org);
+    expect(pay.status).toBe(201); expect(pay.body.mode).toBe("live");
+    const link = await h.call("POST", `/api/events/${e.eid}/pay-link`, {}, e.org);
+    expect(link.status).toBe(201);
+    return { h, e, payId: pay.body.paymentId as string, token: (link.body.payPath as string).replace("/pay/", ""), linkPayId: link.body.paymentId as string };
+  }
+
+  test("a live payment: the test-confirm route refuses it on a non-listed host with TEST_MODE on", async () => {
+    const { h, e, payId } = await liveRowAndLink();
+    const r = await confirmOn(h, NON_LISTED, e.eid, payId, e.org);
+    expect(r.status).toBe(404);
+    expect(paidCount(h)).toBe(0);
+  });
+
+  test("a live payment: the public pay-link test payment refuses it on a non-listed host (no sign-in)", async () => {
+    const { h, token } = await liveRowAndLink();
+    h.host = NON_LISTED;
+    const r = await h.call("POST", `/api/pay/link/${token}/test-pay`, {});
+    expect(r.status).toBe(404);
+    expect(paidCount(h)).toBe(0);
+  });
+
+  test("a live payment: the signed test webhook branch refuses it on a non-listed host", async () => {
+    const { h, linkPayId, e } = await liveRowAndLink();
+    h.host = NON_LISTED;
+    const raw = JSON.stringify({ state: "paid", eventId: e.eid, paymentId: linkPayId });
+    const sig = await sign("whsec-test-only", raw);
+    const r = await handle(new Request(`http://${NON_LISTED}/api/pay/webhook`, { method: "POST", headers: { "content-type": "application/json", "x-signature": sig, "cf-connecting-ip": "8.8.8.8", "x-device-id": h.device ?? "device-test-00000001", "user-agent": "TestBrowser/1.0 (test)" }, body: raw }), h.env, h.now);
+    expect(r.status).toBe(404);
+    expect(paidCount(h)).toBe(0);
+  });
+
+  test("a live payment: the pay-link view shows live mode on a non-listed host (the payer is not offered a test button)", async () => {
+    const { h, token } = await liveRowAndLink();
+    h.host = NON_LISTED;
+    const view = await h.call("GET", `/api/pay/link/${token}`);
+    expect(view.body.mode).toBe("live");
   });
 });

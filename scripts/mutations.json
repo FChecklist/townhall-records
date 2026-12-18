@@ -398,7 +398,7 @@
  {
   "id": "A12",
   "scope": "api",
-  "claim": "payments only in TEST mode",
+  "claim": "payments need TEST mode or the IT Services central service",
   "file": "apps/api/src/handler.ts",
   "find": "if (!testModeOn(c) && !centralConfigured(c.env)) throw err(503, \"pay_disabled\", \"Payments are not switched on yet.\");",
   "replace": "",
@@ -962,4 +962,4 @@
   "replace": "if (html) {",
   "test": "apps/api/test/ui.test.ts"
  }
-]
+]

@@ -15,7 +15,7 @@ const siteHeaders = (env: Env) => ({ "content-type": "application/json", "x-site
 export const PRODUCT = "townhall";
 
 export interface OrderInfo { orderId: string | null; keyId: string | null; txnId: string | null }
-/** Opens the order at the central service. With the service configured a failure is an error (nobody pays into nothing); in TEST mode with no service a local test order is used. */
+/** Opens the order at the central service. With the service configured a failure is an error (nobody pays into nothing), and the order is LIVE on any host. Without the service: a local test order in test mode only; otherwise the pay step answers 503 (handler.ts). */
 export async function centralOrder(c: Ctx, p: { paymentId: string; kind: string; purpose: "event" | "reschedule"; amountMinor: number; currency: string; eventId: string; label: string; userRef: string }): Promise<OrderInfo> {
   if (!centralConfigured(c.env)) { if (testModeOn(c)) return { orderId: null, keyId: null, txnId: null }; throw err(503, "pay_disabled", "Payments are not switched on yet."); }
   let r: Response;

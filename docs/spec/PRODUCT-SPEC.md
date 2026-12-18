@@ -7,7 +7,7 @@ Owner: Rajat Agarwal. Status: approved direction, to be refined by the law study
 ## 1. What it is
 A pay-per-event web product that lets an AOA, RWA, HOA or society run **general meetings and elections in a transparent, tamper-evident way**, entirely in the browser. No software to buy or install, no app to download. Same commercial model as Corporate Tambola: one event = one payment.
 
-- Meeting: **Rs 199** per meeting. Election: **Rs 499** per election. Seller: IT Services by Rajat Agarwal (no GST charged), through the owner's existing central Razorpay path (TEST mode until the owner switches it).
+- Meeting: **Rs 199** per meeting. Election: **Rs 499** per election. Seller: IT Services by Rajat Agarwal (no GST charged), through the owner's existing central Razorpay path (live once the owner sets the central service keys; test payments only until then).
 - Meeting types: Annual General Meeting, Special General Meeting, Monthly Meeting, Managing Committee Meeting, and a free-form custom type. Election types: Managing Committee / Office-bearers (and a "single post" by-election).
 - Hosting: Cloudflare Pages + Functions + D1 on a free `*.pages.dev` address first (target `aoa-rwa.pages.dev`; if taken, the builder picks the nearest free name). Custom domain later, owner's decision.
 - Browser-first and RAM-light: all heavy work (CSV/Excel voter-list parsing, image compression, PDF/HTML report generation, hash-chain verification, charts) runs on the user's device. The server only stores, rate-limits, signs, verifies passcodes and takes payment.
@@ -96,9 +96,9 @@ The owner's rule: all data is saved, nothing is deleted. PM design:
 2. Engine: rule packs, quorum/majority/weightage, event state machine, passcode module, signed log, verifier.
 3. API (Pages Functions) + D1 migrations with append-only triggers.
 4. Organizer console, Attendance Monitor flow (camera, compression, encryption), voter flow, public report page, super console.
-5. Payment (Razorpay through the central path, TEST mode) and the notification mails (Resend stub locally).
+5. Payment (Razorpay through the central path; test payments until the keys are set) and the notification mails (Resend stub locally).
 6. Full simulation: a 120-flat AGM and a 5-post election with scripted cheaters; Lighthouse; a11y; security review.
-7. **Deploy** to Cloudflare Pages free tier (`aoa-rwa.pages.dev`), live smoke test, scheduler hook; payments stay in TEST mode until the owner flips them.
+7. **Deploy** to Cloudflare Pages free tier (`aoa-rwa.pages.dev`), live smoke test, scheduler hook; the live payment path stays off until the owner sets the central service keys.
 
 ## 14. Reference material
 - Old server app (reference only, not a base to port): its modules Meeting / Election / VLC and flows are a useful feature checklist. Source is only available if the owner exports it from cPanel (`societyaffair.com`, excluding `uploads` and `my_society.zip`).
