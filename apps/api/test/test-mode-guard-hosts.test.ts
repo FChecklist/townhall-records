@@ -35,6 +35,9 @@ describe("production host rules (PAY-FIX-2)", () => {
     "townhall-records.com.evil.test",
     "townhall-records.com.evil.test.",
     "aoa-rwa.pages.dev.evil.test",
+    "xtownhall-records.com",
+    "evil-townhall-records.com",
+    "townhall-site.pages.dev", // the website project: not on the list, and it has no /api Function
   ];
   for (const host of notProduction) {
     test(`"${host}" is not production (test mode allowed)`, () => expect(isProductionHost(host)).toBe(false));
@@ -54,6 +57,19 @@ describe("production host rules (PAY-FIX-2)", () => {
 
   test("testModeOn: flag on, production with trailing dot -> false (refused)", () => {
     expect(testModeOn({ env: { TEST_MODE: "1" } as Env, url: new URL("https://townhall-records.com./api/x") })).toBe(false);
+  });
+
+  test("the production warning is written once per request context, not once per call", () => {
+    const originalWarn = console.warn; const warnings: string[] = [];
+    console.warn = (...a: unknown[]) => { warnings.push(a.map(String).join(" ")); };
+    try {
+      const ctx = { env: { TEST_MODE: "1" } as Env, url: new URL("https://townhall-records.com/api/x") };
+      expect(testModeOn(ctx)).toBe(false); expect(testModeOn(ctx)).toBe(false); expect(testModeOn(ctx)).toBe(false);
+      expect(warnings.length).toBe(1);
+      const next = { env: { TEST_MODE: "1" } as Env, url: new URL("https://townhall-records.com/api/y") };
+      expect(testModeOn(next)).toBe(false);
+      expect(warnings.length).toBe(2);
+    } finally { console.warn = originalWarn; }
   });
 
   test("testModeOn fails closed when the URL cannot be read", () => {

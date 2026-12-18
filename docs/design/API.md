@@ -50,9 +50,9 @@ Exceeded -> `429 {error:"rate_limited", retryAfterSec}`.
 | POST `/api/events/:id/people/:pid/remove` | O,H | {role} |
 | POST `/api/events/:id/people/:pid/label` | O,H | {label} (designation label, no rights) |
 | POST `/api/events/:id/points` | O,H | add agenda point; PUT `.../points/:pid` amends (refused after it opened) |
-| POST `/api/events/:id/pay` | O | create payment (Rs 199 meeting / Rs 499 election; TEST mode only here) -> `{paymentId, amountMinor, mode}` |
+| POST `/api/events/:id/pay` | O | create payment (Rs 199 meeting / Rs 499 election). Test payment (`mode: "test"`) only when TEST_MODE is on and the host is not production; otherwise a live order at the IT Services central service, which needs PAY_SERVICE_KEY and PAY_SITE (refused with 503 when they are not set) -> `{paymentId, amountMinor, mode}` |
 | POST `/api/pay/test-confirm` | O | TEST_MODE only, and never on the production hosts (townhall-records.com, aoa-rwa.pages.dev, and their subdomains); confirms the test payment |
-| POST `/api/pay/webhook` | signature | payment provider callback (verifies HMAC; TEST stub) |
+| POST `/api/pay/webhook` | signature | payment provider callback. A Razorpay-signed delivery (x-razorpay-signature) is verified and handled regardless of TEST_MODE; the test-only branch (x-signature with PAY_WEBHOOK_SECRET) needs TEST_MODE and a non-production host |
 | POST `/api/events/:id/agenda/publish` | O,H | needs payment + setup valid (no required rule unset); evaluates notice period |
 | POST `/api/events/:id/start`, `/close` | O,H | state machine transitions; close seals open points, computes results, writes report |
 | POST `/api/events/:id/points/:pid/open`, `/close`, `/extend` | O,H | voting windows (server clock); open freezes the point's rules and logs quorum |

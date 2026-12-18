@@ -903,7 +903,7 @@ route("POST", "/api/events/:id/crypto-shred", async (c, m) => {
   return json({ ok: true, note: "The private details can no longer be read. The public record is unchanged." });
 });
 
-// ------------------------------------------------------------------------------------------------ payment (TEST mode only in this build)
+// ------------------------------------------------------------------------------------------------ payment: test payments only with TEST_MODE on and not on a production host; live payments through the IT Services central service when PAY_SERVICE_KEY and PAY_SITE are set
 route("POST", "/api/events/:id/pay", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "pay"); const st = await tx.st();
   if (!testModeOn(c) && !centralConfigured(c.env)) throw err(503, "pay_disabled", "Payments are not switched on yet.");

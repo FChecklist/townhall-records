@@ -18,7 +18,7 @@ export interface Env {
   /** Master secret that wraps the per-event data keys of the private store. */
   MASTER_SECRET: string;
   SUPER_EMAIL?: string; INTERNAL_SECRET?: string;
-  /** "1" only in local/test. Enables the Turnstile stub token and the test payment confirm. Payments are TEST-only in this build. */
+  /** "1" only in local/test. Enables the Turnstile test token and the test payment confirm, except on the production hosts (see testModeOn). Live payments do not depend on this flag: they use the IT Services central service when PAY_SERVICE_KEY and PAY_SITE are set. */
   TEST_MODE?: string;
   TURNSTILE_SECRET?: string;
   RESEND_API_KEY?: string; MAIL_FROM?: string; MAIL_DAILY_LIMIT?: string;
@@ -85,9 +85,12 @@ export async function rateLimit(c: Ctx, kind: string, value: string, limit: numb
 
 // ---- test mode guard (PAY-FIX-2, finding C3) ----
 // Test mode must never run on the public site, even if the TEST_MODE flag is set by mistake in a deployment.
-// The production hosts are: townhall-records.com and every subdomain of it, and the Pages project's own
-// address aoa-rwa.pages.dev (the deploy script's default project name) with its subdomains (branch previews).
-// A different domain such as "notTownhall-records.com" or "townhall-records.com.evil.test" is not production.
+// This is a list of the KNOWN production hosts today, not a complete list of every host that could serve the site:
+//   - townhall-records.com and every subdomain of it;
+//   - aoa-rwa.pages.dev (the API Pages project's default name, scripts/deploy-pages.ps1) and its subdomains (branch previews).
+// NOT on the list: townhall-site.pages.dev (the website Pages project; it has no /api Function, so it cannot reach this API),
+// any other pages.dev name, and any custom domain outside townhall-records.com. Those are not refused by the host check.
+// Different domains such as "notTownhall-records.com", "xtownhall-records.com" or "townhall-records.com.evil.test" are not production.
 const PRODUCTION_HOSTS = ["townhall-records.com", "aoa-rwa.pages.dev"];
 const PRODUCTION_SUFFIXES = [".townhall-records.com", ".aoa-rwa.pages.dev"];
 
@@ -115,12 +118,18 @@ export function isProductionHost(raw: string): boolean {
  *  The host comes only from the request URL (the address the request was sent to). X-Forwarded-Host and Host
  *  headers are never read, because a client can set them. If the flag is on but the host is production,
  *  we refuse (fail closed) and write a warning to the log. */
+// Request contexts that have already logged the warning. testModeOn is called several times per request,
+// so the warning is written once per request context (the object is new for each request).
+const warnedContexts = new WeakSet<object>();
 export function testModeOn(c: { env: Env; url: URL }): boolean {
   if (c.env.TEST_MODE !== "1") return false;
   let host = "";
   try { host = c.url.hostname; } catch { host = ""; } // unreadable URL: treated as production below
   if (isProductionHost(host)) {
-    console.warn("TEST_MODE guard: TEST_MODE is on but this request is to a production host. Test payments and the Turnstile test token are refused.");
+    if (!warnedContexts.has(c)) {
+      warnedContexts.add(c);
+      console.warn("TEST_MODE guard: TEST_MODE is on but this request is to a production host. Test payments and the Turnstile test token are refused.");
+    }
     return false;
   }
   return true;

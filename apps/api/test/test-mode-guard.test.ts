@@ -61,6 +61,8 @@ const NON_PRODUCTION_SPELLINGS = [
   "notTownhall-records.com",
   "townhall-records.com.evil.test",
   "mytownhall-records.com",
+  "xtownhall-records.com",
+  "evil-townhall-records.com",
 ];
 
 describe("TEST_MODE guard (PAY-FIX-2, finding C3)", () => {
