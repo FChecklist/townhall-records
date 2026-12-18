@@ -13,5 +13,6 @@ migrations_dir = "../../migrations"
 
 [vars]
 # TEST_MODE is deliberately NOT set here. Production must never have it: it enables the Turnstile test token and the test-payment confirm.
-# Local development turns it on through apps/api/.dev.vars, which scripts/gen-dev-vars.ts writes (that file is gitignored, so no secret or flag is committed).
-# Even if it were set on a deployment, the API refuses test mode on the production host (townhall-records.com and its subdomains).
+# Local development: `wrangler pages dev` reads apps/api/.dev.vars, which scripts/gen-dev-vars.ts writes (gitignored, so no flag is committed).
+# The Bun server apps/api/dev.mjs sets TEST_MODE itself and does not read .dev.vars.
+# Even if it were set on a deployment, the API refuses test mode on the production hosts: townhall-records.com and its subdomains, and aoa-rwa.pages.dev and its subdomains.

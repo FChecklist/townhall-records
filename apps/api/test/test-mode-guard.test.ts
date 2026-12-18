@@ -1,7 +1,8 @@
 // PAY-FIX-2 (finding C3). Project TOWNHALL, version 0.3.4, change id CHG-TOWNHALL-20261218-PAYFIX2.
 // Purpose: the TEST_MODE flag opens test payments and the Turnstile test token. It must never be
-// committed as on, and it must never work on the production site (townhall-records.com and its
-// subdomains), even if the flag is set there by mistake. These tests try to cheat and must fail to cheat.
+// committed as on, and it must never work on the production hosts, even if the flag is set there by mistake.
+// These tests drive the real API with different host spellings and must fail on the old code.
+// The host-name rules themselves are tested in test-mode-guard-hosts.test.ts.
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -25,13 +26,42 @@ async function sign(secret: string, raw: string): Promise<string> {
   return Array.from(new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(raw))), (x) => x.toString(16).padStart(2, "0")).join("");
 }
 
-/** Opens a payment on the test host (where test mode is allowed), so a later call on the production host has a real payment to aim at. */
+/** Opens a payment on the test host (where test mode is allowed), so a later call on another host has a real payment to aim at. */
 async function openPaymentOnTestHost(h: H, eid: string, token: string): Promise<string> {
   h.host = "x";
   const r = await h.call("POST", `/api/events/${eid}/pay`, {}, token);
   if (r.status !== 201) throw new Error("pay failed on test host: " + r.text);
   return r.body.paymentId as string;
 }
+
+/** Sends the test-payment confirm to the given host name. */
+async function confirmOn(h: H, host: string, eid: string, pid: string, token: string) {
+  h.host = host;
+  return h.call("POST", "/api/pay/test-confirm", { eventId: eid, paymentId: pid }, token);
+}
+
+/** Spellings of the production hosts. Every one must refuse test mode (404 on the confirm route). */
+const PRODUCTION_SPELLINGS = [
+  "townhall-records.com",
+  "townhall-records.com.", // trailing dot: the same host (audit PAY2-A1 and PAY2-B1, M1)
+  "TOWNHALL-RECORDS.COM",
+  "townhall-records.com:8443",
+  "user@townhall-records.com",
+  "console.townhall-records.com",
+  "x.townhall-records.com.",
+  "Console.Townhall-Records.com",
+  "aoa-rwa.pages.dev",
+  "abc123.aoa-rwa.pages.dev",
+];
+
+/** Spellings that are NOT the production site. Test mode must keep working on them (positive controls). */
+const NON_PRODUCTION_SPELLINGS = [
+  "x",
+  "localhost",
+  "notTownhall-records.com",
+  "townhall-records.com.evil.test",
+  "mytownhall-records.com",
+];
 
 describe("TEST_MODE guard (PAY-FIX-2, finding C3)", () => {
   test("the committed wrangler.toml does not turn TEST_MODE on", () => {
@@ -52,8 +82,7 @@ describe("TEST_MODE guard (PAY-FIX-2, finding C3)", () => {
   test("production host: the test-confirm route is refused even with the flag on", async () => {
     const h = await H.make(); const e = await newEvent(h);
     const pid = await openPaymentOnTestHost(h, e.eid, e.org);
-    h.host = "townhall-records.com";
-    const { result: r, warnings } = await withWarnings(() => h.call("POST", "/api/pay/test-confirm", { eventId: e.eid, paymentId: pid }, e.org));
+    const { result: r, warnings } = await withWarnings(() => confirmOn(h, "townhall-records.com", e.eid, pid, e.org));
     expect(r.status).toBe(404);
     expect(paidCount(h)).toBe(0);
     expect(warnings.some((w) => w.includes("production host"))).toBe(true);
@@ -96,7 +125,6 @@ describe("TEST_MODE guard (PAY-FIX-2, finding C3)", () => {
   test("production host: the webhook test branch is refused even with a valid signature", async () => {
     const h = await H.make({ PAY_WEBHOOK_SECRET: "whsec-test-only" }); const e = await newEvent(h);
     const pid = await openPaymentOnTestHost(h, e.eid, e.org);
-    h.host = "townhall-records.com";
     const raw = JSON.stringify({ state: "paid", eventId: e.eid, paymentId: pid });
     const sig = await sign("whsec-test-only", raw);
     const r = await handle(new Request("http://townhall-records.com/api/pay/webhook", { method: "POST", headers: { "content-type": "application/json", "x-signature": sig, "cf-connecting-ip": "8.8.8.8", "x-device-id": h.device ?? "device-test-00000001", "user-agent": "TestBrowser/1.0 (test)" }, body: raw }), h.env, h.now);
@@ -115,21 +143,39 @@ describe("TEST_MODE guard (PAY-FIX-2, finding C3)", () => {
     expect(paidCount(h)).toBe(1);
   });
 
-  test("a subdomain of the production site is treated as production", async () => {
+  for (const host of PRODUCTION_SPELLINGS) {
+    test(`production spelling "${host}" refuses test-confirm`, async () => {
+      const h = await H.make(); const e = await newEvent(h);
+      const pid = await openPaymentOnTestHost(h, e.eid, e.org);
+      const r = await confirmOn(h, host, e.eid, pid, e.org);
+      expect(r.status).toBe(404);
+      expect(paidCount(h)).toBe(0);
+    });
+  }
+
+  for (const host of NON_PRODUCTION_SPELLINGS) {
+    test(`non-production spelling "${host}" keeps test-confirm working`, async () => {
+      const h = await H.make(); const e = await newEvent(h);
+      const pid = await openPaymentOnTestHost(h, e.eid, e.org);
+      const r = await confirmOn(h, host, e.eid, pid, e.org);
+      expect(r.status).toBe(200);
+      expect(paidCount(h)).toBe(1);
+    });
+  }
+
+  test("the forwarded-host header is not trusted: a request to x with X-Forwarded-Host set to production keeps test mode", async () => {
+    // The guard reads only the address the request was sent to. A client can set X-Forwarded-Host, so it must not change the decision.
     const h = await H.make(); const e = await newEvent(h);
     const pid = await openPaymentOnTestHost(h, e.eid, e.org);
-    h.host = "console.townhall-records.com";
-    const r = await h.call("POST", "/api/pay/test-confirm", { eventId: e.eid, paymentId: pid }, e.org);
-    expect(r.status).toBe(404);
-    expect(paidCount(h)).toBe(0);
+    const r = await handle(new Request("http://x/api/pay/test-confirm", { method: "POST", headers: { "content-type": "application/json", "x-forwarded-host": "townhall-records.com", "x-device-id": h.device ?? "device-test-00000001", "user-agent": "TestBrowser/1.0 (test)", authorization: "Bearer " + e.org }, body: JSON.stringify({ eventId: e.eid, paymentId: pid }) }), h.env, h.now);
+    expect(r.status).toBe(200);
   });
 
-  test("a lookalike host that is not the production site keeps test mode", async () => {
-    // "notTownhall-records.com" is a different domain, so the guard must not block it.
+  test("the forwarded-host header is not trusted: a request to production with X-Forwarded-Host set to x is still refused", async () => {
     const h = await H.make(); const e = await newEvent(h);
     const pid = await openPaymentOnTestHost(h, e.eid, e.org);
-    h.host = "notTownhall-records.com";
-    const r = await h.call("POST", "/api/pay/test-confirm", { eventId: e.eid, paymentId: pid }, e.org);
-    expect(r.status).toBe(200);
+    const r = await handle(new Request("http://townhall-records.com/api/pay/test-confirm", { method: "POST", headers: { "content-type": "application/json", "x-forwarded-host": "x", "x-device-id": h.device ?? "device-test-00000001", "user-agent": "TestBrowser/1.0 (test)", authorization: "Bearer " + e.org }, body: JSON.stringify({ eventId: e.eid, paymentId: pid }) }), h.env, h.now);
+    expect(r.status).toBe(404);
+    expect(paidCount(h)).toBe(0);
   });
 });

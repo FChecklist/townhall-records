@@ -51,7 +51,7 @@ Exceeded -> `429 {error:"rate_limited", retryAfterSec}`.
 | POST `/api/events/:id/people/:pid/label` | O,H | {label} (designation label, no rights) |
 | POST `/api/events/:id/points` | O,H | add agenda point; PUT `.../points/:pid` amends (refused after it opened) |
 | POST `/api/events/:id/pay` | O | create payment (Rs 199 meeting / Rs 499 election; TEST mode only here) -> `{paymentId, amountMinor, mode}` |
-| POST `/api/pay/test-confirm` | O | TEST_MODE only; confirms the test payment |
+| POST `/api/pay/test-confirm` | O | TEST_MODE only, and never on the production hosts (townhall-records.com, aoa-rwa.pages.dev, and their subdomains); confirms the test payment |
 | POST `/api/pay/webhook` | signature | payment provider callback (verifies HMAC; TEST stub) |
 | POST `/api/events/:id/agenda/publish` | O,H | needs payment + setup valid (no required rule unset); evaluates notice period |
 | POST `/api/events/:id/start`, `/close` | O,H | state machine transitions; close seals open points, computes results, writes report |

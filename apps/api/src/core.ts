@@ -84,19 +84,42 @@ export async function rateLimit(c: Ctx, kind: string, value: string, limit: numb
 }
 
 // ---- test mode guard (PAY-FIX-2, finding C3) ----
-// The public site is townhall-records.com and every subdomain of it. Test mode must never run there,
-// even if the TEST_MODE flag is set by mistake in a deployment. A lookalike such as
-// "notTownhall-records.com" is not the production site, so it is not blocked.
-export function isProductionHost(hostname: string): boolean {
-  const h = hostname.toLowerCase();
-  return h === "townhall-records.com" || h.endsWith(".townhall-records.com");
+// Test mode must never run on the public site, even if the TEST_MODE flag is set by mistake in a deployment.
+// The production hosts are: townhall-records.com and every subdomain of it, and the Pages project's own
+// address aoa-rwa.pages.dev (the deploy script's default project name) with its subdomains (branch previews).
+// A different domain such as "notTownhall-records.com" or "townhall-records.com.evil.test" is not production.
+const PRODUCTION_HOSTS = ["townhall-records.com", "aoa-rwa.pages.dev"];
+const PRODUCTION_SUFFIXES = [".townhall-records.com", ".aoa-rwa.pages.dev"];
+
+/** Turns a host name into one form for comparing: lower case, no user name, no port, and no trailing dots
+ *  (townhall-records.com. is the same host as townhall-records.com). An IPv6 address keeps its brackets. */
+export function normalizeHost(raw: string): string {
+  let h = String(raw ?? "").trim().toLowerCase();
+  const at = h.lastIndexOf("@"); // drop "user@" if one was given
+  if (at >= 0) h = h.slice(at + 1);
+  if (h.startsWith("[")) { const close = h.indexOf("]"); if (close >= 0) h = h.slice(0, close + 1); }
+  else { const colon = h.indexOf(":"); if (colon >= 0) h = h.slice(0, colon); } // drop ":port"
+  return h.replace(/\.+$/, ""); // drop every trailing dot (stricter than one: "host.." is still the host)
 }
+
+/** true when the host is production. FAIL CLOSED: an empty or unreadable host counts as production,
+ *  because we cannot prove it is not the public site. Lookalike domains are a different host, so they are not production. */
+export function isProductionHost(raw: string): boolean {
+  const h = normalizeHost(raw);
+  if (h === "") return true;
+  return PRODUCTION_HOSTS.includes(h) || PRODUCTION_SUFFIXES.some((s) => h.endsWith(s));
+}
+
 /** The one place that decides whether test mode is on for this request.
  *  Test mode = the TEST_MODE flag is "1" AND the request is not to a production host.
- *  If the flag is on but the host is production, we refuse (fail closed) and write a warning to the log. */
+ *  The host comes only from the request URL (the address the request was sent to). X-Forwarded-Host and Host
+ *  headers are never read, because a client can set them. If the flag is on but the host is production,
+ *  we refuse (fail closed) and write a warning to the log. */
 export function testModeOn(c: { env: Env; url: URL }): boolean {
   if (c.env.TEST_MODE !== "1") return false;
-  if (isProductionHost(c.url.hostname)) {
+  let host = "";
+  try { host = c.url.hostname; } catch { host = ""; } // unreadable URL: treated as production below
+  if (isProductionHost(host)) {
     console.warn("TEST_MODE guard: TEST_MODE is on but this request is to a production host. Test payments and the Turnstile test token are refused.");
     return false;
   }

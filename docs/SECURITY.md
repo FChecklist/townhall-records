@@ -14,7 +14,7 @@ Full attacker-by-attacker table: `docs/design/THREAT-MODEL.md`. Every control ma
 * Privacy at write time: masked values only in public tables and logs; the log refuses payloads containing a full e-mail or phone number; private contacts are AES-GCM encrypted under a per-event data key wrapped by a master secret; crypto-shredding destroys the key.
 * Whole-file seal on the final report; the page can be re-verified offline from a saved copy.
 * Super console: separate session kind, e-mail-code login (passkey to come), read-only plus logged support actions that also appear in the event's own log; cannot touch a live or closed event.
-* Payments: TEST mode only; confirm and webhook routes exist only when `TEST_MODE=1`.
+* Payments: TEST mode only. The test confirm and the test webhook branch answer 404 unless `TEST_MODE=1` AND the request is not to a production host (townhall-records.com and subdomains, aoa-rwa.pages.dev and subdomains). See `testModeOn()` in apps/api/src/core.ts.
 
 ## Known limits (stated, not hidden)
 1. The runtime sees who is voting for the duration of a request. We store no link, but a malicious runtime could. Secret ballots are secret from the published data and the stored tables.
