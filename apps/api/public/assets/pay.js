@@ -75,12 +75,15 @@ function payerStep() {
 function payStep() {
   const d = S.d; const slot = h("div");
   let body;
-  if (d.mode === "test") {
+  // The test button needs testPayable (the server: stored test, no central order, and test mode on this host). A stored test payment that cannot be completed here gets a plain message instead.
+  if (d.testPayable) {
     const btn = h("button", { class: "btn gold big", style: "width:100%", "data-test": "test-pay", onclick: () => busy(btn, async () => {
       try { await post(`/api/pay/link/${token}/test-pay`, {}); S.d = await get("/api/pay/link/" + token); S.justPaid = true; receipt(); }
       catch (e) { mount(slot, isNet(e) ? msg("warn", t("Not sent yet"), t("Check your connection and press the button again."), null) : errorBox(e, () => btn.click())); }
     }) }, t("Test payment - no real money"));
     body = h("div", null, msg("warn", t("This is a test."), t("No money moves. The button below only marks this fee as paid so you can see how the page works."), null), btn);
+  } else if (d.mode === "test") {
+    body = h("div", null, msg("warn", t("This is a test payment, and it cannot be completed here."), t("Ask the person who sent you this link for a new one."), null));
   } else if (typeof d.payUrl === "string" && /^https:\/\//.test(d.payUrl)) {
     body = h("div", null, h("p", null, t("You will pay on the secure page of our payment service, IT Services by Rajat Agarwal. Card and bank details are typed there, never on this page.")),
       h("a", { class: "btn gold big", style: "width:100%", href: d.payUrl, rel: "noopener", "data-test": "pay-go" }, t("Pay ") + fmtMoney(d.amountMinor, d.currency) + t(" securely")), h("p", { class: "muted small", style: "margin-top:10px" }, t("After you pay you come back to this page. It then shows your receipt.")));

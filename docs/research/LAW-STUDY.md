@@ -4,7 +4,7 @@
 
 **How to read the evidence.** "Primary" = statute, rule, bye-law or gazette text read in this study. "Secondary" = law-firm, press, forum or case-summary pages. The US statute pages were read through a fetch tool that returns summaries (and through public.law mirrors), because the official legislature sites refused connections, so US figures need a spot-check. The Maharashtra 2026 Rules were read through a TaxGuru reproduction, not the gazette.
 
-**Product context noted (not legal findings).** Pricing: Rs 199 per meeting / Rs 499 per election (India); $5 per meeting / $15 per election (US and global); payment via IT Services by Rajat Agarwal. Members cast their own votes online, 100% secret ballot, with a host-set voting window (extendable in 30-minute steps, manual stop or auto timer) and two voter kinds (official voter, proxy voter). That makes *remote electronic secret voting* the most legally sensitive feature (section 4 and `OPEN-QUESTIONS.md`).
+**Product context noted (not legal findings).** Pricing: Rs 499 per meeting / Rs 1499 per election (India); $5 per meeting / $15 per election (US and global); payment via IT Services by Rajat Agarwal. Members cast their own votes online, 100% secret ballot, with a host-set voting window (extendable in 30-minute steps, manual stop or auto timer) and two voter kinds (official voter, proxy voter). That makes *remote electronic secret voting* the most legally sensitive feature (section 4 and `OPEN-QUESTIONS.md`).
 
 ---
 

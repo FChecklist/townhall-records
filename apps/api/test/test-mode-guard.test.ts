@@ -7,7 +7,7 @@ import { afterEach, describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { handle } from "../src/handler";
-import { H, newEvent } from "./harness";
+import { H, HOSTP, appointVerified, newEvent } from "./harness";
 
 /** Counts the rows in the payments table that are marked paid. */
 const paidCount = (h: H) => h.count("SELECT COUNT(*) AS c FROM payments WHERE state='paid'");
@@ -110,7 +110,7 @@ describe("TEST_MODE guard (PAY-FIX-2, finding C3)", () => {
     expect(r.body.error).toBe("turnstile");
   });
 
-  test("production host: a pay link cannot be paid with a test payment, and shows live mode", async () => {
+  test("production host: a stored test payment is shown as test but cannot be paid there (round 6: the view shows the stored mode)", async () => {
     const h = await H.make(); const e = await newEvent(h);
     h.host = "x";
     const link = await h.call("POST", `/api/events/${e.eid}/pay-link`, {}, e.org);
@@ -118,7 +118,8 @@ describe("TEST_MODE guard (PAY-FIX-2, finding C3)", () => {
     const token = (link.body.payPath as string).replace("/pay/", "");
     h.host = "townhall-records.com";
     const view = await h.call("GET", `/api/pay/link/${token}`);
-    expect(view.body.mode).toBe("live");
+    expect(view.body.mode).toBe("test");
+    expect(view.body.testPayable).toBe(false);
     const pay = await h.call("POST", `/api/pay/link/${token}/test-pay`, {});
     expect(pay.status).toBe(404);
     expect(paidCount(h)).toBe(0);
@@ -332,5 +333,144 @@ describe("the organizer's pay mode comes from the server", () => {
     const src = readFileSync(join(import.meta.dir, "../public/assets/desk-setup.js"), "utf8");
     expect(src).toContain("ctx.priv?.payMode");
     expect(src).not.toContain("cfg.testMode");
+  });
+});
+
+// ---- Round 6 (audit PAY2-B6 MAJOR-1): the pay-link view shows what a payment IS; completing it still needs the host guard ----
+// The view's "mode" comes from the stored mode and the central order (display only, on any host). "testPayable" is what the
+// test-pay route would accept on this host. Completion is not decided by the view: test-pay still refuses here.
+describe("the pay-link view shows a payment's own mode (PAY-FIX-2 round 6)", () => {
+  const realFetch = globalThis.fetch;
+  afterEach(() => { globalThis.fetch = realFetch; });
+  const NON_LISTED = "preview.example.test";
+
+  /** Opens a test payment (no central service) with a pay link on the test host. */
+  async function testLink() {
+    const h = await H.make(); const e = await newEvent(h); h.host = "x";
+    const link = await h.call("POST", `/api/events/${e.eid}/pay-link`, {}, e.org);
+    expect(link.status).toBe(201);
+    return { h, e, pid: link.body.paymentId as string, token: (link.body.payPath as string).replace("/pay/", "") };
+  }
+
+  test("a stored test payment is shown as test and is payable on a non-listed host", async () => {
+    const { h, token } = await testLink(); h.host = NON_LISTED;
+    const view = await h.call("GET", `/api/pay/link/${token}`);
+    expect(view.body.mode).toBe("test");
+    expect(view.body.testPayable).toBe(true);
+  });
+
+  test("a stored test payment is shown as test on a listed host, and the test-pay route still refuses it there", async () => {
+    const { h, token } = await testLink(); h.host = "townhall-records.com";
+    const view = await h.call("GET", `/api/pay/link/${token}`);
+    expect(view.body.mode).toBe("test");
+    expect(view.body.testPayable).toBe(false);
+    const pay = await h.call("POST", `/api/pay/link/${token}/test-pay`, {});
+    expect(pay.status).toBe(404);
+    expect(paidCount(h)).toBe(0);
+  });
+
+  test("a stored live payment (central order) is shown as live on a test host and on a listed host, and is not payable as a test", async () => {
+    globalThis.fetch = (async (url: any, init: any) => {
+      if (String(url).endsWith("/api/pay/order")) return new Response(JSON.stringify({ ok: true, orderId: "order_live2", keyId: "rzp_test_stub", txn_id: "TWN-live2" }), { status: 200, headers: { "content-type": "application/json" } });
+      return realFetch(url, init);
+    }) as any;
+    const h = await H.make({ PAY_SERVICE_KEY: "site-key-123", PAY_SITE: "townhall.pages.dev" }); const e = await newEvent(h); h.host = "x";
+    const link = await h.call("POST", `/api/events/${e.eid}/pay-link`, {}, e.org);
+    expect(link.status).toBe(201);
+    const token = (link.body.payPath as string).replace("/pay/", "");
+    for (const host of ["x", "townhall-records.com"]) {
+      h.host = host;
+      const view = await h.call("GET", `/api/pay/link/${token}`);
+      expect(view.body.mode).toBe("live");
+      expect(view.body.testPayable).toBe(false);
+    }
+    h.host = "x";
+    const pay = await h.call("POST", `/api/pay/link/${token}/test-pay`, {});
+    expect(pay.status).toBe(404);
+    expect(paidCount(h)).toBe(0);
+  });
+
+  test("a legacy row (stored test, holding a central order id) is shown as live on a non-listed and on a listed host", async () => {
+    const { h, pid, token } = await testLink();
+    // The payments table is append-only, so the order id is added as a second created row that copies the first.
+    h.raw.query("INSERT INTO payments(payment_id,event_id,state,mode,order_id,amount_minor,currency,ref,log_seq,at_ms,txn_id) SELECT payment_id,event_id,state,mode,?,amount_minor,currency,ref,log_seq,at_ms,txn_id FROM payments WHERE payment_id=? AND state='created' LIMIT 1").run("order_legacy2", pid);
+    for (const host of [NON_LISTED, "townhall-records.com"]) {
+      h.host = host;
+      const view = await h.call("GET", `/api/pay/link/${token}`);
+      expect(view.body.mode).toBe("live");
+      expect(view.body.testPayable).toBe(false);
+    }
+  });
+
+  test("the receipt for a test payment says it was a test, and the payer's test button needs the server's testPayable flag", () => {
+    // Wording and gating in the payer page (apps/api/public/assets/pay.js). A string check: the browser code is not run here.
+    const src = readFileSync(join(import.meta.dir, "../public/assets/pay.js"), "utf8");
+    expect(src).toContain("Test payment marked as paid. No money moved.");
+    expect(src).toContain("if (d.testPayable)");
+    expect(src).toContain("This is a test payment, and it cannot be completed here.");
+  });
+});
+
+// ---- Round 6 (audit PAY2-A6 / coverage): a test route refuses a payment that has no created row ----
+describe("no created row: a test route refuses the payment (PAY-FIX-2 round 6)", () => {
+  test("a payment whose created row is gone is refused by test-confirm on a test host", async () => {
+    // The payments table is append-only, so the test removes the delete-guard trigger for this in-memory database only, then deletes the created row.
+    const h = await H.make(); const e = await newEvent(h);
+    const pid = await openPaymentOnTestHost(h, e.eid, e.org);
+    h.raw.exec("DROP TRIGGER payments_no_delete");
+    h.raw.query("DELETE FROM payments WHERE payment_id=? AND state='created'").run(pid);
+    const r = await confirmOn(h, "x", e.eid, pid, e.org);
+    expect(r.status).toBe(404);
+    expect(paidCount(h)).toBe(0);
+  });
+});
+
+// ---- Round 6 (audit PAY2-A6 Major 1): the reconciled row copies the payment's own mode ----
+describe("the super-console reconcile row copies the payment's mode (PAY-FIX-2 round 6)", () => {
+  const realFetch = globalThis.fetch;
+  afterEach(() => { globalThis.fetch = realFetch; });
+
+  async function superLogin(h: H): Promise<string> {
+    await h.call("POST", "/api/super/request", {}); const code = h.codeFor("owner@platform.example");
+    const v = await h.call("POST", "/api/super/verify", { code }); if (v.status !== 200) throw new Error(v.text); return v.body.token;
+  }
+
+  test("a live payment reconciled by the super console has a reconciled row with mode live and no order id", async () => {
+    globalThis.fetch = (async (url: any, init: any) => {
+      if (String(url).endsWith("/api/pay/order")) return new Response(JSON.stringify({ ok: true, orderId: "order_live3", keyId: "rzp_test_stub", txn_id: "TWN-live3" }), { status: 200, headers: { "content-type": "application/json" } });
+      return realFetch(url, init);
+    }) as any;
+    const h = await H.make({ PAY_SERVICE_KEY: "site-key-123", PAY_SITE: "townhall.pages.dev" }); const e = await newEvent(h); h.host = "x";
+    const pay = await h.call("POST", `/api/events/${e.eid}/pay`, {}, e.org);
+    expect(pay.status).toBe(201); expect(pay.body.mode).toBe("live");
+    const sup = await superLogin(h);
+    const r = await h.call("POST", "/api/super/payments/reconcile", { paymentId: pay.body.paymentId, note: "matched to bank" }, sup);
+    expect(r.status).toBe(200);
+    const row = h.raw.query("SELECT mode, order_id FROM payments WHERE payment_id=? AND state='reconciled'").get(pay.body.paymentId) as any;
+    expect(row.mode).toBe("live");
+    expect(row.order_id).toBeNull();
+    expect(paidCount(h)).toBe(0);
+  });
+
+  test("a test payment reconciled by the super console has a reconciled row with mode test (control)", async () => {
+    const h = await H.make(); const e = await newEvent(h); h.host = "x";
+    const pay = await h.call("POST", `/api/events/${e.eid}/pay`, {}, e.org);
+    expect(pay.status).toBe(201); expect(pay.body.mode).toBe("test");
+    const sup = await superLogin(h);
+    await h.call("POST", "/api/super/payments/reconcile", { paymentId: pay.body.paymentId, note: "matched to bank" }, sup);
+    const row = h.raw.query("SELECT mode FROM payments WHERE payment_id=? AND state='reconciled'").get(pay.body.paymentId) as any;
+    expect(row.mode).toBe("test");
+  });
+});
+
+// ---- Round 6 (audit PAY2-B6 MINOR): payMode is given only to a member who may pay ----
+describe("payMode is given only to a member who may pay (PAY-FIX-2 round 6)", () => {
+  test("a host (not the organizer) gets payMode null from the private view", async () => {
+    const h = await H.make(); const e = await newEvent(h);
+    h.host = "x";
+    const host = await appointVerified(h, e, HOSTP, "host");
+    const r = await h.call("GET", `/api/events/${e.eid}/private`, undefined, host.token);
+    expect(r.status).toBe(200);
+    expect(r.body.payMode).toBeNull();
   });
 });

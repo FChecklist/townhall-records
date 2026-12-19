@@ -349,8 +349,8 @@ route("POST", "/api/auth/verify", async (c) => {
 route("GET", "/api/events/:id/private", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!); const st = await tx.st();
   const me = st.people.get(pid)!;
-  // payMode: the mode the next "pay" will get (payModeFor). The organizer's Pay button reads it, so its "(test mode)" wording comes from the server.
-  return json({ me: { pid, roles: me.roles, verified: me.verified }, progress: progressOf(st), model: buildReportModel(st), rules: st.rules, payMode: payModeFor(c), can:Object.fromEntries((["edit_setup", "pay", "publish_agenda", "start", "mark_attendance", "issue_voter_code", "close_event", "read_contacts"] as const).map((a) => [a, canDo(st, pid, a).ok])) });
+  // payMode: the mode the next "pay" will get (payModeFor), given only to a member who may pay (null for everyone else). The organizer's Pay button reads it, so its "(test mode)" wording comes from the server.
+  return json({ me: { pid, roles: me.roles, verified: me.verified }, progress: progressOf(st), model: buildReportModel(st), rules: st.rules, payMode: canDo(st, pid, "pay").ok ? payModeFor(c) : null, can:Object.fromEntries((["edit_setup", "pay", "publish_agenda", "start", "mark_attendance", "issue_voter_code", "close_event", "read_contacts"] as const).map((a) => [a, canDo(st, pid, a).ok])) });
 });
 route("PUT", "/api/events/:id/options", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "edit_setup"); const st = await tx.st();
@@ -593,7 +593,10 @@ route("POST", "/api/events/:id/pay-link", async (c, m) => {
 });
 route("GET", "/api/pay/link/:token", async (c, m) => {
   const p = await payByToken(c, m[1]!); const cr = p.st.created!;
-  return json({ event: { title: cr.title, society: cr.society.name, kind: cr.kind }, purpose: p.pay.purpose, amountMinor: p.pay.amountMinor, currency: p.pay.currency, paid: p.paid, orderId: p.orderId, mode: (p.pay.mode === "test" && testModeOn(c) && (await createdRows(c, p.paymentId)).central === 0) ? "test" : "live", keyId: null, txnId: (await c.db.prepare("SELECT txn_id FROM payments WHERE payment_id=? AND state='created'").bind(p.paymentId).first<{ txn_id: string | null }>())?.txn_id ?? null, checkoutOrigin: centralConfigured(c.env) ? (c.env.PAY_SERVICE_URL ?? "https://itservices-rajat-agarwal.pages.dev").replace(/\/+$/, "") : null,
+  // mode is what the payment IS, from its stored mode and its central order (display only, on any host).
+  // testPayable is what the test-pay route would accept here: it also needs test mode on this host (the host guard).
+  const stored = await createdRows(c, p.paymentId); const storedTest = p.pay.mode === "test" && stored.central === 0;
+  return json({ event: { title: cr.title, society: cr.society.name, kind: cr.kind }, purpose: p.pay.purpose, amountMinor: p.pay.amountMinor, currency: p.pay.currency, paid: p.paid, orderId: p.orderId, mode: storedTest ? "test" : "live", testPayable: storedTest && testModeOn(c), keyId: null, txnId: (await c.db.prepare("SELECT txn_id FROM payments WHERE payment_id=? AND state='created'").bind(p.paymentId).first<{ txn_id: string | null }>())?.txn_id ?? null, checkoutOrigin: centralConfigured(c.env) ? (c.env.PAY_SERVICE_URL ?? "https://itservices-rajat-agarwal.pages.dev").replace(/\/+$/, "") : null,
     note: p.pay.purpose === "reschedule" ? "This is the charge for postponing the meeting again. It is half the event price." : "This pays for the meeting or election. Anyone may pay." });
 });
 route("POST", "/api/pay/link/:token/payer", async (c, m) => {
@@ -1508,8 +1511,10 @@ route("GET", "/api/super/events/:id/audit", async (c, m) => {
 });
 route("POST", "/api/super/payments/reconcile", async (c) => {
   await requireSession(c, "super"); const pid = str(c.body.paymentId, "paymentId", 3, 40), note = str(c.body.note, "note", 3, 300);
-  const p = await c.db.prepare("SELECT event_id, amount_minor, currency FROM payments WHERE payment_id=? ORDER BY id DESC LIMIT 1").bind(pid).first<any>(); if (!p) throw err(404, "no_payment", "No such payment.");
-  await c.db.batch([c.db.prepare("INSERT INTO payments(payment_id,event_id,state,mode,order_id,amount_minor,currency,ref,log_seq,at_ms) VALUES(?,?,'reconciled','test',NULL,?,?,?,NULL,?)").bind(pid, p.event_id, p.amount_minor, p.currency, note, c.now),
+  // The reconciled row copies the payment's own mode (a live payment stays live); order_id stays NULL. Only 'created' rows
+  // decide what a test route may complete, so this row cannot complete a payment.
+  const p = await c.db.prepare("SELECT event_id, mode, amount_minor, currency FROM payments WHERE payment_id=? ORDER BY id DESC LIMIT 1").bind(pid).first<any>(); if (!p) throw err(404, "no_payment", "No such payment.");
+  await c.db.batch([c.db.prepare("INSERT INTO payments(payment_id,event_id,state,mode,order_id,amount_minor,currency,ref,log_seq,at_ms) VALUES(?,?,'reconciled',?,NULL,?,?,?,NULL,?)").bind(pid, p.event_id, p.mode, p.amount_minor, p.currency, note, c.now),
     c.db.prepare("INSERT INTO super_admin_actions(at_ms,actor_hash,action,event_id,reason,log_seq) VALUES(?,?,?,?,?,NULL)").bind(c.now, await superHash(c), "reconcile", p.event_id, note)]);
   return json({ ok: true });
 });
