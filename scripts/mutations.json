@@ -373,7 +373,7 @@
   "scope": "api",
   "claim": "Turnstile fails closed",
   "file": "apps/api/src/core.ts",
-  "find": "if (c.env.TEST_MODE === \"1\" && t === \"test-ok\") return;\n  throw err(403, \"turnstile\", \"Please complete the check and try again.\");",
+  "find": "if (testModeOn(c) && t === \"test-ok\") return;\n  throw err(403, \"turnstile\", \"Please complete the check and try again.\");",
   "replace": "return;",
   "test": "apps/api/test/security.test.ts"
  },
@@ -398,9 +398,9 @@
  {
   "id": "A12",
   "scope": "api",
-  "claim": "payments only in TEST mode",
+  "claim": "payments need TEST mode or the IT Services central service",
   "file": "apps/api/src/handler.ts",
-  "find": "if (c.env.TEST_MODE !== \"1\") throw err(503, \"pay_disabled\", \"Payments are not switched on yet.\");",
+  "find": "if (!testModeOn(c) && !centralConfigured(c.env)) throw err(503, \"pay_disabled\", \"Payments are not switched on yet.\");",
   "replace": "",
   "test": "apps/api/test/security.test.ts"
  },

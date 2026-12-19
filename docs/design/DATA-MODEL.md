@@ -36,7 +36,7 @@ Limits, stated honestly: a database administrator can `DROP TRIGGER`. That is *d
 * **ballot_box**: `WITHOUT ROWID`, primary key = the receipt hash (random), **no flat, no time**. Physical order is by random key, so insertion order does not leak. Rows are inserted in the same request that writes the ledger row, in one batch.
 * **box_seals**: written at point close: `n`, per-option weighted counts and `digest` = SHA-256 of the sorted `receipt|choice|weight` lines. The same data goes into the log as `ballot_box_sealed` (receipts list public, receipt-to-choice pairs stay private).
 * **reports**: immutable HTML snapshots, one per publication (`rev`). A correction is a new rev plus an addendum entry; the old rev stays downloadable.
-* **payments**: state rows (`created`, `paid`, `failed`, `refunded`); amount 19900 / 49900 paise; `mode` `test` locally. No card data ever.
+* **payments**: state rows (`created`, `paid`, `failed`, `refunded`); amount 49900 / 149900 paise (Rs 499 / Rs 1499 in India); `mode` is `test` for a test payment (no central service) and `live` for a payment with a central order. No card data ever.
 * **super_admin_actions**: what the owner did and why; mirrored into the affected event's log as `platform_action`.
 
 ## 5. What a public read may select

@@ -7,7 +7,7 @@ Owner: Rajat Agarwal. Status: approved direction, to be refined by the law study
 ## 1. What it is
 A pay-per-event web product that lets an AOA, RWA, HOA or society run **general meetings and elections in a transparent, tamper-evident way**, entirely in the browser. No software to buy or install, no app to download. Same commercial model as Corporate Tambola: one event = one payment.
 
-- Meeting: **Rs 199** per meeting. Election: **Rs 499** per election. Seller: IT Services by Rajat Agarwal (no GST charged), through the owner's existing central Razorpay path (TEST mode until the owner switches it).
+- Meeting: **Rs 499** per meeting. Election: **Rs 1499** per election. Seller: IT Services by Rajat Agarwal (no GST charged), through the owner's existing central Razorpay path (live once the owner sets the central service keys; until then no payment can be made on the public site, and test payments run only on a non-production host with TEST_MODE on).
 - Meeting types: Annual General Meeting, Special General Meeting, Monthly Meeting, Managing Committee Meeting, and a free-form custom type. Election types: Managing Committee / Office-bearers (and a "single post" by-election).
 - Hosting: Cloudflare Pages + Functions + D1 on a free `*.pages.dev` address first (target `aoa-rwa.pages.dev`; if taken, the builder picks the nearest free name). Custom domain later, owner's decision.
 - Browser-first and RAM-light: all heavy work (CSV/Excel voter-list parsing, image compression, PDF/HTML report generation, hash-chain verification, charts) runs on the user's device. The server only stores, rate-limits, signs, verifies passcodes and takes payment.
@@ -39,7 +39,7 @@ Exactly as in `C:\ct\legacy-mirror\PM-STANDARDS.md` section 3, plus:
 
 ## 5. Event life cycle
 1. **Setup** (Organizer): society profile (see section 6), event type, date/time/venue/online link, rule pack, voting rules, roles appointed, voter list uploaded (CSV/Excel parsed in the browser), agenda drafted.
-2. **Pay**: Rs 199 or Rs 499, then the event is unlocked.
+2. **Pay**: Rs 499 or Rs 1499, then the event is unlocked.
 3. **Publish agenda** *before* the event (mandatory; each voting item gets a **point number**, e.g. 3.1). The agenda can still be amended during the event, but every amendment is a logged, visible, time-stamped entry; an amendment after voting opened on that point is rejected.
 4. **Notice**: the publish step produces the notice (and shows the statutory notice period of the selected rule pack, warning if the notice is too short).
 5. **Attendance** (Attendance Monitor, mandatory): for each person: how identity was confirmed (document type, face match by monitor), photo of the person, image of the document (client-side compressed, encrypted before storage), then **Mark Present**. Quorum is computed live from the present weightage.
@@ -96,9 +96,9 @@ The owner's rule: all data is saved, nothing is deleted. PM design:
 2. Engine: rule packs, quorum/majority/weightage, event state machine, passcode module, signed log, verifier.
 3. API (Pages Functions) + D1 migrations with append-only triggers.
 4. Organizer console, Attendance Monitor flow (camera, compression, encryption), voter flow, public report page, super console.
-5. Payment (Razorpay through the central path, TEST mode) and the notification mails (Resend stub locally).
+5. Payment (Razorpay through the central path; no payment on the public site until the keys are set; test payments only on a non-production host with TEST_MODE on) and the notification mails (Resend stub locally).
 6. Full simulation: a 120-flat AGM and a 5-post election with scripted cheaters; Lighthouse; a11y; security review.
-7. **Deploy** to Cloudflare Pages free tier (`aoa-rwa.pages.dev`), live smoke test, scheduler hook; payments stay in TEST mode until the owner flips them.
+7. **Deploy** to Cloudflare Pages free tier (`aoa-rwa.pages.dev`), live smoke test, scheduler hook; the live payment path stays off until the owner sets the central service keys.
 
 ## 14. Reference material
 - Old server app (reference only, not a base to port): its modules Meeting / Election / VLC and flows are a useful feature checklist. Source is only available if the owner exports it from cPanel (`societyaffair.com`, excluding `uploads` and `my_society.zip`).

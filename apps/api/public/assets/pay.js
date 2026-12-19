@@ -1,5 +1,5 @@
 // PAY PAGE: anyone with a payment link (a treasurer, a committee member, a member) can pay the event fee or the postponement fee. No sign-in.
-// This page never has a card, UPI or bank-detail form. In TEST mode it has one clearly labelled test button; with real payments on, the payment happens at the payment service (IT Services by Rajat Agarwal).
+// This page never has a card, UPI or bank-detail form. A stored test payment that the server says can be completed on this host has one clearly labelled test button; with real payments on, the payment happens at the payment service (IT Services by Rajat Agarwal).
 import { h, frame, app, mount, t, get, post, field, stepBar, wwh, errorBox, msg, busy, loading, fmtMoney, fmtTime, copyText } from "/assets/core.js";
 
 await frame({ nav: false });
@@ -75,12 +75,15 @@ function payerStep() {
 function payStep() {
   const d = S.d; const slot = h("div");
   let body;
-  if (d.mode === "test") {
+  // The test button needs testPayable (the server: stored test, no central order, and test mode on this host). A stored test payment that cannot be completed here gets a plain message instead.
+  if (d.testPayable) {
     const btn = h("button", { class: "btn gold big", style: "width:100%", "data-test": "test-pay", onclick: () => busy(btn, async () => {
       try { await post(`/api/pay/link/${token}/test-pay`, {}); S.d = await get("/api/pay/link/" + token); S.justPaid = true; receipt(); }
       catch (e) { mount(slot, isNet(e) ? msg("warn", t("Not sent yet"), t("Check your connection and press the button again."), null) : errorBox(e, () => btn.click())); }
     }) }, t("Test payment - no real money"));
     body = h("div", null, msg("warn", t("This is a test."), t("No money moves. The button below only marks this fee as paid so you can see how the page works."), null), btn);
+  } else if (d.mode === "test") {
+    body = h("div", null, msg("warn", t("This is a test payment, and it cannot be completed here."), t("Ask the person who sent you this link for a new one."), null));
   } else if (typeof d.payUrl === "string" && /^https:\/\//.test(d.payUrl)) {
     body = h("div", null, h("p", null, t("You will pay on the secure page of our payment service, IT Services by Rajat Agarwal. Card and bank details are typed there, never on this page.")),
       h("a", { class: "btn gold big", style: "width:100%", href: d.payUrl, rel: "noopener", "data-test": "pay-go" }, t("Pay ") + fmtMoney(d.amountMinor, d.currency) + t(" securely")), h("p", { class: "muted small", style: "margin-top:10px" }, t("After you pay you come back to this page. It then shows your receipt.")));
@@ -99,7 +102,7 @@ function receipt() {
   stopPoll(); const d = S.d; const ref = String(token).split(".")[0];
   const test = d.mode === "test";
   mount(root, wwh(t("The person who paid, or anyone keeping the society's records"), t("Keep this receipt"), t("Print it or save it as PDF from the print screen"), t("It shows what was paid, for which event, and when you saw it")),
-    S.justPaid ? msg("ok", t("Payment received. Thank you."), t("The event is now paid. You can close this page."), null) : null,
+    S.justPaid ? (test ? msg("ok", t("Test payment marked as paid. No money moved."), t("This was a test. The event is now paid in test mode. You can close this page."), null) : msg("ok", t("Payment received. Thank you."), t("The event is now paid. You can close this page."), null)) : null,
     h("div", { class: "card", id: "receipt", "data-test": "receipt" },
       h("p", { class: "eyebrow" }, test ? t("Test receipt - no real money was paid") : t("Payment receipt")), h("h2", null, d.event?.society || ""),
       h("dl", { class: "kv" }, h("dt", null, t("Event")), h("dd", null, d.event?.title || ""), h("dt", null, t("Paid for")), h("dd", null, reasonWords(d)), h("dt", null, t("Amount")), h("dd", { style: "font-weight:700", "data-test": "receipt-amount" }, fmtMoney(d.amountMinor, d.currency)),

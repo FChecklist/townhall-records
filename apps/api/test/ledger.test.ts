@@ -30,10 +30,10 @@ const ev = (event: string, entity: any, kind: "payment" | "refund" = "payment") 
 describe("every payment goes through IT SERVICES BY RAJAT AGARWAL", () => {
   test("the order is opened at the central service with our site key, the ledger path fields and our payment id; the event is not paid until the central service confirms", async () => {
     const seen = central(); const h = await live(); const e = await newEvent(h);
-    const r = await h.call("POST", `/api/events/${e.eid}/pay`, {}, e.org); expect(r.status).toBe(201); expect(r.body.mode).toBe("test"); // the test harness runs with the Turnstile/test switch on; the order still goes through the central service expect(r.body.orderId).toBe("order_stub1"); expect(r.body.txnId).toBe("TWN-" + r.body.paymentId); expect(r.body.keyId).toBe("rzp_live_stub");
+    const r = await h.call("POST", `/api/events/${e.eid}/pay`, {}, e.org); expect(r.status).toBe(201); expect(r.body.mode).toBe("live"); // the test harness runs with the Turnstile/test switch on; the order still goes through the central service expect(r.body.orderId).toBe("order_stub1"); expect(r.body.txnId).toBe("TWN-" + r.body.paymentId); expect(r.body.keyId).toBe("rzp_live_stub");
     expect(seen.orders[0]).toMatchObject({ site: SITE, product: "townhall", plan: "meeting", amount_minor: 49900, currency: "INR", payment_ref: r.body.paymentId }); expect(seen.headers[0]).toBe(KEY);
     expect((await h.call("GET", `/api/events/${e.eid}`)).body.model.payments.some((p: any) => p.state === "paid")).toBe(false);
-    expect(h.raw.query("SELECT txn_id, order_id, mode FROM payments WHERE state='created'").get()).toEqual({ txn_id: "TWN-" + r.body.paymentId, order_id: "order_stub1", mode: "test" });
+    expect(h.raw.query("SELECT txn_id, order_id, mode FROM payments WHERE state='created'").get()).toEqual({ txn_id: "TWN-" + r.body.paymentId, order_id: "order_stub1", mode: "live" });
     const logged = JSON.stringify((await getLog(h, e.eid)).entries); expect(logged).toContain("order_stub1"); expect(logged).not.toContain(KEY);
   });
   test("if the central service cannot open the order nothing is created and the Organizer is told to try again", async () => {
@@ -43,7 +43,7 @@ describe("every payment goes through IT SERVICES BY RAJAT AGARWAL", () => {
   test("a payment link: anyone pays; the checkout result is verified by the central service; the attempt lands in ledger C with fee, tax, method and a masked payer", async () => {
     const seen = central(); const h = await live(); const e = await newEvent(h);
     const link = await h.call("POST", `/api/events/${e.eid}/pay-link`, {}, e.org); const t = link.body.payPath.replace("/pay/", "");
-    const view = await h.call("GET", `/api/pay/link/${t}`); expect(view.body).toMatchObject({ mode: "test", txnId: "TWN-" + link.body.paymentId, checkoutOrigin: "https://itservices-rajat-agarwal.pages.dev" });
+    const view = await h.call("GET", `/api/pay/link/${t}`); expect(view.body).toMatchObject({ mode: "live", txnId: "TWN-" + link.body.paymentId, checkoutOrigin: "https://itservices-rajat-agarwal.pages.dev" });
     expect((await h.call("POST", `/api/pay/link/${t}/verify`, { razorpay_order_id: "order_other", razorpay_payment_id: "pay_rzp1", razorpay_signature: "abcdefghij" })).body.error).toBe("wrong_order");
     const ok = await h.call("POST", `/api/pay/link/${t}/verify`, { razorpay_order_id: "order_stub1", razorpay_payment_id: "pay_rzp1", razorpay_signature: "abcdefghij" }); expect(ok.body).toMatchObject({ paid: true, txnId: "TWN-x" });
     expect(seen.verifies[0]).toMatchObject({ site: SITE, razorpay_order_id: "order_stub1", razorpay_payment_id: "pay_rzp1" });

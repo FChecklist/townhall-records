@@ -13,7 +13,7 @@ import { agendaPayload, openPointPayload, receiptOf, resultPayload, sealBoxPaylo
 import { centralConfigured, centralOrder, centralVerify, handleRazorpayWebhook, ownerLedger, pushSiteSummary, recordAttempt, hmacHex as payHmac, same as paySame } from "./payments";
 import {
   ApiError, D1PasscodeStore, Tx, actorOf, checkTurnstile, createSession, err, int, json, loadEntries, mailLimit, mailQuotaLeft, mailsToday, newId, optStr, pepperHash, publicKey, rateLimit, readBody, requireSession,
-  sendMail, str, email as emailOf, type Ctx, type D1Stmt, type Env,
+  sendMail, str, email as emailOf, testModeOn, type Ctx, type D1Stmt, type Env,
 } from "./core";
 
 export const PACKS: Map<string, EnginePack> = loadAllPacks(rulePacks, [], extraPacks);
@@ -349,7 +349,8 @@ route("POST", "/api/auth/verify", async (c) => {
 route("GET", "/api/events/:id/private", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!); const st = await tx.st();
   const me = st.people.get(pid)!;
-  return json({ me: { pid, roles: me.roles, verified: me.verified }, progress: progressOf(st), model: buildReportModel(st), rules: st.rules, can: Object.fromEntries((["edit_setup", "pay", "publish_agenda", "start", "mark_attendance", "issue_voter_code", "close_event", "read_contacts"] as const).map((a) => [a, canDo(st, pid, a).ok])) });
+  // payMode: the mode the next "pay" will get (payModeFor), given only to a member who may pay (null for everyone else). The organizer's Pay button reads it, so its "(test mode)" wording comes from the server.
+  return json({ me: { pid, roles: me.roles, verified: me.verified }, progress: progressOf(st), model: buildReportModel(st), rules: st.rules, payMode: canDo(st, pid, "pay").ok ? payModeFor(c) : null, can:Object.fromEntries((["edit_setup", "pay", "publish_agenda", "start", "mark_attendance", "issue_voter_code", "close_event", "read_contacts"] as const).map((a) => [a, canDo(st, pid, a).ok])) });
 });
 route("PUT", "/api/events/:id/options", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "edit_setup"); const st = await tx.st();
@@ -564,11 +565,15 @@ route("POST", "/api/events/:id/confirm", async (c, m) => {
 });
 
 // ---- payment links: the Organizer or a Host creates one, anyone can pay it (no sign-in), like the Corporate Tambola payment link
+// The label a new payment gets follows its money path. With the IT Services central service configured, every payment is a
+// LIVE order at the central service, on any host, so it is labelled "live" (the test routes refuse it). Without the central
+// service, a payment can only be a test payment, and only when test mode is on.
+const payModeFor = (c: Ctx): "test" | "live" => (centralConfigured(c.env) ? "live" : testModeOn(c) ? "test" : "live");
 async function createPayment(c: Ctx, tx: Tx, st: EventState, pid: string, purpose: "event" | "reschedule", amountMinor: number, currency: string) {
-  const paymentId = newId("pay_", 8); const mode = c.env.TEST_MODE === "1" ? "test" : "live";
+  const paymentId = newId("pay_", 8); const mode = payModeFor(c);
   const o = await centralOrder(c, { paymentId, kind: st.created!.kind, purpose, amountMinor, currency, eventId: tx.eid, label: `${st.created!.kind}: ${st.created!.title}`, userRef: pid });
   await tx.add("payment_state", ENTRY_ACTOR(st, pid), { paymentId, state: "created", amountMinor, currency, mode, purpose, txnId: o.txnId, orderId: o.orderId } as any, (seq) => [c.db.prepare("INSERT INTO payments(payment_id,event_id,state,mode,order_id,amount_minor,currency,ref,log_seq,at_ms,txn_id) VALUES(?,?,'created',?,?,?,?,?,?,?,?)").bind(paymentId, tx.eid, mode, o.orderId, amountMinor, currency, purpose, seq, c.now, o.txnId)]);
-  await tx.commit(); return { paymentId, orderId: o.orderId, keyId: o.keyId, txnId: o.txnId };
+  await tx.commit(); return { paymentId, orderId: o.orderId, keyId: o.keyId, txnId: o.txnId, mode };
 }
 const payTokenFor = async (c: Ctx, paymentId: string) => paymentId + "." + (await pepperHash(c.env, "paylink", paymentId)).slice(0, 20);
 const payPathFor = async (c: Ctx, paymentId: string) => "/pay/" + (await payTokenFor(c, paymentId));
@@ -588,7 +593,10 @@ route("POST", "/api/events/:id/pay-link", async (c, m) => {
 });
 route("GET", "/api/pay/link/:token", async (c, m) => {
   const p = await payByToken(c, m[1]!); const cr = p.st.created!;
-  return json({ event: { title: cr.title, society: cr.society.name, kind: cr.kind }, purpose: p.pay.purpose, amountMinor: p.pay.amountMinor, currency: p.pay.currency, paid: p.paid, orderId: p.orderId, mode: c.env.TEST_MODE === "1" ? "test" : "live", keyId: null, txnId: (await c.db.prepare("SELECT txn_id FROM payments WHERE payment_id=? AND state='created'").bind(p.paymentId).first<{ txn_id: string | null }>())?.txn_id ?? null, checkoutOrigin: centralConfigured(c.env) ? (c.env.PAY_SERVICE_URL ?? "https://itservices-rajat-agarwal.pages.dev").replace(/\/+$/, "") : null,
+  // mode is what the payment IS, from its stored mode and its central order (display only, on any host).
+  // testPayable is what the test-pay route would accept here: it also needs test mode on this host (the host guard).
+  const stored = await createdRows(c, p.paymentId); const storedTest = p.pay.mode === "test" && stored.central === 0;
+  return json({ event: { title: cr.title, society: cr.society.name, kind: cr.kind }, purpose: p.pay.purpose, amountMinor: p.pay.amountMinor, currency: p.pay.currency, paid: p.paid, orderId: p.orderId, mode: storedTest ? "test" : "live", testPayable: storedTest && testModeOn(c), keyId: null, txnId: (await c.db.prepare("SELECT txn_id FROM payments WHERE payment_id=? AND state='created'").bind(p.paymentId).first<{ txn_id: string | null }>())?.txn_id ?? null, checkoutOrigin: centralConfigured(c.env) ? (c.env.PAY_SERVICE_URL ?? "https://itservices-rajat-agarwal.pages.dev").replace(/\/+$/, "") : null,
     note: p.pay.purpose === "reschedule" ? "This is the charge for postponing the meeting again. It is half the event price." : "This pays for the meeting or election. Anyone may pay." });
 });
 route("POST", "/api/pay/link/:token/payer", async (c, m) => {
@@ -597,8 +605,8 @@ route("POST", "/api/pay/link/:token/payer", async (c, m) => {
   await kvSet(c, "payer:" + p.paymentId, await aesEncrypt(await eventKey(c, p.eventId), JSON.stringify(who), p.eventId + "|payer|" + p.paymentId)); return json({ ok: true });
 });
 route("POST", "/api/pay/link/:token/test-pay", async (c, m) => {
-  if (c.env.TEST_MODE !== "1") throw err(404, "not_found", "Not found."); const p = await payByToken(c, m[1]!);
-  c.eventId = p.eventId; await markPaid(c, p.eventId, p.paymentId, "pay-link"); return json({ ok: true });
+  if (!testModeOn(c)) throw err(404, "not_found", "Not found."); const p = await payByToken(c, m[1]!);
+  c.eventId = p.eventId; await markPaid(c, p.eventId, p.paymentId, "pay-link", true); return json({ ok: true });
 });
 // ---- the society's own rules: say where its bye-laws differ from the law pack, and add any rule the pack has no field for
 route("POST", "/api/events/:id/options/override", async (c, m) => {
@@ -903,17 +911,31 @@ route("POST", "/api/events/:id/crypto-shred", async (c, m) => {
   return json({ ok: true, note: "The private details can no longer be read. The public record is unchanged." });
 });
 
-// ------------------------------------------------------------------------------------------------ payment (TEST mode only in this build)
+// ------------------------------------------------------------------------------------------------ payment: test payments only with TEST_MODE on and not on a production host; live payments through the IT Services central service when PAY_SERVICE_KEY and PAY_SITE are set
 route("POST", "/api/events/:id/pay", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "pay"); const st = await tx.st();
-  if (c.env.TEST_MODE !== "1" && !centralConfigured(c.env)) throw err(503, "pay_disabled", "Payments are not switched on yet.");
+  if (!testModeOn(c) && !centralConfigured(c.env)) throw err(503, "pay_disabled", "Payments are not switched on yet.");
   if (st.paid) throw err(409, "already_paid", "This event is already paid.");
   const price = priceFor(st.created!.kind, st.created!.country); const p = await createPayment(c, tx, st, pid, "event", price.amountMinor, price.currency);
-  return json({ paymentId: p.paymentId, amountMinor: price.amountMinor, currency: price.currency, price: formatPrice(price), mode: c.env.TEST_MODE === "1" ? "test" : "live", orderId: p.orderId, keyId: p.keyId, txnId: p.txnId, payPath: await payPathFor(c, p.paymentId) }, 201);
+  return json({ paymentId: p.paymentId, amountMinor: price.amountMinor, currency: price.currency, price: formatPrice(price), mode: p.mode, orderId: p.orderId, keyId: p.keyId, txnId: p.txnId, payPath: await payPathFor(c, p.paymentId) }, 201);
 });
-async function markPaid(c: Ctx, eid: string, paymentId: string, via: string): Promise<void> {
+// requireTest: the test routes (test-confirm, pay-link test-pay, the test webhook branch) may only complete a payment whose
+// recorded mode is "test" AND that holds no central-service order. A payment created before the mode rule existed can
+// be stored as "test" while it holds a real central order id (its database row has order_id set). The replayed payment
+// does not carry order_id, so the check reads the payments row directly.
+/** For a payment: how many of its "created" rows there are, and how many of them hold a central-service order id. */
+async function createdRows(c: Ctx, paymentId: string): Promise<{ n: number; central: number }> {
+  const r = await c.db.prepare("SELECT COUNT(*) AS n, COALESCE(SUM(CASE WHEN order_id IS NOT NULL THEN 1 ELSE 0 END), 0) AS central FROM payments WHERE payment_id=? AND state='created'").bind(paymentId).first<{ n: number; central: number }>();
+  return { n: r?.n ?? 0, central: r?.central ?? 0 };
+}
+async function markPaid(c: Ctx, eid: string, paymentId: string, via: string, requireTest = false): Promise<void> {
   const tx = await Tx.load(c, eid); const st = await tx.st();
   const created = st.payments.find((p) => p.paymentId === paymentId && p.state === "created"); if (!created) throw err(404, "no_payment", "No such payment.");
+  if (requireTest) {
+    // Fail closed: no created row, or any created row that holds a central order id, means the test route must not complete it.
+    const rows = await createdRows(c, paymentId);
+    if (created.mode !== "test" || rows.n === 0 || rows.central > 0) throw err(404, "no_payment", "No such payment."); // a test route never completes a live payment (same answer as "no such payment")
+  }
   if (st.payments.some((p) => p.paymentId === paymentId && p.state === "paid")) return; // idempotent
   await tx.add("payment_state", { system: true }, { paymentId, state: "paid", amountMinor: created.amountMinor, currency: created.currency, mode: created.mode, purpose: created.purpose }, (seq) => [c.db.prepare("INSERT INTO payments(payment_id,event_id,state,mode,order_id,amount_minor,currency,ref,log_seq,at_ms) VALUES(?,?,'paid',?,NULL,?,?,?,?,?)").bind(paymentId, eid, created.mode, created.amountMinor, created.currency, via, seq, c.now)]);
   await tx.commit();
@@ -923,21 +945,21 @@ async function markPaid(c: Ctx, eid: string, paymentId: string, via: string): Pr
   }
 }
 route("POST", "/api/pay/test-confirm", async (c) => {
-  if (c.env.TEST_MODE !== "1") throw err(404, "not_found", "Not found.");
+  if (!testModeOn(c)) throw err(404, "not_found", "Not found.");
   const eid = str(c.body.eventId, "eventId", 10, 64); const { pid } = await staff(c, eid, "pay");
-  void pid; await markPaid(c, eid, str(c.body.paymentId, "paymentId", 3, 40), "test-confirm"); return json({ ok: true });
+  void pid; await markPaid(c, eid, str(c.body.paymentId, "paymentId", 3, 40), "test-confirm", true); return json({ ok: true });
 });
 route("POST", "/api/pay/webhook", async (c) => {
   if (c.req.headers.get("x-razorpay-signature")) { // a delivery forwarded by IT Services (Razorpay's own signature over the raw body)
     const r = await handleRazorpayWebhook(c, String((c.body as any).__raw ?? JSON.stringify(c.body)), async (eid, pid2, via) => { c.eventId = eid; await markPaid(c, eid, pid2, via); }); return json({ ok: true, result: r.result });
   }
   const sig = c.req.headers.get("x-signature") ?? ""; const secret = c.env.PAY_WEBHOOK_SECRET;
-  if (!secret || c.env.TEST_MODE !== "1") throw err(404, "not_found", "Not found.");
+  if (!secret || !testModeOn(c)) throw err(404, "not_found", "Not found.");
   const raw = JSON.stringify(c.body);
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   const mac = Array.from(new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(raw))), (x) => x.toString(16).padStart(2, "0")).join("");
   if (mac !== sig) throw err(401, "bad_signature", "Bad signature.");
-  if (c.body.state === "paid") await markPaid(c, String(c.body.eventId), String(c.body.paymentId), "webhook");
+  if (c.body.state === "paid") await markPaid(c, String(c.body.eventId), String(c.body.paymentId), "webhook", true);
   return json({ ok: true });
 });
 
@@ -1472,7 +1494,7 @@ route("GET", "/api/super/overview", async (c) => {
   const mail = await mailsToday(c); const limit = mailLimit(c.env);
   const storage = await c.db.prepare("SELECT (SELECT COUNT(*) FROM log_entries) log_entries, (SELECT COUNT(*) FROM private_evidence) evidence, (SELECT COALESCE(SUM(LENGTH(ct)),0) FROM private_evidence) evidence_bytes, (SELECT COUNT(*) FROM events) events").first();
   const anchors = (await c.db.prepare("SELECT event_id, head_seq, kind, at_ms FROM anchors ORDER BY id DESC LIMIT 50").all()).results;
-  return json({ events, payments, mail: { today: mail, dailyLimit: limit, quotaReached: !(await mailQuotaLeft(c)) }, storage, anchors, health: { ok: true, testMode: c.env.TEST_MODE === "1" } });
+  return json({ events, payments, mail: { today: mail, dailyLimit: limit, quotaReached: !(await mailQuotaLeft(c)) }, storage, anchors, health: { ok: true, testMode: testModeOn(c) } });
 });
 route("POST", "/api/super/events/:id/suspend", async (c, m) => {
   const s = await requireSession(c, "super"); void s; const tx = await Tx.load(c, m[1]!); const st = await tx.st(); const reason = str(c.body.reason, "reason", 5, 300);
@@ -1489,8 +1511,11 @@ route("GET", "/api/super/events/:id/audit", async (c, m) => {
 });
 route("POST", "/api/super/payments/reconcile", async (c) => {
   await requireSession(c, "super"); const pid = str(c.body.paymentId, "paymentId", 3, 40), note = str(c.body.note, "note", 3, 300);
-  const p = await c.db.prepare("SELECT event_id, amount_minor, currency FROM payments WHERE payment_id=? ORDER BY id DESC LIMIT 1").bind(pid).first<any>(); if (!p) throw err(404, "no_payment", "No such payment.");
-  await c.db.batch([c.db.prepare("INSERT INTO payments(payment_id,event_id,state,mode,order_id,amount_minor,currency,ref,log_seq,at_ms) VALUES(?,?,'reconciled','test',NULL,?,?,?,NULL,?)").bind(pid, p.event_id, p.amount_minor, p.currency, note, c.now),
+  // The reconciled row gets the mode the pay-link view shows for the payment: "test" only for a stored test payment with no central order, otherwise "live". order_id stays NULL. Only 'created' rows
+  // decide what a test route may complete, so this row cannot complete a payment.
+  const p = await c.db.prepare("SELECT event_id, mode, amount_minor, currency FROM payments WHERE payment_id=? ORDER BY id DESC LIMIT 1").bind(pid).first<any>(); if (!p) throw err(404, "no_payment", "No such payment.");
+  const rowCentral = (await createdRows(c, pid)).central; const rowMode = p.mode === "test" && rowCentral === 0 ? "test" : "live";
+  await c.db.batch([c.db.prepare("INSERT INTO payments(payment_id,event_id,state,mode,order_id,amount_minor,currency,ref,log_seq,at_ms) VALUES(?,?,'reconciled',?,NULL,?,?,?,NULL,?)").bind(pid, p.event_id, rowMode, p.amount_minor, p.currency, note, c.now),
     c.db.prepare("INSERT INTO super_admin_actions(at_ms,actor_hash,action,event_id,reason,log_seq) VALUES(?,?,?,?,?,NULL)").bind(c.now, await superHash(c), "reconcile", p.event_id, note)]);
   return json({ ok: true });
 });

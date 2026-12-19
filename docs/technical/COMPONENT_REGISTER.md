@@ -6,7 +6,7 @@ Project: P06 Townhall (townhall-records). Built from the repository tree at ad2c
 |---|---|---|---|
 | Request handler | apps/api/src/handler.ts | app request routing (public and API paths) | in CI tests; TO CONFIRM route list |
 | Core logic | apps/api/src/core.ts | application core (events, rules, records) | in CI tests; TO CONFIRM |
-| Payments | apps/api/src/payments.ts | payment path (switched off; test mode only) | payment OFF; DEC-P06-010 and owner rules |
+| Payments | apps/api/src/payments.ts | payment path (test payments only with TEST_MODE on and not on a known production host; live through the IT Services central service only when PAY_SERVICE_KEY and PAY_SITE are set; production config UNVERIFIED) | payment OFF; DEC-P06-010 and owner rules |
 | Pages Function (API) | apps/api/functions/api/[[path]].ts | Cloudflare Pages Function for /api/* | TO CONFIRM |
 | Host router | functions/_middleware.js | host routing for the Pages project: home, hoa, strata, rwa, redirects, 404 | live (0.8.x) |
 | Dev server | apps/api/dev.mjs | local development server | not deployed |

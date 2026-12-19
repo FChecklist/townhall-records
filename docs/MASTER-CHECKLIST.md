@@ -60,7 +60,7 @@ Evidence: tests live in `apps/api/test/*.test.ts` and `packages/engine/test/*.te
 - [x] optional: committee, returning officer, government officer, observers, other (`officials`)
 - [x] optional: the society's own extra rules; override of a law-locked option with a written declaration (`ownrules`)
 - [x] team: Hosts, Monitors (with limits), designation labels (`team`)
-- [x] pay: by the Organizer or by anyone via a link (`postpone`); [~] live Razorpay not connected (owner keys needed); test mode only
+- [x] pay: by the Organizer or by anyone via a link (`postpone`); [~] live Razorpay not connected (owner keys needed); test payments only without the central service keys
 - [x] publish the agenda: refuses until payment, rules, flats and agenda are set (`machine`)
 
 ## 6. Rule parameters (all configurable; full list with ranges is in the generated reference document)

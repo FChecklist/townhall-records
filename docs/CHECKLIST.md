@@ -30,7 +30,7 @@ Evidence files are in `docs/evidence/`. Reproduce: `bun test --isolate --timeout
 - [x] e-mail passcode verification for Organizer / Host / Officer behind a mailer interface (Resend adapter, local outbox stub, daily counter, quota state, second-provider slot) - `security.test.ts`, A11
 - [x] Turnstile (fails closed), rate limits, no delete endpoint - A09, A10, A16
 - [x] append-only triggers on 26 record tables + chain trigger + freeze after publication - `security.test.ts`, `features.test.ts`, A01-A04, A34, A35, A39
-- [x] payment hook through the central path, TEST mode only - `security.test.ts`, A12
+- [x] payment hook through the central path; test payments only with TEST_MODE on and not on a known production host - `security.test.ts`, A12, `test-mode-guard.test.ts`
 - [x] no personal data in public tables - `security.test.ts`, A15, A20
 - [~] "Run locally with wrangler 3, local D1": **not done**: free RAM stayed under the 1.2 GB limit all session; tests run against the real migrations on SQLite instead (`apps/api/test/d1-sqlite.ts`). Wiring is in place (`apps/api/wrangler.toml`, `functions/api/[[path]].ts`, `scripts/gen-dev-vars.ts`).
 

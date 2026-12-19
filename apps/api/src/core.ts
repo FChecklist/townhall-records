@@ -18,7 +18,7 @@ export interface Env {
   /** Master secret that wraps the per-event data keys of the private store. */
   MASTER_SECRET: string;
   SUPER_EMAIL?: string; INTERNAL_SECRET?: string;
-  /** "1" only in local/test. Enables the Turnstile stub token and the test payment confirm. Payments are TEST-only in this build. */
+  /** "1" only in local/test. Enables the Turnstile test token and the test payment confirm, except on the production hosts (see testModeOn). Live payments do not depend on this flag: they use the IT Services central service when PAY_SERVICE_KEY and PAY_SITE are set. */
   TEST_MODE?: string;
   TURNSTILE_SECRET?: string;
   RESEND_API_KEY?: string; MAIL_FROM?: string; MAIL_DAILY_LIMIT?: string;
@@ -83,6 +83,58 @@ export async function rateLimit(c: Ctx, kind: string, value: string, limit: numb
   if ((row?.n ?? 0) > limit) throw err(429, "rate_limited", "Too many tries. Please wait a little and try again.", { retryAfterSec: windowSec });
 }
 
+// ---- test mode guard (PAY-FIX-2, finding C3) ----
+// Test mode must never run on the public site, even if the TEST_MODE flag is set by mistake in a deployment.
+// This is a list of the KNOWN production hosts today, not a complete list of every host that could serve the site:
+//   - townhall-records.com and every subdomain of it;
+//   - aoa-rwa.pages.dev (the API Pages project's default name, scripts/deploy-pages.ps1) and its subdomains (branch previews).
+// NOT on the list: townhall-site.pages.dev (the website Pages project; it has no /api Function, so it cannot reach this API),
+// any other pages.dev name, and any custom domain outside townhall-records.com. Those are not refused by the host check.
+// Different domains such as "notTownhall-records.com", "xtownhall-records.com" or "townhall-records.com.evil.test" are not production.
+const PRODUCTION_HOSTS = ["townhall-records.com", "aoa-rwa.pages.dev"];
+const PRODUCTION_SUFFIXES = [".townhall-records.com", ".aoa-rwa.pages.dev"];
+
+/** Turns a host name into one form for comparing: lower case, no user name, no port, and no trailing dots
+ *  (townhall-records.com. is the same host as townhall-records.com). An IPv6 address keeps its brackets. */
+export function normalizeHost(raw: string): string {
+  let h = String(raw ?? "").trim().toLowerCase();
+  const at = h.lastIndexOf("@"); // drop "user@" if one was given
+  if (at >= 0) h = h.slice(at + 1);
+  if (h.startsWith("[")) { const close = h.indexOf("]"); if (close >= 0) h = h.slice(0, close + 1); }
+  else { const colon = h.indexOf(":"); if (colon >= 0) h = h.slice(0, colon); } // drop ":port"
+  return h.replace(/\.+$/, ""); // drop every trailing dot (stricter than one: "host.." is still the host)
+}
+
+/** true when the host is production. FAIL CLOSED: an empty or unreadable host counts as production,
+ *  because we cannot prove it is not the public site. Lookalike domains are a different host, so they are not production. */
+export function isProductionHost(raw: string): boolean {
+  const h = normalizeHost(raw);
+  if (h === "") return true;
+  return PRODUCTION_HOSTS.includes(h) || PRODUCTION_SUFFIXES.some((s) => h.endsWith(s));
+}
+
+/** The one place that decides whether test mode is on for this request.
+ *  Test mode = the TEST_MODE flag is "1" AND the request is not to a production host.
+ *  The host comes only from the request URL (the address the request was sent to). X-Forwarded-Host and Host
+ *  headers are never read, because a client can set them. If the flag is on but the host is production,
+ *  we refuse (fail closed) and write a warning to the log. */
+// Request contexts that have already logged the warning. testModeOn is called several times per request,
+// so the warning is written once per request context (the object is new for each request).
+const warnedContexts = new WeakSet<object>();
+export function testModeOn(c: { env: Env; url: URL }): boolean {
+  if (c.env.TEST_MODE !== "1") return false;
+  let host = "";
+  try { host = c.url.hostname; } catch { host = ""; } // unreadable URL: treated as production below
+  if (isProductionHost(host)) {
+    if (!warnedContexts.has(c)) {
+      warnedContexts.add(c);
+      console.warn("TEST_MODE guard: TEST_MODE is on but this request is to a production host. Test payments and the Turnstile test token are refused.");
+    }
+    return false;
+  }
+  return true;
+}
+
 // ---- turnstile (fails closed) ----
 export async function checkTurnstile(c: Ctx, token: unknown): Promise<void> {
   const t = typeof token === "string" ? token : "";
@@ -93,7 +145,7 @@ export async function checkTurnstile(c: Ctx, token: unknown): Promise<void> {
     } catch { /* fall through: closed */ }
     throw err(403, "turnstile", "Please complete the check and try again.");
   }
-  if (c.env.TEST_MODE === "1" && t === "test-ok") return;
+  if (testModeOn(c) && t === "test-ok") return;
   throw err(403, "turnstile", "Please complete the check and try again.");
 }
 

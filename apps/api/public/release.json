@@ -1,9 +1,17 @@
 {
-  "version": "0.3.3",
-  "date": "2026-12-10",
+  "version": "0.3.4",
+  "date": "2026-12-18",
   "name": "Townhall",
-  "stage": "live",
+  "stage": "not deployed",
   "notes": [
+    {
+      "version": "0.3.4",
+      "date": "2026-12-18",
+      "title": "Test payments blocked on the public site",
+      "items": [
+        "Payment test mode can no longer open test payments or the Turnstile test token on the public site (townhall-records.com and its subdomains, and aoa-rwa.pages.dev and its subdomains), even if TEST_MODE is set. A trailing dot on the host does not bypass it, and an empty or unreadable host is refused. The committed config no longer sets TEST_MODE. The Pay button shows test wording only in test mode. Tests: apps/api/test/test-mode-guard.test.ts and test-mode-guard-hosts.test.ts. Audit PAY-W1 finding C3. The test routes also refuse any payment that holds a central-service order, including older payments stored as test."
+      ]
+    },
     {
       "version": "0.3.3",
       "date": "2026-12-10",

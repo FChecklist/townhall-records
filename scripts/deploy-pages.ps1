@@ -12,7 +12,8 @@ if (-not $env:CLOUDFLARE_API_TOKEN -or -not $env:CLOUDFLARE_ACCOUNT_ID) { throw 
 Set-Location (Join-Path $root "apps\api")
 switch ($Step) {
   "check" {
-    # gates: release file, TEST_MODE must not ship, the page rules and no secret-looking text in public files
+    # gates: release file, a note if public/config.json says testMode true, and no secret-looking text in public files.
+    # TEST_MODE is NOT checked by this script: the committed wrangler.toml is checked by apps/api/test/test-mode-guard.test.ts, and nothing checks the Pages environment.
     $rel = Get-Content ..\api\public\release.json -Raw | ConvertFrom-Json; Write-Host "release $($rel.version) $($rel.date)"
     if ((Get-Content public\config.json -Raw) -match '"testMode"\s*:\s*true') { Write-Host "NOTE: public/config.json has testMode true; the deploy step ships a production copy with testMode false." }
     $hits = Get-ChildItem public -Recurse -File | Select-String -Pattern 'BEGIN (RSA|PRIVATE)|CLOUDFLARE_API_TOKEN|re_[A-Za-z0-9]{20,}'; if ($hits) { throw "secret-looking text in public files" } else { Write-Host "no secret-looking text in public/" }

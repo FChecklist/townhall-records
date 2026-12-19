@@ -9,7 +9,7 @@
 7. **Mixed roles:** one person may hold Host and Attendance Officer; as soon as any Attendance Officer exists the Organizer/Host may not mark attendance themselves.
 8. **Attendance marked by someone other than an officer** is `independent:false`; the page then says "not independently verified" (or "only partly").
 9. **Voter login rate limit is per address+flat**, not per address, because a hall shares one Wi-Fi address (found while simulating 120 voters).
-10. **Payment is TEST-only and uses the central-path call shape of Corporate Bingo** when `PAY_SERVICE_KEY` is set; otherwise a local test order. Live payments are not wired.
+10. **Payment uses the central-path call shape of Corporate Bingo.** When `PAY_SERVICE_KEY` and `PAY_SITE` are set, the organizer's pay creates a live order at the IT Services central service (on any host). Otherwise test payments only, and only with TEST_MODE on and not on a known production host (PAY-FIX-2, CHANGELOG 0.3.4). Whether production has the live keys set is UNVERIFIED.
 11. **Super console login by e-mail code only** in this build; WebAuthn is a browser feature and goes to the UI session.
 12. **The in-page verifier bundle is committed** (`verifier.generated.ts`) so reports are reproducible; a test fails if it is stale.
 13. **Deferred / rejected from the wishlist:** photo capture and on-device encryption (UI), GitHub anchor repo publishing (deployment), SMS/WhatsApp (never), Aadhaar numbers (never).
