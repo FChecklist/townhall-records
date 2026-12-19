@@ -239,3 +239,98 @@ describe("a live payment is never completed by a test route (PAY-FIX-2 round 4)"
     expect(view.body.mode).toBe("live");
   });
 });
+
+// ---- A payment stored as "test" but holding a central order is never completed by a test route (PAY-FIX-2 round 5, audit B5 MAJOR-1) ----
+// Payments created by the base code (0.3.3) were stored with mode "test" even when the IT Services central service was
+// configured, and their payments row kept the central order id. The mode rule alone does not catch them, so the test
+// routes also read the payments row and refuse any payment that holds an order id. The shape is rebuilt here: a test
+// payment is opened (no central service, so no order id) and its row then gets an order id, as the base code wrote it.
+describe("a legacy row (stored as test, with a central order id) is never completed by a test route (PAY-FIX-2 round 5)", () => {
+  const NON_LISTED = "preview.example.test"; // not a production host, so TEST_MODE is on here
+
+  /** Opens a test payment with a pay link, then gives its row a central order id, as a base-era row has. */
+  async function legacyRowAndLink() {
+    const h = await H.make({ PAY_WEBHOOK_SECRET: "whsec-test-only" }); const e = await newEvent(h);
+    h.host = "x";
+    const link = await h.call("POST", `/api/events/${e.eid}/pay-link`, {}, e.org);
+    expect(link.status).toBe(201);
+    const pid = link.body.paymentId as string;
+    // The payments table is append-only (a trigger refuses UPDATE), so the order id is added as a second "created" row that copies the first.
+    h.raw.query("INSERT INTO payments(payment_id,event_id,state,mode,order_id,amount_minor,currency,ref,log_seq,at_ms,txn_id) SELECT payment_id,event_id,state,mode,?,amount_minor,currency,ref,log_seq,at_ms,txn_id FROM payments WHERE payment_id=? AND state='created' LIMIT 1").run("order_legacy1", pid);
+    return { h, e, pid, token: (link.body.payPath as string).replace("/pay/", "") };
+  }
+
+  test("control: the same test row without a central order id is completed on a non-listed host", async () => {
+    // Without the order id the row is an ordinary local test payment, so the refusals below come from the order-id check and not from a broken request.
+    const h = await H.make(); const e = await newEvent(h);
+    h.host = "x";
+    const link = await h.call("POST", `/api/events/${e.eid}/pay-link`, {}, e.org);
+    h.host = NON_LISTED;
+    const r = await h.call("POST", `/api/pay/link/${(link.body.payPath as string).replace("/pay/", "")}/test-pay`, {});
+    expect(r.status).toBe(200);
+    expect(paidCount(h)).toBe(1);
+  });
+
+  test("the test-confirm route refuses a legacy row on a non-listed host with TEST_MODE on", async () => {
+    const { h, e, pid } = await legacyRowAndLink();
+    const r = await confirmOn(h, NON_LISTED, e.eid, pid, e.org);
+    expect(r.status).toBe(404);
+    expect(paidCount(h)).toBe(0);
+  });
+
+  test("the pay-link test payment refuses a legacy row on a non-listed host (no sign-in)", async () => {
+    const { h, token } = await legacyRowAndLink();
+    h.host = NON_LISTED;
+    const r = await h.call("POST", `/api/pay/link/${token}/test-pay`, {});
+    expect(r.status).toBe(404);
+    expect(paidCount(h)).toBe(0);
+  });
+
+  test("the signed test webhook branch refuses a legacy row on a non-listed host", async () => {
+    const { h, pid, e } = await legacyRowAndLink();
+    h.host = NON_LISTED;
+    const raw = JSON.stringify({ state: "paid", eventId: e.eid, paymentId: pid });
+    const sig = await sign("whsec-test-only", raw);
+    const r = await handle(new Request(`http://${NON_LISTED}/api/pay/webhook`, { method: "POST", headers: { "content-type": "application/json", "x-signature": sig, "cf-connecting-ip": "8.8.8.8", "x-device-id": h.device ?? "device-test-00000001", "user-agent": "TestBrowser/1.0" }, body: raw }), h.env, h.now);
+    expect(r.status).toBe(404);
+    expect(paidCount(h)).toBe(0);
+  });
+
+  test("the pay-link view reports live for a legacy row on a non-listed host", async () => {
+    const { h, token } = await legacyRowAndLink();
+    h.host = NON_LISTED;
+    const view = await h.call("GET", `/api/pay/link/${token}`);
+    expect(view.body.mode).toBe("live");
+  });
+});
+
+// ---- The organizer's pay mode comes from the server (PAY-FIX-2 round 5, audit B5 MAJOR-2) ----
+describe("the organizer's pay mode comes from the server", () => {
+  test("on a test host the staff private view says the next payment is a test", async () => {
+    const h = await H.make(); const e = await newEvent(h);
+    h.host = "x";
+    const r = await h.call("GET", `/api/events/${e.eid}/private`, undefined, e.org);
+    expect(r.status).toBe(200);
+    expect(r.body.payMode).toBe("test");
+  });
+
+  test("on a production host the next payment is live (and is refused, as before)", async () => {
+    const h = await H.make(); const e = await newEvent(h);
+    h.host = "townhall-records.com";
+    const r = await h.call("GET", `/api/events/${e.eid}/private`, undefined, e.org);
+    expect(r.body.payMode).toBe("live");
+  });
+
+  test("with the central service configured the next payment is live, even on a test host", async () => {
+    const h = await H.make({ PAY_SERVICE_KEY: "site-key-123", PAY_SITE: "townhall.pages.dev" }); const e = await newEvent(h);
+    h.host = "x";
+    const r = await h.call("GET", `/api/events/${e.eid}/private`, undefined, e.org);
+    expect(r.body.payMode).toBe("live");
+  });
+
+  test("the desk takes its test wording from the server, not from the static config file", () => {
+    const src = readFileSync(join(import.meta.dir, "../public/assets/desk-setup.js"), "utf8");
+    expect(src).toContain("ctx.priv?.payMode");
+    expect(src).not.toContain("cfg.testMode");
+  });
+});

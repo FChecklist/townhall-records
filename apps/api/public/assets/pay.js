@@ -99,7 +99,7 @@ function receipt() {
   stopPoll(); const d = S.d; const ref = String(token).split(".")[0];
   const test = d.mode === "test";
   mount(root, wwh(t("The person who paid, or anyone keeping the society's records"), t("Keep this receipt"), t("Print it or save it as PDF from the print screen"), t("It shows what was paid, for which event, and when you saw it")),
-    S.justPaid ? msg("ok", t("Payment received. Thank you."), t("The event is now paid. You can close this page."), null) : null,
+    S.justPaid ? (test ? msg("ok", t("Test payment marked as paid. No money moved."), t("This was a test. The event is now paid in test mode. You can close this page."), null) : msg("ok", t("Payment received. Thank you."), t("The event is now paid. You can close this page."), null)) : null,
     h("div", { class: "card", id: "receipt", "data-test": "receipt" },
       h("p", { class: "eyebrow" }, test ? t("Test receipt - no real money was paid") : t("Payment receipt")), h("h2", null, d.event?.society || ""),
       h("dl", { class: "kv" }, h("dt", null, t("Event")), h("dd", null, d.event?.title || ""), h("dt", null, t("Paid for")), h("dd", null, reasonWords(d)), h("dt", null, t("Amount")), h("dd", { style: "font-weight:700", "data-test": "receipt-amount" }, fmtMoney(d.amountMinor, d.currency)),

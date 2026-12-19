@@ -42,7 +42,7 @@ Exceeded -> `429 {error:"rate_limited", retryAfterSec}`.
 ### Staff (Organizer and Host have the same rights; Attendance Officer where stated)
 | Method path | Roles | Purpose |
 |---|---|---|
-| GET `/api/events/:id/private` | O,H | staff view incl. who may act, passcode status (no digits) |
+| GET `/api/events/:id/private` | O,H | staff view incl. who may act, passcode status (no digits), and `payMode` (`test` or `live`: the mode the next payment gets; the desk's Pay wording uses it) |
 | PUT `/api/events/:id/options` | O,H | `{options:{key:bool}}`; locked-by-law keys refused |
 | PUT `/api/events/:id/rules` | O,H | `{scope?, changes:{param:value}, reason}`; refused once the point is open (logged `rule_change_rejected`) |
 | PUT `/api/events/:id/roll` | O,H | `{flats:[{flatNo,weight,eligible}]}` new rev; before voting only |
@@ -50,9 +50,9 @@ Exceeded -> `429 {error:"rate_limited", retryAfterSec}`.
 | POST `/api/events/:id/people/:pid/remove` | O,H | {role} |
 | POST `/api/events/:id/people/:pid/label` | O,H | {label} (designation label, no rights) |
 | POST `/api/events/:id/points` | O,H | add agenda point; PUT `.../points/:pid` amends (refused after it opened) |
-| POST `/api/events/:id/pay` | O | create payment (Rs 199 meeting / Rs 499 election). Test payment (`mode: "test"`) only when TEST_MODE is on and the host is not production; otherwise a live order at the IT Services central service, which needs PAY_SERVICE_KEY and PAY_SITE (refused with 503 when they are not set) -> `{paymentId, amountMinor, mode}` |
-| POST `/api/pay/test-confirm` | O | TEST_MODE only, and never on the production hosts (townhall-records.com, aoa-rwa.pages.dev, and their subdomains); confirms the test payment |
-| POST `/api/pay/webhook` | signature | payment provider callback. A Razorpay-signed delivery (x-razorpay-signature) is verified and handled regardless of TEST_MODE; the test-only branch (x-signature with PAY_WEBHOOK_SECRET) needs TEST_MODE and a non-production host |
+| POST `/api/events/:id/pay` | O | create payment (Rs 499 meeting / Rs 1499 election). Test payment (`mode: "test"`) only when TEST_MODE is on and the host is not production; otherwise a live order at the IT Services central service, which needs PAY_SERVICE_KEY and PAY_SITE (refused with 503 when they are not set) -> `{paymentId, amountMinor, mode}` |
+| POST `/api/pay/test-confirm` | O | TEST_MODE only, and never on the production hosts (townhall-records.com, aoa-rwa.pages.dev, and their subdomains); confirms the test payment only if it is stored as a test and holds no central order id |
+| POST `/api/pay/webhook` | signature | payment provider callback. A Razorpay-signed delivery (x-razorpay-signature) is verified and handled regardless of TEST_MODE; the test-only branch (x-signature with PAY_WEBHOOK_SECRET) needs TEST_MODE, a non-production host, and a payment stored as a test with no central order id |
 | POST `/api/events/:id/agenda/publish` | O,H | needs payment + setup valid (no required rule unset); evaluates notice period |
 | POST `/api/events/:id/start`, `/close` | O,H | state machine transitions; close seals open points, computes results, writes report |
 | POST `/api/events/:id/points/:pid/open`, `/close`, `/extend` | O,H | voting windows (server clock); open freezes the point's rules and logs quorum |
@@ -73,7 +73,7 @@ Exceeded -> `429 {error:"rate_limited", retryAfterSec}`.
 | Method path | Purpose |
 |---|---|
 | POST `/api/super/request`, `/api/super/verify` | e-mail passcode fallback login (WebAuthn passkey is added by the UI session); login alert mail |
-| GET `/api/super/overview` | societies, events, payments, mail counters and quota state, chain/anchor status, health. Read-only |
+| GET `/api/super/overview` | societies, events, payments, mail counters and quota state, chain/anchor status, health (`health.testMode` is testModeOn() for this request). Read-only |
 | POST `/api/super/events/:id/suspend` | {reason}; only for an event that has not started; logged in the event's chain |
 | POST `/api/super/payments/reconcile` | {paymentId, note}; appends a reconcile state row |
 
@@ -124,7 +124,7 @@ Routes added during the build, all in `apps/api/src/handler.ts`:
 * Cancel is refused once any point has opened (choose Stopped in between). Stop needs a started event. Postpone needs no point open. New date: any future date, no minimum gap; the venue and time are chosen by the Organizer/Host.
 * **Price of postponing** (`postponeQuote`, also re-checked on replay): before the scheduled start time: free, unlimited. After it: the first is free; every later one costs 50% of the event price (India meeting Rs 249.50, election Rs 749.50; elsewhere USD 2.50 / 7.50, rounded up). A quorum failure counts as after the start time. When a fee is due, `confirm` answers 202 `awaitingPayment` with a `payPath`; the new date takes effect the moment the fee is paid (by anyone).
 * After a postponement that happens after the start, attendance is cleared and taken again; the same event continues (same list, rules, team, votes cast so far); `start` resumes it (sitting 2, 3 ...).
-* `POST /api/events/:id/pay-link` (Organizer/Host) -> `{ payPath: "/pay/<token>" }` for the event price; the same unpaid link is returned if it already exists. `GET /api/pay/link/:token` (public) shows what is being paid; `POST .../payer` stores the payer's name and e-mail encrypted (never public); `POST .../test-pay` completes it only when it is a test-mode payment and TEST_MODE is on (a live payment is never completed this way). Live payments go through the central Razorpay path once the keys are set.
+* `POST /api/events/:id/pay-link` (Organizer/Host) -> `{ payPath: "/pay/<token>" }` for the event price; the same unpaid link is returned if it already exists. `GET /api/pay/link/:token` (public) shows what is being paid; `POST .../payer` stores the payer's name and e-mail encrypted (never public); `POST .../test-pay` completes it only when the payment is stored as a test, holds no central order id, TEST_MODE is on and the host is not production (a live payment, or a payment that holds a central order, is refused). Live payments go through the central Razorpay path once the keys are set.
 * `POST /api/events/:id/options/override` `{ key, value, declaration }` - where the society's own bye-laws differ from a LOCKED option; logged as `option_overridden`, the page shows what the law pack said and the declaration. `POST /api/events/:id/custom-rules` `{ title, kind: text|number|yes_no, value, note?, remove? }` - any extra rule; shown on the page. Both are refused once the event has started.
 * Extra law packs written by the research agents are merged by `bun scripts/merge-extra-packs.ts` into `docs/research/rule-packs-extra.json`; a pack that fails the product's own checks is skipped and named.
 

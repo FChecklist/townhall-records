@@ -1,6 +1,6 @@
 // Desk > Setup: the numbered 8-step wizard for the Organizer / Host.
 // 1 Basics & schedule · 2 Rules · 3 Flat list · 4 Agenda & ballot · 5 Helpers · 6 Pay · 7 Publish the notice · 8 Voting day
-import { h, t, mount, field, radios, checks, stepBar, wwh, errorBox, msg, busy, toast, confirmBox, get, post, deviceId, TownError, fmtTime, fmtMoney, copyText, loading, shortCode, config } from "/assets/core.js";
+import { h, t, mount, field, radios, checks, stepBar, wwh, errorBox, msg, busy, toast, confirmBox, get, post, deviceId, TownError, fmtTime, fmtMoney, copyText, loading, shortCode } from "/assets/core.js";
 import { renderAgenda } from "./desk-ballot.js";
 import { basicsCard, flatListCards } from "./desk-items.js";
 
@@ -310,16 +310,18 @@ function step6({ ctx, act, next, S, redraw }) {
     card(h("h3", null, t("The price")), h("p", { class: "code s", "data-test": "price" }, priceText || "-"), h("p", { class: "muted small" }, t("One payment for this one event. There is no card form on this site: payment is handled by our payment partner.")), whyLine(t("It pays for running the event and keeping the record safe."))),
   ];
   if (paid) { out.push(msg("ok", t("This event is paid."), null, t("Go to the next step.")), h("div", null, h("button", { class: "btn gold big", "data-test": "step6-next", onclick: next }, t("Paid: next, publish the notice")))); return out; }
-  // The "test mode" wording is shown only when the public config says test mode. The committed config is production (false),
-  // so a live deployment never shows the words. The server still makes the real decision for every payment.
-  const testTag = h("span"), testNote = h("span");
-  config().then((cfg) => { if (cfg.testMode) { testTag.textContent = " " + t("(test mode)"); testNote.textContent = t("In test mode no money moves. The payment is marked as paid at once."); } }).catch(() => {});
+  // The "test mode" wording comes from the SERVER (ctx.priv.payMode, the mode the next payment will get, from /api/events/:id/private).
+  // It used to come from the static public/config.json, which can say "not test" while the server is in test mode, so a test
+  // payment could look like a real one. The server's reply to the pay step (p.mode) still decides what happens.
+  const testPay = ctx.priv?.payMode === "test";
+  const testTag = h("span", null, testPay ? " " + t("(test mode)") : ""), testNote = h("span", null, testPay ? t("In test mode no money moves. The payment is marked as paid at once.") : "");
+  let okText = t("Payment received.");
   const pay = h("button", { class: "btn gold big", "data-test": "pay-now", disabled: !ctx.priv.can?.pay, onclick: async () => {
     await act(box, pay, async () => {
       const p = await ctx.call.post("/pay", {});
-      if (p.mode === "test") await post("/api/pay/test-confirm", { eventId: ctx.eid, paymentId: p.paymentId }, ctx.token);
+      if (p.mode === "test") { await post("/api/pay/test-confirm", { eventId: ctx.eid, paymentId: p.paymentId }, ctx.token); okText = t("Test payment marked as paid. No money moved."); }
       else S.livePay = p.payPath;
-    }, { ok: t("Payment received.") });
+    }, { get ok() { return okText; } }); // a getter: the success text is read after the request, so a test payment says it was a test
   } }, priceText ? [`${t("Pay")} ${priceText}`, testTag] : t("Pay now"));
   out.push(card(h("h3", null, t("Option A: I will pay")), h("p", { class: "muted small" }, testNote), box, pay, ctx.priv.can?.pay ? null : h("div", { class: "why-off" }, t("Only the Organizer can pay. Use option B to send a link."))));
   if (S.livePay) out.push(msg("info", t("Open the payment page to finish."), null, null), h("a", { class: "btn", href: S.livePay }, t("Open the payment page")));

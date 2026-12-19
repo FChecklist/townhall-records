@@ -349,7 +349,8 @@ route("POST", "/api/auth/verify", async (c) => {
 route("GET", "/api/events/:id/private", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!); const st = await tx.st();
   const me = st.people.get(pid)!;
-  return json({ me: { pid, roles: me.roles, verified: me.verified }, progress: progressOf(st), model: buildReportModel(st), rules: st.rules, can: Object.fromEntries((["edit_setup", "pay", "publish_agenda", "start", "mark_attendance", "issue_voter_code", "close_event", "read_contacts"] as const).map((a) => [a, canDo(st, pid, a).ok])) });
+  // payMode: the mode the next "pay" will get (payModeFor). The organizer's Pay button reads it, so its "(test mode)" wording comes from the server.
+  return json({ me: { pid, roles: me.roles, verified: me.verified }, progress: progressOf(st), model: buildReportModel(st), rules: st.rules, payMode: payModeFor(c), can:Object.fromEntries((["edit_setup", "pay", "publish_agenda", "start", "mark_attendance", "issue_voter_code", "close_event", "read_contacts"] as const).map((a) => [a, canDo(st, pid, a).ok])) });
 });
 route("PUT", "/api/events/:id/options", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "edit_setup"); const st = await tx.st();
@@ -592,7 +593,7 @@ route("POST", "/api/events/:id/pay-link", async (c, m) => {
 });
 route("GET", "/api/pay/link/:token", async (c, m) => {
   const p = await payByToken(c, m[1]!); const cr = p.st.created!;
-  return json({ event: { title: cr.title, society: cr.society.name, kind: cr.kind }, purpose: p.pay.purpose, amountMinor: p.pay.amountMinor, currency: p.pay.currency, paid: p.paid, orderId: p.orderId, mode: (p.pay.mode === "test" && testModeOn(c)) ? "test" : "live", keyId: null, txnId: (await c.db.prepare("SELECT txn_id FROM payments WHERE payment_id=? AND state='created'").bind(p.paymentId).first<{ txn_id: string | null }>())?.txn_id ?? null, checkoutOrigin: centralConfigured(c.env) ? (c.env.PAY_SERVICE_URL ?? "https://itservices-rajat-agarwal.pages.dev").replace(/\/+$/, "") : null,
+  return json({ event: { title: cr.title, society: cr.society.name, kind: cr.kind }, purpose: p.pay.purpose, amountMinor: p.pay.amountMinor, currency: p.pay.currency, paid: p.paid, orderId: p.orderId, mode: (p.pay.mode === "test" && testModeOn(c) && (await createdRows(c, p.paymentId)).central === 0) ? "test" : "live", keyId: null, txnId: (await c.db.prepare("SELECT txn_id FROM payments WHERE payment_id=? AND state='created'").bind(p.paymentId).first<{ txn_id: string | null }>())?.txn_id ?? null, checkoutOrigin: centralConfigured(c.env) ? (c.env.PAY_SERVICE_URL ?? "https://itservices-rajat-agarwal.pages.dev").replace(/\/+$/, "") : null,
     note: p.pay.purpose === "reschedule" ? "This is the charge for postponing the meeting again. It is half the event price." : "This pays for the meeting or election. Anyone may pay." });
 });
 route("POST", "/api/pay/link/:token/payer", async (c, m) => {
@@ -916,11 +917,22 @@ route("POST", "/api/events/:id/pay", async (c, m) => {
   return json({ paymentId: p.paymentId, amountMinor: price.amountMinor, currency: price.currency, price: formatPrice(price), mode: p.mode, orderId: p.orderId, keyId: p.keyId, txnId: p.txnId, payPath: await payPathFor(c, p.paymentId) }, 201);
 });
 // requireTest: the test routes (test-confirm, pay-link test-pay, the test webhook branch) may only complete a payment whose
-// recorded mode is "test". A live payment (a central-service order) can never be completed by a test route.
+// recorded mode is "test" AND that holds no central-service order. A payment created before the mode rule existed can
+// be stored as "test" while it holds a real central order id (its database row has order_id set). The replayed payment
+// does not carry order_id, so the check reads the payments row directly.
+/** For a payment: how many of its "created" rows there are, and how many of them hold a central-service order id. */
+async function createdRows(c: Ctx, paymentId: string): Promise<{ n: number; central: number }> {
+  const r = await c.db.prepare("SELECT COUNT(*) AS n, COALESCE(SUM(CASE WHEN order_id IS NOT NULL THEN 1 ELSE 0 END), 0) AS central FROM payments WHERE payment_id=? AND state='created'").bind(paymentId).first<{ n: number; central: number }>();
+  return { n: r?.n ?? 0, central: r?.central ?? 0 };
+}
 async function markPaid(c: Ctx, eid: string, paymentId: string, via: string, requireTest = false): Promise<void> {
   const tx = await Tx.load(c, eid); const st = await tx.st();
   const created = st.payments.find((p) => p.paymentId === paymentId && p.state === "created"); if (!created) throw err(404, "no_payment", "No such payment.");
-  if (requireTest && created.mode !== "test") throw err(404, "no_payment", "No such payment."); // a test route never completes a live payment (same answer as "no such payment")
+  if (requireTest) {
+    // Fail closed: no created row, or any created row that holds a central order id, means the test route must not complete it.
+    const rows = await createdRows(c, paymentId);
+    if (created.mode !== "test" || rows.n === 0 || rows.central > 0) throw err(404, "no_payment", "No such payment."); // a test route never completes a live payment (same answer as "no such payment")
+  }
   if (st.payments.some((p) => p.paymentId === paymentId && p.state === "paid")) return; // idempotent
   await tx.add("payment_state", { system: true }, { paymentId, state: "paid", amountMinor: created.amountMinor, currency: created.currency, mode: created.mode, purpose: created.purpose }, (seq) => [c.db.prepare("INSERT INTO payments(payment_id,event_id,state,mode,order_id,amount_minor,currency,ref,log_seq,at_ms) VALUES(?,?,'paid',?,NULL,?,?,?,?,?)").bind(paymentId, eid, created.mode, created.amountMinor, created.currency, via, seq, c.now)]);
   await tx.commit();
