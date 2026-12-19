@@ -474,3 +474,57 @@ describe("payMode is given only to a member who may pay (PAY-FIX-2 round 6)", ()
     expect(r.body.payMode).toBeNull();
   });
 });
+
+// ---- Round 7 (audit PAY2-B7 minor, PAY2-A7 minor 2): the reconciled row of a legacy payment is "live" ----
+// A legacy payment is stored as test but holds a central order id on its created row. The pay-link view shows it as live,
+// so the reconciled row must say live too. Before round 7 the row copied the stored mode ("test").
+describe("the reconciled row of a legacy payment is live (PAY-FIX-2 round 7)", () => {
+  async function superLogin(h: H): Promise<string> {
+    await h.call("POST", "/api/super/request", {}); const code = h.codeFor("owner@platform.example");
+    const v = await h.call("POST", "/api/super/verify", { code }); if (v.status !== 200) throw new Error(v.text); return v.body.token;
+  }
+
+  test("a legacy payment (stored test, central order id) reconciled by the super console has a reconciled row with mode live", async () => {
+    const h = await H.make(); const e = await newEvent(h); h.host = "x";
+    const link = await h.call("POST", `/api/events/${e.eid}/pay-link`, {}, e.org);
+    expect(link.status).toBe(201);
+    const pid = link.body.paymentId as string;
+    // Same legacy shape as the round-5 tests: a second created row that carries the order id.
+    h.raw.query("INSERT INTO payments(payment_id,event_id,state,mode,order_id,amount_minor,currency,ref,log_seq,at_ms,txn_id) SELECT payment_id,event_id,state,mode,?,amount_minor,currency,ref,log_seq,at_ms,txn_id FROM payments WHERE payment_id=? AND state='created' LIMIT 1").run("order_legacy7", pid);
+    const sup = await superLogin(h);
+    const r = await h.call("POST", "/api/super/payments/reconcile", { paymentId: pid, note: "matched to bank" }, sup);
+    expect(r.status).toBe(200);
+    const row = h.raw.query("SELECT mode, order_id FROM payments WHERE payment_id=? AND state='reconciled'").get(pid) as any;
+    expect(row.mode).toBe("live");
+    expect(row.order_id).toBeNull();
+  });
+});
+
+// ---- Round 7 (audit PAY2-A7 minor 4): the no-created-row refusal for the other two test routes ----
+// test-pay and the signed webhook test branch must refuse a payment whose created row is gone, as test-confirm does.
+// These tests pass on the previous head as well: the refusal already existed; they add coverage for the two routes.
+describe("no created row: the other two test routes refuse the payment (PAY-FIX-2 round 7)", () => {
+  test("pay-link test-pay refuses a payment whose created row is gone (no sign-in)", async () => {
+    const h = await H.make(); const e = await newEvent(h); h.host = "x";
+    const link = await h.call("POST", `/api/events/${e.eid}/pay-link`, {}, e.org);
+    expect(link.status).toBe(201);
+    const pid = link.body.paymentId as string; const token = (link.body.payPath as string).replace("/pay/", "");
+    h.raw.exec("DROP TRIGGER payments_no_delete");
+    h.raw.query("DELETE FROM payments WHERE payment_id=? AND state='created'").run(pid);
+    const r = await h.call("POST", `/api/pay/link/${token}/test-pay`, {});
+    expect(r.status).toBe(404);
+    expect(paidCount(h)).toBe(0);
+  });
+
+  test("the signed test webhook branch refuses a payment whose created row is gone", async () => {
+    const h = await H.make({ PAY_WEBHOOK_SECRET: "whsec-test-only" }); const e = await newEvent(h); h.host = "x";
+    const pid = await openPaymentOnTestHost(h, e.eid, e.org);
+    h.raw.exec("DROP TRIGGER payments_no_delete");
+    h.raw.query("DELETE FROM payments WHERE payment_id=? AND state='created'").run(pid);
+    const raw = JSON.stringify({ state: "paid", eventId: e.eid, paymentId: pid });
+    const sig = await sign("whsec-test-only", raw);
+    const r = await handle(new Request("http://x/api/pay/webhook", { method: "POST", headers: { "content-type": "application/json", "x-signature": sig, "cf-connecting-ip": "8.8.8.8", "x-device-id": h.device ?? "device-test-00000001", "user-agent": "TestBrowser/1.0" }, body: raw }), h.env, h.now);
+    expect(r.status).toBe(404);
+    expect(paidCount(h)).toBe(0);
+  });
+});

@@ -1,5 +1,5 @@
 // PAY PAGE: anyone with a payment link (a treasurer, a committee member, a member) can pay the event fee or the postponement fee. No sign-in.
-// This page never has a card, UPI or bank-detail form. In TEST mode it has one clearly labelled test button; with real payments on, the payment happens at the payment service (IT Services by Rajat Agarwal).
+// This page never has a card, UPI or bank-detail form. A stored test payment that the server says can be completed on this host has one clearly labelled test button; with real payments on, the payment happens at the payment service (IT Services by Rajat Agarwal).
 import { h, frame, app, mount, t, get, post, field, stepBar, wwh, errorBox, msg, busy, loading, fmtMoney, fmtTime, copyText } from "/assets/core.js";
 
 await frame({ nav: false });

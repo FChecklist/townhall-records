@@ -51,7 +51,7 @@ export class Scenario {
   async addPoint(id: string, number: string, o: Partial<{ kind: string; options: string[]; maxChoices: number; majorityClass: string; secret: boolean; title: string }> = {}) {
     await this.add("point_added", this.org, { pointId: id, number, title: o.title ?? "Approve the accounts", body: "", kind: o.kind ?? "resolution", options: o.options ?? ["yes", "no", "abstain"], maxChoices: o.maxChoices ?? 1, majorityClass: o.majorityClass ?? "simple", secret: o.secret ?? false, rev: 1 });
   }
-  async pay() { await this.add("payment_state", this.org, { paymentId: "pay_1", state: "paid", amountMinor: 19900, mode: "test" }); }
+  async pay() { await this.add("payment_state", this.org, { paymentId: "pay_1", state: "paid", amountMinor: 49900, mode: "test" }); }
   async publish() { const st = await this.state(); await this.add("agenda_published", this.org, agendaPayload(st, this.t)); }
   async start() { await this.add("event_started", this.org, {}); }
   async attend(flat: string, by = this.org, independent = false) { await this.add("attendance_marked", by, { flatNo: flat, mode: "physical", method: "visual", docType: null, docLast4: null, maskedName: "A****", by: "pid" in by ? by.pid : "", independent, evidenceHash: null, present: true }); }

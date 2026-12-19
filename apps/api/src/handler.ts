@@ -1511,10 +1511,11 @@ route("GET", "/api/super/events/:id/audit", async (c, m) => {
 });
 route("POST", "/api/super/payments/reconcile", async (c) => {
   await requireSession(c, "super"); const pid = str(c.body.paymentId, "paymentId", 3, 40), note = str(c.body.note, "note", 3, 300);
-  // The reconciled row copies the payment's own mode (a live payment stays live); order_id stays NULL. Only 'created' rows
+  // The reconciled row gets the mode the pay-link view shows for the payment: "test" only for a stored test payment with no central order, otherwise "live". order_id stays NULL. Only 'created' rows
   // decide what a test route may complete, so this row cannot complete a payment.
   const p = await c.db.prepare("SELECT event_id, mode, amount_minor, currency FROM payments WHERE payment_id=? ORDER BY id DESC LIMIT 1").bind(pid).first<any>(); if (!p) throw err(404, "no_payment", "No such payment.");
-  await c.db.batch([c.db.prepare("INSERT INTO payments(payment_id,event_id,state,mode,order_id,amount_minor,currency,ref,log_seq,at_ms) VALUES(?,?,'reconciled',?,NULL,?,?,?,NULL,?)").bind(pid, p.event_id, p.mode, p.amount_minor, p.currency, note, c.now),
+  const rowCentral = (await createdRows(c, pid)).central; const rowMode = p.mode === "test" && rowCentral === 0 ? "test" : "live";
+  await c.db.batch([c.db.prepare("INSERT INTO payments(payment_id,event_id,state,mode,order_id,amount_minor,currency,ref,log_seq,at_ms) VALUES(?,?,'reconciled',?,NULL,?,?,?,NULL,?)").bind(pid, p.event_id, rowMode, p.amount_minor, p.currency, note, c.now),
     c.db.prepare("INSERT INTO super_admin_actions(at_ms,actor_hash,action,event_id,reason,log_seq) VALUES(?,?,?,?,?,NULL)").bind(c.now, await superHash(c), "reconcile", p.event_id, note)]);
   return json({ ok: true });
 });

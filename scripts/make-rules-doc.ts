@@ -28,7 +28,7 @@ const ROLES = [
 const ACTIONS = [
   ["Create event, edit flat list, agenda, options", "Organizer, Host", "Not after the event starts (flat list) or after a point opens (that point)"],
   ["Change rule values", "Organizer, Host", "A change to a point is refused once it opened; every change and refusal is public, with the reason"],
-  ["Pay", "Organizer only", "Through the IT Services central service once its keys are set; test payments only until then"],
+  ["Pay", "Organizer only", "Through the IT Services central service once its keys are set; until then no payment can be made on the public site (test payments run only on a non-production host with TEST_MODE on)"],
   ["Publish the agenda", "Organizer, Host", "Needs payment, at least one agenda point, flats, and every required rule set"],
   ["Start the meeting / election", "Organizer, Host", "Only after the agenda is published"],
   ["Mark attendance, give voter codes", "Attendance Monitor (Organizer / Host only if there is no monitor)", "Only once the agenda is published"],
@@ -92,7 +92,7 @@ ${tbl(["Outcome", "Meaning"], OUTCOMES.map((o) => [o.label, o.plain]))}
 ${tbl(["When", "Price"], [["Before the scheduled start time (any number of times)", "Free"], ["After the start time, the first postponement (a quorum failure counts)", "Free"], ["After the start time, every later postponement", "50% of the event price: India meeting Rs 249.50, election Rs 749.50; elsewhere USD 2.50 and 7.50"]])}
 <p>The Organizer or Host chooses the new date, time and place of each of the four milestones; there is no minimum gap. After a postponement that happens after the start, the same event continues (same list, rules, team and the votes already cast), attendance is taken again, and the adjourned-meeting quorum rule of the pack applies if it has one. When a fee is due, a payment link is shown; <b>anyone</b> can pay it and the new date takes effect when it is paid. No refunds.</p>
 <h3>Paying</h3>
-<p>The Organizer or Host can create a payment link for the event price and forward it; anyone with the link can pay without signing in (payer name and e-mail are kept private). Payments run through the central Razorpay path; the central service takes live payments once its keys are set; until then only test payments are possible.</p>
+<p>The Organizer or Host can create a payment link for the event price and forward it; anyone with the link can pay without signing in (payer name and e-mail are kept private). Payments run through the central Razorpay path; the central service takes live payments once its keys are set; until then no payment can be made on the public site, and test payments run only on a non-production host with TEST_MODE on.</p>
 <h3>Committee, officers and observers (all optional)</h3>
 <p>The Organizer or Host can add, edit and delete entries for: ${OFFICIAL_GROUPS.map((g) => e(g.label)).join("; ")}. For each they type the name, designation and authority or status. The list is published before the start and closes when the event starts (open again between sittings). The Attendance Monitor marks their attendance. The web report has a blank signature cell for each and the PDF a signature line for each.</p>
 <h3>Watermark</h3>
@@ -168,7 +168,7 @@ ${tbl(["Setting", "Choices"], [["Layout", "list / cards / grid"], ["Columns (wid
 <li>Anyone can clone an event's structure (rules, agenda, team roles) into a new event; contacts, codes, images and votes are never copied.</li></ul>
 
 <h2 id="s13">13. Languages, price and limits</h2>
-<p><b>Price (per event):</b> India - meeting ${e(money("meeting", "IN"))}, election ${e(money("election", "IN"))}. Rest of the world - meeting ${e(money("meeting", "US"))}, election ${e(money("election", "US"))}. Payment runs through the IT Services central service once its keys are set; test payments only until then.</p>
+<p><b>Price (per event):</b> India - meeting ${e(money("meeting", "IN"))}, election ${e(money("election", "IN"))}. Rest of the world - meeting ${e(money("meeting", "US"))}, election ${e(money("election", "US"))}. Payment runs through the IT Services central service once its keys are set; until then no payment can be made on the public site (test payments run only on a non-production host with TEST_MODE on).</p>
 <p><b>Languages (${LANGUAGES.length}):</b> ${LANGUAGES.map((l) => `${e(l.name)} (${e(l.native)})${l.status === "complete" ? "" : " - draft"}`).join(", ")}. Languages other than English and Hindi are drafts that need a native reader before launch. Each role has a plain-words guide.</p>
 <h3>What is not finished (honest list)</h3>
 <ul><li>No user screens yet (the screens are designed, not built); never run on the live platform.</li>

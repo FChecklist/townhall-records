@@ -10,7 +10,7 @@
 | `/e/<code>` | Notice, live and result page + Record tab | yes | yes (notice and completed) |
 | `/hall/<code>` | Projector screen | yes | yes (completed) |
 | `/v/<code>`, `/h/<token>` | Voter page, check-in link | yes | yes (two-phone number exchange, vote, receipt) |
-| `/pay/<token>` | Pay page (test mode) | yes | no (fake browser only for the closed pages) |
+| `/pay/<token>` | Pay page (test button only for a stored test payment that the server says is payable on this host) | yes | no (fake browser only for the closed pages) |
 | `/verify/` | Verify a report | yes | yes |
 | `/privacy/`, `/help/`, `/new/`, `/terms/` | Support pages | yes | loaded in the fake browser and by eye (privacy form not submitted by hand) |
 | `/owner/` | Owner console | yes | loaded only |
