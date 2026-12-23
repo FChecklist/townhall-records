@@ -180,6 +180,27 @@ export function checks(name, opts, values, onchange) {
   return wrap;
 }
 export function field(label, input, hint) { return h("div", null, h("label", { class: "f" }, label), hint ? h("div", { class: "hint" }, hint) : null, input); }
+/**
+ * A reason as a choice, not typing (TOWNHALL 0.4.0, owner decision OD-8, 23 Dec 2026).
+ * A dropdown of usual reasons plus "Other (write it)". Only "Other" shows the typed box.
+ * value() gives the words to store: the chosen reason as shown on screen, or the typed words for Other, or "" when nothing is chosen.
+ * The record keeps its old shape: the reason is still one line of text.
+ * testId names the typed box (the old data-test is kept on it); the dropdown is testId + "-pick".
+ */
+export const REASON_OTHER = "__other";
+export function reasonPick(testId, label, usual, placeholder) {
+  const pick = h("select", { "data-test": testId + "-pick", "aria-label": label, onchange: () => sync(true) },
+    h("option", { value: "" }, t("Choose a reason")), (usual || []).map((r) => h("option", { value: r }, t(r))), h("option", { value: REASON_OTHER }, t("Other (write it)")));
+  const own = h("input", { type: "text", maxlength: "300", placeholder: placeholder || null, "data-test": testId, "aria-label": label + " - " + t("Other (write it)") });
+  const ownWrap = h("div", { class: "hidden", style: "margin-top:8px" }, own);
+  const wrap = h("div", { "data-test": testId + "-box" }, pick, ownWrap);
+  // The typed box is shown only while "Other" is chosen; choosing Other puts the cursor in it.
+  function sync(moved) { const other = pick.value === REASON_OTHER; ownWrap.classList.toggle("hidden", !other); pick.classList.remove("err"); own.classList.remove("err"); if (other && moved && own.focus) own.focus(); }
+  wrap.value = () => (pick.value === REASON_OTHER ? own.value.trim() : pick.value ? t(pick.value) : "");
+  // Marks the control the person has to fix (the dropdown, or the typed box when Other is chosen) and moves the cursor there.
+  wrap.flag = () => { const el = pick.value === REASON_OTHER ? own : pick; el.classList.add("err"); if (el.focus) el.focus(); };
+  return wrap;
+}
 /** Numbered step bar. steps = [{title, state}] state: done|cur|todo */
 export function stepBar(steps, onpick) {
   return h("ol", { class: "steps" }, steps.map((s, i) => h("li", { class: s.state || "todo", onclick: onpick ? () => onpick(i) : null, "aria-current": s.state === "cur" ? "step" : null }, h("span", { class: "n" }, s.state === "done" ? "✓" : i + 1), h("span", { class: "t" }, s.title))));

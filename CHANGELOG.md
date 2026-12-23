@@ -10,6 +10,16 @@ Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry 
 
 Tests only, no version change: the ledger webhook test stamps events from the harness clock instead of the real date (the site-summary test failed from 1 Dec 2026).
 
+## App 0.4.0 - in-app product (apps/api) - release date: 2026-12-23 (not deployed)
+
+Owner-accepted UX decisions of 23 Dec 2026 (option A, from the independent UX review, Townhall section T1 to T9). A minor version: two screens change how an answer is given. Change id CHG-TOWNHALL-20261223-OD.
+
+- **OD-8: reasons are a choice, not typing.** In the Team Desk setup (`apps/api/public/assets/desk-setup.js`) the four reason boxes are a dropdown of usual reasons plus "Other (write it)": the reason for a change of time or place (step 1), for a change of rules (step 2), for a change to one flat by hand (step 3) and for replacing the flat list (step 3, preview). Only "Other" shows a typed box. The chosen words, as shown on screen, are sent and stored as the reason, exactly as a typed reason was: the record keeps its shape (one line of text) and older records load as before. The length checks are unchanged (3 or 5 letters); every usual reason is longer. The new shared helper is `reasonPick()` in `apps/api/public/assets/core.js`; the usual reasons are `USUAL_REASONS` in `desk-setup.js`. The old `data-test` names stay on the typed box; the dropdown is `<name>-pick`.
+- **OD-9: "Not yet registered" is a tick box.** On the Start screen, step 2 (`apps/api/public/assets/start.js`), one tick box "Not yet registered" fills the registration number field with the words "Not yet registered" and locks the field while ticked. Unticking empties it. Coming back to the screen, or copying an old event that said "not yet registered", shows it ticked. The hint and the error no longer ask anyone to type the phrase. This box only fills a field: it is not a consent or agree box, and no consent or agree box was added or changed (the owner's separate open question on agree boxes is untouched).
+- **OD-7 is not built (owner decision needed).** Four product cards at step 1 (Voter list, Attendance, Meeting, Election) need two new event kinds on the server and their own in-app prices; the website lists Voter List and Attendance at a different price from a meeting. The start screen still offers a meeting or an election.
+- New strings have no Hindi translation yet, so other languages show English for them.
+- Tests: `apps/api/test/ux-od-townhall.test.ts`, 8 tests: 8 pass on this branch, 8 fail on the base d3d3444 (code reverted, test kept). `timezone-first.test.ts`, `no-address.test.ts`, `hide-agree-box.test.ts`: 14 pass. `ui.test.ts`: 69 pass, 0 fail. `tsc --noEmit` exits 0. No existing assertion was changed.
+
 ## App 0.3.4 - in-app product (apps/api) - release date: 2026-12-18 (not deployed)
 
 Payment test mode can no longer open test payments on the known production hosts (audit PAY-W1, finding C3). This is a patch: a safety fix, no new feature.

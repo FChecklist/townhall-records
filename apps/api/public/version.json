@@ -1,10 +1,15 @@
 {
   "product": "Townhall Records (Meetings and Elections for AOA, RWA and HOA societies)",
-  "version": "0.3.4",
-  "releasedAt": "2026-12-18",
-  "releasedAtIST": "2026-12-18 IST (build date; not deployed; deploy date set when deployed)",
+  "version": "0.4.0",
+  "releasedAt": "2026-12-23",
+  "releasedAtIST": "2026-12-23 IST (build date; not deployed; deploy date set when deployed)",
   "commit": "unverified until merge",
   "changes": [
+    {
+      "version": "0.4.0",
+      "releasedAt": "2026-12-23",
+      "notes": "Owner-accepted UX decisions of 23 Dec 2026 (option A). OD-8: in the Team Desk setup, the four reason boxes (a change of time or place, a change of rules, a change to one flat, replacing the flat list) are a dropdown of usual reasons plus 'Other (write it)'; the chosen words are stored as the reason, so the record keeps its shape. OD-9: on the Start screen, a tick box 'Not yet registered' fills the registration number field; it is not an agree box. OD-7 (four products at step 1) is not built: it needs prices and an owner decision. Test: apps/api/test/ux-od-townhall.test.ts."
+    },
     {
       "version": "0.3.4",
       "releasedAt": "2026-12-18",

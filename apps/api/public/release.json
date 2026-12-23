@@ -1,9 +1,18 @@
 {
-  "version": "0.3.4",
-  "date": "2026-12-18",
+  "version": "0.4.0",
+  "date": "2026-12-23",
   "name": "Townhall",
   "stage": "not deployed",
   "notes": [
+    {
+      "version": "0.4.0",
+      "date": "2026-12-23",
+      "title": "Reasons and registration as choices",
+      "items": [
+        "In the Team Desk setup, each reason (a change of time or place, a change of rules, a change to one flat, replacing the flat list) is chosen from a list of usual reasons, or 'Other (write it)' to type it. The chosen words go into the record as the reason.",
+        "On the Start screen, the tick box 'Not yet registered' fills the registration number for a society that has none yet."
+      ]
+    },
     {
       "version": "0.3.4",
       "date": "2026-12-18",

@@ -1,6 +1,6 @@
 // Desk > Setup: the numbered 8-step wizard for the Organizer / Host.
 // 1 Basics & schedule · 2 Rules · 3 Flat list · 4 Agenda & ballot · 5 Helpers · 6 Pay · 7 Publish the notice · 8 Voting day
-import { h, t, mount, field, radios, checks, stepBar, wwh, errorBox, msg, busy, toast, confirmBox, get, post, deviceId, TownError, fmtTime, fmtMoney, copyText, loading, shortCode } from "/assets/core.js";
+import { h, t, mount, field, radios, checks, stepBar, wwh, errorBox, msg, busy, toast, confirmBox, get, post, deviceId, TownError, fmtTime, fmtMoney, copyText, loading, shortCode, reasonPick } from "/assets/core.js";
 import { renderAgenda } from "./desk-ballot.js";
 import { basicsCard, flatListCards } from "./desk-items.js";
 
@@ -14,6 +14,16 @@ const toLocal = (ms) => { const d = new Date(ms); return `${d.getFullYear()}-${p
 const fromLocal = (v) => new Date(v).getTime();
 const b = (s) => h("b", null, s);
 const whyLine = (text) => h("p", { class: "muted small", "data-test": "why-step" }, b(t("Why this step: ")), text);
+
+// TOWNHALL 0.4.0 (owner decision OD-8, 23 Dec 2026): the four "reason" boxes are a choice of usual reasons plus "Other (write it)".
+// The chosen words are stored as the reason, exactly as a typed reason was, so the public record keeps its shape.
+// Every usual reason is at least 5 letters, so it passes the same length checks as before.
+export const USUAL_REASONS = {
+  schedule: ["The hall is not free at the old time", "The old date clashes with a festival or holiday", "More members can come at the new time", "The committee asked for this change", "A mistake in the time or place is corrected"],
+  rules: ["The society's bye-laws say so", "The general body decided this", "The committee decided this", "The value is corrected to match the law", "A typing mistake is corrected"],
+  flat: ["The flat was sold to a new owner", "The flat was missing from the list", "The flat was on the list twice", "The vote weight was wrong", "A typing mistake is corrected"],
+  roll: ["Flats changed hands", "Flats were added or removed", "Vote weights were corrected", "The old list had mistakes", "A newer list came from the society office"],
+};
 
 export async function render(ctx, el) {
   if (!ctx.priv) { mount(el, msg("info", t("This part is for the Organizer or Host."), null, t("Ask the Organizer to do the setup steps."))); return; }
@@ -65,14 +75,14 @@ function step1({ ctx, act, next }) { // eslint-disable-line
     const pl = h("input", { type: "text", value: sc[k]?.place || "", maxlength: "120", "data-test": "place-" + k, "aria-label": t(label) + " - " + t("place") });
     return { k, label, dt, pl };
   });
-  const reason = h("input", { type: "text", maxlength: "300", placeholder: t("For example: the hall is booked for Sunday"), "data-test": "sched-reason", "aria-label": t("Reason for the change") });
+  const reason = reasonPick("sched-reason", t("Reason for the change"), USUAL_REASONS.schedule, t("For example: the hall is booked for Sunday"));
   const changed = () => rows.some((r) => fromLocal(r.dt.value) !== Math.floor((sc[r.k]?.atMs || 0) / 60000) * 60000 || r.pl.value.trim() !== (sc[r.k]?.place || ""));
   const save = h("button", { class: "btn gold big", "data-test": "step1-save", onclick: async () => {
     if (!changed()) return next();
     if (rows.some((r) => !r.dt.value || !r.pl.value.trim())) { box.replaceChildren(msg("bad", t("Every time and every place must be filled."), null, t("Fill the empty boxes and press the button again."))); return; }
-    if (reason.value.trim().length < 3) { box.replaceChildren(msg("bad", t("A reason is needed for this change."), null, t("Type a few words in the Reason box. It is shown on the public record."))); reason.classList.add("err"); reason.focus(); return; }
+    if (reason.value().length < 3) { box.replaceChildren(msg("bad", t("A reason is needed for this change."), null, t("Choose a reason from the list, or choose \"Other (write it)\" and type a few words. It is shown on the public record."))); reason.flag(); return; }
     const schedule = Object.fromEntries(rows.map((r) => [r.k, { atMs: fromLocal(r.dt.value), place: r.pl.value.trim() }]));
-    await act(box, save, () => ctx.call.put("/schedule", { schedule, reason: reason.value.trim() }), { ok: t("Times saved."), step: 1 });
+    await act(box, save, () => ctx.call.put("/schedule", { schedule, reason: reason.value() }), { ok: t("Times saved."), step: 1 });
   } }, t("Save and go to the rules"));
   return [
     wwh(t("You, the Organizer or Host"), t("Check the title, the four times and the places"), t("Change a time or place if needed, give a reason, then press the big button"), t("Members plan their day around these. The notice period is counted from the day you publish to the start time.")),
@@ -109,7 +119,7 @@ async function step2({ ctx, act, next, S }) {
       d.help || needs ? h("div", { class: "hint" }, needs ? t("The law pack for your place does not fix this. Type the number from your society's bye-laws. ") + (d.help ? t(d.help) : "") : t(d.help)) : null, ctl);
   };
   const main = defs.filter((d) => d.required || rules.params?.[d.id] != null), more = defs.filter((d) => !main.includes(d));
-  const reason = h("input", { type: "text", maxlength: "300", placeholder: t("For example: bye-law 12 says 35 percent"), "data-test": "rules-reason", "aria-label": t("Reason for changing the rules") });
+  const reason = reasonPick("rules-reason", t("Reason for changing the rules"), USUAL_REASONS.rules, t("For example: bye-law 12 says 35 percent"));
 
   // ---- options (tick boxes). Locked by law: ticked or empty, grey, with the law's reason.
   const free = odefs.filter((o) => !locked[o.key]);
@@ -155,8 +165,8 @@ async function step2({ ctx, act, next, S }) {
     const missing = decideR.filter(({ r }) => !r.value());
     const unset = defs.filter((d) => d.required && rules.params?.[d.id] == null && inputs[d.id].get() == null && (!d.conditional || (ticks.some((o) => o.key === "quorum_check") ? optChecks.values().includes("quorum_check") : quorumOn)));
     if (missing.length || unset.length) { box.replaceChildren(msg("bad", t("Some rules are not set yet."), unset.map((d) => d.label).concat(missing.map(({ o }) => o.label)).join("; "), t("Fill the boxes marked \"You must set this\" and press the button again."))); return; }
-    if (Object.keys(changes).length && reason.value.trim().length < 3) { box.replaceChildren(msg("bad", t("A reason is needed for this change."), null, t("Type a few words in the Reason box under the rules. It is shown on the public record."))); reason.classList.add("err"); reason.focus(); return; }
-    await act(box, save, async () => { await ctx.call.put("/options", { options: optionsOut }); if (Object.keys(changes).length) await ctx.call.put("/rules", { changes, reason: reason.value.trim() }); }, { ok: t("Rules saved."), step: 2 });
+    if (Object.keys(changes).length && reason.value().length < 3) { box.replaceChildren(msg("bad", t("A reason is needed for this change."), null, t("Choose a reason under the rules, or choose \"Other (write it)\" and type a few words. It is shown on the public record."))); reason.flag(); return; }
+    await act(box, save, async () => { await ctx.call.put("/options", { options: optionsOut }); if (Object.keys(changes).length) await ctx.call.put("/rules", { changes, reason: reason.value() }); }, { ok: t("Rules saved."), step: 2 });
   } }, t("Save the rules and go to the flat list"));
 
   return [
@@ -221,13 +231,13 @@ function step3({ ctx, act, next, S, redraw }) {
   const wt = h("input", { type: "number", min: "1", value: "1", "data-test": "flat-weight", "aria-label": t("Vote weight") });
   const elig = checks("elig", [{ value: "y", label: t("This flat can vote") }], ["y"]);
   const nm = h("input", { type: "text", maxlength: "80", "data-test": "flat-name", "aria-label": t("Name of the holder") });
-  const rs = h("input", { type: "text", maxlength: "300", "data-test": "flat-reason", "aria-label": t("Reason") });
+  const rs = reasonPick("flat-reason", t("Reason"), USUAL_REASONS.flat);
   const wrapW = field(t("Vote weight"), wt, t("1 means one flat, one vote.")), wrapE = elig, wrapN = field(t("Name of the holder (optional, kept private)"), nm);
   function syncM() { const o = op.value(); wrapW.classList.toggle("hidden", o === "remove"); wrapE.classList.toggle("hidden", o === "remove"); wrapN.classList.toggle("hidden", o !== "add"); }
   const mgo = h("button", { class: "btn", "data-test": "flat-go", onclick: async () => {
     if (!fno.value.trim()) { mbox.replaceChildren(msg("bad", t("Type the flat number."), null, null)); return; }
-    if (rs.value.trim().length < 5) { mbox.replaceChildren(msg("bad", t("A reason is needed for this change."), null, t("Type at least 5 letters in the Reason box. It is shown on the public record."))); return; }
-    const o = op.value(); const body = { op: o, flatNo: fno.value.trim(), reason: rs.value.trim() };
+    if (rs.value().length < 5) { mbox.replaceChildren(msg("bad", t("A reason is needed for this change."), null, t("Choose a reason from the list, or choose \"Other (write it)\" and type at least 5 letters. It is shown on the public record."))); rs.flag(); return; }
+    const o = op.value(); const body = { op: o, flatNo: fno.value.trim(), reason: rs.value() };
     if (o !== "remove") { body.weight = +wt.value || 1; body.eligible = elig.values().includes("y"); } if (o === "add" && nm.value.trim()) body.name = nm.value.trim();
     await act(mbox, mgo, () => ctx.call.post("/roll/flat", body), { ok: t("Flat list changed.") });
   } }, t("Make this change"));
@@ -255,11 +265,11 @@ function previewCard(ctx, S, act, redraw, ubox) {
   const { pv, b64, name } = S.imp; const box = h("div");
   const list = (arr, max = 30) => arr.slice(0, max).join(", ") + (arr.length > max ? ` ... ${t("and")} ${arr.length - max} ${t("more")}` : "");
   const weights = pv.rows.filter((r) => r.eligible).map((r) => r.weight); const unique = pv.ok && ctx.priv.rules?.options?.weightage && weights.some((w) => weights.filter((x) => x === w).length === 1) && weights.length > 2;
-  const reason = h("input", { type: "text", maxlength: "300", placeholder: t("For example: two flats changed hands"), "data-test": "roll-reason", "aria-label": t("Reason for replacing the list") });
+  const reason = reasonPick("roll-reason", t("Reason for replacing the list"), USUAL_REASONS.roll, t("For example: two flats changed hands"));
   const again = h("button", { class: "btn ghost", "data-test": "roll-again", onclick: () => { S.imp = null; redraw(); } }, t("Choose a different file"));
   const confirm = h("button", { class: "btn gold big", "data-test": "roll-confirm", disabled: !pv.ok, onclick: async () => {
-    if (pv.replacesExisting && reason.value.trim().length < 5) { box.replaceChildren(msg("bad", t("This replaces the list you already have."), null, t("Type why, at least 5 letters, in the Reason box."))); reason.classList.add("err"); reason.focus(); return; }
-    const ok = await act(box, confirm, () => ctx.call.post("/roll/import", { pdfBase64: b64, fileName: name, confirm: pv.confirmCode, reason: reason.value.trim() || undefined }), { ok: t("The flat list is saved.") });
+    if (pv.replacesExisting && reason.value().length < 5) { box.replaceChildren(msg("bad", t("This replaces the list you already have."), null, t("Choose why from the list, or choose \"Other (write it)\" and type at least 5 letters."))); reason.flag(); return; }
+    const ok = await act(box, confirm, () => ctx.call.post("/roll/import", { pdfBase64: b64, fileName: name, confirm: pv.confirmCode, reason: reason.value() || undefined }), { ok: t("The flat list is saved.") });
     if (ok) S.imp = null;
   } }, t("Confirm and save this list"));
   return h("div", { class: "card", "data-test": "roll-preview" }, h("h3", null, t("3. Check what we read")),
