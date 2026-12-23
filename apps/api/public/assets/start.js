@@ -7,6 +7,8 @@ const countryName = (c) => (COUNTRIES.find((x) => x[0] === c) || [c, c])[1];
 const TYPE_LABEL = { agm: ["Annual General Meeting (AGM)", "The yearly meeting of all members."], sgm: ["Special General Meeting (SGM)", "A meeting called for one special matter."], committee: ["Committee meeting", "Only the committee members meet."], monthly: ["Monthly meeting", "The regular meeting held each month."], custom: ["Something else", "Any other meeting or election. You write the title."] };
 const TYPE_TITLE = { agm: "Annual General Meeting", sgm: "Special General Meeting", committee: "Committee meeting", monthly: "Monthly meeting", custom: "" };
 const KINDS = [["AOA", "AOA", "Association of Apartment Owners"], ["RWA", "RWA", "Residents' Welfare Association"], ["HOA", "HOA", "Homeowners' Association"], ["Co-operative society", "Co-operative", "Co-operative housing society"], ["NGO", "NGO", "Non-profit organisation or trust"], ["Association", "Association", "Professional, trade or alumni association"], ["Club", "Club", "Club or social group"], ["Other", "Other", "Any other close group"]];
+// The words the "Not yet registered" tick box puts in the registration field (OD-9). Kept in English, as the old hint asked people to type it.
+const NOT_REGISTERED = "Not yet registered";
 const STEPS = ["Meeting or election", "Your society", "The rules", "When and where", "You and the terms"];
 
 let schema = {}, packs = [], terms = null;
@@ -104,17 +106,26 @@ function stepSociety() {
   const name = ti({ value: v.name, maxlength: 120, "data-test": "society-name", "aria-label": t("Society name"), oninput: (e) => { v.name = e.target.value; } });
   const addr = h("textarea", { rows: 2, maxlength: 240, "data-test": "society-address", "aria-label": t("Address"), oninput: (e) => { v.address = e.target.value; } }, v.address);
   const reg = ti({ value: v.registrationNo, maxlength: 60, "data-test": "society-reg", "aria-label": t("Registration number"), oninput: (e) => { v.registrationNo = e.target.value; } });
+  // TOWNHALL 0.4.0 (owner decision OD-9, 23 Dec 2026): one tick box "Not yet registered" fills the registration field, so nobody has to type that phrase.
+  // It is not a consent or agree box: it only fills a field. The stored value is the same text as before (one line), so older events and copies still load.
+  // Coming back to this screen (or copying an old event that said "not yet registered") shows the box ticked again.
+  const unregOn = () => reg.value.trim().toLowerCase() === NOT_REGISTERED.toLowerCase();
+  const unreg = checks("unreg", [{ value: "yes", label: t("Not yet registered"), desc: t("Tick this if the society has no registration number yet.") }], unregOn() ? ["yes"] : [], (vals) => {
+    if (vals.includes("yes")) { reg.value = NOT_REGISTERED; reg.disabled = true; } else { if (unregOn()) reg.value = ""; reg.disabled = false; }
+    v.registrationNo = reg.value;
+  });
+  unreg.setAttribute("data-test", "society-unreg"); reg.disabled = unregOn();
   const kindR = radios("skind", KINDS.map(([val, lab, d]) => ({ value: val, label: lab, desc: t(d) })), v.kind, (x) => { v.kind = x; });
   const country = h("select", { "data-test": "country", "aria-label": t("Country"), onchange: (e) => { S.country = e.target.value; } }, COUNTRIES.map(([c, n]) => h("option", { value: c, selected: c === S.country }, n)));
   const node = h("div", null, h("h2", null, t("About your society")),
     field(t("Society name"), name, t("As written in your registration papers.")),
-    field(t("Address"), addr), field(t("Registration number"), reg, t("If you do not have one yet, type: not yet registered.")),
+    field(t("Address"), addr), field(t("Registration number"), reg, t("If the society has none yet, tick \"Not yet registered\" below.")), unreg,
     h("label", { class: "f" }, t("What kind of society is it?")), kindR, field(t("Country"), country, t("This decides the price and the list of rule packs.")));
   return { node, check() {
     clearErrs(node); let ok = true; v.name = name.value.trim(); v.address = addr.value.trim(); v.registrationNo = reg.value.trim(); v.kind = kindR.value() || v.kind; S.country = country.value;
     if (v.name.length < 2) ok = errAt(name, t("Please type the name of your society."));
     if (v.address.length < 2) ok = errAt(addr, t("Please type the address of your society."));
-    if (v.registrationNo.length < 1) ok = errAt(reg, t("Please type the registration number, or: not yet registered."));
+    if (v.registrationNo.length < 1) ok = errAt(reg, t("Please type the registration number, or tick \"Not yet registered\"."));
     return ok;
   } };
 }
