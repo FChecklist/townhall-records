@@ -150,7 +150,7 @@ describe("(b) not-legal-advice line, structured data, language, one header Log i
       expect(t).not.toMatch(/[$€£¥₹]|\b(AUD|SGD|USD|INR|GST)\b|\bA\$|\bS\$/);
       expect(v.split(LEGAL).join("")).not.toMatch(/\byour\b/i);
       expect(v).not.toMatch(/\b(guarantee[sd]?|compliant with|certified|trusted by|testimonial|sign[- ]?up now|buy now)\b/i);
-      expect(v).toContain("Website version 0.8.5");
+      expect(v).toContain("Website version 0.9.0");
       expect(v).toContain("Townhall Records is software owned by IT Services by Rajat Agarwal, a sole proprietorship in India.");
     });
     test(`${slug}: static and self-contained; absolute links go only to the strata, home and console addresses; the home site's pages are linked by full address`, () => {
@@ -178,7 +178,7 @@ describe("(b) not-legal-advice line, structured data, language, one header Log i
     expect(t).toContain('name="robots" content="noindex"'); expect(t).not.toContain("canonical");
     expect(t.split('class="mark139"').length - 1).toBe(1);
     expect(t.split(`href="${CONSOLE}"`).length - 1).toBe(1);
-    expect(visible(t)).toContain("Website version 0.8.5");
+    expect(visible(t)).toContain("Website version 0.9.0");
   });
 });
 
@@ -298,7 +298,7 @@ describe("(e) sitemap.xml, robots.txt and llms.txt list the pages; the home site
   });
   test("the strata pages are in the version notes and the footer of every strata page agrees with version.json", () => {
     const v = JSON.parse(readFileSync(join(site, "version.json"), "utf8"));
-    expect(v.version).toBe("0.8.5");
+    expect(v.version).toBe("0.9.0");
     // The 0.7.0 history moved from the version notes to the changelog; the changelog keeps it.
     expect(readFileSync(join(import.meta.dir, "../../../CHANGELOG.md"), "utf8")).toContain("## 0.7.0 - release date: 2026-12-03 (not deployed)");
     for (const s of [...ALL, "404"]) expect(visible(strata(s + ".html"))).toContain(`Website version ${v.version}`);

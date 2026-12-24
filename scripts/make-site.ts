@@ -7,7 +7,7 @@
 import { writeFileSync } from "node:fs";
 
 const HOST = "https://home.townhall-records.com";
-const VERSION = "0.8.5";
+const VERSION = "0.9.0";
 const CONSOLE = "https://console.townhall-records.com/";
 const LOGIN = `<a class="btn ghost login" href="${CONSOLE}">Log in</a>`;
 const HOA_SITE = "https://hoa.townhall-records.com/", STRATA_SITE = "https://strata.townhall-records.com/", RWA_SITE = "https://rwa.townhall-records.com/";
@@ -46,16 +46,16 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 // Whole dollars print without cents; 33.5 prints as $33.50 (DEC-P06-011 pack prices).
 const money = (n: number) => "$" + (Number.isInteger(n) ? n.toLocaleString("en-US") : n.toFixed(2));
 
-const NAV: Array<[string, string, string]> = [["/#products", "Products", ""], ["/#markets", "Countries", ""], ["/how-it-works", "How it works", "how-it-works"], ["/pricing", "Pricing", "pricing"]];
+const NAV: Array<[string, string, string]> = [["/#products", "Products", ""], [HOA_SITE, "HOA (USA)", ""], [RWA_SITE, "RWA (India)", ""], [STRATA_SITE, "Strata (Australia)", ""], ["/how-it-works", "How it works", "how-it-works"], ["/pricing", "Pricing", "pricing"]];
 
-const header = (cur: string, bare = false) => `<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/logo-mark.svg" alt="" width="38" height="38"><span>Townhall Records<small>Every country</small></span></a>${bare ? "" : `
+const header = (cur: string, bare = false) => `<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/logo-mark.svg" alt="" width="38" height="38"><span>Townhall Records<small>A must for every housing society and association (HOA / RWA / Strata)</small></span></a>${bare ? "" : `
 <button type="button" class="menubtn" id="menubtn" aria-expanded="false" aria-controls="mainnav">Menu</button>
 <nav id="mainnav" aria-label="Main">${NAV.map(([h, t, k]) => `<a class="nl" href="${h}"${k && k === cur ? ' aria-current="page"' : ""}>${t}</a>`).join("")}<button type="button" class="themebtn" id="themebtn" aria-pressed="false"><i aria-hidden="true"></i><span>Dark</span></button><a class="btn" href="/contact">Talk to us</a></nav>`}${LOGIN}</div></header>`;
 
 const footer = () => `<footer class="foot"><div class="wrap"><div class="cols">
 <div><div class="brandline"><img src="/logo-mark.svg" alt="" width="32" height="32"><span>Townhall Records</span></div><p>Meetings, voter lists and elections for associations in the USA, Canada, Australia, Singapore, British Columbia and India. ${NOT_OPEN}</p></div>
 <div><h2>Products</h2><ul>${PRODUCTS.map((p) => `<li><a href="/${p.slug}"><img src="${p.logo}" alt="" width="22" height="22">${p.name}</a></li>`).join("")}</ul></div>
-<div><h2>This site</h2><ul><li><a href="/">Home</a></li><li><a href="/#markets">Countries</a></li><li><a href="/how-it-works">How it works</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/contact">Contact</a></li></ul></div>
+<div><h2>This site</h2><ul><li><a href="/">Home</a></li><li><a href="${HOA_SITE}">HOA (USA)</a></li><li><a href="${RWA_SITE}">RWA (India)</a></li><li><a href="${STRATA_SITE}">Strata (Australia)</a></li><li><a href="/how-it-works">How it works</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/contact">Contact</a></li></ul></div>
 <div><h2>Legal</h2><ul><li><a href="/privacy">Data and privacy</a></li><li><a href="/terms">Terms</a></li></ul></div>
 </div><div class="legalline"><span>Townhall Records is software owned by ${OWNER}, a sole proprietorship in India.</span><span>&copy; 2026 Rajat Agarwal. All rights reserved.</span><span>Website version ${VERSION}</span></div></div></footer>`;
 
@@ -68,7 +68,7 @@ const render = (p: Page) => `<!doctype html>
 <link rel="canonical" href="${HOST}${p.path}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Townhall Records"><meta property="og:title" content="${p.title}"><meta property="og:description" content="${esc(p.desc)}"><meta property="og:url" content="${HOST}${p.path}">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="${p.title}"><meta name="twitter:description" content="${esc(p.desc)}">`}
-<link rel="icon" href="/logo-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css?v=11"><script src="/theme.js?v=1"></script>${p.extraHead ?? ""}
+<link rel="icon" href="/logo-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css?v=12"><script src="/theme.js?v=1"></script>${p.extraHead ?? ""}
 </head><body>${MARK}
 <a class="skip" href="#main">Skip to the content</a>
 ${header(p.cur ?? "", p.bare)}
@@ -129,13 +129,30 @@ pages.push({ file: "index.html", path: "/", title: "Townhall Records | Voter lis
   body: `<section class="hero"><div class="wrap"><div>
 <div class="kicker">One product for every country</div>
 ${soon("This site describes how Townhall Records will work when it opens.")}
-<h1>Calm, dated records for <em>association meetings and elections</em></h1>
-<p class="lead">Townhall Records is built to help an association keep the voter list, check members in and count the quorum, vote on agenda items and run elections. On paper, online, or both. When it opens, every step will be dated and timed. It is one product for every country, with a site for each market.</p>
-<div class="row"><a class="btn" href="/contact">Talk to us</a><a class="btn ghost" href="#markets">Choose a country</a></div></div>
+<h1>A credible, dated and complete record <em>for the association</em></h1>
+<p class="lead">Townhall Records is built to give an association a date-and-time stamped process it can show and audit: voter list, attendance, meetings and elections. On paper, online, or both.</p>
+<div class="row"><a class="btn" href="/contact">Talk to us</a><a class="btn ghost" href="#markets">Choose a site</a></div></div>
 ${RECORD}</div></section>
 
+
+<section class="s" id="trust"><div class="wrap">
+<div class="kicker">A process you can show</div>
+<h2>Voter list, attendance, meetings and elections, <em>on one dated record</em></h2>
+<div class="grid g2">
+<div class="card"><ul class="tick">
+<li>Every change will be logged with the date, the time and who made it.</li>
+<li>A published record cannot be edited in the app.</li>
+<li>The log is signed, so tampering shows.</li>
+<li>Information will be encrypted in transit and at rest.</li>
+<li>Members will sign in with a code sent by e-mail, with no password.</li></ul></div>
+<div class="card"><ul class="tick">
+<li>No subscription and no software to buy.</li>
+<li>Pay per use: per voter list, meeting or election.</li>
+<li>The voter list downloads as a PDF for the association to keep.</li>
+<li>The association controls the flow: it sets the rules and decides who may vote.</li></ul></div></div></div></section>
+
 <section class="s alt" id="markets"><div class="wrap">
-<div class="kicker">Countries</div>
+<div class="kicker">HOA, RWA and Strata</div>
 <h2>One product. <em>A site for each market.</em></h2>
 <p class="lede">The same four products will work in every market. Each country site uses that market's own words for the association and its rules. ${NOT_OPEN}</p>
 <div class="grid g3">${MARKETS.map((m) => `<article class="card mcard">${m.live ? "" : '<span class="tag">Not open yet</span>'}<h3>${m.places}</h3><p>${m.line}</p><a class="more" href="${m.url}" aria-label="Open the site for ${m.places}">${m.cta} &rarr;</a></article>`).join("")}</div></div></section>
@@ -283,9 +300,9 @@ pages.push({ file: "how-it-works.html", path: "/how-it-works", title: "How it wo
 ${band("Questions about how it works?", "Not open to the public yet. We are glad to talk it through.")}` });
 
 // ------------------------------------------------------------------ pricing
-const packRow = (p: { name: string; price: number; list: number; star: boolean }) => `<tr${p.star ? ' class="pick"' : ""}><th scope="row">${p.name}${p.star ? ' <span class="badge">Most popular</span>' : ""}</th><td><s class="was">${money(p.list)}</s></td><td><b>${money(p.price)}</b><small> per event</small></td></tr>`;
+const packRow = (p: { name: string; price: number; list: number; star: boolean }) => `<tr${p.star ? ' class="pick"' : ""}><th scope="row">${p.name}${p.star ? ' <span class="badge">Recommended</span>' : ""}</th><td><s class="was">${money(p.list)}</s></td><td><b>${money(p.price)}</b><small> per event</small></td></tr>`;
 // DEC-P06-011 layout (owner-approved): the Voter List is the one big "Most popular" card; the others are "Add to the Voter List" cards (the owner wrote "Add to your Voter list"; see CHANGELOG 0.8.3) with the list price crossed out beside the pack price.
-const packCards = () => `<div class="packs"><article class="card pbig pick"><span class="badge">Most popular</span><h3>${PACKS[0]!.name}</h3><div class="price">${money(PACKS[0]!.price)} <small>per event</small></div><p class="muted">Pay per use, no subscription.</p></article><h3 class="add-h">Add to the Voter List</h3><div class="grid g2">${PACKS.slice(1).map((p) => `<article class="card"><h3>${p.name}</h3><p>${p.list !== p.price ? `<s class="was">${money(p.list)}</s> ` : ""}<b>${money(p.price)}</b> <small>per event</small></p></article>`).join("")}</div></div>`;
+const packCards = () => `<div class="packs"><article class="card pbig pick"><span class="badge">Recommended</span><h3>${PACKS[0]!.name}</h3><div class="price">${money(PACKS[0]!.price)} <small>per event</small></div><p class="muted">Pay per use, no subscription.</p></article><h3 class="add-h">Add to the Voter List</h3><div class="grid g2">${PACKS.slice(1).map((p) => `<article class="card"><h3>${p.name}</h3><p>${p.list !== p.price ? `<s class="was">${money(p.list)}</s> ` : ""}<b>${money(p.price)}</b> <small>per event</small></p></article>`).join("")}</div></div>`;
 pages.push({ file: "pricing.html", path: "/pricing", title: "Pricing | Townhall Records", cur: "pricing",
   desc: "Prices for when Townhall Records opens, listed in US dollars, paid in Moneypenny Credits, pay per use, no subscription: Voter List $19; with Attendance $28; with Attendance and Meetings $33.50; with Attendance and Elections $48.50; all four $68. Not open to the public yet.",
   body: `<section class="hero slim"><div class="wrap"><div><div class="kicker">Pricing</div>${soon("These are the prices for when it opens.")}

@@ -10,7 +10,7 @@ import { writeFileSync } from "node:fs";
 const HOST = "https://rwa.townhall-records.com";
 const HOME = "https://home.townhall-records.com";
 const CONSOLE = "https://console.townhall-records.com/";
-const VERSION = "0.8.5";
+const VERSION = "0.9.0";
 const OWNER = "IT Services by Rajat Agarwal";
 // DEC-P06-009 (owner, 12 Dec 2026, "1 USD = 90 INR"): one fixed rate, whole rupees, no live conversion. Change it here only.
 const INR_PER_USD = 90;
@@ -212,7 +212,7 @@ const LOGIN = `<a class="btn ghost login" href="${CONSOLE}">Log in</a>`;
 const NAV = [["Maharashtra", "/maharashtra"], ["Karnataka", "/karnataka"], ["Delhi", "/delhi"], ["Pricing", `${HOME}/pricing`]];
 const header = (bare = false) => `${MARK}
 <a class="skip" href="#main">Skip to the content</a>
-<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/logo-mark.svg" alt="" width="38" height="38"><span>Townhall Records<small>For RWAs and societies</small></span></a>${bare ? "" : `
+<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/logo-mark.svg" alt="" width="38" height="38"><span>Townhall Records<small>A must for every housing society and RWA</small></span></a>${bare ? "" : `
 <button type="button" class="menubtn" id="menubtn" aria-expanded="false" aria-controls="mainnav">Menu</button>
 <nav id="mainnav" aria-label="Main">${NAV.map(([t, h]) => `<a class="nl" href="${h}">${t}</a>`).join("")}<button type="button" class="themebtn" id="themebtn" aria-pressed="false"><i aria-hidden="true"></i><span>Dark</span></button><a class="btn" href="${HOME}/contact">Talk to us</a></nav>`}${LOGIN}</div></header>`;
 const footer = () => `<footer class="foot"><div class="wrap"><div class="cols">
@@ -288,6 +288,21 @@ function renderHome(): string {
 <p class="lead">${esc(h.lead)}</p>
 <p class="muted">${esc(LEGAL)}</p>
 <div class="row"><a class="btn" href="${HOME}/contact">Talk to us</a><a class="btn ghost" href="#places">Choose a state</a></div></div></div></section>
+<section class="s" id="trust"><div class="wrap">
+<div class="kicker">A process you can show</div>
+<h2>Voter list, attendance, meetings and elections, <em>on one dated record</em></h2>
+<div class="grid g2">
+<div class="card"><ul class="tick">
+<li>Every change will be logged with the date, the time and who made it.</li>
+<li>A published record cannot be edited in the app.</li>
+<li>The log is signed, so tampering shows.</li>
+<li>Information will be encrypted in transit and at rest.</li>
+<li>Members will sign in with a code sent by e-mail, with no password.</li></ul></div>
+<div class="card"><ul class="tick">
+<li>No subscription and no software to buy.</li>
+<li>Pay per use: per voter list, meeting or election.</li>
+<li>The voter list downloads as a PDF for the association to keep.</li>
+<li>The association controls the flow: it sets the rules and decides who may vote.</li></ul></div></div></div></section>
 <section class="s" id="places"><div class="wrap"><div class="kicker">States</div><h2>The law differs <em>from state to state</em></h2>
 <p class="lede">Housing societies and apartment associations are governed by state laws in India, so each page below names that state's laws and uses that state's words: housing society and managing committee in Maharashtra, AOA in Karnataka, RWA and group housing society in Delhi.</p>
 <div class="grid g3">${cards}</div>

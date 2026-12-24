@@ -14,7 +14,7 @@ Written by BOSS for every repository, so any session knows what is done and what
 ## Version
 
 - What this repository is: the **Meetings and Elections product** (Townhall Records) for AOA, RWA and HOA societies. It is neither a Corporate Game nor a shared tool.
-- Current version: **0.8.5** (site release, 2026-12-13, home product links to the HOA site; style follow-ups to 0.8.3; corrections to 0.8.2: one price scheme, rupee figures on the India pages; see CHANGELOG 0.8.3). Live site before it: 0.8.0 from 2026-12-03.
+- Current version: **0.9.0** (site release, 2026-12-13, home product links to the HOA site; style follow-ups to 0.8.3; corrections to 0.8.2: one price scheme, rupee figures on the India pages; see CHANGELOG 0.8.3). Live site before it: 0.8.0 from 2026-12-03.
 - In-app product (`apps/api`) version: **0.3.8** (13 Dec 2026, not deployed; officials' names masked on the public event JSON, template, chronology and public report (DEC-P06-017); see `CHANGELOG.md`)
 - Where the version lives: `apps/api/public/version.json` (served at /version.json once deployed), with notes in `CHANGELOG.md` at the repo root. The older in-app file `apps/api/public/release.json` (read by the What's new page) is still kept in step.
 - The shared `signin` package keeps its own version file, `packages/signin/version.json` (0.1.3, commit `ac833c8`, not deployed), with notes in `packages/signin/CHANGELOG.md`.
