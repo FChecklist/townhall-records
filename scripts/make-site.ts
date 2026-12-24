@@ -7,7 +7,7 @@
 import { writeFileSync } from "node:fs";
 
 const HOST = "https://home.townhall-records.com";
-const VERSION = "0.8.5";
+const VERSION = "0.9.0";
 const CONSOLE = "https://console.townhall-records.com/";
 const LOGIN = `<a class="btn ghost login" href="${CONSOLE}">Log in</a>`;
 const HOA_SITE = "https://hoa.townhall-records.com/", STRATA_SITE = "https://strata.townhall-records.com/", RWA_SITE = "https://rwa.townhall-records.com/";
@@ -23,22 +23,14 @@ const PRODUCTS: Prod[] = [
   { slug: "meetings", name: "Meetings", full: "Meeting Management", logo: "/logo-meetings.svg", cls: "p-meet", line: "Take up each agenda item and vote on it, with the result on record.", unit: "per meeting", per: "meeting" },
   { slug: "elections", name: "Elections", full: "Election Management", logo: "/logo-elections.svg", cls: "p-elect", line: "Run a board election by the association's own rules.", unit: "per election", per: "election" },
 ];
-// DEC-P06-011 (owner "PRICING IS APPROVED", 12 Dec 2026): one price scheme on every site page. USD per event.
-// price = what the pack costs; list = the same products bought one by one (the crossed-out price).
-const PACKS = [
-  { name: "Voter List", price: 19, list: 19, star: true },
-  { name: "Voter List + Attendance", price: 28, list: 28, star: false },
-  { name: "Voter List + Attendance + Meetings", price: 33.5, list: 67, star: false },
-  { name: "Voter List + Attendance + Elections", price: 48.5, list: 97, star: false },
-  { name: "All four", price: 68, list: 136, star: false },
-];
-// The price each product card shows, from the packs above (DEC-P06-011). Meetings and Elections are sold only in packs.
+// Owner prices of 24 Dec 2026: three packages and a US$10 add-on; one price for any size. They replace DEC-P06-011.
 const OFFER: Record<string, { price: string; unit: string }> = {
-  "voter-list": { price: "$19", unit: "per list" },
-  attendance: { price: "+$9", unit: "to the Voter List" },
-  meetings: { price: "from $33.50", unit: "per meeting, with the Voter List and Attendance" },
-  elections: { price: "from $48.50", unit: "per election, with the Voter List and Attendance" },
+  "voter-list": { price: "US$49", unit: "per voter list" },
+  "attendance": { price: "Included", unit: "with Meeting and Election Management" },
+  "meetings": { price: "US$59", unit: "with the voter list and attendance" },
+  "elections": { price: "US$69", unit: "with the voter list and attendance" },
 };
+const packCards = () => `<div class="packs"><div class="grid g3"><article class="card pick"><span class="badge">Recommended</span><h3>Voter List Management</h3><div class="price">US$49</div><p class="muted">Per voter list.</p></article><article class="card"><h3>Meeting Management</h3><div class="price">US$59</div><p class="muted">Voter list, meeting attendance and meetings. From a Voter List: US$10 more.</p></article><article class="card"><h3>Election Management</h3><div class="price">US$69</div><p class="muted">Voter list, election attendance and elections. From a Voter List: US$20 more.</p></article></div></div>`;
 const NOT_OPEN = "Not open to the public yet.";
 const PAY = `All payments will be made in Moneypenny Credits, paid to ${OWNER} through its Razorpay account.`;
 
@@ -46,16 +38,16 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 // Whole dollars print without cents; 33.5 prints as $33.50 (DEC-P06-011 pack prices).
 const money = (n: number) => "$" + (Number.isInteger(n) ? n.toLocaleString("en-US") : n.toFixed(2));
 
-const NAV: Array<[string, string, string]> = [["/#products", "Products", ""], ["/#markets", "Countries", ""], ["/how-it-works", "How it works", "how-it-works"], ["/pricing", "Pricing", "pricing"]];
+const NAV: Array<[string, string, string]> = [["/#products", "Products", ""], [HOA_SITE, "HOA (USA)", ""], [RWA_SITE, "RWA (India)", ""], [STRATA_SITE, "Strata (Australia)", ""], ["/how-it-works", "How it works", "how-it-works"], ["/pricing", "Pricing", "pricing"]];
 
-const header = (cur: string, bare = false) => `<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/logo-mark.svg" alt="" width="38" height="38"><span>Townhall Records<small>Every country</small></span></a>${bare ? "" : `
+const header = (cur: string, bare = false) => `<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/logo-mark.svg" alt="" width="38" height="38"><span>Townhall Records<small>A must for every housing society and association (HOA / RWA / Strata)</small></span></a>${bare ? "" : `
 <button type="button" class="menubtn" id="menubtn" aria-expanded="false" aria-controls="mainnav">Menu</button>
 <nav id="mainnav" aria-label="Main">${NAV.map(([h, t, k]) => `<a class="nl" href="${h}"${k && k === cur ? ' aria-current="page"' : ""}>${t}</a>`).join("")}<button type="button" class="themebtn" id="themebtn" aria-pressed="false"><i aria-hidden="true"></i><span>Dark</span></button><a class="btn" href="/contact">Talk to us</a></nav>`}${LOGIN}</div></header>`;
 
 const footer = () => `<footer class="foot"><div class="wrap"><div class="cols">
 <div><div class="brandline"><img src="/logo-mark.svg" alt="" width="32" height="32"><span>Townhall Records</span></div><p>Meetings, voter lists and elections for associations in the USA, Canada, Australia, Singapore, British Columbia and India. ${NOT_OPEN}</p></div>
 <div><h2>Products</h2><ul>${PRODUCTS.map((p) => `<li><a href="/${p.slug}"><img src="${p.logo}" alt="" width="22" height="22">${p.name}</a></li>`).join("")}</ul></div>
-<div><h2>This site</h2><ul><li><a href="/">Home</a></li><li><a href="/#markets">Countries</a></li><li><a href="/how-it-works">How it works</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/contact">Contact</a></li></ul></div>
+<div><h2>This site</h2><ul><li><a href="/">Home</a></li><li><a href="${HOA_SITE}">HOA (USA)</a></li><li><a href="${RWA_SITE}">RWA (India)</a></li><li><a href="${STRATA_SITE}">Strata (Australia)</a></li><li><a href="/how-it-works">How it works</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/contact">Contact</a></li></ul></div>
 <div><h2>Legal</h2><ul><li><a href="/privacy">Data and privacy</a></li><li><a href="/terms">Terms</a></li></ul></div>
 </div><div class="legalline"><span>Townhall Records is software owned by ${OWNER}, a sole proprietorship in India.</span><span>&copy; 2026 Rajat Agarwal. All rights reserved.</span><span>Website version ${VERSION}</span></div></div></footer>`;
 
@@ -68,7 +60,7 @@ const render = (p: Page) => `<!doctype html>
 <link rel="canonical" href="${HOST}${p.path}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Townhall Records"><meta property="og:title" content="${p.title}"><meta property="og:description" content="${esc(p.desc)}"><meta property="og:url" content="${HOST}${p.path}">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="${p.title}"><meta name="twitter:description" content="${esc(p.desc)}">`}
-<link rel="icon" href="/logo-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css?v=11"><script src="/theme.js?v=1"></script>${p.extraHead ?? ""}
+<link rel="icon" href="/logo-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css?v=12"><script src="/theme.js?v=1"></script>${p.extraHead ?? ""}
 </head><body>${MARK}
 <a class="skip" href="#main">Skip to the content</a>
 ${header(p.cur ?? "", p.bare)}
@@ -122,20 +114,37 @@ const MARKETS: Array<{ places: string; line: string; url: string; cta: string; l
 const pages: Page[] = [];
 
 // ------------------------------------------------------------------ home
-const D_HOME = "Townhall Records is built to help associations in the USA, Canada, Australia, Singapore, British Columbia and India with the voter list, attendance and quorum, meetings and elections, on paper, online, or both. Not open to the public yet. When it opens, every entry will be dated and timed, with no subscription: pay per use, from $19, in US dollars.";
+const D_HOME = "Townhall Records is built to help associations in the USA, Canada, Australia, Singapore, British Columbia and India with the voter list, attendance and quorum, meetings and elections, on paper, online, or both. Not open to the public yet. When it opens, every entry will be dated and timed, with no subscription: pay per use, from US$49, in US dollars.";
 pages.push({ file: "index.html", path: "/", title: "Townhall Records | Voter list, quorum, meetings and elections for associations", desc: D_HOME, cur: "",
   extraHead: `\n<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", name: "Townhall Records", url: HOST + "/", logo: HOST + "/logo-mark.svg", parentOrganization: { "@type": "Organization", name: OWNER }, description: D_HOME, areaServed: ["US", "CA", "AU", "SG", "IN"], contactPoint: { "@type": "ContactPoint", contactType: "customer support", telephone: "+91-9650397480", email: MAIL, availableLanguage: ["en"] } })}</script>
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: "Townhall Records", url: HOST + "/", inLanguage: "en-US", publisher: { "@type": "Organization", name: OWNER } })}</script>`,
   body: `<section class="hero"><div class="wrap"><div>
 <div class="kicker">One product for every country</div>
 ${soon("This site describes how Townhall Records will work when it opens.")}
-<h1>Calm, dated records for <em>association meetings and elections</em></h1>
-<p class="lead">Townhall Records is built to help an association keep the voter list, check members in and count the quorum, vote on agenda items and run elections. On paper, online, or both. When it opens, every step will be dated and timed. It is one product for every country, with a site for each market.</p>
-<div class="row"><a class="btn" href="/contact">Talk to us</a><a class="btn ghost" href="#markets">Choose a country</a></div></div>
+<h1>A credible, dated and complete record <em>for the association</em></h1>
+<p class="lead">Townhall Records is built to give an association a date-and-time stamped process it can show and audit: voter list, attendance, meetings and elections. On paper, online, or both.</p>
+<div class="row"><a class="btn" href="/contact">Talk to us</a><a class="btn ghost" href="#markets">Choose a site</a></div></div>
 ${RECORD}</div></section>
 
+
+<section class="s" id="trust"><div class="wrap">
+<div class="kicker">A process you can show</div>
+<h2>Voter list, attendance, meetings and elections, <em>on one dated record</em></h2>
+<div class="grid g2">
+<div class="card"><ul class="tick">
+<li>Every change will be logged with the date, the time and who made it.</li>
+<li>A published record cannot be edited in the app.</li>
+<li>The log is signed, so tampering shows.</li>
+<li>Information will be encrypted in transit and at rest.</li>
+<li>Members will sign in with a code sent by e-mail, with no password.</li></ul></div>
+<div class="card"><ul class="tick">
+<li>No subscription and no software to buy.</li>
+<li>Pay per use: per voter list, meeting or election.</li>
+<li>The voter list downloads as a PDF for the association to keep.</li>
+<li>The association controls the flow: it sets the rules and decides who may vote.</li></ul></div></div></div></section>
+
 <section class="s alt" id="markets"><div class="wrap">
-<div class="kicker">Countries</div>
+<div class="kicker">HOA, RWA and Strata</div>
 <h2>One product. <em>A site for each market.</em></h2>
 <p class="lede">The same four products will work in every market. Each country site uses that market's own words for the association and its rules. ${NOT_OPEN}</p>
 <div class="grid g3">${MARKETS.map((m) => `<article class="card mcard">${m.live ? "" : '<span class="tag">Not open yet</span>'}<h3>${m.places}</h3><p>${m.line}</p><a class="more" href="${m.url}" aria-label="Open the site for ${m.places}">${m.cta} &rarr;</a></article>`).join("")}</div></div></section>
@@ -143,9 +152,9 @@ ${RECORD}</div></section>
 <section class="s" id="products"><div class="wrap">
 <div class="kicker">Choose a product</div>
 <h2>Four products. <em>Start with one.</em></h2>
-<p class="lede">Start with the Voter List and add Attendance at the difference. Meetings and Elections are sold only with the Voter List. ${NOT_OPEN} The prices shown are for when it opens, per event.</p>
+<p class="lede">Meeting and Election Management include the voter list and attendance. ${NOT_OPEN} The prices shown are for when it opens, per event.</p>
 ${prodCards()}
-<p class="note">All four together for one annual meeting with a board election will be ${money(PACKS[4]!.price)}. <a href="/pricing">See all prices</a>.</p></div></section>
+<p class="note">Each extra meeting or election on the same voter list is US$10. <a href="/pricing">See all prices</a>.</p></div></section>
 
 <section class="s alt"><div class="wrap">
 <div class="kicker">Why an association needs it</div>
@@ -201,9 +210,8 @@ ${stepCards()}
 <div class="kicker">Price</div>
 <h2>No software to buy. No subscription. <em>Pay per use.</em></h2>
 <p class="lede">These are the prices for when it opens, in US dollars, per event. ${NOT_OPEN}</p>
-<div class="grid g4">${PRODUCTS.map((p) => `<div class="card ${p.cls}">${icon(p)}<h3>${p.name}</h3><div class="price">${OFFER[p.slug]!.price} <small>${OFFER[p.slug]!.unit}</small></div></div>`).join("")}</div>
-<div class="card pbig gap"><h3>All four together</h3><div class="price">${money(PACKS[4]!.price)} <small>for one annual meeting with a board election</small></div></div>
-<p class="note">Meetings and Elections are sold only with the Voter List. Upgrades pay only the difference. <a href="/pricing">See the full price list</a>. ${PAY}</p></div></section>
+${packCards()}
+<p class="note">Meeting and Election Management include the voter list and attendance. Upgrades pay only the difference. <a href="/pricing">See the full price list</a>. ${PAY}</p></div></section>
 ${band("Not open to the public yet. <em>Built to help the association.</em>", "Talk to us about a first meeting or election for the association.")}` });
 
 // ------------------------------------------------------------------ product pages
@@ -211,32 +219,32 @@ type PD = { intro: string; does: string[]; steps: Array<[string, string]>; note:
 const PD: Record<string, PD> = {
   "voter-list": {
     intro: "The voter list is the list of members and homes that may take part in a vote. Voter List will keep it in one place, so everyone works from the same list.",
-    does: ["The list will be kept in one place and updated as members change.", "It will be used on paper in the room and online on the phone.", "Every change will carry the date and time it was made.", "On public pages and in the PDF, names, e-mail addresses and phone numbers will show only in hidden form, partly covered with *.", "Attendance can be added for $9 more. Meetings and Elections are sold only with the Voter List."],
+    does: ["The list will be kept in one place and updated as members change.", "It will be used on paper in the room and online on the phone.", "Every change will carry the date and time it was made.", "On public pages and in the PDF, names, e-mail addresses and phone numbers will show only in hidden form, partly covered with *.", "Meeting and Election Management include the voter list and attendance."],
     steps: [["Set the rules", "The association decides who may vote, as its bylaws say."], ["Keep the list", "Members and homes will be updated in one place."], ["Use it", "The list will be used in the room on paper, or online on phones."]],
     note: "Who may vote is decided by the association's own rules and the law where it is, not by the software.", others: "Attendance and Quorum, Meetings and Elections",
   },
   attendance: {
     intro: "Attendance and Quorum will check members in and count the quorum as it happens, so the board knows at once whether a vote can go ahead.",
-    does: ["Each person will be checked in by an officer, at the door with paper or from home on the phone.", "The quorum will be counted and shown live.", "Each check-in will carry the date and time, and who checked it.", "If the association turns it on, the Attendance Monitor may take a photo, only with the person's agreement. A person may refuse and ask for the Organizer's alternative. The photo is stored encrypted and is not public.", "It is added to the Voter List for $9 more."],
+    does: ["Each person will be checked in by an officer, at the door with paper or from home on the phone.", "The quorum will be counted and shown live.", "Each check-in will carry the date and time, and who checked it.", "If the association turns it on, the Attendance Monitor may take a photo, only with the person's agreement. A person may refuse and ask for the Organizer's alternative. The photo is stored encrypted and is not public.", "It comes with Meeting and Election Management."],
     steps: [["Open check-in", "Officers open check-in for the meeting."], ["Check members in", "At the door with paper, or from home on a phone."], ["Watch the quorum", "The count of who is present will be shown live."]],
     note: "Whether proxies count toward the quorum, and how many members make a quorum, is for the association's rules and the law to say. The association sets its rules before the event.", others: "the Voter List, Meetings and Elections",
   },
   meetings: {
     intro: "Meetings will take up each agenda item in turn and record the vote on it, in the room, on paper, or online, with the result on record.",
-    does: ["Each agenda item will be taken up and voted on.", "Members can vote in the room, on paper, or online, in the same meeting.", "Each result will be written down with the date and time.", "The complete record will be published when the meeting ends, with personal details hidden as ****.", "For annual meetings, special meetings and committee meetings.", "It is sold only with the Voter List. Attendance can be added later."],
+    does: ["Each agenda item will be taken up and voted on.", "Members can vote in the room, on paper, or online, in the same meeting.", "Each result will be written down with the date and time.", "The complete record will be published when the meeting ends, with personal details hidden as ****.", "For annual meetings, special meetings and committee meetings.", "The voter list and attendance are included."],
     steps: [["Set the agenda", "The agenda items and the voting rules are fixed first."], ["Vote item by item", "On phones, on paper, or both."], ["Publish the record", "Every result goes into one dated record."]],
     note: "Townhall Records does not run the meeting. The chair and the board do, under the bylaws.", others: "the Voter List, Attendance and Elections",
   },
   elections: {
     intro: "Elections will run a board election by the association's own rules, with secret ballots on paper, on phones, or both, and a count done by the software.",
-    does: ["The association's own rules will decide how the election runs.", "Members can vote on paper, on phones, or both.", "A home will be recorded as having voted, never what it voted.", "Each online voter will get a receipt code that proves the ballot was counted without showing the choice.", "Paper ballots will be entered by officers, and the paper stays as a second proof.", "Any number of seats in one election. The software counts; nobody counts by hand.", "It is sold only with the Voter List. Attendance can be added later."],
+    does: ["The association's own rules will decide how the election runs.", "Members can vote on paper, on phones, or both.", "A home will be recorded as having voted, never what it voted.", "Each online voter will get a receipt code that proves the ballot was counted without showing the choice.", "Paper ballots will be entered by officers, and the paper stays as a second proof.", "Any number of seats in one election. The software counts; nobody counts by hand.", "The voter list and attendance are included."],
     steps: [["Set the rules", "Seats, who may vote and how votes are counted, as the bylaws say."], ["Vote", "Secret ballot, on paper, on phones, or both."], ["Count and publish", "The software counts and the record goes live when the event ends."]],
     note: "Whether mail-in ballots or proxies are allowed is for the association's rules and the law to say. Boards should check with the association's lawyer.", others: "the Voter List, Attendance and Meetings",
   },
 };
 PRODUCTS.forEach((p, i) => {
   const d = PD[p.slug]!;
-  const desc = `${p.name} for associations: ${p.line} ${NOT_OPEN} Will be ${OFFER[p.slug]!.price} ${OFFER[p.slug]!.unit}, pay per use, no subscription.`;
+  const desc = `${p.name} for associations: ${p.line} ${NOT_OPEN} ${p.slug === "attendance" ? "Will be included" : "Will be " + OFFER[p.slug]!.price} ${OFFER[p.slug]!.unit}, pay per use, no subscription.`;
   pages.push({ file: `${p.slug}.html`, path: `/${p.slug}`, title: `${p.name} | Townhall Records`, desc, cur: "",
     body: `<section class="hero slim ${p.cls}"><div class="wrap"><div>
 <div class="kicker">Product ${i + 1} of 4 &middot; ${p.full}</div>
@@ -246,13 +254,13 @@ ${soon(`${p.name} will work as described here when it opens.`)}
 <div class="row"><a class="btn" href="/contact">Talk to us</a><a class="btn ghost" href="/pricing">See the price</a></div></div></div></section>
 <section class="s"><div class="wrap ${p.cls}"><div class="grid g2">
 <div class="card"><h2 class="h3like">What it will do</h2><ul class="tick">${d.does.map((x) => `<li>${x}</li>`).join("")}</ul></div>
-<div class="card pbig"><div class="kicker">Price, for when it opens</div><div class="price">${OFFER[p.slug]!.price} <small>${OFFER[p.slug]!.unit}</small></div><p class="muted">Pay per use, no subscription. Meetings and Elections are sold only with the Voter List. The packs are on the <a href="/pricing">pricing page</a>. No subscription; pay per use. Prices are listed in US dollars.</p>
+<div class="card pbig"><div class="kicker">Price, for when it opens</div><div class="price">${OFFER[p.slug]!.price} <small>${OFFER[p.slug]!.unit}</small></div><p class="muted">Pay per use, no subscription. Meeting and Election Management include the voter list and attendance. The prices are on the <a href="/pricing">pricing page</a>. No subscription; pay per use. Prices are listed in US dollars.</p>
 <p class="muted">${NOT_OPEN} ${PAY}</p></div></div>
 <p class="note">${d.note} ${LAW}</p><p class="note">Homeowners associations in the USA and Canada: <a href="${HOA_SITE}">Go to the USA and Canada site</a>.</p></div></section>
 <section class="s alt"><div class="wrap"><div class="kicker">How it will go</div><h2>Three simple steps</h2>
 <div class="grid g3">${d.steps.map(([a, b], j) => `<div class="card step"><span class="n" aria-hidden="true">${j + 1}</span><h3>${a}</h3><p>${b}</p></div>`).join("")}</div></div></section>
-<section class="s"><div class="wrap"><div class="kicker">The other three</div><h2>Start with the Voter List. <em>Add the others at the difference.</em></h2>
-<p class="lede">Each of the four is its own product, sold with the Voter List. Upgrades pay only the difference.</p>
+<section class="s"><div class="wrap"><div class="kicker">The other three</div><h2>Start with the Voter List. <em>Upgrade at the difference.</em></h2>
+<p class="lede">Meeting and Election Management include the voter list and attendance. Upgrades pay only the difference.</p>
 <div class="grid g3">${PRODUCTS.filter((o) => o !== p).map((o) => `<a class="card pcard ${o.cls}" href="/${o.slug}">${icon(o)}<h3>${o.name}</h3><p>${o.line}</p></a>`).join("")}</div></div></section>
 ${band("Talk to us about " + p.name, "Not open to the public yet. Call or write, and we will talk it through.")}` });
 });
@@ -278,27 +286,24 @@ pages.push({ file: "how-it-works.html", path: "/how-it-works", title: "How it wo
 <li>Names, e-mail addresses and phone numbers will appear only in hidden form, partly covered with *.</li></ul></div>
 <div class="card"><h3>Secret ballots stay secret</h3><p class="muted">For a secret ballot, a home will be recorded as having voted, and when, never what it voted. Each online voter will get a receipt code that proves the ballot was counted without showing the choice.</p></div></div></div></section>
 <section class="s alt"><div class="wrap"><div class="kicker">Four products</div><h2>Use one, or <em>all four</em></h2>
-<p class="lede">Start with the Voter List, and add Attendance later at the difference. Meetings and Elections are sold only with the Voter List.</p>${prodCards()}
+<p class="lede">Meeting and Election Management include the voter list and attendance.</p>${prodCards()}
 <p class="note">${LAW}</p></div></section>
 ${band("Questions about how it works?", "Not open to the public yet. We are glad to talk it through.")}` });
 
 // ------------------------------------------------------------------ pricing
-const packRow = (p: { name: string; price: number; list: number; star: boolean }) => `<tr${p.star ? ' class="pick"' : ""}><th scope="row">${p.name}${p.star ? ' <span class="badge">Most popular</span>' : ""}</th><td><s class="was">${money(p.list)}</s></td><td><b>${money(p.price)}</b><small> per event</small></td></tr>`;
-// DEC-P06-011 layout (owner-approved): the Voter List is the one big "Most popular" card; the others are "Add to the Voter List" cards (the owner wrote "Add to your Voter list"; see CHANGELOG 0.8.3) with the list price crossed out beside the pack price.
-const packCards = () => `<div class="packs"><article class="card pbig pick"><span class="badge">Most popular</span><h3>${PACKS[0]!.name}</h3><div class="price">${money(PACKS[0]!.price)} <small>per event</small></div><p class="muted">Pay per use, no subscription.</p></article><h3 class="add-h">Add to the Voter List</h3><div class="grid g2">${PACKS.slice(1).map((p) => `<article class="card"><h3>${p.name}</h3><p>${p.list !== p.price ? `<s class="was">${money(p.list)}</s> ` : ""}<b>${money(p.price)}</b> <small>per event</small></p></article>`).join("")}</div></div>`;
 pages.push({ file: "pricing.html", path: "/pricing", title: "Pricing | Townhall Records", cur: "pricing",
-  desc: "Prices for when Townhall Records opens, listed in US dollars, paid in Moneypenny Credits, pay per use, no subscription: Voter List $19; with Attendance $28; with Attendance and Meetings $33.50; with Attendance and Elections $48.50; all four $68. Not open to the public yet.",
+  desc: "Prices for when Townhall Records opens, listed in US dollars, paid in Moneypenny Credits, pay per use, no subscription: Voter List Management US$49; Meeting Management (voter list, meeting attendance and meetings) US$59; Election Management (voter list, election attendance and elections) US$69; each extra meeting or election on the same voter list US$10. Not open to the public yet.",
   body: `<section class="hero slim"><div class="wrap"><div><div class="kicker">Pricing</div>${soon("These are the prices for when it opens.")}
 <h1>Pay per use. <em>No subscription.</em></h1>
-<p class="lead">All prices are listed in US dollars, per event. All payments will be made in Moneypenny Credits. Meetings and Elections are sold only together with the Voter List. Nothing can be bought today.</p></div></div></section>
+<p class="lead">All prices are listed in US dollars, per event. All payments will be made in Moneypenny Credits. Meeting and Election Management include the voter list and attendance. Nothing can be bought today.</p></div></div></section>
 <section class="s"><div class="wrap">
 ${packCards()}
-<p class="note">Upgrades: pay only the difference. Attendance adds $9 to the Voter List. Meetings ($39) and Elections ($69) are sold only with the Voter List.</p></div></section>
+<p class="note">Upgrades: pay only the difference. A Voter List buyer adds Meeting Management for US$10 or Election Management for US$20. Each extra meeting or election on the same voter list is US$10. One price for any size of association.</p></div></section>
 <section class="s alt"><div class="wrap"><div class="kicker">Good to know</div><h2>Simple, and <em>clear</em></h2>
 <div class="grid g2"><div class="card"><ul class="tick">
 <li>Prices are for when it opens. ${NOT_OPEN}</li>
-<li>No software to buy and no subscription. The price is per use: per list, per meeting or per election.</li>
-<li>Meetings and Elections are sold only together with the Voter List. Add Attendance later at the difference.</li>
+<li>No software to buy and no subscription. The price is per use: per list, per meeting or per election. One price for any size of association.</li>
+<li>Meeting and Election Management include the voter list and attendance.</li>
 <li>Elections: one price for one election, with any number of seats.</li></ul></div>
 <div class="card"><h3>How payment will work</h3><p class="muted">${PAY} There is no payment button on this site, because nothing is open yet.</p></div></div></div></section>
 ${band("Questions about price?", "Larger association, or a case that does not fit the table? Call or write.")}` });

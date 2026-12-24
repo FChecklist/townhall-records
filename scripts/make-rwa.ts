@@ -10,13 +10,13 @@ import { writeFileSync } from "node:fs";
 const HOST = "https://rwa.townhall-records.com";
 const HOME = "https://home.townhall-records.com";
 const CONSOLE = "https://console.townhall-records.com/";
-const VERSION = "0.8.5";
+const VERSION = "0.9.0";
 const OWNER = "IT Services by Rajat Agarwal";
 // DEC-P06-009 (owner, 12 Dec 2026, "1 USD = 90 INR"): one fixed rate, whole rupees, no live conversion. Change it here only.
 const INR_PER_USD = 90;
 const rs = (usd: number) => "Rs " + Math.round(usd * INR_PER_USD).toLocaleString("en-IN");
 // The rupee figures of the approved packs (DEC-P06-008 in rupees, DEC-P06-009). Shown on every India page.
-const RUPEE_PRICES = `Voter List ${rs(19)}; with Attendance ${rs(28)} (Attendance adds ${rs(9)}); with Attendance and Meetings ${rs(33.5)} (the same products one by one ${rs(67)}); with Attendance and Elections ${rs(48.5)} (one by one ${rs(97)}); all four ${rs(68)} (one by one ${rs(136)}). Meetings and Elections are sold only with the Voter List. Prices are per event, pay per use.`;
+const RUPEE_PRICES = `Voter List Management ${rs(49)}; Meeting Management (voter list, meeting attendance and meetings) ${rs(59)}, or ${rs(10)} more from a Voter List; Election Management (voter list, election attendance and elections) ${rs(69)}, or ${rs(20)} more from a Voter List; each extra meeting or election on the same voter list ${rs(10)}. One price for any size of society.`;
 const PHONE = "(+91) 96503 97480", TEL = "+919650397480", MAIL = "grievance@townhall-records.com";
 const LEGAL = "This page gives general information, not legal advice. Please check your bye-laws and the law with your own lawyer.";
 const PAY = `All payments will be made in Moneypenny Credits, paid to ${OWNER} through its Razorpay account.`;
@@ -57,7 +57,7 @@ const PLACES: Place[] = [
     ],
     lawMore: "A society or association should ask its own lawyer which Act and which sections apply to it.",
     softH2: "Software for a Maharashtra housing society, RWA or AOA",
-    softIntro: "Four separate products, sold with the Voter List. A society will be able to start with the Voter List, and add the others at the difference, for example Elections with the Voter List before the managing committee term ends.",
+    softIntro: "Four tools in three packages. A society will be able to start with the Voter List and move to Meeting or Election Management at the difference.",
     products: [
       "One roll of the members entitled to vote, held in a single place, so the secretary, the chairman and the treasurer all read the same names.",
       "Check members in at the door of the general body meeting and watch the count build towards the quorum.",
@@ -105,7 +105,7 @@ const PLACES: Place[] = [
     ],
     lawMore: "Whether the 2026 Act has come into force, and which of these Acts and sections apply to a complex, are questions for its own lawyer.",
     softH2: "Software for a Karnataka AOA, RWA or society",
-    softIntro: "Four separate products, sold with the Voter List. The committee of an apartment complex will be able to start with the Voter List and add the rest at the difference later.",
+    softIntro: "Four tools in three packages. The committee of an apartment complex will be able to start with the Voter List and move to Meeting or Election Management at the difference.",
     products: [
       "A single list of the apartment owners, shared by the committee and the facility manager, so everybody reads the same names.",
       "Sign owners in at the general meeting and watch the headcount rise, whether they sit in the clubhouse or dial in.",
@@ -154,7 +154,7 @@ const PLACES: Place[] = [
     ],
     lawMore: "An RWA or society should ask its own lawyer which Act and which sections apply to it.",
     softH2: "Software for a Delhi RWA, AOA or group housing society",
-    softIntro: "Four separate products, sold with the Voter List. An RWA will be able to begin with the Voter List and add the others at the difference.",
+    softIntro: "Four tools in three packages. An RWA will be able to begin with the Voter List and move to Meeting or Election Management at the difference.",
     products: [
       "A list of the residents or members who may vote, kept in one place, so a notice or a voting paper reaches the right person and the executive committee works from the same list.",
       "Check members in, and count the quorum as people arrive at the park or community hall.",
@@ -212,7 +212,7 @@ const LOGIN = `<a class="btn ghost login" href="${CONSOLE}">Log in</a>`;
 const NAV = [["Maharashtra", "/maharashtra"], ["Karnataka", "/karnataka"], ["Delhi", "/delhi"], ["Pricing", `${HOME}/pricing`]];
 const header = (bare = false) => `${MARK}
 <a class="skip" href="#main">Skip to the content</a>
-<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/logo-mark.svg" alt="" width="38" height="38"><span>Townhall Records<small>For RWAs and societies</small></span></a>${bare ? "" : `
+<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/logo-mark.svg" alt="" width="38" height="38"><span>Townhall Records<small>A must for every housing society and association (HOA / RWA / Strata)</small></span></a>${bare ? "" : `
 <button type="button" class="menubtn" id="menubtn" aria-expanded="false" aria-controls="mainnav">Menu</button>
 <nav id="mainnav" aria-label="Main">${NAV.map(([t, h]) => `<a class="nl" href="${h}">${t}</a>`).join("")}<button type="button" class="themebtn" id="themebtn" aria-pressed="false"><i aria-hidden="true"></i><span>Dark</span></button><a class="btn" href="${HOME}/contact">Talk to us</a></nav>`}${LOGIN}</div></header>`;
 const footer = () => `<footer class="foot"><div class="wrap"><div class="cols">
@@ -288,12 +288,27 @@ function renderHome(): string {
 <p class="lead">${esc(h.lead)}</p>
 <p class="muted">${esc(LEGAL)}</p>
 <div class="row"><a class="btn" href="${HOME}/contact">Talk to us</a><a class="btn ghost" href="#places">Choose a state</a></div></div></div></section>
+<section class="s" id="trust"><div class="wrap">
+<div class="kicker">A process you can show</div>
+<h2>Voter list, attendance, meetings and elections, <em>on one dated record</em></h2>
+<div class="grid g2">
+<div class="card"><ul class="tick">
+<li>Every change will be logged with the date, the time and who made it.</li>
+<li>A published record cannot be edited in the app.</li>
+<li>The log is signed, so tampering shows.</li>
+<li>Information will be encrypted in transit and at rest.</li>
+<li>Members will sign in with a code sent by e-mail, with no password.</li></ul></div>
+<div class="card"><ul class="tick">
+<li>No subscription and no software to buy.</li>
+<li>Pay per use: per voter list, meeting or election.</li>
+<li>The voter list downloads as a PDF for the association to keep.</li>
+<li>The association controls the flow: it sets the rules and decides who may vote.</li></ul></div></div></div></section>
 <section class="s" id="places"><div class="wrap"><div class="kicker">States</div><h2>The law differs <em>from state to state</em></h2>
 <p class="lede">Housing societies and apartment associations are governed by state laws in India, so each page below names that state's laws and uses that state's words: housing society and managing committee in Maharashtra, AOA in Karnataka, RWA and group housing society in Delhi.</p>
 <div class="grid g3">${cards}</div>
 <p class="note">Other states have no page yet, and there is nothing on this site about their laws. ${esc(LEGAL)}</p></div></section>
 <section class="s alt" id="software"><div class="wrap"><div class="kicker">Software</div><h2>Four products. <em>Start with one.</em></h2>
-<p class="lede">Start with the Voter List and add the others at the difference. Meetings and Elections are sold only with the Voter List. All four will work on paper in the room, online on phones, or both, on one dated record.</p>
+<p class="lede">Meeting and Election Management include the voter list and attendance. All four will work on paper in the room, online on phones, or both, on one dated record.</p>
 <div class="grid g4">${productCards(["Keep one correct list of the members entitled to vote.", "Check members in and count the quorum as it happens.", "Take up each agenda item and vote on it, with the result on record.", "Run a committee election by the society's own rules."])}</div>
 <p class="note">${esc(RUPEE_PRICES)} See the <a href="${HOME}/pricing">pricing page</a> on the home site. ${esc(PAY)} ${esc(SOFTWARE_ONLY)}</p></div></section>
 ${faqHtml("RWAs and societies", h.faq)}

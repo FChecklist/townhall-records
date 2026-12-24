@@ -6,6 +6,10 @@ The live version file is `apps/api/public/version.json`. The older in-app releas
 
 Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry here, an updated `version.json` and an updated `KNOWLEDGE-MAP.md`, all in the same pull request.
 
+## 0.9.0 - release date: 2026-12-24 (site; not deployed)
+
+Stage 2, step 1 of the owner's redesign. Home headline and a trust list that states only what the software does; new line under the name on all four sites (the country sites use their own words); HOA (USA), RWA (India) and Strata (Australia) links replace Countries on the home site; "Most popular" is now "Recommended". Owner prices of 24 Dec: Voter List Management US$49, Meeting Management US$59 (upgrade US$10), Election Management US$69 (upgrade US$20), extra meeting or election on the same voter list US$10; INR = US$ x 90 on the India pages; one price for any size; the four-product bundle and separate Attendance price are gone; prices are set in small type (owner, confirmed). HELD: the owner will not publish the new page until its claims are built. Not claimed because the code does not support it: offline use, double encryption, 100% secure, deletion after 365 days, PDF of all paperwork. Wording is provisional until the owner answers the review questions.
+
 ## Unreleased / tests
 
 Tests only, no version change: the ledger webhook test stamps events from the harness clock instead of the real date (the site-summary test failed from 1 Dec 2026).

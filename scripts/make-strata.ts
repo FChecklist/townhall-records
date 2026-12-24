@@ -10,7 +10,7 @@ import { writeFileSync } from "node:fs";
 const HOST = "https://strata.townhall-records.com";
 const HOME = "https://home.townhall-records.com";
 const CONSOLE = "https://console.townhall-records.com/";
-const VERSION = "0.8.5";
+const VERSION = "0.9.0";
 const OWNER = "IT Services by Rajat Agarwal";
 const PHONE = "(+91) 96503 97480", TEL = "+919650397480", MAIL = "grievance@townhall-records.com";
 const LEGAL = "This page gives general information, not legal advice. Please check your by-laws and the law with your own lawyer.";
@@ -47,7 +47,7 @@ const PLACES: Place[] = [
     ],
     lawMore: "An owners corporation should ask its own lawyer which sections apply to a particular scheme.",
     softH2: "Software for an NSW owners corporation",
-    softIntro: "Four separate products, sold with the Voter List. A scheme will be able to start with the Voter List, and add the others at the difference, for example the Elections product with the Voter List before the annual general meeting.",
+    softIntro: "Four tools in three packages. A scheme will be able to start with the Voter List and move to Meeting or Election Management at the difference.",
     products: [
       "One roll of the lot owners entitled to vote, held in a single place, so the secretary and the strata committee all read the same names.",
       "Check owners and proxy holders in at the door of a general meeting and watch the count build towards a quorum.",
@@ -96,7 +96,7 @@ const PLACES: Place[] = [
     ],
     lawMore: "These are only some of the sections, and the Act is amended from time to time, so the current text should be read.",
     softH2: "Software for a Victorian owners corporation",
-    softIntro: "Four separate products, sold with the Voter List. An owners corporation will be able to begin with the Voter List and add the others at the difference.",
+    softIntro: "Four tools in three packages. An owners corporation will be able to begin with the Voter List and move to Meeting or Election Management at the difference.",
     products: [
       "A single list of lot owners with one vote for each lot, so a ballot form goes to the right person and the committee works from the same list.",
       "Check lot owners and proxy holders in, and count the quorum by lots and by lot entitlement as people arrive.",
@@ -145,7 +145,7 @@ const PLACES: Place[] = [
     ],
     lawMore: "The regulation module that applies to a scheme matters as much as the Act, so the scheme's community management statement should be read with both.",
     softH2: "Software for a Queensland body corporate",
-    softIntro: "Four separate products, sold with the Voter List. A body corporate will be able to start with the Voter List and add the rest at the difference when needed.",
+    softIntro: "Four tools in three packages. A body corporate will be able to start with the Voter List and move to Meeting or Election Management at the difference.",
     products: [
       "One list of lot owners for the scheme, so a notice or a voting paper reaches the right owner and the committee uses the same names.",
       "Sign owners and proxy holders in to a general meeting and show how many lots are present as the meeting begins.",
@@ -191,7 +191,7 @@ const PLACES: Place[] = [
     ],
     lawMore: "Which provisions matter for a given development is a question for the council's lawyer.",
     softH2: "Software for a Singapore management corporation",
-    softIntro: "Four separate products, sold with the Voter List. The council of a development will be able to start with the Voter List and add the rest at the difference later.",
+    softIntro: "Four tools in three packages. The council of a development will be able to start with the Voter List and move to Meeting or Election Management at the difference.",
     products: [
       "A single list of the owners in the development, shared by the council and the managing agent, so everybody reads the same names.",
       "Sign owners in at an AGM or EGM and watch the headcount rise, whether they sit in the hall or dial in.",
@@ -249,7 +249,7 @@ const LOGIN = `<a class="btn ghost login" href="${CONSOLE}">Log in</a>`;
 const NAV = [["New South Wales", "/new-south-wales"], ["Victoria", "/victoria"], ["Queensland", "/queensland"], ["Singapore", "/singapore"], ["Pricing", `${HOME}/pricing`]];
 const header = (bare = false) => `${MARK}
 <a class="skip" href="#main">Skip to the content</a>
-<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/logo-mark.svg" alt="" width="38" height="38"><span>Townhall Records<small>For strata</small></span></a>${bare ? "" : `
+<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/logo-mark.svg" alt="" width="38" height="38"><span>Townhall Records<small>A must for every housing society and association (HOA / RWA / Strata)</small></span></a>${bare ? "" : `
 <button type="button" class="menubtn" id="menubtn" aria-expanded="false" aria-controls="mainnav">Menu</button>
 <nav id="mainnav" aria-label="Main">${NAV.map(([t, h]) => `<a class="nl" href="${h}">${t}</a>`).join("")}<button type="button" class="themebtn" id="themebtn" aria-pressed="false"><i aria-hidden="true"></i><span>Dark</span></button><a class="btn" href="${HOME}/contact">Talk to us</a></nav>`}${LOGIN}</div></header>`;
 const footer = () => `<footer class="foot"><div class="wrap"><div class="cols">
@@ -325,12 +325,27 @@ function renderHome(): string {
 <p class="lead">${esc(h.lead)}</p>
 <p class="muted">${esc(LEGAL)}</p>
 <div class="row"><a class="btn" href="${HOME}/contact">Talk to us</a><a class="btn ghost" href="#places">Choose a place</a></div></div></div></section>
+<section class="s" id="trust"><div class="wrap">
+<div class="kicker">A process you can show</div>
+<h2>Voter list, attendance, meetings and elections, <em>on one dated record</em></h2>
+<div class="grid g2">
+<div class="card"><ul class="tick">
+<li>Every change will be logged with the date, the time and who made it.</li>
+<li>A published record cannot be edited in the app.</li>
+<li>The log is signed, so tampering shows.</li>
+<li>Information will be encrypted in transit and at rest.</li>
+<li>Members will sign in with a code sent by e-mail, with no password.</li></ul></div>
+<div class="card"><ul class="tick">
+<li>No subscription and no software to buy.</li>
+<li>Pay per use: per voter list, meeting or election.</li>
+<li>The voter list downloads as a PDF for the association to keep.</li>
+<li>The association controls the flow: it sets the rules and decides who may vote.</li></ul></div></div></div></section>
 <section class="s" id="places"><div class="wrap"><div class="kicker">Places</div><h2>The law differs <em>from place to place</em></h2>
 <p class="lede">Strata law is made state by state in Australia, and Singapore has its own. Each page below names that place's law and uses that place's words: owners corporation in New South Wales and Victoria, body corporate in Queensland, management corporation (MCST) in Singapore.</p>
 <div class="grid g4">${cards}</div>
 <p class="note">British Columbia is next. It has no page yet, and there is nothing on this site about its law. ${esc(LEGAL)}</p></div></section>
 <section class="s alt" id="software"><div class="wrap"><div class="kicker">Software</div><h2>Four products. <em>Start with one.</em></h2>
-<p class="lede">Start with the Voter List and add the others at the difference. Meetings and Elections are sold only with the Voter List. All four will work on paper in the room, online on phones, or both, on one dated record.</p>
+<p class="lede">Meeting and Election Management include the voter list and attendance. All four will work on paper in the room, online on phones, or both, on one dated record.</p>
 <div class="grid g4">${productCards(["Keep one correct list of the owners entitled to vote.", "Check owners in and count the quorum as it happens.", "Take up each agenda item and vote on it, with the result on record.", "Run a committee or council election by the scheme's own rules."])}</div>
 <p class="note">No price has been set for Australia or Singapore yet, so none is shown here. See the <a href="${HOME}/pricing">pricing page</a> on the home site. ${esc(PAY)} ${esc(SOFTWARE_ONLY)}</p></div></section>
 ${faqHtml("strata schemes", h.faq)}
