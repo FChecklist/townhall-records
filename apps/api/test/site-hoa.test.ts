@@ -128,7 +128,8 @@ describe("products: four, each its own, each with a logo, a price and the owner'
       const [a, unit] = price[p]!;
       expect(v).toContain(`${a} ${unit}`);
       expect(v).not.toMatch(/\$(19|28|38|78|99|118|198)\b/);
-      expect(v).toMatch(/voter list/i);
+      expect(v).toContain("Meeting and Election Management include the voter list and attendance");
+      expect(v).not.toMatch(/four separate products|its own product|add the others/i);
       expect(v).toContain("Bylaws, CC&Rs and state law have the last word");
       expect(v).toContain("check with the association's attorney");
       expect(v).toContain("Payments will be taken by IT Services by Rajat Agarwal through Razorpay.");

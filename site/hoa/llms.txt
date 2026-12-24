@@ -6,7 +6,7 @@ Status, plainly: the four products are not open to the public yet. The page http
 
 ## What the website says (about how it will work when it opens)
 
-- Four separate products. Meeting and Election Management include the voter list and attendance.
+- Four tools in three packages. Meeting and Election Management include the voter list and attendance.
 - On paper, online, or both, in one record.
 - The association sets its rules (bylaws, quorum, who may vote) before the event. Bylaws, CC&Rs and state law have the last word; boards should check with the association's attorney. Townhall Records does not promise that any meeting or election meets a particular state's law.
 - Secret ballots: a home will be recorded as having voted, never what it voted.

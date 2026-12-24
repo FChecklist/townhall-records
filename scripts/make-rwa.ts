@@ -57,7 +57,7 @@ const PLACES: Place[] = [
     ],
     lawMore: "A society or association should ask its own lawyer which Act and which sections apply to it.",
     softH2: "Software for a Maharashtra housing society, RWA or AOA",
-    softIntro: "Four separate products, sold with the Voter List. A society will be able to start with the Voter List, and add the others at the difference, for example Elections with the Voter List before the managing committee term ends.",
+    softIntro: "Four tools in three packages. A society will be able to start with the Voter List and move to Meeting or Election Management at the difference.",
     products: [
       "One roll of the members entitled to vote, held in a single place, so the secretary, the chairman and the treasurer all read the same names.",
       "Check members in at the door of the general body meeting and watch the count build towards the quorum.",
@@ -105,7 +105,7 @@ const PLACES: Place[] = [
     ],
     lawMore: "Whether the 2026 Act has come into force, and which of these Acts and sections apply to a complex, are questions for its own lawyer.",
     softH2: "Software for a Karnataka AOA, RWA or society",
-    softIntro: "Four separate products, sold with the Voter List. The committee of an apartment complex will be able to start with the Voter List and add the rest at the difference later.",
+    softIntro: "Four tools in three packages. The committee of an apartment complex will be able to start with the Voter List and move to Meeting or Election Management at the difference.",
     products: [
       "A single list of the apartment owners, shared by the committee and the facility manager, so everybody reads the same names.",
       "Sign owners in at the general meeting and watch the headcount rise, whether they sit in the clubhouse or dial in.",
@@ -154,7 +154,7 @@ const PLACES: Place[] = [
     ],
     lawMore: "An RWA or society should ask its own lawyer which Act and which sections apply to it.",
     softH2: "Software for a Delhi RWA, AOA or group housing society",
-    softIntro: "Four separate products, sold with the Voter List. An RWA will be able to begin with the Voter List and add the others at the difference.",
+    softIntro: "Four tools in three packages. An RWA will be able to begin with the Voter List and move to Meeting or Election Management at the difference.",
     products: [
       "A list of the residents or members who may vote, kept in one place, so a notice or a voting paper reaches the right person and the executive committee works from the same list.",
       "Check members in, and count the quorum as people arrive at the park or community hall.",

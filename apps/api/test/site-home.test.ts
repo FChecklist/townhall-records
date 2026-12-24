@@ -221,7 +221,7 @@ describe("'Not open to the public yet' stays, with 'will'", () => {
   }
   test("the home page hero opens with the notice", () => expect(read("index.html")).toMatch(/<section class="hero">[\s\S]*?<p class="soon"><span><b>Not open to the public yet\.<\/b>/));
   test("every product page says the product is sold with the Voter List (DEC-P06-011: Meetings and Elections only with the Voter List)", () => {
-    for (const p of PRODUCT_PAGES) expect(visible(read(p + ".html"))).toMatch(/sold (only )?with the Voter List/);
+    for (const p of PRODUCT_PAGES) expect(visible(read(p + ".html"))).toContain("Meeting and Election Management include the voter list and attendance");
   });
 });
 
@@ -332,7 +332,7 @@ describe("0.5.1 (b) the twelve older hoa pages differ from 0.5.0 only in the hea
     expect(old.length, "git show found the 0.5.0 file").toBeGreaterThan(1000);
     // The 0.6.0 "Your state" section is not part of the 0.5.0 structure; leave it out of the comparison, as the old freeze test did.
     // DEC-P06-011 layout (owner-approved): the pricing page is now a set of pack cards, so its headings (the pack names) are not the 0.5.0 headings. Every other HOA page keeps its 0.5.0 headings.
-    if (f !== "pricing.html") expect(headings(now.replace(/<section class="s" id="(your-state|trust|price)">[\s\S]*?<\/section>\r?\n\r?\n?/g, ""))).toEqual(headings(old.replace(/<section class="s" id="price">[\s\S]*?<\/section>/, "")).map((h) => (h.startsWith("Calm, dated records") ? "A credible, dated and complete record for the association" : h)));
+    if (f !== "pricing.html") expect(headings(now.replace(/<section class="s" id="(your-state|trust|price)">[\s\S]*?<\/section>\r?\n\r?\n?/g, ""))).toEqual(headings(old.replace(/Add the others later/g, "Upgrade at the difference").replace(/<section class="s" id="price">[\s\S]*?<\/section>/, "")).map((h) => (h.startsWith("Calm, dated records") ? "A credible, dated and complete record for the association" : h)));
     expect(now).toContain("Website version 0.9.0");
     expect(now).not.toMatch(/\$(19|28|33\.50|48\.50|136)\b/); // the old tier prices and the old Elections $59 and bundle $99 are gone ($39 is the approved Meetings list price)
   });

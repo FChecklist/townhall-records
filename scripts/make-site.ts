@@ -259,8 +259,8 @@ ${soon(`${p.name} will work as described here when it opens.`)}
 <p class="note">${d.note} ${LAW}</p><p class="note">Homeowners associations in the USA and Canada: <a href="${HOA_SITE}">Go to the USA and Canada site</a>.</p></div></section>
 <section class="s alt"><div class="wrap"><div class="kicker">How it will go</div><h2>Three simple steps</h2>
 <div class="grid g3">${d.steps.map(([a, b], j) => `<div class="card step"><span class="n" aria-hidden="true">${j + 1}</span><h3>${a}</h3><p>${b}</p></div>`).join("")}</div></div></section>
-<section class="s"><div class="wrap"><div class="kicker">The other three</div><h2>Start with the Voter List. <em>Add the others at the difference.</em></h2>
-<p class="lede">Each of the four is its own product, sold with the Voter List. Upgrades pay only the difference.</p>
+<section class="s"><div class="wrap"><div class="kicker">The other three</div><h2>Start with the Voter List. <em>Upgrade at the difference.</em></h2>
+<p class="lede">Meeting and Election Management include the voter list and attendance. Upgrades pay only the difference.</p>
 <div class="grid g3">${PRODUCTS.filter((o) => o !== p).map((o) => `<a class="card pcard ${o.cls}" href="/${o.slug}">${icon(o)}<h3>${o.name}</h3><p>${o.line}</p></a>`).join("")}</div></div></section>
 ${band("Talk to us about " + p.name, "Not open to the public yet. Call or write, and we will talk it through.")}` });
 });
@@ -302,7 +302,7 @@ ${packCards()}
 <section class="s alt"><div class="wrap"><div class="kicker">Good to know</div><h2>Simple, and <em>clear</em></h2>
 <div class="grid g2"><div class="card"><ul class="tick">
 <li>Prices are for when it opens. ${NOT_OPEN}</li>
-<li>No software to buy and no subscription. The price is per use: per list, or per election. One price for any size of association.</li>
+<li>No software to buy and no subscription. The price is per use: per list, per meeting or per election. One price for any size of association.</li>
 <li>Meeting and Election Management include the voter list and attendance.</li>
 <li>Elections: one price for one election, with any number of seats.</li></ul></div>
 <div class="card"><h3>How payment will work</h3><p class="muted">${PAY} There is no payment button on this site, because nothing is open yet.</p></div></div></div></section>
