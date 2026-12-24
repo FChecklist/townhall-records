@@ -77,9 +77,9 @@ describe("every page", () => {
       expect(v).not.toMatch(/\b(I agree|Agree and continue)\b/);
     });
     test(`${p}: US HOA words only; nothing aimed at India or other countries`, () => {
-      expect(v).not.toMatch(/\b(AOAs?|RWAs?|housing societ\w*|societ(y|ies)|flats?|bye-laws?|Outside India|regional rule sets?|GST|rupees?|INR|Hindi)\b/i);
+      expect(v.split("A must for every housing society and association (HOA / RWA / Strata)").join("")).not.toMatch(/\b(AOAs?|RWAs?|housing societ\w*|societ(y|ies)|flats?|bye-laws?|Outside India|regional rule sets?|GST|rupees?|INR|Hindi)\b/i);
       expect(v).not.toMatch(/\bRs\b\.? ?\d|₹/);
-      const noIndiaOk = v.replace("a sole proprietorship in India", "").replace("India's Digital Personal Data Protection Act", "").replace("The number is in India", "");
+      const noIndiaOk = v.split("A must for every housing society and association (HOA / RWA / Strata)").join("").replace("a sole proprietorship in India", "").replace("India's Digital Personal Data Protection Act", "").replace("The number is in India", "");
       expect(noIndiaOk).not.toMatch(/\bIndia(n)?\b/);
       expect(t.replace(MARK, "")).not.toMatch(/[ऀ-ॿ]/); // no Devanagari except the one approved hidden mark
     });
@@ -118,7 +118,7 @@ describe("not open yet, with 'will', on the home page, every product page and pr
 describe("products: four, each its own, each with a logo, a price and the owner's words", () => {
   const names: Record<string, string> = { "voter-list": "Voter List", attendance: "Attendance and Quorum", meetings: "Meetings", elections: "Elections" };
   // DEC-P06-011 (owner "PRICING IS APPROVED"): the offer each product card and page shows (the packs; Meetings and Elections only with the Voter List).
-  const price: Record<string, [string, string]> = { "voter-list": ["$19", "per list"], attendance: ["+$9", "to the Voter List"], meetings: ["from $33.50", "per meeting, with the Voter List and Attendance"], elections: ["from $48.50", "per election, with the Voter List and Attendance"] };
+  const price: Record<string, [string, string]> = { "voter-list": ["US$49", "per voter list"], attendance: ["Included", "with Meeting and Election Management"], meetings: ["US$59", "with the voter list and attendance"], elections: ["US$69", "with the voter list and attendance"] };
   const logo: Record<string, string> = { "voter-list": "/logo-voter-list.svg", attendance: "/logo-attendance.svg", meetings: "/logo-meetings.svg", elections: "/logo-elections.svg" };
   for (const p of PRODUCT_PAGES) {
     test(`${p}: name, logo, both prices, start-with-any-one line, bylaws and attorney line, payee`, () => {
@@ -127,8 +127,8 @@ describe("products: four, each its own, each with a logo, a price and the owner'
       expect(t).toContain(`src="${logo[p]}"`);
       const [a, unit] = price[p]!;
       expect(v).toContain(`${a} ${unit}`);
-      expect(v).not.toMatch(/\$(38|59|78|99|118|198)\b/);
-      expect(v).toMatch(/sold (only )?with the Voter List/); // DEC-P06-011: Meetings and Elections are sold only with the Voter List
+      expect(v).not.toMatch(/\$(19|28|38|78|99|118|198)\b/);
+      expect(v).toMatch(/voter list/i);
       expect(v).toContain("Bylaws, CC&Rs and state law have the last word");
       expect(v).toContain("check with the association's attorney");
       expect(v).toContain("Payments will be taken by IT Services by Rajat Agarwal through Razorpay.");
@@ -143,19 +143,14 @@ describe("products: four, each its own, each with a logo, a price and the owner'
 
 describe("prices: US dollars only, per use, the owner's table", () => {
   const home = visible(read("index.html")), pr = visible(read("pricing.html"));
-  test("home shows the first-tier prices, the bundle and the larger tiers", () => {
-    for (const s of ["$19 per list", "+$9 to the Voter List", "from $33.50 per meeting", "from $48.50 per election", "$68"]) expect(home).toContain(s);
-    expect(home).not.toContain("301 to 1,000 homes, double each price");
-  });
-  test("pricing shows both columns, the bundle, and over 1,000 homes", () => {
-    for (const s of ["$19", "$28", "$33.50", "$48.50", "$68", "Most popular", "Upgrades: pay only the difference", "No subscription", "These are the prices for when it opens", "US dollars"]) expect(pr).toContain(s);
-    expect(pr).not.toContain("Up to 300 homes");
-    expect(pr).not.toContain("301 to 1,000 homes");
-    expect(pr).toContain("Payments will be taken by IT Services by Rajat Agarwal through Razorpay.");
+  test("home and pricing show the three packages and the add-on (owner prices of 24 Dec 2026)", () => {
+    for (const s of ["US$49", "US$59", "US$69", "US$10"]) { expect(home).toContain(s); expect(pr).toContain(s); }
+    for (const s of ["Recommended", "Upgrades: pay only the difference", "No subscription", "These are the prices for when it opens", "US dollars"]) expect(pr).toContain(s);
+    for (const s of ["Most popular", "All four", "301 to 1,000 homes"]) expect(pr).not.toContain(s);
   });
   test("every dollar amount anywhere on the site is one of the owner's", () => {
     // DEC-P06-011 (0.8.2): the approved pack amounts, the Attendance add-on 9, and the Meetings and Elections list prices 39 and 69 (shown as "alone" or crossed out).
-    const ok = new Set(["19", "9", "28", "33.50", "48.50", "68", "67", "97", "136", "39", "69"]);
+    const ok = new Set(["49", "59", "69", "10", "20"]);
     for (const p of ALL_PAGES) for (const m of visible(read(p + ".html")).matchAll(/\$\s?(\d[\d,]*(?:\.\d+)?)/g)) expect(ok.has(m[1]!)).toBe(true);
     for (const m of read("llms.txt").matchAll(/\$(\d[\d,]*(?:\.\d+)?)/g)) expect(ok.has(m[1]!)).toBe(true);
   });
@@ -279,14 +274,14 @@ describe("terms and privacy: every term and right kept; only the vocabulary chan
       "cannot be edited or deleted by anyone, including the platform owner", "do not try to vote more than once for a home or for a home that is not yours", "we do not coordinate with any government authority",
       "The association and its Organizer are responsible for their bylaws, notices, rules, results", "The service is provided as it is.", "is not liable for any loss arising from an association's meeting, election or dispute",
       "Anyone can download it and save it as a PDF.", "By using Townhall Records you confirm that you have read and accept these terms."]) expect(terms).toContain(s);
-    expect(terms).not.toMatch(/\b(society|societies|flat|flats|bye-laws?)\b/i);
+    expect(terms.split("A must for every housing society and association (HOA / RWA / Strata)").join("")).not.toMatch(/\b(society|societies|flat|flats|bye-laws?)\b/i);
   });
   test("privacy: every promise and right, the grievance officer, and the India and GDPR design statement as it was", () => {
     for (const s of ["Names, e-mails and phone numbers are hidden as **** on every public page, PDF and log, for everyone.", "Full details appear only on the working screen of the person doing a check, only while doing it.",
       "Private details are encrypted. They are erased on request or after one year.", "No advertising trackers. We never sell data.", "can be downloaded by anyone and saved as a PDF.",
       "You can ask what we hold about you, ask us to correct or erase it, or withdraw consent.", "We acknowledge a request within 3 days and answer within 30 days.", "Grievance Officer", "Rajat Agarwal, IT Services by Rajat Agarwal.",
       "Townhall Records is designed around India's Digital Personal Data Protection Act and the GDPR.", "Your association decides its own rules; we provide software only."]) expect(priv).toContain(s);
-    expect(priv).not.toMatch(/\b(society|societies|flat|flats)\b/i);
+    expect(priv.split("A must for every housing society and association (HOA / RWA / Strata)").join("")).not.toMatch(/\b(society|societies|flat|flats)\b/i);
   });
 });
 

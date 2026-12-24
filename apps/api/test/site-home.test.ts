@@ -192,19 +192,19 @@ describe("(c) payment: Moneypenny Credits, IT Services by Rajat Agarwal, Razorpa
   // DEC-P06-011 (owner "PRICING IS APPROVED", 12 Dec 2026): the table is the five approved packs, list then pack price.
   test("the price table is the approved packs (list, then pack price, for each pack), and the HOA pricing page matches it", () => {
     const amounts = (t: string) => [...visible(/<div class="packs">[\s\S]*?(?=<p class="note">Upgrades)/.exec(t)![0]).matchAll(/\$[\d,]+(\.\d+)?/g)].map((m) => m[0]);
-    expect(amounts(read("pricing.html"))).toEqual(["$19", "$28", "$67", "$33.50", "$97", "$48.50", "$136", "$68"]);
+    expect(amounts(read("pricing.html"))).toEqual(["$49", "$59", "$10", "$69", "$20"]);
     expect(amounts(read("pricing.html"))).toEqual(amounts(read("hoa/pricing.html")));
   });
   test("every dollar amount on the site and in llms.txt is an approved pack amount (DEC-P06-011)", () => {
-    const ok = new Set(["19", "9", "28", "33.50", "48.50", "68", "67", "97", "136", "39", "69"]); // 39 and 69 are the Meetings and Elections list prices, shown only as the crossed-out or "alone" note
+    const ok = new Set(["49", "59", "69", "10", "20"]); // 39 and 69 are the Meetings and Elections list prices, shown only as the crossed-out or "alone" note
     for (const p of PAGES) for (const m of visible(read(p + ".html")).matchAll(/\$\s?(\d[\d,]*(\.\d+)?)/g)) expect(ok.has(m[1]!)).toBe(true);
     for (const m of read("llms.txt").matchAll(/\$(\d[\d,]*(\.\d+)?)/g)) expect(ok.has(m[1]!)).toBe(true);
     const pr = visible(read("pricing.html"));
     for (const s of ["Recommended", "Upgrades: pay only the difference", "No subscription", "These are the prices for when it opens", "US dollars"]) expect(pr).toContain(s);
     for (const s of ["Up to 300 homes", "301 to 1,000 homes", "Over 1,000 homes: call"]) expect(pr).not.toContain(s);
     const home = visible(read("index.html"));
-    for (const s of ["$19 per list", "+$9 to the Voter List", "from $33.50 per meeting", "from $48.50 per election", "$68"]) expect(home).toContain(s);
-    for (const [p, a, unit] of [["voter-list", "$19", "per list"], ["attendance", "+$9", "to the Voter List"], ["meetings", "from $33.50", "per meeting, with the Voter List and Attendance"], ["elections", "from $48.50", "per election, with the Voter List and Attendance"]] as const) {
+    for (const s of ["US$49", "US$59", "US$69", "US$10"]) expect(home).toContain(s);
+    for (const [p, a, unit] of [["voter-list", "US$49", "per voter list"], ["attendance", "Included", "with Meeting and Election Management"], ["meetings", "US$59", "with the voter list and attendance"], ["elections", "US$69", "with the voter list and attendance"]] as const) {
       const v = visible(read(p + ".html")); expect(v).toContain(`${a} ${unit}`);
     }
   });
@@ -332,9 +332,9 @@ describe("0.5.1 (b) the twelve older hoa pages differ from 0.5.0 only in the hea
     expect(old.length, "git show found the 0.5.0 file").toBeGreaterThan(1000);
     // The 0.6.0 "Your state" section is not part of the 0.5.0 structure; leave it out of the comparison, as the old freeze test did.
     // DEC-P06-011 layout (owner-approved): the pricing page is now a set of pack cards, so its headings (the pack names) are not the 0.5.0 headings. Every other HOA page keeps its 0.5.0 headings.
-    if (f !== "pricing.html") expect(headings(now.replace(/<section class="s" id="(your-state|trust)">[\s\S]*?<\/section>\r?\n\r?\n?/g, ""))).toEqual(headings(old).map((h) => (h.startsWith("Calm, dated records") ? "A credible, dated and complete record for the association" : h)));
+    if (f !== "pricing.html") expect(headings(now.replace(/<section class="s" id="(your-state|trust|price)">[\s\S]*?<\/section>\r?\n\r?\n?/g, ""))).toEqual(headings(old.replace(/<section class="s" id="price">[\s\S]*?<\/section>/, "")).map((h) => (h.startsWith("Calm, dated records") ? "A credible, dated and complete record for the association" : h)));
     expect(now).toContain("Website version 0.9.0");
-    expect(now).not.toMatch(/\$(38|59|78|99|118|198)\b/); // the old tier prices and the old Elections $59 and bundle $99 are gone ($39 is the approved Meetings list price)
+    expect(now).not.toMatch(/\$(19|28|33\.50|48\.50|136)\b/); // the old tier prices and the old Elections $59 and bundle $99 are gone ($39 is the approved Meetings list price)
   });
 });
 
@@ -354,17 +354,17 @@ describe("0.5.1 (d) prices in meta descriptions match the pricing table", () => 
   test("the checker: a changed price in a description is caught, the right ones pass", () => {
     const table = tablePrices(read("pricing.html"));
     const bad = (d: string) => metaPrices(`<meta name="description" content="${d}">`).filter((p) => !table.has(p));
-    expect(bad("Voter List $19, Voter List + Attendance $28")).toEqual([]);
-    expect(bad("Elections $59")).toEqual(["59"]); // the old Elections price is not in the approved table any more
-    expect(bad("Voter List $20")).toEqual(["20"]);
+    expect(bad("Voter List $49, Meetings $59")).toEqual([]);
+    expect(bad("Elections $19")).toEqual(["19"]); // the old Voter List price is gone
+    expect(bad("Voter List $21")).toEqual(["21"]);
     expect(bad("Elections $5")).toEqual(["5"]);
   });
   test("every price in the meta, og and twitter description of every page (both folders) is in that site's pricing table", () => {
     const home = tablePrices(read("pricing.html")), hoa = tablePrices(read("hoa/pricing.html"));
     // DEC-P06-011: the approved pack amounts (list and pack prices) of the pricing table.
-    expect([...home].sort()).toEqual(["136", "19", "28", "33.50", "48.50", "67", "68", "97"]);
+    expect([...home].sort()).toEqual(["10", "20", "49", "59", "69"]);
     // "9" is the Attendance add-on (+$9, DEC-P06-011), shown in the product's own description; the pricing table shows the pack price.
-    const allowed = new Set([...home, "9"]); const allowedHoa = new Set([...hoa, "9"]);
+    const allowed = new Set([...home]); const allowedHoa = new Set([...hoa]);
     let seen = 0;
     for (const [f, html] of allHtml()) for (const p of metaPrices(html)) { seen++; expect((f.startsWith("hoa/") ? allowedHoa : allowed).has(p), `${f}: $${p}`).toBe(true); }
     expect(seen).toBeGreaterThan(4);

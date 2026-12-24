@@ -28,7 +28,7 @@ const STATES: State[] = [
     slug: "california", name: "California", short: "CA",
     title: "California HOA software for voting, elections and records | Townhall Records",
     h1a: "California HOA software for", h1b: "voting, elections and records",
-    desc: "Townhall Records is built to help California homeowners associations with the member list, quorum, meetings and director elections. Not open to the public yet. When it opens: pay per use, from $19, in US dollars.",
+    desc: "Townhall Records is built to help California homeowners associations with the member list, quorum, meetings and director elections. Not open to the public yet. When it opens: pay per use, from US$49, in US dollars.",
     kicker: "For homeowners associations in California",
     lead: "Townhall Records is built to help a California association keep its member list, count the quorum, take votes and run director elections, with every step dated and timed. California calls these communities common interest developments.",
     lawName: "Davis-Stirling Common Interest Development Act",
@@ -44,7 +44,7 @@ const STATES: State[] = [
     ],
     lawMore: "That is a short list. The Act has many more rules than these.",
     softH2: "Software for a California association",
-    softIntro: "Four separate products, and a California association will be able to start with the Voter List and add the other products at the difference, such as Elections before a director election. Meetings and Elections are sold only with the Voter List.",
+    softIntro: "Four separate products, and a California association will be able to start with the Voter List and add the other products at the difference, such as Elections before a director election. Meeting and Election Management include the voter list and attendance.",
     products: [
       "One list of the memberships entitled to vote, kept in one place, so the board, the manager and the inspector of elections read the same list.",
       "Check members in at an annual or special meeting and watch the quorum count live, where the governing documents call for one.",
@@ -78,7 +78,7 @@ const STATES: State[] = [
     slug: "florida", name: "Florida", short: "FL",
     title: "Florida HOA software for board elections, voting and official records | Townhall Records",
     h1a: "Florida HOA software for", h1b: "board elections, voting and official records",
-    desc: "Townhall Records is built to help Florida homeowners' associations with the parcel owner list, quorum, member meetings and board elections. Not open to the public yet. When it opens: pay per use, from $19, in US dollars.",
+    desc: "Townhall Records is built to help Florida homeowners' associations with the parcel owner list, quorum, member meetings and board elections. Not open to the public yet. When it opens: pay per use, from US$49, in US dollars.",
     kicker: "For homeowners' associations in Florida",
     lead: "Townhall Records is built to help a Florida association keep the roll of parcel owners, count the quorum at a members' meeting, record votes and run a board election, with each step dated and timed.",
     lawName: "Chapter 720, Florida Statutes",
@@ -94,7 +94,7 @@ const STATES: State[] = [
     ],
     lawMore: "The association's lawyer should read the current text of the chapter.",
     softH2: "Software for a Florida homeowners' association",
-    softIntro: "Four separate products. A Florida association will be able to start with the Voter List and add Attendance and Quorum at the difference, for example before the next annual members' meeting. Meetings and Elections are sold only with the Voter List.",
+    softIntro: "Four separate products. A Florida association will be able to start with the Voter List and move to Meeting Management at the difference, for example before the next annual members' meeting. Meeting and Election Management include the voter list and attendance.",
     products: [
       "A current roll of parcel owners and their voting interests, held once, so a ballot goes to the right person.",
       "Check parcel owners in and count voting interests toward the quorum as they arrive, in person or from a phone.",
@@ -128,7 +128,7 @@ const STATES: State[] = [
     slug: "texas", name: "Texas", short: "TX",
     title: "Texas HOA software for owner voting, elections and records | Townhall Records",
     h1a: "Texas HOA software for", h1b: "owner voting, elections and records",
-    desc: "Townhall Records is built to help Texas property owners' associations with the owner list, quorum, meetings, ballots and board elections. Not open to the public yet. When it opens: pay per use, from $19, in US dollars.",
+    desc: "Townhall Records is built to help Texas property owners' associations with the owner list, quorum, meetings, ballots and board elections. Not open to the public yet. When it opens: pay per use, from US$49, in US dollars.",
     kicker: "For property owners' associations in Texas",
     lead: "Townhall Records is built to help a Texas property owners' association keep its owner list, count the quorum, collect signed and electronic ballots and run a board election, with every step dated and timed.",
     lawName: "Texas Residential Property Owners Protection Act",
@@ -144,7 +144,7 @@ const STATES: State[] = [
     ],
     lawMore: "The chapter has more sections on records, notices and votes. The association's lawyer can say which apply.",
     softH2: "Software for a Texas property owners' association",
-    softIntro: "Four separate products. A Texas association will be able to start with the Voter List and add Attendance at the difference. Meetings and Elections are sold only with the Voter List.",
+    softIntro: "Four separate products. A Texas association will be able to start with the Voter List and move to Meeting Management at the difference. Meeting and Election Management include the voter list and attendance.",
     products: [
       "One owner list for the subdivision, so ballots and notices go to the right owner and the board works from the same list.",
       "Check owners in at a meeting, count those present and those who voted ahead by absentee or electronic ballot, and show the quorum as it builds.",
@@ -178,7 +178,7 @@ const STATES: State[] = [
     slug: "arizona", name: "Arizona", short: "AZ",
     title: "Arizona HOA software for member voting, board elections and records | Townhall Records",
     h1a: "Arizona HOA software for", h1b: "member voting, board elections and records",
-    desc: "Townhall Records is built to help Arizona planned community associations with the member list, quorum, absentee ballots and board elections. Not open to the public yet. When it opens: pay per use, from $19, in US dollars.",
+    desc: "Townhall Records is built to help Arizona planned community associations with the member list, quorum, absentee ballots and board elections. Not open to the public yet. When it opens: pay per use, from US$49, in US dollars.",
     kicker: "For planned community associations in Arizona",
     lead: "Townhall Records is built to help an Arizona planned community association keep its member list, count the quorum, handle absentee ballots and run board elections, with every step dated and timed.",
     lawName: "A.R.S. Title 33, Chapter 16 (Planned Communities)",
@@ -194,7 +194,7 @@ const STATES: State[] = [
     ],
     lawMore: "These are only some of the sections. Arizona law changes from time to time, so the current text should be read.",
     softH2: "Software for an Arizona planned community",
-    softIntro: "Four separate products. An Arizona association will be able to start with the Voter List and add Elections before the annual vote, at the difference. Elections are sold only with the Voter List.",
+    softIntro: "Four separate products. An Arizona association will be able to start with the Voter List and add Elections before the annual vote, at the difference. Election Management includes the voter list.",
     products: [
       "A single member list for the community, so each home gets its ballot and the board reads the same list.",
       "Check members in and count the quorum, including members who sent an absentee ballot, as the meeting begins.",
@@ -228,7 +228,7 @@ const STATES: State[] = [
     slug: "colorado", name: "Colorado", short: "CO",
     title: "Colorado HOA software for voting, elections and records | Townhall Records",
     h1a: "Colorado HOA software for", h1b: "voting, elections and records",
-    desc: "Townhall Records is built to help Colorado unit owners' associations with the owner list, quorum, meetings and board elections. Not open to the public yet. When it opens: pay per use, from $19, in US dollars.",
+    desc: "Townhall Records is built to help Colorado unit owners' associations with the owner list, quorum, meetings and board elections. Not open to the public yet. When it opens: pay per use, from US$49, in US dollars.",
     kicker: "For unit owners' associations in Colorado",
     lead: "Townhall Records is built to help a Colorado association keep its owner list, take attendance, record votes and run board elections, with each step dated and timed. Colorado law calls these communities common interest communities.",
     lawName: "Colorado Common Interest Ownership Act",
@@ -240,7 +240,7 @@ const STATES: State[] = [
     ],
     lawMore: "For meetings and elections, the declaration, bylaws and rules of the association, read together with the Act, set the process. The association's lawyer can say which sections apply.",
     softH2: "Software for a Colorado association",
-    softIntro: "Four separate products, which a Colorado association will be able to start with the Voter List, adding the others at the difference. Meetings and Elections are sold only with the Voter List.",
+    softIntro: "Four separate products, which a Colorado association will be able to start with the Voter List, adding the others at the difference. Meeting and Election Management include the voter list and attendance.",
     products: [
       "One owner list for the community, kept in a single place and shared by the board and the manager.",
       "Check owners in at a meeting and show the count of those present, so the quorum is plain to everybody in the room.",
@@ -316,7 +316,7 @@ ${ld}
 <section class="s alt" id="software"><div class="wrap"><div class="kicker">Software</div><h2>${esc(s.softH2)}</h2>
 <p class="lede">${esc(s.softIntro)}</p>
 <div class="grid g4">${cards}</div>
-<p class="note">Prices will be per use, in US dollars, from $19. See the <a href="/pricing">pricing page</a>. ${esc(PAY)}</p></div></section>
+<p class="note">Prices will be per use, in US dollars, from US$49. See the <a href="/pricing">pricing page</a>. ${esc(PAY)}</p></div></section>
 <section class="s" id="voting"><div class="wrap"><div class="kicker">Voting and elections</div><h2>${esc(s.voteH2)}</h2>
 <div class="grid g2"><div class="card">${s.vote.map((p) => `<p class="muted">${esc(p)}</p>`).join("")}</div>
 <div class="card"><ul class="tick">${s.voteTicks.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div></div></div></section>

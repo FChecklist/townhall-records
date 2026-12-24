@@ -249,7 +249,7 @@ const LOGIN = `<a class="btn ghost login" href="${CONSOLE}">Log in</a>`;
 const NAV = [["New South Wales", "/new-south-wales"], ["Victoria", "/victoria"], ["Queensland", "/queensland"], ["Singapore", "/singapore"], ["Pricing", `${HOME}/pricing`]];
 const header = (bare = false) => `${MARK}
 <a class="skip" href="#main">Skip to the content</a>
-<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/logo-mark.svg" alt="" width="38" height="38"><span>Townhall Records<small>A must for every strata scheme</small></span></a>${bare ? "" : `
+<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/logo-mark.svg" alt="" width="38" height="38"><span>Townhall Records<small>A must for every housing society and association (HOA / RWA / Strata)</small></span></a>${bare ? "" : `
 <button type="button" class="menubtn" id="menubtn" aria-expanded="false" aria-controls="mainnav">Menu</button>
 <nav id="mainnav" aria-label="Main">${NAV.map(([t, h]) => `<a class="nl" href="${h}">${t}</a>`).join("")}<button type="button" class="themebtn" id="themebtn" aria-pressed="false"><i aria-hidden="true"></i><span>Dark</span></button><a class="btn" href="${HOME}/contact">Talk to us</a></nav>`}${LOGIN}</div></header>`;
 const footer = () => `<footer class="foot"><div class="wrap"><div class="cols">
@@ -345,7 +345,7 @@ function renderHome(): string {
 <div class="grid g4">${cards}</div>
 <p class="note">British Columbia is next. It has no page yet, and there is nothing on this site about its law. ${esc(LEGAL)}</p></div></section>
 <section class="s alt" id="software"><div class="wrap"><div class="kicker">Software</div><h2>Four products. <em>Start with one.</em></h2>
-<p class="lede">Start with the Voter List and add the others at the difference. Meetings and Elections are sold only with the Voter List. All four will work on paper in the room, online on phones, or both, on one dated record.</p>
+<p class="lede">Meeting and Election Management include the voter list and attendance. All four will work on paper in the room, online on phones, or both, on one dated record.</p>
 <div class="grid g4">${productCards(["Keep one correct list of the owners entitled to vote.", "Check owners in and count the quorum as it happens.", "Take up each agenda item and vote on it, with the result on record.", "Run a committee or council election by the scheme's own rules."])}</div>
 <p class="note">No price has been set for Australia or Singapore yet, so none is shown here. See the <a href="${HOME}/pricing">pricing page</a> on the home site. ${esc(PAY)} ${esc(SOFTWARE_ONLY)}</p></div></section>
 ${faqHtml("strata schemes", h.faq)}

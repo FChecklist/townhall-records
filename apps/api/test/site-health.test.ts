@@ -106,9 +106,9 @@ for (const [dir, HOSTNAME] of [["", "home.townhall-records.com"], ["hoa/", "hoa.
   });
   test("prices are the approved packs on llms.txt, the home page and the pricing page (DEC-P06-011, owner 'PRICING IS APPROVED')", () => {
     const home = read(dir + "index.html"), pricing = read(dir + "pricing.html");
-    for (const s of ["$19", "$28", "$33.50", "$48.50", "$68"]) { expect(t).toContain(s); expect(pricing).toContain(s); }
-    for (const s of ["$19", "$33.50", "$48.50", "$68"]) expect(home).toContain(s); // the home page shows the Voter List, the Meetings and Elections packs, and all four
-    for (const s of ["$38", "$78", "$118", "$198", "$59", "$99"]) { expect(t).not.toContain(s); expect(home).not.toContain(s); expect(pricing).not.toContain(s); }
+    for (const s of ["US$49", "US$59", "US$69", "US$10"]) { expect(t).toContain(s); expect(pricing).toContain(s); }
+    for (const s of ["US$49", "US$59", "US$69", "US$10"]) expect(home).toContain(s); // the home page shows the Voter List, the Meetings and Elections packs, and all four
+    for (const s of ["$19", "$28", "$33.50", "$48.50", "$68"]) { expect(t).not.toContain(s); expect(home).not.toContain(s); expect(pricing).not.toContain(s); }
     expect(t.replace(/CC&Rs/g, "")).not.toContain("Rs "); // "CC&Rs" is the HOA word, not a rupee prefix
     for (const bad of ["₹", "INR", "rupee", "USD 5", "USD 15", "Outside India", "GST"]) expect(t).not.toContain(bad);
   });

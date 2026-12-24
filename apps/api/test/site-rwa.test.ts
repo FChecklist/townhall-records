@@ -147,9 +147,9 @@ describe("(b) not-legal-advice line, structured data, en-IN, one header Log in l
       expect(v).toMatch(/\bwill\b/);
       expect(v).not.toMatch(/\bfree\b/i);
       // DEC-P06-012 (owner, 12 Dec 2026: "1 USD = 90 INR"): the only rupee figures allowed are the DEC-P06-009 figures.
-      const DEC_RUPEES = ["Rs 1,710", "Rs 810", "Rs 2,520", "Rs 3,015", "Rs 6,030", "Rs 4,365", "Rs 8,730", "Rs 6,120", "Rs 12,240", "Rs 3,510", "Rs 6,210"];
+      const DEC_RUPEES = ["Rs 4,410", "Rs 5,310", "Rs 6,210", "Rs 900", "Rs 1,800"];
       expect(t).not.toMatch(/[$€£¥₹]|\b(AUD|SGD|USD|INR|GST)\b/);
-      const otherRupees = (t.match(/\bRs\.? ?[\d,]+/g) || []).filter((m) => !DEC_RUPEES.includes(m));
+      const otherRupees = (t.match(/\bRs\.? ?\d+(?:,\d+)*/g) || []).filter((m) => !DEC_RUPEES.includes(m));
       expect(otherRupees).toEqual([]);
       expect(v.split(LEGAL).join("")).not.toMatch(/\byour\b/i);
       expect(v).not.toMatch(/\b(guarantee[sd]?|compliant with|certified|trusted by|testimonial|sign[- ]?up now|buy now)\b/i);
@@ -312,8 +312,8 @@ describe("DEC-P06-012: the India pages show the rupee figures (1 USD = 90 INR)",
   test("every India page shows the Voter List and the all-four rupee figures, and no 'no rupee price' text", () => {
     for (const p of ALL) { // the 404 page carries no prices, so it is not in this list
       const v = visible(rwa(p + ".html"));
-      expect(v).toContain("Rs 1,710");
-      expect(v).toContain("Rs 6,120");
+      expect(v).toContain("Rs 4,410");
+      expect(v).toContain("Rs 6,210");
       expect(v).not.toContain("No rupee price");
     }
   });
@@ -323,6 +323,6 @@ describe("DEC-P06-012: the India pages show the rupee figures (1 USD = 90 INR)",
 describe("(8) India llms.txt carries the rupee figures (0.8.3)", () => {
   test("llms.txt pins the Rs figures at 1 US dollar = 90 rupees", () => {
     const t = readFileSync(join(import.meta.dir, "..", "..", "..", "site", "rwa", "llms.txt"), "utf8");
-    for (const s of ["Rs 1,710", "Rs 2,520", "Rs 3,015", "Rs 4,365", "Rs 6,120"]) expect(t).toContain(s);
+    for (const s of ["Rs 4,410", "Rs 5,310", "Rs 6,210", "Rs 900"]) expect(t).toContain(s);
   });
 });
