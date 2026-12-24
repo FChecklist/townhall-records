@@ -194,7 +194,7 @@ const STATES: State[] = [
     ],
     lawMore: "These are only some of the sections. Arizona law changes from time to time, so the current text should be read.",
     softH2: "Software for an Arizona planned community",
-    softIntro: "Four tools in three packages. An Arizona association will be able to start with the Voter List and move to Meeting or Election Management at the difference. Election Management includes the voter list.",
+    softIntro: "Four tools in three packages. An Arizona association will be able to start with the Voter List and move to Meeting or Election Management at the difference. Meeting and Election Management include the voter list and attendance.",
     products: [
       "A single member list for the community, so each home gets its ballot and the board reads the same list.",
       "Check members in and count the quorum, including members who sent an absentee ballot, as the meeting begins.",
@@ -240,7 +240,7 @@ const STATES: State[] = [
     ],
     lawMore: "For meetings and elections, the declaration, bylaws and rules of the association, read together with the Act, set the process. The association's lawyer can say which sections apply.",
     softH2: "Software for a Colorado association",
-    softIntro: "Four tools in three packages, which a Colorado association will be able to start with the Voter List and move to Meeting or Election Management at the difference. Meeting and Election Management include the voter list and attendance.",
+    softIntro: "Four tools in three packages, and a Colorado association will be able to start with the Voter List and move to Meeting or Election Management at the difference. Meeting and Election Management include the voter list and attendance.",
     products: [
       "One owner list for the community, kept in a single place and shared by the board and the manager.",
       "Check owners in at a meeting and show the count of those present, so the quorum is plain to everybody in the room.",
@@ -326,7 +326,7 @@ ${ld}
 <div class="grid g2">${s.meet.map((p) => `<div class="card"><p class="muted">${esc(p)}</p></div>`).join("")}</div></div></section>
 <section class="s alt" id="faq"><div class="wrap"><div class="kicker">Questions</div><h2>Plain answers for ${esc(s.name)}</h2>
 <div class="faq">${s.faq.map(([q, a]) => `<details class="card"><summary>${esc(q)}</summary><p class="muted">${esc(a)}</p></details>`).join("")}</div></div></section>
-<section class="band"><div class="wrap"><h2>Not open to the public yet. <em>Built to help the association.</em></h2><p>Talk to us about a first meeting or election for a ${esc(s.name)} association.</p>
+<section class="band"><div class="wrap"><h2>Not open to the public yet. <em>Built to help the association.</em></h2><p>Talk to us about a first meeting or election for ${/^[AEIOU]/.test(s.name) ? "an" : "a"} ${esc(s.name)} association.</p>
 <a class="tel" href="tel:+919650397480">(+91) 96503 97480</a><br><p><a class="mail" href="mailto:grievance@townhall-records.com">grievance@townhall-records.com</a></p>
 <a class="btn" href="/contact">Talk to us</a></div></section>
 </main>
