@@ -8,6 +8,12 @@ Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry 
 
 ## Unreleased / tests
 
+Added to these notes on 24 Dec 2026 (merged 17 Dec 2026, no version change, deployment unverified):
+
+- PR #35 (5d957104): every outbound e-mail now starts with the Devanagari mark १३९. Test `apps/api/test/mail-139.test.ts`.
+- PR #34 (d8b7ea92): currency separation test, `packages/engine/test/pricing-currency.test.ts`.
+- PR #33 (8c33dbb5): test workflow and no-address test updated after rebuilding the verifier bundle.
+
 Tests only, no version change: the ledger webhook test stamps events from the harness clock instead of the real date (the site-summary test failed from 1 Dec 2026).
 
 ## App 0.4.0 - in-app product (apps/api) - release date: 2026-12-23 (not deployed)
