@@ -24,3 +24,13 @@ describe("terms tick box is hidden by owner order", () => {
     expect(end).toContain("Do not unhide until the owner approves");
   });
 });
+
+describe("messages do not ask for a tick in a hidden box", () => {
+  test("the three terms_required messages", () => {
+    for (const f of ["apps/api/src/handler.ts", "apps/api/public/assets/core.js", "apps/api/public/assets/fixes.js"]) {
+      const lines = readFileSync(f, "utf8").split("\n").filter((l) => l.includes("terms_required") && l.includes(" "));
+      expect(lines.length).toBeGreaterThan(0);
+      for (const l of lines) expect(l).not.toMatch(/read and tick|box is not ticked|Tick .{0,4}I agree/);
+    }
+  });
+});
