@@ -6,6 +6,10 @@ The live version file is `apps/api/public/version.json`. The older in-app releas
 
 Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry here, an updated `version.json` and an updated `KNOWLEDGE-MAP.md`, all in the same pull request.
 
+## Unreleased - CHG-TOWNHALL-20261225-001 (no version change, not deployed)
+
+- The "terms not accepted" messages now ask the person to read and accept the terms, to match the pre-ticked, hidden box (owner order of 10 Dec 2026). The terms record on the server is unchanged.
+
 ## Unreleased / tests
 
 Added to these notes on 24 Dec 2026 (merged 17 Dec 2026, no version change, deployment unverified):

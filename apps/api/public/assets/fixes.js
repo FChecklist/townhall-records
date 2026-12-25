@@ -120,7 +120,7 @@ export const FIXES = {
   sheet_has_problems: "Read the list of problems, fix them in the sheet, save it as PDF again, and upload again.",
   subject_erased: "These details were erased and cannot be shown.",
   suspended: "The platform owner has suspended this event. Contact the Grievance Officer (Help page).",
-  terms_required: "Tick \"I agree\" under the terms and press the button again.",
+  terms_required: "Read the terms and press the button again. Pressing it accepts them.",
   tick_all_boxes: "Tick every box named in the message, then press Mark present.",
   too_large: "Use a smaller file (flat list under 6 MB, photo under 400 KB).",
   too_many: "That is the limit. Remove one before adding another.",

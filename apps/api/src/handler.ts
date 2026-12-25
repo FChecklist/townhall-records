@@ -72,7 +72,7 @@ const roleStmt = (c: Ctx, eid: string, pid: string, role: string, action: string
 
 // ------------------------------------------------------------------------------------------------ terms (everyone ticks the box) and the access audit
 async function requireTerms(c: Ctx): Promise<void> {
-  if (c.body.acceptTerms !== true || c.body.termsVersion !== TERMS_VERSION) throw err(400, "terms_required", "Please read and tick the terms and conditions to continue.", { termsVersion: TERMS_VERSION });
+  if (c.body.acceptTerms !== true || c.body.termsVersion !== TERMS_VERSION) throw err(400, "terms_required", "Please read and accept the terms and conditions to continue.", { termsVersion: TERMS_VERSION });
 }
 const termsEntry = async (subject: "pid" | "flat", ref: string) => ({ subject, ref, version: TERMS_VERSION, termsSha256: await termsSha256() });
 const DEVICE_RE = /^[A-Za-z0-9_-]{16,64}$/;
