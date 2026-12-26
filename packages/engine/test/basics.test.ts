@@ -78,3 +78,13 @@ describe("crypto helpers", () => {
     expect(await sha256Hex("abc")).toBe("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
   });
 });
+
+describe("phone layouts written the US way", () => {
+  test("the scanner catches them", () => {
+    for (const t of ["call (212) 555-0147 today", "call +1 212 555 0147", "call +12125550147", "call 212.555.0147.", "call 1 (212) 555.0147"])
+      expect(scanPublic(t).some((f) => f.kind === "phone")).toBe(true);
+  });
+  test("version numbers, dates and amounts are not phone numbers", () => {
+    for (const t of ["version 1.12.5", "date 26.12.2026", "total 1,000,000.00", "rule (12) 4 of 2026", "address 192.168.100.2000"]) expect(scanPublic(t)).toEqual([]);
+  });
+});

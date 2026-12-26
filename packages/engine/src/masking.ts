@@ -46,6 +46,9 @@ const PHONE_SHAPES: RegExp[] = [
   /(?<!\d)91\d{10}(?!\d)/g, // 919876543210
   /(?<!\d)0\d{10}(?!\d)/g, // 09876543210 (trunk prefix)
   /(?<!\d)\d{10}(?!\d)/g, // 9876543210
+  /(?<![\w])(?:\+?1[\s.-]?)?\(\d{3}\)[\s.-]?\d{3}[\s.-]?\d{4}(?![\w])/g, // (212) 555-0147
+  /(?<![\w])\+1[\s.-]?\d{3}[\s.-]?\d{3}[\s.-]?\d{4}(?![\w])/g, // +1 212 555 0147
+  /(?<![\w.-])\d{3}\.\d{3}\.\d{4}(?![\w-]|\.\d)/g, // 212.555.0147
 ];
 /** Hashes, signatures and ids are long opaque tokens; they can contain runs of digits by chance, so they are not phone numbers. */
 const OPAQUE = /[A-Za-z0-9_-]{14,}/g;
