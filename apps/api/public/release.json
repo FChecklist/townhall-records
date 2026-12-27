@@ -1,9 +1,10 @@
 {
-  "version": "0.4.0",
-  "date": "2026-12-23",
+  "version": "0.4.1",
+  "date": "2026-12-27",
   "name": "Townhall",
   "stage": "not deployed",
   "notes": [
+    { "version": "0.4.1", "date": "2026-12-27", "title": "Payment message", "items": ["After the payment window, a payment that cannot be confirmed now tells the payer one plain sentence."] },
     {
       "version": "0.4.0",
       "date": "2026-12-23",

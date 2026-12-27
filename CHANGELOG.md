@@ -6,6 +6,11 @@ The live version file is `apps/api/public/version.json`. The older in-app releas
 
 Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry here, an updated `version.json` and an updated `KNOWLEDGE-MAP.md`, all in the same pull request.
 
+## [0.4.1] app (apps/api), 27 Dec 2026, not deployed (change CHG-TOWNHALL-20261227-001, proposed)
+
+- After the payment window, a payment that cannot be confirmed now tells the payer one plain sentence.
+- docs/DEPLOY-NOTES.md records which branch the live home site is deployed from.
+
 ## Unreleased - CHG-TOWNHALL-20261225-001 (no version change, not deployed)
 
 - The "terms not accepted" messages now ask the person to read and accept the terms, to match the pre-ticked, hidden box (owner order of 10 Dec 2026). The terms record on the server is unchanged.

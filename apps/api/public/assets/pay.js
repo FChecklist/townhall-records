@@ -9,6 +9,8 @@ const S = { d: null, payer: null, step: 0, justPaid: false, seenMs: 0 };
 
 const reasonWords = (d) => d.purpose === "reschedule" ? t("Postponement fee (moving the meeting again)") : (d.event?.kind === "election" ? t("Event fee for an election") : t("Event fee for a meeting"));
 const maskMail = (e) => { const [a, b = ""] = String(e).split("@"); const [dom, ...rest] = b.split("."); return a.slice(0, 2) + "***@" + dom.slice(0, 1) + "***" + (rest.length ? "." + rest.join(".") : ""); };
+// TWN-05: after the payment window the page says this one sentence and does not offer to pay again.
+const CLAIM = "Your payment could not be confirmed. Please do not pay again. If money was taken, contact support and say which event.";
 const isNet = (e) => e?.code === "offline" || e?.status === 0 || e?.status >= 500;
 let timer = null, alive = 0;
 
@@ -41,6 +43,7 @@ async function load() {
   if (!token) return mount(root, msg("bad", t("This payment link is not complete."), null, t("How to fix: ") + t("Open the whole link you were sent, or ask for a new one.")));
   try { S.d = await get("/api/pay/link/" + token); } catch (e) { return mount(root, h("h2", null, t("We could not open this payment link")), isNet(e) ? msg("warn", t("Not reached yet"), t("Check your connection and try again."), null) : errorBox(e, load), isNet(e) ? h("button", { class: "btn", onclick: load, "data-test": "try-again" }, t("Try again")) : null); }
   await returnFromCheckout();
+  if (S.unconfirmed) { frameOf(S.d, msg("bad", t(CLAIM), null, null)); return startPoll(); }
   if (S.d.paid) return receipt();
   S.step = 0; payerStep();
 }
@@ -49,8 +52,8 @@ async function returnFromCheckout() {
   const q = new URLSearchParams(location.hash.slice(1)); const o = q.get("razorpay_order_id"), p = q.get("razorpay_payment_id"), s = q.get("razorpay_signature");
   if (!o || !p || !s) return;
   try { history.replaceState(null, "", location.pathname); } catch { /* old browser */ }
-  try { const r = await post(`/api/pay/link/${token}/verify`, { razorpay_order_id: o, razorpay_payment_id: p, razorpay_signature: s }); S.d = await get("/api/pay/link/" + token); if (r.paid) S.justPaid = true; }
-  catch (e) { S.verifyError = e; }
+  try { const r = await post(`/api/pay/link/${token}/verify`, { razorpay_order_id: o, razorpay_payment_id: p, razorpay_signature: s }); S.d = await get("/api/pay/link/" + token); if (r.paid) S.justPaid = true; else S.unconfirmed = true; }
+  catch { S.unconfirmed = true; }
 }
 
 function payerStep() {
@@ -68,7 +71,7 @@ function payerStep() {
       catch (e) { mount(slot, isNet(e) ? msg("warn", t("Not sent yet"), t("Your name and e-mail are kept on this screen. Check your connection and press the button again."), null) : errorBox(e, save)); }
     });
   }
-  frameOf(d, S.verifyError ? errorBox(S.verifyError) : null, h("div", { class: "card" }, h("h3", null, t("Step 1: who is paying?")),
+  frameOf(d, h("div", { class: "card" }, h("h3", null, t("Step 1: who is paying?")),
     msg("info", t("Your name and e-mail are stored encrypted."), t("They are used only for your receipt. They are never shown on any public page."), null), field(t("Your name"), name), field(t("Your e-mail"), mail), btn, slot));
   startPoll();
 }

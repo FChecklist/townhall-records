@@ -103,6 +103,8 @@ export const FIXES = {
   past_date: "Choose a date and time in the future.",
   pay_disabled: "Payments are not switched on yet. Try again later.",
   pay_order_failed: "Try again in a minute. You were not charged.",
+  pay_unconfirmed: "Please do not pay again. Contact support and say which event.",
+  pay_verify_failed: "Please do not pay again. Contact support and say which event.",
   pay_unreachable: "Try again in a minute. You were not charged.",
   photo_first: "Take the photo first, then press Mark present.",
   photo_too_big: "Take the photo again at a lower size (under 400 KB).",

@@ -50,14 +50,17 @@ export async function recordAttempt(c: Ctx, a: AttemptIn): Promise<void> {
       a.email ? maskEmail(a.email) : null, a.contact ? maskPhone(a.contact) : null, a.atMs, a.status === "authorized" ? a.atMs : null, a.status === "paid" ? a.atMs : null, a.status === "failed" ? a.atMs : null, a.atMs).run();
 }
 
+/** TWN-05 (0.4.1): the one thing a payer is told when a payment window has finished and the payment cannot be confirmed (the owner's payment sentence; "which game" reads "which event" here). */
+export const PAY_CLAIM = "Your payment could not be confirmed. Please do not pay again. If money was taken, contact support and say which event.";
+
 /** Asks the central service to check what the buyer's checkout returned (signature + what Razorpay really holds). */
 export async function centralVerify(c: Ctx, p: { orderId: string; paymentId: string; signature: string }): Promise<any> {
   if (!centralConfigured(c.env)) throw err(503, "pay_disabled", "Payments are not switched on yet.");
   let r: Response;
   try { r = await fetch(`${base(c.env)}/api/pay/verify`, { method: "POST", headers: siteHeaders(c.env), signal: AbortSignal.timeout(10000), body: JSON.stringify({ site: c.env.PAY_SITE, razorpay_order_id: p.orderId, razorpay_payment_id: p.paymentId, razorpay_signature: p.signature }) }); }
-  catch { throw err(502, "pay_unreachable", "The payment service could not be reached. Your payment is safe; we check again automatically."); }
+  catch { throw err(502, "pay_unconfirmed", PAY_CLAIM); }
   const d: any = await r.json().catch(() => ({}));
-  if (!r.ok) throw err(r.status === 409 ? 409 : 400, "pay_verify_failed", "The payment could not be confirmed (" + String(d.error ?? r.status).slice(0, 80) + ").");
+  if (!r.ok) throw err(r.status === 409 ? 409 : 400, "pay_verify_failed", PAY_CLAIM);
   return d;
 }
 
