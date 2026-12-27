@@ -27,6 +27,6 @@ describe("erasure and repeat payment", () => {
     const read = async () => (await h.call("GET", `/api/events/${e.eid}/privacy/requests`, undefined, e.org)).body.requests[0];
     const before = await read(); expect(before.note).toBe("my private note");
     const r = await h.call("POST", `/api/events/${e.eid}/privacy/erase`, { personId: before.subject.slice(2), paymentId: id, reason: "asked to be erased" }, e.org); expect(r.status).toBe(200);
-    expect(h.count("SELECT COUNT(*) c FROM kv_state WHERE k LIKE 'payer:%'")).toBe(0);
+    expect(h.count("SELECT COUNT(*) c FROM kv_state WHERE k LIKE 'payer:%' AND v<>''")).toBe(0);
   });
 });

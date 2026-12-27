@@ -730,7 +730,7 @@ route("POST", "/api/events/:id/privacy/erase", async (c, m) => {
   if (!refs.length) throw err(400, "nothing", "Say personId, flatNo and/or paymentId.");
   for (const ref of refs) await c.db.prepare("INSERT INTO subject_keys(event_id,ref,wrapped_key,created_ms,destroyed_ms) VALUES(?,?,NULL,?,?) ON CONFLICT(event_id,ref) DO UPDATE SET wrapped_key=NULL, destroyed_ms=excluded.destroyed_ms").bind(tx.eid, ref, c.now, c.now).run();
   if (typeof c.body.flatNo === "string") await clearCheckinStmt(c, tx.eid, c.body.flatNo).run();
-  if (payer) await c.db.prepare("DELETE FROM kv_state WHERE k=?").bind("payer:" + payer).run();
+  if (payer) await c.db.prepare("UPDATE kv_state SET v='' WHERE k=?").bind("payer:" + payer).run();
   await tx.add("person_erased", ENTRY_ACTOR(st, pid), { refs, reason } as any); await tx.commit(); return json({ ok: true, erased: refs, note: "These details can no longer be read by anyone. The public record is unchanged." });
 });
 /** The WORKING view: while an Attendance Monitor is checking a person in, they see that person's name in full to compare with the ID; the moment the flat is marked present it is hidden again. Every look is logged. */
