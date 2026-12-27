@@ -6,6 +6,10 @@ The live version file is `apps/api/public/version.json`. The older in-app releas
 
 Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry here, an updated `version.json` and an updated `KNOWLEDGE-MAP.md`, all in the same pull request.
 
+## Unreleased - CHG-TOWNHALL-20261227-003 (no version change, not deployed)
+
+- No hidden tick box (owner order of 27 Dec 2026, replacing the order of 10 Dec 2026). Team first sign-in has no tick box: the terms are on screen and the button says "I agree. Sign me in". The "Recreate this event" screen shows the "I agree to the terms" box, unticked, and it must be ticked. No new wording.
+
 ## Unreleased - CHG-TOWNHALL-20261227-002 (no version change, not deployed)
 
 - Erasing a person also clears the name and e-mail they typed as a payer (matched by e-mail; a payment id still works), and sign-in lookup no longer finds an erased person. Erasing a flat, or destroying an event's private key, also clears the name and mobile traces typed at check-in.
