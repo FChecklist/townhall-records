@@ -1,10 +1,11 @@
 {
   "product": "Townhall Records (Meetings and Elections for AOA, RWA and HOA societies)",
-  "version": "0.4.0",
-  "releasedAt": "2026-12-23",
-  "releasedAtIST": "2026-12-23 IST (build date; not deployed; deploy date set when deployed)",
+  "version": "0.4.1",
+  "releasedAt": "2026-12-27",
+  "releasedAtIST": "2026-12-27 IST (build date; not deployed; deploy date set when deployed)",
   "commit": "unverified until merge",
   "changes": [
+    { "version": "0.4.1", "releasedAt": "2026-12-27", "notes": "After the payment window, a payment that cannot be confirmed now tells the payer one plain sentence." },
     {
       "version": "0.4.0",
       "releasedAt": "2026-12-23",

@@ -322,7 +322,7 @@ route("POST", "/api/auth/lookup", async (c) => {
   await rateLimit(c, "auth-ip", c.ip, 20, 600); await rateLimit(c, "auth-event", eid, 60, 600); await rateLimit(c, "auth-lookup", await pepperHash(c.env, "lk", eid + em), 5, 600);
   await checkTurnstile(c, c.body.turnstile);
   const idx = await pepperHash(c.env, "email:" + eid, em);
-  const row = await c.db.prepare("SELECT person_id FROM private_contacts WHERE event_id=? AND email_idx=? ORDER BY created_ms LIMIT 1").bind(eid, idx).first<{ person_id: string }>();
+  const row = await c.db.prepare("SELECT person_id FROM private_contacts p WHERE event_id=? AND email_idx=? AND NOT EXISTS (SELECT 1 FROM subject_keys s WHERE s.event_id=p.event_id AND s.ref='p:'||p.person_id AND s.wrapped_key IS NULL) ORDER BY created_ms LIMIT 1").bind(eid, idx).first<{ person_id: string }>();
   if (row) { const tx = await Tx.load(c, eid).catch(() => null); if (tx) await issueLogin(c, eid, row.person_id, em, (await tx.st()).created?.society.name ?? "your society"); }
   return json({ sent: true });
 });
@@ -575,6 +575,21 @@ async function createPayment(c: Ctx, tx: Tx, st: EventState, pid: string, purpos
   await tx.add("payment_state", ENTRY_ACTOR(st, pid), { paymentId, state: "created", amountMinor, currency, mode, purpose, txnId: o.txnId, orderId: o.orderId } as any, (seq) => [c.db.prepare("INSERT INTO payments(payment_id,event_id,state,mode,order_id,amount_minor,currency,ref,log_seq,at_ms,txn_id) VALUES(?,?,'created',?,?,?,?,?,?,?,?)").bind(paymentId, tx.eid, mode, o.orderId, amountMinor, currency, purpose, seq, c.now, o.txnId)]);
   await tx.commit(); return { paymentId, orderId: o.orderId, keyId: o.keyId, txnId: o.txnId, mode };
 }
+/** The open payment of the event fee, opening one only if there is none. A short lock (30 s at most) stops two requests at the same moment from opening two orders. */
+async function openEventPayment(c: Ctx, eid: string, pid: string): Promise<{ paymentId: string; orderId: string | null; keyId: string | null; txnId: string | null; mode: string; price: ReturnType<typeof priceFor> }> {
+  const lock = "paylock:" + eid;
+  const got = await c.db.prepare("INSERT INTO kv_state(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v WHERE CAST(kv_state.v AS INTEGER) < ? RETURNING k").bind(lock, String(c.now), c.now - 30_000).first();
+  if (!got) throw err(409, "busy", "Someone else changed this at the same moment. Please try again.");
+  try {
+    const tx = await Tx.load(c, eid); const st = await tx.st(); // loaded after the lock, so another request's new payment is seen
+    if (st.paid) throw err(409, "already_paid", "This event is already paid.");
+    const price = priceFor(st.created!.kind, st.created!.country);
+    const open = st.payments.find((x) => x.state === "created" && x.purpose === "event" && x.amountMinor === price.amountMinor && x.currency === price.currency && x.mode === payModeFor(c));
+    if (!open) return { ...(await createPayment(c, tx, st, pid, "event", price.amountMinor, price.currency)), price };
+    const row = await c.db.prepare("SELECT order_id, txn_id FROM payments WHERE payment_id=? AND state='created'").bind(open.paymentId).first<{ order_id: string | null; txn_id: string | null }>();
+    return { paymentId: open.paymentId, orderId: row?.order_id ?? null, keyId: null, txnId: row?.txn_id ?? null, mode: open.mode, price };
+  } finally { await c.db.prepare("UPDATE kv_state SET v='0' WHERE k=?").bind(lock).run(); }
+}
 const payTokenFor = async (c: Ctx, paymentId: string) => paymentId + "." + (await pepperHash(c.env, "paylink", paymentId)).slice(0, 20);
 const payPathFor = async (c: Ctx, paymentId: string) => "/pay/" + (await payTokenFor(c, paymentId));
 async function payByToken(c: Ctx, token: string) {
@@ -584,12 +599,8 @@ async function payByToken(c: Ctx, token: string) {
   return { paymentId, eventId: row.event_id, orderId: row.order_id, st, pay, paid: st.payments.some((p) => p.paymentId === paymentId && p.state === "paid") };
 }
 route("POST", "/api/events/:id/pay-link", async (c, m) => {
-  const { tx, pid } = await staff(c, m[1]!, "edit_setup"); const st = await tx.st();
-  if (st.paid) throw err(409, "already_paid", "This event is already paid.");
-  const existing = st.payments.find((p) => p.state === "created" && p.purpose === "event" && !st.payments.some((q) => q.paymentId === p.paymentId && q.state === "paid"));
-  let paymentId = existing?.paymentId; const price = priceFor(st.created!.kind, st.created!.country);
-  if (!paymentId) paymentId = (await createPayment(c, tx, st, pid, "event", price.amountMinor, price.currency)).paymentId;
-  return json({ paymentId, payPath: await payPathFor(c, paymentId), amountMinor: price.amountMinor, currency: price.currency, price: formatPrice(price), note: "Send this link to anyone. They can pay without signing in." }, 201);
+  const { tx, pid } = await staff(c, m[1]!, "edit_setup"); const p = await openEventPayment(c, tx.eid, pid);
+  return json({ paymentId: p.paymentId, payPath: await payPathFor(c, p.paymentId), amountMinor: p.price.amountMinor, currency: p.price.currency, price: formatPrice(p.price), note: "Send this link to anyone. They can pay without signing in." }, 201);
 });
 route("GET", "/api/pay/link/:token", async (c, m) => {
   const p = await payByToken(c, m[1]!); const cr = p.st.created!;
@@ -678,8 +689,9 @@ route("GET", "/api/events/:id/privacy/export/:pid", async (c, m) => {
 async function fileRequest(c: Ctx, eid: string, channel: string, subjectRef: string | null, type: string, detail: Record<string, unknown>) {
   if (!SUBJECT_TYPES.includes(type)) throw err(400, "bad_type", "type must be access, correct, erase, withdraw or grievance.");
   const tx = await Tx.load(c, eid); const st = await tx.st(); const id = newId("pr_", 8);
-  let own: Bytes | null = null; // falls back to the event key: a person already erased may still file a request
-  if (subjectRef) { try { own = await subjectKey(c, eid, subjectRef, true); } catch (e) { if (!(e instanceof ApiError && e.status === 410)) throw e; } }
+  let own: Bytes | null = null;
+  // An erased person, or anyone living in an erased flat later, may still file: that request gets a key of its own, which a later erasure destroys too.
+  if (subjectRef) { try { own = await subjectKey(c, eid, subjectRef, true); } catch (e) { if (!(e instanceof ApiError && e.status === 410)) throw e; own = await subjectKey(c, eid, "req:" + id, true); } }
   const ct = await aesEncrypt(own ?? (await eventKey(c, eid)), JSON.stringify(detail), eid + "|privacy|" + id);
   await tx.add("privacy_request", { system: true }, { requestId: id, type, channel } as any, (seq) => [c.db.prepare("INSERT INTO privacy_requests(id,event_id,type,channel,subject_ref,ct,at_ms,log_seq) VALUES(?,?,?,?,?,?,?,?)").bind(id, eid, type, channel, subjectRef, ct, c.now, seq)]);
   await tx.commit(); return id;
@@ -696,12 +708,12 @@ route("POST", "/api/events/:id/privacy/contact", async (c, m) => {
   const detail = { name: str(c.body.name, "name", 2, 80), email: emailOf(c.body.email), note: str(c.body.note, "note", 3, 1000) };
   const id = await fileRequest(c, m[1]!, "public_form", null, String(c.body.type ?? ""), detail); return json({ requestId: id, message: "Received. The Organizer will reply to the e-mail you gave." }, 201);
 });
-/** Own key first; rows written before this change (and public-form rows) use the event key. */
+/** The request's own key if it has one, else the subject's key; rows written before this change (and public-form rows) use the event key. */
 async function openRequest(c: Ctx, eid: string, evKey: Bytes, r: { id: string; subject_ref: string | null; ct: string }): Promise<Record<string, unknown>> {
   const aad = eid + "|privacy|" + r.id;
   if (r.subject_ref) {
     let own: Bytes | null = null;
-    try { own = await subjectKey(c, eid, r.subject_ref, false, evKey); } catch { return { erased: true }; }
+    try { own = (await subjectKey(c, eid, "req:" + r.id, false, evKey)) ?? (await subjectKey(c, eid, r.subject_ref, false, evKey)); } catch { return { erased: true }; }
     if (own) { try { return JSON.parse(await aesDecrypt(own, r.ct, aad)); } catch { /* written under the event key */ } }
   }
   try { return JSON.parse(await aesDecrypt(evKey, r.ct, aad)); } catch { return { erased: true }; }
@@ -720,17 +732,36 @@ route("POST", "/api/events/:id/privacy/requests/:rid/resolve", async (c, m) => {
 });
 /** The name and mobile traces typed at check-in are working data: erasure clears them (the record tables keep only ciphertext). */
 const clearCheckinStmt = (c: Ctx, eid: string, flatNo: string | null) => c.db.prepare("UPDATE handshakes SET attendee_name='', mobile_masked=NULL, mobile_fp=NULL WHERE event_id=?" + (flatNo === null ? "" : " AND flat_no=?")).bind(...(flatNo === null ? [eid] : [eid, flatNo]));
+/** The payments of this event whose payer typed the same e-mail as this person. */
+async function paymentsPaidBy(c: Ctx, eid: string, st: EventState, personId: string): Promise<string[]> {
+  const r = await c.db.prepare("SELECT ct FROM private_contacts WHERE person_id=? AND event_id=?").bind(personId, eid).first<{ ct: string }>();
+  const email = r ? (await openContact(c, eid, personId, r.ct))?.email.toLowerCase() : "";
+  if (!email) return [];
+  const out: string[] = [];
+  for (const id of new Set(st.payments.map((p) => p.paymentId))) {
+    const v = await kvGet(c, "payer:" + id); if (!v) continue;
+    let who: { email: string };
+    try { who = JSON.parse(await aesDecrypt(await eventKey(c, eid), v, eid + "|payer|" + id)); } catch { continue; } // unreadable: nothing to match
+    if (who.email.toLowerCase() === email) out.push(id);
+  }
+  return out;
+}
 /** Erase ONE person (their contact) and/or ONE flat's attendee data (photos and the name written at check-in). Organizer only; also after the event is over. The public record is unchanged. */
 route("POST", "/api/events/:id/privacy/erase", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "erase_data"); const st = await tx.st(); const reason = str(c.body.reason, "reason", 5, 300); const refs: string[] = [];
   if (typeof c.body.personId === "string") { if (!(await c.db.prepare("SELECT 1 x FROM people WHERE id=? AND event_id=?").bind(c.body.personId, tx.eid).first())) throw err(404, "no_person", "No such person."); refs.push("p:" + c.body.personId); }
   if (typeof c.body.flatNo === "string") refs.push("f:" + c.body.flatNo);
   const payer = typeof c.body.paymentId === "string" ? c.body.paymentId : null; // the person who paid through a payment link
-  if (payer) { if (!st.payments.some((p) => p.paymentId === payer)) throw err(404, "no_payment", "No such payment."); refs.push("pay:" + payer); }
+  if (payer && !st.payments.some((p) => p.paymentId === payer)) throw err(404, "no_payment", "No such payment.");
+  const payers = new Set<string>(payer ? [payer] : []);
+  // Read before any key is destroyed: the person's e-mail finds the payment-link details they typed as a payer.
+  if (typeof c.body.personId === "string") for (const id of await paymentsPaidBy(c, tx.eid, st, c.body.personId)) payers.add(id);
+  for (const id of payers) refs.push("pay:" + id);
   if (!refs.length) throw err(400, "nothing", "Say personId, flatNo and/or paymentId.");
   for (const ref of refs) await c.db.prepare("INSERT INTO subject_keys(event_id,ref,wrapped_key,created_ms,destroyed_ms) VALUES(?,?,NULL,?,?) ON CONFLICT(event_id,ref) DO UPDATE SET wrapped_key=NULL, destroyed_ms=excluded.destroyed_ms").bind(tx.eid, ref, c.now, c.now).run();
   if (typeof c.body.flatNo === "string") await clearCheckinStmt(c, tx.eid, c.body.flatNo).run();
-  if (payer) await c.db.prepare("UPDATE kv_state SET v='' WHERE k=?").bind("payer:" + payer).run();
+  for (const ref of refs) await c.db.prepare("UPDATE subject_keys SET wrapped_key=NULL, destroyed_ms=? WHERE event_id=? AND ref IN (SELECT 'req:'||id FROM privacy_requests WHERE event_id=? AND subject_ref=?)").bind(c.now, tx.eid, tx.eid, ref).run();
+  for (const id of payers) await c.db.batch([c.db.prepare("UPDATE kv_state SET v='' WHERE k=?").bind("payer:" + id), c.db.prepare("UPDATE payment_attempt SET payer_email_masked=NULL, payer_phone_masked=NULL WHERE payment_id=?").bind(id)]);
   await tx.add("person_erased", ENTRY_ACTOR(st, pid), { refs, reason } as any); await tx.commit(); return json({ ok: true, erased: refs, note: "These details can no longer be read by anyone. The public record is unchanged." });
 });
 /** The WORKING view: while an Attendance Monitor is checking a person in, they see that person's name in full to compare with the ID; the moment the flat is marked present it is hidden again. Every look is logged. */
@@ -935,12 +966,8 @@ route("POST", "/api/events/:id/pay", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "pay"); const st = await tx.st();
   if (!testModeOn(c) && !centralConfigured(c.env)) throw err(503, "pay_disabled", "Payments are not switched on yet.");
   if (st.paid) throw err(409, "already_paid", "This event is already paid.");
-  const price = priceFor(st.created!.kind, st.created!.country);
-  // Asking to pay twice must not open a second order: hand back the open one (its pay page does the checkout).
-  const open = st.payments.find((x) => x.state === "created" && x.purpose === "event" && x.amountMinor === price.amountMinor && x.currency === price.currency && x.mode === payModeFor(c));
-  const row = open ? await c.db.prepare("SELECT order_id, txn_id FROM payments WHERE payment_id=? AND state='created'").bind(open.paymentId).first<{ order_id: string | null; txn_id: string | null }>() : null;
-  const p = open ? { paymentId: open.paymentId, orderId: row?.order_id ?? null, keyId: null, txnId: row?.txn_id ?? null, mode: open.mode } : await createPayment(c, tx, st, pid, "event", price.amountMinor, price.currency);
-  return json({ paymentId: p.paymentId, amountMinor: price.amountMinor, currency: price.currency, price: formatPrice(price), mode: p.mode, orderId: p.orderId, keyId: p.keyId, txnId: p.txnId, payPath: await payPathFor(c, p.paymentId) }, 201);
+  const p = await openEventPayment(c, tx.eid, pid);
+  return json({ paymentId: p.paymentId, amountMinor: p.price.amountMinor, currency: p.price.currency, price: formatPrice(p.price), mode: p.mode, orderId: p.orderId, keyId: p.keyId, txnId: p.txnId, payPath: await payPathFor(c, p.paymentId) }, 201);
 });
 // requireTest: the test routes (test-confirm, pay-link test-pay, the test webhook branch) may only complete a payment whose
 // recorded mode is "test" AND that holds no central-service order. A payment created before the mode rule existed can
@@ -951,7 +978,8 @@ async function createdRows(c: Ctx, paymentId: string): Promise<{ n: number; cent
   const r = await c.db.prepare("SELECT COUNT(*) AS n, COALESCE(SUM(CASE WHEN order_id IS NOT NULL THEN 1 ELSE 0 END), 0) AS central FROM payments WHERE payment_id=? AND state='created'").bind(paymentId).first<{ n: number; central: number }>();
   return { n: r?.n ?? 0, central: r?.central ?? 0 };
 }
-async function markPaid(c: Ctx, eid: string, paymentId: string, via: string, requireTest = false): Promise<void> {
+/** "already_paid": the event fee was already paid through another payment, so this one is left unmarked (its attempt stays in ledger C for the owner to refund). */
+async function markPaid(c: Ctx, eid: string, paymentId: string, via: string, requireTest = false): Promise<"already_paid" | void> {
   const tx = await Tx.load(c, eid); const st = await tx.st();
   const created = st.payments.find((p) => p.paymentId === paymentId && p.state === "created"); if (!created) throw err(404, "no_payment", "No such payment.");
   if (requireTest) {
@@ -960,6 +988,7 @@ async function markPaid(c: Ctx, eid: string, paymentId: string, via: string, req
     if (created.mode !== "test" || rows.n === 0 || rows.central > 0) throw err(404, "no_payment", "No such payment."); // a test route never completes a live payment (same answer as "no such payment")
   }
   if (st.payments.some((p) => p.paymentId === paymentId && p.state === "paid")) return; // idempotent
+  if (created.purpose === "event" && st.paid) return "already_paid";
   await tx.add("payment_state", { system: true }, { paymentId, state: "paid", amountMinor: created.amountMinor, currency: created.currency, mode: created.mode, purpose: created.purpose }, (seq) => [c.db.prepare("INSERT INTO payments(payment_id,event_id,state,mode,order_id,amount_minor,currency,ref,log_seq,at_ms) VALUES(?,?,'paid',?,NULL,?,?,?,?,?)").bind(paymentId, eid, created.mode, created.amountMinor, created.currency, via, seq, c.now)]);
   await tx.commit();
   if (created.purpose === "reschedule") { // the postponement the payment was waiting for takes effect now
@@ -974,7 +1003,7 @@ route("POST", "/api/pay/test-confirm", async (c) => {
 });
 route("POST", "/api/pay/webhook", async (c) => {
   if (c.req.headers.get("x-razorpay-signature")) { // a delivery forwarded by IT Services (Razorpay's own signature over the raw body)
-    const r = await handleRazorpayWebhook(c, String((c.body as any).__raw ?? JSON.stringify(c.body)), async (eid, pid2, via) => { c.eventId = eid; await markPaid(c, eid, pid2, via); }); return json({ ok: true, result: r.result });
+    const r = await handleRazorpayWebhook(c, String((c.body as any).__raw ?? JSON.stringify(c.body)), async (eid, pid2, via) => { c.eventId = eid; return markPaid(c, eid, pid2, via); }); return json({ ok: true, result: r.result });
   }
   const sig = c.req.headers.get("x-signature") ?? ""; const secret = c.env.PAY_WEBHOOK_SECRET;
   if (!secret || !testModeOn(c)) throw err(404, "not_found", "Not found.");

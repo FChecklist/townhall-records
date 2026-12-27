@@ -50,14 +50,17 @@ export async function recordAttempt(c: Ctx, a: AttemptIn): Promise<void> {
       a.email ? maskEmail(a.email) : null, a.contact ? maskPhone(a.contact) : null, a.atMs, a.status === "authorized" ? a.atMs : null, a.status === "paid" ? a.atMs : null, a.status === "failed" ? a.atMs : null, a.atMs).run();
 }
 
+/** TWN-05 (0.4.1): the one thing a payer is told when a payment window has finished and the payment cannot be confirmed (the owner's payment sentence; "which game" reads "which event" here). */
+export const PAY_CLAIM = "Your payment could not be confirmed. Please do not pay again. If money was taken, contact support and say which event.";
+
 /** Asks the central service to check what the buyer's checkout returned (signature + what Razorpay really holds). */
 export async function centralVerify(c: Ctx, p: { orderId: string; paymentId: string; signature: string }): Promise<any> {
   if (!centralConfigured(c.env)) throw err(503, "pay_disabled", "Payments are not switched on yet.");
   let r: Response;
   try { r = await fetch(`${base(c.env)}/api/pay/verify`, { method: "POST", headers: siteHeaders(c.env), signal: AbortSignal.timeout(10000), body: JSON.stringify({ site: c.env.PAY_SITE, razorpay_order_id: p.orderId, razorpay_payment_id: p.paymentId, razorpay_signature: p.signature }) }); }
-  catch { throw err(502, "pay_unreachable", "The payment service could not be reached. Your payment is safe; we check again automatically."); }
+  catch { throw err(502, "pay_unconfirmed", PAY_CLAIM); }
   const d: any = await r.json().catch(() => ({}));
-  if (!r.ok) throw err(r.status === 409 ? 409 : 400, "pay_verify_failed", "The payment could not be confirmed (" + String(d.error ?? r.status).slice(0, 80) + ").");
+  if (!r.ok) throw err(r.status === 409 ? 409 : 400, "pay_verify_failed", PAY_CLAIM);
   return d;
 }
 
@@ -65,7 +68,7 @@ const hmacHex = async (secret: string, data: string) => { const k = await crypto
 const same = (a: string, b: string) => { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; };
 export { hmacHex, same };
 
-export type PaidHook = (eventId: string, paymentId: string, via: string) => Promise<void>;
+export type PaidHook = (eventId: string, paymentId: string, via: string) => Promise<"already_paid" | void>;
 /** A delivery forwarded by the central service. Returns the answer text. Never throws for a delivery it understood (Razorpay would retry for ever); throws 401 for a bad signature. */
 export async function handleRazorpayWebhook(c: Ctx, raw: string, markPaid: PaidHook): Promise<{ result: string }> {
   const secret = c.env.RAZORPAY_WEBHOOK_SECRET; const sig = c.req.headers.get("x-razorpay-signature") ?? ""; const evId = c.req.headers.get("x-razorpay-event-id");
@@ -81,7 +84,11 @@ export async function handleRazorpayWebhook(c: Ctx, raw: string, markPaid: PaidH
     else {
       const status = pay.status === "captured" ? "paid" : pay.status === "authorized" ? "authorized" : pay.status === "failed" ? "failed" : pay.status === "refunded" ? "refunded" : "created";
       await recordAttempt(c, attemptOf(pay, ours, status, at));
-      if (status === "paid") { if (Number(pay.amount) === ours.amount_minor && String(pay.currency) === ours.currency) { await markPaid(ours.event_id, ours.payment_id, "webhook"); result = "paid"; } else result = "amount mismatch: not marked paid"; }
+      if (status === "paid") { if (Number(pay.amount) === ours.amount_minor && String(pay.currency) === ours.currency) {
+        const done = await markPaid(ours.event_id, ours.payment_id, "webhook");
+        const captures = await c.db.prepare("SELECT COUNT(*) n FROM payment_attempt WHERE payment_id=? AND status='paid'").bind(ours.payment_id).first<{ n: number }>();
+        result = done === "already_paid" || (captures?.n ?? 0) > 1 ? "second payment: not marked again, refund to review" : "paid";
+      } else result = "amount mismatch: not marked paid"; }
       else result = status;
     }
   } else if (ref && /^refund\.(created|processed|failed)$/.test(name)) {
