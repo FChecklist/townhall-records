@@ -1349,7 +1349,9 @@ route("GET", "/api/events/:id/points/:pid/paper/preview", async (c, m) => {
 route("POST", "/api/events/:id/points/:pid/paper/void", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "issue_voter_code"); const { st } = await paperPoint(c, tx, m[2]!, true);
   const tk = await parsePaperToken(c.env.PEPPER, tx.eid, m[2]!, c.body.token); if (!tk.ok) throw err(400, "bad_token", "This QR code is not a ballot paper of this vote.");
-  const flatNo = str(c.body.flatNo, "flatNo", 1, 24); if (!st.ledger.get(m[2]!)?.has(flatNo)) throw err(409, "no_paper_for_flat", "That flat was not given a paper ballot.");
+  const flatNo = str(c.body.flatNo, "flatNo", 1, 24); // Only a flat whose entry is a PAPER ballot may hand one back; a flat recorded any other way must never gain a second ballot.
+  const given = await c.db.prepare("SELECT channel FROM voter_ledger WHERE event_id=? AND point_id=? AND flat_no=?").bind(tx.eid, m[2]!, flatNo).first<{ channel: string }>();
+  if (given?.channel !== "paper") throw err(409, "no_paper_for_flat", "That flat was not given a paper ballot.");
   if (await c.db.prepare("SELECT 1 x FROM paper_marks WHERE serial=?").bind(tk.serial).first()) throw err(409, "already_handled", "This paper was already counted or voided.");
   await tx.add("paper_voided", ENTRY_ACTOR(st, pid), { pointId: m[2]!, flatNo, serialDigest: await sha256Hex(tk.serial) });
   await tx.commit([c.db.prepare("INSERT INTO paper_marks(event_id,point_id,serial,kind,reason,image_sha256,by_pid,at_ms) VALUES(?,?,?,'voided',?,NULL,?,?)").bind(tx.eid, m[2]!, tk.serial, optStr(c.body.reason, "reason", 200) || "spoiled", pid, c.now),
