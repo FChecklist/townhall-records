@@ -36,7 +36,7 @@ describe("erasure and repeat payment", () => {
     await e.ok(h.call("POST", "/api/privacy/request", { type: "access", note: "before" }, e.org));
     await erase();
     await e.ok(h.call("POST", "/api/privacy/request", { type: "grievance", note: "after" }, e.org));
-    expect(await notes()).toEqual(["erased", "after"]);
+    expect((await notes()).sort()).toEqual(["after", "erased"]); // both can share one timestamp, so order is not asserted
     await erase();
     expect(await notes()).toEqual(["erased", "erased"]);
   });
