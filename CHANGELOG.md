@@ -6,6 +6,10 @@ The live version file is `apps/api/public/version.json`. The older in-app releas
 
 Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry here, an updated `version.json` and an updated `KNOWLEDGE-MAP.md`, all in the same pull request.
 
+## Unreleased - CHG-TOWNHALL-20261227-003 (no version change, not deployed)
+
+- No hidden tick box (owner order of 27 Dec 2026, replacing the order of 10 Dec 2026). Team first sign-in has no tick box: the terms are on screen and the button says "I agree. Sign me in". The "Recreate this event" screen shows the "I agree to the terms" box, unticked, and it must be ticked. No new wording.
+
 ## [0.4.1] app (apps/api), 27 Dec 2026, not deployed (change CHG-TOWNHALL-20261227-001, proposed)
 
 - After the payment window, a payment that cannot be confirmed now tells the payer one plain sentence.
