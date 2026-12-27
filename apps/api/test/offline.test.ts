@@ -135,6 +135,16 @@ async function scanPaper(h: H, e: Ev, paper: { token: string; layout: PaperLayou
   h.device = OFFICER_DEV; return { read, res: await h.call("POST", `/api/events/${e.eid}/points/${e.pointId}/paper/scan`, { token: paper.token, marks, imageSha256: imageSha }, e.off.token) };
 }
 describe("printed ballot papers with unique QR codes", () => {
+  test("handing a paper back is refused for a flat that voted online, so it cannot vote twice", async () => {
+    const h = await H.make(); const e = await liveEvent(h, { mode: "either", flats: 3 }); const id = await e.ids();
+    const first = await checkIn(h, e, "A-101", VOTER_DEV); await checkIn(h, e, "A-102", VOTER_DEV + 1);
+    h.device = OFFICER_DEV; await ok(h.call("POST", `/api/events/${e.eid}/points/${e.pointId}/open`, { minutes: 30 }, e.org));
+    h.device = VOTER_DEV; await ok(h.call("POST", "/api/vote/cast", { pointId: e.pointId, choices: [id.Asha!] }, first.token));
+    h.device = OFFICER_DEV; const other = (await ok(h.call("POST", `/api/events/${e.eid}/points/${e.pointId}/paper`, { flatNo: "A-102" }, e.off.token))).body;
+    const res = await h.call("POST", `/api/events/${e.eid}/points/${e.pointId}/paper/void`, { token: other.token, flatNo: "A-101" }, e.off.token);
+    expect(res.body.error).toBe("no_paper_for_flat");
+    expect((await h.call("POST", `/api/events/${e.eid}/points/${e.pointId}/paper`, { flatNo: "A-101" }, e.off.token)).body.error).toBe("already_voted");
+  });
   test("issue a paper, the voter ticks it, the officer photographs it, the system reads the ticks and counts: ticked = yes, empty = no; results match", async () => {
     const h = await H.make(); const e = await liveEvent(h, { mode: "printed", flats: 6 }); const id = await e.ids();
     for (let i = 0; i < 6; i++) await checkIn(h, e, `A-${101 + i}`, VOTER_DEV + i);
