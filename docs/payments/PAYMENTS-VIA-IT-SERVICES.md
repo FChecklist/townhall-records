@@ -9,7 +9,7 @@ Spec of the three ledgers: `C:\ct\ct\PAYMENT_LEDGER_ABC_SPEC_2026-10-13.md`. Cen
 | B | the central ledger | IT Services (Cloudflare D1) | order, verify, forwarded webhook, site-summary |
 | C | this product's own ledger | this product's D1 | `payments` (+ `txn_id`), `payment_attempt`, `payment_refund`, `webhook_log`, `GET /api/owner/ledger` |
 
-Ledger path of every line: `razorpay / IT Services / <this product's host> / sales / <meeting | election | reschedule_meeting | reschedule_election>`.
+Ledger path of every line: `razorpay / IT Services / <this product's host> / sales / <event | reschedule>` (the label the owner ledger writes; the order plan is `meeting`, `election`, `reschedule_meeting` or `reschedule_election`).
 `txn_id = TWN-<our payment id>` is made by the central service and stored in A (order notes), B and C. One payment can have several attempts (failed, then paid); money-in exists only for the captured attempt.
 
 ## What the code does (apps/api/src/payments.ts, covered by apps/api/test/ledger.test.ts, 10 tests)

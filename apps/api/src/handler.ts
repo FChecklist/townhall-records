@@ -10,7 +10,7 @@ import {
   sealReport, setOption, validateBallot, validateParam, verifyPasscode, LOGIN_TTL_MS, sha256Hex, type EnginePack, type EventState, type PointDef, type RuleSet, type Json, type Role,
 } from "../../../packages/engine/src";
 import { agendaPayload, openPointPayload, receiptOf, resultPayload, sealBoxPayload, type BoxBallot } from "../../../packages/engine/src/commands";
-import { centralConfigured, centralOrder, centralVerify, handleRazorpayWebhook, ownerLedger, pushSiteSummary, recordAttempt, hmacHex as payHmac, same as paySame } from "./payments";
+import { centralConfigured, centralOrder, PAY_CLAIM, centralVerify, handleRazorpayWebhook, ownerLedger, pushSiteSummary, recordAttempt, hmacHex as payHmac, same as paySame } from "./payments";
 import {
   ApiError, D1PasscodeStore, Tx, actorOf, checkTurnstile, createSession, err, int, json, loadEntries, mailLimit, mailQuotaLeft, mailsToday, newId, optStr, pepperHash, publicKey, rateLimit, readBody, requireSession,
   sendMail, str, email as emailOf, testModeOn, type Ctx, type D1Stmt, type Env,
@@ -781,6 +781,8 @@ route("POST", "/api/pay/link/:token/verify", async (c, m) => {
   const row = await c.db.prepare("SELECT order_id, txn_id FROM payments WHERE payment_id=? AND state='created'").bind(p.paymentId).first<{ order_id: string | null; txn_id: string | null }>();
   if (!row?.order_id || row.order_id !== oid) throw err(409, "wrong_order", "That payment belongs to a different order.");
   c.eventId = p.eventId; const d = await centralVerify(c, { orderId: oid, paymentId: pid2, signature: sig });
+  // If the central answer states an amount or currency, it must be this payment's own before anything is marked paid.
+  if ((d.amount_minor !== undefined && Number(d.amount_minor) !== p.pay.amountMinor) || (d.currency !== undefined && String(d.currency) !== p.pay.currency)) throw err(409, "pay_verify_failed", PAY_CLAIM);
   await recordAttempt(c, { rzpPaymentId: pid2, rzpOrderId: oid, paymentId: p.paymentId, eventId: p.eventId, txnId: d.txn_id ?? row.txn_id, status: d.paid ? "paid" : d.status === "failed" ? "failed" : d.status === "authorized" ? "authorized" : "created", amountMinor: p.pay.amountMinor, currency: p.pay.currency, method: d.method ?? null, feeMinor: typeof d.fee_minor === "number" ? d.fee_minor : null, taxMinor: typeof d.tax_minor === "number" ? d.tax_minor : null, email: d.payer_email ?? null, atMs: c.now });
   if (d.paid) await markPaid(c, p.eventId, p.paymentId, "central-verify");
   return json({ paid: !!d.paid, status: d.status ?? null, txnId: d.txn_id ?? row.txn_id });
@@ -1142,7 +1144,7 @@ route("POST", "/api/events/:id/close", async (c, m) => {
 });
 /** The scheduler (every minute) closes live events whose scheduled end has passed and publishes their reports: the report is out within about a minute of the end, well inside 120 seconds. */
 route("POST", "/api/internal/tick", async (c) => {
-  if (!c.env.INTERNAL_SECRET || c.req.headers.get("x-internal-secret") !== c.env.INTERNAL_SECRET) throw err(404, "not_found", "Not found.");
+  if (!c.env.INTERNAL_SECRET || !paySame(c.req.headers.get("x-internal-secret") ?? "", c.env.INTERNAL_SECRET)) throw err(404, "not_found", "Not found.");
   const live = (await c.db.prepare("SELECT event_id FROM event_status s WHERE id=(SELECT MAX(id) FROM event_status WHERE event_id=s.event_id) AND status='live'").all<{ event_id: string }>()).results;
   const closed: string[] = [];
   for (const r of live) {
@@ -1160,6 +1162,8 @@ route("POST", "/api/internal/tick", async (c) => {
     c.eventId = r.event_id; await tx.add("key_destroyed", { system: true }, { auto: true, reason: `retention period of ${days} days is over` } as any);
     await tx.commit([c.db.prepare("UPDATE event_keys SET wrapped_key=NULL, destroyed_ms=? WHERE event_id=?").bind(c.now, r.event_id), clearCheckinStmt(c, r.event_id, null)]); erased.push(r.event_id);
   }
+  // a session token that no phone collected within an hour is removed (opening the link again still resumes the check-in)
+  await c.db.prepare("UPDATE handshakes SET voter_token=NULL WHERE voter_token IS NOT NULL AND completed_ms < ?").bind(c.now - 3_600_000).run();
   const summaries = await pushSiteSummary(c).catch(() => 0);
   return json({ closed: closed.length, events: closed, erased: erased.length, summariesSent: summaries });
 });
@@ -1224,7 +1228,8 @@ async function hsComplete(c: Ctx, h: Handshake, monitorPid: string): Promise<voi
   await tx.commit([
     c.db.prepare("UPDATE sessions SET expires_ms=? WHERE kind='voter' AND event_id=? AND flat_no=? AND expires_ms>?").bind(c.now, h.eventId, h.flatNo, c.now), // the earlier session of this voter ends
     c.db.prepare("INSERT INTO sessions(token_hash,event_id,person_id,flat_no,kind,voter_kind,device_hash,ua_hash,created_ms,expires_ms) VALUES(?,?,NULL,?,'voter',?,?,?,?,?)").bind(await pepperHash(c.env, "session", token), h.eventId, h.flatNo, h.kind, h.deviceHash, h.uaHash, c.now, c.now + VOTER_TTL),
-    c.db.prepare("UPDATE handshakes SET completed_ms=?, voter_token=? WHERE id=?").bind(c.now, token, h.id),
+    // the session token waits here only until the voter's phone collects it, and is stored encrypted
+    c.db.prepare("UPDATE handshakes SET completed_ms=?, voter_token=? WHERE id=?").bind(c.now, await aesEncrypt(await wrapKey(c.env), token, "hs-token|" + h.id), h.id),
     c.db.prepare("UPDATE sessions SET browser_hash=(SELECT browser_hash FROM handshakes WHERE id=?) WHERE token_hash=?").bind(h.id, await pepperHash(c.env, "session", token)),
   ]);
 }
@@ -1300,7 +1305,10 @@ route("GET", "/api/h/:token/status", async (c, m) => {
   const r = await c.db.prepare("SELECT * FROM handshakes WHERE link_hash=?").bind(await pepperHash(c.env, "hs-link", m[1]!)).first<any>(); if (!r) throw err(404, "no_handshake", "This link is not valid.");
   c.eventId = r.event_id; const h = hsFrom(r);
   if (!h.deviceHash || h.deviceHash !== (await pepperHash(c.env, "dev", c.deviceId))) throw err(403, "wrong_device", "This link was opened on another phone.");
-  if (h.completedMs && r.voter_token) { await c.db.prepare("UPDATE handshakes SET voter_token=NULL WHERE id=?").bind(h.id).run(); return json({ state: "complete", token: r.voter_token, flatNo: h.flatNo, kind: h.kind }); } // handed over once
+  if (h.completedMs && r.voter_token) { // handed over once: only the request that clears the column gets the token
+    const taken: any = await c.db.prepare("UPDATE handshakes SET voter_token=NULL WHERE id=? AND voter_token IS NOT NULL").bind(h.id).run();
+    if (taken?.meta?.changes === 1) return json({ state: "complete", token: await aesDecrypt(await wrapKey(c.env), r.voter_token, "hs-token|" + h.id), flatNo: h.flatNo, kind: h.kind });
+  }
   const state = h.voidedMs ? "replaced" : h.completedMs ? "complete" : h.expiresMs <= c.now ? "expired" : h.triesVoter >= HANDSHAKE_MAX_TRIES || h.triesMonitor >= HANDSHAKE_MAX_TRIES ? "dead" : h.voterConfirmedMs ? "waiting_for_officer" : "waiting_for_you";
   return json({ state, flatNo: h.flatNo });
 });
@@ -1573,7 +1581,7 @@ route("POST", "/api/super/payments/reconcile", async (c) => {
   return json({ ok: true });
 });
 route("POST", "/api/internal/anchor", async (c) => {
-  if (!c.env.INTERNAL_SECRET || c.req.headers.get("x-internal-secret") !== c.env.INTERNAL_SECRET) throw err(404, "not_found", "Not found.");
+  if (!c.env.INTERNAL_SECRET || !paySame(c.req.headers.get("x-internal-secret") ?? "", c.env.INTERNAL_SECRET)) throw err(404, "not_found", "Not found.");
   const live = (await c.db.prepare("SELECT event_id FROM event_status s WHERE id=(SELECT MAX(id) FROM event_status WHERE event_id=s.event_id) AND status='live'").all<{ event_id: string }>()).results;
   let n = 0;
   for (const r of live) {
@@ -1594,7 +1602,8 @@ export async function handle(req: Request, env: Env, now = Date.now()): Promise<
     if (!hit) throw err(404, "not_found", "Not found.");
     const body = await readBody(req, url.pathname.endsWith("/roll/import") ? 9_000_000 : url.pathname.endsWith("/evidence") ? 400_000 : 65_536);
     const dev = req.headers.get("x-device-id") ?? "";
-    const c: Ctx = { req, env, db: env.DB, now, url, ip: (req.headers.get("cf-connecting-ip") ?? "local").slice(0, 64), body, deviceId: DEVICE_RE.test(dev) ? dev : "", bsid: /^[A-Za-z0-9_-]{8,64}$/.test(req.headers.get("x-browser-session") ?? "") ? req.headers.get("x-browser-session")! : "", bid: /(?:^|;\s*)tw_bid=([0-9a-f]{32})/.exec(req.headers.get("cookie") ?? "")?.[1] ?? "", client: sanitizeClient(req.headers.get("x-client-info")), cf: pickCf(req) };
+    const c: Ctx = { req, env, db: env.DB, now, url, ip: (req.headers.get("cf-connecting-ip") ?? "local").slice(0, 64), body, // The payment webhook is sent by a server, which has no device; it is audited under a fixed name and still has to pass the signature check.
+      deviceId: DEVICE_RE.test(dev) ? dev : url.pathname === "/api/pay/webhook" && req.headers.get("x-razorpay-signature") ? "central-forwarder" : "", bsid: /^[A-Za-z0-9_-]{8,64}$/.test(req.headers.get("x-browser-session") ?? "") ? req.headers.get("x-browser-session")! : "", bid: /(?:^|;\s*)tw_bid=([0-9a-f]{32})/.exec(req.headers.get("cookie") ?? "")?.[1] ?? "", client: sanitizeClient(req.headers.get("x-client-info")), cf: pickCf(req) };
     if (req.method !== "GET") await rateLimit(c, "any-ip", c.ip, 600, 60); else await rateLimit(c, "read-ip", c.ip, 240, 60);
     c.eventId = /\/api\/(?:events|r|vote)\/([0-9a-f]{32})/.exec(url.pathname)?.[1] ?? (typeof body.eventId === "string" && /^[0-9a-f]{32}$/.test(body.eventId) ? body.eventId : undefined);
     const bearer = /^Bearer ([0-9a-f]{64})$/.exec(req.headers.get("authorization") ?? "");
