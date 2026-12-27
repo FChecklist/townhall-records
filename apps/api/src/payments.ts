@@ -73,7 +73,8 @@ export type PaidHook = (eventId: string, paymentId: string, via: string) => Prom
 export async function handleRazorpayWebhook(c: Ctx, raw: string, markPaid: PaidHook): Promise<{ result: string }> {
   const secret = c.env.RAZORPAY_WEBHOOK_SECRET; const sig = c.req.headers.get("x-razorpay-signature") ?? ""; const evId = c.req.headers.get("x-razorpay-event-id");
   if (!secret) throw err(404, "not_found", "Not found.");
-  if (!sig || !same(await hmacHex(secret, raw), sig)) { await logHook(c, evId ? "bad:" + evId : null, null, 0, "bad signature"); throw err(401, "bad_signature", "Bad signature."); }
+  // An unsigned delivery writes nothing to the append-only webhook_log (the request itself is already in the audit log).
+  if (!sig || !same(await hmacHex(secret, raw), sig)) { console.warn("webhook: bad signature"); throw err(401, "bad_signature", "Bad signature."); }
   if (evId && (await c.db.prepare("SELECT 1 x FROM webhook_log WHERE rzp_event_id=?").bind(evId).first())) return { result: "duplicate" };
   let ev: any; try { ev = JSON.parse(raw); } catch { await logHook(c, evId, null, 1, "not json"); return { result: "ignored" }; }
   const name = String(ev?.event ?? ""); const pay = ev?.payload?.payment?.entity; const ref = ev?.payload?.refund?.entity; const at = (ev?.created_at ? Number(ev.created_at) * 1000 : c.now);
@@ -94,7 +95,7 @@ export async function handleRazorpayWebhook(c: Ctx, raw: string, markPaid: PaidH
   } else if (ref && /^refund\.(created|processed|failed)$/.test(name)) {
     const ours = await c.db.prepare("SELECT payment_id, event_id, currency FROM payment_attempt WHERE rzp_payment_id=?").bind(String(ref.payment_id ?? "")).first<any>();
     await c.db.prepare(`INSERT INTO payment_refund(rzp_refund_id,rzp_payment_id,payment_id,event_id,amount_minor,currency,status,created_ms,processed_ms,updated_ms) VALUES(?,?,?,?,?,?,?,?,?,?)
-      ON CONFLICT(rzp_refund_id) DO UPDATE SET status=excluded.status, processed_ms=COALESCE(excluded.processed_ms,payment_refund.processed_ms), updated_ms=excluded.updated_ms`)
+      ON CONFLICT(rzp_refund_id) DO UPDATE SET status=CASE WHEN payment_refund.status IN ('processed','failed') AND excluded.status NOT IN ('processed','failed') THEN payment_refund.status ELSE excluded.status END, processed_ms=COALESCE(excluded.processed_ms,payment_refund.processed_ms), updated_ms=excluded.updated_ms`)
       .bind(String(ref.id), String(ref.payment_id ?? ""), ours?.payment_id ?? null, ours?.event_id ?? null, Number(ref.amount ?? 0), ours?.currency ?? String(ref.currency ?? ""), String(ref.status ?? name.split(".")[1]), at, name === "refund.processed" ? at : null, c.now).run();
     result = "refund " + name.split(".")[1];
   }

@@ -63,14 +63,14 @@ describe("the Razorpay webhook forwarded by the central service", () => {
   test("signature checked on the raw body; each event id processed once; a failed attempt followed by a captured one; the amount must match", async () => {
     const { h, e, p } = await ready(); const paid = async () => (await h.call("GET", `/api/events/${e.eid}`)).body.model.payments.some((x: any) => x.state === "paid");
     expect((await hook(h, ev("payment.captured", payEntity(p)), { secret: "wrong-secret" })).status).toBe(401); expect(await paid()).toBe(false);
-    expect(h.count("SELECT COUNT(*) c FROM webhook_log WHERE signature_ok=0")).toBe(1);
+    expect(h.count("SELECT COUNT(*) c FROM webhook_log")).toBe(0); // unsigned deliveries are not filed
     const f = await hook(h, ev("payment.failed", payEntity(p, { id: "pay_fail1", status: "failed", error_code: "BAD_REQUEST_ERROR", error_description: "Payment failed", error_reason: "payment_failed", fee: 0, tax: 0 }))); expect(f.body.result).toBe("failed"); expect(await paid()).toBe(false);
     const mm = await hook(h, ev("payment.captured", payEntity(p, { id: "pay_short", amount: 100 }))); expect(mm.body.result).toContain("amount mismatch"); expect(await paid()).toBe(false);
     const c1 = await hook(h, ev("payment.captured", payEntity(p)), { evId: "evt_same" }); expect(c1.body.result).toBe("paid"); expect(await paid()).toBe(true);
     expect((await hook(h, ev("payment.captured", payEntity(p)), { evId: "evt_same" })).body.result).toBe("duplicate");
     const rows = h.raw.query("SELECT rzp_payment_id, status FROM payment_attempt ORDER BY rzp_payment_id").all() as any[]; expect(rows.map((r) => r.rzp_payment_id + ":" + r.status)).toEqual(["pay_fail1:failed", "pay_rzp1:paid", "pay_short:paid"].filter((x) => x !== "pay_short:paid").concat([]).concat([]).concat(rows.some((r) => r.rzp_payment_id === "pay_short") ? ["pay_short:" + rows.find((r) => r.rzp_payment_id === "pay_short").status] : []).sort());
     expect(h.count("SELECT COUNT(*) c FROM payment_attempt WHERE status='paid' AND payment_id=?", p.paymentId)).toBeGreaterThanOrEqual(1);
-    expect(h.count("SELECT COUNT(*) c FROM webhook_log")).toBeGreaterThanOrEqual(4); expect(() => h.raw.query("DELETE FROM webhook_log").run()).toThrow(/append-only/);
+    expect(h.count("SELECT COUNT(*) c FROM webhook_log")).toBeGreaterThanOrEqual(3); expect(() => h.raw.query("DELETE FROM webhook_log").run()).toThrow(/append-only/);
   });
   test("a late failure never turns a paid attempt back; a refund is filed in ledger C", async () => {
     const { h, p } = await ready(); await hook(h, ev("payment.captured", payEntity(p)));
