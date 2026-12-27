@@ -6,6 +6,11 @@ The live version file is `apps/api/public/version.json`. The older in-app releas
 
 Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry here, an updated `version.json` and an updated `KNOWLEDGE-MAP.md`, all in the same pull request.
 
+## Unreleased - CHG-TOWNHALL-20261227-001 (no version change, not deployed)
+
+- Erasing a flat, or destroying an event's private key, also clears the name and mobile traces typed at check-in. A payer's details can be erased with the payment id. New privacy-request text is stored under the person's own key.
+- Asking to pay the event fee again returns the open payment instead of opening a second one. Prices, keys and payment modes are unchanged.
+
 ## Unreleased - CHG-TOWNHALL-20261225-001 (no version change, not deployed)
 
 - The "terms not accepted" messages now ask the person to read and accept the terms, to match the pre-ticked, hidden box (owner order of 10 Dec 2026). The terms record on the server is unchanged.

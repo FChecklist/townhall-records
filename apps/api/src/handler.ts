@@ -678,7 +678,9 @@ route("GET", "/api/events/:id/privacy/export/:pid", async (c, m) => {
 async function fileRequest(c: Ctx, eid: string, channel: string, subjectRef: string | null, type: string, detail: Record<string, unknown>) {
   if (!SUBJECT_TYPES.includes(type)) throw err(400, "bad_type", "type must be access, correct, erase, withdraw or grievance.");
   const tx = await Tx.load(c, eid); const st = await tx.st(); const id = newId("pr_", 8);
-  const ct = await aesEncrypt(await eventKey(c, eid), JSON.stringify(detail), eid + "|privacy|" + id);
+  let own: Bytes | null = null; // falls back to the event key: a person already erased may still file a request
+  if (subjectRef) { try { own = await subjectKey(c, eid, subjectRef, true); } catch (e) { if (!(e instanceof ApiError && e.status === 410)) throw e; } }
+  const ct = await aesEncrypt(own ?? (await eventKey(c, eid)), JSON.stringify(detail), eid + "|privacy|" + id);
   await tx.add("privacy_request", { system: true }, { requestId: id, type, channel } as any, (seq) => [c.db.prepare("INSERT INTO privacy_requests(id,event_id,type,channel,subject_ref,ct,at_ms,log_seq) VALUES(?,?,?,?,?,?,?,?)").bind(id, eid, type, channel, subjectRef, ct, c.now, seq)]);
   await tx.commit(); return id;
 }
@@ -694,10 +696,20 @@ route("POST", "/api/events/:id/privacy/contact", async (c, m) => {
   const detail = { name: str(c.body.name, "name", 2, 80), email: emailOf(c.body.email), note: str(c.body.note, "note", 3, 1000) };
   const id = await fileRequest(c, m[1]!, "public_form", null, String(c.body.type ?? ""), detail); return json({ requestId: id, message: "Received. The Organizer will reply to the e-mail you gave." }, 201);
 });
+/** Own key first; rows written before this change (and public-form rows) use the event key. */
+async function openRequest(c: Ctx, eid: string, evKey: Bytes, r: { id: string; subject_ref: string | null; ct: string }): Promise<Record<string, unknown>> {
+  const aad = eid + "|privacy|" + r.id;
+  if (r.subject_ref) {
+    let own: Bytes | null = null;
+    try { own = await subjectKey(c, eid, r.subject_ref, false, evKey); } catch { return { erased: true }; }
+    if (own) { try { return JSON.parse(await aesDecrypt(own, r.ct, aad)); } catch { /* written under the event key */ } }
+  }
+  try { return JSON.parse(await aesDecrypt(evKey, r.ct, aad)); } catch { return { erased: true }; }
+}
 route("GET", "/api/events/:id/privacy/requests", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "read_contacts"); const st = await tx.st(); const key = await eventKey(c, tx.eid);
   const rows = (await c.db.prepare("SELECT r.id, r.type, r.channel, r.subject_ref, r.ct, r.at_ms, (SELECT action FROM privacy_resolutions x WHERE x.request_id=r.id ORDER BY x.id DESC LIMIT 1) status FROM privacy_requests r WHERE r.event_id=? ORDER BY r.at_ms").bind(tx.eid).all<any>()).results;
-  const out = []; for (const r of rows) out.push({ id: r.id, type: r.type, channel: r.channel, subject: r.subject_ref, atMs: r.at_ms, status: r.status ?? "open", ...(await (async () => { try { return JSON.parse(await aesDecrypt(key, r.ct, tx.eid + "|privacy|" + r.id)); } catch { return { erased: true }; } })()) });
+  const out = []; for (const r of rows) out.push({ id: r.id, type: r.type, channel: r.channel, subject: r.subject_ref, atMs: r.at_ms, status: r.status ?? "open", ...(await openRequest(c, tx.eid, key, r)) });
   await tx.add("contacts_read", ENTRY_ACTOR(st, pid), { by: pid, scope: "privacy_requests" }); await tx.commit(); return json({ requests: out });
 });
 route("POST", "/api/events/:id/privacy/requests/:rid/resolve", async (c, m) => {
@@ -706,12 +718,19 @@ route("POST", "/api/events/:id/privacy/requests/:rid/resolve", async (c, m) => {
   await tx.add("privacy_resolved", ENTRY_ACTOR(st, pid), { requestId: m[2]!, action } as any, (seq) => [c.db.prepare("INSERT INTO privacy_resolutions(request_id,event_id,action,note,by_pid,at_ms,log_seq) VALUES(?,?,?,?,?,?,?)").bind(m[2]!, tx.eid, action, note, pid, c.now, seq)]);
   await tx.commit(); return json({ ok: true });
 });
+/** The name and mobile traces typed at check-in are working data: erasure clears them (the record tables keep only ciphertext). */
+const clearCheckinStmt = (c: Ctx, eid: string, flatNo: string | null) => c.db.prepare("UPDATE handshakes SET attendee_name='', mobile_masked=NULL, mobile_fp=NULL WHERE event_id=?" + (flatNo === null ? "" : " AND flat_no=?")).bind(...(flatNo === null ? [eid] : [eid, flatNo]));
 /** Erase ONE person (their contact) and/or ONE flat's attendee data (photos and the name written at check-in). Organizer only; also after the event is over. The public record is unchanged. */
 route("POST", "/api/events/:id/privacy/erase", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "erase_data"); const st = await tx.st(); const reason = str(c.body.reason, "reason", 5, 300); const refs: string[] = [];
   if (typeof c.body.personId === "string") { if (!(await c.db.prepare("SELECT 1 x FROM people WHERE id=? AND event_id=?").bind(c.body.personId, tx.eid).first())) throw err(404, "no_person", "No such person."); refs.push("p:" + c.body.personId); }
-  if (typeof c.body.flatNo === "string") refs.push("f:" + c.body.flatNo); if (!refs.length) throw err(400, "nothing", "Say personId and/or flatNo.");
+  if (typeof c.body.flatNo === "string") refs.push("f:" + c.body.flatNo);
+  const payer = typeof c.body.paymentId === "string" ? c.body.paymentId : null; // the person who paid through a payment link
+  if (payer) { if (!st.payments.some((p) => p.paymentId === payer)) throw err(404, "no_payment", "No such payment."); refs.push("pay:" + payer); }
+  if (!refs.length) throw err(400, "nothing", "Say personId, flatNo and/or paymentId.");
   for (const ref of refs) await c.db.prepare("INSERT INTO subject_keys(event_id,ref,wrapped_key,created_ms,destroyed_ms) VALUES(?,?,NULL,?,?) ON CONFLICT(event_id,ref) DO UPDATE SET wrapped_key=NULL, destroyed_ms=excluded.destroyed_ms").bind(tx.eid, ref, c.now, c.now).run();
+  if (typeof c.body.flatNo === "string") await clearCheckinStmt(c, tx.eid, c.body.flatNo).run();
+  if (payer) await c.db.prepare("DELETE FROM kv_state WHERE k=?").bind("payer:" + payer).run();
   await tx.add("person_erased", ENTRY_ACTOR(st, pid), { refs, reason } as any); await tx.commit(); return json({ ok: true, erased: refs, note: "These details can no longer be read by anyone. The public record is unchanged." });
 });
 /** The WORKING view: while an Attendance Monitor is checking a person in, they see that person's name in full to compare with the ID; the moment the flat is marked present it is hidden again. Every look is logged. */
@@ -907,7 +926,7 @@ route("GET", "/api/events/:id/audit", async (c, m) => {
 route("POST", "/api/events/:id/crypto-shred", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "erase_data"); const st = await tx.st(); // organizer only, also after the event closed
   await tx.add("key_destroyed", ENTRY_ACTOR(st, pid), { by: pid });
-  await tx.commit([c.db.prepare("UPDATE event_keys SET wrapped_key=NULL, destroyed_ms=? WHERE event_id=?").bind(c.now, tx.eid)]);
+  await tx.commit([c.db.prepare("UPDATE event_keys SET wrapped_key=NULL, destroyed_ms=? WHERE event_id=?").bind(c.now, tx.eid), clearCheckinStmt(c, tx.eid, null)]);
   return json({ ok: true, note: "The private details can no longer be read. The public record is unchanged." });
 });
 
@@ -916,7 +935,11 @@ route("POST", "/api/events/:id/pay", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "pay"); const st = await tx.st();
   if (!testModeOn(c) && !centralConfigured(c.env)) throw err(503, "pay_disabled", "Payments are not switched on yet.");
   if (st.paid) throw err(409, "already_paid", "This event is already paid.");
-  const price = priceFor(st.created!.kind, st.created!.country); const p = await createPayment(c, tx, st, pid, "event", price.amountMinor, price.currency);
+  const price = priceFor(st.created!.kind, st.created!.country);
+  // Asking to pay twice must not open a second order: hand back the open one (its pay page does the checkout).
+  const open = st.payments.find((x) => x.state === "created" && x.purpose === "event" && x.amountMinor === price.amountMinor && x.currency === price.currency && x.mode === payModeFor(c));
+  const row = open ? await c.db.prepare("SELECT order_id, txn_id FROM payments WHERE payment_id=? AND state='created'").bind(open.paymentId).first<{ order_id: string | null; txn_id: string | null }>() : null;
+  const p = open ? { paymentId: open.paymentId, orderId: row?.order_id ?? null, keyId: null, txnId: row?.txn_id ?? null, mode: open.mode } : await createPayment(c, tx, st, pid, "event", price.amountMinor, price.currency);
   return json({ paymentId: p.paymentId, amountMinor: price.amountMinor, currency: price.currency, price: formatPrice(price), mode: p.mode, orderId: p.orderId, keyId: p.keyId, txnId: p.txnId, payPath: await payPathFor(c, p.paymentId) }, 201);
 });
 // requireTest: the test routes (test-confirm, pay-link test-pay, the test webhook branch) may only complete a payment whose
@@ -1105,7 +1128,7 @@ route("POST", "/api/internal/tick", async (c) => {
     const days = Math.max((params["privacy.retentionDays"] as number | null) ?? 365, (((params["retention.years"] as number | null) ?? 0) * 365));
     if (!pub || c.now < pub + days * 86_400_000) continue;
     c.eventId = r.event_id; await tx.add("key_destroyed", { system: true }, { auto: true, reason: `retention period of ${days} days is over` } as any);
-    await tx.commit([c.db.prepare("UPDATE event_keys SET wrapped_key=NULL, destroyed_ms=? WHERE event_id=?").bind(c.now, r.event_id)]); erased.push(r.event_id);
+    await tx.commit([c.db.prepare("UPDATE event_keys SET wrapped_key=NULL, destroyed_ms=? WHERE event_id=?").bind(c.now, r.event_id), clearCheckinStmt(c, r.event_id, null)]); erased.push(r.event_id);
   }
   const summaries = await pushSiteSummary(c).catch(() => 0);
   return json({ closed: closed.length, events: closed, erased: erased.length, summariesSent: summaries });
