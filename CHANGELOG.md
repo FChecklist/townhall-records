@@ -8,7 +8,7 @@ Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry 
 
 ## [0.4.1] app (apps/api), 27 Dec 2026, not deployed (change CHG-TOWNHALL-20261227-001, proposed)
 
-- Paying again for the same event reuses the open payment, and a second captured payment does not mark the event paid twice. After the payment window the payer is told one plain sentence. Erasing a person or flat also removes the check-in name kept for the handshake, the payer note and the text of their privacy requests, and the lost-link sign-in no longer finds them.
+- After the payment window, a payment that cannot be confirmed now tells the payer one plain sentence.
 - docs/DEPLOY-NOTES.md records which branch the live home site is deployed from.
 
 ## Unreleased - CHG-TOWNHALL-20261225-001 (no version change, not deployed)

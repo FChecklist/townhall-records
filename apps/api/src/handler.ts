@@ -67,12 +67,6 @@ async function contactOf(c: Ctx, eid: string, pid: string): Promise<Contact> {
   if (!r) throw err(404, "no_person", "No such person.");
   const o = await openContact(c, eid, pid, r.ct); if (!o) throw err(410, "subject_erased", "These details have been erased."); return o;
 }
-/** TWN-04 (0.4.1): the detail of a privacy request is locked with its own key ('r:<request id>'), so erasing a person can destroy it (privacy_requests is append-only). Older rows open with the event key. */
-async function openRequest(c: Ctx, eid: string, id: string, ct: string): Promise<any | null> {
-  try { return JSON.parse(await aesDecrypt((await subjectKey(c, eid, "r:" + id, false)) ?? (await eventKey(c, eid)), ct, eid + "|privacy|" + id)); } catch { return null; }
-}
-/** TWN-03 (0.4.1): the few private values kept outside the event key (check-in name, mobile, one-time voter token) are blanked when the event key is destroyed. */
-const blankHandshakes = (c: Ctx, eid: string) => c.db.prepare("UPDATE handshakes SET attendee_name='', mobile_masked=NULL, mobile_fp=NULL, voter_token=NULL WHERE event_id=?").bind(eid);
 const statusStmt = (c: Ctx, eid: string, status: string, seq: number) => c.db.prepare("INSERT INTO event_status(event_id,status,log_seq,at_ms) VALUES(?,?,?,?)").bind(eid, status, seq, c.now);
 const roleStmt = (c: Ctx, eid: string, pid: string, role: string, action: string, by: string | null, seq: number) => c.db.prepare("INSERT INTO role_assignments(event_id,person_id,role,action,appointed_by,log_seq,at_ms) VALUES(?,?,?,?,?,?,?)").bind(eid, pid, role, action, by, seq, c.now);
 
@@ -328,7 +322,7 @@ route("POST", "/api/auth/lookup", async (c) => {
   await rateLimit(c, "auth-ip", c.ip, 20, 600); await rateLimit(c, "auth-event", eid, 60, 600); await rateLimit(c, "auth-lookup", await pepperHash(c.env, "lk", eid + em), 5, 600);
   await checkTurnstile(c, c.body.turnstile);
   const idx = await pepperHash(c.env, "email:" + eid, em);
-  const row = await c.db.prepare("SELECT person_id FROM private_contacts p WHERE event_id=? AND email_idx=? AND NOT EXISTS (SELECT 1 FROM subject_keys s WHERE s.event_id=p.event_id AND s.ref='p:'||p.person_id AND s.wrapped_key IS NULL) ORDER BY created_ms LIMIT 1").bind(eid, idx).first<{ person_id: string }>();
+  const row = await c.db.prepare("SELECT person_id FROM private_contacts WHERE event_id=? AND email_idx=? ORDER BY created_ms LIMIT 1").bind(eid, idx).first<{ person_id: string }>();
   if (row) { const tx = await Tx.load(c, eid).catch(() => null); if (tx) await issueLogin(c, eid, row.person_id, em, (await tx.st()).created?.society.name ?? "your society"); }
   return json({ sent: true });
 });
@@ -579,7 +573,7 @@ async function createPayment(c: Ctx, tx: Tx, st: EventState, pid: string, purpos
   const paymentId = newId("pay_", 8); const mode = payModeFor(c);
   const o = await centralOrder(c, { paymentId, kind: st.created!.kind, purpose, amountMinor, currency, eventId: tx.eid, label: `${st.created!.kind}: ${st.created!.title}`, userRef: pid });
   await tx.add("payment_state", ENTRY_ACTOR(st, pid), { paymentId, state: "created", amountMinor, currency, mode, purpose, txnId: o.txnId, orderId: o.orderId } as any, (seq) => [c.db.prepare("INSERT INTO payments(payment_id,event_id,state,mode,order_id,amount_minor,currency,ref,log_seq,at_ms,txn_id) VALUES(?,?,'created',?,?,?,?,?,?,?,?)").bind(paymentId, tx.eid, mode, o.orderId, amountMinor, currency, purpose, seq, c.now, o.txnId)]);
-  await tx.commit(); if (o.keyId) await kvSet(c, "paykey:" + paymentId, o.keyId); return { paymentId, orderId: o.orderId, keyId: o.keyId, txnId: o.txnId, mode };
+  await tx.commit(); return { paymentId, orderId: o.orderId, keyId: o.keyId, txnId: o.txnId, mode };
 }
 const payTokenFor = async (c: Ctx, paymentId: string) => paymentId + "." + (await pepperHash(c.env, "paylink", paymentId)).slice(0, 20);
 const payPathFor = async (c: Ctx, paymentId: string) => "/pay/" + (await payTokenFor(c, paymentId));
@@ -587,7 +581,7 @@ async function payByToken(c: Ctx, token: string) {
   const [paymentId, mac] = token.split("."); if (!paymentId || !mac || mac !== (await pepperHash(c.env, "paylink", paymentId)).slice(0, 20)) throw err(404, "no_link", "This payment link is not valid.");
   const row = await c.db.prepare("SELECT event_id, order_id FROM payments WHERE payment_id=? AND state='created'").bind(paymentId).first<{ event_id: string; order_id: string | null }>(); if (!row) throw err(404, "no_link", "This payment link is not valid.");
   const tx = await Tx.load(c, row.event_id); const st = await tx.st(); const pay = st.payments.find((p) => p.paymentId === paymentId && p.state === "created"); if (!pay) throw err(404, "no_link", "This payment link is not valid.");
-  return { paymentId, eventId: row.event_id, orderId: row.order_id, st, pay, paid: (pay.purpose === "event" && st.paid) || st.payments.some((p) => p.paymentId === paymentId && p.state === "paid") };
+  return { paymentId, eventId: row.event_id, orderId: row.order_id, st, pay, paid: st.payments.some((p) => p.paymentId === paymentId && p.state === "paid") };
 }
 route("POST", "/api/events/:id/pay-link", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "edit_setup"); const st = await tx.st();
@@ -684,7 +678,7 @@ route("GET", "/api/events/:id/privacy/export/:pid", async (c, m) => {
 async function fileRequest(c: Ctx, eid: string, channel: string, subjectRef: string | null, type: string, detail: Record<string, unknown>) {
   if (!SUBJECT_TYPES.includes(type)) throw err(400, "bad_type", "type must be access, correct, erase, withdraw or grievance.");
   const tx = await Tx.load(c, eid); const st = await tx.st(); const id = newId("pr_", 8);
-  const ct = await aesEncrypt((await subjectKey(c, eid, "r:" + id, true))!, JSON.stringify(detail), eid + "|privacy|" + id);
+  const ct = await aesEncrypt(await eventKey(c, eid), JSON.stringify(detail), eid + "|privacy|" + id);
   await tx.add("privacy_request", { system: true }, { requestId: id, type, channel } as any, (seq) => [c.db.prepare("INSERT INTO privacy_requests(id,event_id,type,channel,subject_ref,ct,at_ms,log_seq) VALUES(?,?,?,?,?,?,?,?)").bind(id, eid, type, channel, subjectRef, ct, c.now, seq)]);
   await tx.commit(); return id;
 }
@@ -701,9 +695,9 @@ route("POST", "/api/events/:id/privacy/contact", async (c, m) => {
   const id = await fileRequest(c, m[1]!, "public_form", null, String(c.body.type ?? ""), detail); return json({ requestId: id, message: "Received. The Organizer will reply to the e-mail you gave." }, 201);
 });
 route("GET", "/api/events/:id/privacy/requests", async (c, m) => {
-  const { tx, pid } = await staff(c, m[1]!, "read_contacts"); const st = await tx.st(); await eventKey(c, tx.eid);
+  const { tx, pid } = await staff(c, m[1]!, "read_contacts"); const st = await tx.st(); const key = await eventKey(c, tx.eid);
   const rows = (await c.db.prepare("SELECT r.id, r.type, r.channel, r.subject_ref, r.ct, r.at_ms, (SELECT action FROM privacy_resolutions x WHERE x.request_id=r.id ORDER BY x.id DESC LIMIT 1) status FROM privacy_requests r WHERE r.event_id=? ORDER BY r.at_ms").bind(tx.eid).all<any>()).results;
-  const out = []; for (const r of rows) out.push({ id: r.id, type: r.type, channel: r.channel, subject: r.subject_ref, atMs: r.at_ms, status: r.status ?? "open", ...((await openRequest(c, tx.eid, r.id, r.ct)) ?? { erased: true }) });
+  const out = []; for (const r of rows) out.push({ id: r.id, type: r.type, channel: r.channel, subject: r.subject_ref, atMs: r.at_ms, status: r.status ?? "open", ...(await (async () => { try { return JSON.parse(await aesDecrypt(key, r.ct, tx.eid + "|privacy|" + r.id)); } catch { return { erased: true }; } })()) });
   await tx.add("contacts_read", ENTRY_ACTOR(st, pid), { by: pid, scope: "privacy_requests" }); await tx.commit(); return json({ requests: out });
 });
 route("POST", "/api/events/:id/privacy/requests/:rid/resolve", async (c, m) => {
@@ -717,18 +711,7 @@ route("POST", "/api/events/:id/privacy/erase", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "erase_data"); const st = await tx.st(); const reason = str(c.body.reason, "reason", 5, 300); const refs: string[] = [];
   if (typeof c.body.personId === "string") { if (!(await c.db.prepare("SELECT 1 x FROM people WHERE id=? AND event_id=?").bind(c.body.personId, tx.eid).first())) throw err(404, "no_person", "No such person."); refs.push("p:" + c.body.personId); }
   if (typeof c.body.flatNo === "string") refs.push("f:" + c.body.flatNo); if (!refs.length) throw err(400, "nothing", "Say personId and/or flatNo.");
-  // What has to go as well is worked out BEFORE the keys are destroyed, because the person's e-mail is needed to find it.
-  const extra: string[] = []; let gone = ""; const personId = typeof c.body.personId === "string" ? c.body.personId : "";
-  if (personId) { const r = await c.db.prepare("SELECT ct FROM private_contacts WHERE person_id=? AND event_id=?").bind(personId, tx.eid).first<{ ct: string }>(); gone = ((r ? await openContact(c, tx.eid, personId, r.ct) : null)?.email ?? "").toLowerCase(); }
-  const requests = (await c.db.prepare("SELECT id, subject_ref, ct FROM privacy_requests WHERE event_id=?").bind(tx.eid).all<{ id: string; subject_ref: string | null; ct: string }>()).results;
-  for (const r of requests) if ((r.subject_ref && refs.includes(r.subject_ref)) || (gone && String((await openRequest(c, tx.eid, r.id, r.ct))?.email ?? "").toLowerCase() === gone)) extra.push("r:" + r.id);
-  if (gone) for (const p of (await c.db.prepare("SELECT payment_id FROM payments WHERE event_id=? AND state='created'").bind(tx.eid).all<{ payment_id: string }>()).results) {
-    const ct = await kvGet(c, "payer:" + p.payment_id); if (!ct) continue;
-    let mail = ""; try { mail = String(JSON.parse(await aesDecrypt(await eventKey(c, tx.eid), ct, tx.eid + "|payer|" + p.payment_id)).email ?? "").toLowerCase(); } catch { /* event already erased */ }
-    if (mail === gone) await kvSet(c, "payer:" + p.payment_id, "");
-  }
-  if (typeof c.body.flatNo === "string") await c.db.prepare("UPDATE handshakes SET attendee_name='', mobile_masked=NULL, mobile_fp=NULL, voter_token=NULL, voided_ms=CASE WHEN completed_ms IS NULL THEN COALESCE(voided_ms,?) ELSE voided_ms END WHERE event_id=? AND flat_no=?").bind(c.now, tx.eid, c.body.flatNo).run();
-  for (const ref of [...refs, ...extra]) await c.db.prepare("INSERT INTO subject_keys(event_id,ref,wrapped_key,created_ms,destroyed_ms) VALUES(?,?,NULL,?,?) ON CONFLICT(event_id,ref) DO UPDATE SET wrapped_key=NULL, destroyed_ms=excluded.destroyed_ms").bind(tx.eid, ref, c.now, c.now).run();
+  for (const ref of refs) await c.db.prepare("INSERT INTO subject_keys(event_id,ref,wrapped_key,created_ms,destroyed_ms) VALUES(?,?,NULL,?,?) ON CONFLICT(event_id,ref) DO UPDATE SET wrapped_key=NULL, destroyed_ms=excluded.destroyed_ms").bind(tx.eid, ref, c.now, c.now).run();
   await tx.add("person_erased", ENTRY_ACTOR(st, pid), { refs, reason } as any); await tx.commit(); return json({ ok: true, erased: refs, note: "These details can no longer be read by anyone. The public record is unchanged." });
 });
 /** The WORKING view: while an Attendance Monitor is checking a person in, they see that person's name in full to compare with the ID; the moment the flat is marked present it is hidden again. Every look is logged. */
@@ -749,8 +732,7 @@ route("POST", "/api/pay/link/:token/verify", async (c, m) => {
   c.eventId = p.eventId; const d = await centralVerify(c, { orderId: oid, paymentId: pid2, signature: sig });
   await recordAttempt(c, { rzpPaymentId: pid2, rzpOrderId: oid, paymentId: p.paymentId, eventId: p.eventId, txnId: d.txn_id ?? row.txn_id, status: d.paid ? "paid" : d.status === "failed" ? "failed" : d.status === "authorized" ? "authorized" : "created", amountMinor: p.pay.amountMinor, currency: p.pay.currency, method: d.method ?? null, feeMinor: typeof d.fee_minor === "number" ? d.fee_minor : null, taxMinor: typeof d.tax_minor === "number" ? d.tax_minor : null, email: d.payer_email ?? null, atMs: c.now });
   if (d.paid) await markPaid(c, p.eventId, p.paymentId, "central-verify");
-  const second = !!d.paid && p.pay.purpose === "event" && p.st.paid && !p.st.payments.some((q) => q.paymentId === p.paymentId && q.state === "paid");
-  return json({ paid: !!d.paid && !second, status: second ? "duplicate" : d.status ?? null, txnId: d.txn_id ?? row.txn_id });
+  return json({ paid: !!d.paid, status: d.status ?? null, txnId: d.txn_id ?? row.txn_id });
 });
 /** Ledger C for the owner: Bearer OWNER_LEDGER_KEY. ?month=YYYY-MM */
 route("GET", "/api/owner/ledger", async (c) => json({ site: c.env.PAY_SITE ?? null, ledger: "C", rows: await ownerLedger(c, c.url.searchParams.get("month")) }));
@@ -925,7 +907,7 @@ route("GET", "/api/events/:id/audit", async (c, m) => {
 route("POST", "/api/events/:id/crypto-shred", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "erase_data"); const st = await tx.st(); // organizer only, also after the event closed
   await tx.add("key_destroyed", ENTRY_ACTOR(st, pid), { by: pid });
-  await tx.commit([c.db.prepare("UPDATE event_keys SET wrapped_key=NULL, destroyed_ms=? WHERE event_id=?").bind(c.now, tx.eid), blankHandshakes(c, tx.eid)]);
+  await tx.commit([c.db.prepare("UPDATE event_keys SET wrapped_key=NULL, destroyed_ms=? WHERE event_id=?").bind(c.now, tx.eid)]);
   return json({ ok: true, note: "The private details can no longer be read. The public record is unchanged." });
 });
 
@@ -934,15 +916,7 @@ route("POST", "/api/events/:id/pay", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "pay"); const st = await tx.st();
   if (!testModeOn(c) && !centralConfigured(c.env)) throw err(503, "pay_disabled", "Payments are not switched on yet.");
   if (st.paid) throw err(409, "already_paid", "This event is already paid.");
-  const price = priceFor(st.created!.kind, st.created!.country);
-  // TWN-06 (0.4.1): asking to pay again gives back the open payment and its order, so one event cannot collect two paid orders.
-  let p: Awaited<ReturnType<typeof createPayment>> | null = null;
-  for (const x of st.payments.filter((q) => q.state === "created" && q.purpose === "event" && q.amountMinor === price.amountMinor && q.currency === price.currency).reverse()) {
-    const row = await c.db.prepare("SELECT order_id, txn_id FROM payments WHERE payment_id=? AND state='created'").bind(x.paymentId).first<{ order_id: string | null; txn_id: string | null }>();
-    if (!row || !!row.order_id !== centralConfigured(c.env)) continue; // a test payment is not reused once live orders are on, and the other way round
-    p = { paymentId: x.paymentId, orderId: row.order_id, keyId: (await kvGet(c, "paykey:" + x.paymentId)) || null, txnId: row.txn_id, mode: x.mode as ReturnType<typeof payModeFor> }; break;
-  }
-  p ??= await createPayment(c, tx, st, pid, "event", price.amountMinor, price.currency);
+  const price = priceFor(st.created!.kind, st.created!.country); const p = await createPayment(c, tx, st, pid, "event", price.amountMinor, price.currency);
   return json({ paymentId: p.paymentId, amountMinor: price.amountMinor, currency: price.currency, price: formatPrice(price), mode: p.mode, orderId: p.orderId, keyId: p.keyId, txnId: p.txnId, payPath: await payPathFor(c, p.paymentId) }, 201);
 });
 // requireTest: the test routes (test-confirm, pay-link test-pay, the test webhook branch) may only complete a payment whose
@@ -963,7 +937,6 @@ async function markPaid(c: Ctx, eid: string, paymentId: string, via: string, req
     if (created.mode !== "test" || rows.n === 0 || rows.central > 0) throw err(404, "no_payment", "No such payment."); // a test route never completes a live payment (same answer as "no such payment")
   }
   if (st.payments.some((p) => p.paymentId === paymentId && p.state === "paid")) return; // idempotent
-  if (created.purpose === "event" && st.paid) return; // TWN-06: already paid by another payment; the second capture stays in ledger C for the owner
   await tx.add("payment_state", { system: true }, { paymentId, state: "paid", amountMinor: created.amountMinor, currency: created.currency, mode: created.mode, purpose: created.purpose }, (seq) => [c.db.prepare("INSERT INTO payments(payment_id,event_id,state,mode,order_id,amount_minor,currency,ref,log_seq,at_ms) VALUES(?,?,'paid',?,NULL,?,?,?,?,?)").bind(paymentId, eid, created.mode, created.amountMinor, created.currency, via, seq, c.now)]);
   await tx.commit();
   if (created.purpose === "reschedule") { // the postponement the payment was waiting for takes effect now
@@ -1132,7 +1105,7 @@ route("POST", "/api/internal/tick", async (c) => {
     const days = Math.max((params["privacy.retentionDays"] as number | null) ?? 365, (((params["retention.years"] as number | null) ?? 0) * 365));
     if (!pub || c.now < pub + days * 86_400_000) continue;
     c.eventId = r.event_id; await tx.add("key_destroyed", { system: true }, { auto: true, reason: `retention period of ${days} days is over` } as any);
-    await tx.commit([c.db.prepare("UPDATE event_keys SET wrapped_key=NULL, destroyed_ms=? WHERE event_id=?").bind(c.now, r.event_id), blankHandshakes(c, r.event_id)]); erased.push(r.event_id);
+    await tx.commit([c.db.prepare("UPDATE event_keys SET wrapped_key=NULL, destroyed_ms=? WHERE event_id=?").bind(c.now, r.event_id)]); erased.push(r.event_id);
   }
   const summaries = await pushSiteSummary(c).catch(() => 0);
   return json({ closed: closed.length, events: closed, erased: erased.length, summariesSent: summaries });

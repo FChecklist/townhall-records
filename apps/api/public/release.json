@@ -4,7 +4,7 @@
   "name": "Townhall",
   "stage": "not deployed",
   "notes": [
-    { "version": "0.4.1", "date": "2026-12-27", "title": "Payments and erasing", "items": ["Paying again for the same event reuses the open payment, and a second captured payment does not mark the event paid twice. After the payment window the payer is told one plain sentence. Erasing a person or flat also removes the check-in name kept for the handshake, the payer note and the text of their privacy requests, and the lost-link sign-in no longer finds them."] },
+    { "version": "0.4.1", "date": "2026-12-27", "title": "Payment message", "items": ["After the payment window, a payment that cannot be confirmed now tells the payer one plain sentence."] },
     {
       "version": "0.4.0",
       "date": "2026-12-23",
