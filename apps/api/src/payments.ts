@@ -86,8 +86,8 @@ export async function handleRazorpayWebhook(c: Ctx, raw: string, markPaid: PaidH
       await recordAttempt(c, attemptOf(pay, ours, status, at));
       if (status === "paid") { if (Number(pay.amount) === ours.amount_minor && String(pay.currency) === ours.currency) {
         const done = await markPaid(ours.event_id, ours.payment_id, "webhook");
-        const captures = await c.db.prepare("SELECT COUNT(*) n FROM payment_attempt WHERE payment_id=? AND status='paid'").bind(ours.payment_id).first<{ n: number }>();
-        result = done === "already_paid" || (captures?.n ?? 0) > 1 ? "second payment: not marked again, refund to review" : "paid";
+        const captures = await c.db.prepare("SELECT COUNT(*) n FROM payment_attempt WHERE payment_id=? AND status='paid' AND amount_minor=? AND currency=? AND rzp_payment_id<>?").bind(ours.payment_id, ours.amount_minor, ours.currency, String(pay.id)).first<{ n: number }>();
+        result = done === "already_paid" || (captures?.n ?? 0) > 0 ? "second payment: not marked again, refund to review" : "paid";
       } else result = "amount mismatch: not marked paid"; }
       else result = status;
     }
