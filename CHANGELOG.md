@@ -6,6 +6,11 @@ The live version file is `apps/api/public/version.json`. The older in-app releas
 
 Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry here, an updated `version.json` and an updated `KNOWLEDGE-MAP.md`, all in the same pull request.
 
+## [0.4.1] app (apps/api), 27 Dec 2026, not deployed (change CHG-TOWNHALL-20261227-001, proposed)
+
+- Paying again for the same event reuses the open payment, and a second captured payment does not mark the event paid twice. After the payment window the payer is told one plain sentence. Erasing a person or flat also removes the check-in name kept for the handshake, the payer note and the text of their privacy requests, and the lost-link sign-in no longer finds them.
+- docs/DEPLOY-NOTES.md records which branch the live home site is deployed from.
+
 ## Unreleased - CHG-TOWNHALL-20261225-001 (no version change, not deployed)
 
 - The "terms not accepted" messages now ask the person to read and accept the terms, to match the pre-ticked, hidden box (owner order of 10 Dec 2026). The terms record on the server is unchanged.

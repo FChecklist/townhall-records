@@ -13,6 +13,13 @@
 
 ---
 
+## Which branch the live home site comes from (27 Dec 2026)
+
+* The live home site (0.8.5, released 13 Dec 2026) is deployed from branch `fix/townhall-085`, **not** from the default branch `townhall-items-2026-11-02`.
+* The `site/` folder and `functions/_middleware.js` on the default branch are older. **Do not deploy the home site from the default branch**: it would roll the live pages back.
+* Deploy the home site from `fix/townhall-085` (or a branch cut from it). Check `https://home.townhall-records.com/version.json` first and compare it with `site/version.json` on the branch you are about to deploy.
+* The app (`apps/api`) is on the default branch and is not deployed.
+
 ## The home page (`site/`): how it is deployed (written, NOT executed here; deploy only on the owner's order)
 
 What the repo supports:

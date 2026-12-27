@@ -1,10 +1,11 @@
 {
   "product": "Townhall Records (Meetings and Elections for AOA, RWA and HOA societies)",
-  "version": "0.4.0",
-  "releasedAt": "2026-12-23",
-  "releasedAtIST": "2026-12-23 IST (build date; not deployed; deploy date set when deployed)",
+  "version": "0.4.1",
+  "releasedAt": "2026-12-27",
+  "releasedAtIST": "2026-12-27 IST (build date; not deployed; deploy date set when deployed)",
   "commit": "unverified until merge",
   "changes": [
+    { "version": "0.4.1", "releasedAt": "2026-12-27", "notes": "Paying again for the same event reuses the open payment, and a second captured payment does not mark the event paid twice. After the payment window the payer is told one plain sentence. Erasing a person or flat also removes the check-in name kept for the handshake, the payer note and the text of their privacy requests, and the lost-link sign-in no longer finds them." },
     {
       "version": "0.4.0",
       "releasedAt": "2026-12-23",
