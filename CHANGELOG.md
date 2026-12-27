@@ -6,6 +6,12 @@ The live version file is `apps/api/public/version.json`. The older in-app releas
 
 Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry here, an updated `version.json` and an updated `KNOWLEDGE-MAP.md`, all in the same pull request.
 
+## Unreleased - CHG-TOWNHALL-20261227-002 (no version change, not deployed)
+
+- Erasing a person also clears the name and e-mail they typed as a payer (matched by e-mail; a payment id still works), and sign-in lookup no longer finds an erased person. Erasing a flat, or destroying an event's private key, also clears the name and mobile traces typed at check-in.
+- A privacy request filed after an erasure can be read by the organizer. New request text is stored under its own subject or request key.
+- Asking to pay the event fee again, also at the same moment, returns one open payment. A second payment for an already paid event is not marked paid again. Prices, keys and payment modes are unchanged; no database migration.
+
 ## [0.4.1] app (apps/api), 27 Dec 2026, not deployed (change CHG-TOWNHALL-20261227-001, proposed)
 
 - After the payment window, a payment that cannot be confirmed now tells the payer one plain sentence.

@@ -68,7 +68,7 @@ const hmacHex = async (secret: string, data: string) => { const k = await crypto
 const same = (a: string, b: string) => { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; };
 export { hmacHex, same };
 
-export type PaidHook = (eventId: string, paymentId: string, via: string) => Promise<void>;
+export type PaidHook = (eventId: string, paymentId: string, via: string) => Promise<"already_paid" | void>;
 /** A delivery forwarded by the central service. Returns the answer text. Never throws for a delivery it understood (Razorpay would retry for ever); throws 401 for a bad signature. */
 export async function handleRazorpayWebhook(c: Ctx, raw: string, markPaid: PaidHook): Promise<{ result: string }> {
   const secret = c.env.RAZORPAY_WEBHOOK_SECRET; const sig = c.req.headers.get("x-razorpay-signature") ?? ""; const evId = c.req.headers.get("x-razorpay-event-id");
@@ -84,7 +84,11 @@ export async function handleRazorpayWebhook(c: Ctx, raw: string, markPaid: PaidH
     else {
       const status = pay.status === "captured" ? "paid" : pay.status === "authorized" ? "authorized" : pay.status === "failed" ? "failed" : pay.status === "refunded" ? "refunded" : "created";
       await recordAttempt(c, attemptOf(pay, ours, status, at));
-      if (status === "paid") { if (Number(pay.amount) === ours.amount_minor && String(pay.currency) === ours.currency) { await markPaid(ours.event_id, ours.payment_id, "webhook"); result = "paid"; } else result = "amount mismatch: not marked paid"; }
+      if (status === "paid") { if (Number(pay.amount) === ours.amount_minor && String(pay.currency) === ours.currency) {
+        const done = await markPaid(ours.event_id, ours.payment_id, "webhook");
+        const captures = await c.db.prepare("SELECT COUNT(*) n FROM payment_attempt WHERE payment_id=? AND status='paid' AND amount_minor=? AND currency=? AND rzp_payment_id<>?").bind(ours.payment_id, ours.amount_minor, ours.currency, String(pay.id)).first<{ n: number }>();
+        result = done === "already_paid" || (captures?.n ?? 0) > 0 ? "second payment: not marked again, refund to review" : "paid";
+      } else result = "amount mismatch: not marked paid"; }
       else result = status;
     }
   } else if (ref && /^refund\.(created|processed|failed)$/.test(name)) {
