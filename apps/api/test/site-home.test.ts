@@ -65,7 +65,7 @@ describe("the eleven pages of the home site", () => {
       expect(t).not.toMatch(/\son[a-z]+=/);
       for (const m of t.matchAll(/\b(?:href|src|action)="([^"]*)"/g)) {
         const u = m[1]!;
-        if (/^https?:/.test(u)) expect(ALLOWED_HOSTS.has(new URL(u).host)).toBe(true);
+        if (/^https?:/.test(u)) expect(ALLOWED_HOSTS.has(new URL(u).host) || u.startsWith("https://wa.me/919650397480")).toBe(true); // D-16: WhatsApp link on the contact page
         else expect(u).toMatch(/^(\/(?!\/)|#|tel:|mailto:)/);
       }
       expect(t).not.toMatch(/<(iframe|form|input|textarea|select|object|embed)\b/);
