@@ -79,3 +79,32 @@ describe("erasure and repeat payment", () => {
     expect(h.count("SELECT COUNT(*) c FROM payments WHERE state='paid'")).toBe(1);
   });
 });
+
+// TWN-03 and TWN-04 (28 Dec 2026): what a person typed on the public privacy form, or at check-in, goes with them.
+describe("erasure reaches the public form and the check-in row", () => {
+  const form = (h: H, eid: string, email: string) => h.call("POST", `/api/events/${eid}/privacy/contact`, { type: "access", name: "Form Filer", email, note: "typed on the public form", turnstile: "test-ok" });
+  const list = async (h: H, e: any) => (await h.call("GET", `/api/events/${e.eid}/privacy/requests`, undefined, e.org)).body.requests;
+  test("erasing a person destroys the public-form request typed with their e-mail, and nobody else's", async () => {
+    const h = await H.make(); const e = await live(h);
+    expect((await form(h, e.eid, ORG.email.toUpperCase())).status).toBe(201); expect((await form(h, e.eid, "someone.else@example.org")).status).toBe(201);
+    await e.ok(h.call("POST", `/api/events/${e.eid}/privacy/erase`, { personId: e.pid, reason: "asked to be erased" }, e.org));
+    const rows = await list(h, e);
+    expect(rows.filter((r: any) => r.erased).length).toBe(1);
+    expect(rows.filter((r: any) => r.email === "someone.else@example.org").length).toBe(1);
+    expect(JSON.stringify(rows).toLowerCase()).not.toContain(ORG.email.toLowerCase());
+  });
+  test("one public-form request can be erased by its id", async () => {
+    const h = await H.make(); const e = await live(h);
+    await form(h, e.eid, "only.form@example.org"); const [r] = await list(h, e); expect(r.email).toBe("only.form@example.org");
+    expect((await h.call("POST", `/api/events/${e.eid}/privacy/erase`, { requestId: "pr_0000000000000000", reason: "asked to be erased" }, e.org)).status).toBe(404);
+    await e.ok(h.call("POST", `/api/events/${e.eid}/privacy/erase`, { requestId: r.id, reason: "asked to be erased" }, e.org));
+    expect((await list(h, e))[0].erased).toBe(true);
+  });
+  test("erasing a person clears the check-in name of the flat they are listed against", async () => {
+    const h = await H.make(); const e = await setup(h, { flats: 6 });
+    const hid = (await e.ok(h.call("POST", `/api/events/${e.eid}/holders`, { flatNo: "A-101", name: "Test Holder", email: "holder@example.org" }, e.org))).body.personId;
+    h.raw.run("INSERT INTO handshakes(id,event_id,flat_no,monitor_pid,monitor_hash,voter_hash,link_hash,created_ms,expires_ms,kind,attendee_name,mobile_masked,mobile_fp) VALUES('hs2',?,'A-101','p','m','v','l',1,2,'official','Test Attendee','xx','fp')", [e.eid]);
+    await e.ok(h.call("POST", `/api/events/${e.eid}/privacy/erase`, { personId: hid, reason: "asked to be erased" }, e.org));
+    expect(h.raw.query("SELECT attendee_name FROM handshakes WHERE id='hs2'").get()).toEqual({ attendee_name: "" });
+  });
+});

@@ -49,6 +49,8 @@ const PHONE_SHAPES: RegExp[] = [
   /(?<![\w])(?:\+?1[\s.-]?)?\(\d{3}\)[\s.-]?\d{3}[\s.-]?\d{4}(?![\w])/g, // (212) 555-0147
   /(?<![\w])\+1[\s.-]?\d{3}[\s.-]?\d{3}[\s.-]?\d{4}(?![\w])/g, // +1 212 555 0147
   /(?<![\w.-])\d{3}\.\d{3}\.\d{4}(?![\w-]|\.\d)/g, // 212.555.0147
+  /(?<![\w+])\+[1-9]\d{0,2}(?:[\s.-]?\(\d{1,4}\))?(?:[\s.-]\d{2,8}){2,5}(?![\w])/g, // +44 20 7946 0958, +971 50 123 4567
+  /(?<![\w+])\+[1-9]\d{8,13}(?![\w])/g, // +971501234567
 ];
 /** Hashes, signatures and ids are long opaque tokens; they can contain runs of digits by chance, so they are not phone numbers. */
 const OPAQUE = /[A-Za-z0-9_-]{14,}/g;

@@ -11,6 +11,10 @@ const reasonWords = (d) => d.purpose === "reschedule" ? t("Postponement fee (mov
 const maskMail = (e) => { const [a, b = ""] = String(e).split("@"); const [dom, ...rest] = b.split("."); return a.slice(0, 2) + "***@" + dom.slice(0, 1) + "***" + (rest.length ? "." + rest.join(".") : ""); };
 // TWN-05: after the payment window the page says this one sentence and does not offer to pay again.
 const CLAIM = "Your payment could not be confirmed. Please do not pay again. If money was taken, contact support and say which event.";
+// The "could not be confirmed" state is kept for a day on this device, so a reload does not offer to pay again.
+const HELD = "tw_pay_unconfirmed:" + token, HELD_MS = 24 * 3600_000;
+const held = () => { try { return Date.now() - Number(localStorage.getItem(HELD)) < HELD_MS; } catch { return false; } };
+const hold = (on) => { try { if (on) localStorage.setItem(HELD, String(Date.now())); else localStorage.removeItem(HELD); } catch { /* private mode */ } };
 const isNet = (e) => e?.code === "offline" || e?.status === 0 || e?.status >= 500;
 let timer = null, alive = 0;
 
@@ -32,7 +36,7 @@ function startPoll() {
   const mine = ++alive;
   const tick = async () => {
     if (mine !== alive) return;
-    if (!document.hidden) { try { const d = await get("/api/pay/link/" + token); if (mine !== alive) return; if (d.paid) { S.d = d; S.justPaid = true; return receipt(); } } catch { /* try again */ } }
+    if (!document.hidden) { try { const d = await get("/api/pay/link/" + token); if (mine !== alive) return; if (d.paid) { S.d = d; S.justPaid = true; hold(false); return receipt(); } } catch { /* try again */ } }
     timer = setTimeout(tick, 6000);
   };
   timer = setTimeout(tick, 6000);
@@ -43,7 +47,8 @@ async function load() {
   if (!token) return mount(root, msg("bad", t("This payment link is not complete."), null, t("How to fix: ") + t("Open the whole link you were sent, or ask for a new one.")));
   try { S.d = await get("/api/pay/link/" + token); } catch (e) { return mount(root, h("h2", null, t("We could not open this payment link")), isNet(e) ? msg("warn", t("Not reached yet"), t("Check your connection and try again."), null) : errorBox(e, load), isNet(e) ? h("button", { class: "btn", onclick: load, "data-test": "try-again" }, t("Try again")) : null); }
   await returnFromCheckout();
-  if (S.unconfirmed) { frameOf(S.d, msg("bad", t(CLAIM), null, null)); return startPoll(); }
+  if (S.d.paid) hold(false); else if (S.unconfirmed) hold(true); else S.unconfirmed = held();
+  if (S.unconfirmed && !S.d.paid) { frameOf(S.d, msg("bad", t(CLAIM), null, null)); return startPoll(); }
   if (S.d.paid) return receipt();
   S.step = 0; payerStep();
 }

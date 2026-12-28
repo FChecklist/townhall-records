@@ -88,3 +88,13 @@ describe("phone layouts written the US way", () => {
     for (const t of ["version 1.12.5", "date 26.12.2026", "total 1,000,000.00", "rule (12) 4 of 2026", "address 192.168.100.2000"]) expect(scanPublic(t)).toEqual([]);
   });
 });
+
+// TWN-09 (28 Dec 2026): numbers written with a country code are caught, and ordinary record text is not.
+describe("the scanner sees other countries' numbers", () => {
+  test("country-code forms are found", () => {
+    for (const n of ["+44 20 7946 0958", "+971 50 123 4567", "+65 9123 4567", "+61 (2) 9374 4000", "+971501234567"]) expect(scanPublic(`call ${n} today`).some((f) => f.kind === "phone")).toBe(true);
+  });
+  test("times, offsets and counts are left alone", () => {
+    for (const s of ["2026-12-01T10:00:00+05:30", "quorum +12 flats", "moved +2 days to 01-12-2026", "votes +10, -3"]) expect(scanPublic(s)).toEqual([]);
+  });
+});

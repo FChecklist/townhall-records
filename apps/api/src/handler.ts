@@ -692,6 +692,8 @@ async function fileRequest(c: Ctx, eid: string, channel: string, subjectRef: str
   let own: Bytes | null = null;
   // An erased person, or anyone living in an erased flat later, may still file: that request gets a key of its own, which a later erasure destroys too.
   if (subjectRef) { try { own = await subjectKey(c, eid, subjectRef, true); } catch (e) { if (!(e instanceof ApiError && e.status === 410)) throw e; own = await subjectKey(c, eid, "req:" + id, true); } }
+  // A public-form request has no subject, but it holds a name and e-mail: give it its own key so an erasure can destroy it (TWN-04).
+  if (!subjectRef) own = await subjectKey(c, eid, "req:" + id, true);
   const ct = await aesEncrypt(own ?? (await eventKey(c, eid)), JSON.stringify(detail), eid + "|privacy|" + id);
   await tx.add("privacy_request", { system: true }, { requestId: id, type, channel } as any, (seq) => [c.db.prepare("INSERT INTO privacy_requests(id,event_id,type,channel,subject_ref,ct,at_ms,log_seq) VALUES(?,?,?,?,?,?,?,?)").bind(id, eid, type, channel, subjectRef, ct, c.now, seq)]);
   await tx.commit(); return id;
@@ -708,14 +710,12 @@ route("POST", "/api/events/:id/privacy/contact", async (c, m) => {
   const detail = { name: str(c.body.name, "name", 2, 80), email: emailOf(c.body.email), note: str(c.body.note, "note", 3, 1000) };
   const id = await fileRequest(c, m[1]!, "public_form", null, String(c.body.type ?? ""), detail); return json({ requestId: id, message: "Received. The Organizer will reply to the e-mail you gave." }, 201);
 });
-/** The request's own key if it has one, else the subject's key; rows written before this change (and public-form rows) use the event key. */
+/** The request's own key if it has one, else the subject's key; rows written before those keys use the event key. */
 async function openRequest(c: Ctx, eid: string, evKey: Bytes, r: { id: string; subject_ref: string | null; ct: string }): Promise<Record<string, unknown>> {
   const aad = eid + "|privacy|" + r.id;
-  if (r.subject_ref) {
-    let own: Bytes | null = null;
-    try { own = (await subjectKey(c, eid, "req:" + r.id, false, evKey)) ?? (await subjectKey(c, eid, r.subject_ref, false, evKey)); } catch { return { erased: true }; }
-    if (own) { try { return JSON.parse(await aesDecrypt(own, r.ct, aad)); } catch { /* written under the event key */ } }
-  }
+  let own: Bytes | null = null;
+  try { own = (await subjectKey(c, eid, "req:" + r.id, false, evKey)) ?? (r.subject_ref ? await subjectKey(c, eid, r.subject_ref, false, evKey) : null); } catch { return { erased: true }; }
+  if (own) { try { return JSON.parse(await aesDecrypt(own, r.ct, aad)); } catch { /* written under the event key */ } }
   try { return JSON.parse(await aesDecrypt(evKey, r.ct, aad)); } catch { return { erased: true }; }
 }
 route("GET", "/api/events/:id/privacy/requests", async (c, m) => {
@@ -732,11 +732,20 @@ route("POST", "/api/events/:id/privacy/requests/:rid/resolve", async (c, m) => {
 });
 /** The name and mobile traces typed at check-in are working data: erasure clears them (the record tables keep only ciphertext). */
 const clearCheckinStmt = (c: Ctx, eid: string, flatNo: string | null) => c.db.prepare("UPDATE handshakes SET attendee_name='', mobile_masked=NULL, mobile_fp=NULL WHERE event_id=?" + (flatNo === null ? "" : " AND flat_no=?")).bind(...(flatNo === null ? [eid] : [eid, flatNo]));
-/** The payments of this event whose payer typed the same e-mail as this person. */
-async function paymentsPaidBy(c: Ctx, eid: string, st: EventState, personId: string): Promise<string[]> {
+/** The e-mail this person is listed with, in lower case; "" once erased. */
+async function emailOfPerson(c: Ctx, eid: string, personId: string): Promise<string> {
   const r = await c.db.prepare("SELECT ct FROM private_contacts WHERE person_id=? AND event_id=?").bind(personId, eid).first<{ ct: string }>();
-  const email = r ? (await openContact(c, eid, personId, r.ct))?.email.toLowerCase() : "";
-  if (!email) return [];
+  return (r ? (await openContact(c, eid, personId, r.ct))?.email.toLowerCase() : "") ?? "";
+}
+/** The public-form privacy requests typed with this e-mail, as their key names ("req:<id>"). */
+async function publicRequestsBy(c: Ctx, eid: string, email: string): Promise<string[]> {
+  const rows = (await c.db.prepare("SELECT id, subject_ref, ct FROM privacy_requests WHERE event_id=? AND channel='public_form'").bind(eid).all<{ id: string; subject_ref: string | null; ct: string }>()).results;
+  const out: string[] = []; const evKey = rows.length ? await eventKey(c, eid) : null;
+  for (const r of rows) if (String((await openRequest(c, eid, evKey!, r)).email ?? "").toLowerCase() === email) out.push("req:" + r.id);
+  return out;
+}
+/** The payments of this event whose payer typed this e-mail. */
+async function paymentsPaidBy(c: Ctx, eid: string, st: EventState, email: string): Promise<string[]> {
   const out: string[] = [];
   for (const id of new Set(st.payments.map((p) => p.paymentId))) {
     const v = await kvGet(c, "payer:" + id); if (!v) continue;
@@ -754,12 +763,21 @@ route("POST", "/api/events/:id/privacy/erase", async (c, m) => {
   const payer = typeof c.body.paymentId === "string" ? c.body.paymentId : null; // the person who paid through a payment link
   if (payer && !st.payments.some((p) => p.paymentId === payer)) throw err(404, "no_payment", "No such payment.");
   const payers = new Set<string>(payer ? [payer] : []);
-  // Read before any key is destroyed: the person's e-mail finds the payment-link details they typed as a payer.
-  if (typeof c.body.personId === "string") for (const id of await paymentsPaidBy(c, tx.eid, st, c.body.personId)) payers.add(id);
+  // Read before any key is destroyed: the person's e-mail finds what they typed as a payer and on the public privacy form.
+  const email = typeof c.body.personId === "string" ? await emailOfPerson(c, tx.eid, c.body.personId) : "";
+  if (email) { for (const id of await paymentsPaidBy(c, tx.eid, st, email)) payers.add(id); refs.push(...(await publicRequestsBy(c, tx.eid, email))); }
+  // Someone who only ever used the public form is not a listed person: the Organizer erases that one request by its id.
+  if (typeof c.body.requestId === "string") {
+    if (!(await c.db.prepare("SELECT 1 x FROM privacy_requests WHERE id=? AND event_id=? AND channel='public_form'").bind(c.body.requestId, tx.eid).first())) throw err(404, "no_request", "No such request.");
+    refs.push("req:" + c.body.requestId);
+  }
   for (const id of payers) refs.push("pay:" + id);
-  if (!refs.length) throw err(400, "nothing", "Say personId, flatNo and/or paymentId.");
+  if (!refs.length) throw err(400, "nothing", "Say personId, flatNo, paymentId and/or requestId.");
   for (const ref of refs) await c.db.prepare("INSERT INTO subject_keys(event_id,ref,wrapped_key,created_ms,destroyed_ms) VALUES(?,?,NULL,?,?) ON CONFLICT(event_id,ref) DO UPDATE SET wrapped_key=NULL, destroyed_ms=excluded.destroyed_ms").bind(tx.eid, ref, c.now, c.now).run();
-  if (typeof c.body.flatNo === "string") await clearCheckinStmt(c, tx.eid, c.body.flatNo).run();
+  // The check-in traces of the named flat, and of the flat the erased person is listed against (TWN-03).
+  const flats = new Set<string>(typeof c.body.flatNo === "string" ? [c.body.flatNo] : []);
+  if (typeof c.body.personId === "string") { const f = (await c.db.prepare("SELECT flat_no f FROM people WHERE id=? AND event_id=?").bind(c.body.personId, tx.eid).first<{ f: string | null }>())?.f; if (f) flats.add(f); }
+  for (const f of flats) await clearCheckinStmt(c, tx.eid, f).run();
   // Keys made for single requests are destroyed with their subject (same upsert as above).
   for (const ref of refs) await c.db.prepare("INSERT INTO subject_keys(event_id,ref,wrapped_key,created_ms,destroyed_ms) SELECT event_id,ref,NULL,created_ms,? FROM subject_keys WHERE event_id=? AND ref IN (SELECT 'req:'||id FROM privacy_requests WHERE event_id=? AND subject_ref=?) ON CONFLICT(event_id,ref) DO UPDATE SET wrapped_key=NULL, destroyed_ms=excluded.destroyed_ms").bind(c.now, tx.eid, tx.eid, ref).run();
   for (const id of payers) await c.db.prepare("UPDATE kv_state SET v='' WHERE k=?").bind("payer:" + id).run();

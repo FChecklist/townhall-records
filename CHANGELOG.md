@@ -6,6 +6,13 @@ The live version file is `apps/api/public/version.json`. The older in-app releas
 
 Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry here, an updated `version.json` and an updated `KNOWLEDGE-MAP.md`, all in the same pull request.
 
+## Unreleased - CHG-TOWNHALL-20261228-004 (no version change, not deployed)
+
+- Erasing a person also clears what they typed on the public privacy form (matched by e-mail; one request can also be erased by its id) and the check-in name of the flat they are listed against.
+- After a payment that could not be confirmed, reloading the pay page on the same device keeps the sentence for 24 hours instead of offering to pay again. The sentence now has Hindi.
+- The output scanner also finds phone numbers written with any country code.
+- No price, key, mode or payment setting changed; no database migration.
+
 ## Unreleased - CHG-TOWNHALL-20261227-003 (no version change, not deployed)
 
 - No hidden tick box (owner order of 27 Dec 2026, replacing the order of 10 Dec 2026). Team first sign-in has no tick box: the terms are on screen and the button says "I agree. Sign me in". The "Recreate this event" screen shows the "I agree to the terms" box, unticked, and it must be ticked. No new wording.
