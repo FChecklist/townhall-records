@@ -21,7 +21,7 @@ function fake({ balance = 0 } = {}) {
 }
 const call = async (w, path, body, e = env, key = env.PAYTEST_OWNER_KEY) => {
   const r = await handleApi(new Request("https://site.test/paytest/" + path, { method: "POST", headers: { "x-paytest-key": key }, body: JSON.stringify({ email: "owner@example.com", ...body }) }), e, path, w.f);
-  return { status: r.status, j: await r.json() };
+  return { status: r.status, j: (await r.json()) as any };
 };
 const results = (a) => a.j.steps.map((s) => s.n + ":" + s.result);
 
