@@ -49,9 +49,9 @@ const PHONE_SHAPES: RegExp[] = [
   /(?<![\w])(?:\+?1[\s.-]?)?\(\d{3}\)[\s.-]?\d{3}[\s.-]?\d{4}(?![\w])/g, // (212) 555-0147
   /(?<![\w])\+1[\s.-]?\d{3}[\s.-]?\d{3}[\s.-]?\d{4}(?![\w])/g, // +1 212 555 0147
   /(?<![\w.-])\d{3}\.\d{3}\.\d{4}(?![\w-]|\.\d)/g, // 212.555.0147
-  /(?<![\w+])\+[1-9]\d{0,2}(?:[\s.-]?\(\d{1,4}\))?(?:[\s.-]\d{2,8}){2,5}(?![\w])/g, // +44 20 7946 0958, +971 50 123 4567
-  /(?<![\w+])\+[1-9]\d{8,13}(?![\w])/g, // +971501234567
 ];
+/** A number written with a country code: "+", then digits with any spaces, dots, hyphens or brackets between them. It counts when it has 8 to 15 digits. */
+const INTL = /(?<![\d+])\+[1-9](?:[ .()-]{0,3}\d)+/g;
 /** Hashes, signatures and ids are long opaque tokens; they can contain runs of digits by chance, so they are not phone numbers. */
 const OPAQUE = /[A-Za-z0-9_-]{14,}/g;
 /** A run of 11+ hex characters / digits that includes at least one hex LETTER (an id or hash fragment). Real phone numbers have no letters. */
@@ -66,6 +66,9 @@ export function scanPublic(text: string, opt: ScanOptions = {}): ScanFinding[] {
   const stripped = t.replace(OPAQUE, (tok) => (/[A-Za-z]/.test(tok) || /^\d{13,}$/.test(tok) ? " " : tok));
   const strippedHex = stripped.replace(HEXID, " "); // short id fragments such as 9761113379ed (digits then hex letters) are ids, not phone numbers
   for (const re of PHONE_SHAPES) for (const m of strippedHex.match(re) ?? []) out.push({ kind: "phone", sample: m });
+  // Only tokens with a letter are dropped here, so that a long all-digit number after "+" is still counted.
+  const forIntl = t.replace(OPAQUE, (tok) => (/[A-Za-z]/.test(tok) ? " " : tok)).replace(HEXID, " ");
+  for (const m of forIntl.match(INTL) ?? []) { const n = m.replace(/\D/g, "").length; if (n >= 8 && n <= 15) out.push({ kind: "phone", sample: m }); }
   const low = text.toLowerCase();
   for (const f of opt.forbidden ?? []) if (f && low.includes(f.toLowerCase())) out.push({ kind: "forbidden", sample: f });
   return out;
