@@ -20,6 +20,13 @@ describe("no hidden terms tick box", () => {
   });
 });
 
+describe("private names and contacts box", () => {
+  test("starts unticked (owner order 28 Dec 2026)", () => {
+    expect(end).toContain('priv = h("input", { type: "checkbox", "data-test": "rc-private" })');
+    expect(end).toContain("privateRoll: priv.checked");
+  });
+});
+
 describe("messages do not ask for a tick in a hidden box", () => {
   test("the three terms_required messages", () => {
     for (const f of ["apps/api/src/handler.ts", "apps/api/public/assets/core.js", "apps/api/public/assets/fixes.js"]) {

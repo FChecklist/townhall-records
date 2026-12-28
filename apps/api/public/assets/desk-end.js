@@ -153,7 +153,7 @@ export async function render(ctx, el) {
   // ------------------------------------------------------------ 3. recreate
   async function secRecreate() {
     const title = h("input", { type: "text", "data-test": "rc-title", value: m.title || "", maxlength: 200 }), venue = h("input", { type: "text", "data-test": "rc-place", value: m.venue || "", maxlength: 200 }), when = h("input", { type: "datetime-local", "data-test": "rc-when" });
-    const priv = h("input", { type: "checkbox", checked: true, "data-test": "rc-private" }), agree = h("input", { type: "checkbox", "data-test": "rc-agree" }); const slot = h("div"), why = h("div", { class: "why-off" }); // Shown and unticked (owner order 27 Dec 2026: no hidden box).
+    const priv = h("input", { type: "checkbox", "data-test": "rc-private" }), agree = h("input", { type: "checkbox", "data-test": "rc-agree" }); const slot = h("div"), why = h("div", { class: "why-off" }); // Shown and unticked (owner order 27 Dec 2026: no hidden box).
     let tm = null; try { tm = await get("/api/terms"); } catch { /* shown below */ }
     const go = h("button", { class: "btn big", "data-test": "rc-go", onclick: () => busy(go, async () => {
       try {
