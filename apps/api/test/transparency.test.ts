@@ -115,7 +115,7 @@ describe("recreate a new meeting or election from an old one", () => {
     await ok(h.call("POST", `/api/events/${e.eid}/holders`, { flatNo: "A-101", name: "Meera Krishnan", email: "meera.krishnan@example.org", phone: "9812345678" }, e.org));
     await ok(h.call("POST", `/api/events/${e.eid}/officials`, { group: "returning_officer", name: "Col. R. Sethi", designation: "Returning Officer", authority: "Appointed 3 Oct" }, e.org));
     await ok(h.call("POST", `/api/events/${e.eid}/custom-rules`, { title: "Speaking time (minutes)", kind: "number", value: 3 }, e.org));
-    const r = await h.call("POST", `/api/events/${e.eid}/recreate`, { title: "AGM 2027", venue: "Clubhouse", scheduledMs: h.now + 30 * DAY, turnstile: "test-ok", acceptTerms: true, termsVersion: (await import("../../../packages/engine/src")).TERMS_VERSION }, e.org);
+    const r = await h.call("POST", `/api/events/${e.eid}/recreate`, { title: "AGM 2027", venue: "Clubhouse", scheduledMs: h.now + 30 * DAY, turnstile: "test-ok", privateRoll: true, acceptTerms: true, termsVersion: (await import("../../../packages/engine/src")).TERMS_VERSION }, e.org);
     expect(r.status).toBe(201); expect(r.body.copied).toContain("flat list"); expect(r.body.notCopied).toContain("votes");
     const v = await ok(h.call("POST", "/api/auth/verify", { eventId: r.body.eventId, personId: r.body.personId, code: h.codeFor(ORG.email) }));
     const m = (await h.call("GET", `/api/events/${r.body.eventId}`)).body.model;
@@ -123,6 +123,17 @@ describe("recreate a new meeting or election from an old one", () => {
     expect(m.officials.map((o: any) => o.name)).toEqual(["Col. R. Sethi"]); expect(m.customRules.map((c: any) => c.title)).toEqual(["Speaking time (minutes)"]);
     expect(m.attendance.present).toBe(0); expect(m.points[0].tally ?? null).toBeNull();
     const contacts = await ok(h.call("GET", `/api/events/${r.body.eventId}/contacts`, undefined, v.body.token)); expect(contacts.body.contacts.some((c: any) => c.name === "Meera Krishnan")).toBe(true);
+  });
+  test("private names and contacts are copied only when asked for: left out, or false, copies none", async () => {
+    for (const extra of [{}, { privateRoll: false }]) {
+      const h = await H.make(); const e = await setup(h, { flats: 3 });
+      await ok(h.call("POST", `/api/events/${e.eid}/holders`, { flatNo: "A-101", name: "Meera Krishnan", email: "meera.krishnan@example.org", phone: "9812345678" }, e.org));
+      const r = await ok(h.call("POST", `/api/events/${e.eid}/recreate`, { title: "AGM 2027", venue: "Clubhouse", scheduledMs: h.now + 30 * DAY, turnstile: "test-ok", acceptTerms: true, termsVersion: (await import("../../../packages/engine/src")).TERMS_VERSION, ...extra }, e.org));
+      expect(r.body.copied).not.toContain("private names");
+      const v = await ok(h.call("POST", "/api/auth/verify", { eventId: r.body.eventId, personId: r.body.personId, code: h.codeFor(ORG.email), turnstile: "test-ok" }));
+      const contacts = await ok(h.call("GET", `/api/events/${r.body.eventId}/contacts`, undefined, v.body.token));
+      expect(JSON.stringify(contacts.body)).not.toContain("Meera");
+    }
   });
 });
 describe("privacy rights, one person at a time", () => {

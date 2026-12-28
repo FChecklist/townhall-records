@@ -13,6 +13,10 @@ Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry 
 - The output scanner also finds phone numbers written with any country code.
 - No price, key, mode or payment setting changed; no database migration.
 
+## Unreleased - CHG-TOWNHALL-20261228-001 (no version change, not deployed)
+
+- "Recreate this event": "Also copy the private names and contacts" now starts unticked, and the server copies them only when asked for (owner answer of 28 Dec 2026). No new wording.
+
 ## Unreleased - CHG-TOWNHALL-20261227-003 (no version change, not deployed)
 
 - No hidden tick box (owner order of 27 Dec 2026, replacing the order of 10 Dec 2026). Team first sign-in has no tick box: the terms are on screen and the button says "I agree. Sign me in". The "Recreate this event" screen shows the "I agree to the terms" box, unticked, and it must be ticked. No new wording.
