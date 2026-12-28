@@ -56,7 +56,7 @@ describe("a whole meeting, end to end", () => {
     // The base64 signature (sig) is not personal data, and a 4-letter fragment of a name can occur in it by chance (the scan is a case-insensitive substring match), so the scan covers the hash and the readable entry, not the signature.
     const everything = page.text + JSON.stringify(log.entries.map((x) => ({ entry: x.entry, hash: x.hash }))); expect(scanPublic(everything, { allow: ["REG/2020/118"], forbidden: [...PRIVATE, "Owner Number"] })).toEqual([]); // (an ID number is never stored at all, so there is nothing to find)
     expect(h.raw.query("SELECT COUNT(*) c FROM attendance WHERE doc_last4 IS NOT NULL").get()).toEqual({ c: 0 });
-    for (const w of ["COMPLETED", "Chronology", "Who verified the ID", "Who did what, and when", "Col. R. Sethi", "Speaking time (minutes)", "Raj****** Aga******", "Sun****** Ver******"]) expect(page.text).toContain(w);
+    for (const w of ["COMPLETED", "Chronology", "Who verified the ID", "Who did what, and when", "Col****** R****** Set******", "Speaking time (minutes)", "Raj****** Aga******", "Sun****** Ver******"]) expect(page.text).toContain(w);
     const m = (await h.call("GET", `/api/events/${e.eid}`)).body.model; expect(m.chronology.length).toBe(log.entries.length); expect(m.points[0].tally?.outcome ?? m.points[0].result?.outcome ?? "carried").toBeTruthy();
     const pdfRes = await h.call("GET", `/api/r/${e.eid}/pdf`); for (const w of [`MEETING ID ${e.eid}`, "Chronology", "Col. R. Sethi", "signature"]) expect(pdfRes.text).toContain(w);
     expect(h.raw.query("SELECT COUNT(*) c FROM roll_documents").get()).toEqual({ c: 1 }); expect((h.raw.query("SELECT COUNT(*) c FROM attendance_evidence").get() as any).c).toBe(3);

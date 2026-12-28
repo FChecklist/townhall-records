@@ -653,7 +653,7 @@ route("POST", "/api/events/:id/custom-rules", async (c, m) => {
   return json({ ok: true, count: (await tx.st()).customRules.size });
 });
 // ---- committee, returning officers, government officers, observers ... (all optional, all typed by the Organizer; attendance is marked; signature lines are printed)
-route("GET", "/api/officials/groups", async () => json({ groups: OFFICIAL_GROUPS, note: "All optional. Write the name, designation and authority yourself; the same group can be used many times." }));
+route("GET", "/api/officials/groups", async () => json({ groups: OFFICIAL_GROUPS, note: "All optional. Write the name, designation and authority yourself; the same group can be used many times. The name is shown partly hidden with * everywhere, including the printed signature lines." }));
 route("POST", "/api/events/:id/officials", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "edit_setup"); const st = await tx.st();
   if (st.status === "live" || st.status === "closed") throw err(403, "frozen", "The list of officials is published before the start and cannot change after it.");
@@ -662,7 +662,10 @@ route("POST", "/api/events/:id/officials", async (c, m) => {
   const group = String(c.body.group ?? ""); if (!OFFICIAL_GROUP_IDS.has(group)) throw err(400, "bad_group", "Choose one of the groups, or Other and write the title yourself.");
   if (given && !st.officials.has(given)) throw err(404, "no_official", "No such entry."); if (!given && st.officials.size >= 60) throw err(400, "too_many", "That is enough entries (60).");
   const id = given || newId("of_", 6);
-  const entry = { id, group, groupLabel: optStr(c.body.groupLabel, "groupLabel", 100) ?? "", name: str(c.body.name, "name", 2, 120), designation: optStr(c.body.designation, "designation", 160) ?? "", authority: optStr(c.body.authority, "authority", 200) ?? "", note: optStr(c.body.note, "note", 300) ?? "" };
+  // The terms say every name is published partly hidden, so an official's name is hidden before it is written to the record.
+  // An edit that sends the stored (already hidden) name back keeps it as it is.
+  const typed = str(c.body.name, "name", 2, 120), name = typed === st.officials.get(given)?.name ? typed : maskName(typed);
+  const entry = { id, group, groupLabel: optStr(c.body.groupLabel, "groupLabel", 100) ?? "", name, designation: optStr(c.body.designation, "designation", 160) ?? "", authority: optStr(c.body.authority, "authority", 200) ?? "", note: optStr(c.body.note, "note", 300) ?? "" };
   await tx.add("official_set", ENTRY_ACTOR(st, pid), entry as any); await tx.commit(); return json({ ok: true, id, count: (await tx.st()).officials.size }, given ? 200 : 201);
 });
 route("POST", "/api/events/:id/officials/:oid/attendance", async (c, m) => {
