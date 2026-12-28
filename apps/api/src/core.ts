@@ -218,6 +218,8 @@ export { MemoryPasscodeStore };
 
 // ---- sessions ----
 export interface Session { tokenHash: string; kind: "staff" | "voter" | "super"; eventId: string | null; personId: string | null; flatNo: string | null }
+/** 400 days: how long a team or voter sign-in lasts from the last visit. */
+export const SESSION_TTL = 400 * 24 * 3600_000;
 export async function createSession(c: Ctx, s: { kind: Session["kind"]; eventId: string | null; personId: string | null; flatNo: string | null }, ttlMs: number): Promise<string> {
   const token = randomHex(32);
   const h = await pepperHash(c.env, "session", token);
@@ -235,6 +237,8 @@ export async function requireSession(c: Ctx, kind: Session["kind"]): Promise<Ses
     const sameBrowser = !!c.bid && !!r.browser_hash && (await pepperHash(c.env, "bid", c.bid)) === r.browser_hash;
     if (!sameDevice && !sameBrowser) throw err(403, "wrong_device", "This session belongs to another phone. Ask the Attendance Officer to link this phone.");
   }
+  // each visit moves the end date on, at most one write a day
+  if (kind !== "super" && r.expires_ms < c.now + SESSION_TTL - 24 * 3600_000) await c.db.prepare("UPDATE sessions SET expires_ms=? WHERE token_hash=?").bind(c.now + SESSION_TTL, h).run();
   return { tokenHash: h, kind: r.kind, eventId: r.event_id, personId: r.person_id, flatNo: r.flat_no };
 }
 

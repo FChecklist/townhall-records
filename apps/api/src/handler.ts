@@ -12,14 +12,15 @@ import {
 import { agendaPayload, openPointPayload, receiptOf, resultPayload, sealBoxPayload, type BoxBallot } from "../../../packages/engine/src/commands";
 import { centralConfigured, centralOrder, PAY_CLAIM, centralVerify, handleRazorpayWebhook, ownerLedger, pushSiteSummary, recordAttempt, hmacHex as payHmac, same as paySame } from "./payments";
 import {
-  ApiError, D1PasscodeStore, Tx, actorOf, checkTurnstile, createSession, err, int, json, loadEntries, mailLimit, mailQuotaLeft, mailsToday, newId, optStr, pepperHash, publicKey, rateLimit, readBody, requireSession,
+  ApiError, SESSION_TTL, D1PasscodeStore, Tx, actorOf, checkTurnstile, createSession, err, int, json, loadEntries, mailLimit, mailQuotaLeft, mailsToday, newId, optStr, pepperHash, publicKey, rateLimit, readBody, requireSession,
   sendMail, str, email as emailOf, testModeOn, type Ctx, type D1Stmt, type Env,
 } from "./core";
 
 export const PACKS: Map<string, EnginePack> = loadAllPacks(rulePacks, [], extraPacks);
 const EVENT_TYPES = ["agm", "sgm", "monthly", "committee", "custom"];
 const PRICES_PUBLIC = { india: { meeting: priceFor("meeting", "IN"), election: priceFor("election", "IN") }, world: { meeting: priceFor("meeting", "US"), election: priceFor("election", "US") } };
-const STAFF_TTL = 12 * 3600_000, VOTER_TTL = 8 * 3600_000;
+// Team and voter sign-ins last until "Sign out": 400 days, started again on each visit (requireSession). The platform owner's own sign-in is shorter and fixed.
+const STAFF_TTL = SESSION_TTL, VOTER_TTL = SESSION_TTL;
 const _unused = 0; void _unused;
 const ENTRY_ACTOR = (st: EventState, pid: string) => actorOf(pid, st.people.get(pid)?.roles[0] ?? "none");
 
@@ -325,6 +326,12 @@ route("POST", "/api/auth/lookup", async (c) => {
   const row = await c.db.prepare("SELECT person_id FROM private_contacts p WHERE event_id=? AND email_idx=? AND NOT EXISTS (SELECT 1 FROM subject_keys s WHERE s.event_id=p.event_id AND s.ref='p:'||p.person_id AND s.wrapped_key IS NULL) ORDER BY created_ms LIMIT 1").bind(eid, idx).first<{ person_id: string }>();
   if (row) { const tx = await Tx.load(c, eid).catch(() => null); if (tx) await issueLogin(c, eid, row.person_id, em, (await tx.st()).created?.society.name ?? "your society"); }
   return json({ sent: true });
+});
+// "Sign out": the sign-in ends on the server too. The row stays (its end time is now), so the record of sign-ins is unchanged.
+route("POST", "/api/auth/logout", async (c) => {
+  const m = /^Bearer ([0-9a-f]{64})$/.exec(c.req.headers.get("authorization") ?? "");
+  if (m) await c.db.prepare("UPDATE sessions SET expires_ms=? WHERE token_hash=? AND expires_ms>?").bind(c.now, await pepperHash(c.env, "session", m[1]!), c.now).run();
+  return json({ ok: true });
 });
 route("POST", "/api/auth/verify", async (c) => {
   const eid = str(c.body.eventId, "eventId", 10, 64), pid = str(c.body.personId, "personId", 3, 40), code = typeof c.body.code === "string" ? c.body.code : "";
