@@ -1,3 +1,4 @@
+// @ts-nocheck (a test of plain JavaScript files)
 // The owner's Rs 1 / US$ 1 test: off by default, owner key needed, fixed price, seven PASS/FAIL steps. Stand-in Moneypenny: no money, no network.
 import { describe, expect, test } from "bun:test";
 import { handleApi, onRequest } from "../../../functions/paytest/[[path]].js";
