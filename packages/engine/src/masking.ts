@@ -50,7 +50,7 @@ const PHONE_SHAPES: RegExp[] = [
   /(?<![\w])\+1[\s.-]?\d{3}[\s.-]?\d{3}[\s.-]?\d{4}(?![\w])/g, // +1 212 555 0147
   /(?<![\w.-])\d{3}\.\d{3}\.\d{4}(?![\w-]|\.\d)/g, // 212.555.0147
 ];
-/** A number written with a country code: "+", then digits with any spaces, dots, hyphens or brackets between them. It counts when it has 8 to 15 digits. */
+/** A number written with a country code: "+", then digits with any spaces, dots, hyphens or brackets between them. It counts when it has 8 to 15 digits; a run with nothing between the digits needs 9, so a number of milliseconds such as +19800000 is left alone. */
 const INTL = /(?<![\d+])\+[1-9](?:[ .()-]{0,3}\d)+/g;
 /** Hashes, signatures and ids are long opaque tokens; they can contain runs of digits by chance, so they are not phone numbers. */
 const OPAQUE = /[A-Za-z0-9_-]{14,}/g;
@@ -68,7 +68,7 @@ export function scanPublic(text: string, opt: ScanOptions = {}): ScanFinding[] {
   for (const re of PHONE_SHAPES) for (const m of strippedHex.match(re) ?? []) out.push({ kind: "phone", sample: m });
   // Only tokens with a letter are dropped here, so that a long all-digit number after "+" is still counted.
   const forIntl = t.replace(OPAQUE, (tok) => (/[A-Za-z]/.test(tok) ? " " : tok)).replace(HEXID, " ");
-  for (const m of forIntl.match(INTL) ?? []) { const n = m.replace(/\D/g, "").length; if (n >= 8 && n <= 15) out.push({ kind: "phone", sample: m }); }
+  for (const m of forIntl.match(INTL) ?? []) { const n = m.replace(/\D/g, "").length; if (n >= (/^\+\d+$/.test(m) ? 9 : 8) && n <= 15) out.push({ kind: "phone", sample: m }); }
   const low = text.toLowerCase();
   for (const f of opt.forbidden ?? []) if (f && low.includes(f.toLowerCase())) out.push({ kind: "forbidden", sample: f });
   return out;

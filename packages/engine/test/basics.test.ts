@@ -95,6 +95,6 @@ describe("the scanner sees other countries' numbers", () => {
     for (const n of ["+44 20 7946 0958", "+971 50 123 4567", "+65 9123 4567", "+61 (2) 9374 4000", "+971501234567", "+971 501234567", "+65 91234567", "+852 21234567", "+61 4 1234 5678", "+353 1 234 5678", "+33 1 23 45 67 89", "+44 (0)20 7946 0958", "+49 (30) 123456", "tel:+44-20-7946-0958"]) expect(scanPublic(`call ${n} today`).some((f) => f.kind === "phone")).toBe(true);
   });
   test("times, offsets and counts are left alone", () => {
-    for (const s of ["2026-12-01T10:00:00+05:30", "quorum +12 flats", "moved +2 days to 01-12-2026", "votes +10, -3", "+10 20 30"]) expect(scanPublic(s)).toEqual([]);
+    for (const s of ["2026-12-01T10:00:00+05:30", "quorum +12 flats", "moved +2 days to 01-12-2026", "votes +10, -3", "+10 20 30", "offset+19800000", "t+10800000;"]) expect(scanPublic(s)).toEqual([]);
   });
 });
