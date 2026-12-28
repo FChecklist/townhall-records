@@ -11,7 +11,7 @@ async function agenda(h: H, withPoint = true) {
   const pay = await ok(h.call("POST", `/api/events/${e.eid}/pay`, {}, e.org)); await ok(h.call("POST", "/api/pay/test-confirm", { eventId: e.eid, paymentId: pay.body.paymentId }, e.org));
   await ok(h.call("POST", `/api/events/${e.eid}/agenda/publish`, {}, e.org)); return e;
 }
-/** Moves the clock and keeps the staff sign-ins alive (they last 12 hours). */
+/** Moves the clock and keeps the staff sign-ins alive (they last until Sign out). */
 const advance = (h: H, ms: number) => { h.now += ms; h.raw.query("UPDATE sessions SET expires_ms = ?").run(h.now + DAY); };
 const sched = (h: H, plusMs: number, place = "Community hall") => defaultSchedule(h.now + plusMs, place);
 /** The full human path: choose, tick reasons, press Yes (the intent), type the shown number. */

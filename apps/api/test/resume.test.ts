@@ -44,6 +44,20 @@ describe("same link, same person, same point", () => {
     const me = await ok(h.call("GET", "/api/vote/resume", undefined, r.body.token)); expect(me.body.journey.step).toBe("waiting_for_vote"); expect(me.body.lastSeen).toBeTruthy();
     expect((await getLog(h, e.eid)).entries.filter((x) => x.entry.type === "session_resumed").length).toBe(1);
   });
+  test("after Sign out the same link on the same phone does not sign the voter back in", async () => {
+    const h = await H.make(); const e = await liveEvent(h); const c = await checkIn(h, e, "A-105");
+    h.device = VOTER_DEV; const again = await ok(h.call("GET", `/api/h/${c.hs.token}`)); // a newer sign-in, as from a second tab
+    await ok(h.call("POST", "/api/auth/logout", {}, again.body.token));
+    const r = await h.call("GET", `/api/h/${c.hs.token}`); expect(r.status).toBe(410); expect(r.body.error).toBe("signed_out");
+    expect((await h.call("GET", "/api/vote/resume", undefined, again.body.token)).status).toBe(401);
+    const c2 = await checkIn(h, e, "A-105"); // a new check-in works as before
+    expect((await h.call("GET", "/api/vote/resume", undefined, c2.token)).status).toBe(200);
+  });
+  test("a renewal cannot revive a session ended meanwhile", async () => {
+    const h = await H.make(); const e = await liveEvent(h); const c = await checkIn(h, e, "A-106");
+    h.device = VOTER_DEV; await ok(h.call("POST", "/api/auth/logout", {}, c.token)); h.now += 2 * DAY;
+    expect((await h.call("GET", "/api/vote/resume", undefined, c.token)).status).toBe(401);
+  });
   test("another phone with the same link is refused and the refusal is on record", async () => {
     const h = await H.make(); const e = await liveEvent(h); const c = await checkIn(h, e, "A-102");
     h.device = VOTER2_DEV; const r = await h.call("GET", `/api/h/${c.hs.token}`); expect(r.status).toBe(403); expect(r.body.error).toBe("not_recognised");

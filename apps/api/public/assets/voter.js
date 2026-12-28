@@ -1,6 +1,6 @@
 // THE VOTER PAGE (phone first). Served for /v/<eventId> (flat + 6-digit code) and /h/<handshakeToken> (check-in link from the officer).
 // One decision per screen. Nothing is queued silently: if the network drops the ticks stay on the screen and the voter presses Try again.
-import { h, frame, app, mount, t, get, post, store, errorBox, msg, wwh, radios, checks, field, busy, confirmBox, copyText, turnstileToken, loading, explain, fmtTime } from "/assets/core.js";
+import { h, frame, app, mount, t, get, post, store, errorBox, msg, wwh, radios, checks, field, busy, confirmBox, copyText, turnstileToken, loading, explain, fmtTime, toast } from "/assets/core.js";
 
 await frame({ nav: false });
 const root = app();
@@ -21,7 +21,7 @@ function stopPoll() { gen++; clearTimeout(pollTimer); pollTimer = null; }
 function show(w, ...kids) {
   stopPoll(); window.scrollTo(0, 0);
   const strip = h("details", { style: "margin-bottom:14px", open: !!w[4] }, h("summary", { class: "small muted", style: "cursor:pointer;min-height:40px;display:flex;align-items:center" }, t("Who, what, how, why")), wwh(t(w[0]), t(w[1]), t(w[2]), t(w[3])));
-  mount(root, strip, ...kids);
+  mount(root, strip, ...kids, S.tok ? ghost(t("Sign out"), signOut, { "data-test": "voter-signout" }) : null);
   const hd = root.querySelector("h1,h2"); if (hd) { hd.setAttribute("tabindex", "-1"); hd.focus({ preventScroll: true }); }
 }
 const big = (label, onclick, attrs = {}) => h("button", { class: "btn big", style: "width:100%;margin-top:14px", onclick, ...attrs }, label);
@@ -42,6 +42,12 @@ function notSent(retry) {
   return h("div", { class: "msg warn", role: "alert", "data-test": "not-sent" }, h("div", null, h("span", { class: "ti" }, t("Not sent yet")), h("span", null, t("This did not reach the server. What you ticked or typed is still on this screen.")), h("span", { class: "fix" }, t("How to fix: ") + t("Check your Wi-Fi or mobile data, then press Try again.")), h("button", { class: "btn", style: "margin-top:10px", onclick: retry, "data-test": "try-again" }, t("Try again"))));
 }
 const isNet = (e) => e?.code === "offline" || e?.status === 0 || e?.status >= 500;
+
+async function signOut() {
+  if (!(await confirmBox(t("Sign out"), t("To come back, ask the officer for a new check-in link or a new 6-digit code.")))) return;
+  try { await post("/api/auth/logout", {}, S.tok); } catch (e) { if (!isSession(e)) return toast(t("Sign out did not reach the server. You are still signed in. Try again.")); } // not ended on the server, so this phone stays signed in
+  store.del(SK); location.replace(S.eid ? "/v/" + S.eid : location.href);
+}
 
 // ---------------------------------------------------------------- session ended / other phone
 function sessionProblem(e, retry) {

@@ -46,10 +46,13 @@ export function deviceId() {
   if (!/^[A-Za-z0-9]{16,64}$/.test(d)) { d = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()).replace(/-/g, ""); try { localStorage.setItem("tw_device", d); } catch { /* */ } }
   return d;
 }
+// The team and voter sign-ins are kept on this device until "Sign out"; everything else (the owner console's sign-in too) is gone when the tab closes.
+const KEPT = ["desk", "voter"];
+const box = (k) => (KEPT.includes(k) ? localStorage : sessionStorage);
 export const store = {
-  get(k) { try { return JSON.parse(sessionStorage.getItem("tw_" + k) || "null"); } catch { return null; } },
-  set(k, v) { try { sessionStorage.setItem("tw_" + k, JSON.stringify(v)); } catch { /* */ } },
-  del(k) { try { sessionStorage.removeItem("tw_" + k); } catch { /* */ } },
+  get(k) { try { return JSON.parse(box(k).getItem("tw_" + k) || sessionStorage.getItem("tw_" + k) || "null"); } catch { return null; } },
+  set(k, v) { try { box(k).setItem("tw_" + k, JSON.stringify(v)); } catch { /* */ } },
+  del(k) { try { box(k).removeItem("tw_" + k); sessionStorage.removeItem("tw_" + k); } catch { /* */ } },
   // last event the team member worked on: remembered on this device only, never a password or code
   pref(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem("tw_p_" + k) || "null"); localStorage.setItem("tw_p_" + k, JSON.stringify(v)); } catch { return null; } },
 };

@@ -88,6 +88,7 @@ export const FIXES = {
   not_pdf: "In Excel choose File, Save As, PDF. Then upload that PDF.",
   not_present: "Mark the flat present first, then give the code.",
   not_published: "The report appears when the event is closed.",
+  signed_out: "Ask the Attendance Officer for a new check-in link or a new 6-digit code.",
   not_recognised: "Ask the Attendance Monitor to link this phone again.",
   not_signed_in: "Sign in again with your e-mail. It takes under a minute.",
   not_sealed: "The receipt list appears when voting on this point closes.",

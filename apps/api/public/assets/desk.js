@@ -1,6 +1,6 @@
 // /desk/ : the Team Desk shell. Signs the person in (one-tap link, 6-digit code, or lost-link lookup), loads the event and shows a role-aware tab bar.
 // Each tab is a separate module: desk-<name>.js exporting render(ctx, el) (the team tab: renderTeam). See docs/UI-BUILD-BRIEF.md "Desk module contract".
-import { h, $, frame, app, mount, t, get, post, put, store, field, wwh, stageBar, errorBox, msg, busy, loading, shortCode, turnstileToken, TownError } from "/assets/core.js";
+import { h, $, frame, app, mount, t, get, post, put, store, field, wwh, stageBar, errorBox, msg, busy, loading, shortCode, turnstileToken, TownError, toast } from "/assets/core.js";
 import { ORDER, ROLE_WORD, rightsOf, landingTab } from "/assets/desk-rights.js"; // who may work on which section: the one table (also used by desk-home.js)
 await frame({ active: "/desk/" });
 
@@ -9,7 +9,7 @@ const STAFF = ["organizer", "host"];
 const STATUS_WORD = { setup: "Setting up", agenda_published: "Notice published", live: "Live now", postponed: "Postponed", closed: "Finished" };
 const TABS = { home: ["Home", "desk-home.js", "render"], setup: ["Setup", "desk-setup.js", "render"], day: ["Voting day", "desk-day.js", "render"], team: ["Team", "desk-team.js", "renderTeam"], checkin: ["Check-in", "desk-checkin.js", "render"], end: ["End or move", "desk-end.js", "render"], record: ["Record", "desk-record.js", "render"] };
 
-let SES = store.get("desk"); // {eid, pid, token, roles}  (this tab only; gone when the tab closes)
+let SES = store.get("desk"); // {eid, pid, token, roles}  (kept on this device until Sign out)
 let ctx = null, curTab = null, drawSeq = 0, termsInfo = null, oneTap = null; // oneTap = {e,p,c}: the code from the link lives only in memory
 let shell = null;
 
@@ -146,7 +146,9 @@ function expire(message) {
   const e = SES?.eid, p = SES?.pid; SES = null; ctx = null; store.del("desk");
   if (e && p) { store.set("desk_pending", { e, p }); viewCode(e, p, message || t("Your sign-in has ended. Please sign in again with a new code.")); } else viewLanding(message || t("Your sign-in has ended. Please sign in again."));
 }
-function signOut() { SES = null; ctx = null; shell = null; store.del("desk"); store.del("desk_pending"); store.del("desk_tab"); viewLanding(); }
+async function signOut() {
+  if (SES?.token) { try { await post("/api/auth/logout", {}, SES.token); } catch (e) { if (e.status !== 401) return toast(t("Sign out did not reach the server. You are still signed in. Try again.")); } } // not ended on the server, so this device stays signed in
+  SES = null; ctx = null; shell = null; store.del("desk"); store.del("desk_pending"); store.del("desk_tab"); viewLanding(); }
 
 // ---------------------------------------------------------------- loading the event
 const authed = async (fn) => { try { return await fn(); } catch (e) { if (e instanceof TownError && e.status === 401) { expire(); throw Object.assign(e, { handled: true }); } throw e; } };
