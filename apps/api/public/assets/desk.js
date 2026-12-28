@@ -1,6 +1,6 @@
 // /desk/ : the Team Desk shell. Signs the person in (one-tap link, 6-digit code, or lost-link lookup), loads the event and shows a role-aware tab bar.
 // Each tab is a separate module: desk-<name>.js exporting render(ctx, el) (the team tab: renderTeam). See docs/UI-BUILD-BRIEF.md "Desk module contract".
-import { h, $, frame, app, mount, t, get, post, put, store, field, wwh, stageBar, errorBox, msg, busy, loading, shortCode, turnstileToken, TownError } from "/assets/core.js";
+import { h, $, frame, app, mount, t, get, post, put, store, field, wwh, stageBar, errorBox, msg, busy, loading, shortCode, turnstileToken, TownError, toast } from "/assets/core.js";
 import { ORDER, ROLE_WORD, rightsOf, landingTab } from "/assets/desk-rights.js"; // who may work on which section: the one table (also used by desk-home.js)
 await frame({ active: "/desk/" });
 
@@ -146,7 +146,9 @@ function expire(message) {
   const e = SES?.eid, p = SES?.pid; SES = null; ctx = null; store.del("desk");
   if (e && p) { store.set("desk_pending", { e, p }); viewCode(e, p, message || t("Your sign-in has ended. Please sign in again with a new code.")); } else viewLanding(message || t("Your sign-in has ended. Please sign in again."));
 }
-function signOut() { if (SES?.token) post("/api/auth/logout", {}, SES.token).catch(() => {}); SES = null; ctx = null; shell = null; store.del("desk"); store.del("desk_pending"); store.del("desk_tab"); viewLanding(); }
+async function signOut() {
+  if (SES?.token) { try { await post("/api/auth/logout", {}, SES.token); } catch (e) { if (e.status !== 401) return toast(t("Sign out did not reach the server. You are still signed in. Try again.")); } } // not ended on the server, so this device stays signed in
+  SES = null; ctx = null; shell = null; store.del("desk"); store.del("desk_pending"); store.del("desk_tab"); viewLanding(); }
 
 // ---------------------------------------------------------------- loading the event
 const authed = async (fn) => { try { return await fn(); } catch (e) { if (e instanceof TownError && e.status === 401) { expire(); throw Object.assign(e, { handled: true }); } throw e; } };

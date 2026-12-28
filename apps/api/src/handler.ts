@@ -328,9 +328,17 @@ route("POST", "/api/auth/lookup", async (c) => {
   return json({ sent: true });
 });
 // "Sign out": the sign-in ends on the server too. The row stays (its end time is now), so the record of sign-ins is unchanged.
+// A voter's completed check-in links are cancelled with it (voided_ms), so opening the link again cannot sign them straight back in.
 route("POST", "/api/auth/logout", async (c) => {
   const m = /^Bearer ([0-9a-f]{64})$/.exec(c.req.headers.get("authorization") ?? "");
-  if (m) await c.db.prepare("UPDATE sessions SET expires_ms=? WHERE token_hash=? AND expires_ms>?").bind(c.now, await pepperHash(c.env, "session", m[1]!), c.now).run();
+  if (!m) return json({ ok: true });
+  const th = await pepperHash(c.env, "session", m[1]!);
+  const s = await c.db.prepare("SELECT kind, event_id, flat_no, device_hash, expires_ms FROM sessions WHERE token_hash=?").bind(th).first<any>();
+  if (!s) return json({ ok: true });
+  if (s.kind !== "voter") { await c.db.prepare("UPDATE sessions SET expires_ms=? WHERE token_hash=? AND expires_ms>?").bind(c.now, th, c.now).run(); return json({ ok: true }); }
+  // also a newer sign-in of the same flat on the same phone (the link opened again in another tab)
+  const ended: any = await c.db.prepare("UPDATE sessions SET expires_ms=? WHERE kind='voter' AND event_id=? AND flat_no=? AND expires_ms>? AND (token_hash=? OR device_hash=?)").bind(c.now, s.event_id, s.flat_no, c.now, th, s.device_hash).run();
+  if (ended?.meta?.changes) await c.db.prepare("UPDATE handshakes SET voided_ms=?, voter_token=NULL WHERE event_id=? AND flat_no=? AND completed_ms IS NOT NULL AND voided_ms IS NULL").bind(c.now, s.event_id, s.flat_no).run();
   return json({ ok: true });
 });
 route("POST", "/api/auth/verify", async (c) => {
@@ -1298,6 +1306,7 @@ route("GET", "/api/h/:token", async (c, m) => {
   const byDevice = !!h.deviceHash && h.deviceHash === devH, byCookie = !!c.bid && !!row?.browser_hash && row.browser_hash === bidH;
   if (h.completedMs) { // the same link opened again after check-in: recognise the person and put them back where they left
     if (!byDevice && !byCookie) throw err(403, "not_recognised", "This link was used on another phone. Ask the Attendance Officer to link this phone.");
+    if (h.voidedMs) throw err(410, "signed_out", "You signed out, so this link no longer signs you in. Ask the Attendance Officer for a new check-in link or a new 6-digit code.");
     const tx = await Tx.load(c, h.eventId); const st = await tx.st(); const token = randomHex(32);
     await tx.add("session_resumed", { flat: h.flatNo }, { flatNo: h.flatNo, handshakeId: h.id, via: byDevice && byCookie ? "device_and_browser" : byDevice ? "device" : "browser_cookie", deviceChanged: !byDevice });
     await tx.commit([

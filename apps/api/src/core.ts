@@ -238,7 +238,7 @@ export async function requireSession(c: Ctx, kind: Session["kind"]): Promise<Ses
     if (!sameDevice && !sameBrowser) throw err(403, "wrong_device", "This session belongs to another phone. Ask the Attendance Officer to link this phone.");
   }
   // each visit moves the end date on, at most one write a day
-  if (kind !== "super" && r.expires_ms < c.now + SESSION_TTL - 24 * 3600_000) await c.db.prepare("UPDATE sessions SET expires_ms=? WHERE token_hash=?").bind(c.now + SESSION_TTL, h).run();
+  if (kind !== "super" && r.expires_ms < c.now + SESSION_TTL - 24 * 3600_000) await c.db.prepare("UPDATE sessions SET expires_ms=? WHERE token_hash=? AND expires_ms>?").bind(c.now + SESSION_TTL, h, c.now).run(); // never revives one ended meanwhile
   return { tokenHash: h, kind: r.kind, eventId: r.event_id, personId: r.person_id, flatNo: r.flat_no };
 }
 

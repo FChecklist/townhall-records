@@ -44,9 +44,9 @@ function notSent(retry) {
 const isNet = (e) => e?.code === "offline" || e?.status === 0 || e?.status >= 500;
 
 async function signOut() {
-  if (!(await confirmBox(t("Sign out"), t("To come back, open your check-in link again or ask the officer for a new 6-digit code.")))) return;
-  try { await post("/api/auth/logout", {}, S.tok); } catch (e) { if (!isSession(e)) return toast(explain(e).title); } // not ended on the server, so this phone stays signed in
-  store.del(SK); location.reload();
+  if (!(await confirmBox(t("Sign out"), t("To come back, ask the officer for a new check-in link or a new 6-digit code.")))) return;
+  try { await post("/api/auth/logout", {}, S.tok); } catch (e) { if (!isSession(e)) return toast(t("Sign out did not reach the server. You are still signed in. Try again.")); } // not ended on the server, so this phone stays signed in
+  store.del(SK); location.replace(S.eid ? "/v/" + S.eid : location.href);
 }
 
 // ---------------------------------------------------------------- session ended / other phone
