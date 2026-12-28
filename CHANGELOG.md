@@ -6,6 +6,13 @@ The live version file is `apps/api/public/version.json`. The older in-app releas
 
 Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry here, an updated `version.json` and an updated `KNOWLEDGE-MAP.md`, all in the same pull request.
 
+## Unreleased - CHG-TOWNHALL-20261228-004 (no version change, not deployed)
+
+- Erasing a person also clears what they typed on the public privacy form (matched by e-mail; one request can also be erased by its id) and the check-in name of the flat they are listed against.
+- After a payment that could not be confirmed, reloading the pay page on the same device keeps the sentence for 24 hours instead of offering to pay again. The sentence now has Hindi.
+- The output scanner also finds phone numbers written with any country code.
+- No price, key, mode or payment setting changed; no database migration.
+
 ## Unreleased - CHG-TOWNHALL-20261228-001 (no version change, not deployed)
 
 - "Recreate this event": "Also copy the private names and contacts" now starts unticked, and the server copies them only when asked for (owner answer of 28 Dec 2026). No new wording.
