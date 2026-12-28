@@ -128,7 +128,7 @@ describe("recreate a new meeting or election from an old one", () => {
     for (const extra of [{}, { privateRoll: false }]) {
       const h = await H.make(); const e = await setup(h, { flats: 3 });
       await ok(h.call("POST", `/api/events/${e.eid}/holders`, { flatNo: "A-101", name: "Meera Krishnan", email: "meera.krishnan@example.org", phone: "9812345678" }, e.org));
-      const r = await ok(h.call("POST", `/api/events/${e.eid}/recreate`, { title: "AGM 2027", venue: "Clubhouse", scheduledMs: h.now + 30 * DAY, turnstile: "test-ok", acceptTerms: true, ...extra }, e.org));
+      const r = await ok(h.call("POST", `/api/events/${e.eid}/recreate`, { title: "AGM 2027", venue: "Clubhouse", scheduledMs: h.now + 30 * DAY, turnstile: "test-ok", acceptTerms: true, termsVersion: (await import("../../../packages/engine/src")).TERMS_VERSION, ...extra }, e.org));
       expect(r.body.copied).not.toContain("private names");
       const v = await ok(h.call("POST", "/api/auth/verify", { eventId: r.body.eventId, personId: r.body.personId, code: h.codeFor(ORG.email), turnstile: "test-ok" }));
       const contacts = await ok(h.call("GET", `/api/events/${r.body.eventId}/contacts`, undefined, v.body.token));
