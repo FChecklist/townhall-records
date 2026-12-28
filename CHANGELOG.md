@@ -6,6 +6,9 @@ The live version file is `apps/api/public/version.json`. The older in-app releas
 
 Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry here, an updated `version.json` and an updated `KNOWLEDGE-MAP.md`, all in the same pull request.
 
+## Unreleased - CHG-TOWNHALL-20261228-006 (no version change, not deployed)
+The names of committee members, officers and observers are now written partly hidden with * , on screen and on the printed signature lines, as Terms clause 4 says. Terms pages: added "A wrong or double charge is refunded in full."
+
 ## Unreleased - CHG-TOWNHALL-20261228-004 (no version change, not deployed)
 
 - Erasing a person also clears what they typed on the public privacy form (matched by e-mail; one request can also be erased by its id) and the check-in name of the flat they are listed against.
