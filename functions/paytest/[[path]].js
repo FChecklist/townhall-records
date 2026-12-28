@@ -183,6 +183,7 @@ export async function onRequest({ request, env, next }) {
   const path = new URL(request.url).pathname.replace(/^\/paytest\/?/, "").replace(/\/+$/, "");
   if (env.PAYTEST_ENABLED !== "1") return new Response("Not found", { status: 404 });
   if (request.method === "GET" && path === "") return new Response(PAGE, { headers: { ...HEADERS, "content-type": "text/html; charset=utf-8" } });
-  if (request.method === "GET" && path === "app.js") return new Response(`(${screen})(${JSON.stringify(NAMES)});`, { headers: { ...HEADERS, "content-type": "text/javascript; charset=utf-8" } });
+  // __name: the bundler wraps the inner functions of screen() in this helper, which the browser does not have; define it first.
+  if (request.method === "GET" && path === "app.js") return new Response(`var __name=(f)=>f;(${screen})(${JSON.stringify(NAMES)});`, { headers: { ...HEADERS, "content-type": "text/javascript; charset=utf-8" } });
   return handleApi(request, env, path);
 }
