@@ -45,7 +45,7 @@ Evidence: tests live in `apps/api/test/*.test.ts` and `packages/engine/test/*.te
 - [x] states: setup, agenda published, live, postponed, closed (outcome: completed, stopped in between, cancelled); "rescheduled" shown when moved before the start. (`postpone`)
 - [x] six-stage tracker on the page: Rules, Attendance, Quorum, Vote, Count, Publish. (`features`)
 - [x] four dates, each with day/date/time/place; count-down timers; cannot go backwards. (`log-report`)
-- [x] postponing: before the start time free and unlimited; after it the first is free, every later one costs 50% of the event price (India Rs 249.50/749.50; elsewhere USD 2.50/7.50), payable by anyone through a link; the new date takes effect when paid; fee re-checked by the verifier. (`postpone`)
+- [x] postponing: before the start time free and unlimited; after it the first is free, every later one costs 50% of the event price (India Rs 2655/3105; elsewhere USD 29.50/34.50), payable by anyone through a link; the new date takes effect when paid; fee re-checked by the verifier. (`postpone`)
 - [x] ending: choose one outcome with tick-box reasons, press Yes, type the 4-digit number shown; five wrong tries kill the request. (`postpone`)
 - [x] automatic close and publish within 120 s of the scheduled end (can be switched off). (`features`)
 - [x] after publication nothing can be added (database triggers); only entries ABOUT the record (anchors, privacy erasure, report e-mails ...). (`security`)

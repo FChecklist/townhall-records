@@ -8,9 +8,9 @@ Requirement sources: owner decisions in the registry (DEC-P06-001 to 017) and th
 |---|---|---|---|
 | No address words anywhere a customer can read (X8) | owner rule X8, 2 Dec 2026 | apps/api/test/no-address.test.ts | CI pass; live check 13 Dec (0 hits on 38 pages) |
 | The mark 139 (Devanagari) on every page, once, first in body | CL-TOWNHALL-11 | apps/api/test/mark139.test.ts; dictionary-mark.test.ts | CI pass; live: site 35/35 and 3 app hosts; attendance repo FAIL (separate repo) |
-| Pricing: approved packs only, USD, Voter List $19 | DEC-P06-008, DEC-P06-011 | apps/api/test/site-home.test.ts | CI pass; live pricing page shows $19, $28, $33.50, $48.50, $68 |
+| Pricing: owner price list of 29 Dec 2026, USD: Voter List $49, Meetings $59, Elections $69, upgrade or further meeting $10, further election $20 (Attendance is included in Meetings and Elections) | owner list 29 Dec 2026 (replaces DEC-P06-008, DEC-P06-011) | apps/api/test/site-home.test.ts, site-hoa.test.ts, site-health.test.ts | CI on the PR; not deployed (the live pages still show the older figures until release) |
 | Rupee figures at 1 USD = 90 INR on India pages | DEC-P06-009, DEC-P06-012 | apps/api/test/site-rwa.test.ts | CI pass; live rwa pages show Rs 1,710 to Rs 12,240 |
-| Meetings and Elections sold only with the Voter List; list prices $39 and $69 | DEC-P06-011, DEC-P06-015 | apps/api/test/site-home.test.ts, site-hoa.test.ts | CI pass; live pages checked for wording |
+| Meetings and Elections sold only with the Voter List; prices $59 (Meetings) and $69 (Elections), each including the Voter List and Attendance | DEC-P06-011, DEC-P06-015; owner list 29 Dec 2026 | apps/api/test/site-home.test.ts, site-hoa.test.ts | CI on the PR; not deployed |
 | HOA pages keep frozen H2 headings | DEC-P06-016 | apps/api/test/site-home.test.ts (0.5.1 (b) block) | CI pass |
 | Consent box hidden, pre-ticked | DEC-P06-006 | apps/api/test/hide-agree-box.test.ts | CI pass (app) |
 | Time zone before the time pickers | P06 checklist step 29 | apps/api/test/timezone-first.test.ts | CI pass |

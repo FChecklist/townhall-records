@@ -28,7 +28,7 @@ Step 1 screen collects the four milestones (start, voting start, voting end, end
 * Show the **terms** (`GET /api/terms`) with one check box on: event creation, a Host/Officer's first sign-in, a voter's first login. Send `acceptTerms: true` and `termsVersion`.
 * **Ballot designer** for the Organizer (layout, columns, order, accent colour, title, instruction, numbers, box size) with a live phone-size preview; **election format** chooser (one post per election / one election for all posts / first N), post names, how many a voter may tick (min and max), candidates (ids come back from the server).
 * **Ballot** for voters: one big check box per option; ticked = yes, not ticked = no; send `marks`. Always one column on a phone. Show whether the point is an open vote or a secret ballot before voting.
-* **Prices** by country (`/api/schema` `priceText`): India Rs 499 / Rs 1499, elsewhere USD 5 / USD 15.
+* **Prices** by country (`/api/schema` `priceText`): India Rs 5310 / Rs 6210, elsewhere USD 59 / USD 69.
 * **Final report**: buttons "Download PDF" (`/api/r/:id/pdf`), "Save page", "E-mail report" (`/api/events/:id/report/email`).
 * Organizer view of the **audit trail** (`/api/events/:id/audit`).
 
@@ -56,7 +56,7 @@ Team screen (Organizer/Host): "Hosts 3 of 5 · Attendance Monitors 7 of 10 (up t
 ## "End or move this event" screen (owner directive 2026-10-24)
 1. Four big tick-boxes (one choice): [ ] Completed  [ ] Stopped in between  [ ] Postponed (new date, time, place)  [ ] Cancelled. Disabled ones say why (`end-options`).
 2. Reason tick-boxes (several allowed): quorum not complete, venue unavailable, emergency, power/network problem, dispute, notice not proper, court/authority order, members asked, chair absent, other + a text box. For Postponed also: new date, time, place for each of the four milestones.
-3. For Postponed after the start time the screen shows the price in words ("Free - first postponement" or "Half the price: Rs 249.50"). Nothing is charged for a move before the start time.
+3. For Postponed after the start time the screen shows the price in words ("Free - first postponement" or "Half the price: Rs 2655"). Nothing is charged for a move before the start time.
 4. Button -> pop-up: "Are you sure? ..." [Yes] [No]. Yes -> the 4-digit number is shown in large type; the user types it into the box and presses Submit. Wrong number: "That number is not right. N tries left."
 5. If a fee is due: the screen shows the payment link with Copy / Share buttons ("Anyone can pay this"); the page updates by itself when paid.
 6. The public page then shows a large COMPLETED / STOPPED IN BETWEEN / POSTPONED / CANCELLED / RESCHEDULED box with the reasons, the new date and place, and the history of every move with its fee.
