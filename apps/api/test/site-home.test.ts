@@ -328,7 +328,9 @@ describe("0.5.1 (b) the twelve older hoa pages differ from 0.5.0 only in the hea
       .replace('<p class="muted mt">Voter records in the Voter List are kept always, with no end date.</p>', "")
       .replace('<p class="muted mt">These terms were drafted with AI and reviewed by the management of IT Services by Rajat Agarwal.</p>', "")
       .replace('<p class="muted mt">This notice was drafted with AI and reviewed by the management of IT Services by Rajat Agarwal.</p>', "")
-      .replace(" Voter records in the Voter List are kept always, with no end date.", "");
+      .replace(" Voter records in the Voter List are kept always, with no end date.", "")
+      // 29 Dec 2026: the sentence on secret ballots says what totals can show.
+      .replace("It does not record WHAT you voted. Results show only totals; where very few homes vote, or all vote the same way, the totals can show how a home voted.", "It does not record, and cannot show, WHAT you voted.");
     expect(back === old).toBe(true);
     expect(now).toContain("Website version 0.8.0");
   });
