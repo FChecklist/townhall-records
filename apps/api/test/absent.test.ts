@@ -63,7 +63,7 @@ describe("replace the Attendance Monitor", () => {
     const log = await chainOk(h, e.eid); const types = log.entries.map((x) => x.entry.type);
     const iRemove = types.lastIndexOf("role_removed"), iAppoint = types.lastIndexOf("role_appointed"); expect(iRemove).toBeGreaterThan(-1); expect(iRemove).toBeLessThan(iAppoint); // removal first, so the limits always hold
     const rem = log.entries[iRemove]!.entry; expect((rem.payload as any).pid).toBe(mon.pid); expect((rem.payload as any).reason).toBe("Replaced: reason kept privately"); expect((rem.actor as any).pid).toBe(e.pid);
-    expect(m.chronology.some((c: any) => c.what === "Removed a Attendance Monitor: Replaced: ill on the day")).toBe(true);
+    expect(m.chronology.some((c: any) => c.what === "Removed a Attendance Monitor: Replaced: reason kept privately")).toBe(true);
     expect((await mark(h, e.eid, "A-102", mon.token)).status).toBe(403); // the old Monitor has no role any more
     const v = await ok(h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: r.body.personId, code: h.codeFor(NEW.email) }));
     await ok(mark(h, e.eid, "A-102", v.body.token)); // the new Monitor checks people in
