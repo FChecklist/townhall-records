@@ -391,10 +391,10 @@ describe("platform: payments, mail quota, abuse limits, super console", () => {
     expect((await h2.call("POST", `/api/events/${e.eid}/pay`, {}, e.org)).status).toBe(503);
     expect((await h2.call("POST", "/api/pay/test-confirm", { eventId: e.eid, paymentId: "x" }, e.org)).status).toBe(404);
   });
-  test("prices: Rs 499 per meeting, Rs 1499 per election in India; the event cannot be published before payment", async () => {
+  test("prices: Rs 5310 per meeting, Rs 6210 per election in India; the event cannot be published before payment", async () => {
     const h = await H.make(); const m = await newEvent(h); const el = await newEvent(h, { kind: "election" });
-    expect((await h.call("POST", `/api/events/${m.eid}/pay`, {}, m.org)).body.amountMinor).toBe(49900);
-    expect((await h.call("POST", `/api/events/${el.eid}/pay`, {}, el.org)).body.amountMinor).toBe(149900);
+    expect((await h.call("POST", `/api/events/${m.eid}/pay`, {}, m.org)).body.amountMinor).toBe(531000);
+    expect((await h.call("POST", `/api/events/${el.eid}/pay`, {}, el.org)).body.amountMinor).toBe(621000);
     await h.call("PUT", `/api/events/${m.eid}/roll`, { flats: flatsOf(3) }, m.org); await h.call("POST", `/api/events/${m.eid}/points`, { kind: "resolution", title: "Q" }, m.org);
     const p = await h.call("POST", `/api/events/${m.eid}/agenda/publish`, {}, m.org); expect(p.status).toBe(403); expect(p.body.error).toBe("not_paid");
   });
