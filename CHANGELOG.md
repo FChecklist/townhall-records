@@ -6,6 +6,11 @@ The live version file is `apps/api/public/version.json`. The older in-app releas
 
 Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry here, an updated `version.json` and an updated `KNOWLEDGE-MAP.md`, all in the same pull request.
 
+## Unreleased - 29 Dec 2026 (legal wording; not deployed)
+
+- Legal pages say they were drafted with AI and reviewed by the management of IT Services by Rajat Agarwal. Wording only; no price, setting, database or behaviour change.
+- The Terms and privacy wording state that voter records are kept always, with no end date.
+
 ## Unreleased - CHG-TOWNHALL-20261228-007 (no version change, not deployed)
 Terms pages: added "A wrong or double charge is refunded in full."
 
