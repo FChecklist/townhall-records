@@ -38,7 +38,7 @@ describe("take the check-in over", () => {
     expect((entries[0]!.entry.actor as any).pid).toBe(e.pid); expect((entries[0]!.entry.payload as any).reason).toBe("reason kept privately");
     const chron = (await model(h, e.eid)).chronology.map((c: any) => c.what);
     expect(chron.some((w: string) => /Took over the check-in from the Attendance Monitor \(the Monitor is absent\): reason kept privately/.test(w))).toBe(true);
-    expect(chron.some((w: string) => /Handed the check-in back to the Attendance Monitor: The Monitor arrived/.test(w))).toBe(true);
+    expect(chron.some((w: string) => /Handed the check-in back to the Attendance Monitor: reason kept privately/.test(w))).toBe(true);
   });
   test("with no Monitor appointed there is nothing to take over (the Organizer already checks people in)", async () => {
     const h = await H.make(); const e = await setup(h); await ok(h.call("POST", `/api/events/${e.eid}/agenda/publish`, {}, e.org));
