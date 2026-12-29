@@ -236,8 +236,11 @@ function paperTools(ctx, m, p, slot) {
     try {
       const r = await busy(pbtn, () => ctx.call.post(`/points/${p.pointId}/paper`, { flatNo: sel.value }));
       // the paper is shown once to be printed and then forgotten: the screen never pairs a flat with a paper code
-      list.push({ status: "issued" });
-      showPaper({ svg: r.svg, qrText: r.qrText }); paintList(); await ctx.refresh();
+      const rec = { status: "issued" }; list.push(rec);
+      // the code is held only while this window is open, so a paper that did not print can be cancelled; after that no screen pairs it with the flat
+      const flatNo = sel.value;
+      showPaper({ svg: r.svg, qrText: r.qrText }, async () => { await ctx.call.post(`/points/${p.pointId}/paper/void`, { token: r.token, flatNo }); rec.status = "voided"; paintList(); toast(t("Paper cancelled.")); await ctx.refresh(); });
+      paintList(); await ctx.refresh();
     } catch (e) { out.replaceChildren(errorBox(e)); }
   } }, t("Print ballot"));
   const listBox = h("div", { "data-test": "paper-list-" + p.pointId });
@@ -267,10 +270,16 @@ function voidButton(ctx, p, present, list, repaint) {
       h("div", { class: "row", style: "justify-content:flex-end;margin-top:14px" }, h("button", { class: "btn ghost", onclick: () => m.close() }, t("Close")), send)]);
   } }, t("Void"));
 }
-function showPaper(rec) {
-  const m = modal([h("h3", null, t("Ballot paper")), parseSvg(rec.svg, true),
+function showPaper(rec, cancel) {
+  const res = h("div"); let m;
+  const close = h("button", { class: "btn ghost", "data-test": "paper-close", onclick: async () => { if (await confirmBox(t("Has the paper printed and been handed over?"), t("It cannot be shown again."), t("Yes, close"), t("No"))) m.close(); } }, t("Close"));
+  const spoil = h("button", { class: "btn ghost", "data-test": "paper-cancel-now", onclick: async () => {
+    if (!(await confirmBox(t("Cancel this paper?"), t("Use this if it did not print. The flat may be given a new one."), t("Yes, cancel it"), t("No")))) return;
+    try { await cancel(); m.close(); } catch (e) { res.replaceChildren(errorBox(e)); }
+  } }, t("It did not print: cancel this paper"));
+  m = modal([h("h3", null, t("Ballot paper")), parseSvg(rec.svg, true),
     h("p", { class: "small muted" }, t("Do not write the voter's name or flat on the paper. Print it, hand it over, and close this window.")),
-    h("div", { class: "row", style: "justify-content:flex-end" }, h("button", { class: "btn ghost", onclick: () => m.close() }, t("Close")), h("button", { class: "btn", "data-test": "print-now", onclick: () => printPaper(rec) }, t("Print")))]);
+    res, h("div", { class: "row", style: "justify-content:flex-end" }, spoil, close, h("button", { class: "btn", "data-test": "print-now", onclick: () => printPaper(rec) }, t("Print")))]);
 }
 async function sha256Hex(buf) { const d = await crypto.subtle.digest("SHA-256", buf); return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join(""); }
 function scanDialog(ctx, p, list, repaint) {

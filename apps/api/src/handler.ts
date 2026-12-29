@@ -703,7 +703,7 @@ route("GET", "/api/me/data", async (c) => {
 route("GET", "/api/events/:id/privacy/export/:pid", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "read_contacts"); const st = await tx.st(); const reason = str(c.url.searchParams.get("reason"), "reason", 5, 300);
   const note = await keepPrivate(c, tx.eid, "", "subject_access", { subject: m[2]!, reason, by: pid });
-  await tx.add("subject_access", ENTRY_ACTOR(st, pid), { by: pid } as any); await tx.commit([note]); return json(await subjectExport(c, tx, st, m[2]!));
+  await tx.add("subject_access", ENTRY_ACTOR(st, pid), { by: pid } as any); await tx.commit(note ? [note] : []); return json(await subjectExport(c, tx, st, m[2]!));
 });
 /** A signed-in person (staff or voter) files a request about their own data; or anyone files one through the public form with an e-mail the Organizer can reply to. */
 async function fileRequest(c: Ctx, eid: string, channel: string, subjectRef: string | null, type: string, detail: Record<string, unknown>) {
@@ -802,7 +802,7 @@ route("POST", "/api/events/:id/privacy/erase", async (c, m) => {
   for (const ref of refs) await c.db.prepare("INSERT INTO subject_keys(event_id,ref,wrapped_key,created_ms,destroyed_ms) SELECT event_id,ref,NULL,created_ms,? FROM subject_keys WHERE event_id=? AND ref IN (SELECT 'req:'||id FROM privacy_requests WHERE event_id=? AND subject_ref=?) ON CONFLICT(event_id,ref) DO UPDATE SET wrapped_key=NULL, destroyed_ms=excluded.destroyed_ms").bind(c.now, tx.eid, tx.eid, ref).run();
   for (const id of payers) await c.db.prepare("UPDATE kv_state SET v='' WHERE k=?").bind("payer:" + id).run();
   const note = await keepPrivate(c, tx.eid, "", "person_erased", { refs, reason, by: pid });
-  await tx.add("person_erased", ENTRY_ACTOR(st, pid), {} as any); await tx.commit([note]); return json({ ok: true, erased: refs, note: "These details can no longer be read by anyone. The public record is unchanged." });
+  await tx.add("person_erased", ENTRY_ACTOR(st, pid), {} as any); await tx.commit(note ? [note] : []); return json({ ok: true, erased: refs, note: "These details can no longer be read by anyone. The public record is unchanged." });
 });
 /** The WORKING view: while an Attendance Monitor is checking a person in, they see that person's name in full to compare with the ID; the moment the flat is marked present it is hidden again. Every look is logged. */
 route("GET", "/api/events/:id/verify/:flat", async (c, m) => {
@@ -917,6 +917,7 @@ route("POST", "/api/events/:id/people", async (c, m) => {
     const old = st.people.get(replaces); if (!old || !old.roles.includes("attendance_officer")) throw err(404, "no_role", "That person is not an Attendance Monitor.");
     if (replaces === c.body.personId) throw err(400, "bad_replace", "Choose a different person as the replacement.");
     swapReason = str(c.body.reason, "reason", 3, 160);
+    const note = await keepPrivate(c, tx.eid, "", "monitor_replaced", { replaced: replaces, reason: swapReason, by: pid }); if (note) await note.run(); // the typed words stay with the team
   }
   { const people = [...st.people.values()].map((p) => (p.pid === replaces ? { ...p, roles: p.roles.filter((r) => r !== "attendance_officer") } : p)); const known = typeof c.body.personId === "string" ? people.find((p) => p.pid === c.body.personId) ?? null : null; const why = appointProblem(people, known, role); if (why) throw err(409, "role_limit", why + " Remove someone first, or give the role to a person who already has another role."); }
   const stmts: D1Stmt[] = []; let target = typeof c.body.personId === "string" ? c.body.personId : "";
@@ -925,12 +926,12 @@ route("POST", "/api/events/:id/people", async (c, m) => {
   else {
     const p = { name: str(c.body.name, "name", 2, 80), email: emailOf(c.body.email), phone: optStr(c.body.phone, "phone", 20) };
     target = newId("p_", 8); to = p.email; stmts.push(...(await personStmts(c, tx.eid, target, p, optStr(c.body.flatNo, "flatNo", 24) || null, await eventKey(c, tx.eid))));
-    if (replaces) await tx.add("role_removed", ENTRY_ACTOR(st, pid), { pid: replaces, role: "attendance_officer", removedBy: pid, reason: "Replaced: " + swapReason }, (seq) => [roleStmt(c, tx.eid, replaces, "attendance_officer", "remove", pid, seq)]);
+    if (replaces) await tx.add("role_removed", ENTRY_ACTOR(st, pid), { pid: replaces, role: "attendance_officer", removedBy: pid, reason: "Replaced: " + PRIVATE_NOTE }, (seq) => [roleStmt(c, tx.eid, replaces, "attendance_officer", "remove", pid, seq)]);
     const tt = target;
     await tx.add("role_appointed", ENTRY_ACTOR(st, pid), { pid: tt, role, appointedBy: pid, maskedName: maskName(p.name), maskedEmail: maskEmail(p.email) }, (seq) => [roleStmt(c, tx.eid, tt, role, "appoint", pid, seq)]);
   }
   if (c.body.personId) {
-    if (replaces) await tx.add("role_removed", ENTRY_ACTOR(st, pid), { pid: replaces, role: "attendance_officer", removedBy: pid, reason: "Replaced: " + swapReason }, (seq) => [roleStmt(c, tx.eid, replaces, "attendance_officer", "remove", pid, seq)]);
+    if (replaces) await tx.add("role_removed", ENTRY_ACTOR(st, pid), { pid: replaces, role: "attendance_officer", removedBy: pid, reason: "Replaced: " + PRIVATE_NOTE }, (seq) => [roleStmt(c, tx.eid, replaces, "attendance_officer", "remove", pid, seq)]);
     await tx.add("role_appointed", ENTRY_ACTOR(st, pid), { pid: target, role, appointedBy: pid, maskedName: st.people.get(target)!.maskedName, maskedEmail: st.people.get(target)!.maskedEmail }, (seq) => [roleStmt(c, tx.eid, target, role, "appoint", pid, seq)]);
   }
   if (c.body.label) {
@@ -963,7 +964,7 @@ route("POST", "/api/events/:id/checkin/takeover", async (c, m) => {
     if (st.checkinTakeover) throw err(409, "already_taken", "The check-in is already taken over.");
     const reason = optStr(c.body.reason, "reason", 160).trim(); if (reason.length < 3) throw err(400, "reason_needed", "Say why you are taking the check-in over (for example: the Monitor is absent).");
     const note = await keepPrivate(c, tx.eid, "", "checkin_takeover", { on: true, reason, by: pid });
-    await tx.add("checkin_takeover", ENTRY_ACTOR(st, pid), { on: true, reason: PRIVATE_NOTE, by: pid }, () => [note]);
+    await tx.add("checkin_takeover", ENTRY_ACTOR(st, pid), { on: true, reason: PRIVATE_NOTE, by: pid }, () => (note ? [note] : []));
   } else {
     if (!st.checkinTakeover) throw err(409, "not_taken", "The check-in has not been taken over.");
     const reason = optStr(c.body.reason, "reason", 160).trim();
@@ -1378,9 +1379,11 @@ async function paperPoint(c: Ctx, tx: Tx, pointId: string, forScan = false) {
 }
 /** What is typed about a person (a reason, whose data) is for the team, not the public record: it is kept encrypted, and the public line says only what was done. */
 const PRIVATE_NOTE = "reason kept privately";
-async function keepPrivate(c: Ctx, eid: string, flatNo: string, kind: string, value: unknown): Promise<D1Stmt> {
+async function keepPrivate(c: Ctx, eid: string, flatNo: string, kind: string, value: unknown): Promise<D1Stmt | null> {
   const text = JSON.stringify(value);
-  return c.db.prepare("INSERT INTO private_evidence(event_id,flat_no,kind,ct,evidence_hash,created_ms) VALUES(?,?,?,?,?,?)").bind(eid, flatNo, kind, await aesEncrypt(await eventKey(c, eid), text, "note|" + eid), await sha256Hex(text), c.now);
+  let key: Bytes;
+  try { key = await eventKey(c, eid); } catch (e) { if (e instanceof ApiError && e.code === "data_erased") return null; throw e; }
+  return c.db.prepare("INSERT INTO private_evidence(event_id,flat_no,kind,ct,evidence_hash,created_ms) VALUES(?,?,?,?,?,?)").bind(eid, flatNo, kind, await aesEncrypt(key, text, "note|" + eid), await sha256Hex(text), c.now);
 }
 const reissueKey = (eid: string, pointId: string, flat: string) => `reissue:${eid}:${pointId}:${flat}`;
 route("POST", "/api/events/:id/points/:pid/paper", async (c, m) => {

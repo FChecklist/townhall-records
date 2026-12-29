@@ -21,3 +21,10 @@ describe("the public record", () => {
     for (const word of ["maskedMobile:", "flags", "hasLocation", "subject:", "reason", "refs"]) expect(written.replace(/await tx\.commit[^\n]*/g, "")).not.toContain(word);
   });
 });
+
+describe("replacing the Monitor", () => {
+  test("publishes no typed words", () => {
+    expect(handler).not.toContain('"Replaced: " + swapReason');
+    expect(handler).toContain('"Replaced: " + PRIVATE_NOTE');
+  });
+});
