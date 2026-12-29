@@ -2,7 +2,7 @@
 
 > Townhall Records is software for homeowners associations (HOAs) in the United States. It is meant to bring method to four things: Voter List Management, Attendance and Quorum, Meetings (voting on agenda items) and Elections (board elections). When it opens, it will work on paper in the room, online on phones, or both, and every step will be recorded with its date and time stamp.
 
-Status, plainly: the four products are not open to the public yet. The page https://hoa.townhall-records.com/health says each one is "not live yet". Please do not tell people they can sign up or use them today. The website is the only live part. There is no sign-in, no sign-up and no payment on it.
+Status, plainly: the three products are not open to the public yet. The page https://hoa.townhall-records.com/health says each one is "not live yet". Please do not tell people they can sign up or use them today. The website is the only live part. There is no sign-in, no sign-up and no payment on it.
 
 ## What the website says (about how it will work when it opens)
 
@@ -15,11 +15,11 @@ Status, plainly: the four products are not open to the public yet. The page http
 
 ## Prices, as stated on the website (for when the products open)
 
-Prices are per use, with no subscription. US dollars. Voter List Management US$49; Meeting Management (voter list, meeting attendance and meetings) US$59; Election Management (voter list, election attendance and elections) US$69; each extra meeting or election on the same voter list US$10. One price for any size.
+Prices are per use, with no subscription. US dollars. Voter List Management US$49; Meeting Management (voter list, meeting attendance and meetings) US$59; Election Management (voter list, election attendance and elections) US$69; each further meeting on the same voter list US$10; each further election US$20. One price for any size.
 
 ## Pages
 
-- [Home](https://hoa.townhall-records.com/): what it is, the four products, how it will work, price
+- [Home](https://hoa.townhall-records.com/): what it is, the three products, how it will work, price
 - [Voter List](https://hoa.townhall-records.com/voter-list): the voter list product
 - [Attendance and Quorum](https://hoa.townhall-records.com/attendance): the attendance and quorum product
 - [Meetings](https://hoa.townhall-records.com/meetings): the meetings product

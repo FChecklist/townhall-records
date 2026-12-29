@@ -2,7 +2,7 @@
 
 > Townhall Records is software for the meetings and elections of strata schemes in Australia and Singapore (owners corporations, bodies corporate and management corporations). It is meant to bring method to four things: Voter List Management, Attendance and Quorum, Meetings (voting on agenda items) and Elections (committee and council elections). When it opens, it will work on paper in the room, online on phones, or both, and every step will be recorded with its date and time stamp.
 
-Status, plainly: the four products are not open to the public yet. The page https://home.townhall-records.com/health says each one is "not live yet". Please do not tell people they can sign up or use them today. The website is the only live part. There is no sign-up and no payment on it.
+Status, plainly: the three products are not open to the public yet. The page https://home.townhall-records.com/health says each one is "not live yet". Please do not tell people they can sign up or use them today. The website is the only live part. There is no sign-up and no payment on it.
 
 ## What the website says (about how it will work when it opens)
 

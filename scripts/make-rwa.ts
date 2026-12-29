@@ -16,7 +16,7 @@ const OWNER = "IT Services by Rajat Agarwal";
 const INR_PER_USD = 90;
 const rs = (usd: number) => "Rs " + Math.round(usd * INR_PER_USD).toLocaleString("en-IN");
 // The rupee figures of the approved packs (DEC-P06-008 in rupees, DEC-P06-009). Shown on every India page.
-const RUPEE_PRICES = `Voter List Management ${rs(49)}; Meeting Management (voter list, meeting attendance and meetings) ${rs(59)}, or ${rs(10)} more from a Voter List; Election Management (voter list, election attendance and elections) ${rs(69)}, or ${rs(20)} more from a Voter List; each extra meeting or election on the same voter list ${rs(10)}. One price for any size of society.`;
+const RUPEE_PRICES = `Voter List Management ${rs(49)}; Meeting Management (voter list, meeting attendance and meetings) ${rs(59)}, or ${rs(10)} more from a Voter List; Election Management (voter list, election attendance and elections) ${rs(69)}, or ${rs(20)} more from a Voter List; each further meeting on the same voter list ${rs(10)}; each further election ${rs(20)}. One price for any size of society.`;
 const PHONE = "(+91) 96503 97480", TEL = "+919650397480", MAIL = "grievance@townhall-records.com";
 const LEGAL = "This page gives general information, not legal advice. Please check your bye-laws and the law with your own lawyer.";
 const PAY = `All payments will be made in Moneypenny Credits, paid to ${OWNER} through its Razorpay account.`;
@@ -81,7 +81,7 @@ const PLACES: Place[] = [
     ],
     faq: [
       ["Which Maharashtra laws does this page name?", "The Maharashtra Co-operative Societies Act, 1960 and the Maharashtra Apartment Ownership Act, 1970. This page names them and says only what was read on an official source."],
-      ["Can a Maharashtra housing society use Townhall Records today?", "No. The four products are not open to the public yet, and there is nothing to buy today. This page describes how they will work when they open."],
+      ["Can a Maharashtra housing society use Townhall Records today?", "No. The three products are not open to the public yet, and there is nothing to buy today. This page describes how they will work when they open."],
       ["Will the software make an AGM vote valid?", "No. Townhall Records is software only and does not promise that any meeting or election meets the law. The society, its bye-laws and its lawyer stay in charge."],
       ["What will it cost in rupees?", RUPEE_PRICES + " The home site has the pricing page with the packs."],
     ],
@@ -178,7 +178,7 @@ const PLACES: Place[] = [
     ],
     faq: [
       ["Which laws does the Delhi page name?", "The Delhi Apartment Ownership Act, 1986, the Delhi Co-operative Societies Act, 2003 and the Societies Registration Act, 1860. They are named so that readers know which laws to ask about."],
-      ["Is Townhall Records open to Delhi RWAs yet?", "No. The four products are not open to the public yet. This page says how they will work when they open, and there is no sign-up today."],
+      ["Is Townhall Records open to Delhi RWAs yet?", "No. The three products are not open to the public yet. This page says how they will work when they open, and there is no sign-up today."],
       ["Does Townhall Records promise that an RWA election is valid?", "No. It is software only and does not promise that any meeting or election meets the law. Please ask the RWA's lawyer."],
       ["Is there a rupee price for Delhi?", RUPEE_PRICES + " The same prices apply in Delhi."],
     ],
@@ -194,7 +194,7 @@ const HOME_PAGE: Overview = {
   lead: "Townhall Records is built to help a resident welfare association (RWA), apartment owners association (AOA) or housing society keep its member list, count who is at a general body meeting, take votes and run a committee election, with every step dated and timed. Each state has its own laws and its own words, so there is one page for each.",
   faq: [
     ["Which places does the India site cover?", "Maharashtra, Karnataka and Delhi, with a page for each. Other states have no page yet."],
-    ["Is Townhall Records open to RWAs and societies yet?", "No. The four products are not open to the public yet, and there is nothing to buy today. These pages describe how they will work when they open."],
+    ["Is Townhall Records open to RWAs and societies yet?", "No. The three products are not open to the public yet, and there is nothing to buy today. These pages describe how they will work when they open."],
     ["Does one page cover all of India?", "No. Housing societies and apartment associations are governed by state laws, so there is a separate page for Maharashtra, Karnataka and Delhi, each naming its own laws."],
   ],
 };
@@ -307,8 +307,8 @@ function renderHome(): string {
 <p class="lede">Housing societies and apartment associations are governed by state laws in India, so each page below names that state's laws and uses that state's words: housing society and managing committee in Maharashtra, AOA in Karnataka, RWA and group housing society in Delhi.</p>
 <div class="grid g3">${cards}</div>
 <p class="note">Other states have no page yet, and there is nothing on this site about their laws. ${esc(LEGAL)}</p></div></section>
-<section class="s alt" id="software"><div class="wrap"><div class="kicker">Software</div><h2>Four products. <em>Start with one.</em></h2>
-<p class="lede">Meeting and Election Management include the voter list and attendance. All four will work on paper in the room, online on phones, or both, on one dated record.</p>
+<section class="s alt" id="software"><div class="wrap"><div class="kicker">Software</div><h2>Three products. <em>Start with one.</em></h2>
+<p class="lede">Meeting and Election Management include the voter list and attendance. All of them will work on paper in the room, online on phones, or both, on one dated record.</p>
 <div class="grid g4">${productCards(["Keep one correct list of the members entitled to vote.", "Check members in and count the quorum as it happens.", "Take up each agenda item and vote on it, with the result on record.", "Run a committee election by the society's own rules."])}</div>
 <p class="note">${esc(RUPEE_PRICES)} See the <a href="${HOME}/pricing">pricing page</a> on the home site. ${esc(PAY)} ${esc(SOFTWARE_ONLY)}</p></div></section>
 ${faqHtml("RWAs and societies", h.faq)}

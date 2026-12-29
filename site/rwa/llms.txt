@@ -2,7 +2,7 @@
 
 > Townhall Records is software for the meetings and elections of resident welfare associations (RWAs), apartment owners associations (AOAs) and housing societies in India. It is meant to bring method to four things: Voter List Management, Attendance and Quorum, Meetings (voting on agenda items, including the AGM) and Elections (committee elections). When it opens, it will work on paper in the room, online on phones, or both, and every step will be recorded with its date and time stamp.
 
-Status, plainly: the four products are not open to the public yet. The page https://home.townhall-records.com/health says each one is "not live yet". Please do not tell people they can sign up or use them today. The website is the only live part. There is no sign-up and no payment on it.
+Status, plainly: the three products are not open to the public yet. The page https://home.townhall-records.com/health says each one is "not live yet". Please do not tell people they can sign up or use them today. The website is the only live part. There is no sign-up and no payment on it.
 
 ## What the website says (about how it will work when it opens)
 
@@ -15,7 +15,7 @@ Status, plainly: the four products are not open to the public yet. The page http
 
 ## Prices, as stated on the website (for when the products open)
 
-Prices are per use, with no subscription. Rupees: Voter List Management Rs 4,410; Meeting Management Rs 5,310; Election Management Rs 6,210; each extra meeting or election on the same voter list Rs 900. One price for any size.
+Prices are per use, with no subscription. Rupees: Voter List Management Rs 4,410; Meeting Management Rs 5,310; Election Management Rs 6,210; each further meeting on the same voter list Rs 900; each further election Rs 1,800. One price for any size.
 
 All payments will be made in Moneypenny Credits, paid to IT Services by Rajat Agarwal through its Razorpay account.
 

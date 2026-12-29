@@ -70,7 +70,7 @@ const STATES: State[] = [
     faq: [
       ["What is the Davis-Stirling Act?", "It is California's law for common interest developments, found in the Civil Code from section 4000. This page gives only a short summary, and the association's lawyer can say which parts apply to a given community."],
       ["Does California ask for a secret ballot in director elections?", "The Act says elections on assessments that legally need a vote, on electing and removing directors, on amending the governing documents and on exclusive use of common area are to be held by secret ballot (Civil Code section 5100). Townhall Records will support a secret ballot, but the association stays responsible for how it runs its election."],
-      ["Can a California association use Townhall Records today?", "No. The four products are not open to the public yet, and there is nothing to buy today. This page describes how they will work when they open."],
+      ["Can a California association use Townhall Records today?", "No. The three products are not open to the public yet, and there is nothing to buy today. This page describes how they will work when they open."],
       ["Will the software make an election follow California law?", "No. Townhall Records is software only and does not promise that any meeting or election meets a particular state's law. Boards should check with the association's attorney."],
     ],
   },
@@ -120,7 +120,7 @@ const STATES: State[] = [
     faq: [
       ["Which Florida law covers homeowners' associations?", "Chapter 720 of the Florida Statutes, headed Homeowners' Associations. This page covers that chapter only, and the association's lawyer can say whether it fits a given community."],
       ["What does Florida say about the quorum at a members' meeting?", "Unless the bylaws provide a lower number, a quorum is 30 percent of the total voting interests (section 720.306(1)). The bylaws of each association come first, so please read them."],
-      ["Is Townhall Records open to Florida associations yet?", "Not yet. The four products are not open to the public yet. This page describes how they will work when they open, and there is no sign-up today."],
+      ["Is Townhall Records open to Florida associations yet?", "Not yet. The three products are not open to the public yet. This page describes how they will work when they open, and there is no sign-up today."],
       ["Does the software promise a Florida election will be valid?", "No. Townhall Records is software only and does not promise that any meeting or election meets a particular state's law. The association and its attorney stay in charge."],
     ],
   },
@@ -220,7 +220,7 @@ const STATES: State[] = [
     faq: [
       ["What is the Arizona law for HOAs called?", "It is Chapter 16 of Title 33 of the Arizona Revised Statutes, headed Planned Communities, sections 33-1801 to 33-1821. This page covers that chapter only, and the association's lawyer can say whether it fits a given community."],
       ["Does Arizona allow absentee ballots?", "Section 33-1812 says the association is to provide for votes in person and by absentee ballot, and may also provide other delivery such as e-mail or fax. It also sets what an absentee ballot must contain. Please read it with the association's lawyer."],
-      ["Is Townhall Records open to Arizona associations yet?", "No. The four products are not open to the public yet. This page says how they will work when they open."],
+      ["Is Townhall Records open to Arizona associations yet?", "No. The three products are not open to the public yet. This page says how they will work when they open."],
       ["Will Townhall Records confirm that an Arizona vote is lawful?", "No. It is software only and does not promise that any meeting or election meets a particular state's law. Boards should check with the association's attorney."],
     ],
   },
@@ -266,7 +266,7 @@ const STATES: State[] = [
     faq: [
       ["What is the Colorado Common Interest Ownership Act?", "It is Colorado's law for common interest communities, in Colorado Revised Statutes title 38, article 33.3. It uses the term unit owners' association. This page names it and points to its section on association records, and does not summarise the rest."],
       ["Where do Colorado's rules on association records sit?", "Section 38-33.3-317 of the Act is headed Association records. It covers records the association must maintain and owners' inspection and copying of them. The association's lawyer can say how it applies."],
-      ["Is Townhall Records open to Colorado associations yet?", "No. The four products are not open to the public yet, and there is nothing to buy today. This page describes how they will work when they open."],
+      ["Is Townhall Records open to Colorado associations yet?", "No. The three products are not open to the public yet, and there is nothing to buy today. This page describes how they will work when they open."],
       ["Does Townhall Records promise that a Colorado election meets the law?", "No. It is software only and does not promise that any meeting or election meets a particular state's law. Please ask the association's attorney."],
     ],
   },

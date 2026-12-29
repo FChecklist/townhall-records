@@ -23,7 +23,7 @@ const PRODUCTS: Prod[] = [
   { slug: "meetings", name: "Meetings", full: "Meeting Management", logo: "/logo-meetings.svg", cls: "p-meet", line: "Take up each agenda item and vote on it, with the result on record.", unit: "per meeting", per: "meeting" },
   { slug: "elections", name: "Elections", full: "Election Management", logo: "/logo-elections.svg", cls: "p-elect", line: "Run a board election by the association's own rules.", unit: "per election", per: "election" },
 ];
-// Owner prices of 24 Dec 2026: three packages and a US$10 add-on; one price for any size. They replace DEC-P06-011.
+// Owner prices of 24 and 29 Dec 2026: three products; further meeting US$10, further election US$20; one price for any size. They replace DEC-P06-011.
 const OFFER: Record<string, { price: string; unit: string }> = {
   "voter-list": { price: "US$49", unit: "per voter list" },
   "attendance": { price: "Included", unit: "with Meeting and Election Management" },
@@ -146,15 +146,15 @@ ${RECORD}</div></section>
 <section class="s alt" id="markets"><div class="wrap">
 <div class="kicker">HOA, RWA and Strata</div>
 <h2>One product. <em>A site for each market.</em></h2>
-<p class="lede">The same four products will work in every market. Each country site uses that market's own words for the association and its rules. ${NOT_OPEN}</p>
+<p class="lede">The same three products will work in every market. Each country site uses that market's own words for the association and its rules. ${NOT_OPEN}</p>
 <div class="grid g3">${MARKETS.map((m) => `<article class="card mcard">${m.live ? "" : '<span class="tag">Not open yet</span>'}<h3>${m.places}</h3><p>${m.line}</p><a class="more" href="${m.url}" aria-label="Open the site for ${m.places}">${m.cta} &rarr;</a></article>`).join("")}</div></div></section>
 
 <section class="s" id="products"><div class="wrap">
 <div class="kicker">Choose a product</div>
-<h2>Four products. <em>Start with one.</em></h2>
+<h2>Three products. <em>Start with one.</em></h2>
 <p class="lede">Meeting and Election Management include the voter list and attendance. ${NOT_OPEN} The prices shown are for when it opens, per event.</p>
 ${prodCards()}
-<p class="note">Each extra meeting or election on the same voter list is US$10. <a href="/pricing">See all prices</a>.</p></div></section>
+<p class="note">Each further meeting on the same voter list is US$10; each further election is US$20. <a href="/pricing">See all prices</a>.</p></div></section>
 
 <section class="s alt"><div class="wrap">
 <div class="kicker">Why an association needs it</div>
@@ -285,20 +285,20 @@ pages.push({ file: "how-it-works.html", path: "/how-it-works", title: "How it wo
 <li>Any member will be able to download it and save it as a PDF.</li>
 <li>Names, e-mail addresses and phone numbers will appear only in hidden form, partly covered with *.</li></ul></div>
 <div class="card"><h3>Secret ballots stay secret</h3><p class="muted">For a secret ballot, a home will be recorded as having voted, and when, never what it voted. Each online voter will get a receipt code that proves the ballot was counted without showing the choice.</p></div></div></div></section>
-<section class="s alt"><div class="wrap"><div class="kicker">Four products</div><h2>Use one, or <em>all four</em></h2>
+<section class="s alt"><div class="wrap"><div class="kicker">Three products</div><h2>Start with one. <em>Add as you need.</em></h2>
 <p class="lede">Meeting and Election Management include the voter list and attendance.</p>${prodCards()}
 <p class="note">${LAW}</p></div></section>
 ${band("Questions about how it works?", "Not open to the public yet. We are glad to talk it through.")}` });
 
 // ------------------------------------------------------------------ pricing
 pages.push({ file: "pricing.html", path: "/pricing", title: "Pricing | Townhall Records", cur: "pricing",
-  desc: "Prices for when Townhall Records opens, listed in US dollars, paid in Moneypenny Credits, pay per use, no subscription: Voter List Management US$49; Meeting Management (voter list, meeting attendance and meetings) US$59; Election Management (voter list, election attendance and elections) US$69; each extra meeting or election on the same voter list US$10. Not open to the public yet.",
+  desc: "Prices for when Townhall Records opens, listed in US dollars, paid in Moneypenny Credits, pay per use, no subscription: Voter List Management US$49; Meeting Management (voter list, meeting attendance and meetings) US$59; Election Management (voter list, election attendance and elections) US$69; each further meeting on the same voter list US$10; each further election US$20. Not open to the public yet.",
   body: `<section class="hero slim"><div class="wrap"><div><div class="kicker">Pricing</div>${soon("These are the prices for when it opens.")}
 <h1>Pay per use. <em>No subscription.</em></h1>
 <p class="lead">All prices are listed in US dollars, per event. All payments will be made in Moneypenny Credits. Meeting and Election Management include the voter list and attendance. Nothing can be bought today.</p></div></div></section>
 <section class="s"><div class="wrap">
 ${packCards()}
-<p class="note">Upgrades: pay only the difference. A Voter List buyer adds Meeting Management for US$10 or Election Management for US$20. Each extra meeting or election on the same voter list is US$10. One price for any size of association.</p></div></section>
+<p class="note">Upgrades: pay only the difference. A Voter List buyer adds Meeting Management for US$10 or Election Management for US$20. Each further meeting on the same voter list is US$10; each further election is US$20. One price for any size of association.</p></div></section>
 <section class="s alt"><div class="wrap"><div class="kicker">Good to know</div><h2>Simple, and <em>clear</em></h2>
 <div class="grid g2"><div class="card"><ul class="tick">
 <li>Prices are for when it opens. ${NOT_OPEN}</li>

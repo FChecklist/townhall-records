@@ -71,7 +71,7 @@ const PLACES: Place[] = [
     ],
     faq: [
       ["Which NSW law does this page name?", "The Strata Schemes Management Act 2015. This page names it and does not summarise it, because its rules should be read in the current text of the Act with a lawyer."],
-      ["Can an NSW owners corporation use Townhall Records today?", "No. The four products are not open to the public yet, and there is nothing to buy today. This page describes how they will work when they open."],
+      ["Can an NSW owners corporation use Townhall Records today?", "No. The three products are not open to the public yet, and there is nothing to buy today. This page describes how they will work when they open."],
       ["Will the software make an owners corporation vote valid?", "No. Townhall Records is software only and does not promise that any meeting or election meets the law. The owners corporation and its lawyer stay in charge."],
       ["What will it cost in Australian dollars?", "No price has been set for Australia yet, so this page shows none. The home site has a pricing page for the prices already published."],
     ],
@@ -121,7 +121,7 @@ const PLACES: Place[] = [
     faq: [
       ["What is the Victorian owners corporation law called?", "The Owners Corporations Act 2006. This page covers that Act only, and the owners corporation's lawyer can say which parts apply to a particular plan."],
       ["How much notice does a Victorian general meeting need?", "Section 72 and section 76 of the Act say notice in writing at least 14 days before an annual or special general meeting, with the agenda. The owners corporation should check the current Act and its own rules."],
-      ["Is Townhall Records open to Victorian owners corporations yet?", "No. The four products are not open to the public yet. This page says how they will work when they open, and there is no sign-up today."],
+      ["Is Townhall Records open to Victorian owners corporations yet?", "No. The three products are not open to the public yet. This page says how they will work when they open, and there is no sign-up today."],
       ["Does Townhall Records promise that a Victorian vote is valid?", "No. It is software only and does not promise that any meeting or election meets the law. Please ask the owners corporation's lawyer."],
     ],
   },
@@ -170,7 +170,7 @@ const PLACES: Place[] = [
     faq: [
       ["What is the main Queensland law for bodies corporate?", "The Body Corporate and Community Management Act 1997, together with the regulation module that applies to the scheme. This page covers the Act only and a lawyer can say how the module applies."],
       ["Can an owner vote by proxy in Queensland?", "It depends on the kind of resolution. Section 107 says a vote on a majority resolution cannot be exercised by proxy, while section 108 allows proxy votes on an ordinary resolution. Please check the scheme's module and ask a lawyer."],
-      ["Is Townhall Records open to Queensland bodies corporate yet?", "No. The four products are not open to the public yet, and there is nothing to buy today. This page describes how they will work when they open."],
+      ["Is Townhall Records open to Queensland bodies corporate yet?", "No. The three products are not open to the public yet, and there is nothing to buy today. This page describes how they will work when they open."],
       ["Does the software promise that a Queensland vote is valid?", "No. It is software only and does not promise that any meeting or election meets the law. The body corporate's lawyer should be asked."],
     ],
   },
@@ -231,7 +231,7 @@ const HOME_PAGE: Overview = {
   lead: "Townhall Records is built to help a strata scheme keep its list of owners, count who is at a meeting, take votes and run a committee or council election, with every step dated and timed. Each place has its own words and its own law, so there is one page for each.",
   faq: [
     ["Which places does the strata site cover?", "New South Wales, Victoria, Queensland and Singapore, with a page for each. British Columbia is named as coming later, and it has no page yet."],
-    ["Is Townhall Records open for strata schemes yet?", "No. The four products are not open to the public yet, and there is nothing to buy today. These pages describe how they will work when they open."],
+    ["Is Townhall Records open for strata schemes yet?", "No. The three products are not open to the public yet, and there is nothing to buy today. These pages describe how they will work when they open."],
     ["Does one page cover all of Australia?", "No. Strata law is made state by state, so there is a separate page for New South Wales, Victoria and Queensland, each naming its own law. Other Australian states have no page yet."],
   ],
 };
@@ -344,8 +344,8 @@ function renderHome(): string {
 <p class="lede">Strata law is made state by state in Australia, and Singapore has its own. Each page below names that place's law and uses that place's words: owners corporation in New South Wales and Victoria, body corporate in Queensland, management corporation (MCST) in Singapore.</p>
 <div class="grid g4">${cards}</div>
 <p class="note">British Columbia is next. It has no page yet, and there is nothing on this site about its law. ${esc(LEGAL)}</p></div></section>
-<section class="s alt" id="software"><div class="wrap"><div class="kicker">Software</div><h2>Four products. <em>Start with one.</em></h2>
-<p class="lede">Meeting and Election Management include the voter list and attendance. All four will work on paper in the room, online on phones, or both, on one dated record.</p>
+<section class="s alt" id="software"><div class="wrap"><div class="kicker">Software</div><h2>Three products. <em>Start with one.</em></h2>
+<p class="lede">Meeting and Election Management include the voter list and attendance. All of them will work on paper in the room, online on phones, or both, on one dated record.</p>
 <div class="grid g4">${productCards(["Keep one correct list of the owners entitled to vote.", "Check owners in and count the quorum as it happens.", "Take up each agenda item and vote on it, with the result on record.", "Run a committee or council election by the scheme's own rules."])}</div>
 <p class="note">No price has been set for Australia or Singapore yet, so none is shown here. See the <a href="${HOME}/pricing">pricing page</a> on the home site. ${esc(PAY)} ${esc(SOFTWARE_ONLY)}</p></div></section>
 ${faqHtml("strata schemes", h.faq)}
