@@ -6,6 +6,12 @@ The live version file is `apps/api/public/version.json`. The older in-app releas
 
 Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry here, an updated `version.json` and an updated `KNOWLEDGE-MAP.md`, all in the same pull request.
 
+## Unreleased - 29 Dec 2026 (legal wording; not deployed)
+
+- Legal pages say they were drafted with AI and reviewed by the management of IT Services by Rajat Agarwal. Wording only; no price, setting, database or behaviour change.
+- The Terms and privacy wording state that voter records are kept always, with no end date.
+- The app privacy page no longer shows "to be confirmed" labels.
+
 ## Unreleased - CHG-TOWNHALL-20261228-006 (no version change, not deployed)
 The names of committee members, officers and observers are now written partly hidden with * , on screen and on the printed signature lines, as Terms clause 4 says. Terms pages: added "A wrong or double charge is refunded in full."
 

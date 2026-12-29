@@ -323,7 +323,12 @@ describe("0.5.1 (b) the twelve older hoa pages differ from 0.5.0 only in the hea
       .replace("<span>Website version 0.8.0</span></div></div></footer>", "</div></div></footer>")
       .replace(/<section class="s" id="your-state">[\s\S]*?<\/section>\n\n/, "")
       // 28 Dec 2026: the one approved refund sentence added to the terms page.
-      .replace("10. Payment. A wrong or double charge is refunded in full.\n\n", "");
+      .replace("10. Payment. A wrong or double charge is refunded in full.\n\n", "")
+      // 29 Dec 2026: the owner's wording lines on the terms and privacy pages.
+      .replace('<p class="muted mt">Voter records in the Voter List are kept always, with no end date.</p>', "")
+      .replace('<p class="muted mt">These terms were drafted with AI and reviewed by the management of IT Services by Rajat Agarwal.</p>', "")
+      .replace('<p class="muted mt">This notice was drafted with AI and reviewed by the management of IT Services by Rajat Agarwal.</p>', "")
+      .replace(" Voter records in the Voter List are kept always, with no end date.", "");
     expect(back === old).toBe(true);
     expect(now).toContain("Website version 0.8.0");
   });
