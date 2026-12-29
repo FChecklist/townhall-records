@@ -321,12 +321,13 @@ pages.push({ file: "privacy.html", path: "/privacy", title: "Data and privacy | 
 <div class="card"><h3>What you can count on</h3><ul class="tick">
 <li>Names, e-mails and phone numbers are hidden as **** on every public page, PDF and log, for everyone.</li>
 <li>Full details appear only on the working screen of the person doing a check, only while doing it.</li>
-<li>Private details are encrypted. They are erased on request or after one year.</li>
+<li>Private details are encrypted. They are erased on request or after one year. Voter records in the Voter List are kept always, with no end date.</li>
 <li>No advertising trackers. We never sell data.</li>
 <li>The complete record of each event, with every detail and personal details hidden as ****, can be downloaded by anyone and saved as a PDF.</li></ul></div>
 <div class="card"><h3>Your rights</h3><p class="muted">You can ask what we hold about you, ask us to correct or erase it, or withdraw consent. Once the products open, use the form on the event page. Until then, call ${PHONE}. We acknowledge a request within 3 days and answer within 30 days.</p></div>
 <div class="card"><h3>Grievance Officer</h3><p class="muted">Rajat Agarwal, ${OWNER}. Phone <a href="tel:${TEL}">${PHONE}</a>. E-mail <a href="mailto:${MAIL}">${MAIL}</a>.</p></div>
-<p class="muted mt">Townhall Records is designed around India's Digital Personal Data Protection Act and the GDPR. Your association decides its own rules; we provide software only.</p></div>` });
+<p class="muted mt">Townhall Records is designed around India's Digital Personal Data Protection Act and the GDPR. Your association decides its own rules; we provide software only.</p>
+<p class="muted mt">This notice was drafted with AI and reviewed by the management of IT Services by Rajat Agarwal.</p></div>` });
 
 // ------------------------------------------------------------------ terms (vocabulary changes only: see the report)
 const TERMS = `The four products are not open to the public yet. When they open, by using Townhall Records you agree to the following.
@@ -354,7 +355,7 @@ const TERMS = `The four products are not open to the public yet. When they open,
 By using Townhall Records you confirm that you have read and accept these terms.`;
 pages.push({ file: "terms.html", path: "/terms", title: "Terms | Townhall Records", cur: "",
   desc: "The terms every person accepts before using Townhall Records.",
-  body: `<div class="wrap legal"><h1>Terms</h1><div class="card"><p class="pre">${TERMS}</p></div></div>` });
+  body: `<div class="wrap legal"><h1>Terms</h1><div class="card"><p class="pre">${TERMS}</p></div><p class="muted mt">Voter records in the Voter List are kept always, with no end date.</p><p class="muted mt">These terms were drafted with AI and reviewed by the management of IT Services by Rajat Agarwal.</p></div>` });
 
 // ------------------------------------------------------------------ 404
 pages.push({ file: "404.html", path: "/404", title: "Page not found | Townhall Records", cur: "", noindex: true, bare: true,
