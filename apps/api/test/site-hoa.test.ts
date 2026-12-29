@@ -282,8 +282,8 @@ describe("terms and privacy: every term and right kept; only the vocabulary chan
     expect(terms).not.toMatch(/\b(society|societies|flat|flats|bye-laws?)\b/i);
   });
   test("privacy: every promise and right, the grievance officer, and the India and GDPR design statement as it was", () => {
-    for (const s of ["Names, e-mails and phone numbers are hidden as **** on every public page, PDF and log, for everyone.", "Full details appear only on the working screen of the person doing a check, only while doing it.",
-      "Private details are encrypted. They are erased on request or after one year.", "No advertising trackers. We never sell data.", "can be downloaded by anyone and saved as a PDF.",
+    for (const s of [/* 29 Dec 2026: owner approved new wording for the activity log */ "Names, e-mails and phone numbers are hidden as **** on every public page and public PDF. The Organizer's activity log shows e-mail addresses and network (IP) addresses in full.", "Full details appear only on the working screen of the person doing a check, only while doing it.",
+      /* 29 Dec 2026: owner approved new wording for the activity log */ "Private details are erased on request or after one year, except voter records in the Voter List and the activity log, which are kept with no end date.", "No advertising trackers. We never sell data.", "can be downloaded by anyone and saved as a PDF.",
       "You can ask what we hold about you, ask us to correct or erase it, or withdraw consent.", "We acknowledge a request within 3 days and answer within 30 days.", "Grievance Officer", "Rajat Agarwal, IT Services by Rajat Agarwal.",
       "Townhall Records is designed around India's Digital Personal Data Protection Act and the GDPR.", "Your association decides its own rules; we provide software only."]) expect(priv).toContain(s);
     expect(priv).not.toMatch(/\b(society|societies|flat|flats)\b/i);
