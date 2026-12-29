@@ -2,7 +2,8 @@
 // India pays Rs (INR); every other country pays US$ (USD). Tables must never mix them.
 // Added 17 Dec 2026 for registry row T23 (Rs and US$ kept separate).
 import { describe, expect, test } from "bun:test";
-import { INR_PER_USD, OWNER_PRICES_USD, PRICES, formatPrice, priceFor } from "../src/pricing";
+import { PRICES, formatPrice, priceFor } from "../src/pricing";
+import { INR_PER_USD, OWNER_PRICES_USD } from "../src/price-list";
 
 describe("currency separation (T23)", () => {
   test("India is always Rs (INR) for every event kind", () => {
