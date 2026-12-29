@@ -1,5 +1,9 @@
 # Townhall (working name)
 
+## Central theme (29 Dec 2026)
+
+TOWNHALL: Auditable and transparent voter list management, meeting management and election management process, which is both online and/or offline, where no subscription and no app download are needed. Pay per activity.
+
 Rules, Attendance, Quorum, Vote, Count, Publish: run general meetings and elections for any AOA, RWA, HOA or housing society, online, on paper or both, transparently. Pay per event (India Rs 499 per meeting and Rs 1499 per election; elsewhere USD 5 and USD 15; payments run through the IT Services central service once its keys are set; until then no payment can be made on the public site; test payments run only where TEST_MODE is on and the host is not a production host). Tamper-evident and independently verifiable: every action is an entry in a hash-chained, Ed25519-signed log; the public page is a deterministic function of that log and turns into a sealed, downloadable report when the event closes.
 
 **Status (2026-10-27): engine, API and the screens (12 addresses, laptop + phone, English + Hindi) are built and tested locally; nothing is deployed.** Read `docs/UI-STATUS.md` (what is built, tested, open), `docs/COMPLETION_PLAN.md`, `docs/CHECKLIST.md` and `docs/CONFIDENCE.md`.
