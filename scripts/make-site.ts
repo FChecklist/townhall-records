@@ -319,9 +319,9 @@ pages.push({ file: "privacy.html", path: "/privacy", title: "Data and privacy | 
   desc: "What Townhall Records keeps, for how long, and how to ask about it.",
   body: `<div class="wrap legal"><h1>Data and <em>privacy</em></h1>
 <div class="card"><h3>What you can count on</h3><ul class="tick">
-<li>Names, e-mails and phone numbers are hidden as **** on every public page, PDF and log, for everyone.</li>
+<li>Names, e-mails and phone numbers are hidden as **** on every public page and public PDF. The Organizer's activity log shows e-mail addresses and network (IP) addresses in full.</li>
 <li>Full details appear only on the working screen of the person doing a check, only while doing it.</li>
-<li>Private details are encrypted. They are erased on request or after one year. Voter records in the Voter List are kept always, with no end date.</li>
+<li>Private details are erased on request or after one year, except voter records in the Voter List and the activity log, which are kept with no end date.</li>
 <li>No advertising trackers. We never sell data.</li>
 <li>The complete record of each event, with every detail and personal details hidden as ****, can be downloaded by anyone and saved as a PDF.</li></ul></div>
 <div class="card"><h3>Your rights</h3><p class="muted">You can ask what we hold about you, ask us to correct or erase it, or withdraw consent. Once the products open, use the form on the event page. Until then, call ${PHONE}. We acknowledge a request within 3 days and answer within 30 days.</p></div>
