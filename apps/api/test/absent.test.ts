@@ -23,7 +23,7 @@ describe("take the check-in over", () => {
     expect((await takeover(h, e.eid, { on: false }, e.org)).status).toBe(409); // nothing to hand back yet
     const r = await ok(takeover(h, e.eid, { on: true, reason: "The Monitor is ill" }, e.org)); expect(r.body.takenOver).toBe(true);
     expect((await takeover(h, e.eid, { on: true, reason: "again" }, host.token)).status).toBe(409); // already taken over
-    const m = await model(h, e.eid); expect(m.checkinTakeover).toEqual({ seq: expect.any(Number), ts: expect.any(Number), byName: expect.any(String), reason: "The Monitor is ill" });
+    const m = await model(h, e.eid); expect(m.checkinTakeover).toEqual({ seq: expect.any(Number), ts: expect.any(Number), byName: expect.any(String), reason: "reason kept privately" }); // what is typed about a person is not in the public record
     await ok(mark(h, e.eid, "A-101", host.token)); await ok(mark(h, e.eid, "A-102", e.org)); await ok(mark(h, e.eid, "A-103", mon.token)); // everybody may mark now, the Monitor too
     const rows = (await model(h, e.eid)).attendance.rows; const ind = (f: string) => rows.find((x: any) => x.flatNo === f).independent;
     expect(ind("A-101")).toBe(false); expect(ind("A-102")).toBe(false); expect(ind("A-103")).toBe(true); // the report stays honest about who verified whom
@@ -35,10 +35,10 @@ describe("take the check-in over", () => {
     const log = await chainOk(h, e.eid);
     const entries = log.entries.filter((x) => x.entry.type === "checkin_takeover");
     expect(entries.map((x) => (x.entry.payload as any).on)).toEqual([true, false]);
-    expect((entries[0]!.entry.actor as any).pid).toBe(e.pid); expect((entries[0]!.entry.payload as any).reason).toBe("The Monitor is ill");
+    expect((entries[0]!.entry.actor as any).pid).toBe(e.pid); expect((entries[0]!.entry.payload as any).reason).toBe("reason kept privately");
     const chron = (await model(h, e.eid)).chronology.map((c: any) => c.what);
-    expect(chron.some((w: string) => /Took over the check-in from the Attendance Monitor \(the Monitor is absent\): The Monitor is ill/.test(w))).toBe(true);
-    expect(chron.some((w: string) => /Handed the check-in back to the Attendance Monitor: The Monitor arrived/.test(w))).toBe(true);
+    expect(chron.some((w: string) => /Took over the check-in from the Attendance Monitor \(the Monitor is absent\): reason kept privately/.test(w))).toBe(true);
+    expect(chron.some((w: string) => /Handed the check-in back to the Attendance Monitor: reason kept privately/.test(w))).toBe(true);
   });
   test("with no Monitor appointed there is nothing to take over (the Organizer already checks people in)", async () => {
     const h = await H.make(); const e = await setup(h); await ok(h.call("POST", `/api/events/${e.eid}/agenda/publish`, {}, e.org));
@@ -62,8 +62,8 @@ describe("replace the Attendance Monitor", () => {
     expect(m.people.find((p: any) => p.pid === r.body.personId).roles).toEqual(["attendance_officer"]);
     const log = await chainOk(h, e.eid); const types = log.entries.map((x) => x.entry.type);
     const iRemove = types.lastIndexOf("role_removed"), iAppoint = types.lastIndexOf("role_appointed"); expect(iRemove).toBeGreaterThan(-1); expect(iRemove).toBeLessThan(iAppoint); // removal first, so the limits always hold
-    const rem = log.entries[iRemove]!.entry; expect((rem.payload as any).pid).toBe(mon.pid); expect((rem.payload as any).reason).toBe("Replaced: ill on the day"); expect((rem.actor as any).pid).toBe(e.pid);
-    expect(m.chronology.some((c: any) => c.what === "Removed a Attendance Monitor: Replaced: ill on the day")).toBe(true);
+    const rem = log.entries[iRemove]!.entry; expect((rem.payload as any).pid).toBe(mon.pid); expect((rem.payload as any).reason).toBe("Replaced: reason kept privately"); expect((rem.actor as any).pid).toBe(e.pid);
+    expect(m.chronology.some((c: any) => c.what === "Removed a Attendance Monitor: Replaced: reason kept privately")).toBe(true);
     expect((await mark(h, e.eid, "A-102", mon.token)).status).toBe(403); // the old Monitor has no role any more
     const v = await ok(h.call("POST", "/api/auth/verify", { eventId: e.eid, personId: r.body.personId, code: h.codeFor(NEW.email) }));
     await ok(mark(h, e.eid, "A-102", v.body.token)); // the new Monitor checks people in
@@ -81,7 +81,7 @@ describe("replace the Attendance Monitor", () => {
     const h = await H.make(); const e = await setup(h); const mon = await appointVerified(h, e, OFFP, "attendance_officer");
     await ok(h.call("POST", `/api/events/${e.eid}/people/${mon.pid}/remove`, { role: "attendance_officer", reason: "absent on the day" }, e.org));
     const log = await chainOk(h, e.eid); const rem = log.entries.filter((x) => x.entry.type === "role_removed").at(-1)!.entry;
-    expect((rem.payload as any).reason).toBe("absent on the day");
-    expect((await model(h, e.eid)).chronology.some((c: any) => c.what === "Removed a Attendance Monitor: absent on the day")).toBe(true);
+    expect((rem.payload as any).reason).toBe("reason kept privately");
+    expect((await model(h, e.eid)).chronology.some((c: any) => c.what === "Removed a Attendance Monitor: reason kept privately")).toBe(true);
   });
 });
