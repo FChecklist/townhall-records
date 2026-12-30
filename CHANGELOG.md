@@ -6,6 +6,11 @@ The live version file is `apps/api/public/version.json`. The older in-app releas
 
 Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry here, an updated `version.json` and an updated `KNOWLEDGE-MAP.md`, all in the same pull request.
 
+## Unreleased - 30 Dec 2026 (optional human check)
+
+- Optional Cloudflare Turnstile human check: the site key may now also come from the server setting `TURNSTILE_SITE_KEY` (served by `/api/config`), and the owner console code request uses the check when both settings exist.
+- With no settings added, the site behaves as before.
+
 ## Unreleased - 29 Dec 2026 (public record and paper ballots)
 
 - The public record no longer holds typed reasons about a person, whose data was opened or erased, mobile digits or location flags; typed reasons are kept encrypted.
