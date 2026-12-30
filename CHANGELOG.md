@@ -6,6 +6,10 @@ The live version file is `apps/api/public/version.json`. The older in-app releas
 
 Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry here, an updated `version.json` and an updated `KNOWLEDGE-MAP.md`, all in the same pull request.
 
+## 0.8.6 - release date: 2026-12-30 (not deployed)
+
+- The home website shows the new figures-and-steps mark at the top left, with "Step by Step. Voter List. Meetings. Elections." on computers, and the red steps as the tab icon.
+
 ## Unreleased - 29 Dec 2026 (privacy wording for the activity log)
 
 - Privacy page: two lines say what the Voter List activity log shows and keeps. Owner approved, 29 Dec 2026. Wording only.

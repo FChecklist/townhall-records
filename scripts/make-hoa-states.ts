@@ -278,7 +278,7 @@ const attr = (s: string) => esc(s).replace(/"/g, "&quot;");
 const index = readFileSync("site/hoa/index.html", "utf8");
 const HEADER = index.slice(index.indexOf('<div class="mark139"'), index.indexOf("</header>") + 9); // the 139 mark, skip link and header with the Log in button
 const FOOTER = index.slice(index.indexOf("<footer"));
-const HEAD_ICON = '<link rel="icon" href="/logo-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css?v=10"><script src="/theme.js?v=1"></script>';
+const HEAD_ICON = '<link rel="icon" href="/step-icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css?v=10"><script src="/theme.js?v=1"></script>';
 
 const PRODUCT_LINKS: Array<[string, string, string, string]> = [
   ["Voter List", "/voter-list", "/logo-voter-list.svg", "p-voter"], ["Attendance and Quorum", "/attendance", "/logo-attendance.svg", "p-attend"],
