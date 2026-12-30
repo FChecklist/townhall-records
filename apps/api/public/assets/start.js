@@ -53,6 +53,12 @@ const S = {
 S.title = TYPE_TITLE.agm;
 const priceFor = () => { const p = (schema.priceText || {})[S.country === "IN" ? "india" : "world"] || (S.country === "IN" ? ["Rs 499", "Rs 1499"] : ["USD 5", "USD 15"]); return S.kind === "election" ? p[1] : p[0]; };
 
+// A4-TH-03: keep the typed answers in this tab until the event is started, so a refresh does not lose them. The terms tick is never kept.
+const DRAFT = "tw_start_draft";
+const saveDraft = () => { try { const { agree, done, sending, ms, ...keep } = S; if (!S.done) sessionStorage.setItem(DRAFT, JSON.stringify(keep)); } catch { /* storage blocked */ } };
+try { const d = JSON.parse(sessionStorage.getItem(DRAFT) || "null"); if (d) Object.assign(S, d, { step: Math.min(d.step || 0, 3) }); } catch { /* bad draft: start fresh */ }
+addEventListener("pagehide", saveDraft); app().addEventListener("input", saveDraft); app().addEventListener("change", saveDraft);
+
 // ---------------------------------------------------------------- inline errors in plain words
 function clearErrs(root) { for (const n of root.querySelectorAll("[data-err]")) n.remove(); for (const n of root.querySelectorAll(".err")) n.classList.remove("err"); }
 function errAt(input, text) {
@@ -248,7 +254,7 @@ function render() {
   const err = h("div", { "data-test": "send-error" });
   const next = h("button", { class: "btn gold big", "data-test": last ? "send" : "next", disabled: CLOSED, onclick: async (e) => {
     if (!current.check()) { const f = $("[data-err]", app()); if (f) f.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
-    if (!last) { S.step++; render(); window.scrollTo(0, 0); return; }
+    if (!last) { S.step++; saveDraft(); render(); window.scrollTo(0, 0); return; }
     await busy(e.currentTarget, () => submit(err));
   } }, last ? t("Start my event and e-mail me the code") : t("Next"));
   const back = S.step > 0 ? h("button", { class: "btn ghost big", "data-test": "back", onclick: () => { S.step--; render(); window.scrollTo(0, 0); } }, t("Back")) : h("a", { class: "btn ghost big", href: "/", "data-test": "cancel" }, t("Cancel"));
@@ -272,7 +278,7 @@ async function submit(errBox) {
   if (S.clone) { body.cloneFrom = S.clone.id; body.packId = S.clone.tpl.packId; }
   try {
     const r = await post("/api/events", body);
-    S.done = r;
+    S.done = r; try { sessionStorage.removeItem(DRAFT); } catch { /* */ }
     const list = (store.pref("events") || []).filter((x) => x.e !== r.eventId); list.unshift({ e: r.eventId, p: r.personId, t: S.title, ms: Date.now() });
     store.pref("events", list.slice(0, 8));
     render();
