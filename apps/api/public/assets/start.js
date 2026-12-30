@@ -1,5 +1,5 @@
 // /start/ : "Start a meeting or election" - five numbered steps with Back / Next, then the e-mailed code.
-import { h, $, frame, app, mount, t, get, post, store, field, radios, checks, wwh, stepBar, errorBox, msg, busy, fmtTime, turnstileToken, loading } from "/assets/core.js";
+import { config, h, $, frame, app, mount, t, get, post, store, field, radios, checks, wwh, stepBar, errorBox, msg, busy, fmtTime, turnstileToken, loading } from "/assets/core.js";
 await frame({ active: "/start/" });
 
 const COUNTRIES = [["IN", "India"], ["US", "United States"], ["GB", "United Kingdom"], ["AU", "Australia"], ["NZ", "New Zealand"], ["CA", "Canada"], ["SG", "Singapore"], ["HK", "Hong Kong"], ["MY", "Malaysia"], ["IE", "Ireland"], ["AE", "United Arab Emirates"], ["ZA", "South Africa"], ["DE", "Germany"], ["FR", "France"], ["ES", "Spain"], ["BR", "Brazil"], ["CO", "Colombia"], ["PH", "Philippines"], ["JP", "Japan"], ["TH", "Thailand"], ["CY", "Cyprus"], ["MT", "Malta"], ["NP", "Nepal"], ["LK", "Sri Lanka"], ["BD", "Bangladesh"], ["PK", "Pakistan"], ["KE", "Kenya"], ["NG", "Nigeria"], ["ID", "Indonesia"], ["SA", "Saudi Arabia"], ["QA", "Qatar"], ["KW", "Kuwait"], ["OM", "Oman"], ["BH", "Bahrain"]];
@@ -16,6 +16,9 @@ mount(app(), loading());
 try {
   [schema, packs, terms] = await Promise.all([get("/api/schema"), get("/api/packs"), get("/api/terms")]);
 } catch (e) { mount(app(), errorBox(e, () => location.reload())); throw e; }
+// TH-14: with no human-check key (and not a test site) the last step can never be sent, so say so on the first screen.
+const SITE = await config().catch(() => null);
+const CLOSED = !!SITE && !SITE.testMode && !SITE.turnstileSiteKey;
 const TYPES = (schema.eventTypes && schema.eventTypes.length ? schema.eventTypes : Object.keys(TYPE_LABEL));
 
 // ---------------------------------------------------------------- time helpers (the four milestones are typed as wall-clock time in the chosen time zone)
@@ -243,7 +246,7 @@ function render() {
   const bar = stepBar(STEPS.map((s, i) => ({ title: t(s), state: i < S.step ? "done" : i === S.step ? "cur" : "todo" })), (i) => { if (i < S.step) { S.step = i; render(); } });
   const last = S.step === BUILD.length - 1;
   const err = h("div", { "data-test": "send-error" });
-  const next = h("button", { class: "btn gold big", "data-test": last ? "send" : "next", onclick: async (e) => {
+  const next = h("button", { class: "btn gold big", "data-test": last ? "send" : "next", disabled: CLOSED, onclick: async (e) => {
     if (!current.check()) { const f = $("[data-err]", app()); if (f) f.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
     if (!last) { S.step++; render(); window.scrollTo(0, 0); return; }
     await busy(e.currentTarget, () => submit(err));
@@ -251,7 +254,7 @@ function render() {
   const back = S.step > 0 ? h("button", { class: "btn ghost big", "data-test": "back", onclick: () => { S.step--; render(); window.scrollTo(0, 0); } }, t("Back")) : h("a", { class: "btn ghost big", href: "/", "data-test": "cancel" }, t("Cancel"));
   mount(app(), h("div", { class: "narrow", style: "margin:0 auto" },
     wwh(t("The person who runs the meeting (the Organizer)"), t("Answer five short screens. Step ") + (S.step + 1) + t(" of ") + BUILD.length + ".", t("Type your answers and press Next. You can go Back any time."), t("Your society's rules and your details go into the record, so everything stays clear and checkable.")),
-    bar, h("div", { class: "card" }, current.node), err, h("div", { class: "nav sticky" }, back, next)));
+    CLOSED ? msg("info", t("Not open yet"), t("Meetings and elections cannot be started here yet."), null) : null, bar, h("div", { class: "card" }, current.node), err, h("div", { class: "nav sticky" }, back, next)));
 }
 
 async function submit(errBox) {
