@@ -21,6 +21,8 @@ export interface Env {
   /** "1" only in local/test. Enables the Turnstile test token and the test payment confirm, except on the production hosts (see testModeOn). Live payments do not depend on this flag: they use the IT Services central service when PAY_SERVICE_KEY and PAY_SITE are set. */
   TEST_MODE?: string;
   TURNSTILE_SECRET?: string;
+  /** The public key of the human check. May be set here (served by /api/config) or typed into public/config.json. */
+  TURNSTILE_SITE_KEY?: string;
   RESEND_API_KEY?: string; MAIL_FROM?: string; MAIL_DAILY_LIMIT?: string;
   /** Injected mailers (local file stub, second provider). */
   MAILER?: Mailer; MAILER2?: Mailer;

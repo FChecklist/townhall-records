@@ -140,6 +140,8 @@ const needPack = (id: unknown): EnginePack => { const p = PACKS.get(String(id));
 
 // ------------------------------------------------------------------------------------------------ public reads
 route("GET", "/api/health", async () => json({ ok: true }));
+// The public key of the optional human check, taken from the server settings. Empty until both settings exist.
+route("GET", "/api/config", async (c) => json({ turnstileSiteKey: c.env.TURNSTILE_SECRET && c.env.TURNSTILE_SITE_KEY ? c.env.TURNSTILE_SITE_KEY : "" }));
 route("GET", "/api/terms", async () => json({ version: TERMS_VERSION, text: TERMS_TEXT, sha256: await termsSha256() }));
 route("GET", "/api/pubkey", async (c) => json({ alg: "Ed25519", ...(await publicKey(c.env)) }));
 route("GET", "/api/schema", async () => json({ params: PARAMS.map(({ requiredWhen, ...p }) => ({ ...p, conditional: !!requiredWhen })), options: OPTIONS, eventTypes: EVENT_TYPES, prices: PRICES_PUBLIC, priceText: { india: [formatPrice(priceFor("meeting", "IN")), formatPrice(priceFor("election", "IN"))], world: [formatPrice(priceFor("meeting", "US")), formatPrice(priceFor("election", "US"))] }, electionFormats: ["single_post", "ranked_posts", "top_n"], ballotDesign: defaultBallotDesign(), milestones: ["start", "votingStart", "votingEnd", "end"] }));
@@ -1592,6 +1594,8 @@ route("POST", "/api/vote/cast", async (c) => {
 const superHash = (c: Ctx) => pepperHash(c.env, "super", c.env.SUPER_EMAIL ?? "").then((h) => h.slice(0, 16));
 route("POST", "/api/super/request", async (c) => {
   await rateLimit(c, "super-ip", c.ip, 6, 600);
+  // Optional human check for the owner console: asked only when both settings exist, so the page is certain to have the box.
+  if (c.env.TURNSTILE_SECRET && c.env.TURNSTILE_SITE_KEY) await checkTurnstile(c, c.body.turnstile);
   if (c.env.SUPER_EMAIL) { const { code } = await issuePasscode({ store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: "platform", purpose: "super_login", subject: "super", nowMs: c.now, ttlMs: LOGIN_TTL_MS, newId: () => newId("pc_") }); await sendMail(c, c.env.SUPER_EMAIL, "Console code", `Your console code is ${code}. It works once for 15 minutes.\n`).catch(() => {}); }
   return json({ sent: true });
 });

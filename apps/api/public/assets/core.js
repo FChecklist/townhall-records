@@ -65,9 +65,13 @@ export async function config() {
 /** Bot check. Test mode sends the fixed test token. Live mode loads Cloudflare's widget (the only outside script allowed by the page rules) and waits for a token; with no site key set it sends nothing and the server says so plainly. */
 let TS_LOADING = null;
 export async function turnstileToken() {
-  const c = await config(); if (c.testMode) return "test-ok"; if (!c.turnstileSiteKey) return "";
+  const c = await config(); if (c.testMode) return "test-ok";
+  // The key typed into config.json is used first; without it the server is asked for the key held in its settings.
+  let siteKey = c.turnstileSiteKey;
+  if (!siteKey) { try { siteKey = (await (await fetch("/api/config")).json()).turnstileSiteKey || ""; } catch { siteKey = ""; } }
+  if (!siteKey) return "";
   if (!window.turnstile) { TS_LOADING = TS_LOADING || new Promise((ok, no) => { const s = document.createElement("script"); s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; s.async = true; s.onload = ok; s.onerror = no; document.head.append(s); }); try { await TS_LOADING; } catch { return ""; } }
-  return new Promise((res) => { const box = document.createElement("div"); box.style.cssText = "position:fixed;bottom:12px;right:12px;z-index:80"; document.body.append(box); try { window.turnstile.render(box, { sitekey: c.turnstileSiteKey, callback: (tok) => { res(tok); setTimeout(() => box.remove(), 500); }, "error-callback": () => res("") }); } catch { res(""); } });
+  return new Promise((res) => { const box = document.createElement("div"); box.style.cssText = "position:fixed;bottom:12px;right:12px;z-index:80"; document.body.append(box); try { window.turnstile.render(box, { sitekey: siteKey, callback: (tok) => { res(tok); setTimeout(() => box.remove(), 500); }, "error-callback": () => res("") }); } catch { res(""); } });
 }
 
 // ---------------------------------------------------------------- API client
