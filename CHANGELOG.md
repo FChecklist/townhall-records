@@ -6,6 +6,10 @@ The live version file is `apps/api/public/version.json`. The older in-app releas
 
 Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry here, an updated `version.json` and an updated `KNOWLEDGE-MAP.md`, all in the same pull request.
 
+## Unreleased - 30 Dec 2026 (step logo; not deployed)
+
+- The home website shows the new figures-and-steps mark at the top left, with "Step by Step. Voter List. Meetings. Elections." on computers, and the red steps as the tab icon. Files: `site/` and `scripts/make-*.ts`.
+
 ## Unreleased - 29 Dec 2026 (public record and paper ballots)
 
 - The public record no longer holds typed reasons about a person, whose data was opened or erased, mobile digits or location flags; typed reasons are kept encrypted.

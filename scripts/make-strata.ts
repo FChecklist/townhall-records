@@ -243,13 +243,13 @@ const PRODUCT_LINKS: Array<[string, string, string, string]> = [
   ["Voter List", `${HOME}/voter-list`, "/logo-voter-list.svg", "p-voter"], ["Attendance and Quorum", `${HOME}/attendance`, "/logo-attendance.svg", "p-attend"],
   ["Meetings", `${HOME}/meetings`, "/logo-meetings.svg", "p-meet"], ["Elections", `${HOME}/elections`, "/logo-elections.svg", "p-elect"],
 ];
-const HEAD_ICON = '<link rel="icon" href="/logo-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css?v=10"><script src="/theme.js?v=1"></script>';
+const HEAD_ICON = '<link rel="icon" href="/step-icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css?v=10"><script src="/theme.js?v=1"></script>';
 const LOGIN = `<a class="btn ghost login" href="${CONSOLE}">Log in</a>`;
 
 const NAV = [["New South Wales", "/new-south-wales"], ["Victoria", "/victoria"], ["Queensland", "/queensland"], ["Singapore", "/singapore"], ["Pricing", `${HOME}/pricing`]];
 const header = (bare = false) => `${MARK}
 <a class="skip" href="#main">Skip to the content</a>
-<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/logo-mark.svg" alt="" width="38" height="38"><span>Townhall Records<small>For strata</small></span></a>${bare ? "" : `
+<header class="top"><div class="wrap"><a class="brand" href="/"><img class="step" src="/step-mark.png" alt="" width="52" height="48"><span>Townhall Records<small>For strata</small><small class="tag">Step by Step. Voter List. Meetings. Elections.</small></span></a>${bare ? "" : `
 <button type="button" class="menubtn" id="menubtn" aria-expanded="false" aria-controls="mainnav">Menu</button>
 <nav id="mainnav" aria-label="Main">${NAV.map(([t, h]) => `<a class="nl" href="${h}">${t}</a>`).join("")}<button type="button" class="themebtn" id="themebtn" aria-pressed="false"><i aria-hidden="true"></i><span>Dark</span></button><a class="btn" href="${HOME}/contact">Talk to us</a></nav>`}${LOGIN}</div></header>`;
 const footer = () => `<footer class="foot"><div class="wrap"><div class="cols">

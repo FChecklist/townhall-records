@@ -32,7 +32,7 @@ const money = (n: number) => "$" + n.toLocaleString("en-US");
 
 const NAV: Array<[string, string, string]> = [["/#products", "Products", ""], ["/#markets", "Countries", ""], ["/how-it-works", "How it works", "how-it-works"], ["/pricing", "Pricing", "pricing"]];
 
-const header = (cur: string, bare = false) => `<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/logo-mark.svg" alt="" width="38" height="38"><span>Townhall Records<small>Every country</small></span></a>${bare ? "" : `
+const header = (cur: string, bare = false) => `<header class="top"><div class="wrap"><a class="brand" href="/"><img class="step" src="/step-mark.png" alt="" width="52" height="48"><span>Townhall Records<small>Every country</small><small class="tag">Step by Step. Voter List. Meetings. Elections.</small></span></a>${bare ? "" : `
 <button type="button" class="menubtn" id="menubtn" aria-expanded="false" aria-controls="mainnav">Menu</button>
 <nav id="mainnav" aria-label="Main">${NAV.map(([h, t, k]) => `<a class="nl" href="${h}"${k && k === cur ? ' aria-current="page"' : ""}>${t}</a>`).join("")}<button type="button" class="themebtn" id="themebtn" aria-pressed="false"><i aria-hidden="true"></i><span>Dark</span></button><a class="btn" href="/contact">Talk to us</a></nav>`}${LOGIN}</div></header>`;
 
@@ -52,7 +52,7 @@ const render = (p: Page) => `<!doctype html>
 <link rel="canonical" href="${HOST}${p.path}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Townhall Records"><meta property="og:title" content="${p.title}"><meta property="og:description" content="${esc(p.desc)}"><meta property="og:url" content="${HOST}${p.path}">
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="${p.title}"><meta name="twitter:description" content="${esc(p.desc)}">`}
-<link rel="icon" href="/logo-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css?v=11"><script src="/theme.js?v=1"></script>${p.extraHead ?? ""}
+<link rel="icon" href="/step-icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css?v=11"><script src="/theme.js?v=1"></script>${p.extraHead ?? ""}
 </head><body>${MARK}
 <a class="skip" href="#main">Skip to the content</a>
 ${header(p.cur ?? "", p.bare)}
