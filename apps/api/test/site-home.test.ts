@@ -322,6 +322,10 @@ describe("0.5.1 (b) the twelve older hoa pages differ from 0.5.0 only in the hea
       .replace('<a class="btn ghost login" href="https://console.townhall-records.com/">Log in</a></div></header>', "</div></header>")
       .replace("<span>Website version 0.8.0</span></div></div></footer>", "</div></div></footer>")
       .replace(/<section class="s" id="your-state">[\s\S]*?<\/section>\n\n/, "")
+      // 30 Dec 2026: the approved step logo, tagline and tab icon.
+      .replace('<img class="step" src="/step-mark.png" alt="" width="52" height="48">', '<img src="/logo-mark.svg" alt="" width="38" height="38">')
+      .replace('<small class="tag">Step by Step. Voter List. Meetings. Elections.</small>', "")
+      .replace('<link rel="icon" href="/step-icon.svg" type="image/svg+xml">', '<link rel="icon" href="/logo-mark.svg" type="image/svg+xml">')
       // 28 Dec 2026: the one approved refund sentence added to the terms page.
       .replace("10. Payment. A wrong or double charge is refunded in full.\n\n", "")
       // 29 Dec 2026: the owner's wording lines on the terms and privacy pages.
