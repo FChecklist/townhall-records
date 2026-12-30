@@ -252,7 +252,7 @@ function render() {
   const bar = stepBar(STEPS.map((s, i) => ({ title: t(s), state: i < S.step ? "done" : i === S.step ? "cur" : "todo" })), (i) => { if (i < S.step) { S.step = i; render(); } });
   const last = S.step === BUILD.length - 1;
   const err = h("div", { "data-test": "send-error" });
-  const next = h("button", { class: "btn gold big", "data-test": last ? "send" : "next", disabled: CLOSED, onclick: async (e) => {
+  const next = h("button", { class: "btn gold big", "data-test": last ? "send" : "next", disabled: CLOSED && last, onclick: async (e) => {
     if (!current.check()) { const f = $("[data-err]", app()); if (f) f.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
     if (!last) { S.step++; saveDraft(); render(); window.scrollTo(0, 0); return; }
     await busy(e.currentTarget, () => submit(err));
