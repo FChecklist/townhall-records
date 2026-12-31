@@ -53,7 +53,7 @@ export function absentCard(ctx, done, fail) {
     const which = mons.length > 1 ? h("select", { "aria-label": t("Which Attendance Monitor is replaced"), "data-test": "replace-which" }, mons.map((p) => h("option", { value: p.pid }, p.maskedName))) : null;
     const nm = h("input", { type: "text", maxlength: 80, autocomplete: "off", "data-test": "replace-name", "aria-label": t("Name of the new Attendance Monitor") });
     const em = h("input", { type: "email", maxlength: 120, autocomplete: "off", "data-test": "replace-email", "aria-label": t("E-mail of the new Attendance Monitor") });
-    const ph = h("input", { type: "tel", maxlength: 20, autocomplete: "off", "data-test": "replace-phone", "aria-label": t("Mobile number (optional)") });
+    const ph = h("input", { type: "tel", maxlength: 20, autocomplete: "off", id: "replace-phone", "data-test": "replace-phone", "aria-label": t("Mobile number (optional)") });
     const eout = h("div");
     const go = h("button", { class: "btn gold", "data-test": "replace-go", onclick: (ev) => {
       eout.replaceChildren(); nm.classList.remove("err"); em.classList.remove("err");
@@ -62,7 +62,7 @@ export function absentCard(ctx, done, fail) {
       if (!EMAIL_RE.test(em.value.trim())) { em.classList.add("err"); bad = true; }
       if (bad) { eout.replaceChildren(msg("bad", t("Please type the new person's name and a correct e-mail."), null, null)); return; }
       busy(ev.currentTarget, async () => {
-        try { await ctx.call.post("/people", { role: "attendance_officer", name: nm.value.trim(), email: em.value.trim(), ...(ph.value.trim() ? { phone: ph.value.trim() } : {}), replaces: which ? which.value : mons[0].pid, reason: reason.value.trim() }); await done(t("Done. The new Attendance Monitor was sent a sign-in code. The old one no longer has the role.")); }
+        try { await ctx.call.post("/people", { role: "attendance_officer", name: nm.value.trim(), email: em.value.trim(), ...(ph.value.trim() ? { phone: window.PhoneField ? window.PhoneField.value(ph) : ph.value.trim() } : {}), replaces: which ? which.value : mons[0].pid, reason: reason.value.trim() }); await done(t("Done. The new Attendance Monitor was sent a sign-in code. The old one no longer has the role.")); }
         catch (e) { eout.replaceChildren(errorBox(e)); }
       });
     } }, t("Replace the Monitor"));

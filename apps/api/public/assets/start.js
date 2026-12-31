@@ -223,7 +223,7 @@ function stepYou() {
   const o = S.org;
   const name = ti({ value: o.name, maxlength: 80, autocomplete: "name", "data-test": "org-name", "aria-label": t("Your name"), oninput: (e) => { o.name = e.target.value; } });
   const email = h("input", { type: "email", value: o.email, maxlength: 120, autocomplete: "email", "data-test": "org-email", "aria-label": t("Your e-mail"), oninput: (e) => { o.email = e.target.value; } });
-  const phone = h("input", { type: "tel", value: o.phone, maxlength: 20, autocomplete: "tel", "data-test": "org-phone", "aria-label": t("Your mobile number"), oninput: (e) => { o.phone = e.target.value; } });
+  const phone = h("input", { type: "tel", value: o.phone, maxlength: 20, autocomplete: "tel", id: "org-phone", "data-test": "org-phone", "aria-label": t("Your mobile number"), oninput: (e) => { o.phone = e.target.value; } });
   const agree = h("input", { type: "checkbox", checked: S.agree, "data-test": "agree", onchange: (e) => { S.agree = e.target.checked; } });
   const agreeBox = h("label", { class: "choice", "data-wrap": "1" }, agree, h("div", null, h("b", null, t("I agree to these terms")), h("span", { class: "d" }, t("Version ") + (terms?.version || ""))));
   const termsBox = h("div", { tabindex: "0", role: "region", "aria-label": t("Terms and conditions"), "data-test": "terms-text", style: "max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;white-space:pre-wrap;font-size:14px" }, terms?.text || "");
@@ -233,7 +233,7 @@ function stepYou() {
     field(t("Your name"), name), field(t("Your e-mail"), email, t("The code and your sign-in link come here.")), field(t("Your mobile number (optional)"), phone, t("Only for the team. It is never shown to members.")),
     h("h3", { style: "margin-top:22px" }, t("The terms")), h("p", { class: "muted small" }, t("Please read them. Scroll to the end.")), termsBox, agreeBox);
   return { node, check() {
-    clearErrs(node); let ok = true; o.name = name.value.trim(); o.email = email.value.trim(); o.phone = phone.value.trim();
+    clearErrs(node); let ok = true; o.name = name.value.trim(); o.email = email.value.trim(); o.phone = (window.PhoneField ? window.PhoneField.value(phone) : phone.value).trim();
     if (o.name.length < 2) ok = errAt(name, t("Please type your name."));
     if (!EMAIL_RE.test(o.email)) ok = errAt(email, t("Please type a correct e-mail, like name@example.com."));
     if (o.phone && (o.phone.replace(/\D/g, "").length < 7 || !/^[+()\d\s-]{7,20}$/.test(o.phone))) ok = errAt(phone, t("That mobile number looks wrong. Use digits only (you may add + and spaces), or leave it empty."));

@@ -25,6 +25,7 @@ async function open(h: H, path: string, opts: { session?: Record<string, unknown
   const win = new Window({ url: "http://localhost" + path, width: opts.mobile ? 375 : 1200, height: opts.mobile ? 812 : 800, settings: { disableJavaScriptFileLoading: true, disableJavaScriptEvaluation: true, disableCSSFileLoading: true } });
   const doc = win.document;
   { let f = path.split("?")[0]!.split("#")[0]!; for (const [re, to] of REWRITES) if (re.test(f)) { f = to; break; } let file = join(PUB, f); if (existsSync(file) && !extname(file)) file = join(file, "index.html"); if (!existsSync(file)) file = join(PUB, "404.html"); doc.documentElement.innerHTML = readFileSync(file, "utf8"); } Object.defineProperty(doc, "hidden", { value: true, configurable: true });
+  if (doc.documentElement.innerHTML.includes("/assets/phonefield.js")) { (win as any).fetch = async () => ({ ok: false, text: async () => "" }); new Function("window", readFileSync(join(PUB, "assets/phonefield.js"), "utf8"))(win); }
   const consoleErrors: string[] = [];
   const g: any = globalThis;
   const set = (k: string, v: unknown) => Object.defineProperty(g, k, { value: v, configurable: true, writable: true });

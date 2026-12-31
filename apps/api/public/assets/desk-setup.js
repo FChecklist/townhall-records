@@ -249,10 +249,10 @@ function step3({ ctx, act, next, S, redraw }) {
   const hf = h("input", { type: "text", maxlength: "24", "data-test": "holder-flat", "aria-label": t("Flat number") });
   const hn = h("input", { type: "text", maxlength: "80", "data-test": "holder-name", "aria-label": t("Name") });
   const he = h("input", { type: "email", maxlength: "120", "data-test": "holder-email", "aria-label": t("E-mail") });
-  const hp = h("input", { type: "tel", maxlength: "20", "data-test": "holder-phone", "aria-label": t("Mobile number") });
+  const hp = h("input", { type: "tel", maxlength: "20", id: "holder-phone", "data-test": "holder-phone", "aria-label": t("Mobile number") });
   const hgo = h("button", { class: "btn", "data-test": "holder-go", onclick: async () => {
     if (!hf.value.trim() || hn.value.trim().length < 2) { hbox.replaceChildren(msg("bad", t("Flat number and name are needed."), null, null)); return; }
-    await act(hbox, hgo, () => ctx.call.post("/holders", { flatNo: hf.value.trim(), name: hn.value.trim(), email: he.value.trim() || undefined, phone: hp.value.trim() || undefined }), { ok: t("Contact saved privately.") });
+    await act(hbox, hgo, () => ctx.call.post("/holders", { flatNo: hf.value.trim(), name: hn.value.trim(), email: he.value.trim() || undefined, phone: (window.PhoneField ? window.PhoneField.value(hp) : hp.value.trim()) || undefined }), { ok: t("Contact saved privately.") });
   } }, t("Save this contact"));
   out.push(card(h("details", null, h("summary", { style: "cursor:pointer;font-weight:600" }, t("Add a flat holder's contact (optional)")),
     h("p", { class: "muted small" }, t("Kept private and encrypted. The public page and the report show only a hidden form such as Raj****** A******. Used to send the holder their voting information.")),

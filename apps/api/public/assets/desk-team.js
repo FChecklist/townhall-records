@@ -84,7 +84,7 @@ export async function renderTeam(ctx, el) {
   // ---- add person
   const name = h("input", { type: "text", maxlength: 80, autocomplete: "off", "data-test": "add-name", "aria-label": t("Name") });
   const email = h("input", { type: "email", maxlength: 120, autocomplete: "off", "data-test": "add-email", "aria-label": t("E-mail") });
-  const phone = h("input", { type: "tel", maxlength: 20, autocomplete: "off", "data-test": "add-phone", "aria-label": t("Mobile number") });
+  const phone = h("input", { type: "tel", maxlength: 20, autocomplete: "off", id: "add-phone", "data-test": "add-phone", "aria-label": t("Mobile number") });
   const label = h("input", { type: "text", maxlength: 40, autocomplete: "off", "data-test": "add-label", "aria-label": t("Label") });
   const roleR = radios("role", [
     { value: "host", label: t("Host"), desc: t("Helps the Organizer run the meeting. Can set up and run voting."), disabled: !team.canAdd.host, reason: hostWhy },
@@ -92,7 +92,7 @@ export async function renderTeam(ctx, el) {
   ], team.canAdd.host ? "host" : team.canAdd.attendance_officer ? "attendance_officer" : "");
   const add = h("button", { class: "btn gold big", "data-test": "add-person", disabled: !anyOpen, onclick: (ev) => {
     clearErrs(form); out.replaceChildren(); let ok = true;
-    const nm = name.value.trim(), em = email.value.trim(), ph = phone.value.trim(), lb = label.value.trim(), role = roleR.value();
+    const nm = name.value.trim(), em = email.value.trim(), ph = (window.PhoneField ? window.PhoneField.value(phone) : phone.value).trim(), lb = label.value.trim(), role = roleR.value();
     if (nm.length < 2) ok = errAt(name, t("Please type the person's name."));
     if (!EMAIL_RE.test(em)) ok = errAt(email, t("Please type a correct e-mail, like name@example.com."));
     if (ph && (ph.replace(/\D/g, "").length < 7 || !/^[+()\d\s-]{7,20}$/.test(ph))) ok = errAt(phone, t("That mobile number looks wrong. Use digits only, or leave it empty."));

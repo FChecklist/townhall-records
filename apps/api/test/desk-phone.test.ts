@@ -24,6 +24,7 @@ async function open(h: H, path: string, opts: { session?: Record<string, unknown
   const win = new Window({ url: "http://localhost" + path, width: opts.mobile ? 375 : 1200, height: opts.mobile ? 812 : 800, settings: { disableJavaScriptFileLoading: true, disableJavaScriptEvaluation: true, disableCSSFileLoading: true } });
   const doc = win.document;
   { let f = path.split("?")[0]!.split("#")[0]!; for (const [re, to] of REWRITES) if (re.test(f)) { f = to; break; } let file = join(PUB, f); if (existsSync(file) && !extname(file)) file = join(file, "index.html"); if (!existsSync(file)) file = join(PUB, "404.html"); doc.documentElement.innerHTML = readFileSync(file, "utf8"); } Object.defineProperty(doc, "hidden", { value: true, configurable: true });
+  if (doc.documentElement.innerHTML.includes("/assets/phonefield.js")) { (win as any).fetch = async () => ({ ok: false, text: async () => "" }); new Function("window", readFileSync(join(PUB, "assets/phonefield.js"), "utf8"))(win); }
   const consoleErrors: string[] = [];
   const g: any = globalThis;
   const set = (k: string, v: unknown) => Object.defineProperty(g, k, { value: v, configurable: true, writable: true });
@@ -181,5 +182,20 @@ describe("withdraw an agenda point after the notice (Setup, step 4)", () => {
     expect(items.withdrawnCard({ model: { withdrawn: [] } })).toBeNull();
     const card = items.withdrawnCard({ model: { timezone: "Asia/Kolkata", withdrawn: [{ number: "2", title: "Parking", reason: "Dealt with at the last meeting", ts: Date.UTC(2026, 10, 3, 9, 0) }] } });
     const text = clean(card.textContent ?? ""); expect(text).toContain("Withdrawn"); expect(text).toContain("Parking"); expect(text).toContain("Dealt with at the last meeting"); expect(text).not.toMatch(BAD_TEXT); pg.done();
+  });
+});
+
+// New-work plan step 11: the country code list, with the page's own scripts loaded together.
+describe("the mobile number box in the Team Desk", () => {
+  test("a person added with a mobile number is saved with the country code", async () => {
+    const w = await worldOf("published", false); const pg = await open(w.h, "/desk/", { session: session(w, "organizer") }); errors.length = 0; await load(pg, "desk.js"); await go(pg, "Team");
+    const box = pg.q("[data-test=add-phone]");
+    expect(box.previousElementSibling.hasAttribute("data-phonecc")).toBe(true);
+    const sent: any[] = [], real = (globalThis as any).fetch;
+    (globalThis as any).fetch = (u: any, i: any) => { if (i?.body && String(u).endsWith("/people")) sent.push(JSON.parse(i.body)); return real(u, i); };
+    pg.q("[data-test=add-name]").value = "Meera Shah"; pg.q("[data-test=add-email]").value = "meera.shah@example.org"; box.value = "98765 43210";
+    pg.q("[data-test=add-person]").click(); await wait(100); await after(pg);
+    expect(sent.map((b) => b.phone)).toEqual(["+91 98765 43210"]);
+    expect(pg.consoleErrors).toEqual([]); expect(errors).toEqual([]); pg.done();
   });
 });
