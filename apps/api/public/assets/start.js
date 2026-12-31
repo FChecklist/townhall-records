@@ -223,7 +223,7 @@ function stepYou() {
   const o = S.org;
   const name = ti({ value: o.name, maxlength: 80, autocomplete: "name", "data-test": "org-name", "aria-label": t("Your name"), oninput: (e) => { o.name = e.target.value; } });
   const email = h("input", { type: "email", value: o.email, maxlength: 120, autocomplete: "email", "data-test": "org-email", "aria-label": t("Your e-mail"), oninput: (e) => { o.email = e.target.value; } });
-  const phone = h("input", { type: "tel", value: o.phone, maxlength: 20, autocomplete: "tel", id: "org-phone", "data-test": "org-phone", "aria-label": t("Your mobile number"), oninput: (e) => { o.phone = e.target.value; } });
+  const phone = h("input", { type: "tel", value: o.phone, maxlength: 20, autocomplete: "tel", id: "org-phone", "data-test": "org-phone", "aria-label": t("Your mobile number"), oninput: (e) => { o.phone = window.PhoneField ? window.PhoneField.value(e.target) : e.target.value; } }); // kept with its country code, so a refresh brings both back
   const agree = h("input", { type: "checkbox", checked: S.agree, "data-test": "agree", onchange: (e) => { S.agree = e.target.checked; } });
   const agreeBox = h("label", { class: "choice", "data-wrap": "1" }, agree, h("div", null, h("b", null, t("I agree to these terms")), h("span", { class: "d" }, t("Version ") + (terms?.version || ""))));
   const termsBox = h("div", { tabindex: "0", role: "region", "aria-label": t("Terms and conditions"), "data-test": "terms-text", style: "max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;white-space:pre-wrap;font-size:14px" }, terms?.text || "");

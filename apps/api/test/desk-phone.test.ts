@@ -199,3 +199,30 @@ describe("the mobile number box in the Team Desk", () => {
     expect(pg.consoleErrors).toEqual([]); expect(errors).toEqual([]); pg.done();
   });
 });
+
+describe("the organizer's mobile number on the start page", () => {
+  test("typed and then refreshed before Next, it comes back with the chosen country", () => {
+    const src = readFileSync(join(PUB, "assets/start.js"), "utf8");
+    expect(src).toContain("o.phone = window.PhoneField ? window.PhoneField.value(e.target) : e.target.value");
+    const make = (value: string) => {
+      const win = new Window({ url: "http://localhost/start/" }) as any;
+      win.document.body.innerHTML = '<input id="org-phone">';
+      win.fetch = async () => ({ ok: false, text: async () => "" });
+      const box = win.document.getElementById("org-phone"); box.value = value;
+      new Function("window", readFileSync(join(PUB, "assets/phonefield.js"), "utf8"))(win);
+      win.PhoneField.scan();
+      return { win, box, list: box.previousElementSibling };
+    };
+    const first = make("");
+    let kept = "";
+    first.box.addEventListener("input", () => { kept = first.win.PhoneField.value(first.box); });
+    first.box.value = "7700 900123"; first.box.dispatchEvent(new first.win.Event("input"));
+    first.list.value = "GB"; first.list.dispatchEvent(new first.win.Event("change"));
+    expect(kept).toBe("+44 7700 900123");
+    const again = make(kept);
+    expect(again.list.value).toBe("GB");
+    expect(again.box.value).toBe("7700 900123");
+    expect(again.win.PhoneField.value(again.box)).toBe(kept);
+  });
+});
+
