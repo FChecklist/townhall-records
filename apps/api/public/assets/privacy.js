@@ -13,7 +13,7 @@ const notice = [
       li(t("What happens in an event: who was checked in, who voted (by flat number, never which option a secret ballot gave), and the time of each action.")),
       li(t("Technical details of each action: the IP address, a device number and the browser type. These are used to protect votes from misuse.")),
       li(t("Optional photos taken at check-in, if the society uses them."))),
-    h("p", null, t("To pre-select the country code beside a mobile number box, your browser may ask Cloudflare, the hosting company, which country your internet (IP) address is in; this service does not store or log the answer, and you can change the code."))),
+    h("p", null, t("To pre-select the country code beside a mobile number box, the browser may ask Cloudflare, the hosting company, which country its internet (IP) address is in; this service does not store or log the answer, and the code can be changed."))),
   h("section", { class: "card" }, h("h2", null, t("What is public and what is private")),
     h("div", { class: "grid g2" },
       h("div", { class: "msg info" }, h("div", null, h("span", { class: "ti" }, t("Public, but hidden with stars")),
