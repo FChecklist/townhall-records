@@ -323,7 +323,7 @@ describe("0.5.1 (b) the twelve older hoa pages differ from 0.5.0 only in the hea
       .replace("<span>Website version 0.8.0</span></div></div></footer>", "</div></div></footer>")
       .replace(/<section class="s" id="your-state">[\s\S]*?<\/section>\n\n/, "")
       // 28 Dec 2026: the one approved refund sentence added to the terms page.
-      .replace("10. Payment. If a paid event is cancelled before its start, the payment comes back as Moneypenny Credits in the same currency, valid for at least 365 days from the day of cancellation; a wrong or double charge is refunded in full.\n\n", "")
+      .replace("10. Payment. If a paid event is canceled before its start, the payment comes back as Moneypenny Credits in the same currency, valid for at least 365 days from the day of cancellation; a wrong or double charge is refunded in full.\n\n", "")
       // 29 Dec 2026: the owner's wording lines on the terms and privacy pages.
       .replace('<p class="muted mt">Voter records in the Voter List are kept always, with no end date.</p>', "")
       .replace('<p class="muted mt">These terms were drafted with AI and reviewed by the management of IT Services by Rajat Agarwal.</p>', "")
