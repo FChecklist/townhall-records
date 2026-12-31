@@ -31,7 +31,7 @@ describe("flat list from a PDF", () => {
     expect(p2.body.replacesExisting).toBe(true); expect(p2.body.diff.added).toEqual(["C-9"]); expect(p2.body.diff.removed).toEqual(["B-7"]); expect(p2.body.diff.changed[0].flatNo).toBe("A-102");
     expect((await h.call("POST", url, { pdfBase64: f2, confirm: p2.body.confirmCode }, e.org)).body.error).toBe("reason_required");
     expect((await h.call("POST", url, { pdfBase64: f2, confirm: p2.body.confirmCode, reason: "two flats changed hands" }, e.org)).body.applied).toBe(true);
-    const rolls = (await getLog(h, e.eid)).entries.filter((x) => x.entry.type === "roll_set"); expect(rolls.at(-1)!.entry.payload).toMatchObject({ reason: "two flats changed hands", diff: { added: 1, removed: 1 } });
+    const rolls = (await getLog(h, e.eid)).entries.filter((x) => x.entry.type === "roll_set"); expect(rolls.at(-1)!.entry.payload).toMatchObject({ reason: "reason kept privately", diff: { added: 1, removed: 1 } });
   });
   test("a sheet with problems is never saved, and says which flat and what to do", async () => {
     const h = await H.make(); const e = await newEvent(h); const url = `/api/events/${e.eid}/roll/import`;
@@ -56,7 +56,7 @@ describe("flat list from a PDF", () => {
     expect((await h.call("POST", url, { op: "change", flatNo: "Z-9", weight: 5, reason: "no such flat" }, e.org)).status).toBe(404);
     expect((await h.call("POST", url, { op: "remove", flatNo: "A-1", reason: "merged with A-2" }, e.org)).body.flats).toBe(2);
     const log = await getLog(h, e.eid); const rs = log.entries.filter((x) => x.entry.type === "roll_set"); expect(rs.length).toBeGreaterThanOrEqual(4);
-    expect(rs.at(-1)!.entry.payload).toMatchObject({ source: "manual", op: "remove", reason: "merged with A-2" }); expect(rs.at(-2)!.entry.payload).toMatchObject({ op: "change", diff: { changed: [{ flatNo: "A-2" }] } });
+    expect(rs.at(-1)!.entry.payload).toMatchObject({ source: "manual", op: "remove", reason: "reason kept privately" }); expect(rs.at(-2)!.entry.payload).toMatchObject({ op: "change", diff: { changed: [{ flatNo: "A-2" }] } });
     expect(JSON.stringify(log.entries)).not.toContain("Dev Anand");
   });
 });

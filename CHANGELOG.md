@@ -12,6 +12,18 @@ Public site and documents aligned to the owner's price list of 29 Dec 2026 (US d
 ## Unreleased - CHG-TOWNHALL-20261229-001 (no version change, not deployed)
 Owner prices of 29 Dec 2026 in the app's price table: meeting Rs 5310 / US$59, election Rs 6210 / US$69 (the voter list and attendance included); the postponement fee stays half the event price. The full list (voter list US$49, upgrades US$10 / US$20, further meeting US$10, further election US$20) is recorded in `packages/engine/src/price-list.ts`; the app does not sell or charge those yet. The payment service's price rows must be changed to match before any release. No payment setting, database write or migration.
 
+## Unreleased - 29 Dec 2026 (public record and paper ballots)
+
+- The public record no longer holds typed reasons about a person, whose data was opened or erased, mobile digits or location flags; typed reasons are kept encrypted.
+- Printed ballot papers: the desk keeps no list that pairs a flat with a paper; a paper that did not print is cancelled from the print window.
+- No database change and no new setting.
+
+## Unreleased - 29 Dec 2026 (legal wording; not deployed)
+
+- Legal pages say they were drafted with AI and reviewed by the management of IT Services by Rajat Agarwal. Wording only; no price, setting, database or behaviour change.
+- The Terms and privacy wording state that voter records are kept always, with no end date.
+- The app privacy page no longer shows "to be confirmed" labels.
+
 ## Unreleased - CHG-TOWNHALL-20261228-006 (no version change, not deployed)
 The names of committee members, officers and observers are now written partly hidden with * , on screen and on the printed signature lines, as Terms clause 4 says. Terms pages: added "A wrong or double charge is refunded in full."
 

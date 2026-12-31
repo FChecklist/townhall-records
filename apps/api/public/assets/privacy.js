@@ -2,7 +2,6 @@ import { h, frame, app, mount, t, get, post, field, radios, errorBox, msg, busy,
 await frame({ active: "/privacy/" });
 
 const officer = await get("/api/privacy/officer").catch(() => null);
-const TBC = h("span", { class: "badge warn" }, t("to be confirmed"));
 const li = (...k) => h("li", null, ...k);
 
 // ---------------------------------------------------------------- the notice
@@ -25,18 +24,18 @@ const notice = [
   h("section", { class: "card" }, h("h2", null, t("How long we keep it")),
     h("p", null, t("Private details are kept for the retention period, which is 365 days after the report is published unless your society chose a longer time. After that they are erased by destroying the event key, so the encrypted copies can no longer be opened by anyone. The destruction is itself written in the log.")),
     h("p", null, t("The public record stays, because it is how anyone can check a result. It contains only the hidden forms of personal data. Erasure removes the ability to read private data; we do not promise that every trace on every backup disappears at the same moment.")),
-    h("p", { class: "muted" }, t("An Organizer can also erase one person's details earlier, with a reason."))),
+    h("p", { class: "muted" }, t("An Organizer can also erase one person's details earlier, with a reason.")),
+    h("p", null, t("Voter records in the Voter List are kept always, with no end date."))),
   h("section", { class: "card" }, h("h2", null, t("Who handles your data for us")),
     h("div", { class: "tw" }, h("table", { class: "t", "data-test": "processors" },
-      h("thead", null, h("tr", null, ["Who", "What they do", "What they can see", "Status"].map((x) => h("th", null, t(x))))),
+      h("thead", null, h("tr", null, ["Who", "What they do", "What they can see"].map((x) => h("th", null, t(x))))),
       h("tbody", null,
         [["Cloudflare", "Runs the service, stores the encrypted data, checks that you are a person.", "Encrypted data, fingerprints, IP addresses of requests, hidden forms."],
          ["E-mail provider (Resend or the one chosen)", "Sends sign-in codes and the report.", "The recipient's e-mail address and the message."],
          ["Razorpay, through IT Services by Rajat Agarwal", "Takes payment for an event.", "The payer's name, e-mail, mobile and card or UPI details (Razorpay); the order data (IT Services)."],
          ["IT Services by Rajat Agarwal", "Keeps the central payment ledger.", "Payer e-mail and mobile, amounts, ids."]]
-          .map(([a, b, c]) => h("tr", null, h("td", null, h("b", null, t(a))), h("td", null, t(b)), h("td", null, t(c)), h("td", null, TBC.cloneNode(true))))))),
-    h("p", { class: "muted" }, t("We do not send personal data to any other service. Status shows where the owner still has to accept each provider's data-processing terms.")),
-    h("p", { class: "muted" }, t("Where the servers are located: to be confirmed."))),
+          .map(([a, b, c]) => h("tr", null, h("td", null, h("b", null, t(a))), h("td", null, t(b)), h("td", null, t(c))))))),
+    h("p", { class: "muted" }, t("We do not send personal data to any other service."))),
   h("section", { class: "card" }, h("h2", null, t("Your rights")),
     h("ul", null,
       li(h("b", null, t("See your data. ")), t("Ask what we hold about you for an event.")),
@@ -52,6 +51,7 @@ const notice = [
       h("dt", null, t("Contact e-mail")), h("dd", null, officer?.email ? officer.email : "(+91) 96503 97480"),
       h("dt", null, t("We answer within")), h("dd", null, officer?.answerWithin || t("30 days"))),
     h("p", { class: "muted" }, t("Use the form below, or call (+91) 96503 97480. The form reaches the Organizer of the event, who answers first; if you are not satisfied, write to the Grievance Officer."))),
+  h("p", { class: "muted" }, t("This notice was drafted with AI and reviewed by the management of IT Services by Rajat Agarwal.")),
 ];
 
 // ---------------------------------------------------------------- the request form

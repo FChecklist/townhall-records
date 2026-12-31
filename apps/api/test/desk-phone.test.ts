@@ -125,10 +125,10 @@ describe("the Attendance Monitor is absent: take over, hand back, replace", () =
     expect(clean(pg.q("[data-test=absent-result]").textContent ?? "")).toContain("Please say why"); expect((await modelOf(w)).checkinTakeover).toBeNull();
     pg.q("[data-test=absent-reason]").value = "The Monitor is ill and cannot come";
     pg.q("[data-test=takeover-go]").click(); await after(pg);
-    const tk = (await modelOf(w)).checkinTakeover; expect(tk && tk.reason).toBe("The Monitor is ill and cannot come");
+    const tk = (await modelOf(w)).checkinTakeover; expect(tk && tk.reason).toBe("reason kept privately");
     expect(tabBtn(pg, "Check-in").classList.contains("locked")).toBe(false); // the page re-drew: Check-in is open for the Organizer now
     expect(pg.q("[data-test=takeover-handback]")).toBeTruthy(); expect(clean(pg.q("[data-test=absent-card]").textContent ?? "")).toContain("The check-in is taken over.");
-    await go(pg, "Check-in"); const banner = pg.q("[data-test=takeover-banner]"); expect(banner).toBeTruthy(); expect(clean(banner.textContent ?? "")).toContain("The Monitor is ill and cannot come"); expect(pg.q("[data-test=locked-panel]")).toBeNull();
+    await go(pg, "Check-in"); const banner = pg.q("[data-test=takeover-banner]"); expect(banner).toBeTruthy(); expect(clean(banner.textContent ?? "")).toContain("reason kept privately"); expect(pg.q("[data-test=locked-panel]")).toBeNull();
     pg.q("[data-test=takeover-handback-banner]").click(); await after(pg);
     expect((await modelOf(w)).checkinTakeover).toBeNull(); expect(tabBtn(pg, "Check-in").classList.contains("locked")).toBe(true);
     expect(pg.consoleErrors).toEqual([]); expect(errors).toEqual([]); pg.done();
@@ -153,7 +153,7 @@ describe("the Attendance Monitor is absent: take over, hand back, replace", () =
     pg.q("[data-test=replace-go]").click(); await wait(100); await after(pg);
     const m = await modelOf(w); const mons = m.people.filter((p: any) => p.roles.includes("attendance_officer"));
     expect(mons.length).toBe(1); expect(mons[0].pid).not.toBe(w.pids.monitor); const old = m.people.find((p: any) => p.pid === w.pids.monitor); expect(old ? old.roles : []).not.toContain("attendance_officer"); // a person left with no role is no longer listed
-    expect(m.chronology.some((c: any) => c.what === "Removed a Attendance Monitor: Replaced: Moved away on short notice")).toBe(true);
+    expect(m.chronology.some((c: any) => c.what === "Removed a Attendance Monitor: Replaced: reason kept privately")).toBe(true);
     expect(pg.consoleErrors).toEqual([]); expect(errors).toEqual([]); pg.done();
   });
 });
