@@ -350,7 +350,7 @@ const TERMS = `The four products are not open to the public yet. When they open,
 
 9. The full record. We publish the complete record of each event, with every detail and with personal details hidden as ****. Anyone can download it and save it as a PDF.
 
-10. Payment. ${PAY}
+10. Payment. ${PAY} If a paid event is cancelled before its start, the payment comes back as Moneypenny Credits in the same currency, valid for at least 365 days from the day of cancellation; a wrong or double charge is refunded in full.
 
 By using Townhall Records you confirm that you have read and accept these terms.`;
 pages.push({ file: "terms.html", path: "/terms", title: "Terms | Townhall Records", cur: "",
