@@ -412,8 +412,9 @@ const PDF_MAX = 6_000_000;
 type RollMeta = { source: "pdf" | "manual"; reason: string; op?: string; pdfSha256?: string; diff: ReturnType<typeof diffRoll> };
 async function setRoll(c: Ctx, tx: Tx, st: EventState, pid: string, clean: Array<{ flatNo: string; weight: number; eligible: boolean }>, meta: RollMeta, names: SheetFlat[] = [], pdf?: { name: string; bytes: Uint8Array; sha: string }) {
   const rev = st.rollRev + 1;
-  await tx.add("roll_set", ENTRY_ACTOR(st, pid), { rev, flats: clean, source: meta.source, reason: meta.reason, op: meta.op ?? "replace", pdfSha256: meta.pdfSha256 ?? null, diff: { added: meta.diff.added.length, removed: meta.diff.removed.length, changed: meta.diff.changed, addedFlats: meta.diff.added, removedFlats: meta.diff.removed } } as any,
-    (seq) => [...clean.map((f) => c.db.prepare("INSERT INTO flats(event_id,flat_no,weight,eligible,rev) VALUES(?,?,?,?,?)").bind(tx.eid, f.flatNo, f.weight, f.eligible ? 1 : 0, rev)),
+  const noteStmt = meta.reason ? await keepPrivate(c, tx.eid, "", "roll_reason", { rev, reason: meta.reason }) : null;
+  await tx.add("roll_set", ENTRY_ACTOR(st, pid), { rev, flats: clean, source: meta.source, ...(meta.reason ? { reason: PRIVATE_NOTE } : {}), op: meta.op ?? "replace", pdfSha256: meta.pdfSha256 ?? null, diff: { added: meta.diff.added.length, removed: meta.diff.removed.length, changed: meta.diff.changed, addedFlats: meta.diff.added, removedFlats: meta.diff.removed } } as any,
+    (seq) => [...(noteStmt ? [noteStmt] : []), ...clean.map((f) => c.db.prepare("INSERT INTO flats(event_id,flat_no,weight,eligible,rev) VALUES(?,?,?,?,?)").bind(tx.eid, f.flatNo, f.weight, f.eligible ? 1 : 0, rev)),
       ...(pdf ? [c.db.prepare("INSERT INTO roll_documents(event_id,rev,file_name,size,sha256,pdf,by_pid,at_ms,log_seq) VALUES(?,?,?,?,?,?,?,?,?)").bind(tx.eid, rev, pdf.name, pdf.bytes.length, pdf.sha, pdf.bytes, pid, c.now, seq)] : [])]);
   await tx.commit();
   const have = new Set((await c.db.prepare("SELECT DISTINCT flat_no f FROM people WHERE event_id=? AND flat_no IS NOT NULL").bind(tx.eid).all<{ f: string }>()).results.map((r) => r.f)); let named = 0;
@@ -487,7 +488,7 @@ route("POST", "/api/events/:id/attendance/photo", async (c, m) => {
   const capturedMs = num(c.body.capturedAtMs); const flags = geoFlags(client, net, capturedMs, c.now);
   const sha = await sha256Hex(bytes as Bytes); const ct = await aesEncrypt((await subjectKey(c, tx.eid, "f:" + flatNo, true))!, raw, tx.eid + "|photo|" + sha);
   const checks = c.body.checks && typeof c.body.checks === "object" ? Object.fromEntries(Object.entries(c.body.checks).filter(([, v]) => typeof v === "boolean").slice(0, 12)) : null;
-  await tx.add("evidence_filed", ENTRY_ACTOR(st, pid), { flatNo, kind: "photo", sha256: sha, size: bytes.length, capturedMs, hasLocation: !!client, flags, by: pid } as any, (seq) => [
+  await tx.add("evidence_filed", ENTRY_ACTOR(st, pid), { flatNo, kind: "photo", sha256: sha, size: bytes.length, capturedMs, by: pid } as any, (seq) => [
     c.db.prepare("INSERT INTO attendance_evidence(event_id,flat_no,kind,mime,sha256,size,ct,captured_ms,server_ms,lat,lon,accuracy_m,geo_error,net_lat,net_lon,flags,consent,checks_json,by_pid,log_seq) VALUES(?,?,'photo',?,?,?,?,?,?,?,?,?,?,?,?,?,1,?,?,?)")
       .bind(tx.eid, flatNo, mime, sha, bytes.length, ct, capturedMs, c.now, client?.lat ?? null, client?.lon ?? null, client?.accuracyM ?? null, optStr(c.body.geoError, "geoError", 80) || null, net?.lat ?? null, net?.lon ?? null, flags.join(","), checks ? JSON.stringify(checks) : null, pid, seq)]);
   await tx.commit(); return json({ ok: true, sha256: sha, flags, hasLocation: !!client, message: flags.includes("ok") ? "Photo saved with time and place." : "Photo saved. Please look at the notes: " + flags.join(", ") }, 201);
@@ -701,7 +702,8 @@ route("GET", "/api/me/data", async (c) => {
 });
 route("GET", "/api/events/:id/privacy/export/:pid", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "read_contacts"); const st = await tx.st(); const reason = str(c.url.searchParams.get("reason"), "reason", 5, 300);
-  await tx.add("subject_access", ENTRY_ACTOR(st, pid), { by: pid, subject: m[2]!, reason } as any); await tx.commit(); return json(await subjectExport(c, tx, st, m[2]!));
+  const note = await keepPrivate(c, tx.eid, "", "subject_access", { subject: m[2]!, reason, by: pid });
+  await tx.add("subject_access", ENTRY_ACTOR(st, pid), { by: pid } as any); await tx.commit(note ? [note] : []); return json(await subjectExport(c, tx, st, m[2]!));
 });
 /** A signed-in person (staff or voter) files a request about their own data; or anyone files one through the public form with an e-mail the Organizer can reply to. */
 async function fileRequest(c: Ctx, eid: string, channel: string, subjectRef: string | null, type: string, detail: Record<string, unknown>) {
@@ -799,7 +801,8 @@ route("POST", "/api/events/:id/privacy/erase", async (c, m) => {
   // Keys made for single requests are destroyed with their subject (same upsert as above).
   for (const ref of refs) await c.db.prepare("INSERT INTO subject_keys(event_id,ref,wrapped_key,created_ms,destroyed_ms) SELECT event_id,ref,NULL,created_ms,? FROM subject_keys WHERE event_id=? AND ref IN (SELECT 'req:'||id FROM privacy_requests WHERE event_id=? AND subject_ref=?) ON CONFLICT(event_id,ref) DO UPDATE SET wrapped_key=NULL, destroyed_ms=excluded.destroyed_ms").bind(c.now, tx.eid, tx.eid, ref).run();
   for (const id of payers) await c.db.prepare("UPDATE kv_state SET v='' WHERE k=?").bind("payer:" + id).run();
-  await tx.add("person_erased", ENTRY_ACTOR(st, pid), { refs, reason } as any); await tx.commit(); return json({ ok: true, erased: refs, note: "These details can no longer be read by anyone. The public record is unchanged." });
+  const note = await keepPrivate(c, tx.eid, "", "person_erased", { refs, reason, by: pid });
+  await tx.add("person_erased", ENTRY_ACTOR(st, pid), {} as any); await tx.commit(note ? [note] : []); return json({ ok: true, erased: refs, note: "These details can no longer be read by anyone. The public record is unchanged." });
 });
 /** The WORKING view: while an Attendance Monitor is checking a person in, they see that person's name in full to compare with the ID; the moment the flat is marked present it is hidden again. Every look is logged. */
 route("GET", "/api/events/:id/verify/:flat", async (c, m) => {
@@ -914,6 +917,7 @@ route("POST", "/api/events/:id/people", async (c, m) => {
     const old = st.people.get(replaces); if (!old || !old.roles.includes("attendance_officer")) throw err(404, "no_role", "That person is not an Attendance Monitor.");
     if (replaces === c.body.personId) throw err(400, "bad_replace", "Choose a different person as the replacement.");
     swapReason = str(c.body.reason, "reason", 3, 160);
+    const note = await keepPrivate(c, tx.eid, "", "monitor_replaced", { replaced: replaces, reason: swapReason, by: pid }); if (note) await note.run(); // the typed words stay with the team
   }
   { const people = [...st.people.values()].map((p) => (p.pid === replaces ? { ...p, roles: p.roles.filter((r) => r !== "attendance_officer") } : p)); const known = typeof c.body.personId === "string" ? people.find((p) => p.pid === c.body.personId) ?? null : null; const why = appointProblem(people, known, role); if (why) throw err(409, "role_limit", why + " Remove someone first, or give the role to a person who already has another role."); }
   const stmts: D1Stmt[] = []; let target = typeof c.body.personId === "string" ? c.body.personId : "";
@@ -922,12 +926,12 @@ route("POST", "/api/events/:id/people", async (c, m) => {
   else {
     const p = { name: str(c.body.name, "name", 2, 80), email: emailOf(c.body.email), phone: optStr(c.body.phone, "phone", 20) };
     target = newId("p_", 8); to = p.email; stmts.push(...(await personStmts(c, tx.eid, target, p, optStr(c.body.flatNo, "flatNo", 24) || null, await eventKey(c, tx.eid))));
-    if (replaces) await tx.add("role_removed", ENTRY_ACTOR(st, pid), { pid: replaces, role: "attendance_officer", removedBy: pid, reason: "Replaced: " + swapReason }, (seq) => [roleStmt(c, tx.eid, replaces, "attendance_officer", "remove", pid, seq)]);
+    if (replaces) await tx.add("role_removed", ENTRY_ACTOR(st, pid), { pid: replaces, role: "attendance_officer", removedBy: pid, reason: "Replaced: " + PRIVATE_NOTE }, (seq) => [roleStmt(c, tx.eid, replaces, "attendance_officer", "remove", pid, seq)]);
     const tt = target;
     await tx.add("role_appointed", ENTRY_ACTOR(st, pid), { pid: tt, role, appointedBy: pid, maskedName: maskName(p.name), maskedEmail: maskEmail(p.email) }, (seq) => [roleStmt(c, tx.eid, tt, role, "appoint", pid, seq)]);
   }
   if (c.body.personId) {
-    if (replaces) await tx.add("role_removed", ENTRY_ACTOR(st, pid), { pid: replaces, role: "attendance_officer", removedBy: pid, reason: "Replaced: " + swapReason }, (seq) => [roleStmt(c, tx.eid, replaces, "attendance_officer", "remove", pid, seq)]);
+    if (replaces) await tx.add("role_removed", ENTRY_ACTOR(st, pid), { pid: replaces, role: "attendance_officer", removedBy: pid, reason: "Replaced: " + PRIVATE_NOTE }, (seq) => [roleStmt(c, tx.eid, replaces, "attendance_officer", "remove", pid, seq)]);
     await tx.add("role_appointed", ENTRY_ACTOR(st, pid), { pid: target, role, appointedBy: pid, maskedName: st.people.get(target)!.maskedName, maskedEmail: st.people.get(target)!.maskedEmail }, (seq) => [roleStmt(c, tx.eid, target, role, "appoint", pid, seq)]);
   }
   if (c.body.label) {
@@ -946,7 +950,8 @@ route("POST", "/api/events/:id/people/:pid/remove", async (c, m) => {
   if (!p || !p.roles.includes(role)) throw err(404, "no_role", "That person does not hold that role.");
   if (role === "organizer") throw err(403, "organizer_fixed", "The Organizer cannot be removed.");
   const why = optStr(c.body.reason, "reason", 160); // optional: why the role ended (for example "absent on the day"); it is written in the signed log
-  await tx.add("role_removed", ENTRY_ACTOR(st, pid), { pid: m[2]!, role, removedBy: pid, ...(why ? { reason: why } : {}) }, (seq) => [roleStmt(c, tx.eid, m[2]!, role, "remove", pid, seq)]);
+  const note = why ? await keepPrivate(c, tx.eid, "", "role_removed", { pid: m[2]!, role, reason: why, by: pid }) : null;
+  await tx.add("role_removed", ENTRY_ACTOR(st, pid), { pid: m[2]!, role, removedBy: pid, ...(why ? { reason: PRIVATE_NOTE } : {}) }, (seq) => [...(note ? [note] : []), roleStmt(c, tx.eid, m[2]!, role, "remove", pid, seq)]);
   await tx.commit(); return json({ ok: true });
 });
 // The Attendance Monitor is absent on the day: an Organizer or Host takes the check-in over (or hands it back). Every change is a signed entry with the reason, shown in "Who did what".
@@ -958,11 +963,13 @@ route("POST", "/api/events/:id/checkin/takeover", async (c, m) => {
     if (!anyOfficer(st)) throw err(409, "no_monitor", "No Attendance Monitor is appointed, so the Organizer and Hosts already do the check-in.");
     if (st.checkinTakeover) throw err(409, "already_taken", "The check-in is already taken over.");
     const reason = optStr(c.body.reason, "reason", 160).trim(); if (reason.length < 3) throw err(400, "reason_needed", "Say why you are taking the check-in over (for example: the Monitor is absent).");
-    await tx.add("checkin_takeover", ENTRY_ACTOR(st, pid), { on: true, reason, by: pid });
+    const note = await keepPrivate(c, tx.eid, "", "checkin_takeover", { on: true, reason, by: pid });
+    await tx.add("checkin_takeover", ENTRY_ACTOR(st, pid), { on: true, reason: PRIVATE_NOTE, by: pid }, () => (note ? [note] : []));
   } else {
     if (!st.checkinTakeover) throw err(409, "not_taken", "The check-in has not been taken over.");
     const reason = optStr(c.body.reason, "reason", 160).trim();
-    await tx.add("checkin_takeover", ENTRY_ACTOR(st, pid), { on: false, by: pid, ...(reason ? { reason } : {}) });
+    const note = reason ? await keepPrivate(c, tx.eid, "", "checkin_takeover", { on: false, reason, by: pid }) : null;
+    await tx.add("checkin_takeover", ENTRY_ACTOR(st, pid), { on: false, by: pid, ...(reason ? { reason: PRIVATE_NOTE } : {}) }, () => (note ? [note] : []));
   }
   await tx.commit(); return json({ ok: true, takenOver: on });
 });
@@ -1355,7 +1362,7 @@ route("POST", "/api/events/:id/handshakes/:hid/sms-confirm", async (c, m) => {
   const h = hsFrom(r); if (!h.mobileFp) throw err(409, "no_mobile", "No mobile number was entered when this handshake started.");
   const typed = str(c.body.senderNumber, "senderNumber", 8, 20);
   if ((await pepperHash(c.env, "mobile:" + tx.eid, typed.replace(/\D/g, "").slice(-10))) !== h.mobileFp) throw err(409, "number_differs", "The number on the SMS is not the number entered for this person.");
-  await tx.add("mobile_confirmed", ENTRY_ACTOR(st, pid), { handshakeId: h.id, flatNo: h.flatNo, maskedMobile: h.mobileMasked ?? "", method: "sms_from_voter_phone" });
+  await tx.add("mobile_confirmed", ENTRY_ACTOR(st, pid), { handshakeId: h.id, flatNo: h.flatNo, method: "sms_from_voter_phone" });
   await tx.commit([c.db.prepare("UPDATE handshakes SET sms_confirmed_ms=? WHERE id=?").bind(c.now, h.id)]); return json({ ok: true, maskedMobile: h.mobileMasked });
 });
 
@@ -1369,6 +1376,14 @@ async function paperPoint(c: Ctx, tx: Tx, pointId: string, forScan = false) {
   if (!forScan && pt.state !== "open") throw err(409, "point_not_open", "Voting on this point is not open.");
   if (forScan && pt.state === "pending") throw err(409, "point_not_open", "Voting on this point has not opened.");
   return { st, pt, rules };
+}
+/** What is typed about a person (a reason, whose data) is for the team, not the public record: it is kept encrypted, and the public line says only what was done. */
+const PRIVATE_NOTE = "reason kept privately";
+async function keepPrivate(c: Ctx, eid: string, flatNo: string, kind: string, value: unknown): Promise<D1Stmt | null> {
+  const text = JSON.stringify(value);
+  let key: Bytes;
+  try { key = await eventKey(c, eid); } catch (e) { if (e instanceof ApiError && e.code === "data_erased") return null; throw e; }
+  return c.db.prepare("INSERT INTO private_evidence(event_id,flat_no,kind,ct,evidence_hash,created_ms) VALUES(?,?,?,?,?,?)").bind(eid, flatNo, kind, await aesEncrypt(key, text, "note|" + eid), await sha256Hex(text), c.now);
 }
 const reissueKey = (eid: string, pointId: string, flat: string) => `reissue:${eid}:${pointId}:${flat}`;
 route("POST", "/api/events/:id/points/:pid/paper", async (c, m) => {
@@ -1414,12 +1429,12 @@ route("POST", "/api/events/:id/points/:pid/paper/scan", async (c, m) => {
   if (c.body.imageCt) await c.db.prepare("INSERT INTO private_evidence(event_id,flat_no,kind,ct,evidence_hash,created_ms) VALUES(?,?,'paper',?,?,?)").bind(tx.eid, "paper", str(c.body.imageCt, "imageCt", 16, 300_000), image, c.now).run();
   const bc = validateBallot(pt.def as PointDef, raw);
   if (!bc.ok) { await c.db.prepare("INSERT INTO paper_marks(event_id,point_id,serial,kind,reason,image_sha256,by_pid,at_ms) VALUES(?,?,?,'invalid',?,?,?,?)").bind(tx.eid, m[2]!, tk.serial, bc.reason, image, pid, c.now).run(); return json({ result: "invalid", reason: bc.reason, note: "Recorded as an invalid ballot and not counted." }); }
-  const receipt = await receiptOf(m[2]!, bc.choices, tk.serial);
+  const receipt = await receiptOf(m[2]!, bc.choices, randomHex(16)); // never the printed serial: whoever saw a paper must not be able to find its receipt
   await c.db.batch([
     c.db.prepare("INSERT INTO ballot_box(receipt_hash,event_id,point_id,choice_json,weight,kind) VALUES(?,?,?,?,?,?)").bind(receipt, tx.eid, m[2]!, JSON.stringify(bc.choices), sr.weight, sr.kind),
     c.db.prepare("INSERT INTO paper_marks(event_id,point_id,serial,kind,reason,image_sha256,by_pid,at_ms) VALUES(?,?,?,'counted',NULL,?,?,?)").bind(tx.eid, m[2]!, tk.serial, image, pid, c.now),
   ]);
-  return json({ result: "counted", receipt, note: "The receipt is the fingerprint of this paper; it appears in the public list when counting finishes." }, 201);
+  return json({ result: "counted", receipt, note: "The paper is counted. Its receipt appears in the public list when counting finishes." }, 201);
 });
 /** Stats of the paper ballots of a point, from the pool and the marks. */
 async function paperStats(c: Ctx, eid: string, pointId: string): Promise<{ serials: number; counted: number; invalid: number; voided: number; uncounted: number; imagesDigest: string } | null> {

@@ -181,7 +181,8 @@ describe("OD-8: the four reason boxes are a dropdown of usual reasons plus 'Othe
     const chosen = "The flat was missing from the list";
     pick.value = chosen; pg.fire(pick, "change");
     await pg.click("[data-test=flat-go]");
-    expect(JSON.stringify((await getLog(h, e.eid)).entries)).toContain(chosen);
+    const written = JSON.stringify((await getLog(h, e.eid)).entries);
+    expect(written).not.toContain(chosen); expect(written).toContain("reason kept privately"); // the words are kept encrypted, not published
     expect(pg.consoleErrors).toEqual([]); pg.done();
   });
 
