@@ -316,7 +316,7 @@ ${ld}
 <section class="s alt" id="software"><div class="wrap"><div class="kicker">Software</div><h2>${esc(s.softH2)}</h2>
 <p class="lede">${esc(s.softIntro)}</p>
 <div class="grid g4">${cards}</div>
-<p class="note">Prices will be per use, in US dollars, from $19. See the <a href="/pricing">pricing page</a>. ${esc(PAY)}</p></div></section>
+<p class="note">Prices will be per use, in US dollars, from $49. See the <a href="/pricing">pricing page</a>. ${esc(PAY)}</p></div></section>
 <section class="s" id="voting"><div class="wrap"><div class="kicker">Voting and elections</div><h2>${esc(s.voteH2)}</h2>
 <div class="grid g2"><div class="card">${s.vote.map((p) => `<p class="muted">${esc(p)}</p>`).join("")}</div>
 <div class="card"><ul class="tick">${s.voteTicks.map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div></div></div></section>

@@ -183,21 +183,21 @@ describe("(c) payment: Moneypenny Credits, IT Services by Rajat Agarwal, Razorpa
     for (const p of ["index", ...PRODUCT_PAGES, "pricing", "contact"]) expect(visible(read(p + ".html")), p).toContain(PAY);
   });
   test("llms.txt carries the same payment sentence", () => expect(read("llms.txt")).toContain(PAY));
-  test("the price table is exactly the hoa price table: the same eight amounts in the same order", () => {
+  test("the price table is exactly the hoa price table: the same five amounts in the same order", () => {
     const amounts = (t: string) => [...visible(/<table[\s\S]*?<\/table>/.exec(t)![0]).matchAll(/\$[\d,]+/g)].map((m) => m[0]);
-    expect(amounts(read("pricing.html"))).toEqual(["$19", "$38", "$19", "$38", "$39", "$78", "$59", "$118", "$99", "$198"]);
+    expect(amounts(read("pricing.html"))).toEqual(["$49", "$59", "$69", "$10", "$20"]);
     expect(amounts(read("pricing.html"))).toEqual(amounts(read("hoa/pricing.html")));
   });
   test("every dollar amount on the site (pages and llms.txt) is one of the owner's, and per-use wording and tiers are kept", () => {
-    const ok = new Set(["19", "38", "39", "78", "59", "118", "99", "198"]);
+    const ok = new Set(["49", "59", "69", "10", "20"]);
     for (const p of PAGES) for (const m of visible(read(p + ".html")).matchAll(/\$\s?(\d[\d,]*\d|\d)/g)) expect(ok.has(m[1]!)).toBe(true);
     for (const m of read("llms.txt").matchAll(/\$(\d[\d,]*\d|\d)/g)) expect(ok.has(m[1]!)).toBe(true);
     const pr = visible(read("pricing.html"));
-    for (const s of ["Up to 300 homes", "301 to 1,000 homes", "Over 1,000 homes: call", "No subscription", "These are the prices for when it opens", "US dollars"]) expect(pr).toContain(s);
+    for (const s of ["Over 1,000 homes: call", "No subscription", "These are the prices for when it opens", "US dollars"]) expect(pr).toContain(s);
     const home = visible(read("index.html"));
-    for (const s of ["$19 per list", "$19 per meeting", "$39 per meeting", "$59 per election", "$99", "301 to 1,000 homes, double each price; over 1,000 homes, call or e-mail"]) expect(home).toContain(s);
-    for (const [p, a, b, unit] of [["voter-list", "$19", "$38", "per list"], ["attendance", "$19", "$38", "per meeting"], ["meetings", "$39", "$78", "per meeting"], ["elections", "$59", "$118", "per election"]] as const) {
-      const v = visible(read(p + ".html")); expect(v).toContain(`${a} ${unit}`); expect(v).toContain(`${b} ${unit}`); expect(v).toContain("Over 1,000 homes: call or e-mail");
+    for (const s of ["$49 per voter list", "$59 per meeting", "$69 per election", "$10", "$20", "Over 1,000 homes: call or e-mail"]) expect(home).toContain(s);
+    for (const [p, text] of [["voter-list", "$49 per voter list"], ["attendance", "Included in Meetings and Elections"], ["meetings", "$59 per meeting, with the Voter List and Attendance"], ["elections", "$69 per election, with the Voter List and Attendance"]] as const) {
+      const v = visible(read(p + ".html")); expect(v).toContain(text); expect(v).toContain("Over 1,000 homes: call or e-mail");
     }
   });
 });
@@ -329,7 +329,11 @@ describe("0.5.1 (b) the twelve older hoa pages differ from 0.5.0 only in the hea
       .replace('<p class="muted mt">These terms were drafted with AI and reviewed by the management of IT Services by Rajat Agarwal.</p>', "")
       .replace('<p class="muted mt">This notice was drafted with AI and reviewed by the management of IT Services by Rajat Agarwal.</p>', "")
       .replace(" Voter records in the Voter List are kept always, with no end date.", "");
-    expect(back === old).toBe(true);
+    // 29 Dec 2026: the owner's price list replaced the old size-tiered prices. Lines that carry a price (or the old
+    // tier wording) are left out of both sides here; the price tests above and below pin what they now say.
+    const priceLine = (l: string) => /\$\d|up to 300 homes|301 to 1,000|All four together|first column|further meeting|Included|Upgrade a Voter|Use the same Voter List|Price<\/th>|price list|The prices shown are for when|These are the prices for when|Nothing can be bought|Elections: one price for one election/i.test(l);
+    const rest = (t: string) => t.split("\n").filter((l) => !priceLine(l)).join("\n");
+    expect(rest(back) === rest(old)).toBe(true);
     expect(now).toContain("Website version 0.8.0");
   });
 });
@@ -350,13 +354,13 @@ describe("0.5.1 (d) prices in meta descriptions match the pricing table", () => 
   test("the checker: a changed price in a description is caught, the right ones pass", () => {
     const table = tablePrices(read("pricing.html"));
     const bad = (d: string) => metaPrices(`<meta name="description" content="${d}">`).filter((p) => !table.has(p));
-    expect(bad("Voter List $19, Elections $59")).toEqual([]);
-    expect(bad("Voter List $20")).toEqual(["20"]);
+    expect(bad("Voter List $49, Elections $69")).toEqual([]);
+    expect(bad("Voter List $21")).toEqual(["21"]);
     expect(bad("Elections $5")).toEqual(["5"]);
   });
   test("every price in the meta, og and twitter description of every page (both folders) is in that site's pricing table", () => {
     const home = tablePrices(read("pricing.html")), hoa = tablePrices(read("hoa/pricing.html"));
-    expect([...home].sort()).toEqual(["118", "19", "198", "38", "39", "59", "78", "99"]);
+    expect([...home].sort()).toEqual(["10", "20", "49", "59", "69"]);
     let seen = 0;
     for (const [f, html] of allHtml()) for (const p of metaPrices(html)) { seen++; expect((f.startsWith("hoa/") ? hoa : home).has(p), `${f}: $${p}`).toBe(true); }
     expect(seen).toBeGreaterThan(4);

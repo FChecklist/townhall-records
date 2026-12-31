@@ -113,16 +113,14 @@ describe("not open yet, with 'will', on the home page, every product page and pr
 
 describe("products: four, each its own, each with a logo, a price and the owner's words", () => {
   const names: Record<string, string> = { "voter-list": "Voter List", attendance: "Attendance and Quorum", meetings: "Meetings", elections: "Elections" };
-  const price: Record<string, [string, string, string]> = { "voter-list": ["$19", "$38", "per list"], attendance: ["$19", "$38", "per meeting"], meetings: ["$39", "$78", "per meeting"], elections: ["$59", "$118", "per election"] };
+  const price: Record<string, string> = { "voter-list": "$49 per voter list", attendance: "Included in Meetings and Elections", meetings: "$59 per meeting, with the Voter List and Attendance", elections: "$69 per election, with the Voter List and Attendance" };
   const logo: Record<string, string> = { "voter-list": "/logo-voter-list.svg", attendance: "/logo-attendance.svg", meetings: "/logo-meetings.svg", elections: "/logo-elections.svg" };
   for (const p of PRODUCT_PAGES) {
     test(`${p}: name, logo, both prices, start-with-any-one line, bylaws and attorney line, payee`, () => {
       const t = read(p + ".html"), v = visible(t);
       expect(t).toContain(`<h1>${names[p]}</h1>`);
       expect(t).toContain(`src="${logo[p]}"`);
-      const [a, b, unit] = price[p]!;
-      expect(v).toContain(`${a} ${unit}`);
-      expect(v).toContain(`${b} ${unit}`);
+      expect(v).toContain(price[p]!);
       expect(v).toContain("Over 1,000 homes: call or e-mail");
       expect(v).toMatch(/An association will be able to start with \S.*alone/);
       expect(v).toContain("Bylaws, CC&Rs and state law have the last word");
@@ -139,20 +137,19 @@ describe("products: four, each its own, each with a logo, a price and the owner'
 
 describe("prices: US dollars only, per use, the owner's table", () => {
   const home = visible(read("index.html")), pr = visible(read("pricing.html"));
-  test("home shows the first-tier prices, the bundle and the larger tiers", () => {
-    for (const s of ["$19 per list", "$19 per meeting", "$39 per meeting", "$59 per election", "$99"]) expect(home).toContain(s);
-    expect(home).toContain("301 to 1,000 homes, double each price; over 1,000 homes, call or e-mail");
+  test("home shows the three prices and the further-use prices", () => {
+    for (const s of ["$49 per voter list", "$59 per meeting", "$69 per election", "$10", "$20"]) expect(home).toContain(s);
   });
-  test("pricing shows both columns, the bundle, and over 1,000 homes", () => {
-    for (const s of ["$19", "$38", "$39", "$78", "$59", "$118", "$99", "$198", "Over 1,000 homes: call", "Up to 300 homes", "301 to 1,000 homes", "No subscription", "These are the prices for when it opens", "US dollars"]) expect(pr).toContain(s);
+  test("pricing shows one price column, the further-use rows, and over 1,000 homes", () => {
+    for (const s of ["$49", "$59", "$69", "$10", "$20", "Over 1,000 homes: call", "No subscription", "These are the prices for when it opens", "US dollars"]) expect(pr).toContain(s);
+    for (const old of ["301 to 1,000 homes", "Up to 300 homes", "All four together"]) expect(pr).not.toContain(old);
     expect(pr).toContain("Payments will be taken by IT Services by Rajat Agarwal through Razorpay.");
   });
-  test("the second tier is exactly double; the bundle is cheaper than the four singles", () => {
-    expect(19 + 19 + 39 + 59).toBeGreaterThan(99);
-    for (const [a, b] of [[19, 38], [39, 78], [59, 118], [99, 198]] as Array<[number, number]>) expect(b).toBe(a * 2);
+  test("the owner's list of 29 Dec 2026: an upgrade from a Voter List is the difference", () => {
+    expect(59 - 49).toBe(10); expect(69 - 49).toBe(20);
   });
   test("every dollar amount anywhere on the site is one of the owner's", () => {
-    const ok = new Set(["19", "38", "39", "78", "59", "118", "99", "198"]);
+    const ok = new Set(["49", "59", "69", "10", "20"]);
     for (const p of ALL_PAGES) for (const m of visible(read(p + ".html")).matchAll(/\$\s?(\d[\d,]*\d|\d)/g)) expect(ok.has(m[1]!)).toBe(true);
     for (const m of read("llms.txt").matchAll(/\$(\d[\d,]*\d|\d)/g)) expect(ok.has(m[1]!)).toBe(true);
   });
