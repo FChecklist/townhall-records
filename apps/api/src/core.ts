@@ -209,6 +209,14 @@ export async function mailQuotaLeft(c: Ctx): Promise<boolean> {
 const toRow = (r: any): PasscodeRow => ({ id: r.id, eventId: r.event_id, purpose: r.purpose, subject: r.subject, hash: r.hash, uniqHash: r.uniq_hash, issuedMs: r.issued_ms, expiresMs: r.expires_ms, tries: r.tries, lockedUntilMs: r.locked_until_ms, usedMs: r.used_ms, voidedMs: r.voided_ms, issuedBy: r.issued_by });
 export class D1PasscodeStore implements PasscodeStore {
   constructor(private db: D1) {}
+  // P2-TWN-02: wrong tries of one caller against one code, kept in kv_state (no schema change). `source` is already a keyed hash.
+  async sourceTries(id: string, source: string) {
+    const r = await this.db.prepare("SELECT v FROM kv_state WHERE k=?").bind(`pwtry:${id}:${source}`).first<{ v: string }>();
+    return r ? (JSON.parse(r.v) as { tries: number; lockedUntilMs: number }) : null;
+  }
+  async saveSourceTries(id: string, source: string, t: { tries: number; lockedUntilMs: number }) {
+    await this.db.prepare("INSERT INTO kv_state(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").bind(`pwtry:${id}:${source}`, JSON.stringify(t)).run();
+  }
   async forSubject(e: string, p: Purpose, s: string) { return (await this.db.prepare("SELECT * FROM passcodes WHERE event_id=? AND purpose=? AND subject=? ORDER BY issued_ms, rowid").bind(e, p, s).all()).results.map(toRow); }
   async uniqueTaken(e: string, p: Purpose, u: string, now: number) { return !!(await this.db.prepare("SELECT 1 x FROM passcodes WHERE event_id=? AND purpose=? AND uniq_hash=? AND used_ms IS NULL AND voided_ms IS NULL AND expires_ms>?").bind(e, p, u, now).first()); }
   async insert(r: PasscodeRow) { await this.db.prepare("INSERT INTO passcodes(id,event_id,purpose,subject,hash,uniq_hash,issued_ms,expires_ms,tries,locked_until_ms,used_ms,voided_ms,issued_by) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)").bind(r.id, r.eventId, r.purpose, r.subject, r.hash, r.uniqHash, r.issuedMs, r.expiresMs, r.tries, r.lockedUntilMs, r.usedMs, r.voidedMs, r.issuedBy).run(); }

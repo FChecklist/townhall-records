@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (31 Dec 2026, not deployed, not wired into the live app)
+
+- `requestCode` no longer waits for the mail, so a known e-mail ID does not answer more slowly than an unknown one. The caller must now pass `defer` (on Cloudflare: `ctx.waitUntil`). Test: `test/defer.test.ts`.
+
 ## 0.1.2 - release date: 2026-12-01 (not deployed)
 
 Version file: `packages/signin/version.json` (commit `f0e3e93`, release date 2026-12-01, `deployed: false`).

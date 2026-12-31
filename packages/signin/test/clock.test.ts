@@ -138,7 +138,7 @@ describe("clock: issuing and codes", () => {
   for (const [name, config] of cfgCases) {
     test(`requestCode and verifyCode refuse config ${name}`, async () => {
       const store = new MemoryStore(), mail = new Outbox();
-      await expect(requestCode({ store, mail, email: ANN, address: "a", now: T0, config: config as never })).rejects.toThrow();
+      await expect(requestCode({ defer: () => {}, store, mail, email: ANN, address: "a", now: T0, config: config as never })).rejects.toThrow();
       await expect(verifyCode({ store, email: ANN, code: "123456", address: "a", now: T0, config: config as never })).rejects.toThrow();
       expect(mail.sent).toHaveLength(0);
     });
@@ -147,7 +147,7 @@ describe("clock: issuing and codes", () => {
   for (const [name, v] of BAD_CLOCKS) {
     test(`requestCode, verifyCode and signIn refuse now = ${name}`, async () => {
       const store = new MemoryStore(), mail = new Outbox();
-      await expect(requestCode({ store, mail, email: ANN, address: "a", now: v as number })).rejects.toThrow();
+      await expect(requestCode({ defer: () => {}, store, mail, email: ANN, address: "a", now: v as number })).rejects.toThrow();
       await expect(verifyCode({ store, email: ANN, code: "123456", address: "a", now: v as number })).rejects.toThrow();
       await expect(signIn({ store, signer, issuer: ISS, audience: "meeting", society: SOC, email: ANN, code: "123456", address: "a", now: v as number })).rejects.toThrow();
       expect(mail.sent).toHaveLength(0);

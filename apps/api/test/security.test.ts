@@ -44,6 +44,17 @@ describe("passcodes through the API", () => {
     const loginCode = h.codeFor(ORG.email);
     const asVoter = await h.call("POST", "/api/vote/login", { eventId: e.eid, flatNo: "A-103", code: loginCode, turnstile: "test-ok" }); expect(asVoter.status).toBe(401);
   });
+  test("P2-TWN-02: another phone's five wrong tries do not lock the voter out", async () => {
+    const h = await H.make(); const e = await liveEvent(h);
+    const c = await h.call("POST", `/api/events/${e.eid}/passcodes/voter`, { flatNo: "A-104" }, e.off.token);
+    const wrong = c.body.code === "000000" ? "000001" : "000000";
+    const login = (code: string) => h.call("POST", "/api/vote/login", { eventId: e.eid, flatNo: "A-104", code, turnstile: "test-ok" });
+    const voterDevice = h.device; h.device = "some-other-phone-000000000000";
+    for (let i = 0; i < 5; i++) expect((await login(wrong)).status).toBe(401);
+    expect((await login(c.body.code)).status).toBe(401); // that phone is locked
+    h.device = voterDevice;
+    expect((await login(c.body.code)).status).toBe(200);
+  });
   test("6 WRONG TRIES: five wrong tries lock the passcode, then even the RIGHT code is refused; the lock is in the log", async () => {
     const h = await H.make(); const e = await liveEvent(h);
     const c = await h.call("POST", `/api/events/${e.eid}/passcodes/voter`, { flatNo: "A-104" }, e.off.token);

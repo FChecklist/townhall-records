@@ -86,3 +86,19 @@ describe("passcode module", () => {
     expect((await check(st, "nobody", "123456")).ok).toBe(false);
   });
 });
+
+// P2-TWN-02 (31 Dec 2026): one caller's wrong tries must not lock another caller out, and guessing stays bounded.
+test("with a source: 5 wrong tries lock only that caller; 25 from all callers lock the code", async () => {
+  const store = new MemoryPasscodeStore(), pepper = "p", eventId = "ev1", subject = "A-1", nowMs = 1_000_000;
+  const issue = () => issuePasscode({ store, pepper, eventId, purpose: "voter", subject, nowMs, ttlMs: 3_600_000, newId: () => "pc_" + store.rows.length });
+  const tryCode = (code: string, source: string, at = nowMs) => verifyPasscode({ store, pepper, eventId, purpose: "voter", subject, code, nowMs: at, source });
+  const first = await issue(), wrong = first.code === "000000" ? "111111" : "000000";
+  for (let i = 0; i < 5; i++) await tryCode(wrong, "other");
+  expect(await tryCode(first.code, "other")).toMatchObject({ ok: false, reason: "locked" });
+  expect((await tryCode(first.code, "voter")).ok).toBe(true);
+
+  const second = await issue(), bad = second.code === "000000" ? "111111" : "000000";
+  for (let s = 0; s < 5; s++) for (let i = 0; i < 5; i++) await tryCode(bad, "s" + s);
+  expect(await tryCode(second.code, "voter")).toMatchObject({ ok: false, reason: "locked" });
+  expect((await tryCode(second.code, "voter", nowMs + 15 * 60_000)).ok).toBe(true);
+});

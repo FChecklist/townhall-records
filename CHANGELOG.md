@@ -12,6 +12,11 @@ Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry 
 - Printed ballot papers: the desk keeps no list that pairs a flat with a paper; a paper that did not print is cancelled from the print window.
 - No database change and no new setting.
 
+## Unreleased - CHG-TOWNHALL-20261231-AUDITMINOR (no version change, not deployed)
+
+- Voter sign-in: 5 wrong tries now lock only the phone that made them for 15 minutes; 25 wrong tries from all phones together lock the code. Before, 5 tries from anyone locked the flat. No database change.
+- Shared sign-in package (not wired into the live app): the code mail is no longer awaited.
+
 ## Unreleased - 29 Dec 2026 (legal wording; not deployed)
 
 - Legal pages say they were drafted with AI and reviewed by the management of IT Services by Rajat Agarwal. Wording only; no price, setting, database or behaviour change.
