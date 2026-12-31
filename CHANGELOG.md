@@ -18,6 +18,10 @@ Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry 
 - The Terms and privacy wording state that voter records are kept always, with no end date.
 - The app privacy page no longer shows "to be confirmed" labels.
 
+## Unreleased - CHG-TOWNHALL-20261231-CHECKINCOUNT (no version change, not deployed)
+
+- Check-in codes: each try is counted in one database step before the code is compared, and each step writes only its own columns. Limits are unchanged (5 wrong codes per side). No database change.
+
 ## Unreleased - CHG-TOWNHALL-20261228-006 (no version change, not deployed)
 The names of committee members, officers and observers are now written partly hidden with * , on screen and on the printed signature lines, as Terms clause 4 says. Terms pages: added "A wrong or double charge is refunded in full."
 
