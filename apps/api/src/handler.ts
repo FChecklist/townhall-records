@@ -1513,15 +1513,13 @@ route("GET", "/api/super/events/:id/flats/:flat/dossier", async (c, m) => {
 // ------------------------------------------------------------------------------------------------ voter
 route("POST", "/api/vote/login", async (c) => {
   const eid = str(c.body.eventId, "eventId", 10, 64), flatNo = str(c.body.flatNo, "flatNo", 1, 24), code = typeof c.body.code === "string" ? c.body.code : "";
-  // a hall full of voters shares one Wi-Fi address, so the per-address limit is generous; guessing is stopped by the passcode lock and the per-address limits.
-  // P2-TWN-02: 5 wrong tries lock only the phone that made them (25 from all phones together lock the code), so knowing a flat number is not enough to lock that voter out.
-  const source = await pepperHash(c.env, "vote-source", c.deviceId || c.bid || c.ip);
-  await rateLimit(c, "vote-ip", c.ip, 400, 600); await rateLimit(c, "vote-src", source + "|" + flatNo, 20, 600); await rateLimit(c, "vote-ipflat", c.ip + "|" + flatNo, 60, 600); await rateLimit(c, "vote-event", eid, 600, 600);
+  // a hall full of voters shares one Wi-Fi address, so the per-address limit is generous; guessing is stopped by the per-passcode lock (5 tries) and the per-address+flat limit
+  await rateLimit(c, "vote-ip", c.ip, 400, 600); await rateLimit(c, "vote-ipflat", c.ip + "|" + flatNo, 20, 600); await rateLimit(c, "vote-event", eid, 600, 600);
   await checkTurnstile(c, c.body.turnstile);
   c.eventId = eid;
   const ptx = await Tx.load(c, eid); const pst = await ptx.st(); const needTerms = !pst.terms.has("flat:" + flatNo);
   if (needTerms) await requireTerms(c); // before the code is used up
-  const res = await verifyPasscode({ store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: eid, purpose: "voter", subject: flatNo, code, nowMs: c.now, source });
+  const res = await verifyPasscode({ store: new D1PasscodeStore(c.db), pepper: c.env.PEPPER, eventId: eid, purpose: "voter", subject: flatNo, code, nowMs: c.now });
   if (!res.ok) {
     if (res.lockedNow) { const tx = await Tx.load(c, eid).catch(() => null); if (tx) { await tx.add("passcode_locked", { system: true }, { purpose: "voter", subjectKind: "flat", subject: flatNo }); await tx.commit(); } }
     throw err(401, "invalid_code", "That code did not work. Ask the person at the desk for a new one.");

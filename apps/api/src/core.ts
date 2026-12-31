@@ -1,6 +1,6 @@
 // Shared plumbing for the Pages Function: environment, D1 shapes, HTTP helpers, rate limits, sessions, mail, Turnstile, the log transaction.
 import {
-  appendEntry, hex, hmacHex, publicKeyFromPrivate, replayLog, sha256Hex, randomHex, MemoryPasscodeStore,
+  appendEntry, hex, hmacHex, publicKeyFromPrivate, replayLog, sha256Hex, randomHex, MemoryPasscodeStore, MAX_TRIES, LOCK_MS,
   type Actor, type EventState, type Json, type PasscodeRow, type PasscodeStore, type Purpose, type SignedEntry,
 } from "../../../packages/engine/src";
 
@@ -209,18 +209,21 @@ export async function mailQuotaLeft(c: Ctx): Promise<boolean> {
 const toRow = (r: any): PasscodeRow => ({ id: r.id, eventId: r.event_id, purpose: r.purpose, subject: r.subject, hash: r.hash, uniqHash: r.uniq_hash, issuedMs: r.issued_ms, expiresMs: r.expires_ms, tries: r.tries, lockedUntilMs: r.locked_until_ms, usedMs: r.used_ms, voidedMs: r.voided_ms, issuedBy: r.issued_by });
 export class D1PasscodeStore implements PasscodeStore {
   constructor(private db: D1) {}
-  // P2-TWN-02: wrong tries of one caller against one code, kept in kv_state (no schema change). `source` is already a keyed hash.
-  async sourceTries(id: string, source: string) {
-    const r = await this.db.prepare("SELECT v FROM kv_state WHERE k=?").bind(`pwtry:${id}:${source}`).first<{ v: string }>();
-    return r ? (JSON.parse(r.v) as { tries: number; lockedUntilMs: number }) : null;
-  }
-  async saveSourceTries(id: string, source: string, t: { tries: number; lockedUntilMs: number }) {
-    await this.db.prepare("INSERT INTO kv_state(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").bind(`pwtry:${id}:${source}`, JSON.stringify(t)).run();
-  }
   async forSubject(e: string, p: Purpose, s: string) { return (await this.db.prepare("SELECT * FROM passcodes WHERE event_id=? AND purpose=? AND subject=? ORDER BY issued_ms, rowid").bind(e, p, s).all()).results.map(toRow); }
   async uniqueTaken(e: string, p: Purpose, u: string, now: number) { return !!(await this.db.prepare("SELECT 1 x FROM passcodes WHERE event_id=? AND purpose=? AND uniq_hash=? AND used_ms IS NULL AND voided_ms IS NULL AND expires_ms>?").bind(e, p, u, now).first()); }
   async insert(r: PasscodeRow) { await this.db.prepare("INSERT INTO passcodes(id,event_id,purpose,subject,hash,uniq_hash,issued_ms,expires_ms,tries,locked_until_ms,used_ms,voided_ms,issued_by) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)").bind(r.id, r.eventId, r.purpose, r.subject, r.hash, r.uniqHash, r.issuedMs, r.expiresMs, r.tries, r.lockedUntilMs, r.usedMs, r.voidedMs, r.issuedBy).run(); }
   async save(r: PasscodeRow) { await this.db.prepare("UPDATE passcodes SET tries=?, locked_until_ms=?, used_ms=?, voided_ms=? WHERE id=?").bind(r.tries, r.lockedUntilMs, r.usedMs, r.voidedMs, r.id).run(); }
+  // Each claim is a single SQL statement, so the database itself orders requests that arrive together.
+  // In SQLite every expression on the right sees the values from before this update.
+  async claimTry(id: string, now: number) {
+    const next = "(CASE WHEN locked_until_ms>0 THEN 1 ELSE tries+1 END)";
+    const r = await this.db.prepare(`UPDATE passcodes SET tries=${next}, locked_until_ms=(CASE WHEN ${next}>=? THEN ? ELSE 0 END) WHERE id=? AND used_ms IS NULL AND voided_ms IS NULL AND locked_until_ms<=? RETURNING tries`)
+      .bind(MAX_TRIES, now + LOCK_MS, id, now).first<{ tries: number }>();
+    return r ? r.tries : null;
+  }
+  async claimUse(id: string, now: number) {
+    return !!(await this.db.prepare("UPDATE passcodes SET used_ms=?, locked_until_ms=0 WHERE id=? AND used_ms IS NULL AND voided_ms IS NULL RETURNING id").bind(now, id).first());
+  }
 }
 export { MemoryPasscodeStore };
 
