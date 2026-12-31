@@ -25,9 +25,9 @@ describe("price of postponing (pure)", () => {
     const start = 1_000_000; expect(postponeQuote("meeting", "IN", start, start - 1, 0)).toMatchObject({ phase: "before_start", feeMinor: 0 });
     expect(postponeQuote("meeting", "IN", start, start - 1, 7)).toMatchObject({ feeMinor: 0 }); // before the start time: always free
     expect(postponeQuote("meeting", "IN", start, start, 0)).toMatchObject({ phase: "after_start", feeMinor: 0, free: true });
-    expect(postponeQuote("meeting", "IN", start, start + 5, 1)).toMatchObject({ feeMinor: 24_950, currency: "INR" });
-    expect(postponeQuote("election", "IN", start, start + 5, 2).feeMinor).toBe(74_950); expect(postponeQuote("meeting", "US", start, start + 5, 1)).toMatchObject({ feeMinor: 250, currency: "USD" });
-    expect(postponeQuote("election", "US", start, start + 5, 1).feeMinor).toBe(750);
+    expect(postponeQuote("meeting", "IN", start, start + 5, 1)).toMatchObject({ feeMinor: 265_500, currency: "INR" });
+    expect(postponeQuote("election", "IN", start, start + 5, 2).feeMinor).toBe(310_500); expect(postponeQuote("meeting", "US", start, start + 5, 1)).toMatchObject({ feeMinor: 2950, currency: "USD" });
+    expect(postponeQuote("election", "US", start, start + 5, 1).feeMinor).toBe(3450);
   });
 });
 describe("ending an event", () => {
@@ -68,13 +68,13 @@ describe("postponing", () => {
     expect((await h.call("GET", `/api/events/${e.eid}`)).body.model.status).toBe("postponed");
     advance(h, 6 * DAY); await ok(h.call("POST", `/api/events/${e.eid}/start`, {}, e.org)); // resumed on the new date
     const second = await doIt(h, e, "postpone", { newSchedule: sched(h, 5 * DAY, "Park"), reasonCodes: ["quorum_not_met"] });
-    expect(second.c.status).toBe(202); expect(second.c.body.awaitingPayment).toBe(true); expect(second.c.body.feeMinor).toBe(24_950); expect((await getLog(h, e.eid)).entries.filter((x) => x.entry.type === "event_postponed").length).toBe(1);
+    expect(second.c.status).toBe(202); expect(second.c.body.awaitingPayment).toBe(true); expect(second.c.body.feeMinor).toBe(265_500); expect((await getLog(h, e.eid)).entries.filter((x) => x.entry.type === "event_postponed").length).toBe(1);
     const token = second.c.body.payPath.replace("/pay/", "");
-    const view = await ok(h.call("GET", `/api/pay/link/${token}`)); expect(view.body).toMatchObject({ purpose: "reschedule", amountMinor: 24_950, currency: "INR", paid: false }); expect(view.body.event.title).toBeTruthy();
+    const view = await ok(h.call("GET", `/api/pay/link/${token}`)); expect(view.body).toMatchObject({ purpose: "reschedule", amountMinor: 265_500, currency: "INR", paid: false }); expect(view.body.event.title).toBeTruthy();
     expect((await h.call("GET", `/api/pay/link/${token}x`)).status).toBe(404);
     await ok(h.call("POST", `/api/pay/link/${token}/payer`, { name: "Neha Gupta", email: "neha.gupta@example.org" })); // a different person pays, no sign-in
     await ok(h.call("POST", `/api/pay/link/${token}/test-pay`, {}));
-    const log = await getLog(h, e.eid); const pp = log.entries.filter((x) => x.entry.type === "event_postponed"); expect(pp.length).toBe(2); expect((pp[1]!.entry.payload as any).feeMinor).toBe(24_950);
+    const log = await getLog(h, e.eid); const pp = log.entries.filter((x) => x.entry.type === "event_postponed"); expect(pp.length).toBe(2); expect((pp[1]!.entry.payload as any).feeMinor).toBe(265_500);
     expect((await h.call("GET", `/api/events/${e.eid}`)).body.model.status).toBe("postponed");
     const page = (await h.call("GET", `/api/r/${e.eid}`)).text; expect(page).toContain("POSTPONED"); expect(page).toContain("Park"); expect(page).not.toContain("Neha Gupta");
     expect(JSON.stringify(log.entries)).not.toContain("neha.gupta");
@@ -88,7 +88,7 @@ describe("postponing", () => {
   });
   test("the Organizer or a Host creates a payment link for the event price; anyone can pay it", async () => {
     const h = await H.make(); const e = await newEvent(h);
-    const link = await ok(h.call("POST", `/api/events/${e.eid}/pay-link`, {}, e.org)); expect(link.body.payPath).toMatch(/^\/pay\//); expect(link.body.amountMinor).toBe(49_900);
+    const link = await ok(h.call("POST", `/api/events/${e.eid}/pay-link`, {}, e.org)); expect(link.body.payPath).toMatch(/^\/pay\//); expect(link.body.amountMinor).toBe(531_000);
     const again = await ok(h.call("POST", `/api/events/${e.eid}/pay-link`, {}, e.org)); expect(again.body.paymentId).toBe(link.body.paymentId); // same unpaid link, not a new one each time
     const t = link.body.payPath.replace("/pay/", ""); expect((await ok(h.call("GET", `/api/pay/link/${t}`))).body.purpose).toBe("event");
     await ok(h.call("POST", `/api/pay/link/${t}/test-pay`, {})); expect((await h.call("GET", `/api/events/${e.eid}`)).body.model.payments.some((p: any) => p.state === "paid")).toBe(true);

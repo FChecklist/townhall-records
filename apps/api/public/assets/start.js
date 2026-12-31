@@ -48,7 +48,7 @@ const S = {
   org: { name: "", email: "", phone: "" }, agree: false, clone: null, cloneCode: "", done: null, sending: false,
 };
 S.title = TYPE_TITLE.agm;
-const priceFor = () => { const p = (schema.priceText || {})[S.country === "IN" ? "india" : "world"] || (S.country === "IN" ? ["Rs 499", "Rs 1499"] : ["USD 5", "USD 15"]); return S.kind === "election" ? p[1] : p[0]; };
+const priceFor = () => { const p = (schema.priceText || {})[S.country === "IN" ? "india" : "world"] || (S.country === "IN" ? ["Rs 5310", "Rs 6210"] : ["USD 59", "USD 69"]); return S.kind === "election" ? p[1] : p[0]; };
 
 // ---------------------------------------------------------------- inline errors in plain words
 function clearErrs(root) { for (const n of root.querySelectorAll("[data-err]")) n.remove(); for (const n of root.querySelectorAll(".err")) n.classList.remove("err"); }
