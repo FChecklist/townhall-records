@@ -135,15 +135,25 @@ await prop("log chain: random edit, drop, swap, duplicate, forge or truncation i
 // ------------------------------------------------------------------ 6. masking
 const A = "abcdefghijklmnopqrstuvwxyz";
 const word = (a: number, b: number) => Array.from({ length: ri(a, b) }, () => A[ri(0, 25)]).join("");
-await prop("masking: no complete e-mail, phone number or name survives; the originals are always caught by the scanner", 1_000_000, () => {
-  const email = `${word(2, 12)}${rnd() < 0.3 ? "." + word(2, 6) : ""}@${word(3, 10)}.${pick(["com", "org", "co.in", "net"])}`;
-  const phone = pick(["", "+91 ", "91", "0"]) + String(ri(6, 9)) + String(ri(0, 999999999)).padStart(9, "0"); const name = `${word(3, 9)} ${word(3, 9)}`;
-  const m = [maskEmail(email), maskPhone(phone), maskName(name)].join(" | ");
+// What the masked forms must be, written again from the owner's rule (not from masking.ts). The check is exact equality, so showing even one letter or digit more than the rule allows fails.
+const SIX = "******";
+// name: first, second and last word only; 3 letters of a word of 4 or more, 1 letter of a shorter word; always 6 stars.
+const wantName = (parts: string[]) => parts.filter((_, i) => i < 2 || i === parts.length - 1).map((w) => (w.length > 3 ? w.slice(0, 3) : w.slice(0, 1)) + SIX).join(" ");
+// e-mail: the last letters of the part before @ (half of it, at least 1, at most 4), then the whole domain.
+const wantEmail = (local: string, domain: string) => { let k = 4; while (k > 1 && k * 2 > local.length) k--; return "********" + local.slice(-k) + "@" + domain; };
+// phone: the last 4 digits only; a leading 91 on a 12-digit number is not counted.
+const wantPhone = (typed: string) => { const d = typed.replace(/[^0-9]/g, ""); const n = d.length === 12 && d.slice(0, 2) === "91" ? d.slice(2) : d; return "*".repeat(n.length - 4) + n.slice(n.length - 4); };
+await prop("masking: e-mail, phone number and name show exactly what the rule allows and no more; the originals are always caught by the scanner", 1_000_000, () => {
+  const local = `${word(1, 12)}${rnd() < 0.3 ? "." + word(2, 6) : ""}`, domain = `${word(3, 10)}.${pick(["com", "org", "co.in", "net"])}`, email = `${local}@${domain}`;
+  const phone = pick(["", "+91 ", "91", "0"]) + String(ri(6, 9)) + String(ri(0, 999999999)).padStart(9, "0"); const parts = Array.from({ length: ri(1, 4) }, () => word(1, 9)), name = parts.join(" ");
+  const me = maskEmail(email), mp = maskPhone(phone), mn = maskName(name);
+  if (me !== wantEmail(local, domain)) return `e-mail ${email} masked as ${me}`;
+  if (mp !== wantPhone(phone)) return `phone ${phone} masked as ${mp}`;
+  if (mn !== wantName(parts)) return `name ${name} masked as ${mn}`;
+  const m = [me, mp, mn].join(" | ");
   if (scanPublic(m).length) return "masked output flagged: " + m;
   if (!scanPublic(email).some((f) => f.kind === "email")) return "plain e-mail not caught " + email;
   if (!scanPublic("call " + phone).some((f) => f.kind === "phone")) return "plain phone not caught " + phone;
-  const local = email.split("@")[0]!; if (local.length > 3 && maskEmail(email).split("@")[0]!.includes(local.slice(0, 3))) return "e-mail local part leaks " + maskEmail(email);
-  for (const w of name.split(" ")) if (w.length > 1 && maskName(name).includes(w.slice(0, 2))) return "name leaks " + maskName(name);
   return null;
 });
 
