@@ -10,6 +10,12 @@ Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry 
 
 - Terms clause 3: "It does not record, and cannot show, WHAT you voted." is now "It does not record WHAT you voted. Results show only totals; where very few homes vote, or all vote the same way, the totals can show how a home voted." Owner approved, 29 Dec 2026. App Terms version 2026-12-29.1. Not deployed.
 
+## Unreleased - 29 Dec 2026 (public record and paper ballots)
+
+- The public record no longer holds typed reasons about a person, whose data was opened or erased, mobile digits or location flags; typed reasons are kept encrypted.
+- Printed ballot papers: the desk keeps no list that pairs a flat with a paper; a paper that did not print is cancelled from the print window.
+- No database change and no new setting.
+
 ## Unreleased - 29 Dec 2026 (legal wording; not deployed)
 
 - Legal pages say they were drafted with AI and reviewed by the management of IT Services by Rajat Agarwal. Wording only; no price, setting, database or behaviour change.

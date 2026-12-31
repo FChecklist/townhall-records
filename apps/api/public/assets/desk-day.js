@@ -235,39 +235,56 @@ function paperTools(ctx, m, p, slot) {
     out.replaceChildren();
     try {
       const r = await busy(pbtn, () => ctx.call.post(`/points/${p.pointId}/paper`, { flatNo: sel.value }));
-      const rec = { flatNo: sel.value, serial: r.serial, token: r.token, qrText: r.qrText, svg: r.svg, status: "issued", n: list.length + 1 }; list.push(rec);
-      showPaper(rec); paintList(); await ctx.refresh();
+      // the paper is shown once to be printed and then forgotten: the screen never pairs a flat with a paper code
+      const rec = { status: "issued" }; list.push(rec);
+      // the code is held only while this window is open, so a paper that did not print can be cancelled; after that no screen pairs it with the flat
+      const flatNo = sel.value;
+      showPaper({ svg: r.svg, qrText: r.qrText }, async () => { await ctx.call.post(`/points/${p.pointId}/paper/void`, { token: r.token, flatNo }); rec.status = "voided"; paintList(); toast(t("Paper cancelled.")); await ctx.refresh(); });
+      paintList(); await ctx.refresh();
     } catch (e) { out.replaceChildren(errorBox(e)); }
   } }, t("Print ballot"));
   const listBox = h("div", { "data-test": "paper-list-" + p.pointId });
   function paintList() {
-    listBox.replaceChildren(...list.map((r) => h("div", { class: "row", style: "padding:6px 0;border-top:1px solid var(--line2)" },
-      h("span", null, h("b", null, r.flatNo), " · ", t("Paper"), " ", r.n), h("span", { class: "badge " + (r.status === "counted" ? "ok" : r.status === "issued" ? "" : "warn") }, ({ issued: t("Given out"), counted: t("Counted"), invalid: t("Invalid"), voided: t("Cancelled") })[r.status] || r.status), h("span", { class: "sp" }),
-      r.status === "issued" ? [h("button", { class: "btn ghost", style: "min-height:40px", onclick: () => showPaper(r) }, t("Show / print")),
-        p.state !== "pending" ? h("button", { class: "btn ghost", style: "min-height:40px", "data-test": "scan-" + p.pointId, onclick: () => scanDialog(ctx, p, r, list, paintList) }, t("Scan entry")) : null,
-        h("button", { class: "btn ghost", style: "min-height:40px", "data-test": "void-" + p.pointId, onclick: async () => {
-          if (!(await confirmBox(t("Cancel this paper?"), t("Use this for a spoiled paper. The flat may be given a new one."), t("Yes, cancel it"), t("No")))) return;
-          try { await ctx.call.post(`/points/${p.pointId}/paper/void`, { token: r.token, flatNo: r.flatNo }); r.status = "voided"; paintList(); toast(t("Paper cancelled.")); await ctx.refresh(); }
-          catch (e) { out.replaceChildren(errorBox(e)); }
-        } }, t("Void"))] : null)));
+    listBox.replaceChildren();
   }
   paintList();
   body.append(h("div", { class: "eyebrow", style: "margin-top:14px" }, t("Paper ballots")),
     p.state === "open" ? h("div", { class: "row" }, h("div", { style: "min-width:140px" }, sel), pbtn) : null,
     p.state === "open" && !present.length ? h("div", { class: "why-off" }, t("Grey because nobody is checked in yet.")) : null,
     out, listBox,
-    h("div", { class: "row", style: "margin-top:10px" }, h("button", { class: "btn ghost", "data-test": "scan-other-" + p.pointId, onclick: () => scanDialog(ctx, p, null, list, paintList) }, t("Scan a paper by its code"))));
+    h("div", { class: "row", style: "margin-top:10px" }, h("button", { class: "btn ghost", "data-test": "scan-other-" + p.pointId, onclick: () => scanDialog(ctx, p, list, paintList) }, t("Scan a paper by its code")), voidButton(ctx, p, present, list, paintList)));
   return body;
 }
-function showPaper(rec) {
-  const m = modal([h("h3", null, `${t("Ballot for flat")} ${rec.flatNo}`), parseSvg(rec.svg, true),
+/** A spoiled paper is cancelled by the flat that hands it back and the code printed on it. */
+function voidButton(ctx, p, present, list, repaint) {
+  return h("button", { class: "btn ghost", "data-test": "void-" + p.pointId, onclick: () => {
+    const flat = h("select", { "aria-label": t("Flat for the paper ballot") }, present.map((f) => h("option", { value: f }, f)));
+    const code = h("input", { type: "text", "data-test": "void-code", "aria-label": t("Paper code under the QR"), autocomplete: "off" });
+    const res = h("div"); let m;
+    const send = h("button", { class: "btn", "data-test": "void-send", onclick: async () => {
+      res.replaceChildren();
+      try { await ctx.call.post(`/points/${p.pointId}/paper/void`, { token: code.value.trim(), flatNo: flat.value }); const mine = list.find((x) => x.status === "issued"); if (mine) { mine.status = "voided"; repaint(); } m.close(); toast(t("Paper cancelled.")); await ctx.refresh(); }
+      catch (e) { res.replaceChildren(errorBox(e)); }
+    } }, t("Yes, cancel it"));
+    m = modal([h("h3", null, t("Cancel this paper?")), h("p", { class: "muted" }, t("Use this for a spoiled paper. The flat may be given a new one.")), field(t("Flat"), flat), field(t("Paper code"), code), res,
+      h("div", { class: "row", style: "justify-content:flex-end;margin-top:14px" }, h("button", { class: "btn ghost", onclick: () => m.close() }, t("Close")), send)]);
+  } }, t("Void"));
+}
+function showPaper(rec, cancel) {
+  const res = h("div"); let m;
+  const close = h("button", { class: "btn ghost", "data-test": "paper-close", onclick: async () => { if (await confirmBox(t("Has the paper printed and been handed over?"), t("It cannot be shown again."), t("Yes, close"), t("No"))) m.close(); } }, t("Close"));
+  const spoil = h("button", { class: "btn ghost", "data-test": "paper-cancel-now", onclick: async () => {
+    if (!(await confirmBox(t("Cancel this paper?"), t("Use this if it did not print. The flat may be given a new one."), t("Yes, cancel it"), t("No")))) return;
+    try { await cancel(); m.close(); } catch (e) { res.replaceChildren(errorBox(e)); }
+  } }, t("It did not print: cancel this paper"));
+  m = modal([h("h3", null, t("Ballot paper")), parseSvg(rec.svg, true),
     h("p", { class: "small muted" }, t("Do not write the voter's name or flat on the paper. Print it, hand it over, and close this window.")),
-    h("div", { class: "row", style: "justify-content:flex-end" }, h("button", { class: "btn ghost", onclick: () => m.close() }, t("Close")), h("button", { class: "btn", "data-test": "print-now", onclick: () => printPaper(rec) }, t("Print")))]);
+    res, h("div", { class: "row", style: "justify-content:flex-end" }, spoil, close, h("button", { class: "btn", "data-test": "print-now", onclick: () => printPaper(rec) }, t("Print")))]);
 }
 async function sha256Hex(buf) { const d = await crypto.subtle.digest("SHA-256", buf); return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join(""); }
-function scanDialog(ctx, p, rec, list, repaint) {
+function scanDialog(ctx, p, list, repaint) {
   const labelOf = (o) => (p.labels && p.labels[o]) || o;
-  const code = h("input", { type: "text", value: rec ? rec.token : "", placeholder: "bp_xxxxxxxxxxxx.xxxxxxxxxxxxxxxx", "data-test": "scan-code", "aria-label": t("Paper code under the QR"), autocomplete: "off" });
+  const code = h("input", { type: "text", value: "", placeholder: "bp_xxxxxxxxxxxx.xxxxxxxxxxxxxxxx", "data-test": "scan-code", "aria-label": t("Paper code under the QR"), autocomplete: "off" });
   const boxes = checks("mark", p.options.filter((o) => o !== "").map((o) => ({ value: o, label: labelOf(o) })), []);
   const photo = h("input", { type: "file", accept: "image/*", capture: "environment", "data-test": "scan-photo", "aria-label": t("Photo of the paper") });
   const res = h("div", { "data-test": "scan-result" });
@@ -280,7 +297,7 @@ function scanDialog(ctx, p, rec, list, repaint) {
       const file = photo.files && photo.files[0];
       const imageSha256 = file ? await sha256Hex(await file.arrayBuffer()) : await sha256Hex(new TextEncoder().encode(`entered-by-hand|${tok}|${Date.now()}`));
       const r = await busy(send, () => ctx.call.post(`/points/${p.pointId}/paper/scan`, { token: tok, marks, imageSha256 }));
-      const mine = list.find((x) => x.token === tok); if (mine) { mine.status = r.result; repaint(); }
+      const mine = list.find((x) => x.status === "issued"); if (mine) { mine.status = r.result; repaint(); }
       res.replaceChildren(r.result === "counted" ? msg("ok", t("Counted."), t("This paper is now in the box."), file ? null : t("No photo was attached; it is filed as entered by hand.")) : msg("warn", t("Not counted: invalid paper."), r.reason ? String(r.reason).replace(/_/g, " ") : null, t("It is recorded as invalid and is not guessed.")));
       code.value = ""; photo.value = ""; boxes.querySelectorAll("input").forEach((i) => { i.checked = false; i.dispatchEvent(new Event("change")); });
       await ctx.refresh();
