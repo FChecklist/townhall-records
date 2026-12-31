@@ -33,6 +33,7 @@ async function openPage(h: H, path: string, module: string, session: Record<stri
   set("navigator", win.navigator); set("self", win);
   win.localStorage.setItem("tw_device", "oddevice" + String(++counter).padStart(8, "0")); win.localStorage.setItem("tw_lang", "en");
   for (const [k, v] of Object.entries(session)) win.sessionStorage.setItem("tw_" + k, JSON.stringify(v));
+  if (doc.documentElement.innerHTML.includes("/assets/phonefield.js")) { (win as any).fetch = async () => ({ ok: false, text: async () => "" }); new Function("window", readFileSync(join(PUB, "assets/phonefield.js"), "utf8"))(win); }
   const consoleErrors: string[] = [];
   g.console = { ...console, error: (...a: any[]) => { consoleErrors.push(a.map(String).join(" ")); }, warn: () => {} };
   let ipn = counter;

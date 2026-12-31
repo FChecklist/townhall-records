@@ -24,6 +24,7 @@ async function open(h: H, path: string, opts: { session?: Record<string, unknown
   const win = new Window({ url: "http://localhost" + path, width: opts.mobile ? 375 : 1200, height: opts.mobile ? 812 : 800, settings: { disableJavaScriptFileLoading: true, disableJavaScriptEvaluation: true, disableCSSFileLoading: true } });
   const doc = win.document;
   { let f = path.split("?")[0]!.split("#")[0]!; for (const [re, to] of REWRITES) if (re.test(f)) { f = to; break; } let file = join(PUB, f); if (existsSync(file) && !extname(file)) file = join(file, "index.html"); if (!existsSync(file)) file = join(PUB, "404.html"); doc.documentElement.innerHTML = readFileSync(file, "utf8"); } Object.defineProperty(doc, "hidden", { value: true, configurable: true });
+  if (doc.documentElement.innerHTML.includes("/assets/phonefield.js")) { (win as any).fetch = async () => ({ ok: false, text: async () => "" }); new Function("window", readFileSync(join(PUB, "assets/phonefield.js"), "utf8"))(win); }
   const consoleErrors: string[] = [];
   const g: any = globalThis;
   const set = (k: string, v: unknown) => Object.defineProperty(g, k, { value: v, configurable: true, writable: true });
@@ -183,3 +184,45 @@ describe("withdraw an agenda point after the notice (Setup, step 4)", () => {
     const text = clean(card.textContent ?? ""); expect(text).toContain("Withdrawn"); expect(text).toContain("Parking"); expect(text).toContain("Dealt with at the last meeting"); expect(text).not.toMatch(BAD_TEXT); pg.done();
   });
 });
+
+// New-work plan step 11: the country code list, with the page's own scripts loaded together.
+describe("the mobile number box in the Team Desk", () => {
+  test("a person added with a mobile number is saved with the country code", async () => {
+    const w = await worldOf("published", false); const pg = await open(w.h, "/desk/", { session: session(w, "organizer") }); errors.length = 0; await load(pg, "desk.js"); await go(pg, "Team");
+    const box = pg.q("[data-test=add-phone]");
+    expect(box.previousElementSibling.hasAttribute("data-phonecc")).toBe(true);
+    const sent: any[] = [], real = (globalThis as any).fetch;
+    (globalThis as any).fetch = (u: any, i: any) => { if (i?.body && String(u).endsWith("/people")) sent.push(JSON.parse(i.body)); return real(u, i); };
+    pg.q("[data-test=add-name]").value = "Meera Shah"; pg.q("[data-test=add-email]").value = "meera.shah@example.org"; box.value = "98765 43210";
+    pg.q("[data-test=add-person]").click(); await wait(100); await after(pg);
+    expect(sent.map((b) => b.phone)).toEqual(["+91 98765 43210"]);
+    expect(pg.consoleErrors).toEqual([]); expect(errors).toEqual([]); pg.done();
+  });
+});
+
+describe("the organizer's mobile number on the start page", () => {
+  test("typed and then refreshed before Next, it comes back with the chosen country", () => {
+    const src = readFileSync(join(PUB, "assets/start.js"), "utf8");
+    expect(src).toContain("o.phone = window.PhoneField ? window.PhoneField.value(e.target) : e.target.value");
+    const make = (value: string) => {
+      const win = new Window({ url: "http://localhost/start/" }) as any;
+      win.document.body.innerHTML = '<input id="org-phone">';
+      win.fetch = async () => ({ ok: false, text: async () => "" });
+      const box = win.document.getElementById("org-phone"); box.value = value;
+      new Function("window", readFileSync(join(PUB, "assets/phonefield.js"), "utf8"))(win);
+      win.PhoneField.scan();
+      return { win, box, list: box.previousElementSibling };
+    };
+    const first = make("");
+    let kept = "";
+    first.box.addEventListener("input", () => { kept = first.win.PhoneField.value(first.box); });
+    first.box.value = "7700 900123"; first.box.dispatchEvent(new first.win.Event("input"));
+    first.list.value = "GB"; first.list.dispatchEvent(new first.win.Event("change"));
+    expect(kept).toBe("+44 7700 900123");
+    const again = make(kept);
+    expect(again.list.value).toBe("GB");
+    expect(again.box.value).toBe("7700 900123");
+    expect(again.win.PhoneField.value(again.box)).toBe(kept);
+  });
+});
+
