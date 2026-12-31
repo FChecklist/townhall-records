@@ -6,6 +6,10 @@ The live version file is `apps/api/public/version.json`. The older in-app releas
 
 Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry here, an updated `version.json` and an updated `KNOWLEDGE-MAP.md`, all in the same pull request.
 
+## Unreleased - 31 Dec 2026 (cancelled-payment sentence; not deployed)
+
+- Terms pages (both sites): the Payment clause carries the owner's one cancelled-payment sentence (owner answer of 31 Dec 2026, rows P1-REFUND-8 and P1-REFUND-ONE). Wording only; no price, setting or behaviour change.
+
 ## Unreleased - 29 Dec 2026 (public record and paper ballots)
 
 - The public record no longer holds typed reasons about a person, whose data was opened or erased, mobile digits or location flags; typed reasons are kept encrypted.
