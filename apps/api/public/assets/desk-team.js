@@ -137,7 +137,7 @@ export async function renderTeam(ctx, el) {
         });
       } }, o ? t("Save changes") : t("Add to the list"));
       editor.replaceChildren(h("div", { class: "card tint", "data-test": "off-form" }, h("h4", { style: "margin:0 0 6px" }, o ? t("Change this entry") : t("Add an entry")),
-        field(t("Who is it?"), sel), field(t("Heading (you may change the words)"), head), field(t("Name"), nm), field(t("Designation"), des, t("Example: Retired District Judge.")), field(t("Authority or status"), aut, t("Example: Appointed by the Registrar.")), field(t("Note"), nt),
+        field(t("Who is it?"), sel), field(t("Heading (you may change the words)"), head), field(t("Name"), nm), field(t("Designation"), des, t("Example: Retired District Judge.")), field(t("Authority or status"), aut, t("Not shown to anyone: it is stored as ******.")), field(t("Note"), nt, t("Not shown to anyone: it is stored as ******.")),
         h("p", { class: "hint" }, t("Use plain text. Do not type e-mail addresses or phone numbers here; this list is public.")),
         h("div", { class: "row", style: "margin-top:12px" }, save, h("button", { class: "btn ghost", "data-test": "off-cancel", onclick: () => editor.replaceChildren() }, t("Cancel"))), eout));
       editor.scrollIntoView({ block: "center", behavior: "smooth" });
