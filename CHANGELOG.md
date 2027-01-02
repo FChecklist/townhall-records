@@ -6,7 +6,15 @@ The live version file is `apps/api/public/version.json`. The older in-app releas
 
 Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry here, an updated `version.json` and an updated `KNOWLEDGE-MAP.md`, all in the same pull request.
 
-## Unreleased - 29 Dec 2026 (public record and paper ballots)
+## 0.4.2 - 2 Jan 2027 (app; PRs 69, 74, 75)
+
+Change CHG-TOWNHALL-20270102-001. No database change, price, payment setting or legal wording change.
+
+- The Start screen says "Not open yet" while meetings cannot be started, and answers are kept in the tab until the event is started.
+- Each passcode try and check-in code try is counted in one step, so a code cannot be tried more times than the limit.
+- Also live since 29 Dec: private details are kept out of the public record, and a printed ballot paper that did not print can be cancelled.
+
+## Released in 0.4.2 - 29 Dec 2026 (public record and paper ballots)
 
 - The public record no longer holds typed reasons about a person, whose data was opened or erased, mobile digits or location flags; typed reasons are kept encrypted.
 - Printed ballot papers: the desk keeps no list that pairs a flat with a paper; a paper that did not print is cancelled from the print window.
