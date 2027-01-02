@@ -13,6 +13,7 @@ migrations/        0001..0005: 26 append-only record tables + triggers, operatio
 docs/design/       THREAT-MODEL, DATA-MODEL, LOG-FORMAT, REPORT-SPEC, API, WORLDWIDE-AND-LIVE-PAGE, OWNER-DIRECTIVES, OFFLINE-AND-HANDSHAKE, LAW-FLEXIBILITY
 docs/research/     law study and rule-packs.json (input, not edited)
 docs/evidence/     recorded test, mutation and perf output
+docs/TESTING-HISTORY.md  test and CI history, 18 Oct to 17 Dec 2026
 scripts/           mutate.ts (break the code, watch tests fail), build-verifier.ts, perf.ts, gen-dev-vars.ts
 ```
 
