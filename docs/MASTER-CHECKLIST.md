@@ -94,7 +94,7 @@ Evidence: tests live in `apps/api/test/*.test.ts` and `packages/engine/test/*.te
 - [x] 17.2 million random cases against an independent oracle, 0 disagreements (`docs/evidence/sim-engine.txt`); [~] the oracle was rerun only before the masking change (it does not test masking)
 
 ## 11. Payment
-- [x] pay-per-event: India Rs 499 meeting / Rs 1499 election; elsewhere USD 5 / 15 (`postpone`)
+- [x] pay-per-event: India Rs 5310 meeting / Rs 6210 election; elsewhere USD 59 / 69 (owner, 29 Dec 2026) (`postpone`)
 - [x] anyone with the link can pay without signing in; payer name and e-mail kept encrypted and private (`postpone`)
 - [x] no refunds [D]
 - [x] ALL payment goes through IT SERVICES BY RAJAT AGARWAL, like Corporate Tambola: order, verify, forwarded webhook, ledger C (`payment_attempt`, `payment_refund`, `webhook_log`, owner ledger), C->B monthly summary; ids shared with ledgers A and B (`ledger`; docs/payments/PAYMENTS-VIA-IT-SERVICES.md)

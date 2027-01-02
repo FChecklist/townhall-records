@@ -22,7 +22,7 @@ a) Are candidate names in election reports public (current) or masked/consent-ga
 16. **Fail-closed audit**: no audit row, no action.
 17. **Two rows per request** (before/after) because the table is append-only.
 18. **Anonymous reads of public pages are not audited individually** (public data, read-heavy, cost); a flag turns it on.
-19. **Prices by country**: India Rs 499/1499, elsewhere USD 5/15; the country is recorded in the log.
+19. **Prices by country**: India Rs 499/1499, elsewhere USD 5/15; the country is recorded in the log. Superseded on 29 Dec 2026 by the owner's price list: Voter List US$49; with attendance and meeting US$59; with attendance and election US$69; upgrade from a voter list US$10 / US$20; each further meeting US$10, each further election US$20; India = US$ x 90.
 20. **One report revision per event** (database-enforced) - supersedes the earlier idea of corrected re-issues.
 21. **"Who chose what" is public only for open votes**; secret ballots stay secret (owner to confirm the reading of the directive).
 22. **PDF is Latin-only** with standard fonts (no font embedding); the HTML report carries all scripts. A client-side PDF with embedded fonts is a UI option.

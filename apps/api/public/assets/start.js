@@ -51,7 +51,7 @@ const S = {
   org: { name: "", email: "", phone: "" }, agree: false, clone: null, cloneCode: "", done: null, sending: false,
 };
 S.title = TYPE_TITLE.agm;
-const priceFor = () => { const p = (schema.priceText || {})[S.country === "IN" ? "india" : "world"] || (S.country === "IN" ? ["Rs 499", "Rs 1499"] : ["USD 5", "USD 15"]); return S.kind === "election" ? p[1] : p[0]; };
+const priceFor = () => { const p = (schema.priceText || {})[S.country === "IN" ? "india" : "world"] || (S.country === "IN" ? ["Rs 5310", "Rs 6210"] : ["USD 59", "USD 69"]); return S.kind === "election" ? p[1] : p[0]; };
 
 // A4-TH-03: keep the typed answers in this tab until the event is started, so a refresh does not lose them. The terms tick is never kept.
 const DRAFT = "tw_start_draft";
