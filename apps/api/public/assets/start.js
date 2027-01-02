@@ -1,5 +1,5 @@
 // /start/ : "Start a meeting or election" - five numbered steps with Back / Next, then the e-mailed code.
-import { h, $, frame, app, mount, t, get, post, store, field, radios, checks, wwh, stepBar, errorBox, msg, busy, fmtTime, turnstileToken, loading } from "/assets/core.js";
+import { config, h, $, frame, app, mount, t, get, post, store, field, radios, checks, wwh, stepBar, errorBox, msg, busy, fmtTime, turnstileToken, loading } from "/assets/core.js";
 await frame({ active: "/start/" });
 
 const COUNTRIES = [["IN", "India"], ["US", "United States"], ["GB", "United Kingdom"], ["AU", "Australia"], ["NZ", "New Zealand"], ["CA", "Canada"], ["SG", "Singapore"], ["HK", "Hong Kong"], ["MY", "Malaysia"], ["IE", "Ireland"], ["AE", "United Arab Emirates"], ["ZA", "South Africa"], ["DE", "Germany"], ["FR", "France"], ["ES", "Spain"], ["BR", "Brazil"], ["CO", "Colombia"], ["PH", "Philippines"], ["JP", "Japan"], ["TH", "Thailand"], ["CY", "Cyprus"], ["MT", "Malta"], ["NP", "Nepal"], ["LK", "Sri Lanka"], ["BD", "Bangladesh"], ["PK", "Pakistan"], ["KE", "Kenya"], ["NG", "Nigeria"], ["ID", "Indonesia"], ["SA", "Saudi Arabia"], ["QA", "Qatar"], ["KW", "Kuwait"], ["OM", "Oman"], ["BH", "Bahrain"]];
@@ -16,6 +16,9 @@ mount(app(), loading());
 try {
   [schema, packs, terms] = await Promise.all([get("/api/schema"), get("/api/packs"), get("/api/terms")]);
 } catch (e) { mount(app(), errorBox(e, () => location.reload())); throw e; }
+// TH-14: with no human-check key (and not a test site) the last step can never be sent, so say so on the first screen.
+const SITE = await config().catch(() => null);
+const CLOSED = !!SITE && !SITE.testMode && !SITE.turnstileSiteKey;
 const TYPES = (schema.eventTypes && schema.eventTypes.length ? schema.eventTypes : Object.keys(TYPE_LABEL));
 
 // ---------------------------------------------------------------- time helpers (the four milestones are typed as wall-clock time in the chosen time zone)
@@ -49,6 +52,12 @@ const S = {
 };
 S.title = TYPE_TITLE.agm;
 const priceFor = () => { const p = (schema.priceText || {})[S.country === "IN" ? "india" : "world"] || (S.country === "IN" ? ["Rs 499", "Rs 1499"] : ["USD 5", "USD 15"]); return S.kind === "election" ? p[1] : p[0]; };
+
+// A4-TH-03: keep the typed answers in this tab until the event is started, so a refresh does not lose them. The terms tick is never kept.
+const DRAFT = "tw_start_draft";
+const saveDraft = () => { try { const { agree, done, sending, ms, ...keep } = S; if (!S.done) sessionStorage.setItem(DRAFT, JSON.stringify(keep)); } catch { /* storage blocked */ } };
+try { const d = JSON.parse(sessionStorage.getItem(DRAFT) || "null"); if (d) Object.assign(S, d, { step: Math.min(d.step || 0, 3) }); } catch { /* bad draft: start fresh */ }
+addEventListener("pagehide", saveDraft); app().addEventListener("input", saveDraft); app().addEventListener("change", saveDraft);
 
 // ---------------------------------------------------------------- inline errors in plain words
 function clearErrs(root) { for (const n of root.querySelectorAll("[data-err]")) n.remove(); for (const n of root.querySelectorAll(".err")) n.classList.remove("err"); }
@@ -243,15 +252,15 @@ function render() {
   const bar = stepBar(STEPS.map((s, i) => ({ title: t(s), state: i < S.step ? "done" : i === S.step ? "cur" : "todo" })), (i) => { if (i < S.step) { S.step = i; render(); } });
   const last = S.step === BUILD.length - 1;
   const err = h("div", { "data-test": "send-error" });
-  const next = h("button", { class: "btn gold big", "data-test": last ? "send" : "next", onclick: async (e) => {
+  const next = h("button", { class: "btn gold big", "data-test": last ? "send" : "next", disabled: CLOSED && last, onclick: async (e) => {
     if (!current.check()) { const f = $("[data-err]", app()); if (f) f.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
-    if (!last) { S.step++; render(); window.scrollTo(0, 0); return; }
+    if (!last) { S.step++; saveDraft(); render(); window.scrollTo(0, 0); return; }
     await busy(e.currentTarget, () => submit(err));
   } }, last ? t("Start my event and e-mail me the code") : t("Next"));
   const back = S.step > 0 ? h("button", { class: "btn ghost big", "data-test": "back", onclick: () => { S.step--; render(); window.scrollTo(0, 0); } }, t("Back")) : h("a", { class: "btn ghost big", href: "/", "data-test": "cancel" }, t("Cancel"));
   mount(app(), h("div", { class: "narrow", style: "margin:0 auto" },
     wwh(t("The person who runs the meeting (the Organizer)"), t("Answer five short screens. Step ") + (S.step + 1) + t(" of ") + BUILD.length + ".", t("Type your answers and press Next. You can go Back any time."), t("Your society's rules and your details go into the record, so everything stays clear and checkable.")),
-    bar, h("div", { class: "card" }, current.node), err, h("div", { class: "nav sticky" }, back, next)));
+    CLOSED ? msg("info", t("Not open yet"), t("Meetings and elections cannot be started here yet."), null) : null, bar, h("div", { class: "card" }, current.node), err, h("div", { class: "nav sticky" }, back, next)));
 }
 
 async function submit(errBox) {
@@ -269,7 +278,7 @@ async function submit(errBox) {
   if (S.clone) { body.cloneFrom = S.clone.id; body.packId = S.clone.tpl.packId; }
   try {
     const r = await post("/api/events", body);
-    S.done = r;
+    S.done = r; try { sessionStorage.removeItem(DRAFT); } catch { /* */ }
     const list = (store.pref("events") || []).filter((x) => x.e !== r.eventId); list.unshift({ e: r.eventId, p: r.personId, t: S.title, ms: Date.now() });
     store.pref("events", list.slice(0, 8));
     render();
