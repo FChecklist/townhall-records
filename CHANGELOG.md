@@ -6,6 +6,12 @@ The live version file is `apps/api/public/version.json`. The older in-app releas
 
 Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry here, an updated `version.json` and an updated `KNOWLEDGE-MAP.md`, all in the same pull request.
 
+## Unreleased - 2 Jan 2027 (officials' typed text)
+
+- An official's authority and note are no longer kept or shown: anything typed there is stored as ******.
+- In the designation and role title, the official's own name and the names of people the event holds contacts for are hidden. A name of anyone else typed there is still shown.
+- Entries written before this change are not altered. No database change and no new setting.
+
 ## Unreleased - 29 Dec 2026 (public record and paper ballots)
 
 - The public record no longer holds typed reasons about a person, whose data was opened or erased, mobile digits or location flags; typed reasons are kept encrypted.
