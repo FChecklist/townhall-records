@@ -15,6 +15,7 @@ import {
   ApiError, SESSION_TTL, D1PasscodeStore, Tx, actorOf, checkTurnstile, createSession, err, int, json, loadEntries, mailLimit, mailQuotaLeft, mailsToday, newId, optStr, pepperHash, publicKey, rateLimit, readBody, requireSession,
   sendMail, str, email as emailOf, testModeOn, type Ctx, type D1Stmt, type Env,
 } from "./core";
+import { hideOfficialText } from "./name-mask";
 
 export const PACKS: Map<string, EnginePack> = loadAllPacks(rulePacks, [], extraPacks);
 const EVENT_TYPES = ["agm", "sgm", "monthly", "committee", "custom"];
@@ -67,6 +68,18 @@ async function contactOf(c: Ctx, eid: string, pid: string): Promise<Contact> {
   const r = await c.db.prepare("SELECT ct FROM private_contacts WHERE person_id=? AND event_id=?").bind(pid, eid).first<{ ct: string }>();
   if (!r) throw err(404, "no_person", "No such person.");
   const o = await openContact(c, eid, pid, r.ct); if (!o) throw err(410, "subject_erased", "These details have been erased."); return o;
+}
+/** The names of everyone this event holds contacts for (two reads in all, however many people). `blind` = at least one can no longer be opened. */
+async function knownNames(c: Ctx, eid: string): Promise<{ names: string[]; blind: boolean }> {
+  const rows = (await c.db.prepare("SELECT p.person_id, p.ct, k.ref, k.wrapped_key FROM private_contacts p LEFT JOIN subject_keys k ON k.event_id=p.event_id AND k.ref='p:'||p.person_id WHERE p.event_id=?").bind(eid).all<{ person_id: string; ct: string; ref: string | null; wrapped_key: string | null }>()).results;
+  const names: string[] = []; let blind = false, ek: Bytes;
+  try { ek = await eventKey(c, eid); } catch (e) { if (e instanceof ApiError && e.status === 410) return { names, blind: true }; throw e; }
+  for (const r of rows) {
+    if (r.ref && !r.wrapped_key) { blind = true; continue; }
+    const k = r.wrapped_key ? fromB64url(await aesDecrypt(ek, r.wrapped_key, eid + "|subj|" + r.ref)) : ek;
+    names.push((JSON.parse(await aesDecrypt(k, r.ct, eid + "|" + r.person_id)) as Contact).name);
+  }
+  return { names, blind };
 }
 const statusStmt = (c: Ctx, eid: string, status: string, seq: number) => c.db.prepare("INSERT INTO event_status(event_id,status,log_seq,at_ms) VALUES(?,?,?,?)").bind(eid, status, seq, c.now);
 const roleStmt = (c: Ctx, eid: string, pid: string, role: string, action: string, by: string | null, seq: number) => c.db.prepare("INSERT INTO role_assignments(event_id,person_id,role,action,appointed_by,log_seq,at_ms) VALUES(?,?,?,?,?,?,?)").bind(eid, pid, role, action, by, seq, c.now);
@@ -241,7 +254,9 @@ route("POST", "/api/events", async (c) => {
       const pointId = newId("pt_", 8);
       await tx.add("point_added", actorOf(pid, "organizer"), { pointId, ...p, rev: 1 } as any, (seq) => [pointStmt(c, eid, pointId, p, 1, seq)]);
     }
-    for (const o of tpl.officials) await tx.add("official_set", actorOf(pid, "organizer"), { id: newId("of_", 6), ...o } as any);
+    // Text copied from an older event is hidden the same way as newly typed text, using the old event's names and the new Organizer's.
+    const src = tpl.officials.length && srcTx ? await knownNames(c, srcTx.eid) : { names: [], blind: false };
+    for (const o of tpl.officials) await tx.add("official_set", actorOf(pid, "organizer"), { id: newId("of_", 6), ...hideOfficialText(o, { names: [...src.names, org.name], blind: src.blind }) } as any);
     for (const r of tpl.customRules) await tx.add("custom_rule_set", actorOf(pid, "organizer"), r as any);
     for (const o of tpl.overrides) if (rs.locked[o.key]) await tx.add("option_overridden", actorOf(pid, "organizer"), { key: o.key, value: o.value, declaration: o.declaration, lawReason: rs.locked[o.key]!.reason } as any, (seq) => [db.prepare("INSERT INTO event_options(event_id,key,value,locked,locked_reason,rev,log_seq) VALUES(?,?,?,0,NULL,?,?)").bind(eid, o.key, o.value ? 1 : 0, 1000, seq)]);
     await tx.add("clone_linked", { system: true }, { direction: "from", eventId: tpl.createdFrom });
@@ -654,7 +669,7 @@ route("POST", "/api/events/:id/custom-rules", async (c, m) => {
   return json({ ok: true, count: (await tx.st()).customRules.size });
 });
 // ---- committee, returning officers, government officers, observers ... (all optional, all typed by the Organizer; attendance is marked; signature lines are printed)
-route("GET", "/api/officials/groups", async () => json({ groups: OFFICIAL_GROUPS, note: "All optional. Write the name, designation and authority yourself; the same group can be used many times. The name is shown partly hidden with * everywhere, including the printed signature lines." }));
+route("GET", "/api/officials/groups", async () => json({ groups: OFFICIAL_GROUPS, note: "All optional. Write the name, designation and authority yourself; the same group can be used many times. The name is shown partly hidden with * everywhere, including the printed signature lines. The authority and note are never shown: they are stored as ******." }));
 route("POST", "/api/events/:id/officials", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "edit_setup"); const st = await tx.st();
   if (st.status === "live" || st.status === "closed") throw err(403, "frozen", "The list of officials is published before the start and cannot change after it.");
@@ -667,7 +682,8 @@ route("POST", "/api/events/:id/officials", async (c, m) => {
   // An edit that sends the stored (already hidden) name back keeps it as it is.
   const typed = str(c.body.name, "name", 2, 120), name = typed === st.officials.get(given)?.name ? typed : maskName(typed);
   const entry = { id, group, groupLabel: optStr(c.body.groupLabel, "groupLabel", 100) ?? "", name, designation: optStr(c.body.designation, "designation", 160) ?? "", authority: optStr(c.body.authority, "authority", 200) ?? "", note: optStr(c.body.note, "note", 300) ?? "" };
-  await tx.add("official_set", ENTRY_ACTOR(st, pid), entry as any); await tx.commit(); return json({ ok: true, id, count: (await tx.st()).officials.size }, given ? 200 : 201);
+  const known = await knownNames(c, tx.eid);
+  await tx.add("official_set", ENTRY_ACTOR(st, pid), hideOfficialText(entry, { names: [...known.names, typed].filter((n) => !n.includes("*")) /* an already hidden name sent back is not hidden twice */, blind: known.blind }) as any); await tx.commit(); return json({ ok: true, id, count: (await tx.st()).officials.size }, given ? 200 : 201);
 });
 route("POST", "/api/events/:id/officials/:oid/attendance", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "mark_attendance"); const st = await tx.st(); if (!st.officials.has(m[2]!)) throw err(404, "no_official", "No such entry.");

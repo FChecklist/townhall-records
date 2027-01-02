@@ -6,6 +6,14 @@ The live version file is `apps/api/public/version.json`. The older in-app releas
 
 Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry here, an updated `version.json` and an updated `KNOWLEDGE-MAP.md`, all in the same pull request.
 
+## 0.4.3 - 2 Jan 2027 (app; officials' typed text; PR 78; not deployed)
+
+Change CHG-TOWNHALL-20270102-002.
+
+- An official's authority and note are no longer kept or shown: anything typed there is stored as ******.
+- In the designation and role title, the official's own name and the names of people the event holds contacts for are hidden. A name of anyone else typed there is still shown.
+- Entries written before this change are not altered. No database change and no new setting.
+
 ## 0.4.2 - 2 Jan 2027 (app; PRs 69, 74, 75)
 
 Change CHG-TOWNHALL-20270102-001. No database change, price, payment setting or legal wording change.
