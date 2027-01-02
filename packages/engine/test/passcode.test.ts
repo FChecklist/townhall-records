@@ -86,3 +86,22 @@ describe("passcode module", () => {
     expect((await check(st, "nobody", "123456")).ok).toBe(false);
   });
 });
+
+// Guesses sent at the same moment must not get more tries than guesses sent one after another.
+test("60 overlapping guesses get 5 tries in all, and the code is then locked", async () => {
+  class Slow extends MemoryPasscodeStore {
+    async forSubject(e: string, p: any, s: string) { const r = (await super.forSubject(e, p, s)).map((x) => ({ ...x })); await new Promise((f) => setTimeout(f, 5)); return r; }
+  }
+  const st = new Slow(), { code } = await issue(st, "A-9");
+  const wrong = code === "000000" ? "111111" : "000000";
+  const all = await Promise.all([...Array(59).fill(wrong), code].map((c) => check(st, "A-9", c)));
+  expect(all.filter((r) => !r.ok && r.reason === "invalid")).toHaveLength(MAX_TRIES);
+  expect(all.filter((r) => !r.ok && r.reason === "locked")).toHaveLength(60 - MAX_TRIES);
+  expect(all.filter((r) => !r.ok && r.lockedNow)).toHaveLength(1);
+  expect(st.rows[0]!.tries).toBe(MAX_TRIES);
+});
+test("one code sent twice at the same moment opens once", async () => {
+  const st = new MemoryPasscodeStore(), { code } = await issue(st, "A-10");
+  const two = await Promise.all([check(st, "A-10", code), check(st, "A-10", code)]);
+  expect(two.filter((r) => r.ok)).toHaveLength(1);
+});

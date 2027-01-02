@@ -77,28 +77,28 @@ describe("snapshot: a getter that changes its answer cannot get an expired or ov
     });
     test(`requestCode: now first finite then ${name}: the code is stored with a finite expiry`, async () => {
       const store = new MemoryStore(), mail = new Outbox();
-      await requestCode(flip({ store, mail, email: ANN, address: "a" }, "now", T0, later, 1));
+      await requestCode(flip({ defer: () => {}, store, mail, email: ANN, address: "a" }, "now", T0, later, 1));
       expect(await verifyCode({ store, email: ANN, code: codeOf(mail), address: "a", now: T0 + MIN })).toEqual({ ok: true, email: ANN });
     });
   }
 
   test("verifyCode: now is the expired time first, then -1e15: the expired code is refused", async () => {
     const store = new MemoryStore(), mail = new Outbox();
-    await requestCode({ store, mail, email: ANN, address: "a", now: T0 });
+    await requestCode({ defer: () => {}, store, mail, email: ANN, address: "a", now: T0 });
     const r = await verifyCode(flip({ store, email: ANN, code: codeOf(mail), address: "a" }, "now", T0 + 20 * MIN, -1e15, 1));
     expect(r.ok).toBe(false);
   });
   test("signIn: now is the expired time first, then -1e15: no token for an expired code", async () => {
     const store = new MemoryStore(), mail = new Outbox();
     await bootstrapOrganizer({ store, society: SOC, person: ANN });
-    await requestCode({ store, mail, email: ANN, address: "a", now: T0 });
+    await requestCode({ defer: () => {}, store, mail, email: ANN, address: "a", now: T0 });
     const r = await signIn(flip({ store, signer, issuer: ISS, audience: "meeting", society: SOC, email: ANN, code: codeOf(mail), address: "a" }, "now", T0 + 20 * MIN, -1e15, 1));
     expect(r.ok).toBe(false);
   });
   test("signIn: now is finite first then NaN: the token is issued with the first value only", async () => {
     const store = new MemoryStore(), mail = new Outbox();
     await bootstrapOrganizer({ store, society: SOC, person: ANN });
-    await requestCode({ store, mail, email: ANN, address: "a", now: T0 });
+    await requestCode({ defer: () => {}, store, mail, email: ANN, address: "a", now: T0 });
     const r = await signIn(flip({ store, signer, issuer: ISS, audience: "meeting", society: SOC, email: ANN, code: codeOf(mail), address: "a" }, "now", T0 + MIN, NaN, 1));
     expect(r.ok).toBe(true);
     if (r.ok) expect(r.claims.iat_ms).toBe(T0 + MIN);

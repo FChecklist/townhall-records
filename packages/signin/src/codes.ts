@@ -39,6 +39,11 @@ export async function requestCode(p: {
   isKnown?: (email: string) => Promise<boolean>;
   config?: Partial<SigninConfig>;
   onSendError?: (e: unknown) => void;
+  /**
+   * Keeps the mail going after the answer has been given (on Cloudflare: ctx.waitUntil). Required: waiting for the mail
+   * here would make a known e-mail ID answer more slowly than an unknown one (P2-TWN-03).
+   */
+  defer: (work: Promise<void>) => void;
 }): Promise<RequestAnswer> {
   // Each caller value is read once; only these locals are used from here on (a getter may answer differently each time).
   const now: unknown = p.now, rawEmail: unknown = p.email, address: unknown = p.address;
@@ -56,8 +61,10 @@ export async function requestCode(p: {
   await p.store.putChallenge({
     email, salt, hash: await hashCode(salt, code), expiresAt: now + cfg.codeTtlMs, attempts: 0, maxAttempts: cfg.maxAttempts,
   });
-  if (known) {
-    const minutes = Math.max(1, Math.round(cfg.codeTtlMs / 60_000));
+  // The mail is handed to `defer` and never awaited here. An unknown e-mail ID hands over an empty job, so both paths look alike.
+  const minutes = Math.max(1, Math.round(cfg.codeTtlMs / 60_000));
+  const send = async () => {
+    if (!known) return;
     try {
       await p.mail.send({
         to: email,
@@ -65,7 +72,8 @@ export async function requestCode(p: {
         body: `The sign-in code is ${code}. It works for about ${minutes} minutes and only once.\nIf nobody asked for it, please ignore this message.`,
       });
     } catch (err) { p.onSendError?.(err); } // a failure must not change the answer
-  }
+  };
+  p.defer(send());
   return { ok: true, message: ACCEPTED_TEXT };
 }
 

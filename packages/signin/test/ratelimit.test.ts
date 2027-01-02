@@ -22,13 +22,13 @@ describe("rate-limit store answers fail closed", () => {
       const mail = new Outbox();
       const store = new MemoryStore();
       breakHit(store, bad);
-      await expect(requestCode({ store, mail, email: EMAIL, address: "1.2.3.4", now: NOW })).rejects.toThrow();
+      await expect(requestCode({ defer: () => {}, store, mail, email: EMAIL, address: "1.2.3.4", now: NOW })).rejects.toThrow();
       expect(mail.sent.length).toBe(0);
     });
     test(`verifyCode rejects when hit() answers ${name}`, async () => {
       const store = new MemoryStore();
       const mail = new Outbox();
-      await requestCode({ store, mail, email: EMAIL, address: "1.2.3.4", now: NOW });
+      await requestCode({ defer: () => {}, store, mail, email: EMAIL, address: "1.2.3.4", now: NOW });
       const code = /\b(\d{6})\b/.exec(mail.sent[0]!.body)![1]!;
       breakHit(store, bad);
       await expect(verifyCode({ store, email: EMAIL, code, address: "1.2.3.4", now: NOW + 1000 })).rejects.toThrow();
@@ -37,7 +37,7 @@ describe("rate-limit store answers fail closed", () => {
   test("a real count still works (control)", async () => {
     const mail = new Outbox();
     const store = new MemoryStore();
-    expect((await requestCode({ store, mail, email: EMAIL, address: "1.2.3.4", now: NOW })).ok).toBe(true);
+    expect((await requestCode({ defer: () => {}, store, mail, email: EMAIL, address: "1.2.3.4", now: NOW })).ok).toBe(true);
     const code = /\b(\d{6})\b/.exec(mail.sent[0]!.body)![1]!;
     expect((await verifyCode({ store, email: EMAIL, code, address: "1.2.3.4", now: NOW + 1000 })).ok).toBe(true);
   });
