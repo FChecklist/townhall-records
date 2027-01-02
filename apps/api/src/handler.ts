@@ -1241,8 +1241,33 @@ const hsFrom = (r: any): Handshake => ({
   deviceHash: r.device_hash, uaHash: r.ua_hash, ipHash: r.ip_hash, voterConfirmedMs: r.voter_confirmed_ms, monitorConfirmedMs: r.monitor_confirmed_ms, triesVoter: r.tries_voter, triesMonitor: r.tries_monitor,
   createdMs: r.created_ms, expiresMs: r.expires_ms, voidedMs: r.voided_ms, completedMs: r.completed_ms, kind: r.kind, attendeeName: r.attendee_name, mobileMasked: r.mobile_masked, mobileFp: r.mobile_fp, smsConfirmedMs: r.sms_confirmed_ms,
 });
-const hsSave = (c: Ctx, h: Handshake) => c.db.prepare("UPDATE handshakes SET device_hash=?, ua_hash=?, ip_hash=?, voter_confirmed_ms=?, monitor_confirmed_ms=?, tries_voter=?, tries_monitor=?, voided_ms=?, completed_ms=?, sms_confirmed_ms=? WHERE id=?")
-  .bind(h.deviceHash, h.uaHash, h.ipHash, h.voterConfirmedMs, h.monitorConfirmedMs, h.triesVoter, h.triesMonitor, h.voidedMs, h.completedMs, h.smsConfirmedMs, h.id).run();
+// Each step writes only the columns it owns. Writing the whole row back would let one request undo what another has just counted or set.
+/** The voter's phone opened the link: the first phone wins (`knownDevice` is the one this request read, so it may be replaced). */
+const hsSaveOpen = (c: Ctx, h: Handshake, knownDevice: string | null) => c.db.prepare("UPDATE handshakes SET device_hash=?, ua_hash=?, ip_hash=? WHERE id=? AND (device_hash IS NULL OR device_hash=? OR device_hash=?) RETURNING id")
+  .bind(h.deviceHash, h.uaHash, h.ipHash, h.id, h.deviceHash, knownDevice).first();
+/**
+ * One typed 4-digit code. The database counts the try in a single step BEFORE the digits are compared, so requests sent together
+ * get no extra tries. A right code gives its try back, so only wrong codes count, as before. `eligible` is false when the request
+ * is refused for another reason (link not opened, wrong phone), which uses no try.
+ */
+async function hsTry(c: Ctx, h0: Handshake, side: "voter" | "monitor", eligible: boolean, compare: (h: Handshake) => ReturnType<typeof voterConfirm>): ReturnType<typeof voterConfirm> {
+  const tries = side === "voter" ? "tries_voter" : "tries_monitor", confirmed = side === "voter" ? "voter_confirmed_ms" : "monitor_confirmed_ms";
+  const reread = async () => hsFrom(await c.db.prepare("SELECT * FROM handshakes WHERE id=?").bind(h0.id).first<any>());
+  const claim = eligible ? await c.db.prepare(`UPDATE handshakes SET ${tries}=${tries}+1 WHERE id=? AND voided_ms IS NULL AND completed_ms IS NULL AND expires_ms>? AND tries_voter<? AND tries_monitor<? RETURNING *`)
+    .bind(h0.id, c.now, HANDSHAKE_MAX_TRIES, HANDSHAKE_MAX_TRIES).first<any>() : null;
+  if (!claim) {
+    const res = await compare(eligible ? await reread() : h0);
+    // Without a counted try the answer must never say whether the digits were right.
+    return res.ok || res.reason === "wrong_code" ? { ok: false, reason: "dead", h: res.h } : res;
+  }
+  const counted = hsFrom(claim);
+  const res = await compare(side === "voter" ? { ...counted, triesVoter: counted.triesVoter - 1 } : { ...counted, triesMonitor: counted.triesMonitor - 1 });
+  if (!res.ok) return res;
+  const row = await c.db.prepare(`UPDATE handshakes SET ${tries}=MAX(${tries}-1,0), ${confirmed}=COALESCE(${confirmed},?) WHERE id=? AND voided_ms IS NULL AND completed_ms IS NULL RETURNING *`).bind(c.now, h0.id).first<any>();
+  if (!row) { const now = await reread(); return { ok: false, reason: now.voidedMs ? "voided" : "done", h: now }; }
+  const h = hsFrom(row);
+  return { ok: true, h, complete: !!h.voterConfirmedMs && !!h.monitorConfirmedMs };
+}
 /** The two codes are derived from the handshake id with the server secret (so the officer's screen can show its code again after a reload) and only their hashes are compared. */
 async function hsCodes(c: Ctx, id: string): Promise<{ monitor: string; voter: string }> {
   const hex = await hmacHex(c.env.PEPPER, "aoa-rwa/hs-codes/" + id); const out: string[] = [];
@@ -1304,8 +1329,9 @@ route("POST", "/api/events/:id/handshakes/:hid/confirm", async (c, m) => {
   const { tx, pid } = await staff(c, m[1]!, "mark_attendance");
   const r = await c.db.prepare("SELECT * FROM handshakes WHERE id=? AND event_id=?").bind(m[2]!, tx.eid).first<any>(); if (!r) throw err(404, "no_handshake", "No such handshake.");
   let h = hsFrom(r); if (h.monitorPid !== pid) throw err(403, "not_your_handshake", "Another officer started this one.");
-  const res = await monitorConfirm(h, c.now, c.env.PEPPER, typeof c.body.code === "string" ? c.body.code : "", await pepperHash(c.env, "dev", c.deviceId));
-  await hsSave(c, res.h); if (!res.ok) throw hsError(res.reason);
+  const dev = await pepperHash(c.env, "dev", c.deviceId), typed = typeof c.body.code === "string" ? c.body.code : "";
+  const res = await hsTry(c, h, "monitor", !!h.deviceHash && h.deviceHash !== dev, (x) => monitorConfirm(x, c.now, c.env.PEPPER, typed, dev));
+  if (!res.ok) throw hsError(res.reason);
   if (res.complete) { await hsComplete(c, res.h, pid); return json({ ok: true, complete: true, flatNo: h.flatNo }); }
   return json({ ok: true, complete: false, waitingFor: "voter" });
 });
@@ -1326,10 +1352,11 @@ route("GET", "/api/h/:token", async (c, m) => {
     c.eventId = h.eventId; c.actor = { kind: "voter", ref: h.flatNo };
     return json({ resume: true, eventId: h.eventId, token, flatNo: h.flatNo, kind: h.kind, journey: journeyFor(await tx.st(), h.flatNo, c.now), recognisedBy: byDevice && byCookie ? "device_and_browser" : byDevice ? "device" : "browser_cookie" });
   }
+  const knownDevice = h.deviceHash;
   if (h.deviceHash && !byDevice && byCookie) h = { ...h, deviceHash: devH }; // same browser, device id was cleared: keep the person, adopt the new device id
   const res = openLink(h, c.now, devH, (await pepperHash(c.env, "ua", c.req.headers.get("user-agent") ?? "")).slice(0, 24), (await pepperHash(c.env, "ip", c.ip)).slice(0, 24));
   if (!res.ok) throw hsError(res.reason);
-  h = res.h; await hsSave(c, h); if (!row?.browser_hash) await c.db.prepare("UPDATE handshakes SET browser_hash=? WHERE id=?").bind(bidH, h.id).run();
+  h = res.h; if (!(await hsSaveOpen(c, h, knownDevice))) throw hsError("wrong_device"); if (!row?.browser_hash) await c.db.prepare("UPDATE handshakes SET browser_hash=? WHERE id=?").bind(bidH, h.id).run();
   const tx = await Tx.load(c, h.eventId); const st = await tx.st(); const codes = await hsCodes(c, h.id);
   let smsLink: string | null = null; // optional number check: the voter sends an SMS from their own phone to the OFFICER's phone (no cost to the platform)
   if (h.mobileFp) { try { const ph = (await contactOf(c, h.eventId, h.monitorPid)).phone.replace(/[^\d+]/g, ""); if (ph) smsLink = `sms:${ph}?body=${encodeURIComponent("AOA " + h.id.slice(3, 9))}`; } catch { /* no officer phone known */ } }
@@ -1339,8 +1366,9 @@ route("GET", "/api/h/:token", async (c, m) => {
 route("POST", "/api/h/:token/confirm", async (c, m) => {
   const h0 = await hsByToken(c, m[1]!); await rateLimit(c, "hs-voter", h0.id, 30, 600);
   const tx = await Tx.load(c, h0.eventId); const st = await tx.st(); const needTerms = !st.terms.has("flat:" + h0.flatNo); if (needTerms) await requireTerms(c);
-  const res = await voterConfirm(h0, c.now, c.env.PEPPER, typeof c.body.code === "string" ? c.body.code : "", await pepperHash(c.env, "dev", c.deviceId));
-  await hsSave(c, res.h); if (!res.ok) { if (res.reason === "wrong_code" && res.h.triesVoter >= HANDSHAKE_MAX_TRIES) { await tx.add("passcode_locked", { system: true }, { purpose: "handshake", subjectKind: "flat", subject: h0.flatNo }); await tx.commit(); } throw hsError(res.reason); }
+  const dev = await pepperHash(c.env, "dev", c.deviceId), typed = typeof c.body.code === "string" ? c.body.code : "";
+  const res = await hsTry(c, h0, "voter", h0.deviceHash === dev, (x) => voterConfirm(x, c.now, c.env.PEPPER, typed, dev));
+  if (!res.ok) { if (res.reason === "wrong_code" && res.h.triesVoter >= HANDSHAKE_MAX_TRIES) { await tx.add("passcode_locked", { system: true }, { purpose: "handshake", subjectKind: "flat", subject: h0.flatNo }); await tx.commit(); } throw hsError(res.reason); }
   if (needTerms) { await tx.add("terms_accepted", { flat: h0.flatNo }, await termsEntry("flat", h0.flatNo)); await tx.commit(); }
   if (res.complete) { await hsComplete(c, res.h, res.h.monitorPid); return json({ ok: true, complete: true }); }
   return json({ ok: true, complete: false, waitingFor: "officer" });
