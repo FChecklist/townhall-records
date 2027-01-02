@@ -1,10 +1,11 @@
 {
   "product": "Townhall Records (Meetings and Elections for AOA, RWA and HOA societies)",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "releasedAt": "2027-01-02",
   "releasedAtIST": "2027-01-02 IST",
   "commit": "unverified until merge",
   "changes": [
+    {"version":"0.4.3","releasedAt":"2027-01-02","notes":"An official's authority and note are no longer kept or shown. In the designation and role title, names of the official and of people the event holds contacts for are hidden."},
     {"version":"0.4.2","releasedAt":"2027-01-02","notes":"The Start screen says \"Not open yet\" while meetings cannot be started, and answers are kept in the tab until the event is started. Each passcode try and check-in code try is counted in one step, so a code cannot be tried more times than the limit. Also live since 29 Dec: private details are kept out of the public record, and a printed ballot paper that did not print can be cancelled."},
     { "version": "0.4.1", "releasedAt": "2026-12-27", "notes": "After the payment window, a payment that cannot be confirmed now tells the payer one plain sentence." },
     {
