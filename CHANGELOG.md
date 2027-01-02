@@ -12,17 +12,34 @@ Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry 
 - In the designation and role title, the official's own name and the names of people the event holds contacts for are hidden. A name of anyone else typed there is still shown.
 - Entries written before this change are not altered. No database change and no new setting.
 
-## Unreleased - 29 Dec 2026 (public record and paper ballots)
+## 0.4.2 - 2 Jan 2027 (app; PRs 69, 74, 75)
+
+Change CHG-TOWNHALL-20270102-001. No database change, price, payment setting or legal wording change.
+
+- The Start screen says "Not open yet" while meetings cannot be started, and answers are kept in the tab until the event is started.
+- Each passcode try and check-in code try is counted in one step, so a code cannot be tried more times than the limit.
+- Also live since 29 Dec: private details are kept out of the public record, and a printed ballot paper that did not print can be cancelled.
+
+## Released in 0.4.2 - 29 Dec 2026 (public record and paper ballots)
 
 - The public record no longer holds typed reasons about a person, whose data was opened or erased, mobile digits or location flags; typed reasons are kept encrypted.
 - Printed ballot papers: the desk keeps no list that pairs a flat with a paper; a paper that did not print is cancelled from the print window.
 - No database change and no new setting.
+
+## Unreleased - CHG-TOWNHALL-20261231-AUDITMINOR (no version change, not deployed)
+
+- Passcodes (voter and team): each try is counted in one database step before the digits are compared, and a code can be used by one request only. The limits are unchanged (5 tries, then 15 minutes). No database change.
+- Shared sign-in package (not wired into the live app): the code mail is no longer awaited.
 
 ## Unreleased - 29 Dec 2026 (legal wording; not deployed)
 
 - Legal pages say they were drafted with AI and reviewed by the management of IT Services by Rajat Agarwal. Wording only; no price, setting, database or behaviour change.
 - The Terms and privacy wording state that voter records are kept always, with no end date.
 - The app privacy page no longer shows "to be confirmed" labels.
+
+## Unreleased - CHG-TOWNHALL-20261231-CHECKINCOUNT (no version change, not deployed)
+
+- Check-in codes: each try is counted in one database step before the code is compared, and each step writes only its own columns. Limits are unchanged (5 wrong codes per side). No database change.
 
 ## Unreleased - CHG-TOWNHALL-20261228-006 (no version change, not deployed)
 The names of committee members, officers and observers are now written partly hidden with * , on screen and on the printed signature lines, as Terms clause 4 says. Terms pages: added "A wrong or double charge is refunded in full."

@@ -36,7 +36,7 @@ async function world(store: MemoryStore = new MemoryStore()) {
   await bootstrapOrganizer({ store, society: SOC, person: ANN });
   await grantRole({ store, society: SOC, actor: ANN, person: BOB, role: "host" });
   const login = async (email = ANN, aud: Product = "meeting", at = T0, address = ADDR) => {
-    await requestCode({ store, mail, email, address, now: at });
+    await requestCode({ defer: () => {}, store, mail, email, address, now: at });
     return signIn({ store, signer, issuer: ISS, audience: aud, society: SOC, email, code: mail.lastCode(email), address, now: at + 1000 });
   };
   const verify = (token: string, o: Partial<Parameters<typeof verifySession>[0]> = {}) =>
@@ -53,7 +53,7 @@ async function token(w: Awaited<ReturnType<typeof world>>) {
 describe("codes", () => {
   test("a mailed code works once and the answer says how to go on", async () => {
     const w = await world();
-    const a = await requestCode({ store: w.store, mail: w.mail, email: ANN, address: ADDR, now: T0 });
+    const a = await requestCode({ defer: () => {}, store: w.store, mail: w.mail, email: ANN, address: ADDR, now: T0 });
     expect(a.ok).toBe(true);
     expect(w.mail.sent).toHaveLength(1);
     expect(w.mail.sent[0]!.body).not.toMatch(/\byour\b/i);
@@ -64,17 +64,17 @@ describe("codes", () => {
 
   test("the code is stored only as a salted hash", async () => {
     const w = await world();
-    await requestCode({ store: w.store, mail: w.mail, email: ANN, address: ADDR, now: T0 });
+    await requestCode({ defer: () => {}, store: w.store, mail: w.mail, email: ANN, address: ADDR, now: T0 });
     const c = w.store.challenges.get(ANN)!;
     expect(JSON.stringify(c)).not.toContain(w.mail.lastCode(ANN));
     expect(c.hash).toMatch(/^[0-9a-f]{64}$/);
-    await requestCode({ store: w.store, mail: w.mail, email: BOB, address: ADDR, now: T0 });
+    await requestCode({ defer: () => {}, store: w.store, mail: w.mail, email: BOB, address: ADDR, now: T0 });
     expect(w.store.challenges.get(BOB)!.salt).not.toBe(c.salt);
   });
 
   test("wrong code is not accepted; the right one still works inside the limit", async () => {
     const w = await world();
-    await requestCode({ store: w.store, mail: w.mail, email: ANN, address: ADDR, now: T0 });
+    await requestCode({ defer: () => {}, store: w.store, mail: w.mail, email: ANN, address: ADDR, now: T0 });
     const code = w.mail.lastCode(ANN);
     const wrong = code === "000000" ? "000001" : "000000";
     const r = await verifyCode({ store: w.store, email: ANN, code: wrong, address: ADDR, now: T0 + 1000 });
@@ -84,16 +84,16 @@ describe("codes", () => {
 
   test("expired code is refused, at the exact expiry moment too", async () => {
     const w = await world();
-    await requestCode({ store: w.store, mail: w.mail, email: ANN, address: ADDR, now: T0, config: { codeTtlMs: 5 * MIN } });
+    await requestCode({ defer: () => {}, store: w.store, mail: w.mail, email: ANN, address: ADDR, now: T0, config: { codeTtlMs: 5 * MIN } });
     const code = w.mail.lastCode(ANN);
     expect((await verifyCode({ store: w.store, email: ANN, code, address: ADDR, now: T0 + 5 * MIN })).ok).toBe(false);
-    await requestCode({ store: w.store, mail: w.mail, email: BOB, address: ADDR, now: T0, config: { codeTtlMs: 5 * MIN } });
+    await requestCode({ defer: () => {}, store: w.store, mail: w.mail, email: BOB, address: ADDR, now: T0, config: { codeTtlMs: 5 * MIN } });
     expect((await verifyCode({ store: w.store, email: BOB, code: w.mail.lastCode(BOB), address: ADDR, now: T0 + 5 * MIN - 1 })).ok).toBe(true);
   });
 
   test("a code cannot be used twice", async () => {
     const w = await world();
-    await requestCode({ store: w.store, mail: w.mail, email: ANN, address: ADDR, now: T0 });
+    await requestCode({ defer: () => {}, store: w.store, mail: w.mail, email: ANN, address: ADDR, now: T0 });
     const code = w.mail.lastCode(ANN);
     expect((await verifyCode({ store: w.store, email: ANN, code, address: ADDR, now: T0 + 1 })).ok).toBe(true);
     expect((await verifyCode({ store: w.store, email: ANN, code, address: ADDR, now: T0 + 2 })).ok).toBe(false);
@@ -101,7 +101,7 @@ describe("codes", () => {
 
   test("two parallel uses of the right code: exactly one wins", async () => {
     const w = await world(new MemoryStore({ delay: jitter }));
-    await requestCode({ store: w.store, mail: w.mail, email: ANN, address: ADDR, now: T0 });
+    await requestCode({ defer: () => {}, store: w.store, mail: w.mail, email: ANN, address: ADDR, now: T0 });
     const code = w.mail.lastCode(ANN);
     const rs = await Promise.all([1, 2, 3, 4].map(() => verifyCode({ store: w.store, email: ANN, code, address: ADDR, now: T0 + 1 })));
     expect(rs.filter((r) => r.ok)).toHaveLength(1);
@@ -109,9 +109,9 @@ describe("codes", () => {
 
   test("a new request replaces the old code", async () => {
     const w = await world();
-    await requestCode({ store: w.store, mail: w.mail, email: ANN, address: ADDR, now: T0 });
+    await requestCode({ defer: () => {}, store: w.store, mail: w.mail, email: ANN, address: ADDR, now: T0 });
     const first = w.mail.lastCode(ANN);
-    await requestCode({ store: w.store, mail: w.mail, email: ANN, address: ADDR, now: T0 + 1 });
+    await requestCode({ defer: () => {}, store: w.store, mail: w.mail, email: ANN, address: ADDR, now: T0 + 1 });
     const second = w.mail.lastCode(ANN);
     if (first !== second) expect((await verifyCode({ store: w.store, email: ANN, code: first, address: ADDR, now: T0 + 2 })).ok).toBe(false);
     expect((await verifyCode({ store: w.store, email: ANN, code: second, address: ADDR, now: T0 + 3 })).ok).toBe(true);
@@ -120,7 +120,7 @@ describe("codes", () => {
   test("after maxAttempts wrong guesses even the right code is refused", async () => {
     const w = await world();
     const cfg = { maxAttempts: 3, ...BIG };
-    await requestCode({ store: w.store, mail: w.mail, email: ANN, address: ADDR, now: T0, config: cfg });
+    await requestCode({ defer: () => {}, store: w.store, mail: w.mail, email: ANN, address: ADDR, now: T0, config: cfg });
     const code = w.mail.lastCode(ANN);
     const wrong = code === "123456" ? "654321" : "123456";
     for (let i = 0; i < 3; i++) expect((await verifyCode({ store: w.store, email: ANN, code: wrong, address: ADDR, now: T0 + i, config: cfg })).ok).toBe(false);
@@ -129,19 +129,19 @@ describe("codes", () => {
 
   test("malformed codes and e-mail IDs are refused", async () => {
     const w = await world();
-    await requestCode({ store: w.store, mail: w.mail, email: ANN, address: ADDR, now: T0 });
+    await requestCode({ defer: () => {}, store: w.store, mail: w.mail, email: ANN, address: ADDR, now: T0 });
     for (const code of ["12345", "1234567", "abcdef", "", "12 456"]) {
       expect((await verifyCode({ store: w.store, email: ANN, code, address: ADDR, now: T0 })).ok).toBe(false);
     }
-    expect((await requestCode({ store: w.store, mail: w.mail, email: "not-an-email", address: ADDR, now: T0 })).ok).toBe(false);
-    expect((await requestCode({ store: w.store, mail: w.mail, email: 5 as unknown as string, address: ADDR, now: T0 })).ok).toBe(false);
+    expect((await requestCode({ defer: () => {}, store: w.store, mail: w.mail, email: "not-an-email", address: ADDR, now: T0 })).ok).toBe(false);
+    expect((await requestCode({ defer: () => {}, store: w.store, mail: w.mail, email: 5 as unknown as string, address: ADDR, now: T0 })).ok).toBe(false);
   });
 
   test("same answer for a known and an unknown e-mail ID; mail only for the known one", async () => {
     const w = await world();
     const isKnown = async (e: string) => e === ANN;
-    const a = await requestCode({ store: w.store, mail: w.mail, email: ANN, address: ADDR, now: T0, isKnown });
-    const b = await requestCode({ store: w.store, mail: w.mail, email: "stranger@example.org", address: ADDR, now: T0, isKnown });
+    const a = await requestCode({ defer: () => {}, store: w.store, mail: w.mail, email: ANN, address: ADDR, now: T0, isKnown });
+    const b = await requestCode({ defer: () => {}, store: w.store, mail: w.mail, email: "stranger@example.org", address: ADDR, now: T0, isKnown });
     expect(b).toEqual(a);
     expect(w.mail.sent.map((m) => m.to)).toEqual([ANN]);
     // the stored state looks the same, and a guess at the unknown one gets the same refusal as a wrong code
@@ -157,7 +157,9 @@ describe("codes", () => {
     const w = await world();
     const broken: MailSender = { send: async () => { throw new Error("down"); } };
     let seen = 0;
-    const a = await requestCode({ store: w.store, mail: broken, email: ANN, address: ADDR, now: T0, onSendError: () => { seen++; } });
+    let sent: Promise<void> = Promise.resolve();
+    const a = await requestCode({ defer: (p) => { sent = p; }, store: w.store, mail: broken, email: ANN, address: ADDR, now: T0, onSendError: () => { seen++; } });
+    await sent;
     expect(a.ok).toBe(true);
     expect(seen).toBe(1);
   });
@@ -166,7 +168,7 @@ describe("codes", () => {
 describe("rate limits", () => {
   test("per e-mail: the 4th request in a window is slowed, and the next window is fine", async () => {
     const w = await world();
-    const ask = (at: number, addr = ADDR) => requestCode({ store: w.store, mail: w.mail, email: ANN, address: addr, now: at });
+    const ask = (at: number, addr = ADDR) => requestCode({ defer: () => {}, store: w.store, mail: w.mail, email: ANN, address: addr, now: at });
     for (let i = 0; i < 3; i++) expect((await ask(T0 + i, `10.0.0.${i}`)).ok).toBe(true);
     const r = await ask(T0 + 10, "10.0.0.9");
     expect(r).toMatchObject({ ok: false, reason: "slow_down" });
@@ -178,11 +180,11 @@ describe("rate limits", () => {
     const w = await world();
     let slowed = 0;
     for (let i = 0; i < 12; i++) {
-      const r = await requestCode({ store: w.store, mail: w.mail, email: `p${i}@example.org`, address: ADDR, now: T0 });
+      const r = await requestCode({ defer: () => {}, store: w.store, mail: w.mail, email: `p${i}@example.org`, address: ADDR, now: T0 });
       if (!r.ok && r.reason === "slow_down") slowed++;
     }
     expect(slowed).toBe(2);
-    expect((await requestCode({ store: w.store, mail: w.mail, email: "q@example.org", address: "203.0.113.5", now: T0 })).ok).toBe(true);
+    expect((await requestCode({ defer: () => {}, store: w.store, mail: w.mail, email: "q@example.org", address: "203.0.113.5", now: T0 })).ok).toBe(true);
   });
 
   test("slow-down text is the same for known and unknown e-mail IDs", async () => {
@@ -191,7 +193,7 @@ describe("rate limits", () => {
     const out: unknown[] = [];
     for (const e of [ANN, "stranger@example.org"]) {
       let last: unknown;
-      for (let i = 0; i < 4; i++) last = await requestCode({ store: w.store, mail: w.mail, email: e, address: `10.1.${out.length}.${i}`, now: T0, isKnown });
+      for (let i = 0; i < 4; i++) last = await requestCode({ defer: () => {}, store: w.store, mail: w.mail, email: e, address: `10.1.${out.length}.${i}`, now: T0, isKnown });
       out.push(last);
     }
     expect(out[0]).toEqual(out[1]);
@@ -199,7 +201,7 @@ describe("rate limits", () => {
 
   test("code checks are limited per e-mail ID and per address", async () => {
     const w = await world();
-    await requestCode({ store: w.store, mail: w.mail, email: ANN, address: ADDR, now: T0 });
+    await requestCode({ defer: () => {}, store: w.store, mail: w.mail, email: ANN, address: ADDR, now: T0 });
     const cfg = { checkPerEmail: 4, maxAttempts: 100 };
     const rs = [];
     for (let i = 0; i < 6; i++) rs.push(await verifyCode({ store: w.store, email: ANN, code: "000000", address: `10.2.0.${i}`, now: T0 + i, config: cfg }));
@@ -217,7 +219,7 @@ describe("parallel guesses", () => {
     const store = new MemoryStore({ delay: jitter });
     const w = await world(store);
     const cfg = { maxAttempts: 5, ...BIG };
-    await requestCode({ store, mail: w.mail, email: ANN, address: ADDR, now: T0, config: cfg });
+    await requestCode({ defer: () => {}, store, mail: w.mail, email: ANN, address: ADDR, now: T0, config: cfg });
     const code = w.mail.lastCode(ANN);
     await Promise.all(guesses(40, code).map((g) => verifyCode({ store, email: ANN, code: g, address: ADDR, now: T0 + 1, config: cfg })));
     expect(store.claimsGranted).toBe(5);
@@ -241,7 +243,7 @@ describe("parallel guesses", () => {
     const store = new RacyStore();
     const w = await world(store);
     const cfg = { maxAttempts: 5, ...BIG };
-    await requestCode({ store, mail: w.mail, email: ANN, address: ADDR, now: T0, config: cfg });
+    await requestCode({ defer: () => {}, store, mail: w.mail, email: ANN, address: ADDR, now: T0, config: cfg });
     const code = w.mail.lastCode(ANN);
     await Promise.all(guesses(40, code).map((g) => verifyCode({ store, email: ANN, code: g, address: ADDR, now: T0 + 1, config: cfg })));
     expect(store.tested).toBeGreaterThan(5); // the guard in the real store is what keeps this at 5
@@ -252,7 +254,7 @@ describe("parallel guesses", () => {
     const store = new MemoryStore({ delay: jitter });
     const w = await world(store);
     const cfg = { maxAttempts: 2, ...BIG };
-    await requestCode({ store, mail: w.mail, email: ANN, address: ADDR, now: T0, config: cfg });
+    await requestCode({ defer: () => {}, store, mail: w.mail, email: ANN, address: ADDR, now: T0, config: cfg });
     const code = w.mail.lastCode(ANN);
     const all = await Promise.all([...guesses(5, code), code, code].map((g) => verifyCode({ store, email: ANN, code: g, address: ADDR, now: T0 + 1, config: cfg })));
     expect(store.claimsGranted).toBe(2);

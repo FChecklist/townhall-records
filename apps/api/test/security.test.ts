@@ -44,6 +44,20 @@ describe("passcodes through the API", () => {
     const loginCode = h.codeFor(ORG.email);
     const asVoter = await h.call("POST", "/api/vote/login", { eventId: e.eid, flatNo: "A-103", code: loginCode, turnstile: "test-ok" }); expect(asVoter.status).toBe(401);
   });
+  test("CODE LOCK under overlapping requests: 40 wrong codes at once get 5 tries, and the signed record names what was locked", async () => {
+    const h = await H.make(); const e = await liveEvent(h);
+    const c = await h.call("POST", `/api/events/${e.eid}/passcodes/voter`, { flatNo: "A-104" }, e.off.token);
+    const wrong = c.body.code === "000000" ? "000001" : "000000";
+    const login = (code: string) => h.call("POST", "/api/vote/login", { eventId: e.eid, flatNo: "A-104", code, turnstile: "test-ok" });
+    for (const r of await Promise.all(Array.from({ length: 40 }, () => login(wrong)))) expect(r.status).not.toBe(200);
+    const row = h.raw.query("SELECT tries, locked_until_ms FROM passcodes WHERE purpose='voter' AND subject='A-104'").get() as { tries: number; locked_until_ms: number };
+    expect(row.tries).toBe(5);
+    expect(row.locked_until_ms).toBeGreaterThan(0);
+    expect((await login(c.body.code)).status).toBe(401); // the code is locked, even for the right digits
+    const locks = (await getLog(h, e.eid)).entries.filter((x) => x.entry.type === "passcode_locked");
+    expect(locks).toHaveLength(1);
+    expect(locks[0]!.entry.payload).toMatchObject({ purpose: "voter", subjectKind: "flat", subject: "A-104" });
+  });
   test("6 WRONG TRIES: five wrong tries lock the passcode, then even the RIGHT code is refused; the lock is in the log", async () => {
     const h = await H.make(); const e = await liveEvent(h);
     const c = await h.call("POST", `/api/events/${e.eid}/passcodes/voter`, { flatNo: "A-104" }, e.off.token);

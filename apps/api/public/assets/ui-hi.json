@@ -1158,6 +1158,8 @@
 "Something about me is wrong.": "मेरे बारे में कुछ गलत है।",
 "Something does not match": "कुछ मेल नहीं खा रहा",
 "Start a meeting or election": "बैठक या चुनाव शुरू करें",
+"Not open yet": "अभी खुला नहीं है",
+"Meetings and elections cannot be started here yet.": "यहाँ अभी बैठक या चुनाव शुरू नहीं किए जा सकते।",
 "Start a new meeting or election from this one. You only give the new title, date and place.": "इसी से नई बैठक या चुनाव शुरू करें। आपको बस नया शीर्षक, तारीख और जगह देनी है।",
 "Start again": "फिर से शुरू करें",
 "Start from an old event (optional)": "पुराने आयोजन से शुरू करें (वैकल्पिक)",

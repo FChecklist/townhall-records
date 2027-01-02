@@ -20,6 +20,14 @@ export interface PasscodeStore {
   uniqueTaken(eventId: string, purpose: Purpose, uniqHash: string, nowMs: number): Promise<boolean>;
   insert(row: PasscodeRow): Promise<void>;
   save(row: PasscodeRow): Promise<void>;
+  /**
+   * ONE atomic step, taken BEFORE the digits are compared: if the row is still open and not locked, count this try and answer
+   * the new number (the MAX_TRIES-th try sets the lock in the same step; a served lock starts again at 1). Otherwise null.
+   * A read followed by a separate write is not enough: many requests at once would all pass it.
+   */
+  claimTry(rowId: string, nowMs: number): Promise<number | null>;
+  /** ONE atomic step: mark the row used if it is still unused and not voided. True for exactly one caller. */
+  claimUse(rowId: string, nowMs: number): Promise<boolean>;
 }
 
 /** Exactly 6 numeric digits, rejection sampled (no modulo bias). */
@@ -77,17 +85,11 @@ export async function verifyPasscode(a: VerifyArgs): Promise<VerifyResult> {
   if (row.usedMs) return { ok: false, reason: "used" }; // replay
   if (row.lockedUntilMs > a.nowMs) return { ok: false, reason: "locked" }; // locked even for the right digits
   if (row.expiresMs <= a.nowMs) return { ok: false, reason: "expired" };
-  if (row.lockedUntilMs && row.lockedUntilMs <= a.nowMs) { row.tries = 0; row.lockedUntilMs = 0; } // lock served
-  if (!match) {
-    row.tries += 1;
-    let lockedNow = false;
-    if (row.tries >= MAX_TRIES) { row.lockedUntilMs = a.nowMs + LOCK_MS; lockedNow = true; }
-    await a.store.save(row);
-    return { ok: false, reason: "invalid", lockedNow };
-  }
-  row.usedMs = a.nowMs; // single use
-  await a.store.save(row);
-  return { ok: true, row };
+  const tries = await a.store.claimTry(row.id, a.nowMs); // counted first, so overlapping requests cannot get extra guesses
+  if (tries === null) return { ok: false, reason: "locked" };
+  if (!match) return { ok: false, reason: "invalid", lockedNow: tries >= MAX_TRIES };
+  if (!(await a.store.claimUse(row.id, a.nowMs))) return { ok: false, reason: "used" }; // single use
+  return { ok: true, row: { ...row, tries, lockedUntilMs: 0, usedMs: a.nowMs } };
 }
 
 /** In-memory store for unit tests and the local stub. */
@@ -96,5 +98,18 @@ export class MemoryPasscodeStore implements PasscodeStore {
   async forSubject(e: string, p: Purpose, s: string) { return this.rows.filter((r) => r.eventId === e && r.purpose === p && r.subject === s).sort((x, y) => x.issuedMs - y.issuedMs); }
   async uniqueTaken(e: string, p: Purpose, u: string, now: number) { return this.rows.some((r) => r.eventId === e && r.purpose === p && r.uniqHash === u && !r.usedMs && !r.voidedMs && r.expiresMs > now); }
   async insert(r: PasscodeRow) { this.rows.push({ ...r }); }
+  async claimTry(id: string, now: number) {
+    const r = this.rows.find((x) => x.id === id);
+    if (!r || r.usedMs || r.voidedMs || r.lockedUntilMs > now) return null;
+    r.tries = r.lockedUntilMs ? 1 : r.tries + 1;
+    r.lockedUntilMs = r.tries >= MAX_TRIES ? now + LOCK_MS : 0;
+    return r.tries;
+  }
+  async claimUse(id: string, now: number) {
+    const r = this.rows.find((x) => x.id === id);
+    if (!r || r.usedMs || r.voidedMs) return false;
+    r.usedMs = now; r.lockedUntilMs = 0;
+    return true;
+  }
   async save(r: PasscodeRow) { const i = this.rows.findIndex((x) => x.id === r.id); this.rows[i] = { ...r }; }
 }
