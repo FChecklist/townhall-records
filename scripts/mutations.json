@@ -632,9 +632,9 @@
  {
   "id": "A33",
   "scope": "engine",
-  "claim": "India price per meeting is Rs 499",
+  "claim": "India price per meeting is Rs 5310",
   "file": "packages/engine/src/pricing.ts",
-  "find": "meeting: { amountMinor: 49_900,",
+  "find": "meeting: { amountMinor: 531_000,",
   "replace": "meeting: { amountMinor: 19_900,",
   "test": "apps/api/test/features.test.ts"
  },

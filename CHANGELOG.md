@@ -6,6 +6,9 @@ The live version file is `apps/api/public/version.json`. The older in-app releas
 
 Rule: every deployed change gets a new version (MAJOR.MINOR.PATCH), a new entry here, an updated `version.json` and an updated `KNOWLEDGE-MAP.md`, all in the same pull request.
 
+## Unreleased - CHG-TOWNHALL-20261229-001 (no version change, not deployed)
+Owner prices of 29 Dec 2026 in the app's price table: meeting Rs 5310 / US$59, election Rs 6210 / US$69 (the voter list and attendance included); the postponement fee stays half the event price. The full list (voter list US$49, upgrades US$10 / US$20, further meeting US$10, further election US$20) is recorded in `packages/engine/src/price-list.ts`; the app does not sell or charge those yet. The payment service's price rows must be changed to match before any release. No payment setting, database write or migration.
+
 ## 0.4.2 - 2 Jan 2027 (app; PRs 69, 74, 75)
 
 Change CHG-TOWNHALL-20270102-001. No database change, price, payment setting or legal wording change.

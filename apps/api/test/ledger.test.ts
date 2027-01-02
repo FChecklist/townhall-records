@@ -24,14 +24,14 @@ async function hook(h: H, ev: any, o: { evId?: string; secret?: string } = {}) {
   const raw = JSON.stringify({ created_at: Math.floor(h.now / 1000), ...ev }); /* event time follows the harness clock, never the real one */ const r = await handle(new Request("http://x/api/pay/webhook", { method: "POST", headers: { "content-type": "application/json", "x-razorpay-signature": await hex(o.secret ?? HOOK, raw), "x-razorpay-event-id": o.evId ?? "evt_" + Math.random().toString(16).slice(2), "x-device-id": "central-forwarder-0001" }, body: raw }), h.env, h.now);
   return { status: r.status, body: (await r.json().catch(() => ({}))) as any };
 }
-const payEntity = (o: any, over: any = {}) => ({ id: "pay_rzp1", order_id: o.orderId, amount: 49900, currency: "INR", status: "captured", method: "upi", vpa: "buyer@okbank", email: "buyer@example.org", contact: "+919812345678", fee: 1178, tax: 180, international: false, acquirer_data: { rrn: "123456789012" }, notes: { payment_ref: o.paymentId, txn_id: o.txnId }, ...over });
+const payEntity = (o: any, over: any = {}) => ({ id: "pay_rzp1", order_id: o.orderId, amount: 531000, currency: "INR", status: "captured", method: "upi", vpa: "buyer@okbank", email: "buyer@example.org", contact: "+919812345678", fee: 1178, tax: 180, international: false, acquirer_data: { rrn: "123456789012" }, notes: { payment_ref: o.paymentId, txn_id: o.txnId }, ...over });
 const ev = (event: string, entity: any, kind: "payment" | "refund" = "payment") => ({ event, payload: { [kind]: { entity } } });
 
 describe("every payment goes through IT SERVICES BY RAJAT AGARWAL", () => {
   test("the order is opened at the central service with our site key, the ledger path fields and our payment id; the event is not paid until the central service confirms", async () => {
     const seen = central(); const h = await live(); const e = await newEvent(h);
     const r = await h.call("POST", `/api/events/${e.eid}/pay`, {}, e.org); expect(r.status).toBe(201); expect(r.body.mode).toBe("live"); // the test harness runs with the Turnstile/test switch on; the order still goes through the central service expect(r.body.orderId).toBe("order_stub1"); expect(r.body.txnId).toBe("TWN-" + r.body.paymentId); expect(r.body.keyId).toBe("rzp_live_stub");
-    expect(seen.orders[0]).toMatchObject({ site: SITE, product: "townhall", plan: "meeting", amount_minor: 49900, currency: "INR", payment_ref: r.body.paymentId }); expect(seen.headers[0]).toBe(KEY);
+    expect(seen.orders[0]).toMatchObject({ site: SITE, product: "townhall", plan: "meeting", amount_minor: 531000, currency: "INR", payment_ref: r.body.paymentId }); expect(seen.headers[0]).toBe(KEY);
     expect((await h.call("GET", `/api/events/${e.eid}`)).body.model.payments.some((p: any) => p.state === "paid")).toBe(false);
     expect(h.raw.query("SELECT txn_id, order_id, mode FROM payments WHERE state='created'").get()).toEqual({ txn_id: "TWN-" + r.body.paymentId, order_id: "order_stub1", mode: "live" });
     const logged = JSON.stringify((await getLog(h, e.eid)).entries); expect(logged).toContain("order_stub1"); expect(logged).not.toContain(KEY);
@@ -48,7 +48,7 @@ describe("every payment goes through IT SERVICES BY RAJAT AGARWAL", () => {
     const ok = await h.call("POST", `/api/pay/link/${t}/verify`, { razorpay_order_id: "order_stub1", razorpay_payment_id: "pay_rzp1", razorpay_signature: "abcdefghij" }); expect(ok.body).toMatchObject({ paid: true, txnId: "TWN-x" });
     expect(seen.verifies[0]).toMatchObject({ site: SITE, razorpay_order_id: "order_stub1", razorpay_payment_id: "pay_rzp1" });
     expect((await h.call("GET", `/api/events/${e.eid}`)).body.model.payments.some((p: any) => p.state === "paid")).toBe(true);
-    const a = h.raw.query("SELECT * FROM payment_attempt").get() as any; expect(a).toMatchObject({ rzp_payment_id: "pay_rzp1", status: "paid", fee_minor: 1178, tax_minor: 180, method: "upi", amount_minor: 49900, currency: "INR", payer_email_masked: maskEmail("buyer@example.org") });
+    const a = h.raw.query("SELECT * FROM payment_attempt").get() as any; expect(a).toMatchObject({ rzp_payment_id: "pay_rzp1", status: "paid", fee_minor: 1178, tax_minor: 180, method: "upi", amount_minor: 531000, currency: "INR", payer_email_masked: maskEmail("buyer@example.org") });
     expect(JSON.stringify(h.raw.query("SELECT * FROM payment_attempt").all())).not.toContain("buyer@example.org");
   });
   test("the central service refusing the verification marks nothing paid", async () => {
@@ -75,8 +75,8 @@ describe("the Razorpay webhook forwarded by the central service", () => {
   test("a late failure never turns a paid attempt back; a refund is filed in ledger C", async () => {
     const { h, p } = await ready(); await hook(h, ev("payment.captured", payEntity(p)));
     await hook(h, ev("payment.failed", payEntity(p, { status: "failed" }))); expect((h.raw.query("SELECT status FROM payment_attempt WHERE rzp_payment_id='pay_rzp1'").get() as any).status).toBe("paid");
-    const rf = await hook(h, ev("refund.processed", { id: "rfnd_1", payment_id: "pay_rzp1", amount: 49900, currency: "INR", status: "processed" }, "refund")); expect(rf.body.result).toBe("refund processed");
-    expect(h.raw.query("SELECT rzp_refund_id, amount_minor, status, payment_id FROM payment_refund").get()).toMatchObject({ rzp_refund_id: "rfnd_1", amount_minor: 49900, status: "processed", payment_id: p.paymentId });
+    const rf = await hook(h, ev("refund.processed", { id: "rfnd_1", payment_id: "pay_rzp1", amount: 531000, currency: "INR", status: "processed" }, "refund")); expect(rf.body.result).toBe("refund processed");
+    expect(h.raw.query("SELECT rzp_refund_id, amount_minor, status, payment_id FROM payment_refund").get()).toMatchObject({ rzp_refund_id: "rfnd_1", amount_minor: 531000, status: "processed", payment_id: p.paymentId });
   });
   test("an unknown payment is ignored, not paid", async () => {
     const { h } = await ready(); const r = await hook(h, ev("payment.captured", { id: "pay_x", order_id: "order_zzz", amount: 100, currency: "INR", status: "captured", notes: { payment_ref: "pay_nope" } })); expect(r.body.result).toBe("not ours");
@@ -87,13 +87,13 @@ describe("ledger C for the owner, and the summary sent to ledger B", () => {
     central(); const h = await live(); const e = await newEvent(h); const p = (await h.call("POST", `/api/events/${e.eid}/pay`, {}, e.org)).body; await hook(h, ev("payment.captured", payEntity(p)));
     expect((await h.call("GET", "/api/owner/ledger")).status).toBe(404); expect((await h.call("GET", "/api/owner/ledger", undefined, "wrong")).status).toBe(404);
     const call = await handle(new Request("http://x/api/owner/ledger", { headers: { authorization: "Bearer owner-ledger-key", "x-device-id": "owner-device-000001" } }), h.env, h.now); const b: any = await call.json();
-    expect(b.ledger).toBe("C"); expect(b.rows.length).toBe(1); expect(b.rows[0]).toMatchObject({ ledgerPath: `razorpay / IT Services / ${SITE} / sales / event`, status: "paid", amount_minor: 49900, net_minor: 49900 - 1178 - 180, txn_id: p.txnId });
+    expect(b.ledger).toBe("C"); expect(b.rows.length).toBe(1); expect(b.rows[0]).toMatchObject({ ledgerPath: `razorpay / IT Services / ${SITE} / sales / event`, status: "paid", amount_minor: 531000, net_minor: 531000 - 1178 - 180, txn_id: p.txnId });
     expect(JSON.stringify(b)).not.toContain("buyer@example.org"); expect(JSON.stringify(b)).not.toContain("9812345678");
   });
   test("the scheduler sends this month's totals to the central service (site-summary)", async () => {
     const seen = central(); const h = await live(); const e = await newEvent(h); const p = (await h.call("POST", `/api/events/${e.eid}/pay`, {}, e.org)).body; await hook(h, ev("payment.captured", payEntity(p)));
     const r = await handle(new Request("http://x/api/internal/tick", { method: "POST", headers: { "x-internal-secret": "tick", "x-device-id": "scheduler-device-000001", "content-type": "application/json" }, body: "{}" }), h.env, h.now); const b: any = await r.json();
-    expect(b.summariesSent).toBeGreaterThanOrEqual(1); const s = seen.summaries.find((x) => x.revenue_minor === 49900)!; expect(s).toMatchObject({ site: SITE, currency: "INR", paid_count: 1, fee_minor: 1178, tax_minor: 180, refunded_minor: 0 }); expect(s.period_key).toMatch(/^\d{4}-\d{2}$/);
+    expect(b.summariesSent).toBeGreaterThanOrEqual(1); const s = seen.summaries.find((x) => x.revenue_minor === 531000)!; expect(s).toMatchObject({ site: SITE, currency: "INR", paid_count: 1, fee_minor: 1178, tax_minor: 180, refunded_minor: 0 }); expect(s.period_key).toMatch(/^\d{4}-\d{2}$/);
   });
   test("a postponement fee is a payment through the same path (plan reschedule_meeting, half the price)", async () => {
     const seen = central(); const h = await live(); const e = await newEvent(h);
@@ -104,7 +104,7 @@ describe("ledger C for the owner, and the summary sent to ledger B", () => {
     h.now += 11 * DAY; h.raw.query("UPDATE sessions SET expires_ms = ?").run(h.now + DAY); await h.call("POST", `/api/events/${e.eid}/start`, {}, e.org);
     const sch = (ms: number) => ({ start: { atMs: h.now + ms, place: "Hall" }, votingStart: { atMs: h.now + ms, place: "Hall" }, votingEnd: { atMs: h.now + ms + 7_200_000, place: "Hall" }, end: { atMs: h.now + ms + 9_000_000, place: "Hall" } });
     for (const k of [1, 2]) { const i = await h.call("POST", `/api/events/${e.eid}/intent`, { action: "postpone", reasonCodes: ["quorum_not_met"], newSchedule: sch(k * 3 * DAY) }, e.org); const c = await h.call("POST", `/api/events/${e.eid}/confirm`, { intentId: i.body.intentId, code: i.body.confirmCode }, e.org); if (k === 1) { h.now += 4 * DAY; h.raw.query("UPDATE sessions SET expires_ms = ?").run(h.now + DAY); await h.call("POST", `/api/events/${e.eid}/start`, {}, e.org); } else expect(c.status).toBe(202); }
-    const o = seen.orders.at(-1); expect(o).toMatchObject({ plan: "reschedule_meeting", amount_minor: 24950, currency: "INR", site: SITE }); void ORG;
+    const o = seen.orders.at(-1); expect(o).toMatchObject({ plan: "reschedule_meeting", amount_minor: 265500, currency: "INR", site: SITE }); void ORG;
   });
 });
 describe("the Grievance Officer", () => {
